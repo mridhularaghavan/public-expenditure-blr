@@ -4,7 +4,7 @@ A map of public road works in the Govindarajanagar constituency, Bengaluru.
 Click any road segment to see what was spent on it, who built it, whether the
 contractor is still liable for defects, and what has been tendered for that ward.
 
-**Live:** _(add the Vercel URL here after the first deploy)_
+**Live:** https://public-expenditure.vercel.app
 
 ## Why this exists
 
