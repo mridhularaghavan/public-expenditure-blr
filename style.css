@@ -20,7 +20,11 @@ header .sub{font-size:12px;color:#9dc0dd;white-space:nowrap}
 .layout{display:flex;height:calc(100% - 58px);min-height:0}
 #panel{width:380px;min-width:300px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .filters{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;color:#41536a}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;color:#41536a;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.on i{box-shadow:0 0 0 1.5px #fff}
+.chip.dlp{font-weight:600}
+.sep{width:100%;height:0}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .count{padding:8px 14px;font-size:12px;color:var(--mut);border-bottom:1px solid var(--line);background:#fafcfd}
 #list{overflow:auto;flex:1}

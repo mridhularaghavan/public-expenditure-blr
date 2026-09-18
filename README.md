@@ -1,6 +1,6 @@
-# Road Works — Govindarajanagar
+# Bengaluru Road Works
 
-A map of public road works in the Govindarajanagar constituency, Bengaluru.
+A map of public road works across Bengaluru.
 Click any road segment to see what was spent on it, who built it, whether the
 contractor is still liable for defects, and what has been tendered for that ward.
 
@@ -12,16 +12,24 @@ Bengaluru publishes road-works data across several portals, but nothing links a
 tender, a payment, a contractor and a location into one view. A resident cannot
 ask "what happened on my road?" and get an answer.
 
-This prototype answers that for one constituency.
+This prototype answers that for 62 works across nine zones.
 
 ## What is on the map
 
 | | |
 |---|---|
-| Works | 19 |
-| Road segments | 96 |
-| Road length | 12.76 km |
-| Wards | 6 |
+| Works | 62 |
+| Road segments | 258 |
+| Road length | 31.14 km |
+| Wards | 39 |
+| Zones | 9 |
+
+Two datasets are combined, and each work states which it came from:
+
+- **Govindarajanagar set** — 19 works read one page at a time, the original
+  hand-checked sample.
+- **Citywide pilot** — 43 works from a stratified 100-document sample drawn
+  across all nine zones, extracted with `gemini-3.1-flash-lite`.
 
 Every field comes from the **BBMP Road History Data Sheet** for that job number —
 a PDF published by BBMP's Engineering Department. Nothing is estimated or inferred
@@ -39,17 +47,20 @@ unless the interface says so.
    that do include scanner-generated layers with mangled labels, so every document
    was read visually.
 5. **Validation:** each segment carries both a printed length and a start/end
-   coordinate pair. The distance between the transcribed coordinates was compared
-   against the printed length. Median ratio **1.00** across all 96 segments, and
-   zero coordinates fell outside Bengaluru's bounds.
+   coordinate pair. The distance between the transcribed coordinates is compared
+   against the printed length, and every point is checked against Bengaluru's
+   bounding box. **Only segments passing both gates appear on this map.**
+   No segment is trusted because a model said so.
 
 ## Honest limits
 
 - **Straight lines.** BBMP records a start and an end point per segment, not a
   path. A curved road draws as a chord.
 - **Gaps in segment numbers** are real — BBMP files only the segments worked on.
-- **19 of 75 works** in this constituency have a usable Road History document.
-  A blank ward means "no document", not "no spending".
+- **Coverage is thin and uneven.** A stratified pilot of 100 documents found
+  that files clearly named "Road History" yield coordinates 86% of the time,
+  while files with unclear names yield almost none. A ward with nothing on the
+  map means "no usable document", not "no spending".
 - **Tender links are two different strengths.** A `Package-GRN-N` code shared by
   the work and the tender description is a direct match and is labelled `LINKED`.
   Everything else is ward-name context and is labelled as a candidate, not a fact.

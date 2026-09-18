@@ -1,8 +1,11 @@
-const WARD_COLORS={'Nayandahalli':'#e6194b','Mudalapalya':'#3cb44b','Maruthi Mandira Ward':'#4363d8',
- 'Marenahalli':'#f58231','Nagarabhavi':'#911eb4','Kaveripura':'#008080'};
+// Coloured by zone, not ward: the dataset now spans 39 wards across 9 zones.
+const ZONE_COLORS={'West':'#e6194b','East':'#3cb44b','South':'#4363d8','Bommanahalli':'#f58231',
+ 'Dasarahalli':'#911eb4','Yelahanka':'#008080','RR Nagar':'#f032e6','Mahadevapura':'#9a6324',
+ 'Central / unzoned':'#4a5568'};
+const colorOf=w=>ZONE_COLORS[w.zone]||'#555';
 const RH_BASE='https://accounts.bbmp.gov.in/vssIFMS/Files1/';
 
-let WORKS=[], TEN={}, map, layers={}, sel=null, wardFilter='All', query='';
+let WORKS=[], TEN={}, map, layers={}, sel=null, zoneFilter='All', dlpFilter='All', query='';
 
 const rs=v=>v==null||v===''?null:'₹'+Number(v).toLocaleString('en-IN');
 const cr=v=>'₹'+(Number(v)/1e7).toFixed(2)+' cr';
@@ -48,7 +51,7 @@ function init(){
     const g=L.layerGroup().addTo(map);
     w.segments.forEach(s=>{
       const ln=L.polyline([[s.a[1],s.a[0]],[s.b[1],s.b[0]]],
-        {color:WARD_COLORS[w.ward_name]||'#555',weight:6,opacity:.85});
+        {color:colorOf(w),weight:6,opacity:.85});
       ln.bindTooltip(w.job_number+' · seg '+s.n+'<br>'+esc(s.frm||''),{sticky:true});
       ln.on('click',()=>select(w.job_number));
       ln.addTo(g); all.push([s.a[1],s.a[0]],[s.b[1],s.b[0]]);
@@ -57,13 +60,19 @@ function init(){
   });
   map.fitBounds(L.latLngBounds(all),{padding:[40,40]});
 
-  const wards=['All',...Object.keys(WARD_COLORS)];
-  document.getElementById('filters').innerHTML=wards.map(x=>
-    `<button class="chip${x===wardFilter?' on':''}" data-w="${esc(x)}">${esc(x)}</button>`).join('');
+  const zones=['All',...Object.keys(ZONE_COLORS).filter(z=>WORKS.some(w=>w.zone===z))];
+  document.getElementById('filters').innerHTML=
+    zones.map(x=>`<button class="chip${x===zoneFilter?' on':''}" data-k="zone" data-v="${esc(x)}">`+
+      `<i style="background:${x==='All'?'transparent':ZONE_COLORS[x]}"></i>${esc(x)}</button>`).join('')+
+    `<span class="sep"></span>`+
+    ['All','ACTIVE','EXPIRED'].map(x=>
+      `<button class="chip dlp${x===dlpFilter?' on':''}" data-k="dlp" data-v="${x}">`+
+      `${x==='All'?'Any DLP':x}</button>`).join('');
   document.getElementById('filters').onclick=e=>{
     const b=e.target.closest('.chip'); if(!b) return;
-    wardFilter=b.dataset.w;
-    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.w===wardFilter));
+    if(b.dataset.k==='zone') zoneFilter=b.dataset.v; else dlpFilter=b.dataset.v;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',
+      c.dataset.k==='zone' ? c.dataset.v===zoneFilter : c.dataset.v===dlpFilter));
     render();
   };
   document.getElementById('q').oninput=e=>{query=e.target.value.toLowerCase().trim();render();};
@@ -71,9 +80,10 @@ function init(){
 }
 
 function matches(w){
-  if(wardFilter!=='All' && w.ward_name!==wardFilter) return false;
+  if(zoneFilter!=='All' && w.zone!==zoneFilter) return false;
+  if(dlpFilter!=='All' && w.dlp_status!==dlpFilter) return false;
   if(!query) return true;
-  const hay=[w.job_number,w.ward_name,w.contractor,w.street_id,w.segment_no,w.work_order_no,
+  const hay=[w.job_number,w.ward_name,w.zone,w.contractor,w.street_id,w.segment_no,w.work_order_no,
     ...w.segments.map(s=>s.frm+' '+s.to+' '+s.work)].join(' ').toLowerCase();
   return hay.includes(query);
 }
@@ -93,7 +103,8 @@ function render(){
     const k=w.dlp_status==='EXPIRED'?'exp':w.dlp_status==='ACTIVE'?'act':'unk';
     return `<div class="item${sel===w.job_number?' on':''}" data-j="${w.job_number}">
       <div class="jn">${esc(w.job_number)}</div>
-      <div class="wd">${esc(w.ward_name||'')} · ward ${esc(w.ward_no||'?')} · ${w.n_segments} seg · ${w.mapped_len} m</div>
+      <div class="wd">${esc(w.ward_name||'')} · ward ${esc(w.ward_no||'?')} · ${esc(w.zone||'')}</div>
+      <div class="wd">${w.n_segments} seg · ${w.mapped_len} m</div>
       <div class="row"><span class="pill ${k}">DLP ${esc(w.dlp_status||'?')}</span>
       <span class="meta">${w.sanctioned?rs(w.sanctioned):'—'}</span></div></div>`;
   }).join('') : '<div class="empty">No works match.</div>';
@@ -121,7 +132,7 @@ function card(w){
 
   let h=`<div class="dhead"><button class="close">×</button>
     <h2>${esc(w.job_number)}</h2>
-    <div class="s">${esc(w.ward_name||'')} · ward ${esc(w.ward_no||'?')} · West zone</div></div>`;
+    <div class="s">${esc(w.ward_name||'')} · ward ${esc(w.ward_no||'?')} · ${esc(w.zone||'')}</div></div>`;
 
   // money + DLP
   h+=`<div class="sec">
@@ -148,6 +159,7 @@ function card(w){
     <tr><td>Total length</td><td>${w.total_length_m?esc(w.total_length_m)+' m (document)':'—'}</td></tr>
     <tr><td>Mapped</td><td>${w.mapped_len} m across ${w.n_segments} segments</td></tr>
     <tr><td>Read by</td><td>${esc(w.method||'—')}</td></tr>
+    <tr><td>Dataset</td><td>${esc(w.source||'—')}</td></tr>
     </table></div>`;
 
   // segments
