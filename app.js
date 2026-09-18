@@ -17,11 +17,30 @@ Promise.all([
 function init(){
   map=L.map('map',{zoomControl:true});
   const bases={
-    'Streets':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}),
-    'Satellite':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles © Esri'}),
-    'Light':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'Tiles © Esri'})
+    'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      {maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}),
+    'Esri Streets':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      {maxZoom:19,attribution:'Tiles &copy; Esri'}),
+    'Satellite':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {maxZoom:19,attribution:'Tiles &copy; Esri'})
   };
-  bases['Streets'].addTo(map);
+  const osm=bases['OpenStreetMap'];
+  osm.addTo(map);
+  // OpenStreetMap's tile servers refuse some origins (e.g. local files).
+  // If tiles fail, fall back to Esri automatically so the map is never blank.
+  let tileErrors=0;
+  osm.on('tileerror',()=>{
+    if(++tileErrors>4 && map.hasLayer(osm)){
+      map.removeLayer(osm); bases['Esri Streets'].addTo(map);
+      const n=document.createElement('div');
+      n.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:1000;'+
+        'background:#fff8e1;border:1px solid #f0d48a;color:#7a5a00;padding:6px 12px;'+
+        'border-radius:7px;font-size:12px;box-shadow:0 1px 5px rgba(0,0,0,.15)';
+      n.textContent='OpenStreetMap tiles unavailable here — using Esri basemap.';
+      document.getElementById('map').appendChild(n);
+      setTimeout(()=>n.remove(),6000);
+    }
+  });
   L.control.layers(bases,null,{position:'topright'}).addTo(map);
 
   const all=[];
