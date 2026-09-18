@@ -1,0 +1,25 @@
+# secrets — never commit
+.pat
+.env
+.env.*
+*.pem
+*.key
+
+# vercel
+.vercel/
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# heavy source data — this repo is the published site only
+*.xlsx
+*.xls
+*.parquet
+*.pdf
+*.csv
+out/
+node_modules/

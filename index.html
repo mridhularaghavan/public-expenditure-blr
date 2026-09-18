@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road Works — Govindarajanagar</title>
+<meta name="description" content="Public road works in Govindarajanagar, Bengaluru: spending, contractor, defect liability and tender history for each road segment.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Road Works · Govindarajanagar</h1>
+    <div class="sub">19 works · 96 segments · 12.8 km · from BBMP Road History documents</div>
+  </div>
+  <div class="searchwrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fb2cd" stroke-width="2.4">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" placeholder="Search road, ward, contractor, job number, street ID…" autocomplete="off">
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="panel">
+    <div class="filters" id="filters"></div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </aside>
+  <div id="map"></div>
+</div>
+
+<div id="detail"><div id="dbody"></div></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
