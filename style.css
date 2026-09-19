@@ -4,8 +4,13 @@
   --ok:#0a7a3d; --bad:#c0342b; --warn:#b26a00; --accent:#1d6fb8;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+html,body{margin:0;height:100%;overflow:hidden;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 button{font:inherit;cursor:pointer}
+/* The header wraps to two lines on a phone, so its height is not a
+   constant. Let flex measure it instead of hard-coding 58px. */
+body{display:flex;flex-direction:column}
+header{flex:0 0 auto}
+.layout{flex:1 1 auto;min-height:0}
 
 header{background:var(--navy);color:#fff;padding:12px 18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
 header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap}
@@ -17,7 +22,7 @@ header .sub{font-size:12px;color:#9dc0dd;white-space:nowrap}
 #q::placeholder{color:#8fb2cd}
 .searchwrap svg{position:absolute;left:12px;top:11px;opacity:.75}
 
-.layout{display:flex;height:calc(100% - 58px);min-height:0}
+.layout{display:flex;min-height:0}
 #panel{width:380px;min-width:300px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column}
 .filters{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;color:#41536a;display:inline-flex;align-items:center;gap:6px}
@@ -31,7 +36,7 @@ header .sub{font-size:12px;color:#9dc0dd;white-space:nowrap}
 .item{padding:11px 14px;border-bottom:1px solid #eef2f5;cursor:pointer}
 .item:hover{background:#f2f8fd}
 .item.on{background:#e8f2fb;box-shadow:inset 3px 0 0 var(--accent)}
-.item .jn{font-weight:650;font-size:13.5px}
+.item .nm{font-weight:650;font-size:14px;line-height:1.3}
 .item .wd{font-size:12px;color:var(--mut);margin-top:1px}
 .item .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}
 .pill{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.3px}
@@ -42,7 +47,7 @@ header .sub{font-size:12px;color:#9dc0dd;white-space:nowrap}
 #map{flex:1;min-width:0}
 .leaflet-container{background:#e9eef2}
 
-#detail{position:absolute;right:0;top:58px;bottom:0;width:420px;background:var(--card);
+#detail{position:absolute;right:0;top:0;bottom:0;width:420px;background:var(--card);
   border-left:1px solid var(--line);box-shadow:-6px 0 24px rgba(16,40,64,.13);
   overflow:auto;transform:translateX(102%);transition:transform .22s ease;z-index:1200}
 #detail.open{transform:none}
@@ -66,21 +71,79 @@ table.kv td:first-child{color:var(--mut);width:118px;white-space:nowrap}
 .seg:hover{border-color:var(--accent);background:#f5faff}
 .seg .t{font-weight:650}
 .seg .d{color:var(--mut);margin-top:2px}
-.tn{border-left:3px solid var(--accent);padding:8px 11px;margin-bottom:8px;background:#f7fafd;border-radius:0 7px 7px 0}
-.tn .tt{font-size:12.5px;font-weight:600;line-height:1.35}
-.tn .tm{font-size:11.5px;color:var(--mut);margin-top:3px}
-.tn .amt{font-weight:700;color:var(--ink)}
-.bar{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12px}
-.bar .y{width:38px;color:var(--mut);font-variant-numeric:tabular-nums}
-.bar .b{height:15px;background:var(--accent);border-radius:3px;min-width:2px}
-.bar .v{color:var(--mut);font-variant-numeric:tabular-nums}
 .note{font-size:11.5px;color:var(--mut);line-height:1.45;margin-top:8px}
 .tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;letter-spacing:.3px;vertical-align:middle}
 .tag.hi{background:#e7f5ed;color:var(--ok)} .tag.lo{background:#fff3e0;color:var(--warn)}
 .empty{padding:36px 22px;text-align:center;color:var(--mut);font-size:13px}
+.layout{position:relative}
+
 @media(max-width:860px){
-  #panel{width:100%;position:absolute;inset:58px 0 0;z-index:900}
-  #panel.hide{display:none}
-  #detail{width:100%}
-  .layout{position:relative}
+  header{padding:10px 14px;gap:10px}
+  header h1{font-size:15px}
+  header .sub{white-space:normal;line-height:1.35}
+  /* On a phone the list and the map share the column, and the card covers
+     the whole screen rather than squeezing into a 420px rail. */
+  #panel{width:100%;max-height:46%;border-right:0;border-bottom:1px solid var(--line)}
+  .layout{flex-direction:column}
+  #map{flex:1 1 auto;min-height:220px}
+  #detail{position:fixed;inset:0;width:100%;border-left:0}
+  .filters{padding:8px 12px;gap:5px}
+  .chip{padding:5px 9px;font-size:12px}
+  .sec,.narr,.dhead{padding-left:14px;padding-right:14px}
+  .ev table.kv td:first-child{width:92px}
 }
+
+/* ---- road-centric additions ---- */
+.chip.big{font-weight:650}
+.pill.hist{background:#fdf0e5;color:#b8551a}
+
+.hm{background:#c0342b;color:#fff;border:2px solid #fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+  box-shadow:0 1px 5px rgba(0,0,0,.35)}
+.hm span{line-height:1}
+
+.dhead .stats{display:flex;gap:16px;margin-top:9px;font-size:12px;color:#c3dcef;flex-wrap:wrap}
+.dhead .stats b{color:#fff;font-size:14px}
+
+/* The one or two sentences the data supports. Never filler. */
+.narr{padding:12px 18px;background:#fff8ec;border-bottom:1px solid #f0dfc4;
+  font-size:13.5px;line-height:1.5;color:#6b4a13}
+.narr div+div{margin-top:5px}
+
+/* Timeline: the spine of the card. */
+.tl{position:relative;padding-left:20px}
+.tl:before{content:'';position:absolute;left:5px;top:5px;bottom:5px;width:2px;background:var(--line)}
+.ev{position:relative;padding:0 0 18px}
+.ev .dot{position:absolute;left:-19px;top:3px;width:11px;height:11px;border-radius:50%;
+  border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);background:var(--mut)}
+.ev .dot.exp{background:var(--bad)} .ev .dot.act{background:var(--ok)}
+.ev .when{font-size:11.5px;color:var(--mut);font-weight:600;letter-spacing:.2px}
+.ev .what{font-size:14.5px;font-weight:650;margin-top:1px;line-height:1.3}
+.ev .who{font-size:12px;color:var(--mut);margin-bottom:6px;word-break:break-word}
+.ev table.kv{margin-bottom:7px}
+.ev table.kv td:first-child{width:104px}
+
+.segs{margin:6px 0}
+.sg{font-size:12px;color:#40536a;padding:5px 9px;background:#f6f9fb;
+  border-radius:7px;margin-bottom:4px;line-height:1.4}
+.sg i{color:var(--mut);font-style:normal}
+
+.docs-toggle{background:#fff;border:1px solid var(--line);border-radius:7px;
+  padding:6px 11px;font-size:12.5px;color:var(--accent);font-weight:600}
+.docs-toggle:hover{border-color:var(--accent);background:#f5faff}
+.docbox{display:none;margin-top:8px}
+.docbox.open{display:block}
+.dgroup{margin-bottom:9px}
+.dgroup .dt{font-size:12px;font-weight:650;margin-bottom:3px}
+.dl{display:block;font-size:11.5px;color:var(--accent);text-decoration:none;
+  padding:3px 0 3px 10px;border-left:2px solid var(--line);word-break:break-all}
+.dl:hover{border-left-color:var(--accent);background:#f5faff}
+.tiny{font-size:11px;color:var(--mut);font-weight:400}
+.pad{padding:4px 0}
+
+.segjump{padding:6px 10px;border:1px solid var(--line);border-radius:7px;
+  margin-bottom:5px;font-size:12px;cursor:pointer}
+.segjump:hover{border-color:var(--accent);background:#f5faff}
+
+.warnnote{font-size:11.5px;line-height:1.45;margin-top:7px;color:#7a5a00;
+  background:#fff8ec;border:1px solid #f0dfc4;border-radius:7px;padding:7px 9px}

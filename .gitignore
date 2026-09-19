@@ -21,5 +21,7 @@ Thumbs.db
 *.parquet
 *.pdf
 *.csv
+!data/retired/*.json
 out/
 node_modules/
+.claude/

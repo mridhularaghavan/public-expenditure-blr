@@ -1,211 +1,376 @@
-// Coloured by zone, not ward: the dataset now spans 39 wards across 9 zones.
-const ZONE_COLORS={'West':'#e6194b','East':'#3cb44b','South':'#4363d8','Bommanahalli':'#f58231',
- 'Dasarahalli':'#911eb4','Yelahanka':'#008080','RR Nagar':'#f032e6','Mahadevapura':'#9a6324',
- 'Central / unzoned':'#4a5568'};
-const colorOf=w=>ZONE_COLORS[w.zone]||'#555';
-const RH_BASE='https://accounts.bbmp.gov.in/vssIFMS/Files1/';
+// Road-centric map. The object a citizen explores is a ROAD, not a work order.
+//
+// Each line is one road: every segment BBMP recorded on it, from every work.
+// Clicking gives the road's whole history, oldest first.
+//
+// Scope: the 19-work Govindarajanagar pilot set. Every road id was read from
+// a Road History sheet and cross-checked; every coordinate was checked against
+// the length printed beside it. The earlier 62-work build is retired — it used
+// the page header as the street id, and that header lists every street in the
+// ward, not the road the work was on.
 
-let WORKS=[], TEN={}, map, layers={}, sel=null, zoneFilter='All', dlpFilter='All', query='';
+// Colour by how much history a road carries. That is the story. Zone is not.
+const SHADES = { 1: '#7aa5c4', 2: '#e8833a', 3: '#c0342b' };
+const colorOf = r => SHADES[Math.min(r.summary.n_works, 3)] || SHADES[3];
 
-const rs=v=>v==null||v===''?null:'₹'+Number(v).toLocaleString('en-IN');
-const cr=v=>'₹'+(Number(v)/1e7).toFixed(2)+' cr';
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {};
+let map, layers = {}, sel = null;
+let filt = { history: false, dlp: 'All', zone: 'All', conf: 'All' }, query = '';
+
+const esc = s => String(s == null ? '' : s)
+  .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// Indian money reads in crore and lakh, not millions.
+function money(v) {
+  if (v == null || v === '') return null;
+  v = Number(v);
+  if (v >= 1e7) return '₹' + (v / 1e7).toFixed(2) + ' cr';
+  if (v >= 1e5) return '₹' + (v / 1e5).toFixed(2) + ' lakh';
+  return '₹' + v.toLocaleString('en-IN');
+}
+
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function niceDate(d) {
+  if (!d) return '—';
+  const p = String(d).split('-');
+  return p.length === 3 ? (+p[2]) + ' ' + MON[+p[1] - 1] + ' ' + p[0] : d;
+}
+
+const monthsBetween = (a, b) =>
+  Math.round((new Date(b) - new Date(a)) / (1000 * 60 * 60 * 24 * 30.44));
+
+function span(a, b) {
+  const m = monthsBetween(a, b);
+  if (m < 1) return 'within a month';
+  if (m < 24) return m + ' months apart';
+  return (m / 12).toFixed(1) + ' years apart';
+}
 
 Promise.all([
-  fetch('data/works.json').then(r=>r.json()),
-  fetch('data/tenders.json').then(r=>r.json())
-]).then(([w,t])=>{ WORKS=w; TEN=t; init(); })
- .catch(e=>{ document.getElementById('list').innerHTML='<div class="empty">Could not load data.<br>'+esc(e.message)+'</div>'; });
+  fetch('data/roads.json').then(r => r.json()),
+  fetch('data/documents.json').then(r => r.json())
+]).then(([r, d]) => {
+  ROADS = r.roads;
+  DOCS = d.documents; MONEY = d.money; LEGEND = d.slot_legend;
+  document.getElementById('sub').textContent =
+    r.counts.roads + ' roads · ' + r.counts.works + ' works · '
+    + r.counts.segments_used + ' segments · '
+    + r.counts.roads_with_more_than_one_work + ' with a history · ' + r.scope;
+  init();
+}).catch(e => {
+  document.getElementById('list').innerHTML =
+    '<div class="empty">Could not load data.<br>' + esc(e.message) + '</div>';
+});
 
-function init(){
-  map=L.map('map',{zoomControl:true});
-  const bases={
-    'OpenStreetMap':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}),
-    'Esri Streets':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-      {maxZoom:19,attribution:'Tiles &copy; Esri'}),
-    'Satellite':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      {maxZoom:19,attribution:'Tiles &copy; Esri'})
+// ---------------------------------------------------------------- narration
+
+// One line, written only from what the data says. No adjectives, no guessing.
+// A road with a single work gets nothing; filler helps no one.
+function narrate(r) {
+  const w = r.works;
+  if (w.length < 2) return null;
+  const out = [];
+  const dated = w.filter(x => x.work_order_date);
+
+  if (dated.length >= 2) {
+    const a = dated[0], b = dated[dated.length - 1];
+    out.push(w.length + ' works here, ' + span(a.work_order_date, b.work_order_date) + '.');
+  } else {
+    out.push(w.length + ' works here.');
+  }
+
+  // The finding that matters: a road opened up again while the previous
+  // contractor was still on the hook for defects on that same stretch.
+  outer:
+  for (const later of dated) {
+    for (const earlier of dated) {
+      if (earlier === later) continue;
+      if (!earlier.dlp_from || !earlier.dlp_to) continue;
+      const d = later.work_order_date;
+      if (d > earlier.dlp_from && d <= earlier.dlp_to) {
+        out.push('The ' + d.slice(0, 4) + ' work began while the '
+          + earlier.work_order_date.slice(0, 4)
+          + ' contractor was still liable for defects here.');
+        break outer;
+      }
+    }
+  }
+
+  const firms = new Set(w.map(x => x.contractor).filter(Boolean));
+  if (firms.size === 1) out.push('All by the same contractor.');
+  return out;
+}
+
+// ---------------------------------------------------------------- map
+
+function init() {
+  map = L.map('map', { zoomControl: true });
+  const bases = {
+    'OpenStreetMap': L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }),
+    'Esri Streets': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Tiles &copy; Esri' }),
+    'Satellite': L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19, attribution: 'Tiles &copy; Esri' })
   };
-  const osm=bases['OpenStreetMap'];
+  const osm = bases['OpenStreetMap'];
   osm.addTo(map);
-  // OpenStreetMap's tile servers refuse some origins (e.g. local files).
-  // If tiles fail, fall back to Esri automatically so the map is never blank.
-  let tileErrors=0;
-  osm.on('tileerror',()=>{
-    if(++tileErrors>4 && map.hasLayer(osm)){
+  // OpenStreetMap refuses some origins, such as a local file. Never leave the
+  // map blank; fall back rather than fail.
+  let errs = 0;
+  osm.on('tileerror', () => {
+    if (++errs > 4 && map.hasLayer(osm)) {
       map.removeLayer(osm); bases['Esri Streets'].addTo(map);
-      const n=document.createElement('div');
-      n.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:1000;'+
-        'background:#fff8e1;border:1px solid #f0d48a;color:#7a5a00;padding:6px 12px;'+
-        'border-radius:7px;font-size:12px;box-shadow:0 1px 5px rgba(0,0,0,.15)';
-      n.textContent='OpenStreetMap tiles unavailable here — using Esri basemap.';
-      document.getElementById('map').appendChild(n);
-      setTimeout(()=>n.remove(),6000);
     }
   });
-  L.control.layers(bases,null,{position:'topright'}).addTo(map);
+  L.control.layers(bases, null, { position: 'topright' }).addTo(map);
 
-  const all=[];
-  WORKS.forEach(w=>{
-    const g=L.layerGroup().addTo(map);
-    w.segments.forEach(s=>{
-      const ln=L.polyline([[s.a[1],s.a[0]],[s.b[1],s.b[0]]],
-        {color:colorOf(w),weight:6,opacity:.85});
-      ln.bindTooltip(w.job_number+' · seg '+s.n+'<br>'+esc(s.frm||''),{sticky:true});
-      ln.on('click',()=>select(w.job_number));
-      ln.addTo(g); all.push([s.a[1],s.a[0]],[s.b[1],s.b[0]]);
+  const all = [];
+  ROADS.forEach(r => {
+    const g = L.layerGroup().addTo(map);
+    const hist = r.summary.n_works > 1;
+    r.geometry.forEach(s => {
+      L.polyline([[s.a[1], s.a[0]], [s.b[1], s.b[0]]], {
+        color: colorOf(r), weight: hist ? 8 : 5, opacity: hist ? 0.95 : 0.75
+      }).bindTooltip('<b>' + esc(r.name) + '</b><br>' + esc(r.road_id)
+        + ' · ' + r.summary.n_works + ' work' + (hist ? 's' : ''), { sticky: true })
+       .on('click', () => select(r.road_id))
+       .addTo(g);
+      all.push([s.a[1], s.a[0]], [s.b[1], s.b[0]]);
     });
-    layers[w.job_number]=g;
+    // A badge only where there is a history. 81 of 88 roads need no badge.
+    if (hist) {
+      const pts = r.geometry.flatMap(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]);
+      const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
+      L.marker(c, { icon: L.divIcon({ className: 'hm',
+        html: '<span>' + r.summary.n_works + '</span>',
+        iconSize: [22, 22], iconAnchor: [11, 11] }) })
+        .on('click', () => select(r.road_id)).addTo(g);
+    }
+    layers[r.road_id] = g;
   });
-  map.fitBounds(L.latLngBounds(all),{padding:[40,40]});
+  map.fitBounds(L.latLngBounds(all), { padding: [40, 40] });
 
-  const zones=['All',...Object.keys(ZONE_COLORS).filter(z=>WORKS.some(w=>w.zone===z))];
-  document.getElementById('filters').innerHTML=
-    zones.map(x=>`<button class="chip${x===zoneFilter?' on':''}" data-k="zone" data-v="${esc(x)}">`+
-      `<i style="background:${x==='All'?'transparent':ZONE_COLORS[x]}"></i>${esc(x)}</button>`).join('')+
-    `<span class="sep"></span>`+
-    ['All','ACTIVE','EXPIRED'].map(x=>
-      `<button class="chip dlp${x===dlpFilter?' on':''}" data-k="dlp" data-v="${x}">`+
-      `${x==='All'?'Any DLP':x}</button>`).join('');
-  document.getElementById('filters').onclick=e=>{
-    const b=e.target.closest('.chip'); if(!b) return;
-    if(b.dataset.k==='zone') zoneFilter=b.dataset.v; else dlpFilter=b.dataset.v;
-    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',
-      c.dataset.k==='zone' ? c.dataset.v===zoneFilter : c.dataset.v===dlpFilter));
+  const zones = ['All'].concat([...new Set(ROADS.map(r => r.zone).filter(Boolean))].sort());
+  const nHist = ROADS.filter(r => r.summary.n_works > 1).length;
+  document.getElementById('filters').innerHTML =
+    '<button class="chip big' + (filt.history ? ' on' : '') + '" data-k="history">'
+    + 'Has a history (' + nHist + ')</button><span class="sep"></span>'
+    + ['All', 'ACTIVE', 'EXPIRED'].map(x =>
+      '<button class="chip' + (x === filt.dlp ? ' on' : '') + '" data-k="dlp" data-v="' + x + '">'
+      + (x === 'All' ? 'Any DLP' : x) + '</button>').join('')
+    + '<span class="sep"></span>'
+    + ['All', 'high', 'medium'].map(x =>
+      '<button class="chip' + (x === filt.conf ? ' on' : '') + '" data-k="conf" data-v="' + x + '">'
+      + (x === 'All' ? 'Any road id' : x === 'high' ? 'BBMP id' : 'geometry only') + '</button>').join('')
+    + (zones.length > 2 ? '<span class="sep"></span>' + zones.map(x =>
+      '<button class="chip' + (x === filt.zone ? ' on' : '') + '" data-k="zone" data-v="'
+      + esc(x) + '">' + esc(x) + '</button>').join('') : '');
+
+  document.getElementById('filters').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === 'history') filt.history = !filt.history; else filt[k] = b.dataset.v;
+    document.querySelectorAll('.chip').forEach(c => {
+      const ck = c.dataset.k;
+      c.classList.toggle('on', ck === 'history' ? filt.history : c.dataset.v === filt[ck]);
+    });
     render();
   };
-  document.getElementById('q').oninput=e=>{query=e.target.value.toLowerCase().trim();render();};
+  document.getElementById('q').oninput = e => {
+    query = e.target.value.toLowerCase().trim(); render();
+  };
   render();
 }
 
-function matches(w){
-  if(zoneFilter!=='All' && w.zone!==zoneFilter) return false;
-  if(dlpFilter!=='All' && w.dlp_status!==dlpFilter) return false;
-  if(!query) return true;
-  const hay=[w.job_number,w.ward_name,w.zone,w.contractor,w.street_id,w.segment_no,w.work_order_no,
-    ...w.segments.map(s=>s.frm+' '+s.to+' '+s.work)].join(' ').toLowerCase();
+// ---------------------------------------------------------------- list
+
+function matches(r) {
+  if (filt.history && r.summary.n_works < 2) return false;
+  if (filt.dlp !== 'All' && r.summary.dlp_status !== filt.dlp) return false;
+  if (filt.zone !== 'All' && r.zone !== filt.zone) return false;
+  if (filt.conf !== 'All' && r.identity.confidence !== filt.conf) return false;
+  if (!query) return true;
+  const hay = [r.road_id, r.name, r.ward_name, r.zone]
+    .concat(r.summary.contractors, r.summary.work_types,
+      r.works.map(w => w.job_number),
+      r.works.flatMap(w => w.segments_here.map(s => s.frm + ' ' + s.to)))
+    .join(' ').toLowerCase();
   return hay.includes(query);
 }
 
-function render(){
-  const vis=WORKS.filter(matches);
-  const ids=new Set(vis.map(w=>w.job_number));
-  WORKS.forEach(w=>{
-    const on=ids.has(w.job_number);
-    if(on && !map.hasLayer(layers[w.job_number])) layers[w.job_number].addTo(map);
-    if(!on && map.hasLayer(layers[w.job_number])) map.removeLayer(layers[w.job_number]);
+function render() {
+  const vis = ROADS.filter(matches);
+  const ids = new Set(vis.map(r => r.road_id));
+  ROADS.forEach(r => {
+    const on = ids.has(r.road_id);
+    if (on && !map.hasLayer(layers[r.road_id])) layers[r.road_id].addTo(map);
+    if (!on && map.hasLayer(layers[r.road_id])) map.removeLayer(layers[r.road_id]);
   });
-  const segs=vis.reduce((a,w)=>a+w.n_segments,0);
-  const km=(vis.reduce((a,w)=>a+w.mapped_len,0)/1000).toFixed(2);
-  document.getElementById('count').textContent=`${vis.length} works · ${segs} segments · ${km} km`;
-  document.getElementById('list').innerHTML = vis.length? vis.map(w=>{
-    const k=w.dlp_status==='EXPIRED'?'exp':w.dlp_status==='ACTIVE'?'act':'unk';
-    return `<div class="item${sel===w.job_number?' on':''}" data-j="${w.job_number}">
-      <div class="jn">${esc(w.job_number)}</div>
-      <div class="wd">${esc(w.ward_name||'')} · ward ${esc(w.ward_no||'?')} · ${esc(w.zone||'')}</div>
-      <div class="wd">${w.n_segments} seg · ${w.mapped_len} m</div>
-      <div class="row"><span class="pill ${k}">DLP ${esc(w.dlp_status||'?')}</span>
-      <span class="meta">${w.sanctioned?rs(w.sanctioned):'—'}</span></div></div>`;
-  }).join('') : '<div class="empty">No works match.</div>';
-  document.querySelectorAll('.item').forEach(el=>el.onclick=()=>select(el.dataset.j));
+
+  const works = new Set(vis.flatMap(r => r.works.map(w => w.job_number)));
+  const km = (vis.reduce((a, r) => a + r.length_m, 0) / 1000).toFixed(2);
+  document.getElementById('count').textContent =
+    vis.length + ' roads · ' + works.size + ' works · ' + km + ' km';
+
+  const sorted = vis.slice().sort((a, b) =>
+    b.summary.n_works - a.summary.n_works || b.length_m - a.length_m);
+
+  document.getElementById('list').innerHTML = sorted.length ? sorted.map(r => {
+    const s = r.summary;
+    const k = s.dlp_status === 'EXPIRED' ? 'exp' : s.dlp_status === 'ACTIVE' ? 'act' : 'unk';
+    return '<div class="item' + (sel === r.road_id ? ' on' : '') + '" data-r="' + esc(r.road_id) + '">'
+      + '<div class="nm">' + esc(r.name) + '</div>'
+      + '<div class="wd">' + esc(r.road_id) + ' · ' + esc(r.ward_name || '')
+      + ' · ' + r.length_m + ' m</div><div class="row">'
+      + (s.n_works > 1 ? '<span class="pill hist">' + s.n_works + ' WORKS</span>' : '')
+      + '<span class="pill ' + k + '">DLP ' + esc(s.dlp_status) + '</span>'
+      + '<span class="meta">' + (s.first_work_date
+          ? s.first_work_date.slice(0, 4)
+            + (s.last_work_date && s.last_work_date.slice(0, 4) !== s.first_work_date.slice(0, 4)
+               ? '–' + s.last_work_date.slice(0, 4) : '')
+          : '—') + '</span>'
+      + '</div></div>';
+  }).join('') : '<div class="empty">No roads match.</div>';
+
+  document.querySelectorAll('.item').forEach(el =>
+    el.onclick = () => select(el.dataset.r));
 }
 
-function select(job){
-  sel=job; render();
-  const w=WORKS.find(x=>x.job_number===job); if(!w) return;
-  const pts=[]; w.segments.forEach(s=>{pts.push([s.a[1],s.a[0]],[s.b[1],s.b[0]]);});
-  map.fitBounds(L.latLngBounds(pts),{padding:[70,70],maxZoom:17});
-  document.getElementById('dbody').innerHTML=card(w);
+// ---------------------------------------------------------------- card
+
+function select(id) {
+  sel = id; render();
+  const r = ROADS.find(x => x.road_id === id); if (!r) return;
+  const pts = r.geometry.flatMap(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]);
+  map.fitBounds(L.latLngBounds(pts), { padding: [80, 80], maxZoom: 17 });
+  document.getElementById('dbody').innerHTML = card(r);
   document.getElementById('detail').classList.add('open');
-  document.querySelector('.close').onclick=()=>{document.getElementById('detail').classList.remove('open');sel=null;render();};
-  document.querySelectorAll('.seg').forEach(el=>el.onclick=()=>{
-    const s=w.segments[+el.dataset.i];
-    map.fitBounds(L.latLngBounds([[s.a[1],s.a[0]],[s.b[1],s.b[0]]]),{padding:[110,110],maxZoom:18});
+  document.querySelector('.close').onclick = () => {
+    document.getElementById('detail').classList.remove('open'); sel = null; render();
+  };
+  document.querySelectorAll('.docs-toggle').forEach(b => b.onclick = () => {
+    const box = document.getElementById(b.dataset.for);
+    b.textContent = (box.classList.toggle('open') ? '▾ ' : '▸ ') + b.dataset.label;
+  });
+  document.querySelectorAll('.segjump').forEach(el => el.onclick = () => {
+    const g = r.geometry[+el.dataset.i];
+    map.fitBounds(L.latLngBounds([[g.a[1], g.a[0]], [g.b[1], g.b[0]]]),
+      { padding: [120, 120], maxZoom: 18 });
   });
 }
 
-function card(w){
-  const k=w.dlp_status==='EXPIRED'?'exp':w.dlp_status==='ACTIVE'?'act':'unk';
-  const pkg=TEN.job_to_package[w.job_number];
-  const ctx=TEN.ward_context[w.ward_name]||{by_year:{},top:[],n:0};
+function card(r) {
+  const s = r.summary;
+  const lines = narrate(r);
 
-  let h=`<div class="dhead"><button class="close">×</button>
-    <h2>${esc(w.job_number)}</h2>
-    <div class="s">${esc(w.ward_name||'')} · ward ${esc(w.ward_no||'?')} · ${esc(w.zone||'')}</div></div>`;
+  let h = '<div class="dhead"><button class="close">×</button>'
+    + '<h2>' + esc(r.name) + '</h2>'
+    + '<div class="s">' + esc(r.road_id) + ' · ' + esc(r.ward_name || '')
+    + ' · ward ' + esc(r.ward_no || '?') + ' · ' + esc(r.zone || '') + '</div>'
+    + '<div class="stats"><span><b>' + r.length_m + '</b> m</span>'
+    + '<span><b>' + s.n_works + '</b> work' + (s.n_works > 1 ? 's' : '') + '</span>'
+    + '<span><b>' + r.n_segments + '</b> segment' + (r.n_segments > 1 ? 's' : '') + '</span>'
+    + (s.first_work_date ? '<span><b>' + s.first_work_date.slice(0, 4) + '</b>–<b>'
+      + (s.last_work_date || '').slice(0, 4) + '</b></span>' : '')
+    + '</div></div>';
 
-  // money + DLP
-  h+=`<div class="sec">
-    <h3>Sanctioned</h3>
-    <div class="big">${w.sanctioned?rs(w.sanctioned):'Not stated'}</div>
-    <table class="kv" style="margin-top:9px">
-    <tr><td>Work order</td><td>${esc(w.work_order_no||'—')}</td></tr>
-    <tr><td>Order date</td><td>${esc(w.work_order_date||'—')}</td></tr>
-    <tr><td>Extension</td><td>${w.eot===''||w.eot==null?'—':esc(w.eot)+' days'}</td></tr>
-    <tr><td>Contractor</td><td>${esc(w.contractor||'—')}</td></tr>
-    </table></div>`;
+  if (lines) h += '<div class="narr">'
+    + lines.map(l => '<div>' + esc(l) + '</div>').join('') + '</div>';
 
-  h+=`<div class="sec"><h3>Defect liability</h3>
-    <div class="dlpbox ${k}"><b>${esc(w.dlp_status||'UNKNOWN')}</b>
-    ${w.dlp_from||w.dlp_to?`${esc(w.dlp_from||'?')} → ${esc(w.dlp_to||'?')}`:'No dates on the document'}
-    <div class="note">${k==='exp'?'The contractor is no longer liable for defects on this stretch. Repairs after this date are paid again by the city.':k==='act'?'The contractor is still liable. Defects should be fixed at their cost.':'The document did not state a defect liability period.'}</div>
-    </div></div>`;
+  // ---- the timeline: the point of the whole card
+  h += '<div class="sec"><h3>What happened here</h3><div class="tl">';
+  r.works.forEach((w, i) => {
+    const m = MONEY[w.job_number] || {};
+    const d = DOCS[w.job_number] || [];
+    const wk = w.dlp_status === 'EXPIRED' ? 'exp' : w.dlp_status === 'ACTIVE' ? 'act' : 'unk';
+    const real = d.filter(x => !x.looks_empty);
+    const boxId = ('d-' + r.road_id + '-' + i).replace(/[^\w-]/g, '');
+    h += '<div class="ev"><div class="dot ' + wk + '"></div>'
+      + '<div class="when">' + niceDate(w.work_order_date) + '</div>'
+      + '<div class="what">' + esc((w.work_types || []).join(' · ') || w.work_name || 'Work') + '</div>'
+      + '<div class="who">' + esc(w.contractor || 'contractor not stated') + '</div>'
+      + '<table class="kv">'
+      + '<tr><td>Sanctioned</td><td>' + (money(w.sanctioned) || '—') + '</td></tr>'
+      + '<tr><td>Paid</td><td>' + (m.gross_paid
+          ? money(m.gross_paid) + ' gross · ' + money(m.net_paid) + ' net'
+            + (m.n_bills ? ' <span class="tiny">over ' + m.n_bills + ' bill'
+              + (m.n_bills > 1 ? 's' : '') + '</span>' : '')
+          : 'no bill matched') + '</td></tr>'
+      + '<tr><td>Defect liability</td><td><span class="pill ' + wk + '">' + esc(w.dlp_status) + '</span> '
+      + (w.dlp_from || w.dlp_to ? niceDate(w.dlp_from) + ' → ' + niceDate(w.dlp_to) : 'not stated')
+      + '</td></tr>'
+      + '<tr><td>Work order</td><td>' + esc(w.work_order_no || '—') + '</td></tr>'
+      + '<tr><td>Job number</td><td>' + esc(w.job_number) + '</td></tr>'
+      + '</table>'
+      + '<div class="segs">' + w.segments_here.map(sg =>
+          '<div class="sg"><b>' + sg.len + ' m</b> ' + esc(sg.frm || '?') + ' → '
+          + esc(sg.to || '?') + (sg.work ? ' <i>' + esc(sg.work) + '</i>' : '') + '</div>').join('')
+      + '</div>';
+    if (d.length) {
+      h += '<button class="docs-toggle" data-for="' + boxId + '" data-label="'
+        + d.length + ' documents">▸ ' + d.length + ' documents</button>'
+        + '<div class="docbox" id="' + boxId + '">' + docList(real)
+        + (d.length - real.length ? '<div class="tiny pad">' + (d.length - real.length)
+          + ' more are blank or placeholder pages.</div>' : '') + '</div>';
+    }
+    h += '</div>';
+  });
+  h += '</div></div>';
 
-  // road identity
-  h+=`<div class="sec"><h3>Road identity</h3>
-    <table class="kv">
-    <tr><td>Street ID</td><td>${esc(w.street_id||'—')}</td></tr>
-    <tr><td>Segment ref</td><td>${esc(w.segment_no||'—')}</td></tr>
-    <tr><td>Total length</td><td>${w.total_length_m?esc(w.total_length_m)+' m (document)':'—'}</td></tr>
-    <tr><td>Mapped</td><td>${w.mapped_len} m across ${w.n_segments} segments</td></tr>
-    <tr><td>Read by</td><td>${esc(w.method||'—')}</td></tr>
-    <tr><td>Dataset</td><td>${esc(w.source||'—')}</td></tr>
-    </table></div>`;
+  // ---- money across the road
+  // Never show this total without the caveat beside it. A work can be a
+  // ward-wide package, so its whole sanction is not this road's spend.
+  h += '<div class="sec"><h3>Money on the works that touch this road</h3>'
+    + '<div class="big">' + (money(s.sanctioned_total_of_works) || 'Not stated') + '</div>'
+    + '<div class="warnnote">Not this road\u2019s spend. This is the full sanction '
+    + 'of every work that touches it, and a work can cover a whole ward.</div>'
+    + (s.contractors.length ? '<table class="kv" style="margin-top:8px"><tr><td>Contractors</td><td>'
+      + s.contractors.map(esc).join('<br>') + '</td></tr></table>' : '') + '</div>';
 
-  // segments
-  h+=`<div class="sec"><h3>Segments (${w.n_segments})</h3>`+
-    w.segments.map((s,i)=>`<div class="seg" data-i="${i}">
-      <div class="t">${s.n!=null?'Seg '+s.n+' · ':''}${s.len?s.len+' m':''}</div>
-      <div class="d">${esc(s.frm||'?')} → ${esc(s.to||'?')}</div>
-      ${s.work?`<div class="d">${esc(s.work)}</div>`:''}</div>`).join('')+
-    `<div class="note">Straight line between the start and end point BBMP recorded. A curved road draws as a chord.</div></div>`;
+  // ---- how we know this is a road
+  h += '<div class="sec"><h3>How this road was identified</h3><table class="kv">'
+    + '<tr><td>Road id</td><td>' + esc(r.road_id) + ' <span class="pill '
+    + (r.identity.confidence === 'high' ? 'act' : 'unk') + '">'
+    + esc(r.identity.confidence) + '</span></td></tr>'
+    + '<tr><td>Method</td><td>' + esc(methodWords(r.identity.method)) + '</td></tr>'
+    + '<tr><td>Name from</td><td>' + esc(nameWords(r.name_method)) + '</td></tr>'
+    + (r.identity.note ? '<tr><td>Note</td><td>' + esc(r.identity.note) + '</td></tr>' : '')
+    + '</table><div class="note">Every coordinate on this road was checked against the '
+    + 'length printed beside it on the same page. A model was never asked how confident '
+    + 'it was.</div></div>';
 
-  // TENDER CONTEXT
-  h+=`<div class="sec"><h3>Tender context</h3>`;
-  if(pkg && TEN.packages[pkg]){
-    h+=`<div style="margin-bottom:8px"><span class="tag hi">LINKED</span>
-      <b style="margin-left:6px">Package ${esc(pkg)}</b>
-      <div class="note" style="margin-top:4px">Matched because the work description and the tender description carry the same package code.</div></div>`;
-    h+=TEN.packages[pkg].map(t=>tenderRow(t)).join('');
-  }else{
-    h+=`<div class="note" style="margin-top:0">No package code in this work's description, so no tender is directly linked. The tenders below are everything published for <b>${esc(w.ward_name)}</b> — context, not a confirmed match.</div>`;
-  }
-
-  const yrs=Object.keys(ctx.by_year).sort();
-  if(yrs.length){
-    const mx=Math.max(...yrs.map(y=>ctx.by_year[y].total));
-    h+=`<div style="margin-top:14px"><h3>${esc(w.ward_name)} tenders by year</h3>`+
-      yrs.map(y=>{const v=ctx.by_year[y].total;
-        return `<div class="bar"><span class="y">${y}</span>
-        <span class="b" style="width:${Math.max(2,v/mx*150)}px"></span>
-        <span class="v">${cr(v)} · ${ctx.by_year[y].n}</span></div>`;}).join('')+
-      `<div class="note">${ctx.n} tenders over ₹10 lakh mentioning ${esc(w.ward_name)}, ${yrs[0]}–${yrs[yrs.length-1]}. Matched on the ward name appearing in the tender text — a candidate link, not a confirmed one.</div></div>`;
-  }
-
-  if(!pkg && ctx.top.length){
-    h+=`<div style="margin-top:14px"><h3>Largest tenders in this ward</h3>`+
-      ctx.top.slice(0,5).map(t=>tenderRow(t)).join('')+`</div>`;
-  }
-  h+=`</div>`;
-
-  h+=`<div class="sec"><h3>Source</h3>
-    <div class="note" style="margin-top:0">Every field on this card is read from the BBMP Road History Data Sheet for this job number. Coordinates were checked against the length printed on the same page — all 96 segments agreed.</div></div>`;
+  // ---- geometry
+  h += '<div class="sec"><h3>Segments on this road (' + r.n_segments + ')</h3>'
+    + r.geometry.map((g, i) => '<div class="segjump" data-i="' + i + '">seg '
+      + g.n + ' · ' + esc(g.job) + '</div>').join('')
+    + '<div class="note">A straight line between the start and end point BBMP recorded. '
+    + 'A curved road draws as a chord.</div></div>';
   return h;
 }
 
-function tenderRow(t){
-  return `<div class="tn"><div class="tt">${esc(t.title)}</div>
-    <div class="tm">${esc(t.tender_number)} · ${esc(t.status)} · ${esc(t.published)}
-    ${t.bidders!=null?' · '+t.bidders+' bidders':''}</div>
-    <div class="tm"><span class="amt">${t.value?cr(t.value):'value not stated'}</span> · ${esc(t.issuer)}</div></div>`;
+function docList(docs) {
+  const by = {};
+  docs.forEach(d => { (by[d.type] = by[d.type] || []).push(d); });
+  return Object.keys(by).sort().map(t => {
+    const why = (Object.values(LEGEND).find(x => x.type === t) || {}).what_it_is || '';
+    return '<div class="dgroup"><div class="dt">' + esc(t)
+      + (why ? ' <span class="tiny">' + esc(why) + '</span>' : '') + '</div>'
+      + by[t].map(d => '<a class="dl" href="' + esc(d.url) + '" target="_blank" rel="noopener">'
+        + esc(d.filename) + '</a>').join('') + '</div>';
+  }).join('');
 }
+
+const methodWords = m => ({
+  bbmp_street_id: 'BBMP street id, read twice on the sheet and agreed',
+  bbmp_street_id_unconfirmed: 'BBMP street id, read once only',
+  conflicting_street_ids: 'two works name this stretch differently',
+  geometry: 'position only — no sheet names this stretch'
+}[m] || m);
+
+const nameWords = m => ({
+  sheet_street_name: 'the Street Name printed on the sheet',
+  most_common_landmark: 'the landmark named most often along it',
+  sheet_landmark: 'the significant landmark on the sheet',
+  none: 'no name available'
+}[m] || m);

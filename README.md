@@ -1,8 +1,7 @@
-# Bengaluru Road Works
+# Bengaluru Road Histories
 
-A map of public road works across Bengaluru.
-Click any road segment to see what was spent on it, who built it, whether the
-contractor is still liable for defects, and what has been tendered for that ward.
+Pick a road. See every public work done on it — what was spent, by whom, when,
+and the documents behind it.
 
 **Live:** https://public-expenditure.vercel.app
 
@@ -12,60 +11,77 @@ Bengaluru publishes road-works data across several portals, but nothing links a
 tender, a payment, a contractor and a location into one view. A resident cannot
 ask "what happened on my road?" and get an answer.
 
-This prototype answers that for 62 works across nine zones.
+The answer is a **road**, not a work order. That is the whole design.
 
 ## What is on the map
 
 | | |
 |---|---|
-| Works | 62 |
-| Road segments | 258 |
-| Road length | 31.14 km |
-| Wards | 39 |
-| Zones | 9 |
+| Roads | 88 |
+| Works | 19 |
+| Segments | 103 |
+| **Roads carrying more than one work** | **7** |
+| Wards | 6, in Govindarajanagar |
 
-Two datasets are combined, and each work states which it came from:
+Scope is deliberately small. These 19 works were read one page at a time and
+checked field by field. Correct beats wide.
 
-- **Govindarajanagar set** — 19 works read one page at a time, the original
-  hand-checked sample.
-- **Citywide pilot** — 43 works from a stratified 100-document sample drawn
-  across all nine zones, extracted with `gemini-3.1-flash-lite`.
+## The road key
 
-Every field comes from the **BBMP Road History Data Sheet** for that job number —
-a PDF published by BBMP's Engineering Department. Nothing is estimated or inferred
-unless the interface says so.
+A BBMP Road History sheet prints the Street ID **twice**, and the two mean
+different things:
+
+| Where | What it holds |
+|---|---|
+| Page 1 header | **Every street in the ward** — up to 25. Ward context. |
+| Section 3, Contractor Details | **One** street. The road this work was on. |
+
+The road id is read from `Segment_No` (`103/S-W0316/S12667`) and cross-checked
+against section 3. They agreed 5 times out of 5 on the sheets with a text layer.
+The id is accepted only when both agree.
+
+**A work is not on one road.** All 19 works here touch several. So road
+membership sits on the **segment**, never on the work. Where no sheet names a
+stretch, the road id reads `GEO-nnnn` and the card says the road was found by
+position alone. A street id is never borrowed.
 
 ## How the data was made
 
-1. Road History PDF links were read from the `source_document_urls` column of a
-   BBMP bills export.
-2. Placeholder uploads (`Not Applicable.pdf`, `BLANK.pdf`, …) were filtered out —
-   32% of them.
-3. The remaining PDFs were downloaded and screened for HTTP 404 pages saved under
-   a `.pdf` name, and for zero-page files.
-4. Pages were rendered at 150–200 dpi and read. Most have no text layer; the few
-   that do include scanner-generated layers with mangled labels, so every document
-   was read visually.
-5. **Validation:** each segment carries both a printed length and a start/end
-   coordinate pair. The distance between the transcribed coordinates is compared
-   against the printed length, and every point is checked against Bengaluru's
-   bounding box. **Only segments passing both gates appear on this map.**
-   No segment is trusted because a model said so.
+1. Road History PDF links read from `source_document_urls` in a BBMP bills export.
+2. PDFs downloaded, then screened for HTTP 404 pages saved under a `.pdf` name,
+   zero-page files, and placeholder uploads — including Kannada ones
+   (`kali.pdf` is ಖಾಲಿ, "empty").
+3. Pages rendered at 175 dpi and read visually. Most have no text layer.
+   **One PDF can hold several complete sheets**; each is read separately.
+4. Segments grouped into roads by their axis — sideways offset, gap along the
+   road, and bearing. Distance between midpoints alone was not enough: it merges
+   overlapping stretches but never two laid end to end.
+5. **Validation:** every segment carries a printed length and a coordinate pair.
+   The distance between the coordinates is checked against the printed length,
+   and every point against Bengaluru's bounding box. All 103 passed.
+   No model was ever asked how confident it was.
 
 ## Honest limits
 
-- **Straight lines.** BBMP records a start and an end point per segment, not a
-  path. A curved road draws as a chord.
-- **Gaps in segment numbers** are real — BBMP files only the segments worked on.
-- **Coverage is thin and uneven.** A stratified pilot of 100 documents found
-  that files clearly named "Road History" yield coordinates 86% of the time,
-  while files with unclear names yield almost none. A ward with nothing on the
-  map means "no usable document", not "no spending".
-- **Tender links are two different strengths.** A `Package-GRN-N` code shared by
-  the work and the tender description is a direct match and is labelled `LINKED`.
-  Everything else is ward-name context and is labelled as a candidate, not a fact.
+- **Straight lines.** BBMP records a start and an end point, not a path. A
+  curved road draws as a chord.
+- **Geometry gives a stretch, not a whole road.** BBMP records short
+  disconnected pieces. 44 of the 88 roads hold a single segment.
+- **Some road ids rest on a thin margin.** A sheet's street id goes to whichever
+  stretch holds most of its length. On `W0354` that margin is 6 metres.
+- **No tender links yet.** `WORK_INDENT<n>` is printed inside the Schedule B and
+  the tender notification, but those are not read yet.
+- **Gaps in segment numbers are real.** BBMP files only the segments worked on.
 - Ward numbers change between BBMP ward schemes. The number shown is the one
   printed on the source document.
+
+## Not published
+
+Contractor PAN cards, GST certificates and trade licences — 16,583 files across
+the corpus, upload slots `WO-11`, `WO-12`, `WO-13`. A PAN card carries a
+photograph and a date of birth. BBMP published them; that is not a reason for
+this project to. Contractor name and BBMP registration number are kept, because
+the Road History sheet prints them.
 
 ## Running locally
 
@@ -80,11 +96,21 @@ Then open http://localhost:4173
 ## Files
 
 ```
-index.html          layout, header, search
-app.js              map, filters, search, detail card
-style.css           theme
-data/works.json     19 works with their segments
-data/tenders.json   tender context, by package and by ward
+index.html             layout, header, search
+app.js                 map, filters, search, road card
+style.css              theme
+data/roads.json        88 roads, their segments and their works
+data/documents.json    1,026 documents by type, and the money
+data/retired/          the old 62-work build — served to nobody
+```
+
+## Rebuilding
+
+```bash
+python3 ../pilot/extract_testset.py    # read the PDFs   (needs an API key)
+python3 build_roads.py                 # works  -> roads
+python3 build_documents.py             # documents and money
+python3 export_before_after.py         # the before/after workbook
 ```
 
 ## Data sources

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bengaluru Road Works</title>
-<meta name="description" content="Public road works across Bengaluru: spending, contractor, defect liability and tender history for each mapped road segment, read from BBMP Road History documents.">
+<title>Bengaluru Road Histories</title>
+<meta name="description" content="Pick a road in Bengaluru and see every public work done on it: what was spent, by whom, when, and the documents behind it. Read from BBMP Road History sheets.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <div>
-    <h1>Bengaluru Road Works</h1>
-    <div class="sub">62 works · 258 segments · 31 km · 39 wards · read from BBMP Road History documents</div>
+    <h1>Bengaluru Road Histories</h1>
+    <div class="sub" id="sub">loading…</div>
   </div>
   <div class="searchwrap">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fb2cd" stroke-width="2.4">
       <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" placeholder="Search road, ward, contractor, job number, street ID…" autocomplete="off">
+    <input id="q" placeholder="Search a road, landmark, ward, contractor or job number…" autocomplete="off">
   </div>
 </header>
 
