@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Design system — Bengaluru Road Histories</title>
+<title>Design system — Road Histories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="design-tokens.css">
 <style>
 *{box-sizing:border-box}
@@ -11,7 +13,8 @@ body{margin:0;background:var(--paper)}
 .wrap{max-width:900px;margin:0 auto;padding:var(--s7) var(--s5) 96px}
 header{border-bottom:2px solid var(--ink);padding-bottom:var(--s4);
   margin-bottom:var(--s6)}
-h1{font-size:34px;letter-spacing:-.02em}
+h1{font-family:var(--font-display);font-weight:400;font-size:44px;
+  line-height:1.05}
 h2{font-size:var(--t-lead);margin:var(--s7) 0 var(--s3);
   border-bottom:var(--border-ink);padding-bottom:var(--s2)}
 h3{font-size:var(--t-body);margin:var(--s5) 0 var(--s2)}
@@ -20,23 +23,36 @@ p{margin:0 0 var(--s3);max-width:64ch}
 ul{margin:0 0 var(--s3);padding-left:1.1em;max-width:64ch}
 li{margin-bottom:var(--s1)}
 code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;
-  background:var(--paper-2);padding:1px 4px}
+  background:var(--paper-2);padding:1px 4px;border-radius:3px}
 table{width:100%;border-collapse:collapse;margin-bottom:var(--s4)}
 th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);
   font-size:var(--t-small);vertical-align:top}
 th{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
   color:var(--gray);border-bottom:var(--border-ink)}
 .chip{display:inline-block;width:26px;height:14px;border:1px solid var(--ink);
-  vertical-align:-2px;margin-right:var(--s2)}
-.demo{border:var(--border-ink);padding:var(--s4);margin-bottom:var(--s4);
-  background:var(--paper)}
-.scale div{border-bottom:1px solid var(--rule);padding:var(--s2) 0;
+  vertical-align:-2px;margin-right:var(--s2);border-radius:2px}
+.demo{border:var(--border-ink);border-radius:var(--r-pane);padding:var(--s4);
+  margin-bottom:var(--s4);background:var(--paper)}
+.scale div{border-bottom:1px solid var(--rule);padding:var(--s3) 0;
   display:flex;align-items:baseline;gap:var(--s4)}
-.scale span{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
-  color:var(--gray);width:120px;flex:0 0 auto}
-.bad{color:var(--error)}
-.strip{display:flex;height:34px;border:1px solid var(--ink)}
+.scale div:last-child{border-bottom:0}
+.scale span.k{font-size:var(--t-micro);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--gray);width:130px;flex:0 0 auto;
+  font-weight:600}
+.strip{display:flex;height:36px;border:1px solid var(--ink);
+  border-radius:var(--r-control);overflow:hidden}
 .strip i{flex:1}
+.radii{display:flex;gap:var(--s4);align-items:flex-end}
+.radii div{background:var(--paper-2);border:var(--border-ink);width:96px;
+  height:72px;display:flex;align-items:flex-end;justify-content:center;
+  font-size:var(--t-micro);font-weight:600;color:var(--gray);padding-bottom:6px}
+.bad{color:var(--error)}
+.layout{display:grid;grid-template-columns:150px 1fr;gap:2px;
+  border:var(--border-ink);border-radius:var(--r-pane);overflow:hidden;
+  height:190px;background:var(--rule)}
+.layout .p{background:var(--paper-2);padding:var(--s3);font-size:var(--t-caption)}
+.layout .m{background:var(--paper-3);padding:var(--s3);font-size:var(--t-caption);
+  color:var(--gray)}
 </style>
 </head>
 <body>
@@ -44,103 +60,129 @@ th{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
 
 <header>
   <h1>Design system</h1>
-  <p class="sub">Bengaluru Road Histories. <code>design-tokens.css</code> is the
-  source of truth. This page documents it; the app consumes it. A colour or a
-  size written literally in <code>style.css</code> is a mistake.</p>
+  <p class="sub">Road Histories. <code>design-tokens.css</code> is the source of
+  truth. This page documents it; the app consumes it. A colour or a size
+  written literally in <code>style.css</code> is a mistake.</p>
 </header>
 
 <h2>The reference object</h2>
-<p>A city engineering plan that someone has marked by hand. Warm survey paper.
-Black technical ink. Two vivid field-marking colours, of the kind sprayed on a
-road before it is dug.</p>
+<p>A printed municipal atlas. Warm cream paper, navy ink, and two muted field
+colours of the kind used on an engineering plan.</p>
 <p>Three consequences follow, and they are not negotiable:</p>
 <ul>
   <li><b>Flat colour only.</b> No gradient, no glass, no glow, no decorative
-  shadow. A shadow implies a floating object; this is paper.</li>
-  <li><b>Surfaces are paper, separated by rules.</b> Nothing is rounded and
-  nothing nests softly inside something else. A boxed row inside a boxed card
-  is two containers doing one job.</li>
-  <li><b>One type family.</b> Hierarchy comes from scale and weight, never from
-  a second face.</li>
+  shadow. Separation is a rule or an edge, never a shadow.</li>
+  <li><b>Colour is scarce.</b> Two accents, each meaning exactly one thing, so
+  that when one appears it can only be read one way.</li>
+  <li><b>Two type families, one job each.</b> Instrument Serif names things.
+  Work Sans does the work. Hierarchy comes from scale and weight.</li>
+</ul>
+
+<h2>Layout</h2>
+<p>The map is the page. <b>One</b> panel floats on it. It is either finding a
+road or reading one — never both, and there is no second surface.</p>
+
+<div class="demo">
+  <div class="layout">
+    <div class="p"><b>The panel</b><br>left on a desktop,<br>a bottom sheet on
+      a phone<br><br>head · finder · results · record</div>
+    <div class="m">full-bleed map</div>
+  </div>
+</div>
+
+<ul>
+  <li><b>The head</b> swaps with the mode: masthead and <i>Use my location</i>
+  while browsing, <i>Back to map</i> while reading.</li>
+  <li><b>Results</b> are shown only because something was asked for — a search,
+  a filter, or a location. The full list is never shown by default.</li>
+  <li><b>The record</b> replaces the results. It does not stack over another
+  summary.</li>
+  <li><b>Back to map</b> restores map position, search text and filters, which
+  is why the head swaps rather than the panel being torn down.</li>
+  <li>On a phone the panel is a bottom sheet with three heights: a peek, a
+  readable share of the screen, and nearly full.</li>
 </ul>
 
 <h2>Colour</h2>
-<p>Colour is scarce on purpose. The basemap is desaturated so that the only
-saturated colour anywhere on the page is a field marking, and each marking
-means exactly one thing.</p>
+<p>The basemap is desaturated so that the only saturated colour anywhere is a
+field colour. An atlas basemap draws its arterials in terracotta; ours must
+not, because terracotta here means one thing only.</p>
 
 <div class="strip">
   <i style="background:var(--paper)"></i><i style="background:var(--paper-2)"></i>
   <i style="background:var(--rule)"></i><i style="background:var(--gray)"></i>
   <i style="background:var(--ink)"></i><i style="background:var(--road)"></i>
-  <i style="background:var(--repeat)"></i><i style="background:var(--select)"></i>
-  <i style="background:var(--liable)"></i><i style="background:var(--error)"></i>
+  <i style="background:var(--repeat)"></i><i style="background:var(--liable)"></i>
+  <i style="background:var(--select-wash)"></i><i style="background:var(--error)"></i>
 </div>
 
 <table>
 <tr><th>Token</th><th>Value</th><th>The one thing it means</th></tr>
-<tr><td><span class="chip" style="background:var(--paper)"></span><code>--paper</code></td><td>#F2ECDD</td><td>The survey sheet. Every surface.</td></tr>
-<tr><td><span class="chip" style="background:var(--paper-2)"></span><code>--paper-2</code></td><td>#EAE2CE</td><td>An inset: a field, a hover, a filled cell.</td></tr>
-<tr><td><span class="chip" style="background:var(--rule)"></span><code>--rule</code></td><td>#CBC6B8</td><td>The ruled line on a form.</td></tr>
-<tr><td><span class="chip" style="background:var(--gray)"></span><code>--gray</code></td><td>#7A817C</td><td>Concrete. Secondary text, units, captions.</td></tr>
-<tr><td><span class="chip" style="background:var(--ink)"></span><code>--ink</code></td><td>#171815</td><td>Carbon ink. Text, borders, dark fills.</td></tr>
-<tr><td><span class="chip" style="background:var(--road)"></span><code>--road</code></td><td>#606864</td><td>A road with a recorded public work.</td></tr>
-<tr><td><span class="chip" style="background:var(--repeat)"></span><code>--repeat</code></td><td>#2447D8</td><td>Worked on more than once.</td></tr>
-<tr><td><span class="chip" style="background:var(--select)"></span><code>--select</code></td><td>#FF4F2E</td><td>The road you chose. Drawn over <code>--select-wash</code>.</td></tr>
-<tr><td><span class="chip" style="background:var(--liable)"></span><code>--liable</code></td><td>#C6F135</td><td>A contractor is still liable for defects. Nothing else.</td></tr>
-<tr><td><span class="chip" style="background:var(--error)"></span><code>--error</code></td><td>#C72E35</td><td>A true error. Not a warning, not a caveat.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper)"></span><code>--paper</code></td><td>#F7F6F0</td><td>The sheet. Every surface.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper-2)"></span><code>--paper-2</code></td><td>#EAE9E3</td><td>An inset: a field, a hover, a quiet card.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper-3)"></span><code>--paper-3</code></td><td>#E1E0D8</td><td>Pressed, or a second inset.</td></tr>
+<tr><td><span class="chip" style="background:var(--rule)"></span><code>--rule</code></td><td>#DEDCD6</td><td>The ruled line on a form.</td></tr>
+<tr><td><span class="chip" style="background:var(--rule-2)"></span><code>--rule-2</code></td><td>#C7C6BF</td><td>A stronger divider.</td></tr>
+<tr><td><span class="chip" style="background:var(--gray)"></span><code>--gray</code></td><td>#596265</td><td>Secondary text, units, captions.</td></tr>
+<tr><td><span class="chip" style="background:var(--ink)"></span><code>--ink</code></td><td>#101920</td><td>Text, borders, dark fills, and the selected road.</td></tr>
+<tr><td><span class="chip" style="background:var(--road)"></span><code>--road</code></td><td>#6E7A7D</td><td>A road with one recorded work.</td></tr>
+<tr><td><span class="chip" style="background:var(--repeat)"></span><code>--repeat</code></td><td>#B25839</td><td>Worked on more than once. The story.</td></tr>
+<tr><td><span class="chip" style="background:var(--liable)"></span><code>--liable</code></td><td>#316A84</td><td>A contractor is still liable for defects. Nothing else.</td></tr>
+<tr><td><span class="chip" style="background:var(--select-wash)"></span><code>--select-wash</code></td><td>#DCD6C6</td><td>The pale casing outside the selected road.</td></tr>
+<tr><td><span class="chip" style="background:var(--error)"></span><code>--error</code></td><td>#9B2226</td><td>A true error. Text only, never a line.</td></tr>
 </table>
 
 <h3>Rules for using colour</h3>
 <ul>
-  <li>Acid green appears only where a contractor can still be made to repair a
+  <li><b>Teal appears only</b> where a contractor can still be made to repair a
   stretch at their own cost. If nothing is under liability, the page shows no
-  green at all, and that absence is the finding.</li>
-  <li>Vermilion is selection. It is never a warning and never an error.</li>
-  <li>Red <code>--error</code> marks a fact that failed a check — a length that
-  does not agree with its coordinates, a payment above its contract.</li>
-  <li>The basemap is filtered to paper:
-  <code>grayscale(1) brightness(1.07) contrast(.8) sepia(.62) saturate(.85)</code>.</li>
+  teal at all, and that absence is the finding.</li>
+  <li><b>Selection is not a hue.</b> It is an interaction state, not a fact
+  about the road, so it takes ink and weight over a pale casing. A selected
+  road that is still under liability keeps its teal casing — that fact
+  outranks the fact that you tapped it.</li>
+  <li><b>Terracotta is 4.4:1 on paper.</b> Good for lines, rules, chips and
+  headings. Never small body text; that stays ink or gray.</li>
+  <li><code>--error</code> is close to <code>--repeat</code> in hue, so it is
+  confined to text. The two never appear as two strokes side by side.</li>
+  <li>Basemap filter:
+  <code>grayscale(1) brightness(1.06) contrast(.82) sepia(.22) saturate(.9)</code>.</li>
 </ul>
 
 <h2>Type</h2>
-<p>IBM Plex Sans, one family, everywhere. It was drawn for technical
-documentation and it has real tabular figures, which a register of money
-needs. Any figure that will be read against another figure gets
+<p><b>Instrument Serif</b> names things: the masthead and a road. It ships one
+weight, so <code>font-weight</code> is never set on it — size and the face
+carry the emphasis.</p>
+<p><b>Work Sans</b> does everything else. It has real tabular figures, which a
+register of money needs: any figure read against another figure gets
 <code>font-variant-numeric:tabular-nums</code>.</p>
 
 <div class="demo scale">
-  <div><span>display 28</span><b style="font-size:var(--t-display);letter-spacing:-.015em">Shubha Enclave 2 gate road</b></div>
-  <div><span>lead 19/600</span><b style="font-size:var(--t-lead)">2 public works, 21 months apart.</b></div>
-  <div><span>title 17/600</span><b style="font-size:var(--t-title)">Asphalting</b></div>
-  <div><span>body 15</span><span style="font-size:var(--t-body);width:auto;text-transform:none;letter-spacing:0;color:var(--ink)">The contractor stopped being answerable on 21 May 2024.</span></div>
-  <div><span>small 13.5</span><span style="font-size:var(--t-small);width:auto;text-transform:none;letter-spacing:0;color:var(--gray)">Bellanduru · Ward 150 · 517 m</span></div>
-  <div><span>micro 11 caps</span><span class="label">Everything done here, oldest first</span></div>
+  <div><span class="k">display 32 · serif</span><span style="font-family:var(--font-display);font-size:var(--t-display)">Chowdeshwari Temple Road</span></div>
+  <div><span class="k">lead 19/600</span><b style="font-size:var(--t-lead)">2 public works, 21 months apart.</b></div>
+  <div><span class="k">title 17/600</span><b style="font-size:var(--t-title)">Asphalting</b></div>
+  <div><span class="k">body 15</span><span style="font-size:var(--t-body)">The contractor stopped being answerable on 21 May 2024.</span></div>
+  <div><span class="k">small 13.5</span><span style="font-size:var(--t-small);color:var(--gray)">Bellanduru · Ward 150 · 517 m</span></div>
+  <div><span class="k">micro 11 caps</span><span class="label">Everything done here, oldest first</span></div>
+  <div><span class="k">tabular figures</span><span class="tnum" style="font-size:var(--t-title);font-weight:600">₹1,11,111 &nbsp; ₹99,999 &nbsp; ₹10,000</span></div>
 </div>
-<p class="sub">A label is small, spaced and in caps — class <code>.label</code>.
-It is never bold body text pretending to be a heading.</p>
 
 <h2>Space and shape</h2>
 <p>A 4px base: <code>--s1</code> 4, <code>--s2</code> 8, <code>--s3</code> 12,
 <code>--s4</code> 16, <code>--s5</code> 24, <code>--s6</code> 32,
 <code>--s7</code> 48.</p>
-<p>No radius anywhere. Separation is <code>--border</code> (a rule) or
-<code>--border-ink</code> (a carbon edge, used where one surface sits on
-another). Focus is a 2px vermilion outline.</p>
+<p>Three radii, each with a job. A single radius everywhere is what makes an
+interface look like a kit.</p>
 
-<h2>Layout</h2>
-<p>The map is the page. Everything else floats on it and can be put away.</p>
-<ul>
-  <li><b>The bar</b> — top left on a desktop, full width on a phone. Product
-  name, search, location, filters. It never lists roads by itself.</li>
-  <li><b>Results</b> — shown only because something was asked for: a search, a
-  filter, or a location. They live inside the bar.</li>
-  <li><b>The sheet</b> — one road. A side sheet on the right on a desktop, a
-  bottom sheet on a phone. It replaces the results; it never stacks over
-  another summary.</li>
-  <li><b>Back to map</b> restores the map position, the search text and the
-  filters exactly as they were.</li>
-</ul>
+<div class="demo radii">
+  <div style="border-radius:var(--r-pane)">--r-pane 14</div>
+  <div style="border-radius:var(--r-card)">--r-card 10</div>
+  <div style="border-radius:var(--r-control)">--r-control 8</div>
+  <div style="border-radius:0">swatches 0</div>
+</div>
+<p class="sub">A swatch is a sample of a line, so it stays square. Rounding it
+would make it an object. Focus is a 2px terracotta outline — it cannot be ink,
+because ink is already the border colour of every panel.</p>
 
 <h2>Components</h2>
 
@@ -151,13 +193,13 @@ belong to an event, not to the road.</p>
 
 <h3>Liability</h3>
 <p>The one fact that says whether anyone can still be made to repair a stretch.
-Live: a carbon rule on acid green, with the share of the period elapsed.
-Expired: a plain ruled box and a sentence saying repairs are now paid for
-again by the city.</p>
+Live: a teal-washed card with a teal rule and the share of the period elapsed.
+Ended: a plain ruled card and a sentence saying repairs are now paid for again
+by the city.</p>
 
 <h3>Disclosure</h3>
 <p>A caps label, a count, and a chevron. Closed by default. Its border-top is a
-rule inside an event, and a carbon edge at the foot of the sheet.</p>
+rule inside an event, and a carbon edge at the foot of the record.</p>
 
 <h2>Voice</h2>
 <ul>
@@ -167,19 +209,22 @@ rule inside an event, and a carbon edge at the foot of the sheet.</p>
   tender existed.</li>
   <li>Every derived claim carries a method and a confidence. A model is never
   asked how confident it was.</li>
-  <li>An empty result is a finding. <i>No road here still has a contractor
-  answerable for defects</i> is an answer, not a dead end.</li>
+  <li>An empty result is a finding. A search for a road nobody has read says so
+  by name, and says whether that part of the city has been read at all.</li>
+  <li>Never a ward number without its scheme — Bengaluru has run three. Name
+  the locality instead.</li>
   <li>Do not claim a person is on a road unless the fix is accurate enough to
   support it.</li>
 </ul>
 
 <h2 class="bad">What to avoid</h2>
 <ul>
-  <li>Rounded cards, drop shadows, gradients, blurred glass.</li>
-  <li>A second type family, or an icon font standing in for a word.</li>
-  <li>Acid green used for anything but active liability.</li>
+  <li>Drop shadows, gradients, blurred glass.</li>
+  <li>A second surface. There is one panel.</li>
+  <li>A third type family, or an icon standing in for a word.</li>
+  <li>Teal used for anything but active liability.</li>
   <li>Showing the same fact in two places at once.</li>
-  <li>Listing all 323 roads before anyone asked.</li>
+  <li>Listing all 547 roads before anyone asked.</li>
 </ul>
 
 </div>

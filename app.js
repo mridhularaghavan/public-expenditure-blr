@@ -1,21 +1,24 @@
 // Bengaluru Road Histories — a map-first civic record.
 //
-// The map is the page. You find a road three ways: tap its line, search for
-// it, or ask the page where you are. You then read one sheet about it. The
-// sheet replaces the results; it never stacks on top of another summary.
+// The map is the page. ONE panel floats on it: left on a desktop, a bottom
+// sheet on a phone. It is either finding a road or reading one, never both,
+// and there is no second surface anywhere.
 //
-// Inside a road: one sentence, then a timeline, oldest first. The evidence
-// for an event - payments, segments, documents - lives inside that event and
-// stays closed until asked for. How the road was identified sits at the foot,
-// because it is a question about the record, not about the road.
-//
-// Scope: the pilot set of BBMP road history sheets.
+// You find a road three ways: tap its line, search for it, or ask the page
+// where you are. Inside a road: one sentence, then a timeline, oldest first.
+// The evidence for an event - payments, segments, documents - lives inside
+// that event and stays closed until asked for. How the road was identified
+// sits at the foot, because it is a question about the record, not the road.
 
 let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {}, CONTRACTS = {}, META = {};
+let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
 let map, groups = {}, lines = {}, casings = {}, home;
 let sel = null, savedView = null;
 let query = '', onlyRepeat = false, onlyLiable = false, showAll = false;
 let here = null, located = false, nearby = [], hereMark = null, hereRing = null;
+// True once the reader has taken charge of the map. The opening auto-frame
+// must never fire after that.
+let framed = false;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s)
@@ -42,20 +45,20 @@ const yr = d => d ? String(d).slice(0, 4) : '';
 const monthYear = d => d
   ? FULLMON[+String(d).slice(5, 7) - 1] + ' ' + yr(d) : '';
 
-const months = (a, b) =>
+const monthsBetween = (a, b) =>
   Math.round((new Date(b) - new Date(a)) / (1000 * 60 * 60 * 24 * 30.44));
 
 // Two readings of the same gap. The lead sentence compares the whole set;
 // the timeline marks the step from one entry to the next.
 function spanWords(a, b) {
-  const m = months(a, b);
+  const m = monthsBetween(a, b);
   if (m < 1) return 'within a month of each other';
   if (m === 1) return 'a month apart';
   if (m < 24) return m + ' months apart';
   return (m / 12).toFixed(1) + ' years apart';
 }
 function gapWords(a, b) {
-  const m = months(a, b);
+  const m = monthsBetween(a, b);
   if (m < 1) return 'within the month';
   if (m === 1) return 'a month later';
   if (m < 24) return m + ' months later';
@@ -65,11 +68,11 @@ function gapWords(a, b) {
 const dist = m => m < 950 ? Math.round(m / 5) * 5 + ' m'
   : (m / 1000).toFixed(1) + ' km';
 
-// Field-marking colours, read from the stylesheet so the map can never
-// drift from the tokens.
+// Field colours, read from the stylesheet so the map can never drift from
+// the tokens.
 const tok = n => getComputedStyle(document.documentElement)
   .getPropertyValue(n).trim();
-let C_ROAD, C_REPEAT, C_SELECT, C_WASH, C_LIABLE, C_GRAY;
+let C_ROAD, C_REPEAT, C_LIABLE, C_SELECT, C_WASH, C_QUIET;
 
 Promise.all([
   fetch('data/roads.json').then(r => r.json()),
@@ -83,17 +86,59 @@ Promise.all([
   $('hint').innerHTML = '<b>Could not load the record.</b> ' + esc(e.message);
 });
 
+// ---------------------------------------------------------------- coverage
+
+// What has actually been read, counted honestly. The build's own scope line
+// double-counts: ward 150 is spelled three ways in the sheets, and two zones
+// appear in both cases. A number quoted in a sentence has to be right.
+const normal = s => String(s == null ? '' : s).toLowerCase()
+  .replace(/[^a-z0-9]+/g, ' ').trim();
+
+function measureCoverage() {
+  const jobs = new Set(), wards = new Set(), zones = new Set(), names = [];
+  ROADS.forEach(r => {
+    r.works.forEach(w => jobs.add(w.job_number));
+    if (r.ward_no != null) wards.add(String(r.ward_no));
+    if (r.zone) zones.add(normal(r.zone));
+    if (r.ward_name) names.push(r.ward_name);
+  });
+  COVER = { works: jobs.size, wards: wards.size, zones: zones.size,
+            wardNames: names };
+}
+
+// Is this locality one of the wards that has been read? Spellings vary
+// between sheets - Bellandur, Bellanduru, Bollanduru are the same ward - so
+// the test is containment either way, not equality.
+function coveredWard(locality) {
+  const q = normal(locality);
+  if (!q) return null;
+  const hit = COVER.wardNames.find(n => {
+    const w = normal(n);
+    return w && (w.includes(q) || q.includes(w));
+  });
+  if (!hit) return null;
+  const works = new Set();
+  ROADS.forEach(r => {
+    const w = normal(r.ward_name);
+    if (w && (w.includes(q) || q.includes(w)))
+      r.works.forEach(x => works.add(x.job_number));
+  });
+  return { name: hit, works: works.size };
+}
+
 // ---------------------------------------------------------------- setup
 
 function init() {
-  C_ROAD = tok('--road'); C_REPEAT = tok('--repeat'); C_SELECT = tok('--select');
-  C_WASH = tok('--select-wash'); C_LIABLE = tok('--liable'); C_GRAY = tok('--gray-2');
+  C_ROAD = tok('--road'); C_REPEAT = tok('--repeat'); C_LIABLE = tok('--liable');
+  C_SELECT = tok('--select'); C_WASH = tok('--select-wash');
+  C_QUIET = tok('--gray-2');
+  measureCoverage();
 
   map = L.map('map', { zoomControl: true, attributionControl: true,
     zoomSnap: .5, preferCanvas: true });
   map.attributionControl.setPrefix('');
-  // The stylesheet desaturates and warms these tiles to survey paper, so
-  // the basemap never competes with a field marking.
+  // The stylesheet desaturates and warms these tiles to survey paper, so the
+  // basemap never competes with a field colour.
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -103,16 +148,16 @@ function init() {
   ROADS.forEach(r => {
     const g = L.layerGroup().addTo(map);
     const pts = r.geometry.map(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]);
-    // Two lines per segment. The outer casing carries the state that is
-    // about the contract - still liable, or chosen - and the inner line
-    // carries the state that is about the road itself. Every casing of a
-    // road is drawn before any of its lines, or a later segment's casing
-    // would paint over an earlier segment's line where they meet.
+    // Two lines per segment. The outer casing carries the state that is about
+    // the contract - still liable, or chosen - and the inner line carries the
+    // state that is about the road itself. Every casing of a road is drawn
+    // before any of its lines, or a later segment's casing would paint over
+    // an earlier segment's line where they meet.
     casings[r.road_id] = pts.map(p =>
       L.polyline(p, { interactive: false, lineCap: 'butt' }).addTo(g));
     lines[r.road_id] = pts.map(p =>
       L.polyline(p, { lineCap: 'butt' })
-        .bindTooltip('<b>' + esc(r.name) + '</b> \u00b7 ' + r.summary.n_works
+        .bindTooltip('<b>' + esc(r.name) + '</b> · ' + r.summary.n_works
           + (r.summary.n_works > 1 ? ' works' : ' work'), { sticky: true })
         .on('click', () => openRoad(r.road_id))
         .addTo(g));
@@ -121,8 +166,21 @@ function init() {
   });
 
   home = L.latLngBounds(all);
-  const fit = () => { map.invalidateSize(false); map.fitBounds(home, pad()); };
-  fit(); requestAnimationFrame(fit);
+  // Frame the whole record on first paint. Leaflet measures itself before the
+  // panel has finished laying out, so this has to run more than once - but a
+  // requestAnimationFrame callback in a hidden or throttled tab can fire
+  // minutes later, long after the reader has opened a road, and snap the map
+  // back to the whole city. So framing stops the moment the reader takes over.
+  const frame = () => {
+    map.invalidateSize(false);
+    if (framed || sel) return;
+    map.fitBounds(home, pad());
+  };
+  frame();
+  requestAnimationFrame(frame);
+  setTimeout(frame, 400);
+  setTimeout(() => { framed = true; }, 1500);
+  map.on('dragstart', () => { framed = true; });
   window.addEventListener('resize', () => map.invalidateSize(false));
   paint();
 
@@ -131,18 +189,37 @@ function init() {
   $('fLiable').onclick = e => toggle(e.currentTarget, 'liable');
   $('fAll').onclick = e => toggle(e.currentTarget, 'all');
   $('locate').onclick = locate;
-  $('grab').onclick = () => $('sheet').classList.toggle('tall');
+  $('back').onclick = backToMap;
+  $('grab').onclick = () => $('panel').classList.toggle('tall');
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && sel) backToMap();
   });
+  keyboardLift();
 
   apply();
 }
 
-// Leave room for whichever panel is open, so a fitted road is never hidden
-// under one. Both sides are shrunk together if they would not leave the map
-// at least 80px to draw in: Leaflet silently declines to fit bounds whose
-// padding exceeds the map's own size, and the view then does not move at all.
+// On a phone the panel is anchored to the bottom, which is exactly where the
+// on-screen keyboard appears. Lift the panel by however much the keyboard
+// covers, so the field you are typing into stays visible.
+function keyboardLift() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const panel = $('panel');
+  const move = () => {
+    if (window.innerWidth > 880) { panel.style.transform = ''; return; }
+    const covered = window.innerHeight - (vv.height + vv.offsetTop);
+    panel.style.transform = covered > 80
+      ? 'translateY(-' + Math.round(covered) + 'px)' : '';
+  };
+  vv.addEventListener('resize', move);
+  vv.addEventListener('scroll', move);
+}
+
+// Leave room for the panel, so a fitted road is never hidden under it. Both
+// sides are shrunk together if they would not leave the map at least 80px to
+// draw in: Leaflet silently declines to fit bounds whose padding exceeds the
+// map's own size, and the view then does not move at all.
 function pad() {
   const sz = map.getSize();
   const share = (a, b, total) => {
@@ -150,16 +227,32 @@ function pad() {
     const k = Math.max(0, total - 80) / (a + b);
     return [Math.max(8, Math.round(a * k)), Math.max(8, Math.round(b * k))];
   };
+  const panel = $('panel');
   // Decide by the map's own width, not the window's: during a resize the two
   // disagree, and that is exactly when this goes wrong.
   if (sz.x <= 880) {
-    const v = share(($('bar').offsetHeight || 150) + 12,
-      sel ? ($('sheet').offsetHeight || sz.y * .64) + 12 : 16, sz.y);
+    const v = share(16, (panel.offsetHeight || sz.y * .5) + 12, sz.y);
     return { paddingTopLeft: [16, v[0]], paddingBottomRight: [16, v[1]] };
   }
-  const h = share(($('bar').offsetWidth || 376) + 28,
-    sel ? ($('sheet').offsetWidth || 460) + 28 : 16, sz.x);
+  const h = share((panel.offsetWidth || 420) + 28, 16, sz.x);
   return { paddingTopLeft: [h[0], 32], paddingBottomRight: [h[1], 32] };
+}
+
+// Fit the map to bounds, leaving room for the panel.
+//
+// On a phone the panel animates its height, so its size is not final at the
+// moment a road is opened. Measuring the padding then fits the map to a box
+// that no longer exists - and when the half-settled padding happens to exceed
+// the map, Leaflet declines the fit outright and the view does not move at
+// all. So on a phone the fit waits for the transition to finish.
+function fitTo(b, maxZoom) {
+  if (!b) return;
+  framed = true;
+  const go = () => {
+    map.stop();
+    map.fitBounds(b, Object.assign({ maxZoom: maxZoom || 18 }, pad()));
+  };
+  if (window.innerWidth <= 880) setTimeout(go, 240); else go();
 }
 
 function toggle(btn, which) {
@@ -184,12 +277,12 @@ function paint() {
 
     if (chosen) {
       line = { color: C_SELECT, weight: 6, opacity: 1 };
-      // A chosen road that is still under liability keeps the green casing,
+      // A chosen road that is still under liability keeps its teal casing,
       // because that fact outranks the fact that you tapped it.
       cas = { color: liable ? C_LIABLE : C_WASH, weight: 15, opacity: 1 };
     } else if (sel) {
-      // One road is being read. Every other road steps back to concrete.
-      line = { color: C_GRAY, weight: 2, opacity: .5 };
+      // One road is being read. Every other road steps back.
+      line = { color: C_QUIET, weight: 2, opacity: .5 };
       cas = { opacity: 0 };
     } else {
       line = { color: rep ? C_REPEAT : C_ROAD, weight: rep ? 5 : 3, opacity: 1 };
@@ -232,24 +325,32 @@ function apply() {
   paint();
   renderHint(vis);
   renderResults(vis);
+  setFill();
+}
+
+// How much of the screen the panel should take on a phone.
+function setFill() {
+  $('panel').dataset.fill = sel ? 'record'
+    : ($('results').hidden ? 'none' : 'results');
 }
 
 function renderHint(vis) {
-  const c = META.counts || {};
   if (query || onlyRepeat || onlyLiable || showAll || located) {
-    $('hint').innerHTML = '<b>' + vis.length + '</b> of ' + c.roads
+    $('hint').innerHTML = '<b>' + vis.length + '</b> of ' + ROADS.length
       + ' roads shown';
     return;
   }
   // Two lengths of the same fact. A phone gets the short one; there is no
   // room on a phone for a paragraph above the map.
   $('hint').innerHTML =
-    '<span class="wide"><b>' + c.roads + ' roads</b> carrying ' + c.works
-    + ' public works in ' + esc(META.scope || 'the pilot wards') + '. '
-    + c.roads_with_more_than_one_work + ' have been worked on more than once.'
+    '<span class="wide"><b>' + ROADS.length + ' roads</b> carrying '
+    + COVER.works + ' public works, in ' + COVER.wards + ' wards across '
+    + COVER.zones + ' zones. '
+    + (META.counts || {}).roads_with_more_than_one_work
+    + ' have been worked on more than once.'
     + '<br>Tap a road on the map, search, or use your location.</span>'
-    + '<span class="narrow"><b>' + c.roads + ' roads</b>, ' + c.works
-    + ' public works. Tap one, or search.</span>';
+    + '<span class="narrow"><b>' + ROADS.length + ' roads</b>, '
+    + COVER.works + ' public works. Tap one, or search.</span>';
 }
 
 function renderResults(vis) {
@@ -263,7 +364,7 @@ function renderResults(vis) {
       vis.length + (vis.length === 1 ? ' road' : ' roads'), false, vis.length > 0);
     list = vis.slice().sort(byWeight);
   } else if (located && !onlyRepeat && !onlyLiable && !showAll) {
-    const near = nearby.filter(n => ids_has(vis, n.r));
+    const near = nearby.filter(n => vis.indexOf(n.r) !== -1);
     head = nearHead(near);
     list = near.map(n => n.r);
   } else {
@@ -277,23 +378,20 @@ function renderResults(vis) {
   box.innerHTML = head + (list.length
     ? list.map(r => hit(r)).join('')
     : '<div class="nothing">' + nothingWords() + '</div>');
-  box.scrollTop = 0;
   box.querySelectorAll('.hit').forEach(el =>
     el.onclick = () => openRoad(el.dataset.r));
 
-  // Moving the map is the reader's decision, not a side effect of typing.
-  // So offer it as one action rather than re-fitting on every keystroke.
+  // Moving the map is the reader's decision, not a side effect of typing. So
+  // offer it as one action rather than re-fitting on every keystroke.
   const fitBtn = box.querySelector('.fitbtn');
   if (fitBtn) fitBtn.onclick = () => {
     const pts = list.flatMap(r => r.geometry
       .flatMap(g => [[g.a[1], g.a[0]], [g.b[1], g.b[0]]]));
     if (!pts.length) return;
-    map.stop();
-    map.fitBounds(L.latLngBounds(pts), Object.assign({ maxZoom: 17 }, pad()));
+    fitTo(L.latLngBounds(pts), 17);
   };
 }
 
-const ids_has = (vis, r) => vis.indexOf(r) !== -1;
 const byWeight = (a, b) => b.summary.n_works - a.summary.n_works
   || b.length_m - a.length_m;
 
@@ -330,19 +428,120 @@ function hit(r) {
     + '</div></button>';
 }
 
+// ------------------------------------------------- roads people ask for
+
+// The roads a citizen actually types. None of them has been read yet, and
+// "Nothing matches" makes that look like a broken site rather than a limit of
+// the record.
+//
+// Each entry names LOCALITIES, never a ward number. Bengaluru has run three
+// ward schemes - 198, 225 and 243 - and a ward number without its scheme is
+// meaningless, so a number here would be a false precision.
+const WELL_KNOWN = [
+  { name: 'MG Road', alias: ['mahatma gandhi road'], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Brigade Road', alias: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Church Street', alias: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Commercial Street', alias: [], where: ['Shivajinagar'], zone: 'East' },
+  { name: 'Cunningham Road', alias: [], where: ['Vasanth Nagar'], zone: 'East' },
+  { name: 'Residency Road', alias: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Richmond Road', alias: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Infantry Road', alias: [], where: ['Shivajinagar'], zone: 'East' },
+  { name: 'Queens Road', alias: [], where: ['Vasanth Nagar'], zone: 'East' },
+  { name: 'Indiranagar 100 Feet Road', alias: ['indranagar 100 feet',
+      'indiranagar 100 ft', '100 feet road indiranagar', 'cmh 100 feet'],
+    where: ['Indiranagar'], zone: 'East' },
+  { name: 'CMH Road', alias: ['chinmaya mission hospital road'],
+    where: ['Indiranagar'], zone: 'East' },
+  { name: 'Old Airport Road', alias: ['hal airport road'],
+    where: ['Domlur', 'HAL Airport'], zone: 'East' },
+  { name: 'Koramangala 80 Feet Road', alias: ['koramangala 80 ft'],
+    where: ['Koramangala'], zone: 'South' },
+  { name: 'Sarjapur Road', alias: [], where: ['Bellandur', 'HSR Layout'],
+    zone: 'Mahadevapura' },
+  { name: 'Bannerghatta Road', alias: [], where: ['Bilekahalli', 'JP Nagar'],
+    zone: 'Bommanahalli' },
+  { name: 'Hosur Road', alias: [], where: ['Bommanahalli'], zone: 'Bommanahalli' },
+  { name: 'Outer Ring Road', alias: ['orr'], where: ['Bellandur', 'Marathahalli'],
+    zone: 'several zones' },
+  { name: 'Old Madras Road', alias: [], where: ['K R Pura', 'Ramamurthy Nagar'],
+    zone: 'Mahadevapura' },
+  { name: 'Bellary Road', alias: ['hebbal road'], where: ['Sanjay Nagar', 'Hebbal'],
+    zone: 'East' },
+  { name: 'Jayanagar 4th Block', alias: [], where: ['Jayanagar'], zone: 'South' },
+  { name: 'Kanakapura Road', alias: [], where: ['Uttarahalli', 'Padmanabhanagar'],
+    zone: 'South' },
+  { name: 'Mysore Road', alias: [], where: ['Nayandahalli', 'Rajarajeshwari Nagara'],
+    zone: 'RR Nagara' },
+  { name: 'Magadi Road', alias: [], where: ['Kamakshipalya', 'Vijayanagar'],
+    zone: 'West' },
+  { name: 'Tumkur Road', alias: ['tumakuru road'], where: ['Yeshwanthpur', 'Peenya'],
+    zone: 'Dasarahalli' }
+];
+
+// Strip the words that appear in every road name, so "MG Road" and "mg rd"
+// reduce to the same thing.
+const core = s => normal(s)
+  .replace(/\b(road|rd|street|st|main|cross|layout|stage|block|nagar)\b/g, ' ')
+  .replace(/\s+/g, ' ').trim();
+
+function wellKnown(q) {
+  const qc = core(q);
+  if (qc.length < 2) return null;
+  const qt = qc.split(' ');
+  for (const e of WELL_KNOWN) {
+    for (const label of [e.name].concat(e.alias)) {
+      const lc = core(label);
+      if (!lc) continue;
+      if (qc.includes(lc) || (qc.length >= 4 && lc.includes(qc))) return e;
+      // Tolerate a misspelling in one token: "indranagar 100 feet" still has
+      // "100" and "feet" in common with "indiranagar 100 feet".
+      const lt = lc.split(' ');
+      if (lt.length > 1 && lt.filter(t => qt.includes(t)).length >= 2) return e;
+    }
+  }
+  return null;
+}
+
 // An empty result is a finding, not a dead end. Say what it means.
 function nothingWords() {
   if (onlyLiable) {
     const last = ROADS.flatMap(r => r.works.map(w => w.dlp_to))
       .filter(Boolean).sort().pop();
-    return '<b>No road here still has a contractor answerable for defects.</b>'
-      + (last ? ' The last defect liability period ended on ' + niceDate(last)
-        + '. Every repair since then has been paid for again.' : '');
+    return '<p><b>No road here still has a contractor answerable for '
+      + 'defects.</b>' + (last ? ' The last defect liability period ended on '
+        + niceDate(last) + '. Every repair since then has been paid for again.'
+        : '') + '</p>';
   }
-  if (onlyRepeat) return '<b>No road in this view has been worked on more than once.</b>';
-  if (query) return 'Nothing matches <b>“' + esc(query) + '”</b>. '
-    + 'Try a ward name, a contractor, or a job number such as 150-21-000015.';
-  return 'No roads to show.';
+  if (onlyRepeat) return '<p><b>No road in this view has been worked on more '
+    + 'than once.</b></p>';
+
+  if (query) {
+    const known = wellKnown(query);
+    let body;
+    if (known) {
+      const cov = known.where.map(coveredWard).filter(Boolean)[0];
+      body = cov
+        ? '<p><b>' + esc(known.name) + ' is a real road. No work on it has '
+          + 'been read yet.</b></p><p>' + esc(cov.name) + ' is in this record, '
+          + 'with ' + cov.works + (cov.works === 1
+              ? ' work read there — but it is not on '
+              : ' works read there — but none of them is on ')
+          + esc(known.name) + '.</p>'
+        : '<p><b>' + esc(known.name) + ' is a real road. This record does not '
+          + 'reach it yet.</b></p><p>It runs through '
+          + esc(known.where.join(' and ')) + ', in ' + esc(known.zone)
+          + (/zone/.test(known.zone) ? '' : ' zone')
+          + '. No BBMP road history sheet from there has been read.</p>';
+    } else {
+      body = '<p>Nothing matches <b>“' + esc(query) + '”</b>.</p>'
+        + '<p>Try a ward name, a contractor, or a job number such as '
+        + '150-21-000015.</p>';
+    }
+    return body + '<p class="foot-note">' + COVER.works + ' works read, across '
+      + COVER.wards + ' wards. A road missing here has not been read. That is '
+      + 'not evidence that no work happened on it.</p>';
+  }
+  return '<p>No roads to show.</p>';
 }
 
 // ---------------------------------------------------------------- location
@@ -354,6 +553,7 @@ function locate() {
     $('results').hidden = false;
     $('results').innerHTML = headBlock('Location',
       'This browser will not share a location. Search for a road instead.', true);
+    setFill();
     return;
   }
   b.dataset.state = 'busy'; b.textContent = 'Finding you…';
@@ -365,20 +565,23 @@ function locate() {
     markHere();
     nearby = ROADS.map(r => ({ r, d: roadDistance(r, here) }))
       .filter(x => x.d < 2000).sort((a, b2) => a.d - b2.d).slice(0, 12);
+    apply();
     if (nearby.length) {
-      map.fitBounds(L.latLngBounds(
-        [[here.lat, here.lng]].concat(nearby.slice(0, 4).flatMap(n =>
-          n.r.geometry.flatMap(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]])))), pad());
+      fitTo(L.latLngBounds([[here.lat, here.lng]].concat(
+        nearby.slice(0, 4).flatMap(n => n.r.geometry.flatMap(
+          s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]])))), 17);
     } else {
+      framed = true;
+      map.stop();
       map.setView([here.lat, here.lng], 15);
     }
-    apply();
   }, err => {
     b.dataset.state = ''; b.textContent = 'Use my location';
     $('results').hidden = false;
     $('results').innerHTML = headBlock('Location',
       err.code === 1 ? 'You did not allow location. Search for a road instead.'
         : 'Your location could not be read. Search for a road instead.', true);
+    setFill();
   }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
 }
 
@@ -398,22 +601,22 @@ function markHere() {
 function nearHead(near) {
   const acc = Math.round(here.acc);
   if (!near.length) return headBlock('Roads near you',
-    'No recorded road within 2 km of you. This pilot covers '
-    + esc(META.scope || 'part of the city') + '.');
+    'No recorded road within 2 km of you. This record covers ' + COVER.wards
+    + ' wards so far.');
   if (here.acc <= 25 && near[0].d <= 20)
     return headBlock('You are on ' + esc(near[0].r.name),
       'Your location is good to about ±' + acc + ' m, and this road runs '
-      + 'under it. Other roads near you follow.');
+      + 'under it. Other roads near you follow.', false, true);
   return headBlock('Roads near you',
     'Your location is good to about ±' + acc + ' m'
     + (acc > 60 ? ', which is a neighbourhood rather than a road. '
         + 'These are the nearest recorded roads.'
-      : '. These are the nearest recorded roads, nearest first.'));
+      : '. These are the nearest recorded roads, nearest first.'), false, true);
 }
 
-// Metres from a point to a road, taken as the nearest of its segments.
-// Local flat-earth projection: at this latitude the error is far below the
-// accuracy of the fix being compared against.
+// Metres from a point to a road, taken as the nearest of its segments. Local
+// flat-earth projection: at this latitude the error is far below the accuracy
+// of the fix being compared against.
 function roadDistance(r, p) {
   const kx = 111320 * Math.cos(p.lat * Math.PI / 180), ky = 110540;
   const px = p.lng * kx, py = p.lat * ky;
@@ -430,7 +633,7 @@ function roadDistance(r, p) {
   return best;
 }
 
-// ---------------------------------------------------------------- the sheet
+// ---------------------------------------------------------------- record
 
 const boundsOf = r => r.geometry.length
   ? L.latLngBounds(r.geometry.flatMap(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]))
@@ -443,37 +646,38 @@ function openRoad(id) {
   // to the whole city.
   if (!sel) savedView = { center: map.getCenter(), zoom: map.getZoom() };
   sel = id;
+
+  $('finder').hidden = true;
   $('results').hidden = true;
-  const sheet = $('sheet');
-  sheet.hidden = false;
-  sheet.classList.remove('tall');
-  const scroll = $('sheetScroll');
-  scroll.innerHTML = roadView(r);
-  scroll.scrollTop = 0;
-  scroll.querySelector('.back').onclick = backToMap;
-  scroll.querySelectorAll('.jump').forEach(j => j.onclick = () => {
+  const rec = $('record');
+  rec.hidden = false;
+  rec.innerHTML = roadView(r);
+  $('panel').dataset.mode = 'read';
+  $('panel').classList.remove('tall');
+  $('panelScroll').scrollTop = 0;
+  setFill();
+
+  rec.querySelectorAll('.jump').forEach(j => j.onclick = () => {
     const g = r.geometry[+j.dataset.i];
-    map.stop();
-    map.fitBounds(L.latLngBounds([[g.a[1], g.a[0]], [g.b[1], g.b[0]]]),
-      Object.assign({ maxZoom: 18 }, pad()));
+    fitTo(L.latLngBounds([[g.a[1], g.a[0]], [g.b[1], g.b[0]]]));
   });
+
   paint();
   // A few roads have no coordinate that passed its length check, so there is
-  // nothing to fit to. Leave the map where it was rather than throwing.
-  const b = boundsOf(r);
-  if (b) {
-    // Cancel any pan still running, or Leaflet ignores this one and the reader
-    // is left looking at the whole city with a road sheet open beside it.
-    map.stop();
-    map.fitBounds(b, Object.assign({ maxZoom: 18 }, pad()));
-  }
+  // nothing to fit to. fitTo leaves the map where it was rather than throwing.
+  fitTo(boundsOf(r));
 }
 
 function backToMap() {
   sel = null;
-  $('sheet').hidden = true;
+  $('record').hidden = true;
+  $('record').innerHTML = '';
+  $('finder').hidden = false;
+  $('panel').dataset.mode = 'browse';
+  $('panel').classList.remove('tall');
   paint();
   apply();
+  $('panelScroll').scrollTop = 0;
   map.stop();
   if (savedView) map.setView(savedView.center, savedView.zoom);
   savedView = null;
@@ -518,8 +722,6 @@ function lead(r) {
 // all titled the same, say what the longest segment on it runs between.
 function betweenWords(r) {
   if (r.name_method !== 'none') return '';
-  // Most of these sheets write "st" and "end" in the landmark columns, which
-  // locates nothing. Only a pair that names two real places is worth showing.
   const vague = /^(st|start|starting|begin(ning)?|end(ing)?|dead ?end|road ?dead ?end|end of (the )?road|road end|point|nil|na|n\/a|none|-+|ch ?0+)$/i;
   const real = v => (v || '').trim() && !vague.test((v || '').trim());
   const segs = r.works.flatMap(w => w.segments_here || [])
@@ -536,12 +738,7 @@ function roadView(r) {
     ? yr(s.first_work_date) + (yr(s.last_work_date) !== yr(s.first_work_date)
         ? '–' + yr(s.last_work_date) : '') : '—';
 
-  return '<button class="back" type="button">'
-    + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"'
-    + ' stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
-    + 'Back to map</button>'
-
-    + '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
+  return '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
     + '<div class="where">Ward ' + esc(r.ward_no || '?') + ' · '
     + esc(r.ward_name || '') + ' · ' + esc(r.zone || '') + ' zone'
     + betweenWords(r) + '</div>'
@@ -598,12 +795,6 @@ function timeline(r) {
           + '<span class="cut">net, over ' + m.n_bills + ' bill'
           + (m.n_bills > 1 ? 's' : '') + '</span></div>' : '')
       + '</div>'
-      // The summary row is where most readers stop. If the figures in it come
-      // from records that contradict each other, that has to be said here,
-      // not only inside a section they may never open.
-      + (c.disagreement
-          ? '<div class="clashline">These figures come from BBMP records that '
-            + 'do not agree with each other. See Payments below.</div>' : '')
       + liability(w, live, today)
       + payments(w, c, m) + segments(r, w) + documents(w)
       + '</article>';
@@ -612,7 +803,7 @@ function timeline(r) {
 }
 
 // The one fact that says whether anyone can still be made to repair this
-// stretch. It is the only place acid green appears.
+// stretch. It is the only place teal appears.
 function liability(w, live, today) {
   if (!w.dlp_to) return '<div class="liab"><div class="state">Liability</div>'
     + '<div class="cap">The sheet did not state a defect liability period for '
@@ -638,28 +829,6 @@ function liability(w, live, today) {
     + '</div></div>';
 }
 
-// BBMP's records sometimes contradict each other on the same work. We show
-// every figure with the document it is printed on and decide nothing. A
-// number we picked is a number BBMP can deny; a number on their own letterhead
-// is one they have to answer.
-function clash(c) {
-  const d = c.disagreement;
-  if (!d) return '';
-  const rows = d.figures.map(f =>
-    '<tr><td>' + esc(f.label) + '</td><td>' + money(f.value)
-    + (f.url
-        ? ' <a class="dl" href="' + esc(f.url) + '" target="_blank" rel="noopener">'
-          + esc(f.source) + '</a>'
-        : ' <span class="dl">' + esc(f.source) + '</span>')
-    + '</td></tr>').join('');
-  return '<div class="clash">'
-    + '<div class="ch">BBMP\u2019s own records disagree</div>'
-    + '<table class="kv">' + rows + '</table>'
-    + '<div class="note">' + esc(d.note)
-    + ' We have not decided which is right. Each figure is shown with the '
-    + 'document it is printed on.</div></div>';
-}
-
 // --- evidence, inside the event it belongs to
 function payments(w, c, m) {
   const rows = [
@@ -676,8 +845,7 @@ function payments(w, c, m) {
       + '</span>'] : null
   ].filter(Boolean);
   return disclose('Payments', money(m.net_paid) || money(w.sanctioned) || '',
-    clash(c)
-    + '<table class="kv">' + rows.map(x =>
+    '<table class="kv">' + rows.map(x =>
       '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>'
     + '<div class="warnnote">These figures are for the whole work. A work can '
     + 'cover several roads, so this is not this road’s spend alone.'
@@ -687,11 +855,11 @@ function payments(w, c, m) {
 }
 
 function segments(r, w) {
-  const here2 = w.segments_here || [];
-  if (!here2.length) return '';
+  const segs = w.segments_here || [];
+  if (!segs.length) return '';
   const idx = {};
   r.geometry.forEach((g, i) => { if (g.job === w.job_number) idx[g.n] = i; });
-  const body = here2.map(sg =>
+  const body = segs.map(sg =>
     '<div class="sg"><b>' + sg.len + ' m</b> · ' + esc(sg.frm || '?')
     + ' → ' + esc(sg.to || '?')
     + (sg.work ? ' <i>(' + esc(sg.work) + ')</i>' : '')
@@ -702,7 +870,7 @@ function segments(r, w) {
     + '<div class="note">A straight line between the start and end point BBMP '
     + 'recorded. A curved road draws as a chord. Every coordinate was checked '
     + 'against the length printed beside it.</div>';
-  return disclose('Segments on this road', here2.length, body);
+  return disclose('Segments on this road', segs.length, body);
 }
 
 function documents(w) {
@@ -754,10 +922,11 @@ function sources() {
   return disclose('Where this comes from', '',
     '<div class="note">Road history sheets published by BBMP, the bill payment '
     + 'register, and the scanned agreements attached to each work. '
-    + esc(META.scope || '') + '. Built '
+    + COVER.works + ' works read, in ' + COVER.wards + ' wards across '
+    + COVER.zones + ' zones. Built '
     + niceDate(String(META.generated || '').slice(0, 10)) + '. A work with no '
-    + 'tender shown is not evidence that no tender existed — the two systems '
-    + 'mostly do not print each other’s keys.</div>');
+    + 'tender shown is not evidence that no tender existed — the two '
+    + 'systems mostly do not print each other’s keys.</div>');
 }
 
 function disclose(title, count, body) {

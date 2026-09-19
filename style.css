@@ -1,9 +1,10 @@
-/* Bengaluru Road Histories — the map.
-   Every colour and size here comes from design-tokens.css. A literal value
-   in this file is a mistake. See styleguide.html.
+/* Road Histories — the map.
+   Every colour and size here comes from design-tokens.css. A literal value in
+   this file is a mistake. See styleguide.html.
 
-   Structure: the map is the page. The search bar and the road sheet float
-   on it as sheets of paper, edged with a rule rather than a shadow. */
+   Structure: the map is the page. ONE panel floats on it - left on a desktop,
+   a bottom sheet on a phone - and it is either finding a road or reading one.
+   There is no second surface. */
 
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper)}
@@ -17,89 +18,114 @@ a{color:var(--ink)}
 .leaflet-container{background:var(--paper);font-family:var(--font)}
 
 /* The basemap is drawn in ink on paper, not in the tile service's own
-   colours. Desaturate it, warm it, and flatten its contrast, so that the
-   only saturated colour anywhere on the page is a field marking. */
-.leaflet-tile-pane{filter:grayscale(1) brightness(1.07) contrast(.8) sepia(.62)
-  saturate(.85)}
+   colours. It must stay effectively neutral: an atlas basemap draws its
+   arterials in terracotta, and terracotta here means one thing only - a road
+   dug more than once. */
+.leaflet-tile-pane{filter:grayscale(1) brightness(1.06) contrast(.82)
+  sepia(.22) saturate(.9)}
 
-.leaflet-control-zoom a{border-radius:0!important;border:var(--border-ink)!important;
-  color:var(--ink)!important;background:var(--paper);margin-bottom:-1px;
-  width:30px!important;height:30px!important;line-height:28px!important}
-.leaflet-control-zoom a:hover{background:var(--paper-2)}
 .leaflet-bar{border:0!important;box-shadow:none!important}
-.leaflet-tooltip{border:0;border-radius:0;background:var(--ink);
+.leaflet-control-zoom a{border:var(--border-ink)!important;color:var(--ink)!important;
+  background:var(--paper);margin-bottom:-1px;width:30px!important;
+  height:30px!important;line-height:28px!important;border-radius:0!important}
+.leaflet-control-zoom a:first-child{border-radius:var(--r-control)
+  var(--r-control) 0 0!important}
+.leaflet-control-zoom a:last-child{border-radius:0 0 var(--r-control)
+  var(--r-control)!important}
+.leaflet-control-zoom a:hover{background:var(--paper-2)}
+.leaflet-tooltip{border:0;border-radius:var(--r-control);background:var(--ink);
   color:var(--ink-on-dark);box-shadow:none;font-size:var(--t-caption);
-  padding:5px 8px;font-weight:500}
+  padding:5px 9px;font-weight:500}
 .leaflet-tooltip:before{border-top-color:var(--ink)}
 .leaflet-control-attribution{font-size:10px;background:var(--paper);
-  color:var(--gray);border:var(--border);border-right:0;border-bottom:0}
+  color:var(--gray);border:var(--border);border-right:0;border-bottom:0;
+  border-radius:var(--r-control) 0 0 0;padding:1px 6px}
 .leaflet-control-attribution a{color:var(--gray)}
 
-/* ---------------------------------------------------------------- swatch */
-.sw{display:inline-block;width:12px;height:4px;flex:0 0 auto}
+/* ---------------------------------------------------------------- swatch
+   A swatch is a sample of a line, so it stays square. Rounding it would make
+   it an object. */
+.sw{display:inline-block;width:13px;height:4px;flex:0 0 auto}
 .sw-road{background:var(--road)}
 .sw-repeat{background:var(--repeat)}
 .sw-liable{background:var(--liable)}
 .sw-select{background:var(--select)}
 
-/* ---------------------------------------------------------------- the bar */
-.bar{position:fixed;z-index:600;top:var(--s3);left:var(--s3);width:376px;
-  max-width:calc(100vw - var(--s5));background:var(--paper);
-  border:var(--border-ink);display:flex;flex-direction:column;
-  max-height:calc(100vh - var(--s5))}
+/* ---------------------------------------------------------------- panel */
+.panel{position:fixed;z-index:600;top:var(--s3);left:var(--s3);width:420px;
+  max-width:calc(100vw - var(--s5));max-height:calc(100vh - var(--s5));
+  background:var(--paper);border:var(--border-ink);border-radius:var(--r-pane);
+  display:flex;flex-direction:column;overflow:hidden}
 
-.bar-head{display:flex;align-items:center;gap:var(--s3);
-  padding:var(--s3) var(--s4);border-bottom:var(--border)}
-.brand{display:flex;align-items:baseline;gap:var(--s2);min-width:0}
-.brand-name{font-size:var(--t-body);font-weight:700;letter-spacing:-.01em;
-  white-space:nowrap}
-.brand-place{font-size:var(--t-micro);letter-spacing:.09em;
-  text-transform:uppercase;font-weight:600;color:var(--gray)}
-.locate{margin-left:auto;font-size:var(--t-caption);font-weight:500;
-  color:var(--ink);border:var(--border-ink);padding:4px 9px;white-space:nowrap}
+/* The head says which of the two things the panel is doing. Only one shows. */
+.panel[data-mode="browse"] .back{display:none}
+.panel[data-mode="read"] .panel-head{display:none}
+
+.panel-head{display:flex;align-items:flex-start;gap:var(--s3);
+  padding:var(--s3) var(--s4);border-bottom:var(--border);flex:0 0 auto}
+.ident{display:flex;flex-direction:column;min-width:0}
+.brand{font-size:23px;line-height:1.05;letter-spacing:0}
+.place{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  font-weight:600;color:var(--gray);margin-top:3px;white-space:nowrap}
+.place .narrow{display:none}
+.locate{margin-left:auto;flex:0 0 auto;font-size:var(--t-caption);
+  font-weight:500;color:var(--ink);border:var(--border-ink);padding:5px 10px;
+  white-space:nowrap;border-radius:var(--r-control)}
 .locate:hover{background:var(--ink);color:var(--ink-on-dark)}
-.locate[data-state="busy"]{color:var(--gray);border-color:var(--rule)}
+.locate[data-state="busy"]{color:var(--gray);border-color:var(--rule-2)}
 .locate[data-state="on"]{background:var(--ink);color:var(--ink-on-dark)}
 
-.field{position:relative;padding:var(--s3) var(--s4) 0}
-.field svg{position:absolute;left:calc(var(--s4) + 9px);top:22px;width:14px;
-  height:14px;color:var(--gray);pointer-events:none}
-#q{width:100%;padding:8px 10px 8px 30px;border:var(--border);border-radius:0;
-  background:var(--paper-2);font:inherit;font-size:var(--t-small);
-  color:var(--ink);outline:none;-webkit-appearance:none}
+.back{display:flex;align-items:center;gap:7px;width:100%;flex:0 0 auto;
+  padding:var(--s3) var(--s4);border-bottom:var(--border);
+  font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gray)}
+.back:hover{color:var(--ink)}
+.back svg{width:13px;height:13px}
+
+.panel-scroll{overflow:auto;min-height:0;flex:1 1 auto;
+  overscroll-behavior:contain}
+.grab{display:none}
+
+/* --- finding a road --- */
+#finder{padding:var(--s4) var(--s4) var(--s3)}
+.field{position:relative}
+.field svg{position:absolute;left:10px;top:10px;width:14px;height:14px;
+  color:var(--gray);pointer-events:none}
+#q{width:100%;padding:9px 10px 9px 32px;border:var(--border);
+  border-radius:var(--r-control);background:var(--paper-2);font:inherit;
+  font-size:var(--t-small);color:var(--ink);outline:none;-webkit-appearance:none}
 #q::placeholder{color:var(--gray-2)}
 #q:focus{border-color:var(--ink);background:var(--paper)}
 #q::-webkit-search-cancel-button{-webkit-appearance:none}
 
-.filters{display:flex;gap:var(--s2);padding:var(--s2) var(--s4) var(--s3);
-  flex-wrap:wrap}
-.tog{display:flex;align-items:center;gap:6px;border:var(--border);
-  padding:4px 8px;font-size:var(--t-caption);color:var(--gray);
-  background:var(--paper)}
+.filters{display:flex;gap:var(--s2);margin-top:var(--s3);flex-wrap:wrap}
+.tog{display:flex;align-items:center;gap:7px;border:var(--border);
+  border-radius:var(--r-control);padding:5px 9px;font-size:var(--t-caption);
+  color:var(--gray);background:var(--paper)}
 .tog:hover{border-color:var(--ink);color:var(--ink)}
 .tog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);
   color:var(--ink-on-dark)}
 
-.hint{padding:0 var(--s4) var(--s3);font-size:var(--t-caption);
-  color:var(--gray);line-height:1.45;font-variant-numeric:tabular-nums}
+.hint{margin-top:var(--s3);font-size:var(--t-caption);color:var(--gray);
+  line-height:1.45}
 .hint b{color:var(--ink);font-weight:600}
 .hint .narrow{display:none}
 
 /* --- results: only ever shown because something was asked for --- */
-.results{border-top:var(--border-ink);overflow:auto;min-height:0}
+.results{border-top:var(--border-ink)}
 .res-head{padding:var(--s3) var(--s4) var(--s2);position:sticky;top:0;
-  background:var(--paper);border-bottom:var(--border)}
-.res-head .label{display:block}
-.res-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2)}
+  background:var(--paper);border-bottom:var(--border);display:flex;
+  flex-wrap:wrap;align-items:baseline;gap:var(--s2);z-index:1}
 .res-head .label{flex:1;min-width:0}
 .res-head .note{font-size:var(--t-caption);color:var(--gray);line-height:1.45;
   flex:1 0 100%}
-.fitbtn{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
-  font-weight:600;color:var(--gray);border-bottom:1px solid var(--rule);
-  padding:0 0 1px;flex:0 0 auto}
-.fitbtn:hover{color:var(--select);border-bottom-color:var(--select)}
 .res-head .note.warn{color:var(--error)}
-.hit{display:block;width:100%;padding:9px var(--s4);
+.fitbtn{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
+  font-weight:600;color:var(--gray);border-bottom:1px solid var(--rule-2);
+  padding:0 0 1px;flex:0 0 auto}
+.fitbtn:hover{color:var(--repeat);border-bottom-color:var(--repeat)}
+
+.hit{display:block;width:100%;padding:10px var(--s4);
   border-bottom:1px solid var(--rule)}
 .hit:last-child{border-bottom:0}
 .hit:hover,.hit:focus-visible{background:var(--paper-2)}
@@ -108,61 +134,57 @@ a{color:var(--ink)}
 .hit-dist{margin-left:auto;font-size:var(--t-micro);color:var(--gray);
   font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
 .hit-sub{font-size:var(--t-caption);color:var(--gray);margin-top:1px}
-.hit-tags{display:flex;gap:var(--s3);margin-top:3px;font-size:var(--t-micro);
-  color:var(--gray);font-variant-numeric:tabular-nums;letter-spacing:.03em;
-  text-transform:uppercase;font-weight:600}
+.hit-tags{display:flex;align-items:center;gap:var(--s3);margin-top:4px;
+  font-size:var(--t-micro);color:var(--gray);font-variant-numeric:tabular-nums;
+  letter-spacing:.03em;text-transform:uppercase;font-weight:600}
 .hit-tags .many{color:var(--repeat)}
-.hit-tags .live{color:var(--ink);background:var(--liable);padding:0 4px}
+.hit-tags .live{color:var(--ink-on-dark);background:var(--liable);
+  padding:1px 5px;border-radius:3px}
 .hit-tags .off{color:var(--error)}
+
 .nothing{padding:var(--s4);font-size:var(--t-small);color:var(--gray);
   line-height:1.55}
 .nothing b{color:var(--ink);font-weight:600}
+.nothing p{margin:0 0 var(--s3)}
+.nothing p:last-child{margin-bottom:0}
+.nothing .foot-note{padding-top:var(--s3);border-top:1px solid var(--rule);
+  font-size:var(--t-caption)}
 
 /* ---------------------------------------------------------------- legend */
-.legend{position:fixed;z-index:500;left:var(--s3);bottom:var(--s3);
-  display:flex;gap:var(--s3);padding:6px var(--s3);background:var(--paper);
-  border:var(--border-ink);font-size:var(--t-micro);letter-spacing:.06em;
-  text-transform:uppercase;font-weight:600;color:var(--gray)}
-.legend span{display:flex;align-items:center;gap:5px}
+/* The panel owns the left edge and can run the full height of the window, so
+   the key sits on the right, clear of it, just above the attribution. */
+.legend{position:fixed;z-index:500;right:var(--s3);bottom:30px;
+  display:flex;gap:var(--s3);padding:7px var(--s3);background:var(--paper);
+  border:var(--border-ink);border-radius:var(--r-pane);font-size:var(--t-micro);
+  letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--gray)}
+.legend span{display:flex;align-items:center;gap:6px}
 
-/* ---------------------------------------------------------------- sheet */
-.sheet{position:fixed;z-index:700;top:var(--s3);right:var(--s3);
-  bottom:var(--s3);width:460px;max-width:calc(100vw - var(--s5));
-  background:var(--paper);border:var(--border-ink);display:flex;
-  flex-direction:column;min-height:0}
-.grab{display:none}
-.sheet-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
-
-.back{display:flex;align-items:center;gap:6px;width:100%;
-  padding:var(--s3) var(--s4);border-bottom:var(--border);
-  font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--gray);position:sticky;top:0;
-  background:var(--paper);z-index:2}
-.back:hover{color:var(--ink)}
-.back svg{width:13px;height:13px}
-
-/* --- the road's head: name, place, and the one sentence --- */
+/* ---------------------------------------------------------------- record */
 .rhead{padding:var(--s5) var(--s4) var(--s4);border-bottom:var(--border-ink)}
-.rhead h2{font-size:var(--t-display);letter-spacing:-.015em;line-height:1.14}
-.rhead .where{font-size:var(--t-caption);color:var(--gray);margin-top:var(--s2)}
+/* The display face names the road. It ships one weight, so none is set. */
+.rhead h2{font-family:var(--font-display);font-weight:400;
+  font-size:var(--t-display);line-height:1.08;letter-spacing:0}
+.rhead .where{font-size:var(--t-caption);color:var(--gray);margin-top:var(--s2);
+  line-height:1.5}
 .lead{font-size:var(--t-lead);line-height:1.35;font-weight:600;
-  margin-top:var(--s4);letter-spacing:-.01em}
+  margin:var(--s4) 0 0;letter-spacing:-.01em}
 .lead-more{font-size:var(--t-small);color:var(--gray);line-height:1.5;
   margin-top:var(--s2)}
 .lead-more b{color:var(--ink);font-weight:600}
 
-.facts{display:grid;grid-template-columns:repeat(4,1fr);
-  border-bottom:var(--border-ink)}
-.facts div{padding:var(--s3) var(--s4);border-right:1px solid var(--rule);
-  min-width:0}
-.facts div:last-child{border-right:0}
+/* Four cells will not fit this panel's width without clipping a label. */
+.facts{display:grid;grid-template-columns:repeat(2,1fr);margin:var(--s4);
+  border:var(--border);border-radius:var(--r-card);overflow:hidden}
+.facts div{padding:var(--s3);border-right:1px solid var(--rule);min-width:0}
+.facts div:nth-child(2n){border-right:0}
+.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
 .facts b{display:block;font-size:var(--t-title);font-weight:600;line-height:1.1}
 .facts span{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
   color:var(--gray);font-weight:600}
 
-/* --- the timeline: the answer to "what happened here" --- */
-.tl{padding:var(--s4) var(--s4) 0}
-.tl > .label{margin-bottom:var(--s3)}
+/* --- the timeline: what happened here, in order --- */
+.tl{padding:0 var(--s4)}
+.tl > .label{display:block;margin-bottom:var(--s3)}
 .ev{border-top:var(--border);padding:var(--s4) 0 var(--s5)}
 .ev:first-of-type{border-top:0;padding-top:0}
 .ev-date{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
@@ -172,10 +194,9 @@ a{color:var(--ink)}
 .ev-who{font-size:var(--t-small);color:var(--gray);margin-top:3px}
 .ev-who b{color:var(--ink);font-weight:500}
 .gap{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
-  font-weight:600;color:var(--gray);padding:var(--s3) 0 0;
-  border-top:1px dashed var(--rule)}
-/* The gap already draws the rule between two entries, so the entry after it
-   must not draw a second one. */
+  font-weight:600;color:var(--repeat);padding:var(--s3) 0 0;
+  border-top:1px dashed var(--rule-2)}
+/* The gap already draws the rule between two entries. */
 .gap + .ev{border-top:0;padding-top:var(--s3)}
 
 .money{display:flex;gap:var(--s5);margin-top:var(--s3);flex-wrap:wrap}
@@ -186,26 +207,28 @@ a{color:var(--ink)}
 .money .cut{display:block;font-size:var(--t-micro);color:var(--gray);
   font-weight:500;letter-spacing:.02em;text-transform:none}
 
-/* Defect liability. The only place acid green is allowed: it marks that a
+/* Defect liability. The only place teal is allowed: it marks that a
    contractor can still be made to repair this stretch at their own cost. */
-.liab{margin-top:var(--s3);border:var(--border);padding:var(--s3)}
-.liab.live{border-color:var(--ink);background:var(--liable)}
-.liab .track{height:6px;background:var(--paper-3)}
-.liab.live .track{background:rgba(23,24,21,.18)}
+.liab{margin-top:var(--s3);border:var(--border);border-radius:var(--r-card);
+  padding:var(--s3)}
+.liab.live{border-color:var(--liable);background:var(--liable-wash)}
+.liab .state{font-size:var(--t-micro);letter-spacing:.09em;
+  text-transform:uppercase;font-weight:700;color:var(--gray);
+  margin-bottom:var(--s2)}
+.liab.live .state{color:var(--liable)}
+.liab .track{height:5px;background:var(--paper-3);border-radius:3px;
+  overflow:hidden}
+.liab.live .track{background:rgba(49,106,132,.18)}
 .liab .track i{display:block;height:100%;background:var(--gray-2)}
-.liab.live .track i{background:var(--ink)}
+.liab.live .track i{background:var(--liable)}
 .liab .cap{font-size:var(--t-caption);color:var(--gray);margin-top:var(--s2);
   line-height:1.5}
-.liab.live .cap{color:var(--ink)}
 .liab .cap b{font-weight:600;color:var(--ink)}
-.liab .state{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
-  font-weight:700;color:var(--gray);margin-bottom:var(--s2)}
-.liab.live .state{color:var(--ink)}
 
-/* --- evidence: inside the event it belongs to, and closed until asked --- */
+/* --- evidence: inside the event it belongs to, closed until asked --- */
 details{border-top:1px solid var(--rule)}
 .ev details:first-of-type{margin-top:var(--s4)}
-details summary{padding:7px 0;font-size:var(--t-caption);font-weight:600;
+details summary{padding:8px 0;font-size:var(--t-caption);font-weight:600;
   letter-spacing:.06em;text-transform:uppercase;color:var(--gray);
   cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--s2)}
 details summary::-webkit-details-marker{display:none}
@@ -218,30 +241,19 @@ details summary::after{content:'';margin-left:auto;width:5px;height:5px;
 details[open] summary::after{transform:rotate(-135deg)}
 .dbody{padding:0 0 var(--s3)}
 
-/* The road-level disclosures sit at the foot, full-bleed against the rules. */
-.foot{padding:0 var(--s4) var(--s5);margin-top:var(--s4)}
+.foot{padding:0 var(--s4) var(--s6);margin-top:var(--s4)}
 .foot details{border-top:var(--border-ink)}
 
 table.kv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.kv td{padding:6px 0;vertical-align:top;font-size:var(--t-small);
   border-bottom:1px solid var(--rule);line-height:1.45}
 table.kv tr:last-child td{border-bottom:0}
-table.kv td:first-child{color:var(--gray);width:120px;white-space:nowrap}
+table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
 .note{font-size:var(--t-caption);color:var(--gray);line-height:1.5;
   margin-top:var(--s3)}
 .warnnote{font-size:var(--t-caption);line-height:1.5;margin-top:var(--s3);
   color:var(--gray);border-left:3px solid var(--ink);padding:1px 0 1px var(--s3)}
 .flagtxt{color:var(--error);font-weight:600}
-/* Two BBMP documents that do not agree. Not an error of ours, so not --error;
-   it is a finding, and it is set apart rather than coloured. */
-.clashline{font-size:var(--t-caption);line-height:1.5;color:var(--ink);
-  border-left:3px solid var(--ink);padding:1px 0 1px var(--s3);
-  margin:calc(-1 * var(--s2)) 0 var(--s4)}
-.clash{border:1px solid var(--ink);padding:var(--s3);margin-bottom:var(--s4)}
-.clash .ch{font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
-  text-transform:uppercase;margin-bottom:var(--s2)}
-.clash table.kv{margin:0}
-.clash .note{margin-top:var(--s2)}
 .jobno{font-size:var(--t-caption);color:var(--gray);margin-top:2px}
 .sg{font-size:var(--t-small);color:var(--gray);padding:6px 0;
   border-bottom:1px solid var(--rule);line-height:1.45}
@@ -249,8 +261,9 @@ table.kv td:first-child{color:var(--gray);width:120px;white-space:nowrap}
 .sg b{font-weight:600;color:var(--ink)}
 .sg i{font-style:normal}
 .jump{font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--gray);padding:6px 0;display:block}
-.jump:hover{color:var(--select)}
+  text-transform:uppercase;color:var(--gray);padding:6px 0;display:block;
+  cursor:pointer}
+.jump:hover{color:var(--repeat)}
 .dgroup{margin-bottom:var(--s3)}
 .dgroup .dt{font-size:var(--t-caption);font-weight:600}
 .dgroup .dw{font-size:var(--t-micro);color:var(--gray);margin-bottom:3px}
@@ -258,37 +271,36 @@ table.kv td:first-child{color:var(--gray);width:120px;white-space:nowrap}
   text-decoration:none;padding:2px 0;word-break:break-all}
 .dl:hover{color:var(--ink);text-decoration:underline}
 
-/* ---------------------------------------------------------------- phone */
+/* ---------------------------------------------------------------- phone
+   The same one panel, moved to the bottom, where a thumb can reach it and
+   the map stays visible above. */
 @media(max-width:880px){
-  .bar{top:0;left:0;right:0;width:auto;max-width:none;border-left:0;
-    border-right:0;border-top:0;padding-top:env(safe-area-inset-top);
-    max-height:calc(100vh - 120px)}
-  .bar-head{padding:var(--s2) var(--s3)}
-  .field{padding:var(--s2) var(--s3) 0}
-  .field svg{left:calc(var(--s3) + 9px);top:17px}
-  .filters{padding:var(--s2) var(--s3)}
-  .hint{padding:0 var(--s3) var(--s2)}
-  .hint .wide{display:none}
-  .hint .narrow{display:inline}
-  .res-head,.hit{padding-left:var(--s3);padding-right:var(--s3)}
+  .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;
+    max-height:88vh;border-left:0;border-right:0;border-bottom:0;
+    border-radius:var(--r-pane) var(--r-pane) 0 0;
+    padding-bottom:env(safe-area-inset-bottom);
+    transition:height .2s ease,transform .2s ease}
+  /* Idle it is a peek. Holding something, it takes a readable share of the
+     screen. Pulled, it takes nearly all of it. */
+  .panel[data-fill="results"],.panel[data-fill="record"]{height:64vh}
+  .panel.tall{height:calc(100vh - 44px)}
+
+  .grab{display:block;width:100%;padding:var(--s2) 0 var(--s1);flex:0 0 auto;
+    background:var(--paper)}
+  .grab:before{content:'';display:block;width:36px;height:4px;margin:0 auto;
+    background:var(--rule-2);border-radius:2px}
+
   .legend{display:none}
   .leaflet-control-zoom{display:none}
 
-  /* A bottom sheet, at a readable height, that can be pulled to full. */
-  .sheet{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;
-    height:64vh;border-left:0;border-right:0;border-bottom:0;
-    transition:height .2s ease}
-  .sheet.tall{height:calc(100vh - 44px)}
-  .grab{display:block;width:100%;padding:var(--s2) 0 var(--s1);flex:0 0 auto;
-    background:var(--paper)}
-  .grab:before{content:'';display:block;width:34px;height:3px;margin:0 auto;
-    background:var(--rule)}
-  .rhead h2{font-size:24px}
+  .panel-head{padding:var(--s2) var(--s3) var(--s3)}
+  .hint .wide,.place .wide{display:none}
+  .hint .narrow,.place .narrow{display:inline}
+  .brand{font-size:21px}
+  #finder{padding:var(--s3)}
+  .res-head,.hit,.nothing{padding-left:var(--s3);padding-right:var(--s3)}
   .rhead,.tl,.foot{padding-left:var(--s3);padding-right:var(--s3)}
-  /* Four cells will not fit a phone's width without clipping a label. */
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .facts div{padding:var(--s3)}
-  .facts div:nth-child(2n){border-right:0}
-  .facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
-  .sheet-scroll{-webkit-overflow-scrolling:touch}
+  .facts{margin:var(--s3)}
+  .rhead h2{font-size:27px}
+  .panel-scroll{-webkit-overflow-scrolling:touch}
 }

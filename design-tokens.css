@@ -1,46 +1,62 @@
-/* Bengaluru Road Histories — design tokens
-   =========================================
+/* Road Histories — design tokens
+   ==============================
    The single source of truth. styleguide.html documents these; the app
-   consumes them. Change a value here and both move together.
+   consumes them. A colour or a size written literally in style.css is a
+   mistake.
 
-   The reference object is a city engineering plan that someone has marked
-   by hand. Warm survey paper. Black technical ink. Two vivid field-marking
-   colours, of the kind used to spray a mark on a road before it is dug.
+   The reference object is a printed municipal atlas: warm cream paper, navy
+   ink, and two muted field colours of the kind used on an engineering plan.
+   Colour is scarce on purpose. Each of the two accents means exactly one
+   thing, so that when one appears it can only be read one way.
 
    Flat colour only. No gradients, no glass, no glow, no decorative shadow.
-   Surfaces are paper. Separation is a rule, not a shadow. */
+   Surfaces are paper with rounded edges; separation is a rule, not a shadow. */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap');
 
 :root{
   /* --- paper and ink --------------------------------------------------
-     The sheet is warm, not white. Ink is near-black, not black: at body
-     sizes pure black on paper vibrates. */
-  --paper:#F2ECDD;        /* the survey sheet */
-  --paper-2:#EAE2CE;      /* an inset: a field, a hover, a filled cell */
-  --paper-3:#E2D9C2;      /* pressed, or a second inset */
-  --ink:#171815;          /* carbon ink: text, borders, dark fills */
-  --ink-on-dark:#F2ECDD;  /* paper, used as text on an ink fill */
-  --gray:#7A817C;         /* concrete: secondary text, units, captions */
-  --gray-2:#9AA09B;       /* tertiary: placeholder, disabled */
-  --rule:#CBC6B8;         /* the ruled line on a form */
+     Sampled from the reference sheet. The paper is warm but not yellow;
+     the ink is a navy-black, not carbon, which is what keeps the whole
+     page reading as printed rather than as a screen. */
+  --paper:#F7F6F0;        /* every surface */
+  --paper-2:#EAE9E3;      /* an inset: a field, a hover, a quiet card */
+  --paper-3:#E1E0D8;      /* pressed, or a second inset */
+  --ink:#101920;          /* text, borders, dark fills, the selected road */
+  --ink-on-dark:#F7F6F0;  /* paper, used as text on an ink fill */
+  --gray:#596265;         /* secondary text, units, captions */
+  --gray-2:#8A9295;       /* placeholder, disabled */
+  --rule:#DEDCD6;         /* the ruled line on a form */
+  --rule-2:#C7C6BF;       /* a stronger divider */
 
-  /* --- the field-marking colours --------------------------------------
-     Each means exactly one thing. Nothing else may use them. */
-  --road:#606864;         /* a road with a recorded work */
-  --repeat:#2447D8;       /* worked on more than once */
-  --select:#FF4F2E;       /* the road you chose */
-  --select-wash:#FFD9CE;  /* the pale casing drawn outside it */
-  --liable:#C6F135;       /* a contractor is still liable for defects */
-  --error:#C72E35;        /* a true error. Not a warning, not a caveat. */
+  /* --- the two field colours -------------------------------------------
+     Terracotta is the story: a road dug more than once. Teal is the one
+     fact a citizen can act on: someone is still answerable for this
+     stretch. Nothing else may use either. */
+  --road:#6E7A7D;         /* a road with one recorded work */
+  --repeat:#B25839;       /* worked on more than once */
+  --liable:#316A84;       /* a contractor is still liable for defects */
+  --liable-wash:#E4EDF1;  /* the fill behind a live liability block */
+
+  /* Selection is an interaction state, not a fact about the road, so it
+     takes weight and ink rather than a hue of its own. */
+  --select:#101920;
+  --select-wash:#DCD6C6;  /* the pale casing drawn outside it */
+
+  --error:#9B2226;        /* a true error. Not a warning, not a caveat.
+                             Text only - never a line on the map, so it is
+                             never seen beside terracotta as a stroke. */
 
   /* --- type -----------------------------------------------------------
-     One family. IBM Plex Sans was drawn for technical documentation, and
-     it has real tabular figures, which a register of money needs.
-     Hierarchy comes from scale and weight only. */
-  --font:'IBM Plex Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+     Two families with one job each. Instrument Serif names things: the
+     masthead and a road. Work Sans does the work: labels, money, buttons,
+     every number. Hierarchy comes from scale and weight.
 
-  --t-display:28px;   /* a road name */
+     Instrument Serif ships ONE weight. Never set font-weight on it. */
+  --font:'Work Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+
+  --t-display:32px;   /* a road name */
   --t-lead:19px;      /* the one sentence that carries the finding */
   --t-title:17px;     /* a work in the timeline */
   --t-body:15px;
@@ -48,18 +64,25 @@
   --t-caption:12.5px;
   --t-micro:11px;     /* a label, set in caps */
 
-  --lh-tight:1.2;
+  --lh-tight:1.15;
   --lh-body:1.55;
 
   /* --- space: a 4px base ---------------------------------------------- */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
 
   /* --- shape -----------------------------------------------------------
-     Nothing is rounded. A rounded card is a soft object; this is a sheet
-     of paper with rules drawn on it. */
+     Three radii, each with a job. The pane is the panel the page is built
+     from. The card is a block inside it. The control is something you
+     press or type into. A single radius everywhere is what makes an
+     interface look like a kit. */
+  --r-pane:14px;
+  --r-card:10px;
+  --r-control:8px;
+
   --border:1px solid var(--rule);
   --border-ink:1px solid var(--ink);
-  --focus:2px solid var(--select);
+  /* Focus cannot be ink: ink is already the border colour of every panel. */
+  --focus:2px solid var(--repeat);
 }
 
 html{background:var(--paper)}
@@ -69,9 +92,14 @@ body{margin:0;font-family:var(--font);font-size:var(--t-body);
 
 /* Any figure that will be read against another figure gets tabular
    numerals, so the columns line up. */
-.tnum,table,.money,.facts,.count{font-variant-numeric:tabular-nums}
+.tnum,table,.money,.facts,.hint{font-variant-numeric:tabular-nums;
+  font-feature-settings:'tnum' 1}
 
 h1,h2,h3,h4{margin:0;font-weight:600;line-height:var(--lh-tight)}
+
+/* The display face names things. It has one weight, so weight is never set
+   on it - size and the face itself carry the emphasis. */
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:0}
 
 /* A label on an engineering sheet is small, spaced, and in caps. It is
    never bold body text pretending to be a heading. */
