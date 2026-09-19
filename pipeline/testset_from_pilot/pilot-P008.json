@@ -1,0 +1,91 @@
+{
+ "file": "P008.pdf",
+ "job_from_filename": "014-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_id": [
+    "W0234",
+    "W0413",
+    "W0421",
+    "W0401",
+    "W0413",
+    "W0411",
+    "W0403",
+    "W0220",
+    "W0234",
+    "W0401",
+    "W0413"
+   ],
+   "segment_no": "9/S-W0234/S12696",
+   "total_length_m": 221.15,
+   "job_no": "014-23-000004",
+   "work_name": "Improvements to Roads and Drains at Basavasamithi and Surrounding area in Ward No. 14 (Vidyaranyapura).",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/161/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 6,
+   "dlp_from": "2024-01-12",
+   "dlp_to": "2027-01-11",
+   "contractor_name": "SSEnterprises",
+   "contractor_reg_no": "CBSC2CIVIL84672022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 42.25,
+     "start": [
+      13.070523016954299,
+      77.56200905889274
+     ],
+     "end": [
+      13.070467496657967,
+      77.56239496171476
+     ],
+     "from_landmark": "Basavasamithi Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 90.93,
+     "start": [
+      13.070627852303339,
+      77.56113097071649
+     ],
+     "end": [
+      13.070506360866705,
+      77.5619611144066
+     ],
+     "from_landmark": "Basavasamithi Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing Covering Slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 87.97,
+     "start": [
+      13.071298013669178,
+      77.56213545799257
+     ],
+     "end": [
+      13.07052203718448,
+      77.56197720766069
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "2nd Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing Covering Slabs"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P008.json"
+}

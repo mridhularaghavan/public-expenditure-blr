@@ -292,15 +292,27 @@ def is_id_list(value: str) -> bool:
 
 
 def scope_of(roads) -> str:
-    """One line describing what is in this build, read off the build itself."""
-    wards = {r["ward_name"] for r in roads if r.get("ward_name")}
-    zones = {r["zone"] for r in roads if r.get("zone")}
+    """One line describing what is in this build, read off the build itself.
+
+    Count wards by NUMBER and zones case-insensitively. The sheets spell the
+    same place several ways - ward 150 appears as Bellandur, Bellanduru and
+    Bollanduru, and a zone appears as both EAST and East - so counting the
+    strings inflates the figure. This line ends up quoted in a sentence on the
+    site, so it has to be right.
+    """
+    wards = {r["ward_no"] for r in roads if r.get("ward_no") is not None}
+    if not wards:
+        wards = {r["ward_name"] for r in roads if r.get("ward_name")}
+    zones = {str(r["zone"]).strip().lower() for r in roads if r.get("zone")}
     if not wards:
         return "BBMP road works"
     if len(wards) == 1:
-        return f"{next(iter(wards))} ward"
-    z = f" in {next(iter(zones))}" if len(zones) == 1 else f" across {len(zones)} zones"
-    return f"{len(wards)} wards{z}"
+        one = next((r["ward_name"] for r in roads if r.get("ward_name")), None)
+        return f"{one} ward" if one else "one ward"
+    if len(zones) == 1:
+        z = next(r["zone"] for r in roads if r.get("zone"))
+        return f"{len(wards)} wards in {z}"
+    return f"{len(wards)} wards across {len(zones)} zones"
 
 
 def name_cluster(members, primary_sheets) -> tuple[str, str]:

@@ -2,28 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bengaluru Road Histories</title>
 <meta name="description" content="Pick a road in Bengaluru and see every public work done on it: what was spent, by whom, when, and the documents behind it. Read from BBMP Road History sheets.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#12314f">
+<meta name="theme-color" content="#F7F6F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="design-tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="shell">
-  <!-- ONE panel. It is either finding a road, or reading one. -->
-  <aside class="panel" id="panel">
-    <div id="browse"></div>
-    <div id="road" hidden></div>
-  </aside>
+<!-- The map is the page. -->
+<div id="map"></div>
 
-  <!-- ONE map. -->
-  <main class="stage"><div id="map"></div></main>
+<!-- ONE panel. Left on a desktop, a bottom sheet on a phone. It is either
+     finding a road or reading one - never both, and never two places. -->
+<section class="panel" id="panel" data-mode="browse" aria-label="Road record">
+  <button class="grab" id="grab" type="button" aria-label="Expand or collapse"></button>
+
+  <header class="panel-head">
+    <div class="ident">
+      <span class="brand display">Road Histories</span>
+      <span class="place"><span class="wide">Bengaluru public works register</span><span class="narrow">Bengaluru</span></span>
+    </div>
+    <button class="locate" id="locate" type="button">Use my location</button>
+  </header>
+
+  <button class="back" id="back" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 5l-7 7 7 7"/></svg>Back to map</button>
+
+  <div class="panel-scroll" id="panelScroll">
+    <div id="finder">
+      <div class="field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>
+          <path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Road, ward, contractor, job number">
+      </div>
+      <div class="filters">
+        <button class="tog" id="fRepeat" type="button" aria-pressed="false">
+          <i class="sw sw-repeat"></i>Worked twice</button>
+        <button class="tog" id="fLiable" type="button" aria-pressed="false">
+          <i class="sw sw-liable"></i>Still liable</button>
+        <button class="tog" id="fAll" type="button" aria-pressed="false">All roads</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="results" id="results" hidden></div>
+    <div class="record" id="record" hidden></div>
+  </div>
+</section>
+
+<!-- What the colours on the map mean. -->
+<div class="legend" id="legend">
+  <span><i class="sw sw-road"></i>Recorded work</span>
+  <span><i class="sw sw-repeat"></i>Worked twice</span>
+  <span><i class="sw sw-liable"></i>Still liable</span>
+  <span><i class="sw sw-select"></i>Selected</span>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

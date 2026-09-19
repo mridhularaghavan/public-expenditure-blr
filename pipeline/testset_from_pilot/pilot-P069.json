@@ -1,0 +1,49 @@
+{
+ "file": "P069.pdf",
+ "job_from_filename": "184-22-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_id": [
+    "W0261"
+   ],
+   "segment_no": "184/S-W0261/S12753",
+   "total_length_m": 127.44,
+   "job_no": "184-22-000008",
+   "work_name": "RE ASPHALTING OF ROADS IN WARD NO 184 UTTARAHALLI",
+   "sanctioned_amount": 806000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/BSD/ONLINEWO/34/2022-23",
+   "work_order_date": "2022-05-07",
+   "extension_days": 3,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2024-05-25",
+   "contractor_name": "RAGHURAMLINFRASTRUCTURE",
+   "contractor_reg_no": "BBMPC1CIVIL232022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 127.44,
+     "start": [
+      12.9076386201954,
+      77.5442773103714
+     ],
+     "end": [
+      12.906566700200583,
+      77.54386425018312
+     ],
+     "from_landmark": "UTTARAHA LLI MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Resurfacing",
+     "other_work": "Asphalting"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P069.json"
+}

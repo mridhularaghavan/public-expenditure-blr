@@ -39,6 +39,29 @@ must pass arithmetic, not a confidence score:
     is 1.127x the contract while net is 1.027x — so comparing on gross
     manufactures an overrun that is not there.
 
+WHEN THE SANCTION ITSELF IS WRONG
+---------------------------------
+Judging a candidate against the sanction alone assumes the sanction is right.
+On 091-23-000013 it is not: the Road History sheet prints `Sanctioned Amount:
+100000`, while the agreement says 8,79,379 and BBMP's own bills paid
+10,36,037. The correct contract value scored 8.8x and was thrown out. A wrong
+sanction deleted a right figure.
+
+So a candidate rejected by the sanction gets a second, independent test
+against the money that actually moved:
+
+  * within 0.75 to 1.35 of NET paid -> it is this job's contract value, and
+    the SANCTION is the figure out of step. Accept it, and record the clash.
+  * 3x NET paid or more -> the agreement covers a family of sibling jobs and
+    this is the family total. 150-21-000015 and -000016 each carry ~7.97 cr
+    against a 99.99 lakh sanction, about 8 x it. 052-23-000001 carries
+    8,77,77,126 — near enough the 8,77,10,806 accepted for its sibling
+    052-23-000003. That is not a misread and must never be shown as one
+    job's contract.
+
+Nothing is corrected. Where the documents disagree, every figure is kept
+with the document it is printed on, and the disagreement is published.
+
 Every output carries `method` and `confidence`, per the standing rule.
 """
 from __future__ import annotations
@@ -68,6 +91,14 @@ OUT = _path("CONTRACTS_OUT", ROOT / "data" / "contracts.json")
 RATIO_MIN, RATIO_MAX = 0.50, 1.02
 # Treat a value within this fraction of the sanction as "the same number".
 SAME = 0.005
+# Second gate, against money that actually moved. Net, not gross, for the
+# reason in the docstring.
+PAY_MIN, PAY_MAX = 0.75, 1.35
+# At or above this multiple of net paid, the figure belongs to a family of
+# jobs, not to this one.
+PACKAGE_MIN = 3.0
+# Paid this much more than sanctioned and the sanction cannot be trusted.
+SANCTION_DOUBTED = 1.5
 
 
 def num(v):
@@ -83,6 +114,62 @@ def clean_name(s):
     return s if s and s.lower() not in ("null", "none", "n/a") else None
 
 
+def build_disagreement(job, sanc, best, basis, paid_gross, rh, doc_url):
+    """The figures BBMP printed, side by side, when they do not agree.
+
+    Nothing here is corrected, averaged or ranked. Each amount is kept with
+    the document it is printed on, and the reader decides. Publishing a
+    figure BBMP never printed would be a worse error than publishing two
+    that clash.
+    """
+    doubted = bool(sanc and paid_gross and paid_gross / sanc > SANCTION_DOUBTED)
+    if not doubted and basis != "payment_match":
+        return None
+
+    figures = []
+    if sanc:
+        figures.append({"label": "Sanctioned", "value": sanc,
+                        "source": "Road History sheet",
+                        "slot": "WB-RH",
+                        "doc": (rh or {}).get("filename"),
+                        "url": (rh or {}).get("url")})
+    if best:
+        figures.append({"label": "Agreed", "value": int(round(best["value"])),
+                        "source": "Agreement",
+                        "slot": best.get("slot"),
+                        "doc": best.get("doc"),
+                        "url": doc_url.get(best.get("doc"))})
+    if paid_gross:
+        figures.append({"label": "Paid, gross", "value": paid_gross,
+                        "source": "BBMP bill ledger",
+                        "slot": None, "doc": None, "url": None})
+    if len(figures) < 2:
+        return None
+
+    # Name which figure is the odd one out. Where the sheet and the agreement
+    # agree with each other, it is the payment that stands apart, and saying
+    # "the sanction is contradicted" would point at the wrong document.
+    if basis == "sanction_band":
+        kind = "payment_far_above_sheet_and_agreement"
+        note = ("The sheet and the agreement agree. What BBMP paid does not "
+                "match either.")
+    elif doubted:
+        kind = "sanction_contradicted_by_payment"
+        note = ("The sanctioned amount on the sheet is far below both the "
+                "agreement and what BBMP paid.")
+    else:
+        kind = "sanction_contradicted_by_agreement"
+        note = ("The sanctioned amount on the sheet does not match the "
+                "agreement or what BBMP paid.")
+
+    return {
+        "kind": kind,
+        "figures": figures,
+        "note": note,
+        "adjudicated": False,
+    }
+
+
 def main() -> None:
     if not STATE.exists():
         raise SystemExit(f"{STATE} not found — run pilot/tender_link.py first")
@@ -90,6 +177,16 @@ def main() -> None:
     roads = json.loads(ROADS.read_text())
     docs = json.loads(DOCUMENTS.read_text()) if DOCUMENTS.exists() else {"money": {}}
     money = docs.get("money", {})
+
+    # Every published figure has to name the document it is printed on, so
+    # index the file list by filename, and remember each job's Road History
+    # sheet — that is where the sanctioned amount is printed.
+    doc_url, rh_doc = {}, {}
+    for job, items in (docs.get("documents") or {}).items():
+        for it in items:
+            doc_url[it["filename"]] = it["url"]
+            if it["slot"] == "WB-RH" and job not in rh_doc:
+                rh_doc[job] = it
 
     sanctioned, contractor_rh = {}, {}
     for r in roads["roads"]:
@@ -125,6 +222,11 @@ def main() -> None:
     out, tally = {}, defaultdict(int)
     for job, s in sorted(seen.items()):
         sanc = sanctioned.get(job)
+        # Compare against NET, not gross. Gross carries taxes and deductions
+        # on top: across these jobs the median gross/contract is 1.127 while
+        # net/contract is 1.027. Flagging on gross invents overruns.
+        m = money.get(job) or {}
+        paid_net, paid_gross = m.get("net_paid"), m.get("gross_paid")
         cands = []
         for c in s["values"]:
             v = c["value"]
@@ -141,19 +243,29 @@ def main() -> None:
             else:
                 rec["ratio_to_sanctioned"] = None
                 rec["verdict"] = "no_sanction_to_check"
+
+            # The sanction gate assumes the sanction is right. Where it is
+            # not, the bills say so. Only a candidate the sanction rejected
+            # gets this second test — a value already inside the band needs
+            # no rescuing.
+            if rec["verdict"] == "out_of_band" and paid_net:
+                to_net = v / paid_net
+                rec["ratio_to_net_paid"] = round(to_net, 4)
+                if PAY_MIN <= to_net <= PAY_MAX:
+                    rec["verdict"] = "matches_payment"
+                elif to_net >= PACKAGE_MIN:
+                    rec["verdict"] = "package_level"
             cands.append(rec)
 
-        accepted = [c for c in cands if c["verdict"] == "contract_value"]
         # Several documents may restate the same figure. Take the lowest
         # accepted value: a contract is not bid upward.
+        accepted = [c for c in cands if c["verdict"] == "contract_value"]
+        basis = "sanction_band"
+        if not accepted:
+            accepted = [c for c in cands if c["verdict"] == "matches_payment"]
+            basis = "payment_match" if accepted else basis
         best = min(accepted, key=lambda c: c["value"]) if accepted else None
 
-        # Compare against NET, not gross. Gross carries taxes and deductions
-        # on top: across these 16 jobs the median gross/contract is 1.127
-        # while net/contract is 1.027. Flagging on gross invented an overrun
-        # on 10 jobs that do not have one.
-        m = money.get(job) or {}
-        paid_net, paid_gross = m.get("net_paid"), m.get("gross_paid")
         flag = None
         if best and paid_net:
             over = paid_net / best["value"]
@@ -163,21 +275,40 @@ def main() -> None:
                 flag = ("net paid is far below the agreed amount — part billed, "
                         "or the bills do not cover this contract")
 
+        # A figure accepted because it matches the payment says nothing about
+        # a discount: the sanction it would be measured against is the number
+        # under doubt. Leave it empty rather than print a negative discount.
+        by_sanction = bool(best) and basis == "sanction_band"
+
+        disagreement = build_disagreement(
+            job, sanc, best, basis, paid_gross, rh_doc.get(job), doc_url)
+
         entry = {
             "job_number": job,
             "sanctioned": sanc,
             "contract_value": best["value"] if best else None,
             "discount_pct": (round(100 * (1 - best["ratio_to_sanctioned"]), 1)
-                             if best and best.get("ratio_to_sanctioned") else None),
-            "method": ("agreement_read_by_vision, checked against the sanctioned "
-                       "amount" if best else None),
-            "confidence": ("medium" if best else "none"),
+                             if by_sanction and best.get("ratio_to_sanctioned")
+                             else None),
+            "method": (None if not best else
+                       "agreement_read_by_vision, checked against the sanctioned "
+                       "amount" if by_sanction else
+                       "agreement_read_by_vision, checked against the amount "
+                       "actually paid — the sanctioned amount disagrees"),
+            "confidence": ("none" if not best else
+                           "medium" if by_sanction else "low"),
             "confidence_note": (
+                "No value in the agreement passed the arithmetic check."
+                if not best else
                 "A model read this from a scan. It is accepted only because it "
                 "sits below the sanctioned amount and within a plausible band. "
                 "It is not confirmed against a second document."
-                if best else
-                "No value in the agreement passed the arithmetic check."),
+                if by_sanction else
+                "This figure is far above the sanctioned amount on the Road "
+                "History sheet, but within a plausible band of what BBMP "
+                "actually paid. The two documents disagree and we have not "
+                "decided which is right."),
+            "disagreement": disagreement,
             "agreement_date": sorted(s["dates"])[0] if s["dates"] else None,
             "contractor_on_agreement": sorted(s["names"])[:4],
             "contractor_on_road_history": contractor_rh.get(job),
@@ -195,6 +326,9 @@ def main() -> None:
         tally["with_contract_value"] += 1 if best else 0
         tally["with_indent"] += 1 if s["indents"] else 0
         tally["flagged"] += 1 if flag else 0
+        tally["disagreements"] += 1 if disagreement else 0
+        tally["package_level_rejected"] += 1 if any(
+            c["verdict"] == "package_level" for c in cands) else 0
 
     payload = {
         "generated": roads["generated"],
@@ -214,6 +348,8 @@ def main() -> None:
     print(f"  contract value accepted : {tally['with_contract_value']}")
     print(f"  tender indent linked    : {tally['with_indent']}")
     print(f"  payment flags raised    : {tally['flagged']}")
+    print(f"  documents disagree      : {tally['disagreements']}")
+    print(f"  package totals rejected : {tally['package_level_rejected']}")
     print(f"\nwrote {OUT}\n")
     print(f"{'job':<16}{'sanctioned':>14}{'contract':>14}{'below':>8}  flag")
     for job, e in out.items():
@@ -221,8 +357,12 @@ def main() -> None:
             print(f"{job:<16}{e['sanctioned'] or 0:>14,}{'—':>14}{'':>8}  "
                   f"no value passed")
             continue
-        print(f"{job:<16}{e['sanctioned']:>14,}{e['contract_value']:>14,.0f}"
-              f"{e['discount_pct']:>7}%  {e['payment_flag'] or ''}")
+        # A value can pass its own check while the discount is unknown,
+        # because the discount needs a sanctioned amount and some sheets do
+        # not print one. Show that as a dash rather than dying on the format.
+        cut = f"{e['discount_pct']:>6}%" if e["discount_pct"] is not None else f"{'—':>7}"
+        print(f"{job:<16}{e['sanctioned'] or 0:>14,}{e['contract_value']:>14,.0f}"
+              f"{cut}  {e['payment_flag'] or ''}")
 
 
 if __name__ == "__main__":
