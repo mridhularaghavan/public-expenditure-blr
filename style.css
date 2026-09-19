@@ -19,7 +19,13 @@
   --marking:#E0A200;     /* road-marking yellow: still liable, attention */
   --survey:#B3301A;      /* surveyor's red: the road you picked */
   --ink-link:#1F5C86;
-  --r:3px;               /* stamped, not rounded */
+  /* Two radii, doing different jobs. The large one belongs to the two
+     surfaces the page is made of; the small one to controls, which should
+     read like a stamped form rather than a pill. One radius on everything
+     is what makes a page look like a kit. */
+  --pane:14px;
+  --r:3px;
+  --gap:12px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);
@@ -34,10 +40,11 @@ a{color:var(--ink-link)}
 /* Road names and the masthead are set expanded, like street signage. */
 .signage{font-variation-settings:'wdth' 112;letter-spacing:-.005em}
 
-.shell{height:100%;display:grid;grid-template-columns:418px 1fr}
+.shell{height:100%;display:grid;grid-template-columns:418px 1fr;
+  gap:var(--gap);padding:var(--gap)}
 
 /* ---------------------------------------------------------------- panel */
-.panel{background:var(--card);border-right:1px solid var(--rule);
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--pane);
   display:flex;flex-direction:column;min-height:0;overflow:hidden}
 #browse,#road{display:flex;flex-direction:column;min-height:0;flex:1}
 /* A display rule beats the `hidden` attribute, so say so explicitly. */
@@ -98,8 +105,18 @@ a{color:var(--ink-link)}
 /* --- the timeline: the answer, and where the boldness is spent --- */
 .tlwrap{padding:20px 24px 4px}
 .tlwrap .heading{font-size:14px;font-weight:600;margin-bottom:16px}
-.ev{padding-bottom:6px}
-.ev + .ev{border-top:1px solid var(--rule);padding-top:16px}
+.tl{position:relative;padding-left:23px}
+/* The spine. It stops at the last entry rather than running past it, so the
+   line reads as the road's history and not as an open-ended axis. */
+.tl:before{content:'';position:absolute;left:4px;top:7px;bottom:14px;width:1px;
+  background:var(--rule)}
+.ev{position:relative;padding-bottom:20px}
+.ev:last-child{padding-bottom:6px}
+.ev .pip{position:absolute;left:-23px;top:5px;width:9px;height:9px;border-radius:50%;
+  background:#C9C4BB;box-shadow:0 0 0 3px var(--card)}
+.ev .pip.live{background:var(--marking)}
+.gap{position:relative;padding:2px 0 14px;font-size:12px;color:var(--faint);
+  font-variation-settings:'wdth' 94}
 .ev .when{font-size:12px;color:var(--faint);font-variation-settings:'wdth' 94}
 .ev .what{font-size:18px;font-weight:650;margin-top:3px;line-height:1.22;
   font-variation-settings:'wdth' 106}
@@ -117,12 +134,11 @@ a{color:var(--ink-link)}
 .dlp .track{height:7px;background:var(--rule);border-radius:var(--r);overflow:hidden}
 .dlp .track i{display:block;height:100%;background:var(--asphalt);opacity:.28}
 .dlp.live .track i{background:var(--marking);opacity:1}
-.dlp .cap{font-size:12px;color:var(--graphite);margin-top:6px}
+.dlp .cap{font-size:12.5px;color:var(--graphite);margin-top:7px;line-height:1.5}
 .dlp.live .cap{color:#8a6400;font-weight:600}
 .dlp .cap b{font-weight:600;color:var(--asphalt)}
 .dlp.live .cap b{color:#7a5800}
-.gap{padding:12px 0 2px;font-size:12px;color:var(--faint);
-  font-variation-settings:'wdth' 94}
+
 
 /* --- evidence, behind disclosures --- */
 details{border-top:1px solid var(--rule)}
@@ -160,7 +176,8 @@ table.kv td:first-child{color:var(--graphite);width:130px;white-space:nowrap}
 .jump:hover{text-decoration:underline}
 
 /* ---------------------------------------------------------------- map */
-.stage{position:relative;min-width:0}
+.stage{position:relative;min-width:0;border-radius:var(--pane);overflow:hidden;
+  border:1px solid var(--rule)}
 #map{position:absolute;inset:0}
 .leaflet-container{background:#E8E6E1;font-family:Archivo,system-ui,sans-serif}
 .leaflet-control-zoom a{border-radius:var(--r)!important;border:1px solid var(--rule)!important;
@@ -175,8 +192,9 @@ table.kv td:first-child{color:var(--graphite);width:130px;white-space:nowrap}
 
 @media(max-width:900px){
   html,body{overflow:auto}
-  .shell{grid-template-columns:1fr;grid-template-rows:auto 58vh;height:auto;min-height:100%}
-  .panel{border-right:0;border-bottom:1px solid var(--asphalt)}
+  .shell{grid-template-columns:1fr;grid-template-rows:auto 58vh;height:auto;
+    min-height:100%;padding:8px;gap:8px}
+  .panel{border:1px solid var(--rule)}
   #list{max-height:50vh}
   .stage{min-height:340px}
 }

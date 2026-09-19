@@ -307,7 +307,7 @@ function roadView(r) {
 function timeline(r) {
   let h = '<div class="tlwrap"><div class="heading">'
     + (r.works.length > 1 ? 'Everything done on this road, oldest first'
-                          : 'The work done on this road') + '</div>';
+                          : 'The work done on this road') + '</div><div class="tl">';
   const today = new Date().toISOString().slice(0, 10);
   r.works.forEach((w, i) => {
     const c = CONTRACTS[w.job_number] || {};
@@ -320,7 +320,7 @@ function timeline(r) {
         w.work_order_date) + '</div>';
     }
 
-    h += '<div class="ev">'
+    h += '<div class="ev"><div class="pip' + (live ? ' live' : '') + '"></div>'
       + '<div class="when">' + niceDate(w.work_order_date) + '</div>'
       + '<div class="what">' + esc((w.work_types || []).join(', ')
           || w.work_name || 'Work') + '</div>'
@@ -335,7 +335,7 @@ function timeline(r) {
       + liability(w, live, today)
       + '</div>';
   });
-  return h + '</div>';
+  return h + '</div></div>';
 }
 
 // The defect liability period, drawn. It is the one fact that says whether
@@ -344,7 +344,8 @@ function timeline(r) {
 // one is drawn in road-marking yellow with the share elapsed.
 function liability(w, live, today) {
   if (!w.dlp_to) return '<div class="dlp"><div class="cap">'
-    + 'No defect liability period on the sheet</div></div>';
+    + 'The document did not state a defect liability period for this work.'
+    + '</div></div>';
   const from = w.dlp_from || w.work_order_date;
   let pct = 100;
   if (live && from) {
@@ -356,11 +357,13 @@ function liability(w, live, today) {
   return '<div class="dlp' + (live ? ' live' : '') + '">'
     + '<div class="track"><i style="width:' + pct + '%"></i></div>'
     + '<div class="cap">' + (live
-        ? 'Contractor answerable for defects for another <b>' + months
-          + (months === 1 ? ' month</b>, until ' : ' months</b>, until ')
-          + niceDate(w.dlp_to)
-        : 'Contractor stopped being answerable on <b>' + niceDate(w.dlp_to)
-          + '</b>. Repairs after that date are paid for again.')
+        ? 'The contractor is still liable for defects on this stretch until <b>'
+          + niceDate(w.dlp_to) + '</b>, another ' + months
+          + (months === 1 ? ' month' : ' months') + '. Defects should be put '
+          + 'right at their cost.'
+        : 'The contractor is no longer liable for defects on this stretch. '
+          + 'Their liability ended on <b>' + niceDate(w.dlp_to) + '</b>. '
+          + 'Repairs after that date are paid for again by the city.')
     + '</div></div>';
 }
 
