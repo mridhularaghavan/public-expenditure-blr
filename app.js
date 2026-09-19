@@ -437,44 +437,48 @@ function hit(r) {
 // Each entry names LOCALITIES, never a ward number. Bengaluru has run three
 // ward schemes - 198, 225 and 243 - and a ward number without its scheme is
 // meaningless, so a number here would be a false precision.
+//
+// `name` is the road's name and the only thing ever shown. `typed` holds
+// spellings people actually enter, including common misspellings; they are
+// search keys, never labels.
 const WELL_KNOWN = [
-  { name: 'MG Road', alias: ['mahatma gandhi road'], where: ['Shantala Nagar'], zone: 'East' },
-  { name: 'Brigade Road', alias: [], where: ['Shantala Nagar'], zone: 'East' },
-  { name: 'Church Street', alias: [], where: ['Shantala Nagar'], zone: 'East' },
-  { name: 'Commercial Street', alias: [], where: ['Shivajinagar'], zone: 'East' },
-  { name: 'Cunningham Road', alias: [], where: ['Vasanth Nagar'], zone: 'East' },
-  { name: 'Residency Road', alias: [], where: ['Shantala Nagar'], zone: 'East' },
-  { name: 'Richmond Road', alias: [], where: ['Shantala Nagar'], zone: 'East' },
-  { name: 'Infantry Road', alias: [], where: ['Shivajinagar'], zone: 'East' },
-  { name: 'Queens Road', alias: [], where: ['Vasanth Nagar'], zone: 'East' },
-  { name: 'Indiranagar 100 Feet Road', alias: ['indranagar 100 feet',
+  { name: 'MG Road', typed: ['mahatma gandhi road'], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Brigade Road', typed: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Church Street', typed: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Commercial Street', typed: [], where: ['Shivajinagar'], zone: 'East' },
+  { name: 'Cunningham Road', typed: [], where: ['Vasanth Nagar'], zone: 'East' },
+  { name: 'Residency Road', typed: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Richmond Road', typed: [], where: ['Shantala Nagar'], zone: 'East' },
+  { name: 'Infantry Road', typed: [], where: ['Shivajinagar'], zone: 'East' },
+  { name: 'Queens Road', typed: [], where: ['Vasanth Nagar'], zone: 'East' },
+  { name: 'Indiranagar 100 Feet Road', typed: ['indranagar 100 feet',
       'indiranagar 100 ft', '100 feet road indiranagar', 'cmh 100 feet'],
     where: ['Indiranagar'], zone: 'East' },
-  { name: 'CMH Road', alias: ['chinmaya mission hospital road'],
+  { name: 'CMH Road', typed: ['chinmaya mission hospital road'],
     where: ['Indiranagar'], zone: 'East' },
-  { name: 'Old Airport Road', alias: ['hal airport road'],
+  { name: 'Old Airport Road', typed: ['hal airport road'],
     where: ['Domlur', 'HAL Airport'], zone: 'East' },
-  { name: 'Koramangala 80 Feet Road', alias: ['koramangala 80 ft'],
+  { name: 'Koramangala 80 Feet Road', typed: ['koramangala 80 ft'],
     where: ['Koramangala'], zone: 'South' },
-  { name: 'Sarjapur Road', alias: [], where: ['Bellandur', 'HSR Layout'],
+  { name: 'Sarjapur Road', typed: [], where: ['Bellandur', 'HSR Layout'],
     zone: 'Mahadevapura' },
-  { name: 'Bannerghatta Road', alias: [], where: ['Bilekahalli', 'JP Nagar'],
+  { name: 'Bannerghatta Road', typed: [], where: ['Bilekahalli', 'JP Nagar'],
     zone: 'Bommanahalli' },
-  { name: 'Hosur Road', alias: [], where: ['Bommanahalli'], zone: 'Bommanahalli' },
-  { name: 'Outer Ring Road', alias: ['orr'], where: ['Bellandur', 'Marathahalli'],
+  { name: 'Hosur Road', typed: [], where: ['Bommanahalli'], zone: 'Bommanahalli' },
+  { name: 'Outer Ring Road', typed: ['orr'], where: ['Bellandur', 'Marathahalli'],
     zone: 'several zones' },
-  { name: 'Old Madras Road', alias: [], where: ['K R Pura', 'Ramamurthy Nagar'],
+  { name: 'Old Madras Road', typed: [], where: ['K R Pura', 'Ramamurthy Nagar'],
     zone: 'Mahadevapura' },
-  { name: 'Bellary Road', alias: ['hebbal road'], where: ['Sanjay Nagar', 'Hebbal'],
+  { name: 'Bellary Road', typed: ['hebbal road'], where: ['Sanjay Nagar', 'Hebbal'],
     zone: 'East' },
-  { name: 'Jayanagar 4th Block', alias: [], where: ['Jayanagar'], zone: 'South' },
-  { name: 'Kanakapura Road', alias: [], where: ['Uttarahalli', 'Padmanabhanagar'],
+  { name: 'Jayanagar 4th Block', typed: [], where: ['Jayanagar'], zone: 'South' },
+  { name: 'Kanakapura Road', typed: [], where: ['Uttarahalli', 'Padmanabhanagar'],
     zone: 'South' },
-  { name: 'Mysore Road', alias: [], where: ['Nayandahalli', 'Rajarajeshwari Nagara'],
+  { name: 'Mysore Road', typed: [], where: ['Nayandahalli', 'Rajarajeshwari Nagara'],
     zone: 'RR Nagara' },
-  { name: 'Magadi Road', alias: [], where: ['Kamakshipalya', 'Vijayanagar'],
+  { name: 'Magadi Road', typed: [], where: ['Kamakshipalya', 'Vijayanagar'],
     zone: 'West' },
-  { name: 'Tumkur Road', alias: ['tumakuru road'], where: ['Yeshwanthpur', 'Peenya'],
+  { name: 'Tumkur Road', typed: ['tumakuru road'], where: ['Yeshwanthpur', 'Peenya'],
     zone: 'Dasarahalli' }
 ];
 
@@ -489,12 +493,12 @@ function wellKnown(q) {
   if (qc.length < 2) return null;
   const qt = qc.split(' ');
   for (const e of WELL_KNOWN) {
-    for (const label of [e.name].concat(e.alias)) {
+    for (const label of [e.name].concat(e.typed)) {
       const lc = core(label);
       if (!lc) continue;
       if (qc.includes(lc) || (qc.length >= 4 && lc.includes(qc))) return e;
-      // Tolerate a misspelling in one token: "indranagar 100 feet" still has
-      // "100" and "feet" in common with "indiranagar 100 feet".
+      // Tolerate one misspelt token: a query of "indranagar 100 feet" still
+      // shares "100" and "feet" with "indiranagar 100 feet".
       const lt = lc.split(' ');
       if (lt.length > 1 && lt.filter(t => qt.includes(t)).length >= 2) return e;
     }
