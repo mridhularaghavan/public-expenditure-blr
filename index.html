@@ -15,63 +15,15 @@
 <body>
 
 <div class="shell">
-
-  <!-- icon rail -->
-  <nav class="rail">
-    <a class="logo" href="." title="Bengaluru Road Histories" aria-label="Home">
-      <img src="favicon.svg" alt="">
-    </a>
-    <button class="rbtn on" data-view="roads" title="Roads" aria-label="Roads">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-           stroke-linecap="round"><path d="M12 3v3M12 10v4M12 18v3"/>
-        <path d="M6 21 8 3M18 21 16 3"/></svg>
-    </button>
-    <button class="rbtn" data-view="history" title="Roads with a history"
-            aria-label="Roads with a history">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-           stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg>
-    </button>
-    <button class="rbtn" data-view="active" title="Contractor still liable"
-            aria-label="Contractor still liable">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-           stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3l7.5 3.2v5c0 4.6-3.1 8.1-7.5 9.5-4.4-1.4-7.5-4.9-7.5-9.5v-5z"/>
-        <path d="M9.3 12.2l1.9 1.9 3.6-3.8"/></svg>
-    </button>
-    <div class="rspace"></div>
-    <button class="rbtn" id="aboutBtn" title="About this data" aria-label="About this data">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-           stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/>
-        <path d="M12 11v5.5M12 7.8v.2"/></svg>
-    </button>
-  </nav>
-
-  <!-- left panel -->
-  <aside class="panel">
-    <header class="phead">
-      <h1>Road Histories</h1>
-      <div class="sub" id="sub">loading&hellip;</div>
-      <div class="searchwrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-             stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="q" placeholder="Road, landmark, ward, contractor&hellip;" autocomplete="off">
-      </div>
-    </header>
-    <div class="filters" id="filters"></div>
-    <div class="count" id="count"></div>
-    <div id="list"></div>
+  <!-- ONE panel. It is either finding a road, or reading one. -->
+  <aside class="panel" id="panel">
+    <div id="browse"></div>
+    <div id="road" hidden></div>
   </aside>
 
-  <!-- map + bottom bar -->
-  <main class="stage">
-    <div id="map"></div>
-    <section id="bottom" class="bottom" hidden></section>
-  </main>
-
+  <!-- ONE map. -->
+  <main class="stage"><div id="map"></div></main>
 </div>
-
-<div id="detail"><div id="dbody"></div></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
