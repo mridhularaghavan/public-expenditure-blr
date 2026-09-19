@@ -48,10 +48,19 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STATE = ROOT / "pipeline" / "tender_link" / "state.json"
-ROADS = ROOT / "data" / "roads.json"
-DOCUMENTS = ROOT / "data" / "documents.json"
-OUT = ROOT / "data" / "contracts.json"
+
+
+def _path(var: str, default: Path) -> Path:
+    """Run-path override, as in the read steps."""
+    import os
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+STATE = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link") / "state.json"
+ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
+DOCUMENTS = _path("DOCS_OUT", ROOT / "data" / "documents.json")
+OUT = _path("CONTRACTS_OUT", ROOT / "data" / "contracts.json")
 
 # A contract is bid below the estimate, sometimes well below, but never a
 # tenth of it and never above it by more than rounding. Outside this band the

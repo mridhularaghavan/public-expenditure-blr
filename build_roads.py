@@ -491,8 +491,13 @@ def build_road(idx: int, members: list[dict], primary_sheets: set,
         "ward_no": ward_no,
         "ward_name": ward_name,
         "zone": zone.most_common(1)[0][0] if zone else None,
+        # A segment whose two points disagree with its own printed length has
+        # at least one bad coordinate, so the line between them is not where
+        # the work was. It is counted and its length is kept — the page still
+        # says a road of that length was worked on — but it is never drawn.
         "geometry": [{"a": m["a"], "b": m["b"], "job": m["job"], "n": m["n"]}
-                     for m in members],
+                     for m in members if m["len_ok"] is not False],
+        "segments_not_drawn": sum(1 for m in members if m["len_ok"] is False),
         "n_segments": len(members),
         "length_m": round(sum(m["len"] or 0 for m in members), 1),
         "works": works,

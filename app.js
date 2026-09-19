@@ -383,7 +383,11 @@ function payments(r) {
   const rows = r.works.map(w => {
     const c = CONTRACTS[w.job_number] || {};
     const m = MONEY[w.job_number] || {};
-    return '<tr><td>' + niceDate(w.work_order_date) + '</td><td>'
+    // Sibling works share a date and a sanction ceiling, so the rows can look
+    // like the same payment listed twice. The job number is what tells them
+    // apart, and it is the number a citizen quotes when they ask BBMP.
+    return '<tr><td>' + niceDate(w.work_order_date)
+      + '<div class="jobno">' + esc(w.job_number) + '</div></td><td>'
       + 'Sanctioned ' + (money(w.sanctioned) || '—')
       + (c.contract_value ? '<br>Agreed ' + money(c.contract_value)
           + (c.discount_pct != null ? ' (' + c.discount_pct + '% below)' : '') : '')

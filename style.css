@@ -141,6 +141,7 @@ table.kv td:first-child{color:var(--ink-2);width:132px;white-space:nowrap}
   color:var(--ink-2);border-left:3px solid var(--ink);padding:2px 0 2px var(--s3);
   max-width:52ch}
 .flagtxt{color:var(--stamp);font-weight:600}
+.jobno{font-size:var(--t-caption);color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:var(--s1)}
 .sg{font-size:var(--t-small);color:var(--ink-2);padding:7px 0;
   border-bottom:1px solid var(--rule-2);line-height:1.45}
 .sg:last-of-type{border-bottom:0}

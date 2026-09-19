@@ -9,12 +9,30 @@ All amounts are integers in rupees.
 import csv, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "out"
+
+
+def _path(var: str, default: pathlib.Path) -> pathlib.Path:
+    """Run-path override, as in the read steps, so this exports whichever run
+    the map is currently serving rather than always the first one."""
+    import os
+    v = os.environ.get(var)
+    return pathlib.Path(v).expanduser().resolve() if v else default
+
+
+CC = _path("CC_OUT", ROOT / "pipeline/cc") / "completion.json"
+LINKS = _path("TENDER_OUT", ROOT / "pipeline/tender_link") / "links.json"
+CONTRACTS = _path("CONTRACTS_OUT", ROOT / "data/contracts.json")
+OUT = _path("CSV_OUT", ROOT / "out")
 
 
 def rupees(v):
-    """Amounts are integers in rupees. The vision reads come back as floats."""
-    return "" if v is None else int(round(float(v)))
+    """Amounts are integers in rupees. The vision reads come back as floats,
+    and a tender row with no published value comes through as NaN, which is
+    not a number and must not be written as one."""
+    if v is None:
+        return ""
+    f = float(v)
+    return "" if f != f else int(round(f))          # f != f is true only for NaN
 
 
 def blank(v):
@@ -22,7 +40,7 @@ def blank(v):
 
 
 def completion():
-    cc = json.loads((ROOT / "pipeline/cc/completion.json").read_text())
+    cc = json.loads(CC.read_text())
     cols = ["job_number", "sanctioned", "agreed", "final_cost", "paid_net",
             "excess", "saving", "completion_date", "statement", "verdict", "note"]
     rows = []
@@ -46,7 +64,7 @@ def completion():
 
 
 def tender_links():
-    tl = json.loads((ROOT / "pipeline/tender_link/links.json").read_text())
+    tl = json.loads(LINKS.read_text())
     cols = ["job_number", "indent", "method", "confidence", "tender_number",
             "title", "estimated_value", "published", "status"]
     rows = []
@@ -68,7 +86,7 @@ def tender_links():
 
 
 def contracts():
-    c = json.loads((ROOT / "data/contracts.json").read_text())
+    c = json.loads(CONTRACTS.read_text())
     cols = ["job_number", "sanctioned", "contract_value", "discount_pct", "agreement_date",
             "contractor_on_agreement", "contractor_on_road_history",
             "tender_notification_numbers", "tender_indent", "paid_net", "paid_gross",
@@ -110,6 +128,7 @@ def write(path, cols, rows):
 
 
 if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
     n, counts = completion()
     print(f"6_completion.csv    {n} works  {counts}")
     n, jobs = tender_links()

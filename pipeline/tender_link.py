@@ -384,14 +384,21 @@ def ask(pages: list[Path]) -> dict:
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")
              for p in pages]
     parts.append(types.Part.from_text(text=VISION_PROMPT))
+    # Without a timeout one hung request stalls the whole run silently. The
+    # first attempt of this pass did exactly that: 0% CPU for an hour.
+    cfg = dict(response_mime_type="application/json",
+               temperature=0, max_output_tokens=2000)
+    try:
+        cfg["http_options"] = types.HttpOptions(timeout=180_000)
+    except AttributeError:
+        pass                      # older SDK: no per-request timeout to set
+
     last = None
     for attempt in range(3):
         try:
             r = client().models.generate_content(
                 model=model, contents=parts,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0, max_output_tokens=2000))
+                config=types.GenerateContentConfig(**cfg))
             rec = json.loads(r.text)
             return rec if isinstance(rec, dict) else {}
         except json.JSONDecodeError as e:
