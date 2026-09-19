@@ -42,8 +42,9 @@ function span(a, b) {
 }
 
 // Roads whose colour says how much history they carry.
-const colorOf = r => r.summary.n_works > 2 ? '#c0342b'
-  : r.summary.n_works > 1 ? '#e07a2f' : '#7d9ab2';
+// Asphalt for a road with one work, road-marking yellow where more than one
+// work has been done, surveyor's red for the road being read.
+const colorOf = r => r.summary.n_works > 1 ? '#E0A200' : '#4A4741';
 
 Promise.all([
   fetch('data/roads.json').then(r => r.json()),
@@ -105,7 +106,7 @@ function init(meta) {
     lines[r.road_id] = [];
     r.geometry.forEach(s => {
       const ln = L.polyline([[s.a[1], s.a[0]], [s.b[1], s.b[0]]],
-        { color: colorOf(r), weight: hist ? 7 : 5, opacity: hist ? .95 : .7 })
+        { color: colorOf(r), weight: hist ? 7 : 4, opacity: hist ? 1 : .75 })
         .bindTooltip('<b>' + esc(r.name) + '</b><br>' + r.summary.n_works + ' work'
           + (hist ? 's' : ''), { sticky: true })
         .on('click', () => openRoad(r.road_id));
@@ -130,9 +131,11 @@ function init(meta) {
 
   document.getElementById('browse').innerHTML =
     '<div class="top"><h1>Road Histories</h1>'
-    + '<div class="sub">' + meta.counts.roads + ' roads · ' + meta.counts.works
-    + ' works · ' + meta.counts.roads_with_more_than_one_work
-    + ' with more than one work<br>' + esc(meta.scope) + '</div>'
+    + '<div class="sub"><b>' + meta.counts.roads + ' roads</b> carrying '
+    + meta.counts.works + ' public works. '
+    + meta.counts.roads_with_more_than_one_work
+    + ' of them have been worked on more than once.<br>'
+    + 'Read from BBMP road history sheets for ' + esc(meta.scope) + '.</div>'
     + '<div class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"'
     + ' stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/>'
     + '<path d="M20 20l-3.6-3.6"/></svg>'
@@ -162,9 +165,9 @@ function emphasise() {
     const chosen = sel === r.road_id;
     const hist = r.summary.n_works > 1;
     (lines[r.road_id] || []).forEach(ln => ln.setStyle(
-      !sel ? { color: colorOf(r), weight: hist ? 7 : 5, opacity: hist ? .95 : .7 }
-      : chosen ? { color: '#c0342b', weight: 9, opacity: 1 }
-               : { color: '#9fb0c0', weight: 3, opacity: .35 }));
+      !sel ? { color: colorOf(r), weight: hist ? 7 : 4, opacity: hist ? 1 : .75 }
+      : chosen ? { color: '#B3301A', weight: 9, opacity: 1 }
+               : { color: '#A8A49C', weight: 3, opacity: .38 }));
     if (chosen) (lines[r.road_id] || []).forEach(ln => ln.bringToFront());
   });
 }
@@ -193,7 +196,8 @@ function renderList() {
 
   const works = new Set(vis.flatMap(r => r.works.map(w => w.job_number)));
   document.getElementById('count').textContent =
-    vis.length + ' roads · ' + works.size + ' works';
+    vis.length + (vis.length === 1 ? ' road, ' : ' roads, ')
+    + works.size + (works.size === 1 ? ' work' : ' works');
 
   const sorted = vis.slice().sort((a, b) =>
     b.summary.n_works - a.summary.n_works || b.length_m - a.length_m);
@@ -204,19 +208,35 @@ function renderList() {
       ? yr(s.first_work_date) + (yr(s.last_work_date) !== yr(s.first_work_date)
           ? '–' + yr(s.last_work_date) : '') : '';
     return '<button class="item" data-r="' + esc(r.road_id) + '">'
-      + '<div class="nm">' + esc(r.name) + '</div>'
-      + '<div class="wd">' + esc(r.ward_name || '') + ' · ' + r.length_m + ' m</div>'
+      + '<div class="nm signage">' + esc(r.name) + '</div>'
+      + '<div class="wd">' + esc(r.ward_name || '') + ', ' + r.length_m + ' m</div>'
       + '<div class="tags">'
-      + '<span class="tag' + (s.n_works > 1 ? ' hist' : '') + '">'
+      + '<span' + (s.n_works > 1 ? ' class="many"' : '') + '>'
       + s.n_works + (s.n_works > 1 ? ' works' : ' work') + '</span>'
-      + (years ? '<span class="dot"></span><span class="tag">' + years + '</span>' : '')
-      + (s.dlp_status === 'ACTIVE'
-          ? '<span class="dot"></span><span class="tag act">still liable</span>' : '')
+      + (years ? '<span>' + years + '</span>' : '')
+      + (s.dlp_status === 'ACTIVE' ? '<span class="live">still liable</span>' : '')
       + '</div></button>';
-  }).join('') : '<div class="empty">No roads match.</div>';
+  }).join('') : '<div class="empty">' + emptyWords() + '</div>';
 
   document.querySelectorAll('.item').forEach(el =>
     el.onclick = () => openRoad(el.dataset.r));
+}
+
+
+// An empty result should say what it means. "Contractor still liable"
+// returning nothing is not a dead end - it is the finding.
+function emptyWords() {
+  if (onlyActive) {
+    const last = ROADS.flatMap(r => r.works.map(w => w.dlp_to))
+      .filter(Boolean).sort().pop();
+    return 'No road here still has a contractor answerable for defects.'
+      + (last ? '<br><br>The last defect liability period ended on '
+                + niceDate(last) + '. Every repair since then has been paid '
+                + 'for again.' : '');
+  }
+  if (onlyHistory) return 'No road in this view has been worked on more than once.';
+  if (query) return 'Nothing matches \u201c' + esc(query) + '\u201d.';
+  return 'No roads to show.';
 }
 
 // ---------------------------------------------------------------- road view
@@ -261,9 +281,9 @@ function roadView(r) {
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"'
     + ' stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
     + 'All roads</button>'
-    + '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
-    + '<div class="where">' + esc(r.ward_name || '') + ' · ward '
-    + esc(r.ward_no || '?') + ' · ' + esc(r.zone || '') + '</div>'
+    + '<div class="rhead"><h2 class="signage">' + esc(r.name) + '</h2>'
+    + '<div class="where">Ward ' + esc(r.ward_no || '?') + ', '
+    + esc(r.ward_name || '') + ', in ' + esc(r.zone || '') + ' zone</div>'
     + '<div class="facts">'
     + '<div><b>' + s.n_works + '</b>work' + (s.n_works > 1 ? 's' : '') + '</div>'
     + '<div><b>' + r.length_m + '</b>metres</div>'
@@ -285,31 +305,63 @@ function roadView(r) {
 
 // --- the answer: what happened here, in order
 function timeline(r) {
-  let h = '<div class="tlwrap"><h3>What happened here</h3><div class="tl">';
-  r.works.forEach(w => {
+  let h = '<div class="tlwrap"><div class="heading">'
+    + (r.works.length > 1 ? 'Everything done on this road, oldest first'
+                          : 'The work done on this road') + '</div>';
+  const today = new Date().toISOString().slice(0, 10);
+  r.works.forEach((w, i) => {
     const c = CONTRACTS[w.job_number] || {};
     const m = MONEY[w.job_number] || {};
-    const active = w.dlp_status === 'ACTIVE';
-    h += '<div class="ev"><div class="pip' + (active ? ' act' : '') + '"></div>'
+    const live = w.dlp_status === 'ACTIVE';
+
+    // The gap since the previous work, stated rather than left to arithmetic.
+    if (i > 0 && w.work_order_date && r.works[i - 1].work_order_date) {
+      h += '<div class="gap">' + span(r.works[i - 1].work_order_date,
+        w.work_order_date) + '</div>';
+    }
+
+    h += '<div class="ev">'
       + '<div class="when">' + niceDate(w.work_order_date) + '</div>'
-      + '<div class="what">' + esc((w.work_types || []).join(' · ')
+      + '<div class="what">' + esc((w.work_types || []).join(', ')
           || w.work_name || 'Work') + '</div>'
       + '<div class="who">' + esc(w.contractor || 'contractor not stated') + '</div>'
       + '<div class="money">'
-      + '<div>Sanctioned<b>' + (money(w.sanctioned) || '—') + '</b></div>'
+      + '<div>Sanctioned<b>' + (money(w.sanctioned) || '\u2014') + '</b></div>'
       + (c.contract_value ? '<div>Agreed<b>' + money(c.contract_value) + '</b>'
           + (c.discount_pct != null
-              ? '<span class="cut">' + c.discount_pct + '% below</span>' : '') + '</div>' : '')
+              ? '<span class="cut">' + c.discount_pct + '% under</span>' : '') + '</div>' : '')
       + (m.net_paid ? '<div>Paid<b>' + money(m.net_paid) + '</b></div>' : '')
       + '</div>'
-      + '<div class="liable' + (active ? ' on' : '') + '">'
-      + (w.dlp_to
-          ? (active ? 'Contractor still liable for defects until <b>' + niceDate(w.dlp_to) + '</b>'
-                    : 'Contractor stopped being liable on <b>' + niceDate(w.dlp_to) + '</b>')
-          : 'No defect liability period stated') + '</div>'
+      + liability(w, live, today)
       + '</div>';
   });
-  return h + '</div></div>';
+  return h + '</div>';
+}
+
+// The defect liability period, drawn. It is the one fact that says whether
+// anyone is still answerable for this stretch, so it gets the only loud
+// element on the page. An expired window is drawn spent and grey; a running
+// one is drawn in road-marking yellow with the share elapsed.
+function liability(w, live, today) {
+  if (!w.dlp_to) return '<div class="dlp"><div class="cap">'
+    + 'No defect liability period on the sheet</div></div>';
+  const from = w.dlp_from || w.work_order_date;
+  let pct = 100;
+  if (live && from) {
+    const a = new Date(from), b = new Date(w.dlp_to), now = new Date(today);
+    pct = Math.max(2, Math.min(100, Math.round(100 * (now - a) / (b - a))));
+  }
+  const months = Math.round(
+    (new Date(w.dlp_to) - new Date(today)) / (1000 * 60 * 60 * 24 * 30.44));
+  return '<div class="dlp' + (live ? ' live' : '') + '">'
+    + '<div class="track"><i style="width:' + pct + '%"></i></div>'
+    + '<div class="cap">' + (live
+        ? 'Contractor answerable for defects for another <b>' + months
+          + (months === 1 ? ' month</b>, until ' : ' months</b>, until ')
+          + niceDate(w.dlp_to)
+        : 'Contractor stopped being answerable on <b>' + niceDate(w.dlp_to)
+          + '</b>. Repairs after that date are paid for again.')
+    + '</div></div>';
 }
 
 // --- evidence, behind disclosures
@@ -344,7 +396,7 @@ function documents(r) {
     const by = {};
     d.forEach(x => { (by[x.type] = by[x.type] || []).push(x); });
     body += '<div class="dgroup"><div class="dt">' + esc(w.job_number)
-      + ' · ' + niceDate(w.work_order_date) + '</div></div>'
+      + ', ' + niceDate(w.work_order_date) + '</div></div>'
       + Object.keys(by).sort().map(t => {
         const why = (Object.values(LEGEND).find(x => x.type === t) || {}).what_it_is || '';
         return '<div class="dgroup"><div class="dt">' + esc(t) + '</div>'
