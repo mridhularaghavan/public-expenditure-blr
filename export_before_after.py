@@ -157,6 +157,14 @@ def main() -> None:
     cmp_df = pd.DataFrame(cmp_rows).sort_values("job_number")
 
     # ---------------------------------------------------------- HISTORY
+    # A work's total mapped length, across every road it touches. Needed to
+    # say how much of a work landed on one particular road.
+    work_total_m = {}
+    for r in roads["roads"]:
+        for w in r["works"]:
+            work_total_m[w["job_number"]] = work_total_m.get(w["job_number"], 0.0) \
+                + sum(s["len"] or 0 for s in w["segments_here"])
+
     hist_rows = []
     for r in roads["roads"]:
         if r["summary"]["n_works"] < 2:
@@ -180,8 +188,26 @@ def main() -> None:
                 "dlp_to": w["dlp_to"],
                 "dlp_status": w["dlp_status"],
                 "n_documents": len(dl),
-                "segments_on_this_road":
+                # These are the segment NUMBERS printed on the sheet, not a
+                # count. Segment numbers are not consecutive, so "13" means
+                # row 13 of that work's table, not thirteen segments.
+                "n_segments_on_this_road": len(w["segments_here"]),
+                "segment_numbers_on_this_road":
                     " ".join(str(s["n"]) for s in w["segments_here"]),
+                "length_on_this_road_m":
+                    round(sum(s["len"] or 0 for s in w["segments_here"]), 1),
+                "work_total_mapped_m": round(work_total_m[w["job_number"]], 1),
+                "share_of_work_length_pct": (
+                    round(100 * sum(s["len"] or 0 for s in w["segments_here"])
+                          / work_total_m[w["job_number"]], 1)
+                    if work_total_m.get(w["job_number"]) else None),
+                # An ESTIMATE, not a figure from any document. It splits the
+                # sanction by length. Real roads do not cost the same per
+                # metre, so treat it as an order of magnitude only.
+                "sanctioned_prorata_ESTIMATE": (
+                    round(w["sanctioned"] * sum(s["len"] or 0 for s in w["segments_here"])
+                          / work_total_m[w["job_number"]])
+                    if w.get("sanctioned") and work_total_m.get(w["job_number"]) else None),
             })
     hist_df = pd.DataFrame(hist_rows).sort_values(
         ["road_id", "work_order_date"])

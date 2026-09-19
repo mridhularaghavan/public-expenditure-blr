@@ -13,7 +13,7 @@
 const SHADES = { 1: '#7aa5c4', 2: '#e8833a', 3: '#c0342b' };
 const colorOf = r => SHADES[Math.min(r.summary.n_works, 3)] || SHADES[3];
 
-let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {};
+let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {}, CONTRACTS = {};
 let map, layers = {}, sel = null;
 let filt = { history: false, dlp: 'All', zone: 'All', conf: 'All' }, query = '';
 
@@ -48,10 +48,13 @@ function span(a, b) {
 
 Promise.all([
   fetch('data/roads.json').then(r => r.json()),
-  fetch('data/documents.json').then(r => r.json())
-]).then(([r, d]) => {
+  fetch('data/documents.json').then(r => r.json()),
+  // The contract layer is optional: the map still works without it.
+  fetch('data/contracts.json').then(r => r.json()).catch(() => ({ contracts: {} }))
+]).then(([r, d, c]) => {
   ROADS = r.roads;
   DOCS = d.documents; MONEY = d.money; LEGEND = d.slot_legend;
+  CONTRACTS = c.contracts || {};
   document.getElementById('sub').textContent =
     r.counts.roads + ' roads · ' + r.counts.works + ' works · '
     + r.counts.segments_used + ' segments · '
@@ -297,6 +300,7 @@ function card(r) {
             + (m.n_bills ? ' <span class="tiny">over ' + m.n_bills + ' bill'
               + (m.n_bills > 1 ? 's' : '') + '</span>' : '')
           : 'no bill matched') + '</td></tr>'
+      + contractRows(w.job_number)
       + '<tr><td>Defect liability</td><td><span class="pill ' + wk + '">' + esc(w.dlp_status) + '</span> '
       + (w.dlp_from || w.dlp_to ? niceDate(w.dlp_from) + ' → ' + niceDate(w.dlp_to) : 'not stated')
       + '</td></tr>'
@@ -346,6 +350,55 @@ function card(r) {
       + g.n + ' · ' + esc(g.job) + '</div>').join('')
     + '<div class="note">A straight line between the start and end point BBMP recorded. '
     + 'A curved road draws as a chord.</div></div>';
+  return h;
+}
+
+
+// The agreement says what the contractor actually signed for. The Road
+// History sheet says only what was sanctioned. The gap between them is the
+// discount the contractor bid, and it is the number the KPPP export does not
+// carry -- there, `value` is a copy of `estimatedValue` on every row.
+//
+// Read by a model from a scan, then checked against the sanctioned amount.
+// It is labelled medium confidence and never presented as audited.
+function contractRows(job) {
+  const c = CONTRACTS[job];
+  if (!c) return '';
+  let h = '';
+  if (c.contract_value) {
+    h += '<tr><td>Agreed</td><td><b>' + money(c.contract_value) + '</b>'
+      + (c.discount_pct != null
+          ? ' <span class="disc">' + c.discount_pct + '% below sanction</span>' : '')
+      + '<div class="tiny">' + esc(c.method || '') + '</div></td></tr>';
+  }
+  if (c.agreement_date) {
+    h += '<tr><td>Agreement date</td><td>' + niceDate(c.agreement_date) + '</td></tr>';
+  }
+  // Two sources for the same contractor. Worth showing when they disagree.
+  const onAg = (c.contractor_on_agreement || []).filter(Boolean);
+  if (onAg.length) {
+    const rh = (c.contractor_on_road_history || '').toLowerCase().replace(/[^a-z]/g, '');
+    const same = onAg.some(n => n.toLowerCase().replace(/[^a-z]/g, '') === rh);
+    h += '<tr><td>On the agreement</td><td>' + onAg.map(esc).join('<br>')
+      + (same ? '' : '<div class="tiny">Written differently on the Road History '
+                   + 'sheet. Both are shown as printed.</div>') + '</td></tr>';
+  }
+  if ((c.tender_notification_numbers || []).length) {
+    h += '<tr><td>BBMP tender notice</td><td>'
+      + c.tender_notification_numbers.map(esc).join('<br>')
+      + '<div class="tiny">BBMP\u2019s own number. It does not match the '
+      + 'e-procurement records.</div></td></tr>';
+  }
+  if (c.tender_indent) {
+    h += '<tr><td>Tender</td><td><span class="pill act">LINKED</span> '
+      + 'WORK_INDENT' + esc(c.tender_indent)
+      + '<div class="tiny">Printed in this work\u2019s own documents and matched '
+      + 'to the tender records.</div></td></tr>';
+  }
+  if (c.payment_flag) {
+    h += '<tr><td>Check</td><td><span class="flagtxt">' + esc(c.payment_flag)
+      + '</span></td></tr>';
+  }
   return h;
 }
 

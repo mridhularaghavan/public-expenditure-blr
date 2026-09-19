@@ -147,3 +147,7 @@ table.kv td:first-child{color:var(--mut);width:118px;white-space:nowrap}
 
 .warnnote{font-size:11.5px;line-height:1.45;margin-top:7px;color:#7a5a00;
   background:#fff8ec;border:1px solid #f0dfc4;border-radius:7px;padding:7px 9px}
+
+.disc{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.2px;
+  background:#e7f5ed;color:var(--ok);padding:2px 6px;border-radius:5px;margin-left:5px}
+.flagtxt{color:var(--warn);font-weight:600}
