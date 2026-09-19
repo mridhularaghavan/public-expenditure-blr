@@ -42,9 +42,15 @@ function span(a, b) {
 }
 
 // Roads whose colour says how much history they carry.
-// Asphalt for a road with one work, road-marking yellow where more than one
-// work has been done, surveyor's red for the road being read.
-const colorOf = r => r.summary.n_works > 1 ? '#E0A200' : '#4A4741';
+// The map obeys the same rule as the panel: the page is monochrome, and red
+// means one thing only - a contractor is still liable for defects here.
+// Read these from the stylesheet so the map can never drift from the tokens.
+const tok = n => getComputedStyle(document.documentElement)
+  .getPropertyValue(n).trim();
+let INK, INK_2, INK_4, STAMP;
+
+const colorOf = r => r.summary.dlp_status === 'ACTIVE' ? STAMP
+  : r.summary.n_works > 1 ? INK : INK_2;
 
 Promise.all([
   fetch('data/roads.json').then(r => r.json()),
@@ -94,6 +100,9 @@ function narrate(r) {
 // ---------------------------------------------------------------- setup
 
 function init(meta) {
+  INK = tok('--ink'); INK_2 = tok('--ink-2');
+  INK_4 = tok('--ink-4'); STAMP = tok('--stamp');
+
   map = L.map('map', { zoomControl: true, attributionControl: true });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -106,7 +115,7 @@ function init(meta) {
     lines[r.road_id] = [];
     r.geometry.forEach(s => {
       const ln = L.polyline([[s.a[1], s.a[0]], [s.b[1], s.b[0]]],
-        { color: colorOf(r), weight: hist ? 7 : 4, opacity: hist ? 1 : .75 })
+        { color: colorOf(r), weight: hist ? 6 : 3.5, opacity: hist ? 1 : .8 })
         .bindTooltip('<b>' + esc(r.name) + '</b><br>' + r.summary.n_works + ' work'
           + (hist ? 's' : ''), { sticky: true })
         .on('click', () => openRoad(r.road_id));
@@ -165,9 +174,11 @@ function emphasise() {
     const chosen = sel === r.road_id;
     const hist = r.summary.n_works > 1;
     (lines[r.road_id] || []).forEach(ln => ln.setStyle(
-      !sel ? { color: colorOf(r), weight: hist ? 7 : 4, opacity: hist ? 1 : .75 }
-      : chosen ? { color: '#B3301A', weight: 9, opacity: 1 }
-               : { color: '#A8A49C', weight: 3, opacity: .38 }));
+      !sel ? { color: colorOf(r), weight: hist ? 6 : 3.5, opacity: hist ? 1 : .8 }
+      // The chosen road keeps its own meaning: red if someone is still
+      // liable for it, ink otherwise. Everything else steps back to Ink 4.
+      : chosen ? { color: colorOf(r), weight: 9, opacity: 1 }
+               : { color: INK_4, weight: 3, opacity: .55 }));
     if (chosen) (lines[r.road_id] || []).forEach(ln => ln.bringToFront());
   });
 }
@@ -292,8 +303,8 @@ function roadView(r) {
     + (s.contractors.length === 1 ? '' : 's') + '</div>'
     + '</div></div>';
 
-  if (lines) h += '<div class="line">'
-    + lines.map(l => '<div>' + esc(l) + '</div>').join('') + '</div>';
+  if (lines) h += '<div class="line"><div class="rule">'
+    + lines.map(l => '<div>' + esc(l) + '</div>').join('') + '</div></div>';
 
   h += '<div class="body">' + timeline(r);
 

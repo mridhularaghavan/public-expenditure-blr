@@ -102,9 +102,11 @@ Then open http://localhost:4173
 ## Files
 
 ```
-index.html             layout, header, search
-app.js                 map, filters, search, road card
-style.css              theme
+index.html             the page: one panel, one map
+app.js                 map, filters, search, road view
+design-tokens.css      the design system, single source of truth
+style.css              the map, built only from those tokens
+styleguide.html        what the system is, and why
 data/roads.json        88 roads, their segments and their works
 data/documents.json    1,026 documents by type, and the money
 data/contracts.json    what was agreed, against what was sanctioned
@@ -122,6 +124,18 @@ python3 pipeline/tender_link.py fetch   # tender documents (needs a key for visi
 python3 build_contracts.py             # agreed value vs sanctioned
 python3 export_before_after.py         # the before/after workbook
 ```
+
+## Design
+
+Monochrome, bento, serif. The system is defined in `design-tokens.css` and
+documented at `/styleguide.html`.
+
+Two rules worth knowing before changing anything:
+
+- **Red means one thing.** `--stamp` marks a contractor still liable for
+  defects. Not errors, not delete, not a brand accent.
+- **No hard-coded colours.** `style.css` and `app.js` read every value from
+  the tokens. The map reads them at runtime, so it cannot drift.
 
 ## Data sources
 
