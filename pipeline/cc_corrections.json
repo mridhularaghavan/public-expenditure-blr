@@ -1,0 +1,16 @@
+{
+  "note": "Human-verified corrections to the completion-certificate extraction. A model read the scans; where a page was re-read by eye and the model was wrong, the correct value is recorded here and wins over the run output. Never edit completion.json by hand - a re-run overwrites it. This file survives.",
+  "corrections": {
+    "125-20-000063": {
+      "completion_date": "2022-02-28",
+      "was": "2022-09-28",
+      "why": "Misread month. The writer forms '2' as a looped glyph that the model took for '9'. Proved on the same page: row 4 reads 'EE/GRN/WO/79/21-22, d: 09/09/2021' - the true 9 has a round bowl and straight tail, the looped glyph is a 2, and the Road History sheet independently gives work order 09/09/2021. Field 6(b) is therefore 28-02-2022.",
+      "method": "page re-read by eye against a known-good date on the same page",
+      "confidence": "high",
+      "agrees_with": "Road History sheet, which starts the defect liability period on 2022-02-28",
+      "verified_on": "2026-09-19",
+      "source_png": "cc_png/125-20-000063__18564906/p1.png",
+      "card_note": "The completion date was corrected by hand after re-reading the page. The model read the month as 09; the form says 02."
+    }
+  }
+}
