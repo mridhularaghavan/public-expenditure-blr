@@ -152,7 +152,20 @@ function init() {
     }
     layers[r.road_id] = g;
   });
-  map.fitBounds(L.latLngBounds(all), { padding: [40, 40] });
+  // The map sits in a grid cell that is still being laid out when Leaflet
+  // initialises, so it measures itself too small and fits to the wrong zoom.
+  // Tell it to re-measure, then fit. Repeat on any later resize.
+  const home = L.latLngBounds(all);
+  const fitHome = () => { map.invalidateSize(false); map.fitBounds(home, { padding: [40, 40] }); };
+  fitHome();
+  requestAnimationFrame(fitHome);
+  if (window.ResizeObserver) {
+    let t;
+    new ResizeObserver(() => {
+      clearTimeout(t);
+      t = setTimeout(() => { map.invalidateSize(false); if (!sel) map.fitBounds(home, { padding: [40, 40] }); }, 120);
+    }).observe(document.getElementById('map'));
+  }
 
   const zones = ['All'].concat([...new Set(ROADS.map(r => r.zone).filter(Boolean))].sort());
   const nHist = ROADS.filter(r => r.summary.n_works > 1).length;
@@ -170,19 +183,58 @@ function init() {
       '<button class="chip' + (x === filt.zone ? ' on' : '') + '" data-k="zone" data-v="'
       + esc(x) + '">' + esc(x) + '</button>').join('') : '');
 
-  document.getElementById('filters').onclick = e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    const k = b.dataset.k;
-    if (k === 'history') filt.history = !filt.history; else filt[k] = b.dataset.v;
+  function syncChips() {
     document.querySelectorAll('.chip').forEach(c => {
       const ck = c.dataset.k;
       c.classList.toggle('on', ck === 'history' ? filt.history : c.dataset.v === filt[ck]);
     });
+  }
+
+  document.getElementById('filters').onclick = e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    const k = b.dataset.k;
+    if (k === 'history') filt.history = !filt.history; else filt[k] = b.dataset.v;
+    syncChips();
+    document.querySelectorAll('.rbtn[data-view]').forEach(x =>
+      x.classList.toggle('on', x.dataset.view === 'roads'
+        ? (!filt.history && filt.dlp === 'All')
+        : x.dataset.view === 'history' ? filt.history
+        : filt.dlp === 'ACTIVE'));
     render();
   };
   document.getElementById('q').oninput = e => {
     query = e.target.value.toLowerCase().trim(); render();
   };
+
+  // The rail is a shortcut to the same three filters, not a second system.
+  document.querySelectorAll('.rbtn[data-view]').forEach(b => b.onclick = () => {
+    const v = b.dataset.view;
+    filt.history = v === 'history';
+    filt.dlp = v === 'active' ? 'ACTIVE' : 'All';
+    document.querySelectorAll('.rbtn[data-view]').forEach(x =>
+      x.classList.toggle('on', x === b));
+    syncChips();
+    render();
+  });
+  document.getElementById('aboutBtn').onclick = () => {
+    const el = document.getElementById('bottom');
+    el.innerHTML = '<div class="bhead"><h2>About this data</h2>'
+      + '<button class="bclose" aria-label="Close">\u00d7</button></div>'
+      + '<div class="bnote" style="margin-top:10px">Every road here is read from a '
+      + 'BBMP Road History Data Sheet. The road id is taken from two places on the '
+      + 'sheet that must agree. Every coordinate is checked against the length '
+      + 'printed beside it. A model was never asked how confident it was. '
+      + 'Scope: 19 works in Govindarajanagar \u2014 correct before wide.</div>';
+    el.hidden = false;
+    el.querySelector('.bclose').onclick = () => { el.hidden = true; };
+  };
+  // Escape closes whatever is open, innermost first.
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const d = document.getElementById('detail');
+    if (d.classList.contains('open')) d.classList.remove('open');
+    else if (!document.getElementById('bottom').hidden) closeRoad();
+  });
   render();
 }
 
@@ -222,39 +274,135 @@ function render() {
   document.getElementById('list').innerHTML = sorted.length ? sorted.map(r => {
     const s = r.summary;
     const k = s.dlp_status === 'EXPIRED' ? 'exp' : s.dlp_status === 'ACTIVE' ? 'act' : 'unk';
-    return '<div class="item' + (sel === r.road_id ? ' on' : '') + '" data-r="' + esc(r.road_id) + '">'
+    const open = sel === r.road_id;
+    return '<div class="item' + (open ? ' on' : '') + '" data-r="' + esc(r.road_id) + '">'
       + '<div class="nm">' + esc(r.name) + '</div>'
-      + '<div class="wd">' + esc(r.road_id) + ' · ' + esc(r.ward_name || '')
-      + ' · ' + r.length_m + ' m</div><div class="row">'
+      + '<div class="wd">' + esc(r.road_id) + ' \u00b7 ' + esc(r.ward_name || '')
+      + ' \u00b7 ' + r.length_m + ' m</div><div class="row">'
       + (s.n_works > 1 ? '<span class="pill hist">' + s.n_works + ' WORKS</span>' : '')
       + '<span class="pill ' + k + '">DLP ' + esc(s.dlp_status) + '</span>'
       + '<span class="meta">' + (s.first_work_date
           ? s.first_work_date.slice(0, 4)
             + (s.last_work_date && s.last_work_date.slice(0, 4) !== s.first_work_date.slice(0, 4)
-               ? '–' + s.last_work_date.slice(0, 4) : '')
-          : '—') + '</span>'
-      + '</div></div>';
+               ? '\u2013' + s.last_work_date.slice(0, 4) : '')
+          : '\u2014') + '</span>'
+      + '</div>' + (open ? expand(r) : '') + '</div>';
   }).join('') : '<div class="empty">No roads match.</div>';
 
   document.querySelectorAll('.item').forEach(el =>
     el.onclick = () => select(el.dataset.r));
 }
 
+
+// The selected card opens where it sits, rather than throwing the reader
+// straight into the full drawer. It answers the three questions a person
+// asks first: how much, who, and is anyone still on the hook.
+function expand(r) {
+  const s = r.summary;
+  // A share bar, not a progress bar. There is no such thing as a road being
+  // "76% done" here: BBMP files only the stretches it worked on. What CAN be
+  // shown truthfully is how much of this road's recorded length each work
+  // accounts for.
+  const per = r.works.map(w => ({
+    job: w.job_number,
+    m: w.segments_here.reduce((a, g) => a + (g.len || 0), 0),
+    date: w.work_order_date
+  }));
+  const total = per.reduce((a, x) => a + x.m, 0) || 1;
+  const shades = ['#e8833a', '#1d6fb8', '#0a7a3d', '#8e5ab8', '#b26a00'];
+
+  let h = '<div class="expand">'
+    + '<div class="barlab"><span>Length by work</span><span>'
+    + r.length_m + ' m recorded</span></div>'
+    + '<div class="bar split">' + per.map((x, i) =>
+        '<i style="width:' + (100 * x.m / total).toFixed(1) + '%;background:'
+        + shades[i % shades.length] + '" title="' + esc(x.job) + ' \u00b7 '
+        + Math.round(x.m) + ' m"></i>').join('') + '</div>'
+    + '<div class="legend">' + per.map((x, i) =>
+        '<span><i style="background:' + shades[i % shades.length] + '"></i>'
+        + (x.date ? x.date.slice(0, 4) : '?') + ' \u00b7 ' + Math.round(x.m) + ' m</span>'
+      ).join('') + '</div>'
+    + '<div class="tri">'
+    + '<div><div class="k">Works</div><div class="v">' + r.works.length + '</div></div>'
+    + '<div><div class="k">Contractors</div><div class="v">'
+    + (s.contractors.length || '\u2014') + '</div></div>'
+    + '<div><div class="k">Ward</div><div class="v">' + esc(r.ward_no || '?') + '</div></div>'
+    + '</div>';
+  const last = r.works[r.works.length - 1];
+  if (last) {
+    h += '<div class="tri" style="grid-template-columns:1fr 1fr">'
+      + '<div><div class="k">Latest work</div><div class="v">'
+      + niceDate(last.work_order_date) + '</div></div>'
+      + '<div><div class="k">By</div><div class="v" style="font-size:12px">'
+      + esc(last.contractor || '\u2014') + '</div></div></div>';
+  }
+  h += '<button class="openbtn">Full history and documents</button></div>';
+  return h;
+}
+
+// The bar across the bottom of the map: the road at a glance, while the map
+// still shows where it is.
+function bottomBar(r) {
+  const s = r.summary;
+  const el = document.getElementById('bottom');
+  const k = s.dlp_status === 'EXPIRED' ? 'exp' : s.dlp_status === 'ACTIVE' ? 'act' : 'unk';
+  const cells = [
+    ['Road id', esc(r.road_id)],
+    ['Ward', esc(r.ward_name || '\u2014') + ' \u00b7 ' + esc(r.ward_no || '?')],
+    ['Zone', esc(r.zone || '\u2014')],
+    ['Length', r.length_m + ' m'],
+    ['Segments', r.n_segments],
+    ['Works', s.n_works],
+    ['Span', s.first_work_date
+        ? niceDate(s.first_work_date) + (s.last_work_date !== s.first_work_date
+            ? ' \u2192 ' + niceDate(s.last_work_date) : '') : '\u2014'],
+    ['Work done', esc((s.work_types || []).join(', ') || '\u2014')],
+  ];
+  const lines = narrate(r);
+  el.innerHTML = '<div class="bhead"><h2>' + esc(r.name) + '</h2>'
+    + '<span class="pill ' + k + '">DLP ' + esc(s.dlp_status) + '</span>'
+    + (s.n_works > 1 ? '<span class="pill hist">' + s.n_works + ' WORKS</span>' : '')
+    + '<span class="rid">' + esc(methodWords(r.identity.method)) + '</span>'
+    + '<button class="bclose" aria-label="Close">\u00d7</button></div>'
+    + '<div class="bgrid">' + cells.map(c =>
+        '<div><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div></div>').join('')
+    + '</div>'
+    + (lines ? '<div class="bnote">' + lines.map(esc).join(' ') + '</div>' : '');
+  el.hidden = false;
+  el.querySelector('.bclose').onclick = closeRoad;
+}
+
+function closeRoad() {
+  sel = null;
+  document.getElementById('bottom').hidden = true;
+  document.getElementById('detail').classList.remove('open');
+  render();
+}
+
 // ---------------------------------------------------------------- card
 
 function select(id) {
+  const first = sel !== id;
   sel = id; render();
   const r = ROADS.find(x => x.road_id === id); if (!r) return;
   const pts = r.geometry.flatMap(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]);
-  map.fitBounds(L.latLngBounds(pts), { padding: [80, 80], maxZoom: 17 });
+  map.fitBounds(L.latLngBounds(pts), { padding: [90, 90], maxZoom: 17 });
+  bottomBar(r);
+  // Keep the list card in view when it opens further down the list.
+  const card = document.querySelector('.item.on');
+  if (card && first) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const open = document.querySelector('.openbtn');
+  if (open) open.onclick = e => { e.stopPropagation(); openDrawer(r); };
+}
+
+function openDrawer(r) {
   document.getElementById('dbody').innerHTML = card(r);
   document.getElementById('detail').classList.add('open');
-  document.querySelector('.close').onclick = () => {
-    document.getElementById('detail').classList.remove('open'); sel = null; render();
-  };
+  document.querySelector('.close').onclick = () =>
+    document.getElementById('detail').classList.remove('open');
   document.querySelectorAll('.docs-toggle').forEach(b => b.onclick = () => {
     const box = document.getElementById(b.dataset.for);
-    b.textContent = (box.classList.toggle('open') ? '▾ ' : '▸ ') + b.dataset.label;
+    b.textContent = (box.classList.toggle('open') ? '\u25be ' : '\u25b8 ') + b.dataset.label;
   });
   document.querySelectorAll('.segjump').forEach(el => el.onclick = () => {
     const g = r.geometry[+el.dataset.i];

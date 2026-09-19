@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A road stretch, seen from above, with a marker on it.
+       The road is the object this project is about, not the work order. -->
+  <rect width="64" height="64" rx="14" fill="#12314f"/>
+  <path d="M14 54 C 22 40, 26 30, 30 10" stroke="#f2f6f9" stroke-width="7"
+        fill="none" stroke-linecap="round"/>
+  <path d="M14 54 C 22 40, 26 30, 30 10" stroke="#12314f" stroke-width="2"
+        fill="none" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <circle cx="44" cy="24" r="12" fill="#e8833a"/>
+  <circle cx="44" cy="24" r="4.5" fill="#fff"/>
+</svg>

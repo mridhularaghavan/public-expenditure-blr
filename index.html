@@ -5,29 +5,70 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bengaluru Road Histories</title>
 <meta name="description" content="Pick a road in Bengaluru and see every public work done on it: what was spent, by whom, when, and the documents behind it. Read from BBMP Road History sheets.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#12314f">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div>
-    <h1>Bengaluru Road Histories</h1>
-    <div class="sub" id="sub">loading…</div>
-  </div>
-  <div class="searchwrap">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8fb2cd" stroke-width="2.4">
-      <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" placeholder="Search a road, landmark, ward, contractor or job number…" autocomplete="off">
-  </div>
-</header>
 
-<div class="layout">
-  <aside id="panel">
+<div class="shell">
+
+  <!-- icon rail -->
+  <nav class="rail">
+    <a class="logo" href="." title="Bengaluru Road Histories" aria-label="Home">
+      <img src="favicon.svg" alt="">
+    </a>
+    <button class="rbtn on" data-view="roads" title="Roads" aria-label="Roads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+           stroke-linecap="round"><path d="M12 3v3M12 10v4M12 18v3"/>
+        <path d="M6 21 8 3M18 21 16 3"/></svg>
+    </button>
+    <button class="rbtn" data-view="history" title="Roads with a history"
+            aria-label="Roads with a history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+           stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg>
+    </button>
+    <button class="rbtn" data-view="active" title="Contractor still liable"
+            aria-label="Contractor still liable">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7.5 3.2v5c0 4.6-3.1 8.1-7.5 9.5-4.4-1.4-7.5-4.9-7.5-9.5v-5z"/>
+        <path d="M9.3 12.2l1.9 1.9 3.6-3.8"/></svg>
+    </button>
+    <div class="rspace"></div>
+    <button class="rbtn" id="aboutBtn" title="About this data" aria-label="About this data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+           stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 11v5.5M12 7.8v.2"/></svg>
+    </button>
+  </nav>
+
+  <!-- left panel -->
+  <aside class="panel">
+    <header class="phead">
+      <h1>Road Histories</h1>
+      <div class="sub" id="sub">loading&hellip;</div>
+      <div class="searchwrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" placeholder="Road, landmark, ward, contractor&hellip;" autocomplete="off">
+      </div>
+    </header>
     <div class="filters" id="filters"></div>
     <div class="count" id="count"></div>
     <div id="list"></div>
   </aside>
-  <div id="map"></div>
+
+  <!-- map + bottom bar -->
+  <main class="stage">
+    <div id="map"></div>
+    <section id="bottom" class="bottom" hidden></section>
+  </main>
+
 </div>
 
 <div id="detail"><div id="dbody"></div></div>
