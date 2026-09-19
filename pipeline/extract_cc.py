@@ -44,11 +44,21 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DOCS = ROOT.parent / "data" / "documents.json"
-CONTRACTS = ROOT.parent / "data" / "contracts.json"
-RAW = ROOT / "cc_raw"
-PNG = ROOT / "cc_png"
-OUT = ROOT / "cc"
+
+
+def _path(var: str, default: Path) -> Path:
+    """Run-path override, as in rh_pilot.py. Unset environment reproduces the
+    original pilot run, so a scale run can never overwrite it."""
+    import os
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+DOCS = _path("DOCS_OUT", ROOT.parent / "data" / "documents.json")
+CONTRACTS = _path("CONTRACTS_OUT", ROOT.parent / "data" / "contracts.json")
+RAW = _path("CC_RAW", ROOT / "cc_raw")
+PNG = _path("CC_PNG", ROOT / "cc_png")
+OUT = _path("CC_OUT", ROOT / "cc")
 STATE = OUT / "state.json"
 
 SLOT = "WB-CC"

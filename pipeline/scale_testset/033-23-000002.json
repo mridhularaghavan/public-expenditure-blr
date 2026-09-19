@@ -1,0 +1,117 @@
+{
+ "file": "S038",
+ "job_from_filename": "033-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0143",
+    "W0157",
+    "W0145",
+    "W0504",
+    "W0406",
+    "W0410",
+    "W0500",
+    "W0506",
+    "W0496",
+    "W0490",
+    "W0492",
+    "W0414",
+    "W0408",
+    "W0404",
+    "W0399",
+    "W0529",
+    "W0533",
+    "W0531",
+    "W0527",
+    "W0066",
+    "W0033",
+    "W0015"
+   ],
+   "street_id": "W0066",
+   "segment_no": "159/S-W0066/S12767",
+   "ward_no": 159,
+   "ward_name": "Kengeri",
+   "zone": "RR Nagara",
+   "street_name": "11th Crs",
+   "significant_landmark": "Kengeri Upanagara limit",
+   "total_length_m": 787.93,
+   "job_no": "033-23-000002",
+   "work_name": "Maintenance of Footpath in ward No.-33, Kengeri Upanagara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/108/2022-23",
+   "work_order_date": "2023-02-09",
+   "extension_days": 0,
+   "dlp_from": "2024-01-08",
+   "dlp_to": "2024-04-07",
+   "contractor_name": "Msathish",
+   "contractor_reg_no": "BBMP/PWD: 12069",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 148.62,
+     "start": [
+      12.920213164286361,
+      77.47961640665439
+     ],
+     "end": [
+      12.919756858650658,
+      77.4809053509357
+     ],
+     "from_landmark": "I0161",
+     "to_landmark": "Road dead end",
+     "work_type": "Others",
+     "other_work": "Desilt work"
+    },
+    {
+     "n": 2,
+     "length_m": 315.65,
+     "start": [
+      12.913102020864285,
+      77.48256921825295
+     ],
+     "end": [
+      12.910365196876123,
+      77.48194337059518
+     ],
+     "from_landmark": "W0400",
+     "to_landmark": "RIA01",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 323.66,
+     "start": [
+      12.925549595016522,
+      77.4856054856375
+     ],
+     "end": [
+      12.92457306280873,
+      77.48841881138007
+     ],
+     "from_landmark": "W0033",
+     "to_landmark": "Road end",
+     "work_type": "Others",
+     "other_work": "Desilt of Drain and Cobble stone"
+    }
+   ],
+   "road": {
+    "road_key": "W0066",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "159",
+     "kind": "S",
+     "street_id": "W0066",
+     "series": "S12767"
+    },
+    "section3_street_id": "W0066",
+    "note": ""
+   }
+  }
+ ]
+}

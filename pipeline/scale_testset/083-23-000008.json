@@ -1,0 +1,185 @@
+{
+ "file": "S022",
+ "job_from_filename": "083-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1596",
+    "W1840",
+    "W1605",
+    "W1846",
+    "W1852",
+    "W1858",
+    "W1860",
+    "W1637",
+    "I1842",
+    "I1836",
+    "I1832",
+    "I1834",
+    "I1643",
+    "I1643",
+    "W1848",
+    "W1850",
+    "W1854",
+    "W1856",
+    "W1862",
+    "W1864",
+    "I1842",
+    "W1864",
+    "I1643",
+    "W1862",
+    "W1856",
+    "W1848"
+   ],
+   "street_id": "I0780",
+   "segment_no": "25/S-I0780/S12327",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 1024.33,
+   "job_no": "083-23-000008",
+   "work_name": "Improvements to Footpath and Maintenance Works in Kalkere Ward No-83",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND / NPW /09/27/190/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 3,
+   "dlp_from": "2023-03-21",
+   "dlp_to": "2024-03-21",
+   "contractor_name": "NAGARAJNARAYANASWAMYNAGARAJConstruction",
+   "contractor_reg_no": "13427",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 400.76,
+     "start": [
+      13.028667672348803,
+      77.6638387073805
+     ],
+     "end": [
+      13.02615616940364,
+      77.6664826008292
+     ],
+     "from_landmark": "JAYANTHI NAGARA MAIN ROAD",
+     "to_landmark": "JAYANTHI NAGARA MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 2,
+     "length_m": 301.65,
+     "start": [
+      13.025737046249342,
+      77.66722153738051
+     ],
+     "end": [
+      13.028273341173756,
+      77.66820619350399
+     ],
+     "from_landmark": "ESTHER ENCLAVE MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "DESILTING BOTH SIDE"
+    },
+    {
+     "n": 3,
+     "length_m": 109.06,
+     "start": [
+      13.02744690554442,
+      77.66797461582959
+     ],
+     "end": [
+      13.027164965853618,
+      77.66893393279166
+     ],
+     "from_landmark": "ESTHER ENCLAVE 7TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 4,
+     "length_m": 35.4,
+     "start": [
+      13.026045339762629,
+      77.66739183517629
+     ],
+     "end": [
+      13.025886617272228,
+      77.66767512339405
+     ],
+     "from_landmark": "ESTHER ENCLAVE 1ST CROSS ROAD",
+     "to_landmark": "ESTHER ENCLAVE 1ST CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE 2"
+    },
+    {
+     "n": 5,
+     "length_m": 39.42,
+     "start": [
+      13.026312871450203,
+      77.66750772579591
+     ],
+     "end": [
+      13.026143706911528,
+      77.66782749811662
+     ],
+     "from_landmark": "ESTHER ENCLAVE 2ND CROSS ROAD",
+     "to_landmark": "ESTHER ENCLAVE 2ND CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 6,
+     "length_m": 41.63,
+     "start": [
+      13.026547444224194,
+      77.66762120945846
+     ],
+     "end": [
+      13.026381412507758,
+      77.6679656621006
+     ],
+     "from_landmark": "ESTHER ENCLAVE 3RD CROSS ROAD",
+     "to_landmark": "ESTHER ENCLAVE 3RD CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 7,
+     "length_m": 54.78,
+     "start": [
+      13.027110185210214,
+      77.66786115206568
+     ],
+     "end": [
+      13.027049741816674,
+      77.66832882714088
+     ],
+     "from_landmark": "SILVER CLOUD APARTMENT 2ND MAIN ROAD",
+     "to_landmark": "SILVER CLOUD APARTMENT 2ND MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "BOTH SIDE RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "I0780",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "I0780",
+     "series": "S12327"
+    },
+    "section3_street_id": "I0780",
+    "note": ""
+   }
+  }
+ ]
+}

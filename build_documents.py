@@ -41,9 +41,19 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-ROADS = ROOT / "data" / "roads.json"
-BILLS = Path.home() / "Downloads" / "bills-filtered-2026-09-17.xlsx"
-OUT = ROOT / "data" / "documents.json"
+
+
+def _path(var: str, default: Path) -> Path:
+    """Same run-path override the read steps use, so a scale run cannot
+    overwrite the pilot index the live map reads."""
+    import os
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
+BILLS = _path("BILLS", Path.home() / "Downloads" / "bills-filtered-2026-09-17.xlsx")
+OUT = _path("DOCS_OUT", ROOT / "data" / "documents.json")
 
 # Slot code -> what the document is. Read off the descriptive tail of the
 # filename, counted across all 132,288 files in the corpus.

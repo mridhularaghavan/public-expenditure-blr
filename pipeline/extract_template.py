@@ -30,8 +30,17 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PNG = ROOT / "png"
-OUT = ROOT / "extracted"
+
+
+def _path(var: str, default: Path) -> Path:
+    """Same run-path override as rh_pilot.py, so a second run cannot overwrite
+    the first. Unset environment reproduces the original yield test."""
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+PNG = _path("RH_PNG", ROOT / "png")
+OUT = _path("RH_EXTRACTED", ROOT / "extracted")
 
 PROMPT = """You are reading a BBMP (Bruhat Bengaluru Mahanagara Palike) "Road History Data Sheet".
 

@@ -1,0 +1,120 @@
+{
+ "file": "S065",
+ "job_from_filename": "033-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0391",
+    "W0160",
+    "W0154",
+    "W0129",
+    "W0131",
+    "W0152",
+    "W0129",
+    "W0131",
+    "W0160"
+   ],
+   "street_id": "W0129",
+   "segment_no": "159/S-W0129/S12794",
+   "ward_no": 159,
+   "ward_name": "Kengeri",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Kengeri upanagara and surrounding",
+   "total_length_m": 280.19,
+   "job_no": "033-23-000011",
+   "work_name": "Construction of Drains and Missing Bits & Covering Slab at Kengeri Upanagara in ward No.33",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/Ken/Online W.O/143/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2024-02-10",
+   "dlp_to": "2025-02-09",
+   "contractor_name": "BGangadharalah",
+   "contractor_reg_no": "20356",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 90.48,
+     "start": [
+      12.916517249760059,
+      77.48264491608069
+     ],
+     "end": [
+      12.917281643760257,
+      77.48293101703418
+     ],
+     "from_landmark": "W0229",
+     "to_landmark": "W0294",
+     "work_type": "Others",
+     "other_work": "Drain Work"
+    },
+    {
+     "n": 5,
+     "length_m": 78.53,
+     "start": [
+      12.921501097017646,
+      77.47979283209409
+     ],
+     "end": [
+      12.920841346176422,
+      77.47953951355348
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "RCC Drain work"
+    },
+    {
+     "n": 11,
+     "length_m": 58.74,
+     "start": [
+      12.92169291854256,
+      77.47924745214641
+     ],
+     "end": [
+      12.921521441711269,
+      77.47976004968127
+     ],
+     "from_landmark": "W0129",
+     "to_landmark": "Road dead end",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 52.44,
+     "start": [
+      12.920977946727996,
+      77.4795424936984
+     ],
+     "end": [
+      12.921108734403157,
+      77.47907757979223
+     ],
+     "from_landmark": "W0129",
+     "to_landmark": "Road dead end",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0129",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "159",
+     "kind": "S",
+     "street_id": "W0129",
+     "series": "S12794"
+    },
+    "section3_street_id": "W0129",
+    "note": ""
+   }
+  }
+ ]
+}

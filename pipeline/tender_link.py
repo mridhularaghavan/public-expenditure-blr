@@ -48,10 +48,20 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DOCS = ROOT.parent / "data" / "documents.json"
-TENDERS = Path.home() / "Downloads" / "tenders-filtered-2026-09-17.xlsx"
-RAW = ROOT / "tender_raw"
-OUT = ROOT / "tender_link"
+
+
+def _path(var: str, default: Path) -> Path:
+    """Run-path override, as in rh_pilot.py. Unset environment reproduces the
+    original pilot run, so a scale run can never overwrite it."""
+    import os
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+DOCS = _path("DOCS_OUT", ROOT.parent / "data" / "documents.json")
+TENDERS = _path("TENDERS", Path.home() / "Downloads" / "tenders-filtered-2026-09-17.xlsx")
+RAW = _path("TENDER_RAW", ROOT / "tender_raw")
+OUT = _path("TENDER_OUT", ROOT / "tender_link")
 STATE = OUT / "state.json"
 
 SLOTS = ("WO-9", "WO-4", "WO-6")
@@ -274,7 +284,7 @@ def cmd_text(_a) -> None:
 # buried in the schedule of rates. Read the first few pages and stop.
 VISION_PAGES = 3
 VISION_DPI = 150
-PNG = ROOT / "tender_png"
+PNG = _path("TENDER_PNG", ROOT / "tender_png")
 
 VISION_PROMPT = """You are reading a scanned BBMP tender or contract document.
 
@@ -458,7 +468,7 @@ def cmd_vision(_a) -> None:
 # others may print it on a page never looked at. This pass reads the first
 # ten pages plus the LAST page, where signature and reference blocks sit.
 DEEP_FIRST = 10
-DEEP_PNG = ROOT / "tender_png_deep"
+DEEP_PNG = _path("TENDER_PNG_DEEP", ROOT / "tender_png_deep")
 
 
 def render_deep(src: Path, key: str) -> list[Path]:

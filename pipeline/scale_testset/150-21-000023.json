@@ -1,0 +1,301 @@
+{
+ "file": "S014",
+ "job_from_filename": "150-21-000023",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Estimate Sheet",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Certificate",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1595",
+    "W1591",
+    "W1118",
+    "W1597",
+    "W1605",
+    "W1611",
+    "W1599",
+    "W1601",
+    "W1609",
+    "W1607"
+   ],
+   "street_id": "W1601",
+   "segment_no": "150/S-W1601/S12063",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "4th Crs",
+   "significant_landmark": "Reliable Residency Layout",
+   "total_length_m": 788.99,
+   "job_no": "150-21-000023",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 68.42,
+     "start": [
+      12.896807191696313,
+      77.65475142262112
+     ],
+     "end": [
+      12.896192496954054,
+      77.65472360147972
+     ],
+     "from_landmark": "Reliable Residency Layout 1st cross",
+     "to_landmark": "Ch 00 to CH 68",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 72.45,
+     "start": [
+      12.896824643545111,
+      77.65510117439365
+     ],
+     "end": [
+      12.896173106006279,
+      77.65509918721602
+     ],
+     "from_landmark": "Reliable Residency Layout 2nd cross",
+     "to_landmark": "Ch 00 to CH 72",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 4,
+     "length_m": 77.22,
+     "start": [
+      12.896813248181905,
+      77.65552773302615
+     ],
+     "end": [
+      12.896119050361294,
+      77.6555098479365
+     ],
+     "from_landmark": "Reliable Residency Layout 3rd cross",
+     "to_landmark": "CH 00 to CH 77",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 5,
+     "length_m": 83.24,
+     "start": [
+      12.896795796292382,
+      77.65587549778482
+     ],
+     "end": [
+      12.896047303546341,
+      77.6558635743917
+     ],
+     "from_landmark": "Reliable Residency Layout 4th cross",
+     "to_landmark": "CH 00 to CH 83",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 8,
+     "length_m": 158.24,
+     "start": [
+      12.896080089436175,
+      77.65498997505307
+     ],
+     "end": [
+      12.894699444386571,
+      77.65463624859784
+     ],
+     "from_landmark": "Reliable Residency Layout 3rd cross",
+     "to_landmark": "CH 00 to CH 156",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 10,
+     "length_m": 161.32,
+     "start": [
+      12.896041178130202,
+      77.6553726294801
+     ],
+     "end": [
+      12.894625628705503,
+      77.65504672449374
+     ],
+     "from_landmark": "Reliable Tranquil Layout 3rd cross",
+     "to_landmark": "CH 00 to CH 159",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 11,
+     "length_m": 168.1,
+     "start": [
+      12.895975248462337,
+      77.65578199821813
+     ],
+     "end": [
+      12.89450152535743,
+      77.65543622080078
+     ],
+     "from_landmark": "Reliable tranquil 5th cross road",
+     "to_landmark": "CH 00 to CH 166",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W1601",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W1601",
+     "series": "S12063"
+    },
+    "section3_street_id": "W1601",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Details / Work Details",
+   "header_street_ids": [],
+   "street_id": "W1601",
+   "segment_no": null,
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "150-21-000023",
+   "work_name": "Developmental works at ward no 150 Bellandur under P-3075 Bangalore District in charge Ministers Discretionary Grants Package-01 (9 works) Improvements to roads and drains at cross roads of Reliable Residency Layout in Haraluru Bellandur in Ward No-150",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/MD/E-PMT/21-01/WO/ 126/ 2021-22",
+   "work_order_date": "2021-11-24",
+   "extension_days": 0,
+   "dlp_from": "2022-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "AjayRADRconstructionContractor",
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": "W1601",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W1601",
+    "note": "segment_no not read"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Approval Stages Table",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

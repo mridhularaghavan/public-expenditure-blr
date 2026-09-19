@@ -1,0 +1,143 @@
+{
+ "file": "S033",
+ "job_from_filename": "052-21-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0498",
+    "W0497",
+    "W0495",
+    "W0499",
+    "W0507",
+    "W0491",
+    "W0561",
+    "W0490",
+    "W0495",
+    "W0491",
+    "W0497",
+    "W0498",
+    "W0509",
+    "W0561",
+    "W0478",
+    "W0476",
+    "W0491"
+   ],
+   "street_id": "W0491",
+   "segment_no": "52/S-W0491/S12199",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Kote temple road, Mazjid road and Vasavi mahal road",
+   "total_length_m": 484.82,
+   "job_no": "052-21-00000om K",
+   "work_name": "Imrovements of CC drain with Covering Slabs at mazjid road from kote temple to Ambh Bhavana in ward no.52 K R Puram",
+   "sanctioned_amount": 2300000,
+   "sanctioned_year": "2021",
+   "work_order_no": "EE/KPD/TND/NPW/21/02/278/2020-21",
+   "work_order_date": "2020-12-02",
+   "extension_days": 8,
+   "dlp_from": "2022-06-23",
+   "dlp_to": "2024-06-23",
+   "contractor_name": "SathishVenkatean",
+   "contractor_reg_no": "bbmp",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 239.77,
+     "start": [
+      13.010667986972575,
+      77.69324257987991
+     ],
+     "end": [
+      13.01045961874862,
+      77.69544124606854
+     ],
+     "from_landmark": "Mazjid road Opp Kote temple",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 61.04,
+     "start": [
+      13.010584746037877,
+      77.69426815215853
+     ],
+     "end": [
+      13.010044181256466,
+      77.69417509437623
+     ],
+     "from_landmark": "1st-Cross Vasavi mahal road",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain maintenance"
+    },
+    {
+     "n": 3,
+     "length_m": 60.24,
+     "start": [
+      13.010572682836035,
+      77.69447462634156
+     ],
+     "end": [
+      13.01008132218769,
+      77.69446574152195
+     ],
+     "from_landmark": "2nd cross Vasavi mahal road",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain mantaiance"
+    },
+    {
+     "n": 4,
+     "length_m": 83.76,
+     "start": [
+      13.010580250983011,
+      77.69483998422375
+     ],
+     "end": [
+      13.010612308293336,
+      77.69549459228047
+     ],
+     "from_landmark": "Vasavi mahal road beside Sweet shop",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain maintainance"
+    },
+    {
+     "n": 7,
+     "length_m": 40.01,
+     "start": [
+      13.009836350541596,
+      77.69419148572469
+     ],
+     "end": [
+      13.00961230725551,
+      77.69445255409607
+     ],
+     "from_landmark": "vasavi mahal road",
+     "to_landmark": "New Bazzar street",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain maintainance"
+    }
+   ],
+   "road": {
+    "road_key": "W0491",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0491",
+     "series": "S12199"
+    },
+    "section3_street_id": "W0491",
+    "note": ""
+   }
+  }
+ ]
+}

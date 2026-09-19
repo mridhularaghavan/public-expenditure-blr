@@ -1,0 +1,283 @@
+{
+ "file": "S086",
+ "job_from_filename": "087-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0235",
+    "W0245",
+    "W0304",
+    "W0276",
+    "W0243",
+    "W0243",
+    "W0242",
+    "W0163",
+    "W0167",
+    "W0180",
+    "W0583",
+    "W0329",
+    "W0354",
+    "W0238",
+    "W0226",
+    "W0210",
+    "W0206",
+    "W0163",
+    "W0185",
+    "W0212",
+    "W0204",
+    "W0173",
+    "W0226",
+    "W0163",
+    "W0167",
+    "W0242",
+    "W0191",
+    "W0197"
+   ],
+   "street_id": "W0245",
+   "segment_no": "87/S-W0245/S12957",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "9th Crs Vinayaka Nagar",
+   "significant_landmark": "HAL",
+   "total_length_m": 1269.89,
+   "job_no": "087-23-000002",
+   "work_name": "Emergency flood related works in ward no 87 HAL Airport",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/06(13)/120/2022-23",
+   "work_order_date": "2022-11-23",
+   "extension_days": 0,
+   "dlp_from": "2023-01-18",
+   "dlp_to": "2023-04-18",
+   "contractor_name": "RANGASWAMYVH",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 85.46,
+     "start": [
+      12.964608466283448,
+      77.67399966716768
+     ],
+     "end": [
+      12.96384130412612,
+      77.67395406961442
+     ],
+     "from_landmark": "3rd cross Vinayakanagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing"
+    },
+    {
+     "n": 13,
+     "length_m": 100.1,
+     "start": [
+      12.963685780334052,
+      77.67472922801973
+     ],
+     "end": [
+      12.962789229520244,
+      77.67464607954027
+     ],
+     "from_landmark": "9th cross vinayakanagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 14,
+     "length_m": 96.58,
+     "start": [
+      12.964684267526675,
+      77.67456829547884
+     ],
+     "end": [
+      12.963816472602813,
+      77.67453074455263
+     ],
+     "from_landmark": "7th cross Vinayakanagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 15,
+     "length_m": 86.6,
+     "start": [
+      12.963701463409933,
+      77.67452001571657
+     ],
+     "end": [
+      12.962927763821954,
+      77.67442882061006
+     ],
+     "from_landmark": "8th cross Vinayakanagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 17,
+     "length_m": 39.97,
+     "start": [
+      12.962308279647928,
+      77.66976043581964
+     ],
+     "end": [
+      12.96236186382947,
+      77.66939565539361
+     ],
+     "from_landmark": "2nd cross road Islampura",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 2,
+     "length_m": 83.82,
+     "start": [
+      12.964880305117612,
+      77.67258346080781
+     ],
+     "end": [
+      12.964995313765753,
+      77.67334789037704
+     ],
+     "from_landmark": "2nd cross near bake palace",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 4,
+     "length_m": 179.22,
+     "start": [
+      12.961573783756222,
+      77.6815313100815
+     ],
+     "end": [
+      12.96201552709675,
+      77.67994076013566
+     ],
+     "from_landmark": "1st main Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt missing slab"
+    },
+    {
+     "n": 5,
+     "length_m": 94.29,
+     "start": [
+      12.962614101141716,
+      77.66940504312517
+     ],
+     "end": [
+      12.963453147925852,
+      77.66953110694887
+     ],
+     "from_landmark": "3rd main Islampura",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 6,
+     "length_m": 179.04,
+     "start": [
+      12.962995724017249,
+      77.6703464984894
+     ],
+     "end": [
+      12.964605852447074,
+      77.67033357696533
+     ],
+     "from_landmark": "1st main Islampura",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 18,
+     "length_m": 36.7,
+     "start": [
+      12.962836278914379,
+      77.66981005668642
+     ],
+     "end": [
+      12.962872872881443,
+      77.66947343945503
+     ],
+     "from_landmark": "5th cross road Islampura",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 19,
+     "length_m": 46.29,
+     "start": [
+      12.962425903343842,
+      77.66891956329347
+     ],
+     "end": [
+      12.96237362615252,
+      77.66934335231782
+     ],
+     "from_landmark": "2nd c cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 20,
+     "length_m": 61.9,
+     "start": [
+      12.967060232722316,
+      77.67133362336159
+     ],
+     "end": [
+      12.966513945703252,
+      77.67122626304628
+     ],
+     "from_landmark": "2nd cross LBS nagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "end"
+    },
+    {
+     "n": 21,
+     "length_m": 39.85,
+     "start": [
+      12.966976590768436,
+      77.67160445451738
+     ],
+     "end": [
+      12.966623725966047,
+      77.67154008150102
+     ],
+     "from_landmark": "2nd cross LBS nagar",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0245",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0245",
+     "series": "S12957"
+    },
+    "section3_street_id": "W0245",
+    "note": ""
+   }
+  }
+ ]
+}

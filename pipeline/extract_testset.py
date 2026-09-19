@@ -39,9 +39,23 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PDFS = ROOT.parent.parent / "out" / "rh_pdf"
-PNG = ROOT / "testset_png"
-OUT = ROOT / "testset"
+
+
+def _path(var: str, default):
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+PDFS = _path("RH_PDFS", ROOT.parent.parent / "out" / "rh_pdf")
+PNG = _path("RH_PNG", ROOT / "testset_png")
+OUT = _path("RH_EXTRACTED", ROOT / "testset")
+
+# A later run may already have rendered its pages, and may hold images as well
+# as PDFs. Point RH_PAGES at a directory of <id>/p*.png and this reads those
+# instead of rendering PDFs itself. RH_MANIFEST maps <id> back to a job number
+# so the output keeps the same <job>.json name the road builder expects.
+PAGES = _path("RH_PAGES", None)
+MANIFEST = _path("RH_MANIFEST", None)
 ENV_FILE = ROOT / ".env.docs"
 
 DPI = 175
@@ -326,28 +340,53 @@ def cross_check(sheet: dict) -> dict:
 
 # ------------------------------------------------------------------ main
 
-def main() -> None:
-    OUT.mkdir(exist_ok=True)
-    PNG.mkdir(exist_ok=True)
+def units() -> list[tuple[str, str, list[Path] | Path]]:
+    """One unit of work: (name for the output file, source label, pages or pdf).
+
+    Two sources are supported. Cached PDFs named <job>__*.pdf, which this
+    script renders itself, and a directory of already-rendered pages, which a
+    download step produced. The second form also covers JPEGs, which the first
+    cannot open.
+    """
+    if PAGES:
+        names = {}
+        if MANIFEST and MANIFEST.exists():
+            import csv as _csv
+            with MANIFEST.open() as f:
+                for row in _csv.DictReader(f):
+                    if row.get("usable") == "yes":
+                        names[row["pilot_id"]] = row["job_number"]
+        out = []
+        for d in sorted(x for x in PAGES.iterdir() if x.is_dir()):
+            if names and d.name not in names:
+                continue          # screened out as junk or a duplicate
+            pages = sorted(d.glob("p*.png"), key=lambda p: int(p.stem[1:]))
+            out.append((names.get(d.name, d.name), d.name, pages))
+        return out
     if not PDFS.exists():
         sys.exit(f"no cached PDFs at {PDFS}")
+    return [(p.name.split("__")[0], p.name, p) for p in sorted(PDFS.glob("*.pdf"))]
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    PNG.mkdir(parents=True, exist_ok=True)
 
     wanted = sys.argv[1:]
-    pdfs = sorted(PDFS.glob("*.pdf"))
+    work = units()
     if wanted:
-        pdfs = [p for p in pdfs if p.name.split("__")[0] in wanted]
-    if not pdfs:
+        work = [u for u in work if u[0] in wanted or u[1] in wanted]
+    if not work:
         sys.exit("nothing to do")
 
     ok = skipped = failed = 0
-    for pdf in pdfs:
-        job = pdf.name.split("__")[0]
+    for job, label, src in work:
         target = OUT / f"{job}.json"
         if target.exists():
             skipped += 1
             continue
         try:
-            pages = render(pdf, job)
+            pages = src if isinstance(src, list) else render(src, job)
         except Exception as exc:
             print(f"  {job}  RENDER FAILED {str(exc)[:60]}")
             failed += 1
@@ -360,7 +399,7 @@ def main() -> None:
             sheets = call_model(pages)
         except Exception as exc:
             target.write_text(json.dumps(
-                {"file": pdf.name, "sheets": [],
+                {"file": label, "sheets": [],
                  "extraction_error": str(exc)[:300]}, indent=1))
             print(f"  {job}  ERROR {str(exc)[:60]}")
             failed += 1
@@ -369,7 +408,7 @@ def main() -> None:
         for s in sheets:
             s["road"] = cross_check(s)
         target.write_text(json.dumps(
-            {"file": pdf.name, "job_from_filename": job,
+            {"file": label, "job_from_filename": job,
              "n_sheets": len(sheets), "sheets": sheets}, indent=1))
         ok += 1
 

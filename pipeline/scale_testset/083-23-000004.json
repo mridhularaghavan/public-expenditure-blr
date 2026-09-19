@@ -1,0 +1,136 @@
+{
+ "file": "S020",
+ "job_from_filename": "083-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0151",
+    "W0149",
+    "W0147",
+    "W0145",
+    "W0142",
+    "W0145",
+    "W0080",
+    "W0082",
+    "W0084"
+   ],
+   "street_id": "W0088",
+   "segment_no": "26/S-W0088/S12633",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "kalkere village and surrounding areas",
+   "total_length_m": 359.62,
+   "job_no": "083-23-000004",
+   "work_name": "Improvements to Drains in Kalkere Village and Extenstion in Kalkere ward No-83",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND /LOA /09/21/283/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 3,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2025-06-20",
+   "contractor_name": "ASURESH",
+   "contractor_reg_no": "12288",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 209.95,
+     "start": [
+      13.040462394629559,
+      77.67286219219207
+     ],
+     "end": [
+      13.040543684755166,
+      77.67092640292817
+     ],
+     "from_landmark": "KALKERE KHANE ROAD 8TH CROSS ROAD KHANE MAIN ROAD TO DEAD END",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE (2)"
+    },
+    {
+     "n": 4,
+     "length_m": 27.73,
+     "start": [
+      13.040482102616005,
+      77.67125115942035
+     ],
+     "end": [
+      13.040233591072955,
+      77.67122969860914
+     ],
+     "from_landmark": "KALKERE KHANE ROAD 8TH CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE (2)"
+    },
+    {
+     "n": 5,
+     "length_m": 70.55,
+     "start": [
+      13.04380068790715,
+      77.6847718315063
+     ],
+     "end": [
+      13.04385669855471,
+      77.68412307379946
+     ],
+     "from_landmark": "KANAKANAGARA KHANE ROAD KARI GOWDA LAYOUT 1st CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN ONE SIDE AND 4.3 CULVERTS CONNECTING DRAINS 3 culverts"
+    },
+    {
+     "n": 6,
+     "length_m": 26.1,
+     "start": [
+      13.043573087833572,
+      77.68420532553672
+     ],
+     "end": [
+      13.043589790058583,
+      77.68396497456186
+     ],
+     "from_landmark": "K CHANNASANDRA GURU LAYOUT 2ND CROSS ROAD",
+     "to_landmark": "K CHANNASANDRA GURU LAYOUT 1ST CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "2 CULVERTS"
+    },
+    {
+     "n": 7,
+     "length_m": 25.29,
+     "start": [
+      13.04354802396025,
+      77.68324818343525
+     ],
+     "end": [
+      13.04352087616782,
+      77.68347996026162
+     ],
+     "from_landmark": "BANJARA LAYOUT 4TH A CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0088",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0088",
+     "series": "S12633"
+    },
+    "section3_street_id": "W0088",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "file": "S090",
+ "job_from_filename": "018-20-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0269",
+   "segment_no": "18/S-W0269/S5538",
+   "ward_no": 18,
+   "ward_name": "Radhakrishna Temple",
+   "zone": "East",
+   "street_name": "8th Crs",
+   "significant_landmark": "Near Jaladarshini Layout Burial Ground",
+   "total_length_m": 65.55,
+   "job_no": "018-21-000010",
+   "work_name": "Construction of RCC Box Drains to Secondary Drains from Pullu Complex to Ishrath Manzil in Jaladarshini Layout in Ward No.18, Radhakrishna Temple",
+   "sanctioned_amount": 9900000,
+   "sanctioned_year": "2020-21",
+   "work_order_no": "EE/H/AE/WO/31/2021-22",
+   "work_order_date": "2021-07-15",
+   "extension_days": 0,
+   "dlp_from": "2021-12-08",
+   "dlp_to": "2022-12-08",
+   "contractor_name": "NitinEnterprises",
+   "contractor_reg_no": "17474",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 65.55,
+     "start": [
+      13.03212702721932,
+      77.57262795778993
+     ],
+     "end": [
+      13.032641367576362,
+      77.5723208727602
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0269",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "18",
+     "kind": "S",
+     "street_id": "W0269",
+     "series": "S5538"
+    },
+    "section3_street_id": "W0269",
+    "note": ""
+   }
+  }
+ ]
+}

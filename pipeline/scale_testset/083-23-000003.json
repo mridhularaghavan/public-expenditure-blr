@@ -1,0 +1,78 @@
+{
+ "file": "S015",
+ "job_from_filename": "083-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0209",
+   "segment_no": "26/S-W0209/S12384",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs Rajaram Lyt",
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 77.92,
+   "job_no": "083-23-000003",
+   "work_name": "-Ward Mainatainance In NRI Layout Horamavu Extenstion area and surrounding Area in Kalkere a Ward no-83(Part-2)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/19/178/2022-23",
+   "work_order_date": "2022-03-21",
+   "extension_days": 9,
+   "dlp_from": "2023-03-21",
+   "dlp_to": "2024-03-21",
+   "contractor_name": "NAGESH",
+   "contractor_reg_no": "13298",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 44.8,
+     "start": [
+      13.04361261827315,
+      77.67372109230982
+     ],
+     "end": [
+      13.043657516848695,
+      77.67413207484685
+     ],
+     "from_landmark": "9TH A CROSS VINAYAKA LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 33.12,
+     "start": [
+      13.037224063817021,
+      77.67857354244136
+     ],
+     "end": [
+      13.036926472574814,
+      77.6785853461819
+     ],
+     "from_landmark": "RAJARAO LAYOUT 5TH CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    }
+   ],
+   "road": {
+    "road_key": "W0209",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0209",
+     "series": "S12384"
+    },
+    "section3_street_id": "W0209",
+    "note": ""
+   }
+  }
+ ]
+}

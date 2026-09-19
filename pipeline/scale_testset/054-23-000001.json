@@ -1,0 +1,102 @@
+{
+ "file": "S041",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0184",
+    "W0186",
+    "W0181",
+    "W0163",
+    "W0167",
+    "W0172",
+    "W0176"
+   ],
+   "street_id": "W0181",
+   "segment_no": "54/S-W0181/S12318",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Shoba Super Market opp road, SP Engineering Work Opp road, Athlya Engineering Work Beside road",
+   "total_length_m": 428.46,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Hoodi ward no.54 and Doddanekundui Ward no.85 in Mahadevapura Assembly Constituency (Package.08) GO SI no.34, 35, 40 (3 works)",
+   "sanctioned_amount": 10670000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/ 103/ 2022-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": 0,
+   "dlp_from": "2023-01-30",
+   "dlp_to": "2025-01-29",
+   "contractor_name": "MsBRanganathandCoProRanganath",
+   "contractor_reg_no": "Cbsc1civil156322020",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 224.29,
+     "start": [
+      13.054651690308704,
+      77.65359466624147
+     ],
+     "end": [
+      13.052636413334046,
+      77.6536591351071
+     ],
+     "from_landmark": "Shoba Super Market opp road",
+     "to_landmark": "CH 00 to CH 224",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 4,
+     "length_m": 139.85,
+     "start": [
+      13.054657160286542,
+      77.65135804486317
+     ],
+     "end": [
+      13.055070520842698,
+      77.6501776094748
+     ],
+     "from_landmark": "SP Engineering Work Opp road",
+     "to_landmark": "CH 00 to CH 140",
+     "work_type": "Others",
+     "other_work": "Asphalt road and CC drain"
+    },
+    {
+     "n": 5,
+     "length_m": 64.32,
+     "start": [
+      13.05467876852005,
+      77.65041190276413
+     ],
+     "end": [
+      13.054450332135023,
+      77.65095740701774
+     ],
+     "from_landmark": "Athlya Engineering Work Beside road",
+     "to_landmark": "CH 00 to CH 63",
+     "work_type": "Others",
+     "other_work": "Asphalt road and CC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0181",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0181",
+     "series": "S12318"
+    },
+    "section3_street_id": "W0181",
+    "note": ""
+   }
+  }
+ ]
+}

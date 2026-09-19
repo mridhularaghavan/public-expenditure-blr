@@ -25,6 +25,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -34,11 +35,20 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-SAMPLE = ROOT.parent.parent / "out" / "rh_pilot_100.csv"
-RAW = ROOT / "raw"
-PNG = ROOT / "png"
-EXTRACTED = ROOT / "extracted"
-RESULTS = ROOT / "results.csv"
+
+# A run is nothing but a set of paths. The original 100-document yield test and
+# any later run share every step; only where they read and write differs. The
+# defaults are the yield test, so an unset environment reproduces it exactly.
+def _path(var: str, default: Path) -> Path:
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+SAMPLE = _path("RH_SAMPLE", ROOT.parent.parent / "out" / "rh_pilot_100.csv")
+RAW = _path("RH_RAW", ROOT / "raw")
+PNG = _path("RH_PNG", ROOT / "png")
+EXTRACTED = _path("RH_EXTRACTED", ROOT / "extracted")
+RESULTS = _path("RH_RESULTS", ROOT / "results.csv")
 
 # BBMP serves these over a cert that does not match the host, so verification
 # is disabled deliberately. Keep the concurrency low: this is a public server

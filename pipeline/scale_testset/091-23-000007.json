@@ -1,0 +1,124 @@
+{
+ "file": "S080",
+ "job_from_filename": "091-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0423",
+    "W0444",
+    "W0401",
+    "W0403",
+    "I0433",
+    "W0429",
+    "W0425",
+    "W0189",
+    "W0187",
+    "W0286",
+    "W0150",
+    "W0155",
+    "W0163",
+    "W0143"
+   ],
+   "street_id": "W0286",
+   "segment_no": "56/S-W0286/S12374",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Nethravathi street shakthi nagara uadayashankar road and indiraghandi street",
+   "total_length_m": 370.79,
+   "job_no": "091-23-000007",
+   "work_name": "Resurfacing BWSSB and Bescom Cutting in ward no.91.A.Narayanapura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/120/265/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-11-20",
+   "dlp_to": "2023-11-19",
+   "contractor_name": "JVMnajunathreddy",
+   "contractor_reg_no": "BBMPC1CIVIL622021",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 86.62,
+     "start": [
+      12.991355722424176,
+      77.67502829432487
+     ],
+     "end": [
+      12.991074765084226,
+      77.67577394843103
+     ],
+     "from_landmark": "Indira gandhi street temrrind appartment road",
+     "to_landmark": "Indira gandhi street temrrind appartment road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 27.31,
+     "start": [
+      12.993829440073867,
+      77.67194643616679
+     ],
+     "end": [
+      12.993813105516232,
+      77.67219789326192
+     ],
+     "from_landmark": "Udayashankar road 2nd main",
+     "to_landmark": "Udayashankar road 2nd main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 198.69,
+     "start": [
+      12.99462133813951,
+      77.67101705074312
+     ],
+     "end": [
+      12.993131626813776,
+      77.67052352428438
+     ],
+     "from_landmark": "Nethravathi 2nd cross",
+     "to_landmark": "Nethravathi 2nd cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 58.17,
+     "start": [
+      12.99368046886838,
+      77.66970813274385
+     ],
+     "end": [
+      12.99315776217723,
+      77.66968667507173
+     ],
+     "from_landmark": "Shakthi nagara 1st cross",
+     "to_landmark": "shakthi nagara 1st cross",
+     "work_type": "Others",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0286",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0286",
+     "series": "S12374"
+    },
+    "section3_street_id": "W0286",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "file": "S054",
+ "job_from_filename": "033-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1324",
+    "W1326",
+    "W1763",
+    "W1751",
+    "W1310",
+    "W1312",
+    "W1306",
+    "W1761",
+    "W1320",
+    "W1322",
+    "W1763",
+    "W1751"
+   ],
+   "street_id": "W1320",
+   "segment_no": "130/S-W1320/S12883",
+   "ward_no": 130,
+   "ward_name": "Ullalu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Valagerahalli and Surrounding",
+   "total_length_m": 362.71,
+   "job_no": null,
+   "work_name": "Comprehensive Development of roads, drains in Valagerahalli and Surrounding area of ward No.33 Kengei at RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(P)/RRN/W.O/96/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2024-03-04",
+   "dlp_to": "2025-03-04",
+   "contractor_name": "YHAVINASHMASTI",
+   "contractor_reg_no": "11510",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 108.71,
+     "start": [
+      12.92222578889106,
+      77.48951986620395
+     ],
+     "end": [
+      12.922671917676537,
+      77.49041244150882
+     ],
+     "from_landmark": "W1763",
+     "to_landmark": "W1751",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at 1324"
+    },
+    {
+     "n": 2,
+     "length_m": 138.78,
+     "start": [
+      12.923321098951954,
+      77.4905747179686
+     ],
+     "end": [
+      12.924559207940641,
+      77.49058067825847
+     ],
+     "from_landmark": "W1314",
+     "to_landmark": "W1302",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at W1761"
+    },
+    {
+     "n": 3,
+     "length_m": 115.22,
+     "start": [
+      12.922536450841285,
+      77.48945802638397
+     ],
+     "end": [
+      12.922985485450829,
+      77.49041616639178
+     ],
+     "from_landmark": "W1763",
+     "to_landmark": "W1751",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at W1320"
+    }
+   ],
+   "road": {
+    "road_key": "W1320",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "130",
+     "kind": "S",
+     "street_id": "W1320",
+     "series": "S12883"
+    },
+    "section3_street_id": "W1320",
+    "note": ""
+   }
+  }
+ ]
+}

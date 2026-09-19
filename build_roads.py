@@ -53,8 +53,18 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TESTSET = ROOT / "pipeline" / "testset"
-OUT = ROOT / "data" / "roads.json"
+
+
+def _path(var: str, default: Path) -> Path:
+    """Same run-path override the read steps use, so a scale run cannot
+    overwrite the pilot's roads.json that the live map reads."""
+    import os
+    v = os.environ.get(var)
+    return Path(v).expanduser().resolve() if v else default
+
+
+TESTSET = _path("RH_EXTRACTED", ROOT / "pipeline" / "testset")
+OUT = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 
 # A road is a line, not a blob. Judging membership by distance between
 # midpoints only merges segments that OVERLAP; it never joins two stretches
@@ -270,6 +280,29 @@ def cluster(segs: list[dict]) -> list[list[dict]]:
 
 # ---------------------------------------------------------------- naming
 
+# The sheet's street-name cell sometimes holds the ward's street ID list
+# instead of a name — "W1797,W1180,W1797,...". That is an identifier, not
+# something a citizen can read, so it is never used as a road name.
+ID_TOKEN = re.compile(r"^W?\d{3,5}$", re.I)
+
+
+def is_id_list(value: str) -> bool:
+    parts = [t.strip() for t in re.split(r"[,/;]+", value) if t.strip()]
+    return bool(parts) and sum(bool(ID_TOKEN.match(t)) for t in parts) > len(parts) / 2
+
+
+def scope_of(roads) -> str:
+    """One line describing what is in this build, read off the build itself."""
+    wards = {r["ward_name"] for r in roads if r.get("ward_name")}
+    zones = {r["zone"] for r in roads if r.get("zone")}
+    if not wards:
+        return "BBMP road works"
+    if len(wards) == 1:
+        return f"{next(iter(wards))} ward"
+    z = f" in {next(iter(zones))}" if len(zones) == 1 else f" across {len(zones)} zones"
+    return f"{len(wards)} wards{z}"
+
+
 def name_cluster(members, primary_sheets) -> tuple[str, str]:
     """A road needs a name a person can say. W0316 is not one.
 
@@ -282,7 +315,7 @@ def name_cluster(members, primary_sheets) -> tuple[str, str]:
         if id(m["sheet"]) not in primary_sheets:
             continue
         sn = (m["sheet"].get("street_name") or "").strip()
-        if sn and sn.lower() not in ("null", "none"):
+        if sn and sn.lower() not in ("null", "none") and not is_id_list(sn):
             names[sn] += 1
     if names:
         return names.most_common(1)[0][0], "sheet_street_name"
@@ -508,12 +541,16 @@ def main() -> None:
 
     payload = {
         "generated": TODAY,
-        "scope": "Govindarajanagar pilot test set",
+        "scope": scope_of(roads),
         "params": {"perp_max_m": PERP_MAX_M, "gap_max_m": GAP_MAX_M,
                    "bearing_max_deg": BEARING_MAX_DEG},
         "counts": {
             "sheets": len(sheets),
-            "works": len({s["_job"] for s in sheets}),
+            # Works that actually landed on a road. The sheet count is higher:
+            # a sheet whose segments all failed the coordinate check places no
+            # work anywhere, and must not be counted as if it did.
+            "works": len({w["job_number"] for r in roads for w in r["works"]}),
+            "works_with_a_sheet": len({s["_job"] for s in sheets}),
             "segments_used": len(segs),
             "segments_dropped_bad_coords": dropped,
             "segments_failing_length_check": len(bad_len),

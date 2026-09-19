@@ -1,0 +1,181 @@
+{
+ "file": "S027",
+ "job_from_filename": "149-21-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1024",
+    "W1026",
+    "W1183",
+    "W1189",
+    "W1187",
+    "W1048",
+    "W1163",
+    "W1177",
+    "W1171",
+    "W1195",
+    "W1197",
+    "W0582",
+    "W0866",
+    "W0951",
+    "W0941",
+    "W0945",
+    "W0860",
+    "W0850",
+    "W0939",
+    "W1113",
+    "W0636",
+    "W1115"
+   ],
+   "street_id": "W0586",
+   "segment_no": "149/S-W0586/S5291",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Balagere Colony th Cross road, Madhura Nagara st Cross road and Cross roads",
+   "total_length_m": 903.61,
+   "job_no": "149-21-000003",
+   "work_name": "Construction and Improvements of roads and drain works in ward no 84,149 and 150 Under BBMP grants 2020-21 (10 works- Package 04) sub estimate: Development of CC Roads and providing covering salabs in cross roads at Ashraya Layout and Gunjur Palya colony In ward No 149",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/16-01/WO/114TO123/2022-23",
+   "work_order_date": "2022-07-21",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2023-12-29",
+   "contractor_name": "chowdeshwarianterprisesproppanganilkumar",
+   "contractor_reg_no": "CBSC1CIVIL1241922020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 212.57,
+     "start": [
+      12.923695954302103,
+      77.71837413311006
+     ],
+     "end": [
+      12.923366556645655,
+      77.72023022174837
+     ],
+     "from_landmark": "11th Cross road W1203",
+     "to_landmark": "W1163",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 3,
+     "length_m": 182.29,
+     "start": [
+      12.922075104499589,
+      77.72008538246156
+     ],
+     "end": [
+      12.92258227476231,
+      77.71849215030672
+     ],
+     "from_landmark": "12th Cross road w1203",
+     "to_landmark": "w1163",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 11,
+     "length_m": 93.34,
+     "start": [
+      12.938450432057921,
+      77.76166498661043
+     ],
+     "end": [
+      12.938599436330415,
+      77.76251256465913
+     ],
+     "from_landmark": "Madhura Nagara 1st Cross road",
+     "to_landmark": "ch 93 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 91.13,
+     "start": [
+      12.936808765057094,
+      77.7279442548752
+     ],
+     "end": [
+      12.936813993313095,
+      77.72710338234901
+     ],
+     "from_landmark": "Balagere Colony 9th Cross road",
+     "to_landmark": "ch 91 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 6,
+     "length_m": 101.07,
+     "start": [
+      12.937867484662728,
+      77.72706985473634
+     ],
+     "end": [
+      12.936975456509117,
+      77.72705912590028
+     ],
+     "from_landmark": "Pushpa Manjuntha House road",
+     "to_landmark": "ch101",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 7,
+     "length_m": 113.62,
+     "start": [
+      12.933329012391138,
+      77.75743246078493
+     ],
+     "end": [
+      12.934257363050582,
+      77.7577704191208
+     ],
+     "from_landmark": "3rd Cross Halashalli",
+     "to_landmark": "Ch 114 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 8,
+     "length_m": 109.59,
+     "start": [
+      12.933180328961312,
+      77.75764703750612
+     ],
+     "end": [
+      12.934121426965607,
+      77.75794744491579
+     ],
+     "from_landmark": "2nd Cross road Halasahalli",
+     "to_landmark": "ch 109 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    }
+   ],
+   "road": {
+    "road_key": "W0586",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0586",
+     "series": "S5291"
+    },
+    "section3_street_id": "W0586",
+    "note": ""
+   }
+  }
+ ]
+}

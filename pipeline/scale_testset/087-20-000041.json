@@ -1,0 +1,131 @@
+{
+ "file": "S103",
+ "job_from_filename": "087-20-000041",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0320",
+    "W0248",
+    "W0209",
+    "W0211",
+    "W0196",
+    "W0245",
+    "W0243",
+    "W0237",
+    "W0233",
+    "W0235",
+    "W0241",
+    "W0239",
+    "W0265",
+    "W0247",
+    "W0259",
+    "W0276",
+    "W0249",
+    "I0049",
+    "W0007",
+    "W0016",
+    "W0017"
+   ],
+   "street_id": "W0248",
+   "segment_no": "87/S-W0248/S13192",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "Krishna Nagar New Main Rd",
+   "significant_landmark": "HAL",
+   "total_length_m": 771.56,
+   "job_no": "087-20-000041",
+   "work_name": "Improvements of Asphalted toroads in ward no 87 HAL Airport ward area",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2021",
+   "work_order_no": "EE/KPD/TND/NPW/17/34/351/2020-21",
+   "work_order_date": "2021-02-23",
+   "extension_days": 20,
+   "dlp_from": "2023-11-27",
+   "dlp_to": "2024-11-27",
+   "contractor_name": "BRanganath",
+   "contractor_reg_no": "CBSC1CIVIL156322020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 307.68,
+     "start": [
+      12.963262336911889,
+      77.67258882522584
+     ],
+     "end": [
+      12.961338535503497,
+      77.6717519760132
+     ],
+     "from_landmark": "Krishna aptment road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 46.59,
+     "start": [
+      12.964435953023148,
+      77.67244935035707
+     ],
+     "end": [
+      12.96401773856248,
+      77.67247483134271
+     ],
+     "from_landmark": "Shammanna reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 244.81,
+     "start": [
+      12.96351849412988,
+      77.67600059509279
+     ],
+     "end": [
+      12.963826927981353,
+      77.67376363277435
+     ],
+     "from_landmark": "Vinayaka nagar 1st stage/main",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt a missing"
+    },
+    {
+     "n": 7,
+     "length_m": 172.48,
+     "start": [
+      12.97030656433271,
+      77.66420155763628
+     ],
+     "end": [
+      12.969990297173492,
+      77.66575992107391
+     ],
+     "from_landmark": "Jagadish nagar 3rd cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt a missing"
+    }
+   ],
+   "road": {
+    "road_key": "W0248",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0248",
+     "series": "S13192"
+    },
+    "section3_street_id": "W0248",
+    "note": ""
+   }
+  }
+ ]
+}
