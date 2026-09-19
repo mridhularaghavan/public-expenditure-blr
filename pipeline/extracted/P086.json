@@ -1,0 +1,48 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 162,
+ "ward_name": "Girinagara",
+ "zone": "South",
+ "street_id": [
+  "W0190",
+  "W0186",
+  "W0219",
+  "W0201",
+  "W0213",
+  "W0207",
+  "W0217",
+  "W0203"
+ ],
+ "segment_no": "162/S-W0190/S13248",
+ "total_length_m": 297.71,
+ "job_no": "214-23-000004",
+ "work_name": "Maintenance of Roads and Drains in Girinagara Ward No 214",
+ "sanctioned_amount": 5100000,
+ "sanctioned_year": "2023-24",
+ "work_order_no": "EE/BG/WO/07/2023-24",
+ "work_order_date": "2023-11-15",
+ "extension_days": 0,
+ "dlp_from": "2023-11-15",
+ "dlp_to": "2024-11-15",
+ "contractor_name": "KCSREEDHAR",
+ "contractor_reg_no": "CBSC1CIVIL186872024",
+ "segments": [
+  {
+   "n": 2,
+   "length_m": 297.71,
+   "start": [
+    12.937530263350158,
+    77.54649817943574
+   ],
+   "end": [
+    12.937477980935297,
+    77.549244761467
+   ],
+   "from_landmark": "80 ft Road",
+   "to_landmark": "Bridge",
+   "work_type": "Drainage Maintenance",
+   "other_work": "CULVERT"
+  }
+ ]
+}

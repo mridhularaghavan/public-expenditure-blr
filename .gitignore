@@ -25,3 +25,12 @@ Thumbs.db
 out/
 node_modules/
 .claude/
+
+# pipeline caches — every one of these is re-downloadable or re-renderable.
+# 1.3 GB of them. The code and the extracted JSON are what matter.
+pipeline/*_raw/
+pipeline/*_png/
+pipeline/*_png_deep/
+pipeline/raw/
+pipeline/png/
+pipeline/__pycache__/

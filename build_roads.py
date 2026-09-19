@@ -4,7 +4,7 @@ Build a road-centric dataset from work-centric extractions.
 
     python3 build_roads.py
 
-Reads  pilot/testset/<job>.json   (one file per PDF, one or more sheets each)
+Reads  pipeline/testset/<job>.json  (one file per PDF, one or more sheets each)
 Writes ped-map/data/roads.json
 
 THE POINT
@@ -26,15 +26,19 @@ Two things make that possible, both established on the pilot set:
 
 So road membership is decided PER SEGMENT, never per work.
 
-CLUSTERING, AND THE TRAP IN IT
-------------------------------
-Naive union-find chains: A near B, B near C, so A and C join even when they
-are 400 m apart and plainly different roads. On the pilot set that produced
-a single 1,048 m "road" that was really several.
+CLUSTERING, AND THE TWO TRAPS IN IT
+-----------------------------------
+Trap 1: chaining. Naive union-find joins A to C because both are near B, even
+when A and C are 400 m apart. On the pilot set that produced a single 1,048 m
+"road" that was really several.
 
-The fix here is to test each segment against the cluster's RUNNING CENTROID
-and mean bearing, not against whichever member happens to be nearest. A
-cluster therefore cannot crawl across the map.
+Trap 2: judging by midpoints. That only merges segments which OVERLAP. It
+never joins two stretches laid end to end, which is how a long road is
+actually recorded.
+
+Both are fixed by testing a segment against the cluster's AXIS: how far
+sideways it sits, and how far past the cluster's existing extent. Sideways
+distance does not grow as a road gets longer, so a cluster cannot crawl.
 
 Every road-to-segment link carries a `method` and a `confidence`, per the
 standing rule that a derived link is never shown as a fact.
@@ -49,13 +53,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TESTSET = ROOT.parent / "pilot" / "testset"
+TESTSET = ROOT / "pipeline" / "testset"
 OUT = ROOT / "data" / "roads.json"
 
-# Tuned on the pilot set. 50 m finds 3 shared stretches, 90 m finds 6, 120 m
-# finds 8 but starts fusing separate roads into 1 km runs. Bearing barely
-# moves the result, so it is kept loose and used only to stop a cross street
-# being folded into the road it crosses.
 # A road is a line, not a blob. Judging membership by distance between
 # midpoints only merges segments that OVERLAP; it never joins two stretches
 # laid end to end along the same road, which is how a long road is actually

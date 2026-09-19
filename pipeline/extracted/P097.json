@@ -1,0 +1,64 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 71,
+ "ward_name": "Hegganahalli",
+ "zone": "DASARAHALLI",
+ "street_id": [
+  "W0345",
+  "W0324",
+  "W0349",
+  "W0258",
+  "W0279",
+  "I0371",
+  "W0275",
+  "W"
+ ],
+ "segment_no": "71/C-W0345/S043517",
+ "total_length_m": 407.23,
+ "job_no": "071-19-000034",
+ "work_name": "Construction of CC drains at 1st, 2nd, 3rd Cross roads & its Surrouding Cross roads of Gajanananagara and 2nd Main & its surrounding roads of Srigandh",
+ "sanctioned_amount": 15000000,
+ "sanctioned_year": "2018",
+ "work_order_no": "EE/DD/WO/348/18-19",
+ "work_order_date": null,
+ "extension_days": null,
+ "dlp_from": "2019-05-31",
+ "dlp_to": "2020-05-30",
+ "contractor_name": "KRIDL",
+ "contractor_reg_no": null,
+ "segments": [
+  {
+   "n": 1,
+   "length_m": 209.34,
+   "start": [
+    13.001719,
+    77.504663
+   ],
+   "end": [
+    13.001385,
+    77.506562
+   ],
+   "from_landmark": "Hegganahalli Main Road",
+   "to_landmark": "KTG Main Road",
+   "work_type": null,
+   "other_work": null
+  },
+  {
+   "n": 2,
+   "length_m": 197.89,
+   "start": [
+    13.000368,
+    77.504449
+   ],
+   "end": [
+    12.999947,
+    77.506222
+   ],
+   "from_landmark": "Hegganahalli Main Road",
+   "to_landmark": "KTG Main Road",
+   "work_type": null,
+   "other_work": null
+  }
+ ]
+}

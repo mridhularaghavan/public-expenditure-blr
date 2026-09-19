@@ -109,15 +109,16 @@ data/roads.json        88 roads, their segments and their works
 data/documents.json    1,026 documents by type, and the money
 data/contracts.json    what was agreed, against what was sanctioned
 data/retired/          the old 62-work build — served to nobody
+pipeline/              how the PDFs are read — see pipeline/README.md
 ```
 
 ## Rebuilding
 
 ```bash
-python3 ../pilot/extract_testset.py    # read the PDFs   (needs an API key)
+python3 pipeline/extract_testset.py    # read the PDFs   (needs an API key)
 python3 build_roads.py                 # works  -> roads
 python3 build_documents.py             # documents and money
-python3 ../pilot/tender_link.py fetch   # tender documents (needs a key for vision)
+python3 pipeline/tender_link.py fetch   # tender documents (needs a key for vision)
 python3 build_contracts.py             # agreed value vs sanctioned
 python3 export_before_after.py         # the before/after workbook
 ```

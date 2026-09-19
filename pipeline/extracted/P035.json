@@ -1,0 +1,80 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 11,
+ "ward_name": "Kuvempu Nagar",
+ "zone": "Yelahanka",
+ "street_id": [
+  "W0606",
+  "W0689",
+  "W0606",
+  "W0689",
+  "W0606",
+  "W0602",
+  "W0608",
+  "W0695"
+ ],
+ "segment_no": "11/S-W0606/S13664",
+ "total_length_m": 265.15,
+ "job_no": "013-23-000011",
+ "work_name": "Improvements to Footpath in Ward No. 13 (Doddabommasandra).",
+ "sanctioned_amount": 3000000,
+ "sanctioned_year": "2023-24",
+ "work_order_no": "BBMP/EE/BTP/WO/165/2022-23",
+ "work_order_date": "2023-03-14",
+ "extension_days": 14,
+ "dlp_from": "2024-08-31",
+ "dlp_to": "2025-08-30",
+ "contractor_name": "PVishwanath",
+ "contractor_reg_no": "BBMPC1CIVIL62021",
+ "segments": [
+  {
+   "n": 1,
+   "length_m": 72.73,
+   "start": [
+    13.061839817451848,
+    77.54960417747499
+   ],
+   "end": [
+    13.061693499968328,
+    77.55025863647462
+   ],
+   "from_landmark": "Main Road",
+   "to_landmark": "Dead End",
+   "work_type": "Drainage Maintenance",
+   "other_work": "Development of Drain by flagging course block and providing covering slab"
+  },
+  {
+   "n": 4,
+   "length_m": 70.37,
+   "start": [
+    13.061839817451848,
+    77.54961222410203
+   ],
+   "end": [
+    13.061709176845701,
+    77.55024790763856
+   ],
+   "from_landmark": "Main Road",
+   "to_landmark": "Dead End",
+   "work_type": "Drainage Maintenance",
+   "other_work": "Development of Drain by flagging course block and providing covering slab"
+  },
+  {
+   "n": 6,
+   "length_m": 122.05,
+   "start": [
+    13.061204903457782,
+    77.55015671253206
+   ],
+   "end": [
+    13.062270930961786,
+    77.55042493343355
+   ],
+   "from_landmark": "Main Road",
+   "to_landmark": "Dead End",
+   "work_type": "Drainage Maintenance",
+   "other_work": "Development of Drain by flagging course block and providing covering slab"
+  }
+ ]
+}

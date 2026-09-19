@@ -1,0 +1,77 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 71,
+ "ward_name": "Hegganahalli",
+ "zone": "DASARAHALLI",
+ "street_id": [
+  "W0279",
+  "W0226",
+  "W0275",
+  "W0144",
+  "W0224"
+ ],
+ "segment_no": "71/C-W0279/S122522",
+ "total_length_m": 228.76,
+ "job_no": "071-19-000034",
+ "work_name": "Construction of CC drains at 1st, 2nd, 3rd Cross roads & its Surrounding Cross roads of Gajanananagara and 2nd Main & its surrounding roads of Srigandh",
+ "sanctioned_amount": 15000000,
+ "sanctioned_year": "2019",
+ "work_order_no": "EE/DD/WO/348/18-19",
+ "work_order_date": null,
+ "extension_days": null,
+ "dlp_from": "2019-06-28",
+ "dlp_to": "2020-06-27",
+ "contractor_name": "KRIDL",
+ "contractor_reg_no": null,
+ "segments": [
+  {
+   "n": 1,
+   "length_m": 110.37,
+   "start": [
+    13.003702,
+    77.505812
+   ],
+   "end": [
+    13.004003,
+    77.505895
+   ],
+   "from_landmark": "Thimmaiah Flour Mill Road",
+   "to_landmark": "Thimmaiah Flour Mill Road",
+   "work_type": null,
+   "other_work": null
+  },
+  {
+   "n": 2,
+   "length_m": 59.63,
+   "start": [
+    13.003472,
+    77.505804
+   ],
+   "end": [
+    13.003355,
+    77.50634
+   ],
+   "from_landmark": "Thimmaiah Flour Mill Road",
+   "to_landmark": "1st A Main Road (Southern Side Only)",
+   "work_type": null,
+   "other_work": null
+  },
+  {
+   "n": 3,
+   "length_m": 58.76,
+   "start": [
+    13.003765,
+    77.505882
+   ],
+   "end": [
+    13.003637,
+    77.506407
+   ],
+   "from_landmark": "Thimmaiah Flour Mill Road",
+   "to_landmark": "1st A Main Road (Southern Side Only)",
+   "work_type": null,
+   "other_work": null
+  }
+ ]
+}

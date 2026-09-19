@@ -1,0 +1,64 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 71,
+ "ward_name": "Hegganahalli",
+ "zone": "DASARAHALLI",
+ "street_id": [
+  "W0046",
+  "W0031",
+  "W0033",
+  "I0050",
+  "W0165",
+  "W0128",
+  "W0034",
+  "W"
+ ],
+ "segment_no": "71/C-W0046/S032049",
+ "total_length_m": 444.89,
+ "job_no": "071-19-000036",
+ "work_name": "Improvements to Roads and drains near Jamia Masjid and its surrounding roads of Maruthi Nagara in Ward No.71, Hegganahalli",
+ "sanctioned_amount": 15000000,
+ "sanctioned_year": "2019",
+ "work_order_no": "EE/DD/WO/339/2018-19",
+ "work_order_date": "2018-02-21",
+ "extension_days": null,
+ "dlp_from": "2019-06-22",
+ "dlp_to": "2020-06-21",
+ "contractor_name": "KRIDL",
+ "contractor_reg_no": null,
+ "segments": [
+  {
+   "n": 1,
+   "length_m": 256.6,
+   "start": [
+    13.007888,
+    77.5052
+   ],
+   "end": [
+    13.00561,
+    77.504756
+   ],
+   "from_landmark": "From Field",
+   "to_landmark": "7th Cross",
+   "work_type": null,
+   "other_work": null
+  },
+  {
+   "n": 2,
+   "length_m": 188.29,
+   "start": [
+    13.006322,
+    77.504448
+   ],
+   "end": [
+    13.007949,
+    77.504957
+   ],
+   "from_landmark": "Andrahalli Main Road",
+   "to_landmark": "7th Cross",
+   "work_type": null,
+   "other_work": null
+  }
+ ]
+}

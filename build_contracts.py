@@ -48,7 +48,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STATE = ROOT.parent / "pilot" / "tender_link" / "state.json"
+STATE = ROOT / "pipeline" / "tender_link" / "state.json"
 ROADS = ROOT / "data" / "roads.json"
 DOCUMENTS = ROOT / "data" / "documents.json"
 OUT = ROOT / "data" / "contracts.json"

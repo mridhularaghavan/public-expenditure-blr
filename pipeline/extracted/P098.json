@@ -1,0 +1,80 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 12,
+ "ward_name": "Shettihalli",
+ "zone": "DASARAHALLI",
+ "street_id": [
+  "W1035",
+  "W0874",
+  "W0926",
+  "W1079",
+  "W1081",
+  "W0924",
+  "W1041",
+  "W"
+ ],
+ "segment_no": "12/C-W1035/S122348",
+ "total_length_m": 220.11,
+ "job_no": "012-19-000047",
+ "work_name": "Improvements to roads and drains at Shettyhalli old Village Laxmi Narasimhaswamy Temple surrounding roads in ward no 12 Shettyhalli Sub Division",
+ "sanctioned_amount": 19000000,
+ "sanctioned_year": "2019",
+ "work_order_no": "EE/DD/WO/315/18-19",
+ "work_order_date": "2019-02-12",
+ "extension_days": null,
+ "dlp_from": "2019-07-15",
+ "dlp_to": "2020-07-15",
+ "contractor_name": "Technical Manager(West) KRIDL",
+ "contractor_reg_no": null,
+ "segments": [
+  {
+   "n": 1,
+   "length_m": 125.67,
+   "start": [
+    13.063275,
+    77.518703
+   ],
+   "end": [
+    13.063206,
+    77.51986
+   ],
+   "from_landmark": "W0870",
+   "to_landmark": "W0870",
+   "work_type": null,
+   "other_work": null
+  },
+  {
+   "n": 2,
+   "length_m": 44.3,
+   "start": [
+    13.065784,
+    77.5171
+   ],
+   "end": [
+    13.065631,
+    77.517477
+   ],
+   "from_landmark": "W0874",
+   "to_landmark": "W0874",
+   "work_type": null,
+   "other_work": null
+  },
+  {
+   "n": 3,
+   "length_m": 50.14,
+   "start": [
+    13.066001,
+    77.517177
+   ],
+   "end": [
+    13.065813,
+    77.517597
+   ],
+   "from_landmark": "W0928",
+   "to_landmark": "W0926",
+   "work_type": null,
+   "other_work": null
+  }
+ ]
+}

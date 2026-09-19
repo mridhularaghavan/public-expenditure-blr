@@ -1,0 +1,60 @@
+{
+ "is_road_history_sheet": true,
+ "actual_document_type": null,
+ "ward_no": 39,
+ "ward_name": "Chokkasandra",
+ "zone": "DASARAHALLI",
+ "street_id": [
+  "W0319",
+  "WA282",
+  "W0325",
+  "W0278"
+ ],
+ "segment_no": "39/C-W0319/S015930",
+ "total_length_m": 161.35,
+ "job_no": "039-20-000085",
+ "work_name": "Improvements to Bellmar Layout Main Roads and Cross roads in Ward No 39 Chokkasandra",
+ "sanctioned_amount": 10000000,
+ "sanctioned_year": "2019",
+ "work_order_no": "EE/DD/WO/37/2021-22",
+ "work_order_date": "2021-07-02",
+ "extension_days": null,
+ "dlp_from": "2022-04-21",
+ "dlp_to": "2023-04-20",
+ "contractor_name": "M/S KTR Constructions",
+ "contractor_reg_no": null,
+ "segments": [
+  {
+   "n": 1,
+   "length_m": 39.74,
+   "start": [
+    13.04035,
+    77.50522
+   ],
+   "end": [
+    13.040316,
+    77.505585
+   ],
+   "from_landmark": "3rd Cross",
+   "to_landmark": "4th Cross",
+   "work_type": "Road",
+   "other_work": null
+  },
+  {
+   "n": 2,
+   "length_m": 121.61,
+   "start": [
+    13.040416,
+    77.50565
+   ],
+   "end": [
+    13.040308,
+    77.506765
+   ],
+   "from_landmark": "5th Cross",
+   "to_landmark": "6th Cross",
+   "work_type": "Road",
+   "other_work": null
+  }
+ ]
+}
