@@ -1,0 +1,67 @@
+{
+ "file": "P033.pdf",
+ "job_from_filename": "032-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 130,
+   "ward_name": "Ullalu",
+   "zone": "RR Nagara",
+   "street_id": [
+    "W0686",
+    "W0903",
+    "W0949",
+    "W0937",
+    "W0931",
+    "W0921",
+    "W0909",
+    "W0915",
+    "W0963",
+    "W0959",
+    "W0955",
+    "W0947",
+    "W0941",
+    "W0935",
+    "W0929",
+    "W0923",
+    "W0919",
+    "W0943",
+    "W0913"
+   ],
+   "segment_no": "130/S-W0686/S13311",
+   "total_length_m": 393.11,
+   "job_no": "032-23-000003",
+   "work_name": "Construction of Roads and Drains in Bhuvaneshwari Nagara 10th Cross and Valagerahalli Smashana Roads in ward No.32, Ullal",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online w.O/115/2022-23",
+   "work_order_date": "2023-02-10",
+   "extension_days": 254,
+   "dlp_from": "2024-01-20",
+   "dlp_to": "2025-01-19",
+   "contractor_name": "SathishGowdaKN",
+   "contractor_reg_no": "00000",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 393.11,
+     "start": [
+      12.944150055380232,
+      77.48965443198918
+     ],
+     "end": [
+      12.943266592245411,
+      77.49315916821931
+     ],
+     "from_landmark": "W0903",
+     "to_landmark": "road dead end",
+     "work_type": "Others",
+     "other_work": "RCC Drain work at w0686"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P033.json"
+}

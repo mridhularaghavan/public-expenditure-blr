@@ -3,86 +3,80 @@
    The single source of truth. styleguide.html documents these; the app
    consumes them. Change a value here and both move together.
 
-   The subject is a municipal engineering register: paper, ruled lines,
-   typed entries, and a red stamp where something is still outstanding.
-   The system is monochrome for that reason, not for fashion. Colour is
-   scarce on purpose, so that when it appears it means one thing. */
+   The reference object is a city engineering plan that someone has marked
+   by hand. Warm survey paper. Black technical ink. Two vivid field-marking
+   colours, of the kind used to spray a mark on a road before it is dug.
 
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..700&display=swap');
+   Flat colour only. No gradients, no glass, no glow, no decorative shadow.
+   Surfaces are paper. Separation is a rule, not a shadow. */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 
 :root{
-  /* --- ink and paper -------------------------------------------------
-     Not pure #000 on pure #fff: at body sizes that vibrates. This is a
-     printed-page black on a page that is a shade off white. */
-  --ink:#111110;          /* text, dark surfaces, the selected road */
-  --ink-2:#4A4A46;        /* secondary text */
-  --ink-3:#7C7C77;        /* tertiary: captions, counts, units */
-  --ink-4:#A9A9A3;        /* placeholder, disabled, unselected roads */
-  --rule:#E2E2DD;         /* the ruled line on a form */
-  --rule-2:#EFEFEB;       /* a lighter rule, inside a pane */
-  --surface:#FFFFFF;      /* a pane */
-  --surface-2:#F7F7F4;    /* inset areas: search field, hover */
-  --page:#EDEDE8;         /* the desk the panes sit on */
+  /* --- paper and ink --------------------------------------------------
+     The sheet is warm, not white. Ink is near-black, not black: at body
+     sizes pure black on paper vibrates. */
+  --paper:#F2ECDD;        /* the survey sheet */
+  --paper-2:#EAE2CE;      /* an inset: a field, a hover, a filled cell */
+  --paper-3:#E2D9C2;      /* pressed, or a second inset */
+  --ink:#171815;          /* carbon ink: text, borders, dark fills */
+  --ink-on-dark:#F2ECDD;  /* paper, used as text on an ink fill */
+  --gray:#7A817C;         /* concrete: secondary text, units, captions */
+  --gray-2:#9AA09B;       /* tertiary: placeholder, disabled */
+  --rule:#CBC6B8;         /* the ruled line on a form */
 
-  /* --- the one colour -------------------------------------------------
-     Red ink means one thing only: something is still outstanding. A
-     contractor still liable for defects. Nothing else may use it. */
-  --stamp:#A8291A;
-  --stamp-wash:#FBF2F0;
+  /* --- the field-marking colours --------------------------------------
+     Each means exactly one thing. Nothing else may use them. */
+  --road:#606864;         /* a road with a recorded work */
+  --repeat:#2447D8;       /* worked on more than once */
+  --select:#FF4F2E;       /* the road you chose */
+  --select-wash:#FFD9CE;  /* the pale casing drawn outside it */
+  --liable:#C6F135;       /* a contractor is still liable for defects */
+  --error:#C72E35;        /* a true error. Not a warning, not a caveat. */
 
   /* --- type -----------------------------------------------------------
-     One family. Source Serif 4 has an optical-size axis, so display and
-     text are two settings of the same face rather than two faces. It was
-     drawn for extended reading of official and technical documents, which
-     is exactly what this is. */
-  --font:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --opsz-display:44;
-  --opsz-text:14;
+     One family. IBM Plex Sans was drawn for technical documentation, and
+     it has real tabular figures, which a register of money needs.
+     Hierarchy comes from scale and weight only. */
+  --font:'IBM Plex Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
 
-  --t-display:34px;   /* a road name */
-  --t-title:22px;     /* a work */
-  --t-lead:17px;      /* the sentence that carries a finding */
-  --t-body:16px;
-  --t-small:14px;
-  --t-caption:13px;
-  --t-micro:12px;     /* units and counts only */
+  --t-display:28px;   /* a road name */
+  --t-lead:19px;      /* the one sentence that carries the finding */
+  --t-title:17px;     /* a work in the timeline */
+  --t-body:15px;
+  --t-small:13.5px;
+  --t-caption:12.5px;
+  --t-micro:11px;     /* a label, set in caps */
 
-  /* --- measure --------------------------------------------------------
-     Serif text wants a little more line-height and a line no longer than
-     about 72 characters. */
-  --lh-tight:1.18;
-  --lh-body:1.62;
-  --measure:68ch;
+  --lh-tight:1.2;
+  --lh-body:1.55;
 
   /* --- space: a 4px base ---------------------------------------------- */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
 
-  /* --- shape ----------------------------------------------------------
-     Two radii, each with a job. The large one belongs to the panes the
-     page is built from. The small one belongs to controls, which should
-     read like a stamped form. Using one radius everywhere is what makes
-     an interface look like a kit. */
-  --pane:12px;
-  --control:2px;
-
+  /* --- shape -----------------------------------------------------------
+     Nothing is rounded. A rounded card is a soft object; this is a sheet
+     of paper with rules drawn on it. */
   --border:1px solid var(--rule);
-  --focus:2px solid var(--ink);
+  --border-ink:1px solid var(--ink);
+  --focus:2px solid var(--select);
 }
 
-html{background:var(--page)}
+html{background:var(--paper)}
 body{margin:0;font-family:var(--font);font-size:var(--t-body);
   line-height:var(--lh-body);color:var(--ink);
-  font-variation-settings:'opsz' var(--opsz-text);
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
-/* Numbers in tables and money rows must line up, so use tabular figures
-   wherever a figure is compared with another figure. */
-.tnum,table,.money,.facts{font-variant-numeric:tabular-nums}
+/* Any figure that will be read against another figure gets tabular
+   numerals, so the columns line up. */
+.tnum,table,.money,.facts,.count{font-variant-numeric:tabular-nums}
 
 h1,h2,h3,h4{margin:0;font-weight:600;line-height:var(--lh-tight)}
-/* Display sizes take the display optical size: tighter spacing, finer
-   details. This is the serif equivalent of a wider cut for signage. */
-.display{font-size:var(--t-display);font-variation-settings:'opsz' var(--opsz-display);
-  letter-spacing:-.01em}
-:focus-visible{outline:var(--focus);outline-offset:2px}
+
+/* A label on an engineering sheet is small, spaced, and in caps. It is
+   never bold body text pretending to be a heading. */
+.label{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  font-weight:600;color:var(--gray)}
+
+:focus-visible{outline:var(--focus);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

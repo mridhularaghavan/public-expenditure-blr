@@ -1,0 +1,2080 @@
+{
+ "generated": "2026-09-19",
+ "scope": "16 wards across 7 zones",
+ "source": "WO-6 Agreement, WO-4 Schedule B and WO-9 Tender notification, read by vision; every figure checked against the sanctioned amount from the Road History sheet.",
+ "caveat": "The contract value is read from a scanned document by a model. It is checked by arithmetic, not confirmed by a second source. Never present it as audited.",
+ "counts": {
+  "jobs": 48,
+  "with_contract_value": 39,
+  "with_indent": 28,
+  "flagged": 10,
+  "disagreements": 4,
+  "package_level_rejected": 8
+ },
+ "contracts": {
+  "018-17-000045": {
+   "job_number": "018-17-000045",
+   "sanctioned": 4000000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": null,
+   "contractor_on_agreement": [],
+   "contractor_on_road_history": "KRIDL",
+   "tender_notification_numbers": [],
+   "tender_indent": null,
+   "paid_net": 3273964,
+   "paid_gross": 3605089,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4000000.0,
+     "slot": "WO-6",
+     "doc": "WO-6--56821378-018-17-000045.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0,
+     "verdict": "equals_sanctioned"
+    }
+   ]
+  },
+  "018-20-000011": {
+   "job_number": "018-20-000011",
+   "sanctioned": 25000000,
+   "contract_value": 22972022.0,
+   "discount_pct": 8.1,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2020-10-27",
+   "contractor_on_agreement": [
+    "M.S.Venkstesh (M.S.V.Constructions Companby)"
+   ],
+   "contractor_on_road_history": "MSVENKATESH",
+   "tender_notification_numbers": [
+    "EE/HBL/TEND/03/2020-21"
+   ],
+   "tender_indent": null,
+   "paid_net": 22862778,
+   "paid_gross": 25728664,
+   "net_vs_contract": 0.995,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 22972022.0,
+     "slot": "WO-6",
+     "doc": "WO-6--40173311-AGREEMENT_0001.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9189,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "018-20-000013": {
+   "job_number": "018-20-000013",
+   "sanctioned": 25000000,
+   "contract_value": 23022716.0,
+   "discount_pct": 7.9,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2020-10-29",
+   "contractor_on_agreement": [
+    "M.S.Venkstesh (M.S.V.Constructions Companby)"
+   ],
+   "contractor_on_road_history": "MSVENKATESH",
+   "tender_notification_numbers": [
+    "EE/H/AG/20-21",
+    "No.EE/H/TEND/19/2018-19"
+   ],
+   "tender_indent": null,
+   "paid_net": 23012574,
+   "paid_gross": 25784211,
+   "net_vs_contract": 1.0,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 23022716.0,
+     "slot": "WO-6",
+     "doc": "WO-6--74123316-aggreement 13.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9209,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "018-20-000129": {
+   "job_number": "018-20-000129",
+   "sanctioned": 5000000,
+   "contract_value": 4684953.0,
+   "discount_pct": 6.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2020-12-11",
+   "contractor_on_agreement": [
+    "Rohit K S",
+    "Sri K S.Rohith"
+   ],
+   "contractor_on_road_history": "SriKSRohit",
+   "tender_notification_numbers": [
+    "EE/HBL/TEND/13/2020-21"
+   ],
+   "tender_indent": "45264",
+   "paid_net": 4452752,
+   "paid_gross": 5233490,
+   "net_vs_contract": 0.95,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4684953.0,
+     "slot": "WO-6",
+     "doc": "WO-6--22508451-AGREEMENT_0001.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.937,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 4684953.0,
+     "slot": "WO-9",
+     "doc": "WO-9--22692087-TENDER DOCUMENT NOTE_0001.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.937,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "018-20-000130": {
+   "job_number": "018-20-000130",
+   "sanctioned": 5000000,
+   "contract_value": 4544000.0,
+   "discount_pct": 9.1,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2021-06-22",
+   "contractor_on_agreement": [
+    "K S.Rohith"
+   ],
+   "contractor_on_road_history": "SriKSRohith",
+   "tender_notification_numbers": [
+    "EE/H/AG/2//2022-23"
+   ],
+   "tender_indent": "45263",
+   "paid_net": 4282606,
+   "paid_gross": 5080729,
+   "net_vs_contract": 0.942,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4544000.0,
+     "slot": "WO-6",
+     "doc": "WO-6--94291680-AGREEMENT_0001.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9088,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "018-20-000131": {
+   "job_number": "018-20-000131",
+   "sanctioned": 5000000,
+   "contract_value": 4685309.0,
+   "discount_pct": 6.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-06-22",
+   "contractor_on_agreement": [
+    "D V KUMAR",
+    "D.V.Kumar"
+   ],
+   "contractor_on_road_history": "SriDVKumar",
+   "tender_notification_numbers": [
+    "EE/H/AG/23/2022-23",
+    "EE/HBL/TEND/15/2020-21"
+   ],
+   "tender_indent": null,
+   "paid_net": 4549442,
+   "paid_gross": 5227834,
+   "net_vs_contract": 0.971,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4685309.0,
+     "slot": "WO-6",
+     "doc": "WO-6--14949050-AGREEMENT_0001.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9371,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "033-23-000002": {
+   "job_number": "033-23-000002",
+   "sanctioned": 3000000,
+   "contract_value": 1705956.0,
+   "discount_pct": 43.1,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-02-09",
+   "contractor_on_agreement": [
+    "M SATISH"
+   ],
+   "contractor_on_road_history": "Msathish",
+   "tender_notification_numbers": [
+    "EE/KEN/AGMT/116/2022-23",
+    "EE/KEN/TEND/13/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 1819200,
+   "paid_gross": 1971610,
+   "net_vs_contract": 1.066,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 1705956.0,
+     "slot": "WO-4",
+     "doc": "WO-4--76613127-SCB-033-23-0002.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.5687,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 1705956.0,
+     "slot": "WO-6",
+     "doc": "WO-6--65145265-Agr-033-23-0002.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.5687,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "033-23-000003": {
+   "job_number": "033-23-000003",
+   "sanctioned": 4000000,
+   "contract_value": 2277177.0,
+   "discount_pct": 43.1,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-02-09",
+   "contractor_on_agreement": [
+    "M SATHISH"
+   ],
+   "contractor_on_road_history": "Msathish",
+   "tender_notification_numbers": [
+    "BBMP/EE/KEN/TEND/13/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 2455400,
+   "paid_gross": 2686181,
+   "net_vs_contract": 1.078,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2277177.0,
+     "slot": "WO-6",
+     "doc": "WO-6--98600867-Agr-033-23-0003.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.5693,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 22771777.0,
+     "slot": "WO-4",
+     "doc": "WO-4--94556442-SCB-033-23-0003.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 5.6929,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 9.2742
+    }
+   ]
+  },
+  "033-23-000010": {
+   "job_number": "033-23-000010",
+   "sanctioned": 6000000,
+   "contract_value": 4229385.0,
+   "discount_pct": 29.5,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-03-21",
+   "contractor_on_agreement": [
+    "GANGADHARAIAH B"
+   ],
+   "contractor_on_road_history": "BGangadharaiah",
+   "tender_notification_numbers": [
+    "BBMP/EE/KEN/TEND/13/2022-23"
+   ],
+   "tender_indent": "55104",
+   "paid_net": 4563300,
+   "paid_gross": 4989322,
+   "net_vs_contract": 1.079,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4229385.0,
+     "slot": "WO-4",
+     "doc": "WO-4--96252926-SCB-033-23-0010.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.7049,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 4229385.0,
+     "slot": "WO-6",
+     "doc": "WO-6--74872455-AGR-033-23-0010.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.7049,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "033-23-000011": {
+   "job_number": "033-23-000011",
+   "sanctioned": 6000000,
+   "contract_value": 4223888.0,
+   "discount_pct": 29.6,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-03-21",
+   "contractor_on_agreement": [
+    "GANGADHARAIAH B"
+   ],
+   "contractor_on_road_history": "BGangadharalah",
+   "tender_notification_numbers": [
+    "EE/KEN/AGMT/153/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 4540100,
+   "paid_gross": 4983753,
+   "net_vs_contract": 1.075,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4223888.0,
+     "slot": "WO-4",
+     "doc": "WO-4--39392049-SCB-033-23-0011.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.704,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 4223888.0,
+     "slot": "WO-6",
+     "doc": "WO-6--13184522-AGR-033-23-0011.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.704,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "033-23-000013": {
+   "job_number": "033-23-000013",
+   "sanctioned": 9999000,
+   "contract_value": 8274351.0,
+   "discount_pct": 17.2,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-03-08",
+   "contractor_on_agreement": [
+    "Avinash Masti",
+    "Sri.Y.H.Avinash Masti"
+   ],
+   "contractor_on_road_history": "YHAVINASHMASTI",
+   "tender_notification_numbers": [
+    "BBMP/EE/Proj/RRN/TEN/12/2022-23",
+    "BBMP/EE/Proj/RRN/TEN/12/2022-23/26"
+   ],
+   "tender_indent": "56735",
+   "paid_net": 8811611,
+   "paid_gross": 9752178,
+   "net_vs_contract": 1.065,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 8274351.0,
+     "slot": "WO-6",
+     "doc": "WO-6--21683198-AG-35.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8275,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "033-23-000014": {
+   "job_number": "033-23-000014",
+   "sanctioned": 9999000,
+   "contract_value": 8271614.0,
+   "discount_pct": 17.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-03-08",
+   "contractor_on_agreement": [
+    "Sri. Y. H. Avinash Masti"
+   ],
+   "contractor_on_road_history": "YHAVINASHMASTI",
+   "tender_notification_numbers": [
+    "BBMP/EE/Proj/RRN/TEN/12/2022-23",
+    "BBMP/EE/Proj/RRN/TEN/12/2022-23/28"
+   ],
+   "tender_indent": "56736",
+   "paid_net": 8737463,
+   "paid_gross": 9757061,
+   "net_vs_contract": 1.056,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 8271614.0,
+     "slot": "WO-6",
+     "doc": "WO-6--94904545-AG-36.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8272,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "033-23-000015": {
+   "job_number": "033-23-000015",
+   "sanctioned": 9999000,
+   "contract_value": 8276150.0,
+   "discount_pct": 17.2,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-03-08",
+   "contractor_on_agreement": [
+    "Avinash Masti",
+    "Sri.Y.H.Avinash Masti"
+   ],
+   "contractor_on_road_history": "YHAVINASHMASTI",
+   "tender_notification_numbers": [
+    "BBMP/EE/Proj/RRN/TEN/12/2022-23",
+    "No:BBMP/EE/Proj/RRN/TEN/12/2022-23/27"
+   ],
+   "tender_indent": "56721",
+   "paid_net": 8849455,
+   "paid_gross": 9764738,
+   "net_vs_contract": 1.069,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 8276150.0,
+     "slot": "WO-6",
+     "doc": "WO-6--31191395-AG-21.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8277,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "052-21-000011": {
+   "job_number": "052-21-000011",
+   "sanctioned": 2400000,
+   "contract_value": 2176347.0,
+   "discount_pct": 9.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2020-09-09",
+   "contractor_on_agreement": [
+    "HANUMANTHAIAH"
+   ],
+   "contractor_on_road_history": "Hanumanthiah",
+   "tender_notification_numbers": [
+    "21/2020-21",
+    "EE/KPD/TND/LOA/21/8/2020-21"
+   ],
+   "tender_indent": null,
+   "paid_net": 2165266,
+   "paid_gross": 2437509,
+   "net_vs_contract": 0.995,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2176347.0,
+     "slot": "WO-6",
+     "doc": "WO-6--06138582-AGR.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9068,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 2176347.5,
+     "slot": "WO-9",
+     "doc": "WO-9--26000237-TDS.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9068,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "052-22-000013": {
+   "job_number": "052-22-000013",
+   "sanctioned": 37200000,
+   "contract_value": 34537337.0,
+   "discount_pct": 7.2,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-05-04",
+   "contractor_on_agreement": [
+    "B M RAGHUPATHY"
+   ],
+   "contractor_on_road_history": "BMRaghupathy",
+   "tender_notification_numbers": [],
+   "tender_indent": "48876",
+   "paid_net": 6727925,
+   "paid_gross": 7142681,
+   "net_vs_contract": 0.195,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 34537337.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-46781390-4-aggreement 000013.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9284,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "052-23-000001": {
+   "job_number": "052-23-000001",
+   "sanctioned": 10000000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": "2022-07-11",
+   "contractor_on_agreement": [
+    "M/s Bangalore Civil Infra Consultants and Laboratories",
+    "M/s. FUTURO INFRA LLP Prop.P.RAGHUPATHI & SRINIVAS RAJU",
+    "SRINIVAS RAJU ( FUTURO INFRA LLP Prop.P Raghupathy & Srinivas Raju )"
+   ],
+   "contractor_on_road_history": "futuroinfrallp",
+   "tender_notification_numbers": [
+    "No.04/2022-23",
+    "TND. No.04/2022-23"
+   ],
+   "tender_indent": "52501",
+   "paid_net": 12499939,
+   "paid_gross": 13300594,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 410000.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-58391016-4-pk 10 aggreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.041,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0328
+    },
+    {
+     "value": 87777126.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-77000798-4-Aggrement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 8.7777,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 7.0222
+    }
+   ]
+  },
+  "052-23-000003": {
+   "job_number": "052-23-000003",
+   "sanctioned": 100000000,
+   "contract_value": 87710806.0,
+   "discount_pct": 12.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-07-11",
+   "contractor_on_agreement": [
+    "M/s Bangalore Civil Infra Consultants and Laboratories",
+    "P S G CONSTRUCTIONS",
+    "Sri. Ravindrachandra.L"
+   ],
+   "contractor_on_road_history": "SriPuttaswamyGowdaPSGConstructions",
+   "tender_notification_numbers": [
+    "EE/KRP/TND/04/2022-23",
+    "No.04/2022-23",
+    "No.EE/MLP/TEND/E-PROC/16/2022-23"
+   ],
+   "tender_indent": "52499",
+   "paid_net": 36772853,
+   "paid_gross": 42549788,
+   "net_vs_contract": 0.419,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 412000.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-01290445-4-pk 8 aggreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0041,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0112
+    },
+    {
+     "value": 87710806.0,
+     "slot": "WO-6",
+     "doc": "WO-6--27470050-agree.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8771,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 1326911.0,
+     "slot": "WO-6",
+     "doc": "WO-6--03419321-AGREE.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0133,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0361
+    }
+   ]
+  },
+  "054-22-000003": {
+   "job_number": "054-22-000003",
+   "sanctioned": 1000000,
+   "contract_value": 993661.0,
+   "discount_pct": 0.6,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-05-23",
+   "contractor_on_agreement": [
+    "SRI.S.R.VENUGOPAL",
+    "Sri.S.R.Venugopal"
+   ],
+   "contractor_on_road_history": "SriSRVenuqopalContractor",
+   "tender_notification_numbers": [
+    "EE/MDP/E-PMT/18/2021-22",
+    "EE/MDP/TEND/16/2021-22"
+   ],
+   "tender_indent": "49558",
+   "paid_net": 887572,
+   "paid_gross": 991802,
+   "net_vs_contract": 0.893,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 993661.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-95362252-4-54-23-03 aggreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9937,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "054-23-000001": {
+   "job_number": "054-23-000001",
+   "sanctioned": 10670000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": "2022-07-01",
+   "contractor_on_agreement": [
+    "M/s B.Ranganath & Co (Pro: B.Ranganath)"
+   ],
+   "contractor_on_road_history": "MsBRanganathandCoProRanganath",
+   "tender_notification_numbers": [
+    "NO.EE/MDP/E-PMT/10/20-21"
+   ],
+   "tender_indent": "4847",
+   "paid_net": 14150691,
+   "paid_gross": 15560448,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 105599823.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-30797741-4-AGREEMENT.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 9.8969,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 7.4625
+    }
+   ]
+  },
+  "054-23-000002": {
+   "job_number": "054-23-000002",
+   "sanctioned": 140000000,
+   "contract_value": 125617027.0,
+   "discount_pct": 10.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2021-09-09",
+   "contractor_on_agreement": [
+    "B B UMESHA SMLP ASPHALT",
+    "M/s Sneha E (SSS Legacy Infra)",
+    "Raju S K",
+    "Sri B.B.Umesh"
+   ],
+   "contractor_on_road_history": "BBUmeshaSMLPAsphalt",
+   "tender_notification_numbers": [
+    "BBMP/EE/MD/E-pmt/10-07/22-23",
+    "BBMP/EE/MHD/TEND/10/21-22",
+    "EE/M Pura/TEND/22/2021-22",
+    "No.EE/MDP/E-PMT/10/21-22"
+   ],
+   "tender_indent": null,
+   "paid_net": 20156928,
+   "paid_gross": 21341229,
+   "net_vs_contract": 0.16,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 140691070.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-72823891-4-Agriment 054-23-000002 P-07.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0049,
+     "verdict": "equals_sanctioned"
+    },
+    {
+     "value": 141800000.0,
+     "slot": "WO-4",
+     "doc": "WO-4--72707515-054-23-000002 package 07.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0129,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 950500.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-98693550-4-PKG-7 Agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0068,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0472
+    },
+    {
+     "value": 125617027.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L4-ifms356-72058759-4-LOA 054-23-000002 P-07.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8973,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "054-23-000004": {
+   "job_number": "054-23-000004",
+   "sanctioned": 105700000,
+   "contract_value": 103583958.0,
+   "discount_pct": 2.0,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-07-14",
+   "contractor_on_agreement": [
+    "M. Srinivasa Reddy",
+    "M.SRINIVASA REDDY",
+    "M.SRINIVASAREDDY",
+    "M/s Sneha E (SSS Legacy Infra)"
+   ],
+   "contractor_on_road_history": "SRINIVASAREDDYM",
+   "tender_notification_numbers": [
+    "EE/EM Pura/TEND/22/2021-22",
+    "EE/M Pura/TEND/19 /2021-22",
+    "EE/MDP/E-PMT/19/21-22",
+    "EE/MPURA/TEND/22/2021-22/21"
+   ],
+   "tender_indent": "4979",
+   "paid_net": 38006866,
+   "paid_gross": 41372701,
+   "net_vs_contract": 0.367,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 105700000.0,
+     "slot": "WO-4",
+     "doc": "WO-4--16857611-054-23-000004.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0,
+     "verdict": "equals_sanctioned"
+    },
+    {
+     "value": 2083440.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L3-ifms196-64744934-3-AGREE.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0197,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0548
+    },
+    {
+     "value": 103583958.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-75505358-4-Aggarement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.98,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 710500.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-74824583-4-PKG 21 Agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0067,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0187
+    },
+    {
+     "value": 4670527.0,
+     "slot": "WO-9",
+     "doc": "WO-9--26069739-B G Package 21 M Srinivasa Reddy.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0442,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.1229
+    }
+   ]
+  },
+  "054-23-000006": {
+   "job_number": "054-23-000006",
+   "sanctioned": 161000000,
+   "contract_value": 143248797.0,
+   "discount_pct": 11.0,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-09-26",
+   "contractor_on_agreement": [
+    "R.LOKESH"
+   ],
+   "contractor_on_road_history": "RLokesh",
+   "tender_notification_numbers": [
+    "EE/MDP/TEND/07/2022-23",
+    "No.EE/MDP/E-PMT/07/22-23"
+   ],
+   "tender_indent": "52281",
+   "paid_net": 31260825,
+   "paid_gross": 33678490,
+   "net_vs_contract": 0.218,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 143248797.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-83146769-4-Agreement 054-23-000006.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8897,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "083-23-000002": {
+   "job_number": "083-23-000002",
+   "sanctioned": 2000000,
+   "contract_value": 1691508.0,
+   "discount_pct": 15.4,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-08-25",
+   "contractor_on_agreement": [
+    "KEMPANNA SRINIVAS",
+    "M/s Sneha E (SSS Legacy Infra)"
+   ],
+   "contractor_on_road_history": "kemppannasrinivas",
+   "tender_notification_numbers": [
+    "No.09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 2527640,
+   "paid_gross": 2681533,
+   "net_vs_contract": 1.494,
+   "payment_flag": "net paid is 1.49x the agreed amount \u2014 check",
+   "candidates": [
+    {
+     "value": 100000000.0,
+     "slot": "WO-4",
+     "doc": "WO-4--08329345-083-23-000002 P15.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 50.0,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 39.5626
+    },
+    {
+     "value": 1691508.0,
+     "slot": "WO-6",
+     "doc": "WO-6--06204814-agg(3).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8458,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 689000.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-09566414-4-Pkg-15 Agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.3445,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.2726
+    }
+   ]
+  },
+  "083-23-000003": {
+   "job_number": "083-23-000003",
+   "sanctioned": 2000000,
+   "contract_value": 1858525.0,
+   "discount_pct": 7.1,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": {
+    "kind": "payment_far_above_sheet_and_agreement",
+    "figures": [
+     {
+      "label": "Sanctioned",
+      "value": 2000000,
+      "source": "Road History sheet",
+      "slot": "WB-RH",
+      "doc": "WB-RH--33793910-job 003 ward-83 Road history.pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WB-RH--33793910-job%20003%20ward-83%20Road%20history.pdf"
+     },
+     {
+      "label": "Agreed",
+      "value": 1858525,
+      "source": "Agreement",
+      "slot": "WO-6",
+      "doc": "WO-6--29328564-agg(3).pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6--29328564-agg(3).pdf"
+     },
+     {
+      "label": "Paid, gross",
+      "value": 96445846,
+      "source": "BBMP bill ledger",
+      "slot": null,
+      "doc": null,
+      "url": null
+     }
+    ],
+    "note": "The sheet and the agreement agree. What BBMP paid does not match either.",
+    "adjudicated": false
+   },
+   "agreement_date": "2022-09-26",
+   "contractor_on_agreement": [
+    "K.VENKATARAJU",
+    "NAGESH G K"
+   ],
+   "contractor_on_road_history": "NAGESH",
+   "tender_notification_numbers": [
+    "No.EE/MDP/E-PMT/07/22-23",
+    "TND. No.09/2022-23",
+    "\u0c95\u0c82/\u0cae/\u0cae/\u0c9f\u0cc6\u0c82\u0ca1\u0cb0\u0ccd/07/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 85462455,
+   "paid_gross": 96445846,
+   "net_vs_contract": 45.984,
+   "payment_flag": "net paid is 45.98x the agreed amount \u2014 check",
+   "candidates": [
+    {
+     "value": 128615560.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-76027208-4-Agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 64.3078,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 1.5049
+    },
+    {
+     "value": 1858525.0,
+     "slot": "WO-6",
+     "doc": "WO-6--29328564-agg(3).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9293,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "083-23-000004": {
+   "job_number": "083-23-000004",
+   "sanctioned": 2000000,
+   "contract_value": 3414372.0,
+   "discount_pct": null,
+   "method": "agreement_read_by_vision, checked against the amount actually paid \u2014 the sanctioned amount disagrees",
+   "confidence": "low",
+   "confidence_note": "This figure is far above the sanctioned amount on the Road History sheet, but within a plausible band of what BBMP actually paid. The two documents disagree and we have not decided which is right.",
+   "disagreement": {
+    "kind": "sanction_contradicted_by_payment",
+    "figures": [
+     {
+      "label": "Sanctioned",
+      "value": 2000000,
+      "source": "Road History sheet",
+      "slot": "WB-RH",
+      "doc": "WB-RH--31684718-road.pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WB-RH--31684718-road.pdf"
+     },
+     {
+      "label": "Agreed",
+      "value": 3414372,
+      "source": "Agreement",
+      "slot": "WO-6",
+      "doc": "WO-6--97399436-Agreement .pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6--97399436-Agreement%20.pdf"
+     },
+     {
+      "label": "Paid, gross",
+      "value": 3975841,
+      "source": "BBMP bill ledger",
+      "slot": null,
+      "doc": null,
+      "url": null
+     }
+    ],
+    "note": "The sanctioned amount on the sheet is far below both the agreement and what BBMP paid.",
+    "adjudicated": false
+   },
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "A SURESH",
+    "A. Suresh"
+   ],
+   "contractor_on_road_history": "ASURESH",
+   "tender_notification_numbers": [
+    "No.09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 3791279,
+   "paid_gross": 3975841,
+   "net_vs_contract": 1.11,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 3414372.0,
+     "slot": "WO-6",
+     "doc": "WO-6--97399436-Agreement .pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.7072,
+     "verdict": "matches_payment",
+     "ratio_to_net_paid": 0.9006
+    }
+   ]
+  },
+  "083-23-000005": {
+   "job_number": "083-23-000005",
+   "sanctioned": 40000000,
+   "contract_value": 3671112.0,
+   "discount_pct": null,
+   "method": "agreement_read_by_vision, checked against the amount actually paid \u2014 the sanctioned amount disagrees",
+   "confidence": "low",
+   "confidence_note": "This figure is far above the sanctioned amount on the Road History sheet, but within a plausible band of what BBMP actually paid. The two documents disagree and we have not decided which is right.",
+   "disagreement": {
+    "kind": "sanction_contradicted_by_agreement",
+    "figures": [
+     {
+      "label": "Sanctioned",
+      "value": 40000000,
+      "source": "Road History sheet",
+      "slot": "WB-RH",
+      "doc": "WB-RH--11788673-road (1).pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WB-RH--11788673-road%20(1).pdf"
+     },
+     {
+      "label": "Agreed",
+      "value": 3671112,
+      "source": "Agreement",
+      "slot": "WO-6",
+      "doc": "WO-6--63737046-Agreement .pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6--63737046-Agreement%20.pdf"
+     },
+     {
+      "label": "Paid, gross",
+      "value": 4270736,
+      "source": "BBMP bill ledger",
+      "slot": null,
+      "doc": null,
+      "url": null
+     }
+    ],
+    "note": "The sanctioned amount on the sheet does not match the agreement or what BBMP paid.",
+    "adjudicated": false
+   },
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "T VENUGOPAL",
+    "T.VENUGOPAL"
+   ],
+   "contractor_on_road_history": "venugopal",
+   "tender_notification_numbers": [
+    "TND. No.09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 4071078,
+   "paid_gross": 4270736,
+   "net_vs_contract": 1.109,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 3671112.0,
+     "slot": "WO-6",
+     "doc": "WO-6--63737046-Agreement .pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0918,
+     "verdict": "matches_payment",
+     "ratio_to_net_paid": 0.9018
+    }
+   ]
+  },
+  "083-23-000008": {
+   "job_number": "083-23-000008",
+   "sanctioned": 3000000,
+   "contract_value": 2571000.0,
+   "discount_pct": 14.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "N NAGARAJ (NAGARAJ CONSTRUCTION)",
+    "NAGARAJ NARAYANASWAMY (NAGARAJ CONSTRUCTION)"
+   ],
+   "contractor_on_road_history": "NAGARAJNARAYANASWAMYNAGARAJConstruction",
+   "tender_notification_numbers": [
+    "No.09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 2812475,
+   "paid_gross": 2974073,
+   "net_vs_contract": 1.094,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2571000.0,
+     "slot": "WO-6",
+     "doc": "WO-6--56992784-agg(12).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.857,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "083-23-000011": {
+   "job_number": "083-23-000011",
+   "sanctioned": 50000000,
+   "contract_value": 43904369.0,
+   "discount_pct": 12.2,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-12-05",
+   "contractor_on_agreement": [
+    "PRAMEELA ENGINEERS AND INFRA PROJECTS",
+    "Y RAGHURAM CHOWDARY ( PRAMEELA ENGINEERS AND INFRA PROJECTS )"
+   ],
+   "contractor_on_road_history": "YRAGHURAMCHOWDARY",
+   "tender_notification_numbers": [
+    "EE/KRP/TND/10/2022-23",
+    "NO.EE/KRP/TND/10/2022-23",
+    "No.10/2022-23"
+   ],
+   "tender_indent": "55438",
+   "paid_net": 48057477,
+   "paid_gross": 51107145,
+   "net_vs_contract": 1.095,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 43904369.0,
+     "slot": "WO-6",
+     "doc": "WO-6--93233060-agg(85).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8781,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "087-20-000015": {
+   "job_number": "087-20-000015",
+   "sanctioned": 2500000,
+   "contract_value": 2313726.0,
+   "discount_pct": 7.5,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2019-09-19",
+   "contractor_on_agreement": [
+    "R MURALIDHARA",
+    "R. Muralidhara"
+   ],
+   "contractor_on_road_history": "MURULIDHARARRAJANA",
+   "tender_notification_numbers": [
+    "03/2019-20"
+   ],
+   "tender_indent": "38144",
+   "paid_net": 2262995,
+   "paid_gross": 2588697,
+   "net_vs_contract": 0.978,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2313726.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-63184536-4-agree.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9255,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "087-20-000040": {
+   "job_number": "087-20-000040",
+   "sanctioned": 5000000,
+   "contract_value": 4277304.0,
+   "discount_pct": 14.4,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2021-02-17",
+   "contractor_on_agreement": [
+    "B RANGANATHA",
+    "RANGANATH BANGARAIAH"
+   ],
+   "contractor_on_road_history": "BRanganath",
+   "tender_notification_numbers": [
+    "T.N. 17/2019-20"
+   ],
+   "tender_indent": "42706",
+   "paid_net": 4396697,
+   "paid_gross": 4790576,
+   "net_vs_contract": 1.028,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4277304.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-38410064-4-agree.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8555,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "087-20-000041": {
+   "job_number": "087-20-000041",
+   "sanctioned": 5000000,
+   "contract_value": 4277304.0,
+   "discount_pct": 14.4,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2020-06-18",
+   "contractor_on_agreement": [
+    "B.Ranganath"
+   ],
+   "contractor_on_road_history": "BRanganath",
+   "tender_notification_numbers": [
+    "EE/KPD/TND/LOA/17/33/2020-21",
+    "T.N. 17/2019-20"
+   ],
+   "tender_indent": "42706",
+   "paid_net": 4536533,
+   "paid_gross": 4861100,
+   "net_vs_contract": 1.061,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4359822.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms357-81776051-4-agree.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.872,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 4277304.0,
+     "slot": "WO-9",
+     "doc": "WO-9--97187414-tnd.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8555,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "087-23-000002": {
+   "job_number": "087-23-000002",
+   "sanctioned": 4000000,
+   "contract_value": 3381881.0,
+   "discount_pct": 15.4,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-08-22",
+   "contractor_on_agreement": [
+    "RANGA SWAMY V H",
+    "SURESH PRASHANTH",
+    "V H Rangaswamy"
+   ],
+   "contractor_on_road_history": "RANGASWAMYVH",
+   "tender_notification_numbers": [
+    "EE/KRP/TND/06/2022-23",
+    "TND. No.06/2022-23",
+    "TND. No.09/2022-23"
+   ],
+   "tender_indent": "54711",
+   "paid_net": 4794464,
+   "paid_gross": 5021081,
+   "net_vs_contract": 1.418,
+   "payment_flag": "net paid is 1.42x the agreed amount \u2014 check",
+   "candidates": [
+    {
+     "value": 3381881.0,
+     "slot": "WO-6",
+     "doc": "WO-6--77956322-Agg.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8455,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 880798.0,
+     "slot": "WO-6",
+     "doc": "WO-6--22398338-agg(82).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.2202,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.1837
+    }
+   ]
+  },
+  "091-23-000002": {
+   "job_number": "091-23-000002",
+   "sanctioned": 2500000,
+   "contract_value": 2172677.0,
+   "discount_pct": 13.1,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "ABILASH MURTHY"
+   ],
+   "contractor_on_road_history": "AbilashM",
+   "tender_notification_numbers": [
+    "EE/KRP/TND/09/2022-23",
+    "No.09/2022-23"
+   ],
+   "tender_indent": "54772",
+   "paid_net": 2426269,
+   "paid_gross": 2544128,
+   "net_vs_contract": 1.117,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2172677.0,
+     "slot": "WO-6",
+     "doc": "WO-6--00944373-agg(70).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8691,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "091-23-000007": {
+   "job_number": "091-23-000007",
+   "sanctioned": 2500000,
+   "contract_value": 2215692.0,
+   "discount_pct": 11.4,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "J.V. Manjunath Reddy",
+    "JV Manjunath Reddy"
+   ],
+   "contractor_on_road_history": "JVMnajunathreddy",
+   "tender_notification_numbers": [
+    "No. 09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 2459425,
+   "paid_gross": 2614352,
+   "net_vs_contract": 1.11,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2215692.0,
+     "slot": "WO-6",
+     "doc": "WO-6--59324161-Agg.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8863,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "091-23-000011": {
+   "job_number": "091-23-000011",
+   "sanctioned": 2500000,
+   "contract_value": 2185368.0,
+   "discount_pct": 12.6,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "PRADEEP M"
+   ],
+   "contractor_on_road_history": "PradeepM",
+   "tender_notification_numbers": [
+    "No.09/2022-23"
+   ],
+   "tender_indent": "54771",
+   "paid_net": 2445596,
+   "paid_gross": 2576093,
+   "net_vs_contract": 1.119,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2185368.0,
+     "slot": "WO-6",
+     "doc": "WO-6--83029724-agg(71).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8741,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "091-23-000013": {
+   "job_number": "091-23-000013",
+   "sanctioned": 100000,
+   "contract_value": 879379.0,
+   "discount_pct": null,
+   "method": "agreement_read_by_vision, checked against the amount actually paid \u2014 the sanctioned amount disagrees",
+   "confidence": "low",
+   "confidence_note": "This figure is far above the sanctioned amount on the Road History sheet, but within a plausible band of what BBMP actually paid. The two documents disagree and we have not decided which is right.",
+   "disagreement": {
+    "kind": "sanction_contradicted_by_payment",
+    "figures": [
+     {
+      "label": "Sanctioned",
+      "value": 100000,
+      "source": "Road History sheet",
+      "slot": "WB-RH",
+      "doc": "WB-RH--64225517-road.pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WB-RH--64225517-road.pdf"
+     },
+     {
+      "label": "Agreed",
+      "value": 879379,
+      "source": "Agreement",
+      "slot": "WO-6",
+      "doc": "WO-6--90429437-agg(73).pdf",
+      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6--90429437-agg(73).pdf"
+     },
+     {
+      "label": "Paid, gross",
+      "value": 1036037,
+      "source": "BBMP bill ledger",
+      "slot": null,
+      "doc": null,
+      "url": null
+     }
+    ],
+    "note": "The sanctioned amount on the sheet is far below both the agreement and what BBMP paid.",
+    "adjudicated": false
+   },
+   "agreement_date": "2022-11-16",
+   "contractor_on_agreement": [
+    "AKASH C M"
+   ],
+   "contractor_on_road_history": "Akashcm",
+   "tender_notification_numbers": [
+    "TND. No.09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 948793,
+   "paid_gross": 1036037,
+   "net_vs_contract": 1.079,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 879379.0,
+     "slot": "WO-6",
+     "doc": "WO-6--90429437-agg(73).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 8.7938,
+     "verdict": "matches_payment",
+     "ratio_to_net_paid": 0.9268
+    }
+   ]
+  },
+  "149-21-000002": {
+   "job_number": "149-21-000002",
+   "sanctioned": 9999000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": "2022-07-21",
+   "contractor_on_agreement": [
+    "ANIL KUMAR G SRI CHOWDESHWARI ENTERPRISES",
+    "SRI. CHOWDESHWARI ENTERPRISES (ANILKUMAR.G)",
+    "Sri.Anilkumar.G (Sri.Chowdeshwari Enterprises)"
+   ],
+   "contractor_on_road_history": "chowdeshwarientrprisespropganilkumar",
+   "tender_notification_numbers": [
+    "EE/MDP/R-PMT/16/21-22",
+    "EE/MDP/TEND/16/21-22",
+    "\u0cb8\u0cbe.\u0ca8\u0ccd\u0caf\u0cbe.\u0cb8\u0ccd\u0ca5\u0cbe.\u0cb8./9/2020-21"
+   ],
+   "tender_indent": "49756",
+   "paid_net": 8690185,
+   "paid_gross": 9794185,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 89177934.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-50706556-4-PKG 4 aggreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 8.9187,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 10.2619
+    },
+    {
+     "value": 79623155.0,
+     "slot": "WO-9",
+     "doc": "WO-9--12085238-Tender Approval Commite Order.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 7.9631,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 9.1624
+    },
+    {
+     "value": 79623155.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L4-ifms356-00621331-4-PKG 4 tender approval.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 7.9631,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 9.1624
+    }
+   ]
+  },
+  "149-22-000010": {
+   "job_number": "149-22-000010",
+   "sanctioned": 2635000,
+   "contract_value": 2099376.0,
+   "discount_pct": 20.3,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-06-02",
+   "contractor_on_agreement": [
+    "FOUR Contractor namely SRI KUSHAL F SRI JAYARAJ, SRI NAGARAJ K and SRI B N PRAKASSH is participated in this tender and SRI KUSHAL P is the L1 Contractor and the Quoted amount is Rs 18,74,443.00 which works out (- )20.29% BELOW to Sanctioned estimate rate. Hence this tender is 2nd Call and submitted for approval",
+    "Kushal P. Reddy",
+    "SRI.KUSHAL P REDDY"
+   ],
+   "contractor_on_road_history": "KUSHALPREDDY",
+   "tender_notification_numbers": [
+    "EE/AS/159/20-21"
+   ],
+   "tender_indent": "49546",
+   "paid_net": 1832561,
+   "paid_gross": 2096863,
+   "net_vs_contract": 0.873,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 2099376.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-12636500-4-149-23-10 aggreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.7967,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "149-22-000013": {
+   "job_number": "149-22-000013",
+   "sanctioned": 5000000,
+   "contract_value": 3868781.0,
+   "discount_pct": 22.6,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-06-02",
+   "contractor_on_agreement": [
+    "PRAMEELA ENGINEERS AND INFRA PROJECT",
+    "PRAMELA ENGINEERS AND INFRA PROJEC",
+    "Sri Y Raghuram Chowdary (Prameela Engineers and Infra Projects)",
+    "Y RAGHURAM CHOWDARY (PRAMEELA ENGINEERS AND INFRA PROJECTS)"
+   ],
+   "contractor_on_road_history": "YRaghuramChowdaryprameelaengineersandinfraprojects",
+   "tender_notification_numbers": [
+    "BBMP/EE(P)/MD/TEND/01/2022-23",
+    "EE(P)/MZ/AS/223/2021-22"
+   ],
+   "tender_indent": "51374",
+   "paid_net": 4007592,
+   "paid_gross": 4243721,
+   "net_vs_contract": 1.036,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 4085939.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L2-ifms604-32296728-2-ag.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8172,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 3868781.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L2-ifms604-60988027-2-revised agg.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.7738,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 220500.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L2-ifms604-66435836-2-tender do.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0441,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.055
+    }
+   ]
+  },
+  "149-23-000004": {
+   "job_number": "149-23-000004",
+   "sanctioned": 120000000,
+   "contract_value": 119067226.0,
+   "discount_pct": 0.8,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-06-02",
+   "contractor_on_agreement": [
+    "ANANDA KUMAR",
+    "M/s Sneha E (SSS Legacy Infra)",
+    "Raju S K",
+    "SRI.ANANDA KUMARA"
+   ],
+   "contractor_on_road_history": "ANANDAKUMAR",
+   "tender_notification_numbers": [
+    "EE/MPURA/TEND/22/2021-22",
+    "No.EE/MDP/E-PMT/12/21-22"
+   ],
+   "tender_indent": "49170",
+   "paid_net": 45413575,
+   "paid_gross": 51185621,
+   "net_vs_contract": 0.381,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 120000000.0,
+     "slot": "WO-4",
+     "doc": "WO-4--11453605-149-23-000004 package05.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0,
+     "verdict": "equals_sanctioned"
+    },
+    {
+     "value": 119067226.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-24462998-4-aggrement pkg-5_20220725163445.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9922,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 810000.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-88085859-4-PKG 5 Agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0067,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0178
+    },
+    {
+     "value": 840000.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L4-ifms356-97797640-4-PKG 5 Tender Document.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.007,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0185
+    }
+   ]
+  },
+  "149-23-000005": {
+   "job_number": "149-23-000005",
+   "sanctioned": 120000000,
+   "contract_value": 119054990.0,
+   "discount_pct": 0.8,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2021-04-29",
+   "contractor_on_agreement": [
+    "Girish J",
+    "H.B.Rajendra",
+    "M/s Sneha E (SSS Legacy Infra)",
+    "SRI.H.B.RAJENDRA"
+   ],
+   "contractor_on_road_history": "SriHBrajendra",
+   "tender_notification_numbers": [
+    "BBMP/EE/BSD/TEND/12/2021-22",
+    "EE(GRN)/TN/GL-29/2022-2023",
+    "EE(GRN)/TN/GL-29/2022-23",
+    "EE/M Pura/TEND/12/2021-22"
+   ],
+   "tender_indent": "49164",
+   "paid_net": 21709042,
+   "paid_gross": 23524500,
+   "net_vs_contract": 0.182,
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
+   "candidates": [
+    {
+     "value": 120000000.0,
+     "slot": "WO-4",
+     "doc": "WO-4--94502713-149-23-000005 package01.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0,
+     "verdict": "equals_sanctioned"
+    },
+    {
+     "value": 808500.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-82906853-4-PKG 1 Agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.0067,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0372
+    },
+    {
+     "value": 119054990.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-84111948-4-Aggarement Package -01 12Cr.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9921,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 14054674.0,
+     "slot": "WO-6",
+     "doc": "WO-6--07767590-agg (2).pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.1171,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.6474
+    },
+    {
+     "value": 1000000000.0,
+     "slot": "WO-9",
+     "doc": "WO-9--78600298-110 VILLAGES Govt order 1.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 8.3333,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 46.0638
+    },
+    {
+     "value": 8400000.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L4-ifms356-77724377-4-PKG 1 Tender Document.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.07,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.3869
+    }
+   ]
+  },
+  "150-20-000013": {
+   "job_number": "150-20-000013",
+   "sanctioned": 1500000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": "2019-11-16",
+   "contractor_on_agreement": [
+    "P A KRISHNA MURTHY",
+    "SRI.P.A.KRISHNAMURTHY"
+   ],
+   "contractor_on_road_history": "KRISHNAMURTHY P A",
+   "tender_notification_numbers": [
+    "BBMP/EE/MD/TEN\u00d8/05/2019-20",
+    "CE/AS/65/19-20"
+   ],
+   "tender_indent": null,
+   "paid_net": 1312883,
+   "paid_gross": 1491323,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 1504982.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-18076920-4-150-20-13 agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 1.0033,
+     "verdict": "equals_sanctioned"
+    }
+   ]
+  },
+  "150-21-000007": {
+   "job_number": "150-21-000007",
+   "sanctioned": 9990000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": null,
+   "contractor_on_agreement": [],
+   "contractor_on_road_history": "chowdeshwarianterprisespropganilkumar",
+   "tender_notification_numbers": [],
+   "tender_indent": "49756",
+   "paid_net": 8833677,
+   "paid_gross": 9860677,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": []
+  },
+  "150-21-000009": {
+   "job_number": "150-21-000009",
+   "sanctioned": 9999000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": null,
+   "contractor_on_agreement": [],
+   "contractor_on_road_history": "chowdeshwarianterprisespropganilkumar",
+   "tender_notification_numbers": [
+    "\u0cac\u0cbf\u0cac\u0cbf\u0c8e\u0c82\u0caa\u0cbf/\u0c95\u0cbe\u0c85/\u0cae\u0cc1\u0cb5\u0cbf/\u0c87-\u0caa\u0ccd\u0cb0/16/21-22"
+   ],
+   "tender_indent": null,
+   "paid_net": 8750112,
+   "paid_gross": 9809112,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": []
+  },
+  "150-21-000015": {
+   "job_number": "150-21-000015",
+   "sanctioned": 9999000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": "2021-11-24",
+   "contractor_on_agreement": [
+    "AJAY R ADR CONTRACTORS",
+    "SRI.Sri.Ajay.R, ADR Construction"
+   ],
+   "contractor_on_road_history": "SriAjayRADRContractors",
+   "tender_notification_numbers": [
+    "EE/MDP/TN-/21/2020-21",
+    "No.EE/MDP/E-PMT/21/20-21"
+   ],
+   "tender_indent": "46208",
+   "paid_net": 8513522,
+   "paid_gross": 9770522,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 79669206.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-10643422-4-agreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 7.9677,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 9.358
+    }
+   ]
+  },
+  "150-21-000016": {
+   "job_number": "150-21-000016",
+   "sanctioned": 9999000,
+   "contract_value": null,
+   "discount_pct": null,
+   "method": null,
+   "confidence": "none",
+   "confidence_note": "No value in the agreement passed the arithmetic check.",
+   "disagreement": null,
+   "agreement_date": null,
+   "contractor_on_agreement": [
+    "\u0cb6\u0ccd\u0cb0\u0cc0.\u0c85\u0c9c\u0caf\u0ccd.\u0c86\u0cb0\u0ccd (\u0c8e.\u0ca1\u0cbf.\u0c86\u0cb0\u0ccd.\u0c95\u0ca8\u0ccd\u200c\u0cb8\u0ccd\u0c9f\u0c95\u0ccd\u0cb7\u0ca8\u0ccd\u200c)"
+   ],
+   "contractor_on_road_history": "AjayRADRconstructionContractor",
+   "tender_notification_numbers": [
+    "\u0cac\u0cbf\u0cac\u0cbf\u0c8e\u0c82\u0caa\u0cbf/\u0c95\u0cbe\u0c85/\u0cae\u0cb5\u0cbf/\u0c87-\u0caa\u0ccd\u0cb0\u0cc1/21/20-21"
+   ],
+   "tender_indent": null,
+   "paid_net": 8424635,
+   "paid_gross": 9717635,
+   "net_vs_contract": null,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 79659206.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L4-ifms356-34154143-4-tender approval proceedings.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 7.9667,
+     "verdict": "package_level",
+     "ratio_to_net_paid": 9.4555
+    }
+   ]
+  },
+  "150-23-000009": {
+   "job_number": "150-23-000009",
+   "sanctioned": 173000000,
+   "contract_value": 151934033.0,
+   "discount_pct": 12.2,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2022-10-15",
+   "contractor_on_agreement": [
+    "C.R.GIRISH (RAM & CO)",
+    "C.R.GIRISH (RAM AND COMPANY)",
+    "SRI.C.R.GIRISH (RAM & CO)"
+   ],
+   "contractor_on_road_history": "CRGIRISHRAMACOMPANY",
+   "tender_notification_numbers": [
+    "BBMP/EE/MDP/TEND/07/2022-23",
+    "NO.EE/MDP/E-PMT/08/22-23"
+   ],
+   "tender_indent": "52338",
+   "paid_net": 160961388,
+   "paid_gross": 171862876,
+   "net_vs_contract": 1.059,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 151934033.0,
+     "slot": "WO-6",
+     "doc": "WO-6-L4-ifms356-85844939-4-150-23-09 aggreement.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.8782,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 159034033.0,
+     "slot": "WO-9",
+     "doc": "WO-9-L4-ifms356-18682206-4-150-23-09 tender approval.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.9193,
+     "verdict": "contract_value"
+    }
+   ]
+  },
+  "217-23-000006": {
+   "job_number": "217-23-000006",
+   "sanctioned": 5000000,
+   "contract_value": 3432730.0,
+   "discount_pct": 31.4,
+   "method": "agreement_read_by_vision, checked against the sanctioned amount",
+   "confidence": "medium",
+   "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
+   "disagreement": null,
+   "agreement_date": "2023-02-24",
+   "contractor_on_agreement": [
+    "L R Raghuram (L R Infrastructure)",
+    "M/s L R Infrastructure, Prop Sri V Raghuram"
+   ],
+   "contractor_on_road_history": "SRIVRAGHURAM",
+   "tender_notification_numbers": [
+    "BBMP/EE/BSD/TEND/09/2022-23",
+    "No.EE/BSD/Tend/09/2022-23"
+   ],
+   "tender_indent": null,
+   "paid_net": 3590294,
+   "paid_gross": 4046280,
+   "net_vs_contract": 1.046,
+   "payment_flag": null,
+   "candidates": [
+    {
+     "value": 3432730.0,
+     "slot": "WO-9",
+     "doc": "WO-9--73906006-TA.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.6865,
+     "verdict": "contract_value"
+    },
+    {
+     "value": 3432730.0,
+     "slot": "WO-6",
+     "doc": "WO-6--94918901-Agree.pdf",
+     "pass": "vision",
+     "ratio_to_sanctioned": 0.6865,
+     "verdict": "contract_value"
+    }
+   ]
+  }
+ }
+}

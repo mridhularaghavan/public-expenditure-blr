@@ -37,3 +37,11 @@ pipeline/__pycache__/
 
 # python
 __pycache__/
+
+# merged working sets — pure copies of the tracked extraction dirs, rebuilt by:
+#   python3 pipeline/convert_old_extraction.py
+#   mkdir -p pipeline/all_testset && for f in pipeline/scale_testset/*.json; do cp "$f" "pipeline/all_testset/scale-$(basename $f)"; done
+#   for f in pipeline/testset/*.json; do cp "$f" "pipeline/all_testset/govind-$(basename $f)"; done
+#   cp pipeline/testset_from_pilot/*.json pipeline/all_testset/
+pipeline/all_testset/
+pipeline/all_tender_link/

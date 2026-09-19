@@ -1,0 +1,202 @@
+{
+ "file": "P003.pdf",
+ "job_from_filename": "159-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_id": [
+    "W0134",
+    "W0138",
+    "W0142",
+    "W0130",
+    "W0062",
+    "W0068",
+    "W0074",
+    "W0084",
+    "W0097",
+    "W0045"
+   ],
+   "segment_no": "133/S-W0164/S13011",
+   "total_length_m": 44.32,
+   "job_no": "159-23-000005",
+   "work_name": "Emergency works in ward no 159 Hampinagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/120/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-08-04",
+   "dlp_to": "2024-08-04",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153152020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 4.65,
+     "start": [
+      12.959542799849572,
+      77.53704808652401
+     ],
+     "end": [
+      12.959501631085539,
+      77.53704071044923
+     ],
+     "from_landmark": "8th A Main",
+     "to_landmark": "RPC Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Missing Bits"
+    },
+    {
+     "n": 4,
+     "length_m": 3.19,
+     "start": [
+      12.959014793597884,
+      77.53692939877511
+     ],
+     "end": [
+      12.959029170020557,
+      77.53690391778947
+     ],
+     "from_landmark": "8th B Main",
+     "to_landmark": "RPC Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Missing Bits"
+    },
+    {
+     "n": 10,
+     "length_m": 2.79,
+     "start": [
+      12.958470776084516,
+      77.53789935261013
+     ],
+     "end": [
+      12.95847600388609,
+      77.53787420690061
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "RPC Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Missing Bits"
+    },
+    {
+     "n": 11,
+     "length_m": 10.0,
+     "start": [
+      12.959247430153694,
+      77.53867954015733
+     ],
+     "end": [
+      12.959174241148332,
+      77.53873318433763
+     ],
+     "from_landmark": "7th E cross",
+     "to_landmark": "RPC Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Missing Bits"
+    },
+    {
+     "n": 12,
+     "length_m": 3.39,
+     "start": [
+      12.964209855917618,
+      77.53950700163841
+     ],
+     "end": [
+      12.964204628236459,
+      77.5395378470421
+     ],
+     "from_landmark": "5th main",
+     "to_landmark": "Bhimba cross road",
+     "work_type": "Routine Maintenance",
+     "other_work": "culverts"
+    },
+    {
+     "n": 13,
+     "length_m": 4.74,
+     "start": [
+      12.963767463010067,
+      77.5397551059723
+     ],
+     "end": [
+      12.963756354167701,
+      77.53979735076429
+     ],
+     "from_landmark": "5th A main",
+     "to_landmark": "Bhimba cross road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 14,
+     "length_m": 2.51,
+     "start": [
+      12.96343158367476,
+      77.53967598080636
+     ],
+     "end": [
+      12.96342308866625,
+      77.53969743847848
+     ],
+     "from_landmark": "5th B main",
+     "to_landmark": "Bhimba cross road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 15,
+     "length_m": 2.98,
+     "start": [
+      12.962768972139477,
+      77.53951504826549
+     ],
+     "end": [
+      12.96276309096411,
+      77.53954187035562
+     ],
+     "from_landmark": "5th c main",
+     "to_landmark": "Bhimba cross road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains culverts"
+    },
+    {
+     "n": 16,
+     "length_m": 5.07,
+     "start": [
+      12.961662655260499,
+      77.53957137465477
+     ],
+     "end": [
+      12.961622140313946,
+      77.53954991698265
+     ],
+     "from_landmark": "7th A main",
+     "to_landmark": "Bhimba cross road",
+     "work_type": "Routine Maintenance",
+     "other_work": "drains"
+    },
+    {
+     "n": 17,
+     "length_m": 5.0,
+     "start": [
+      12.963910570993823,
+      77.54049539566041
+     ],
+     "end": [
+      12.963884432555446,
+      77.54045784473419
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "Bhimba cross road",
+     "work_type": "Routine Maintenance",
+     "other_work": "drains"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P003.json"
+}

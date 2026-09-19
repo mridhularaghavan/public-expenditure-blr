@@ -1,180 +1,294 @@
 /* Bengaluru Road Histories — the map.
-   Every value here comes from design-tokens.css. If a colour or a size is
-   written literally in this file, it is a mistake. See styleguide.html. */
+   Every colour and size here comes from design-tokens.css. A literal value
+   in this file is a mistake. See styleguide.html.
 
-html,body{height:100%;overflow:hidden;background:var(--page)}
+   Structure: the map is the page. The search bar and the road sheet float
+   on it as sheets of paper, edged with a rule rather than a shadow. */
+
 *{box-sizing:border-box}
-button{font:inherit;font-family:var(--font);cursor:pointer;border:0;background:none;
-  color:inherit;text-align:left}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--paper)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;
+  text-align:left}
 a{color:var(--ink)}
-
-.shell{height:100%;display:grid;grid-template-columns:428px 1fr;
-  gap:var(--s3);padding:var(--s3)}
-
-/* ---------------------------------------------------------------- panel */
-.panel{background:var(--surface);border:var(--border);border-radius:var(--pane);
-  display:flex;flex-direction:column;min-height:0;overflow:hidden}
-#browse,#road{display:flex;flex-direction:column;min-height:0;flex:1}
-/* A display rule beats the `hidden` attribute, so say so explicitly. */
 [hidden]{display:none!important}
 
-.top{padding:var(--s5) var(--s5) 0}
-.top h1{font-size:26px;font-variation-settings:'opsz' 32;letter-spacing:-.01em}
-.top .sub{font-size:var(--t-caption);color:var(--ink-2);margin-top:var(--s2);
-  line-height:1.55;max-width:38ch}
-.top .sub b{font-weight:600;color:var(--ink)}
-.searchwrap{position:relative;margin-top:var(--s4)}
-.searchwrap svg{position:absolute;left:11px;top:12px;width:15px;height:15px;
-  color:var(--ink-4);pointer-events:none}
-#q{width:100%;padding:9px 12px 9px 33px;border:var(--border);
-  border-radius:var(--control);background:var(--surface-2);font:inherit;
-  font-size:var(--t-small);outline:none;color:var(--ink)}
-#q:focus{background:var(--surface);border-color:var(--ink)}
-#q::placeholder{color:var(--ink-4)}
+/* ---------------------------------------------------------------- map */
+#map{position:fixed;inset:0;z-index:0}
+.leaflet-container{background:var(--paper);font-family:var(--font)}
 
-.filters{display:flex;gap:7px;padding:var(--s3) var(--s5) var(--s4)}
-.tog{border:var(--border);border-radius:var(--control);padding:5px 10px;
-  font-size:var(--t-caption);color:var(--ink-2);background:var(--surface)}
+/* The basemap is drawn in ink on paper, not in the tile service's own
+   colours. Desaturate it, warm it, and flatten its contrast, so that the
+   only saturated colour anywhere on the page is a field marking. */
+.leaflet-tile-pane{filter:grayscale(1) brightness(1.07) contrast(.8) sepia(.62)
+  saturate(.85)}
+
+.leaflet-control-zoom a{border-radius:0!important;border:var(--border-ink)!important;
+  color:var(--ink)!important;background:var(--paper);margin-bottom:-1px;
+  width:30px!important;height:30px!important;line-height:28px!important}
+.leaflet-control-zoom a:hover{background:var(--paper-2)}
+.leaflet-bar{border:0!important;box-shadow:none!important}
+.leaflet-tooltip{border:0;border-radius:0;background:var(--ink);
+  color:var(--ink-on-dark);box-shadow:none;font-size:var(--t-caption);
+  padding:5px 8px;font-weight:500}
+.leaflet-tooltip:before{border-top-color:var(--ink)}
+.leaflet-control-attribution{font-size:10px;background:var(--paper);
+  color:var(--gray);border:var(--border);border-right:0;border-bottom:0}
+.leaflet-control-attribution a{color:var(--gray)}
+
+/* ---------------------------------------------------------------- swatch */
+.sw{display:inline-block;width:12px;height:4px;flex:0 0 auto}
+.sw-road{background:var(--road)}
+.sw-repeat{background:var(--repeat)}
+.sw-liable{background:var(--liable)}
+.sw-select{background:var(--select)}
+
+/* ---------------------------------------------------------------- the bar */
+.bar{position:fixed;z-index:600;top:var(--s3);left:var(--s3);width:376px;
+  max-width:calc(100vw - var(--s5));background:var(--paper);
+  border:var(--border-ink);display:flex;flex-direction:column;
+  max-height:calc(100vh - var(--s5))}
+
+.bar-head{display:flex;align-items:center;gap:var(--s3);
+  padding:var(--s3) var(--s4);border-bottom:var(--border)}
+.brand{display:flex;align-items:baseline;gap:var(--s2);min-width:0}
+.brand-name{font-size:var(--t-body);font-weight:700;letter-spacing:-.01em;
+  white-space:nowrap}
+.brand-place{font-size:var(--t-micro);letter-spacing:.09em;
+  text-transform:uppercase;font-weight:600;color:var(--gray)}
+.locate{margin-left:auto;font-size:var(--t-caption);font-weight:500;
+  color:var(--ink);border:var(--border-ink);padding:4px 9px;white-space:nowrap}
+.locate:hover{background:var(--ink);color:var(--ink-on-dark)}
+.locate[data-state="busy"]{color:var(--gray);border-color:var(--rule)}
+.locate[data-state="on"]{background:var(--ink);color:var(--ink-on-dark)}
+
+.field{position:relative;padding:var(--s3) var(--s4) 0}
+.field svg{position:absolute;left:calc(var(--s4) + 9px);top:22px;width:14px;
+  height:14px;color:var(--gray);pointer-events:none}
+#q{width:100%;padding:8px 10px 8px 30px;border:var(--border);border-radius:0;
+  background:var(--paper-2);font:inherit;font-size:var(--t-small);
+  color:var(--ink);outline:none;-webkit-appearance:none}
+#q::placeholder{color:var(--gray-2)}
+#q:focus{border-color:var(--ink);background:var(--paper)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none}
+
+.filters{display:flex;gap:var(--s2);padding:var(--s2) var(--s4) var(--s3);
+  flex-wrap:wrap}
+.tog{display:flex;align-items:center;gap:6px;border:var(--border);
+  padding:4px 8px;font-size:var(--t-caption);color:var(--gray);
+  background:var(--paper)}
 .tog:hover{border-color:var(--ink);color:var(--ink)}
-.tog.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-.count{padding:0 var(--s5) var(--s3);font-size:var(--t-micro);color:var(--ink-3);
-  border-bottom:var(--border);font-variant-numeric:tabular-nums}
+.tog[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);
+  color:var(--ink-on-dark)}
 
-#list{overflow:auto;flex:1}
-/* Rows are separated by a rule, not boxed. A boxed row inside a boxed panel
-   is two containers doing one job. */
-.item{display:block;width:100%;padding:13px var(--s5);
-  border-bottom:1px solid var(--rule-2)}
-.item:hover{background:var(--surface-2)}
-.item .nm{font-size:var(--t-body);font-weight:600;line-height:1.3}
-.item .wd{font-size:var(--t-caption);color:var(--ink-2);margin-top:1px}
-.item .tags{display:flex;gap:14px;margin-top:5px;font-size:var(--t-micro);
-  color:var(--ink-3);font-variant-numeric:tabular-nums}
-.item .tags .many{color:var(--ink);font-weight:600}
-.item .tags .live{color:var(--stamp);font-weight:600}
-.empty{padding:var(--s6) var(--s5);color:var(--ink-2);font-size:var(--t-small);
-  line-height:1.6;max-width:36em}
+.hint{padding:0 var(--s4) var(--s3);font-size:var(--t-caption);
+  color:var(--gray);line-height:1.45;font-variant-numeric:tabular-nums}
+.hint b{color:var(--ink);font-weight:600}
+.hint .narrow{display:none}
 
-/* ---------------------------------------------------------------- road */
-.back{display:flex;align-items:center;gap:6px;padding:var(--s4) var(--s5) 0;
-  font-size:var(--t-caption);color:var(--ink-3)}
+/* --- results: only ever shown because something was asked for --- */
+.results{border-top:var(--border-ink);overflow:auto;min-height:0}
+.res-head{padding:var(--s3) var(--s4) var(--s2);position:sticky;top:0;
+  background:var(--paper);border-bottom:var(--border)}
+.res-head .label{display:block}
+.res-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2)}
+.res-head .label{flex:1;min-width:0}
+.res-head .note{font-size:var(--t-caption);color:var(--gray);line-height:1.45;
+  flex:1 0 100%}
+.fitbtn{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
+  font-weight:600;color:var(--gray);border-bottom:1px solid var(--rule);
+  padding:0 0 1px;flex:0 0 auto}
+.fitbtn:hover{color:var(--select);border-bottom-color:var(--select)}
+.res-head .note.warn{color:var(--error)}
+.hit{display:block;width:100%;padding:9px var(--s4);
+  border-bottom:1px solid var(--rule)}
+.hit:last-child{border-bottom:0}
+.hit:hover,.hit:focus-visible{background:var(--paper-2)}
+.hit-top{display:flex;align-items:baseline;gap:var(--s2)}
+.hit-nm{font-size:var(--t-small);font-weight:600;line-height:1.3;min-width:0}
+.hit-dist{margin-left:auto;font-size:var(--t-micro);color:var(--gray);
+  font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.hit-sub{font-size:var(--t-caption);color:var(--gray);margin-top:1px}
+.hit-tags{display:flex;gap:var(--s3);margin-top:3px;font-size:var(--t-micro);
+  color:var(--gray);font-variant-numeric:tabular-nums;letter-spacing:.03em;
+  text-transform:uppercase;font-weight:600}
+.hit-tags .many{color:var(--repeat)}
+.hit-tags .live{color:var(--ink);background:var(--liable);padding:0 4px}
+.hit-tags .off{color:var(--error)}
+.nothing{padding:var(--s4);font-size:var(--t-small);color:var(--gray);
+  line-height:1.55}
+.nothing b{color:var(--ink);font-weight:600}
+
+/* ---------------------------------------------------------------- legend */
+.legend{position:fixed;z-index:500;left:var(--s3);bottom:var(--s3);
+  display:flex;gap:var(--s3);padding:6px var(--s3);background:var(--paper);
+  border:var(--border-ink);font-size:var(--t-micro);letter-spacing:.06em;
+  text-transform:uppercase;font-weight:600;color:var(--gray)}
+.legend span{display:flex;align-items:center;gap:5px}
+
+/* ---------------------------------------------------------------- sheet */
+.sheet{position:fixed;z-index:700;top:var(--s3);right:var(--s3);
+  bottom:var(--s3);width:460px;max-width:calc(100vw - var(--s5));
+  background:var(--paper);border:var(--border-ink);display:flex;
+  flex-direction:column;min-height:0}
+.grab{display:none}
+.sheet-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+
+.back{display:flex;align-items:center;gap:6px;width:100%;
+  padding:var(--s3) var(--s4);border-bottom:var(--border);
+  font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gray);position:sticky;top:0;
+  background:var(--paper);z-index:2}
 .back:hover{color:var(--ink)}
-.back svg{width:14px;height:14px}
+.back svg{width:13px;height:13px}
 
-.rhead{padding:var(--s3) var(--s5) var(--s4);border-bottom:var(--border)}
-.rhead h2{font-size:var(--t-display);font-variation-settings:'opsz' var(--opsz-display);
-  letter-spacing:-.012em;line-height:1.12}
-.rhead .where{font-size:var(--t-caption);color:var(--ink-2);margin-top:5px}
-.facts{display:flex;gap:var(--s5);margin-top:var(--s4);flex-wrap:wrap;
-  font-variant-numeric:tabular-nums}
-.facts div{font-size:var(--t-micro);color:var(--ink-3)}
-.facts b{display:block;font-size:20px;color:var(--ink);font-weight:600;
-  line-height:1.1;margin-bottom:1px}
+/* --- the road's head: name, place, and the one sentence --- */
+.rhead{padding:var(--s5) var(--s4) var(--s4);border-bottom:var(--border-ink)}
+.rhead h2{font-size:var(--t-display);letter-spacing:-.015em;line-height:1.14}
+.rhead .where{font-size:var(--t-caption);color:var(--gray);margin-top:var(--s2)}
+.lead{font-size:var(--t-lead);line-height:1.35;font-weight:600;
+  margin-top:var(--s4);letter-spacing:-.01em}
+.lead-more{font-size:var(--t-small);color:var(--gray);line-height:1.5;
+  margin-top:var(--s2)}
+.lead-more b{color:var(--ink);font-weight:600}
 
-/* A finding is ruled, not boxed and not tinted. One rule for the whole
-   finding, not one per sentence: it is a single statement. */
-.line{padding:var(--s4) var(--s5);border-bottom:var(--border)}
-.line .rule{border-left:3px solid var(--ink);padding-left:var(--s3);
-  font-size:var(--t-lead);line-height:1.5;max-width:46ch}
-.line .rule div+div{margin-top:var(--s2)}
-.body{overflow:auto;flex:1}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);
+  border-bottom:var(--border-ink)}
+.facts div{padding:var(--s3) var(--s4);border-right:1px solid var(--rule);
+  min-width:0}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:var(--t-title);font-weight:600;line-height:1.1}
+.facts span{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray);font-weight:600}
 
-/* --- timeline --- */
-.tlwrap{padding:var(--s5) var(--s5) var(--s1)}
-.tlwrap .heading{font-size:var(--t-small);font-weight:600;margin-bottom:var(--s4)}
-.tl{position:relative;padding-left:23px}
-/* The spine stops at the last entry rather than running past it, so the line
-   reads as this road's history and not an open-ended axis. */
-.tl:before{content:'';position:absolute;left:4px;top:7px;bottom:14px;width:1px;
-  background:var(--rule)}
-.ev{position:relative;padding-bottom:var(--s5)}
-.ev:last-child{padding-bottom:var(--s2)}
-.ev .pip{position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;
-  background:var(--ink-4);box-shadow:0 0 0 3px var(--surface)}
-.ev .pip.live{background:var(--stamp)}
-.ev .when{font-size:var(--t-micro);color:var(--ink-3)}
-.ev .what{font-size:var(--t-title);font-weight:600;margin-top:2px;
+/* --- the timeline: the answer to "what happened here" --- */
+.tl{padding:var(--s4) var(--s4) 0}
+.tl > .label{margin-bottom:var(--s3)}
+.ev{border-top:var(--border);padding:var(--s4) 0 var(--s5)}
+.ev:first-of-type{border-top:0;padding-top:0}
+.ev-date{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  font-weight:600;color:var(--gray);font-variant-numeric:tabular-nums}
+.ev-what{font-size:var(--t-title);font-weight:600;margin-top:var(--s1);
   line-height:var(--lh-tight)}
-.ev .who{font-size:var(--t-caption);color:var(--ink-2);margin-top:2px}
-.money{display:flex;gap:var(--s5);margin-top:var(--s3);flex-wrap:wrap;
-  font-variant-numeric:tabular-nums}
-.money div{font-size:var(--t-micro);color:var(--ink-3)}
+.ev-who{font-size:var(--t-small);color:var(--gray);margin-top:3px}
+.ev-who b{color:var(--ink);font-weight:500}
+.gap{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
+  font-weight:600;color:var(--gray);padding:var(--s3) 0 0;
+  border-top:1px dashed var(--rule)}
+/* The gap already draws the rule between two entries, so the entry after it
+   must not draw a second one. */
+.gap + .ev{border-top:0;padding-top:var(--s3)}
+
+.money{display:flex;gap:var(--s5);margin-top:var(--s3);flex-wrap:wrap}
+.money div{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gray);font-weight:600}
 .money b{display:block;font-size:var(--t-body);color:var(--ink);font-weight:600;
-  line-height:1.2}
-.money .cut{display:block;font-size:var(--t-micro);color:var(--ink-2)}
+  letter-spacing:0;text-transform:none;line-height:1.3}
+.money .cut{display:block;font-size:var(--t-micro);color:var(--gray);
+  font-weight:500;letter-spacing:.02em;text-transform:none}
 
-/* The one loud element: whether anyone is still answerable. */
-.dlp{margin-top:var(--s3)}
-.dlp .track{height:7px;background:var(--rule);border-radius:var(--control);
-  overflow:hidden}
-.dlp .track i{display:block;height:100%;background:var(--ink-4)}
-.dlp.live .track i{background:var(--stamp)}
-.dlp .cap{font-size:var(--t-caption);color:var(--ink-2);margin-top:7px;line-height:1.5}
-.dlp .cap b{font-weight:600;color:var(--ink)}
-.dlp.live .cap{color:var(--stamp)}
-.dlp.live .cap b{color:var(--stamp)}
-.gap{position:relative;padding:2px 0 var(--s3);font-size:var(--t-micro);
-  color:var(--ink-3)}
+/* Defect liability. The only place acid green is allowed: it marks that a
+   contractor can still be made to repair this stretch at their own cost. */
+.liab{margin-top:var(--s3);border:var(--border);padding:var(--s3)}
+.liab.live{border-color:var(--ink);background:var(--liable)}
+.liab .track{height:6px;background:var(--paper-3)}
+.liab.live .track{background:rgba(23,24,21,.18)}
+.liab .track i{display:block;height:100%;background:var(--gray-2)}
+.liab.live .track i{background:var(--ink)}
+.liab .cap{font-size:var(--t-caption);color:var(--gray);margin-top:var(--s2);
+  line-height:1.5}
+.liab.live .cap{color:var(--ink)}
+.liab .cap b{font-weight:600;color:var(--ink)}
+.liab .state{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  font-weight:700;color:var(--gray);margin-bottom:var(--s2)}
+.liab.live .state{color:var(--ink)}
 
-/* --- evidence --- */
-details{border-top:var(--border)}
-details summary{padding:var(--s3) var(--s5);font-size:var(--t-small);
-  color:var(--ink);cursor:pointer;list-style:none;display:flex;
-  align-items:baseline;gap:9px}
+/* --- evidence: inside the event it belongs to, and closed until asked --- */
+details{border-top:1px solid var(--rule)}
+.ev details:first-of-type{margin-top:var(--s4)}
+details summary{padding:7px 0;font-size:var(--t-caption);font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--gray);
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--s2)}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:'';margin-left:auto;align-self:center;width:6px;
-  height:6px;border-right:1.5px solid var(--ink-4);border-bottom:1.5px solid var(--ink-4);
-  transform:rotate(45deg);transition:transform .18s}
+details summary:hover{color:var(--ink)}
+details summary .n{color:var(--gray);font-weight:500;letter-spacing:0;
+  text-transform:none;font-variant-numeric:tabular-nums}
+details summary::after{content:'';margin-left:auto;width:5px;height:5px;
+  border-right:1.5px solid var(--gray);border-bottom:1.5px solid var(--gray);
+  transform:rotate(45deg);transition:transform .15s}
 details[open] summary::after{transform:rotate(-135deg)}
-details summary:hover{background:var(--surface-2)}
-details summary .n{color:var(--ink-3);font-size:var(--t-caption);font-weight:400}
-.dbody{padding:0 var(--s5) var(--s5)}
+.dbody{padding:0 0 var(--s3)}
+
+/* The road-level disclosures sit at the foot, full-bleed against the rules. */
+.foot{padding:0 var(--s4) var(--s5);margin-top:var(--s4)}
+.foot details{border-top:var(--border-ink)}
 
 table.kv{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 table.kv td{padding:6px 0;vertical-align:top;font-size:var(--t-small);
-  border-bottom:1px solid var(--rule-2)}
+  border-bottom:1px solid var(--rule);line-height:1.45}
 table.kv tr:last-child td{border-bottom:0}
-table.kv td:first-child{color:var(--ink-2);width:132px;white-space:nowrap}
-.note{font-size:var(--t-caption);color:var(--ink-3);line-height:1.5;
-  margin-top:var(--s3);max-width:52ch}
+table.kv td:first-child{color:var(--gray);width:120px;white-space:nowrap}
+.note{font-size:var(--t-caption);color:var(--gray);line-height:1.5;
+  margin-top:var(--s3)}
 .warnnote{font-size:var(--t-caption);line-height:1.5;margin-top:var(--s3);
-  color:var(--ink-2);border-left:3px solid var(--ink);padding:2px 0 2px var(--s3);
-  max-width:52ch}
-.flagtxt{color:var(--stamp);font-weight:600}
-.jobno{font-size:var(--t-caption);color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:var(--s1)}
-.sg{font-size:var(--t-small);color:var(--ink-2);padding:7px 0;
-  border-bottom:1px solid var(--rule-2);line-height:1.45}
+  color:var(--gray);border-left:3px solid var(--ink);padding:1px 0 1px var(--s3)}
+.flagtxt{color:var(--error);font-weight:600}
+/* Two BBMP documents that do not agree. Not an error of ours, so not --error;
+   it is a finding, and it is set apart rather than coloured. */
+.clashline{font-size:var(--t-caption);line-height:1.5;color:var(--ink);
+  border-left:3px solid var(--ink);padding:1px 0 1px var(--s3);
+  margin:calc(-1 * var(--s2)) 0 var(--s4)}
+.clash{border:1px solid var(--ink);padding:var(--s3);margin-bottom:var(--s4)}
+.clash .ch{font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:var(--s2)}
+.clash table.kv{margin:0}
+.clash .note{margin-top:var(--s2)}
+.jobno{font-size:var(--t-caption);color:var(--gray);margin-top:2px}
+.sg{font-size:var(--t-small);color:var(--gray);padding:6px 0;
+  border-bottom:1px solid var(--rule);line-height:1.45}
 .sg:last-of-type{border-bottom:0}
 .sg b{font-weight:600;color:var(--ink)}
 .sg i{font-style:normal}
+.jump{font-size:var(--t-caption);font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--gray);padding:6px 0;display:block}
+.jump:hover{color:var(--select)}
 .dgroup{margin-bottom:var(--s3)}
 .dgroup .dt{font-size:var(--t-caption);font-weight:600}
-.dgroup .dw{font-size:var(--t-micro);color:var(--ink-3);margin-bottom:4px}
-.dl{display:block;font-size:var(--t-micro);color:var(--ink-2);text-decoration:none;
-  padding:2px 0;word-break:break-all}
+.dgroup .dw{font-size:var(--t-micro);color:var(--gray);margin-bottom:3px}
+.dl{display:block;font-size:var(--t-micro);color:var(--gray);
+  text-decoration:none;padding:2px 0;word-break:break-all}
 .dl:hover{color:var(--ink);text-decoration:underline}
-.jump{font-size:var(--t-caption);color:var(--ink-2);cursor:pointer;padding:5px 0}
-.jump:hover{color:var(--ink);text-decoration:underline}
 
-/* ---------------------------------------------------------------- map */
-.stage{position:relative;min-width:0;border-radius:var(--pane);overflow:hidden;
-  border:var(--border)}
-#map{position:absolute;inset:0}
-.leaflet-container{background:#E4E4DF;font-family:var(--font)}
-.leaflet-control-zoom a{border-radius:var(--control)!important;
-  border:var(--border)!important;color:var(--ink)!important;margin-bottom:4px;
-  background:var(--surface)}
-.leaflet-bar{border:0!important;box-shadow:none!important}
-.leaflet-tooltip{border:0;border-radius:var(--control);background:var(--ink);
-  color:var(--surface);box-shadow:none;font-size:var(--t-caption);padding:6px 9px}
-.leaflet-tooltip:before{border-top-color:var(--ink)}
-.leaflet-control-attribution{font-size:11px;background:rgba(255,255,255,.82)}
+/* ---------------------------------------------------------------- phone */
+@media(max-width:880px){
+  .bar{top:0;left:0;right:0;width:auto;max-width:none;border-left:0;
+    border-right:0;border-top:0;padding-top:env(safe-area-inset-top);
+    max-height:calc(100vh - 120px)}
+  .bar-head{padding:var(--s2) var(--s3)}
+  .field{padding:var(--s2) var(--s3) 0}
+  .field svg{left:calc(var(--s3) + 9px);top:17px}
+  .filters{padding:var(--s2) var(--s3)}
+  .hint{padding:0 var(--s3) var(--s2)}
+  .hint .wide{display:none}
+  .hint .narrow{display:inline}
+  .res-head,.hit{padding-left:var(--s3);padding-right:var(--s3)}
+  .legend{display:none}
+  .leaflet-control-zoom{display:none}
 
-@media(max-width:900px){
-  html,body{overflow:auto}
-  .shell{grid-template-columns:1fr;grid-template-rows:auto 58vh;height:auto;
-    min-height:100%;padding:var(--s2);gap:var(--s2)}
-  #list{max-height:50vh}
-  .stage{min-height:340px}
-  .rhead h2{font-size:28px}
+  /* A bottom sheet, at a readable height, that can be pulled to full. */
+  .sheet{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;
+    height:64vh;border-left:0;border-right:0;border-bottom:0;
+    transition:height .2s ease}
+  .sheet.tall{height:calc(100vh - 44px)}
+  .grab{display:block;width:100%;padding:var(--s2) 0 var(--s1);flex:0 0 auto;
+    background:var(--paper)}
+  .grab:before{content:'';display:block;width:34px;height:3px;margin:0 auto;
+    background:var(--rule)}
+  .rhead h2{font-size:24px}
+  .rhead,.tl,.foot{padding-left:var(--s3);padding-right:var(--s3)}
+  /* Four cells will not fit a phone's width without clipping a label. */
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div{padding:var(--s3)}
+  .facts div:nth-child(2n){border-right:0}
+  .facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .sheet-scroll{-webkit-overflow-scrolling:touch}
 }

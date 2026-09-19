@@ -1,0 +1,51 @@
+{
+ "file": "P025.pdf",
+ "job_from_filename": "225-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 194,
+   "ward_name": "Gottigere",
+   "zone": "Bommanahalli",
+   "street_id": [
+    "W1020",
+    "W1297",
+    "W1022"
+   ],
+   "segment_no": "194/S-W1297/S12659",
+   "total_length_m": 165.95,
+   "job_no": "225-23-000004",
+   "work_name": "Developments of roads at Gottigere ward Limits in ward no 225 Gottigere",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/198/2022-23",
+   "work_order_date": "2023-02-24",
+   "extension_days": 4,
+   "dlp_from": "2023-10-03",
+   "dlp_to": "2025-10-03",
+   "contractor_name": "ArunKumarC",
+   "contractor_reg_no": "CBSC2CIVIL48502017",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 165.95,
+     "start": [
+      12.839768496527704,
+      77.58046966301342
+     ],
+     "end": [
+      12.83871341014427,
+      77.57938714039264
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 163 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P025.json"
+}

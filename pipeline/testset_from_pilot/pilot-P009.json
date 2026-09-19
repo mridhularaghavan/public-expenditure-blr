@@ -1,0 +1,53 @@
+{
+ "file": "P009.pdf",
+ "job_from_filename": "012-18-000016",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 12,
+   "ward_name": "Shettihalli",
+   "zone": "DASARAHALLI",
+   "street_id": [
+    "W0815",
+    "W0807",
+    "W0809",
+    "W0811",
+    "W0813"
+   ],
+   "segment_no": "12/C-W0815/S040250",
+   "total_length_m": 115.13,
+   "job_no": "012-18-000016",
+   "work_name": "De setting and Re setting of drain and reasphlating of roads to Shettihalli area in ward no.12 Shettihalli Sub Division",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2018",
+   "work_order_no": "EE/DD/WO/12/2022-23",
+   "work_order_date": "2022-05-20",
+   "extension_days": null,
+   "dlp_from": "2022-05-24",
+   "dlp_to": "2023-05-24",
+   "contractor_name": "Chikkaboregowda Karigowda (CKG Construction Private Limited)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 115.13,
+     "start": [
+      13.06662,
+      77.512552
+     ],
+     "end": [
+      13.067651,
+      77.512695
+     ],
+     "from_landmark": "W0801",
+     "to_landmark": "W0801",
+     "work_type": null,
+     "other_work": null
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P009.json"
+}

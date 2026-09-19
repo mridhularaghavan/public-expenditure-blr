@@ -3,423 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Road Histories — Design System</title>
-<meta name="description" content="The design system behind Bengaluru Road Histories: monochrome, bento, serif. Tokens, components, voice, and what not to do.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Design system — Bengaluru Road Histories</title>
 <link rel="stylesheet" href="design-tokens.css">
 <style>
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-
-  .bar{position:sticky;top:0;z-index:99;background:var(--surface);
-    border-bottom:var(--border);display:flex;align-items:center;gap:var(--s5);
-    padding:0 var(--s5);height:54px;overflow-x:auto;scrollbar-width:none}
-  .bar::-webkit-scrollbar{display:none}
-  .bar b{font-size:var(--t-small);font-weight:600;white-space:nowrap}
-  .bar a{font-size:var(--t-caption);color:var(--ink-3);text-decoration:none;
-    white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
-  .bar a:hover{color:var(--ink);border-bottom-color:var(--ink)}
-
-  .page{max-width:940px;margin:0 auto;padding:var(--s7) var(--s5) 120px}
-  .hero{margin-bottom:var(--s7)}
-  .hero p{max-width:var(--measure);color:var(--ink-2)}
-
-  section{margin-bottom:var(--s7);padding-top:var(--s5);border-top:var(--border)}
-  section > h2{font-size:var(--t-title);margin-bottom:var(--s2)}
-  section > .lede{max-width:var(--measure);color:var(--ink-2);
-    margin:0 0 var(--s5);font-size:var(--t-small)}
-  h3.sub{font-size:var(--t-small);font-weight:600;margin:var(--s5) 0 var(--s3)}
-
-  .pane{background:var(--surface);border:var(--border);border-radius:var(--pane);
-    padding:var(--s5)}
-  .grid{display:grid;gap:var(--s3)}
-  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  .g3{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-
-  /* swatches */
-  .sw{border:var(--border);border-radius:var(--control);overflow:hidden}
-  .sw .chip{height:58px}
-  .sw .meta{padding:8px 10px;font-size:var(--t-micro);line-height:1.45}
-  .sw .meta b{display:block;font-size:var(--t-caption);font-weight:600}
-  .sw .meta code{color:var(--ink-3);font-family:var(--font)}
-
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:9px 0;border-bottom:1px solid var(--rule-2);
-    font-size:var(--t-small);vertical-align:top}
-  th{font-size:var(--t-micro);color:var(--ink-3);font-weight:400}
-  td:first-child{color:var(--ink-2);width:180px}
-  tr:last-child td{border-bottom:0}
-
-  .spec{font-size:var(--t-micro);color:var(--ink-3);margin-top:var(--s2)}
-
-  /* demo components, built from the tokens */
-  .d-row{border-bottom:var(--border);padding:13px var(--s4)}
-  .d-row:last-child{border-bottom:0}
-  .d-row .nm{font-size:var(--t-body);font-weight:600}
-  .d-row .wd{font-size:var(--t-caption);color:var(--ink-2)}
-  .d-row .tags{display:flex;gap:14px;margin-top:5px;font-size:var(--t-micro);
-    color:var(--ink-3)}
-  .d-row .tags .many{color:var(--ink);font-weight:600}
-  .d-row .tags .live{color:var(--stamp);font-weight:600}
-
-  .tl{position:relative;padding-left:23px}
-  .tl:before{content:'';position:absolute;left:4px;top:7px;bottom:14px;width:1px;
-    background:var(--rule)}
-  .ev{position:relative;padding-bottom:20px}
-  .ev:last-child{padding-bottom:0}
-  .pip{position:absolute;left:-23px;top:6px;width:9px;height:9px;border-radius:50%;
-    background:var(--ink-4);box-shadow:0 0 0 3px var(--surface)}
-  .pip.live{background:var(--stamp)}
-  .when{font-size:var(--t-micro);color:var(--ink-3)}
-  .what{font-size:var(--t-title);font-weight:600;line-height:var(--lh-tight)}
-  .who{font-size:var(--t-caption);color:var(--ink-2)}
-  .money{display:flex;gap:var(--s5);margin-top:var(--s3);flex-wrap:wrap}
-  .money div{font-size:var(--t-micro);color:var(--ink-3)}
-  .money b{display:block;font-size:var(--t-body);color:var(--ink);font-weight:600}
-  .money .cut{display:block;font-size:var(--t-micro);color:var(--ink-2)}
-
-  .dlp{margin-top:var(--s3)}
-  .dlp .track{height:7px;background:var(--rule);border-radius:var(--control);overflow:hidden}
-  .dlp .track i{display:block;height:100%;background:var(--ink-4)}
-  .dlp.live .track i{background:var(--stamp)}
-  .dlp .cap{font-size:var(--t-caption);color:var(--ink-2);margin-top:7px}
-  .dlp.live .cap{color:var(--stamp)}
-  .dlp .cap b{font-weight:600;color:var(--ink)}
-  .dlp.live .cap b{color:var(--stamp)}
-
-  .tog{border:var(--border);border-radius:var(--control);padding:5px 10px;
-    font:inherit;font-size:var(--t-caption);color:var(--ink-2);background:var(--surface);
-    cursor:pointer}
-  .tog.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
-  .field{width:100%;padding:9px 12px;border:var(--border);border-radius:var(--control);
-    background:var(--surface-2);font:inherit;font-size:var(--t-small);color:var(--ink)}
-
-  details{border-top:var(--border)}
-  details summary{padding:13px var(--s4);font-size:var(--t-small);cursor:pointer;
-    list-style:none;display:flex;gap:9px;align-items:baseline}
-  details summary::-webkit-details-marker{display:none}
-  details summary::after{content:'';margin-left:auto;align-self:center;width:6px;height:6px;
-    border-right:1.5px solid var(--ink-4);border-bottom:1.5px solid var(--ink-4);
-    transform:rotate(45deg)}
-  details[open] summary::after{transform:rotate(-135deg)}
-  details summary .n{color:var(--ink-3);font-size:var(--t-caption)}
-  .dbody{padding:0 var(--s4) var(--s4);font-size:var(--t-small);color:var(--ink-2)}
-
-  .finding{border-left:3px solid var(--ink);padding:2px 0 2px var(--s3);
-    font-size:var(--t-lead);max-width:var(--measure)}
-
-  .do,.dont{border-radius:var(--control);padding:var(--s3) var(--s4);
-    font-size:var(--t-small);border:var(--border)}
-  .do{border-left:3px solid var(--ink)}
-  .dont{border-left:3px solid var(--stamp);background:var(--stamp-wash)}
-  .do b,.dont b{display:block;font-size:var(--t-caption);margin-bottom:3px}
-
-  .bentodemo{display:grid;grid-template-columns:1fr 1.6fr;gap:var(--s3);
-    background:var(--page);padding:var(--s3);border-radius:var(--pane)}
-  .bentodemo > div{background:var(--surface);border:var(--border);
-    border-radius:var(--pane);padding:var(--s4);font-size:var(--t-caption);
-    color:var(--ink-3);min-height:120px}
-  code{font-family:var(--font);background:var(--surface-2);padding:1px 5px;
-    border-radius:var(--control);font-size:.92em}
-  @media(max-width:700px){.bentodemo{grid-template-columns:1fr}
-    td:first-child{width:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper)}
+.wrap{max-width:900px;margin:0 auto;padding:var(--s7) var(--s5) 96px}
+header{border-bottom:2px solid var(--ink);padding-bottom:var(--s4);
+  margin-bottom:var(--s6)}
+h1{font-size:34px;letter-spacing:-.02em}
+h2{font-size:var(--t-lead);margin:var(--s7) 0 var(--s3);
+  border-bottom:var(--border-ink);padding-bottom:var(--s2)}
+h3{font-size:var(--t-body);margin:var(--s5) 0 var(--s2)}
+p{margin:0 0 var(--s3);max-width:64ch}
+.sub{color:var(--gray);font-size:var(--t-small);max-width:64ch;margin-top:var(--s2)}
+ul{margin:0 0 var(--s3);padding-left:1.1em;max-width:64ch}
+li{margin-bottom:var(--s1)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;
+  background:var(--paper-2);padding:1px 4px}
+table{width:100%;border-collapse:collapse;margin-bottom:var(--s4)}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);
+  font-size:var(--t-small);vertical-align:top}
+th{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gray);border-bottom:var(--border-ink)}
+.chip{display:inline-block;width:26px;height:14px;border:1px solid var(--ink);
+  vertical-align:-2px;margin-right:var(--s2)}
+.demo{border:var(--border-ink);padding:var(--s4);margin-bottom:var(--s4);
+  background:var(--paper)}
+.scale div{border-bottom:1px solid var(--rule);padding:var(--s2) 0;
+  display:flex;align-items:baseline;gap:var(--s4)}
+.scale span{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gray);width:120px;flex:0 0 auto}
+.bad{color:var(--error)}
+.strip{display:flex;height:34px;border:1px solid var(--ink)}
+.strip i{flex:1}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<nav class="bar">
-  <b>Road Histories</b>
-  <a href="#why">Why monochrome</a>
-  <a href="#type">Type</a>
-  <a href="#colour">Colour</a>
-  <a href="#space">Space and shape</a>
-  <a href="#layout">Layout</a>
-  <a href="#components">Components</a>
-  <a href="#voice">Voice</a>
-  <a href="#avoid">What to avoid</a>
-</nav>
+<header>
+  <h1>Design system</h1>
+  <p class="sub">Bengaluru Road Histories. <code>design-tokens.css</code> is the
+  source of truth. This page documents it; the app consumes it. A colour or a
+  size written literally in <code>style.css</code> is a mistake.</p>
+</header>
 
-<div class="page">
+<h2>The reference object</h2>
+<p>A city engineering plan that someone has marked by hand. Warm survey paper.
+Black technical ink. Two vivid field-marking colours, of the kind sprayed on a
+road before it is dug.</p>
+<p>Three consequences follow, and they are not negotiable:</p>
+<ul>
+  <li><b>Flat colour only.</b> No gradient, no glass, no glow, no decorative
+  shadow. A shadow implies a floating object; this is paper.</li>
+  <li><b>Surfaces are paper, separated by rules.</b> Nothing is rounded and
+  nothing nests softly inside something else. A boxed row inside a boxed card
+  is two containers doing one job.</li>
+  <li><b>One type family.</b> Hierarchy comes from scale and weight, never from
+  a second face.</li>
+</ul>
 
-  <header class="hero">
-    <h1 class="display">Design system</h1>
-    <p>This interface follows public money through BBMP's road works. Its
-    source material is an engineering department's register: ruled paper,
-    typed entries, and a red stamp where something is still outstanding.
-    The system is built from that, not from a dashboard template.</p>
-  </header>
+<h2>Colour</h2>
+<p>Colour is scarce on purpose. The basemap is desaturated so that the only
+saturated colour anywhere on the page is a field marking, and each marking
+means exactly one thing.</p>
 
-  <section id="why">
-    <h2>Why monochrome, and why a serif</h2>
-    <p class="lede">Two decisions that everything else follows from.</p>
+<div class="strip">
+  <i style="background:var(--paper)"></i><i style="background:var(--paper-2)"></i>
+  <i style="background:var(--rule)"></i><i style="background:var(--gray)"></i>
+  <i style="background:var(--ink)"></i><i style="background:var(--road)"></i>
+  <i style="background:var(--repeat)"></i><i style="background:var(--select)"></i>
+  <i style="background:var(--liable)"></i><i style="background:var(--error)"></i>
+</div>
 
-    <div class="grid g2">
-      <div class="pane">
-        <h3 class="sub" style="margin-top:0">Colour is scarce so it can mean something</h3>
-        <p style="font-size:var(--t-small);color:var(--ink-2);margin:0">
-        The page is black, white and grey. One red is reserved for a single
-        meaning: a contractor is still liable for defects on a stretch of
-        road. Nothing else may use it. A reader who sees red on this site
-        learns that it always says the same thing.</p>
-      </div>
-      <div class="pane">
-        <h3 class="sub" style="margin-top:0">A serif, because this is a record</h3>
-        <p style="font-size:var(--t-small);color:var(--ink-2);margin:0">
-        Source Serif 4 was drawn for long reading of official and technical
-        documents. It has an optical-size axis, so a road name and a
-        paragraph are two settings of one face rather than two faces. The
-        page reads as a register, not a product.</p>
-      </div>
-    </div>
-  </section>
+<table>
+<tr><th>Token</th><th>Value</th><th>The one thing it means</th></tr>
+<tr><td><span class="chip" style="background:var(--paper)"></span><code>--paper</code></td><td>#F2ECDD</td><td>The survey sheet. Every surface.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper-2)"></span><code>--paper-2</code></td><td>#EAE2CE</td><td>An inset: a field, a hover, a filled cell.</td></tr>
+<tr><td><span class="chip" style="background:var(--rule)"></span><code>--rule</code></td><td>#CBC6B8</td><td>The ruled line on a form.</td></tr>
+<tr><td><span class="chip" style="background:var(--gray)"></span><code>--gray</code></td><td>#7A817C</td><td>Concrete. Secondary text, units, captions.</td></tr>
+<tr><td><span class="chip" style="background:var(--ink)"></span><code>--ink</code></td><td>#171815</td><td>Carbon ink. Text, borders, dark fills.</td></tr>
+<tr><td><span class="chip" style="background:var(--road)"></span><code>--road</code></td><td>#606864</td><td>A road with a recorded public work.</td></tr>
+<tr><td><span class="chip" style="background:var(--repeat)"></span><code>--repeat</code></td><td>#2447D8</td><td>Worked on more than once.</td></tr>
+<tr><td><span class="chip" style="background:var(--select)"></span><code>--select</code></td><td>#FF4F2E</td><td>The road you chose. Drawn over <code>--select-wash</code>.</td></tr>
+<tr><td><span class="chip" style="background:var(--liable)"></span><code>--liable</code></td><td>#C6F135</td><td>A contractor is still liable for defects. Nothing else.</td></tr>
+<tr><td><span class="chip" style="background:var(--error)"></span><code>--error</code></td><td>#C72E35</td><td>A true error. Not a warning, not a caveat.</td></tr>
+</table>
 
-  <section id="type">
-    <h2>Type</h2>
-    <p class="lede">One family, Source Serif 4. Size and optical size carry the
-    hierarchy; there is no second typeface to manage.</p>
+<h3>Rules for using colour</h3>
+<ul>
+  <li>Acid green appears only where a contractor can still be made to repair a
+  stretch at their own cost. If nothing is under liability, the page shows no
+  green at all, and that absence is the finding.</li>
+  <li>Vermilion is selection. It is never a warning and never an error.</li>
+  <li>Red <code>--error</code> marks a fact that failed a check — a length that
+  does not agree with its coordinates, a payment above its contract.</li>
+  <li>The basemap is filtered to paper:
+  <code>grayscale(1) brightness(1.07) contrast(.8) sepia(.62) saturate(.85)</code>.</li>
+</ul>
 
-    <div class="pane">
-      <div class="display">Likhith Condiments</div>
-      <div class="spec">Road name — 34px, optical size 44, weight 600</div>
-      <h3 style="font-size:var(--t-title);margin-top:var(--s5)">Asphalt and Resetting of Drain</h3>
-      <div class="spec">A work — 22px, weight 600</div>
-      <p class="finding" style="margin-top:var(--s5)">Two works here, seven months
-      apart. The 2023 work began while the 2022 contractor was still liable
-      for defects here.</p>
-      <div class="spec">A finding — 17px, ruled left</div>
-      <p style="max-width:var(--measure);margin-top:var(--s5)">Every road on this
-      map is read from a BBMP Road History Data Sheet. The road identifier is
-      taken from two places on the sheet that have to agree, and every
-      coordinate is checked against the length printed beside it.</p>
-      <div class="spec">Body — 16px, line-height 1.62, measure 68 characters</div>
-    </div>
+<h2>Type</h2>
+<p>IBM Plex Sans, one family, everywhere. It was drawn for technical
+documentation and it has real tabular figures, which a register of money
+needs. Any figure that will be read against another figure gets
+<code>font-variant-numeric:tabular-nums</code>.</p>
 
-    <h3 class="sub">The scale</h3>
-    <table>
-      <tr><th>Token</th><th>Size</th><th>Used for</th></tr>
-      <tr><td><code>--t-display</code></td><td>34px</td><td>A road name, the one thing on the page at display size</td></tr>
-      <tr><td><code>--t-title</code></td><td>22px</td><td>A work in the timeline</td></tr>
-      <tr><td><code>--t-lead</code></td><td>17px</td><td>A sentence that carries a finding</td></tr>
-      <tr><td><code>--t-body</code></td><td>16px</td><td>Running text</td></tr>
-      <tr><td><code>--t-small</code></td><td>14px</td><td>Rows, tables, controls</td></tr>
-      <tr><td><code>--t-caption</code></td><td>13px</td><td>Explanation under a figure</td></tr>
-      <tr><td><code>--t-micro</code></td><td>12px</td><td>Units and counts only, never a sentence</td></tr>
-    </table>
-    <p class="spec">Figures that are compared with other figures use tabular
-    numerals, so rupee amounts and dates line up down a column.</p>
-  </section>
+<div class="demo scale">
+  <div><span>display 28</span><b style="font-size:var(--t-display);letter-spacing:-.015em">Shubha Enclave 2 gate road</b></div>
+  <div><span>lead 19/600</span><b style="font-size:var(--t-lead)">2 public works, 21 months apart.</b></div>
+  <div><span>title 17/600</span><b style="font-size:var(--t-title)">Asphalting</b></div>
+  <div><span>body 15</span><span style="font-size:var(--t-body);width:auto;text-transform:none;letter-spacing:0;color:var(--ink)">The contractor stopped being answerable on 21 May 2024.</span></div>
+  <div><span>small 13.5</span><span style="font-size:var(--t-small);width:auto;text-transform:none;letter-spacing:0;color:var(--gray)">Bellanduru · Ward 150 · 517 m</span></div>
+  <div><span>micro 11 caps</span><span class="label">Everything done here, oldest first</span></div>
+</div>
+<p class="sub">A label is small, spaced and in caps — class <code>.label</code>.
+It is never bold body text pretending to be a heading.</p>
 
-  <section id="colour">
-    <h2>Colour</h2>
-    <p class="lede">Nine values. Eight of them are ink on paper.</p>
+<h2>Space and shape</h2>
+<p>A 4px base: <code>--s1</code> 4, <code>--s2</code> 8, <code>--s3</code> 12,
+<code>--s4</code> 16, <code>--s5</code> 24, <code>--s6</code> 32,
+<code>--s7</code> 48.</p>
+<p>No radius anywhere. Separation is <code>--border</code> (a rule) or
+<code>--border-ink</code> (a carbon edge, used where one surface sits on
+another). Focus is a 2px vermilion outline.</p>
 
-    <div class="grid g3">
-      <div class="sw"><div class="chip" style="background:var(--ink)"></div>
-        <div class="meta"><b>Ink</b><code>#111110</code><br>Text, dark surfaces, the selected road</div></div>
-      <div class="sw"><div class="chip" style="background:var(--ink-2)"></div>
-        <div class="meta"><b>Ink 2</b><code>#4A4A46</code><br>Secondary text</div></div>
-      <div class="sw"><div class="chip" style="background:var(--ink-3)"></div>
-        <div class="meta"><b>Ink 3</b><code>#7C7C77</code><br>Captions, counts, units</div></div>
-      <div class="sw"><div class="chip" style="background:var(--ink-4)"></div>
-        <div class="meta"><b>Ink 4</b><code>#A9A9A3</code><br>Placeholders, roads not selected</div></div>
-      <div class="sw"><div class="chip" style="background:var(--rule)"></div>
-        <div class="meta"><b>Rule</b><code>#E2E2DD</code><br>The ruled line on a form</div></div>
-      <div class="sw"><div class="chip" style="background:var(--surface);border-bottom:var(--border)"></div>
-        <div class="meta"><b>Surface</b><code>#FFFFFF</code><br>A pane</div></div>
-      <div class="sw"><div class="chip" style="background:var(--surface-2)"></div>
-        <div class="meta"><b>Surface 2</b><code>#F7F7F4</code><br>Search field, hover</div></div>
-      <div class="sw"><div class="chip" style="background:var(--page)"></div>
-        <div class="meta"><b>Page</b><code>#EDEDE8</code><br>The desk the panes sit on</div></div>
-      <div class="sw"><div class="chip" style="background:var(--stamp)"></div>
-        <div class="meta"><b>Stamp</b><code>#A8291A</code><br><b style="color:var(--stamp)">Still liable. Nothing else.</b></div></div>
-    </div>
+<h2>Layout</h2>
+<p>The map is the page. Everything else floats on it and can be put away.</p>
+<ul>
+  <li><b>The bar</b> — top left on a desktop, full width on a phone. Product
+  name, search, location, filters. It never lists roads by itself.</li>
+  <li><b>Results</b> — shown only because something was asked for: a search, a
+  filter, or a location. They live inside the bar.</li>
+  <li><b>The sheet</b> — one road. A side sheet on the right on a desktop, a
+  bottom sheet on a phone. It replaces the results; it never stacks over
+  another summary.</li>
+  <li><b>Back to map</b> restores the map position, the search text and the
+  filters exactly as they were.</li>
+</ul>
 
-    <div class="grid g2" style="margin-top:var(--s5)">
-      <div class="do"><b>Do</b>Use red for a live defect liability period, and for
-      the pip and bar that mark it. That is its only job.</div>
-      <div class="dont"><b>Do not</b>Use red for a delete button, an error, a
-      highlight, or a brand accent. If red starts meaning four things it means
-      nothing.</div>
-    </div>
-  </section>
+<h2>Components</h2>
 
-  <section id="space">
-    <h2>Space and shape</h2>
-    <p class="lede">A 4px base. Two radii, each with a job.</p>
-    <table>
-      <tr><th>Token</th><th>Value</th><th>Used for</th></tr>
-      <tr><td><code>--s1 … --s7</code></td><td>4, 8, 12, 16, 24, 32, 48</td><td>All spacing. Nothing off-scale</td></tr>
-      <tr><td><code>--pane</code></td><td>12px</td><td>The panes the page is built from</td></tr>
-      <tr><td><code>--control</code></td><td>2px</td><td>Buttons, fields, bars — a stamped form, not a pill</td></tr>
-      <tr><td><code>--border</code></td><td>1px solid rule</td><td>Every edge. No shadows anywhere</td></tr>
-    </table>
-    <p class="spec">There are no drop shadows in this system. Panes are separated
-    by the page colour showing between them and by a hairline border. A soft
-    grey shadow under every card is the commonest tell of a template.</p>
-  </section>
+<h3>Timeline event</h3>
+<p>Date, work, contractor, money, liability — then the evidence for that event,
+folded inside it and closed until asked for. Payments, segments and documents
+belong to an event, not to the road.</p>
 
-  <section id="layout">
-    <h2>Layout</h2>
-    <p class="lede">Two panes on a page, with the page colour showing between
-    them. One is the map. The other is either finding a road or reading one —
-    never both at once.</p>
+<h3>Liability</h3>
+<p>The one fact that says whether anyone can still be made to repair a stretch.
+Live: a carbon rule on acid green, with the share of the period elapsed.
+Expired: a plain ruled box and a sentence saying repairs are now paid for
+again by the city.</p>
 
-    <div class="bentodemo">
-      <div><b style="color:var(--ink)">Panel</b><br>Find a road, or read one.
-      The same pane, two states.</div>
-      <div><b style="color:var(--ink)">Map</b><br>One map. The road being read
-      is drawn in ink; every other road drops to Ink 4.</div>
-    </div>
+<h3>Disclosure</h3>
+<p>A caps label, a count, and a chevron. Closed by default. Its border-top is a
+rule inside an event, and a carbon edge at the foot of the sheet.</p>
 
-    <div class="grid g2" style="margin-top:var(--s5)">
-      <div class="do"><b>Do</b>Show a fact once. A road's name, work count and
-      dates belong in one place on screen at a time.</div>
-      <div class="dont"><b>Do not</b>Repeat the selected road in a list row, a
-      bar over the map and a drawer at once. That was the previous build, and
-      it was why nothing could be read.</div>
-    </div>
-  </section>
+<h2>Voice</h2>
+<ul>
+  <li>Lead with one sentence that carries the finding:
+  <i>2 public works, 21 months apart.</i></li>
+  <li>Write only what the record states. Never imply a missing tender means no
+  tender existed.</li>
+  <li>Every derived claim carries a method and a confidence. A model is never
+  asked how confident it was.</li>
+  <li>An empty result is a finding. <i>No road here still has a contractor
+  answerable for defects</i> is an answer, not a dead end.</li>
+  <li>Do not claim a person is on a road unless the fix is accurate enough to
+  support it.</li>
+</ul>
 
-  <section id="components">
-    <h2>Components</h2>
-    <p class="lede">Six. Each one is a real thing on the map, shown here with
-    real content.</p>
-
-    <h3 class="sub">Road row</h3>
-    <div class="pane" style="padding:0">
-      <div class="d-row"><div class="nm">Likhith Condiments</div>
-        <div class="wd">Nayandahalli, 172.7 m</div>
-        <div class="tags"><span class="many">2 works</span><span>2022–2023</span></div></div>
-      <div class="d-row"><div class="nm">Vinayaka layout</div>
-        <div class="wd">Nayandahalli, 374 m</div>
-        <div class="tags"><span class="many">2 works</span><span>2021–2023</span>
-        <span class="live">still liable</span></div></div>
-      <div class="d-row"><div class="nm">16th Main Rd</div>
-        <div class="wd">Marenahalli, 915.8 m</div>
-        <div class="tags"><span>1 work</span><span>2021</span></div></div>
-    </div>
-    <p class="spec">Rows are separated by a rule, not boxed. A boxed row inside
-    a boxed panel is two containers doing one job.</p>
-
-    <h3 class="sub">Timeline</h3>
-    <div class="pane">
-      <div class="tl">
-        <div class="ev"><div class="pip"></div>
-          <div class="when">18 Jun 2022</div>
-          <div class="what">Asphalt and Resetting of Drain</div>
-          <div class="who">AjayR</div>
-          <div class="money">
-            <div>Sanctioned<b>₹3.00 cr</b></div>
-            <div>Agreed<b>₹2.65 cr</b><span class="cut">11.8% under</span></div>
-            <div>Paid<b>₹2.51 cr</b></div>
-          </div>
-          <div class="dlp"><div class="track"><i style="width:100%"></i></div>
-            <div class="cap">The contractor is no longer liable for defects on
-            this stretch. Their liability ended on <b>31 Oct 2024</b>. Repairs
-            after that date are paid for again by the city.</div></div>
-        </div>
-        <div class="ev"><div class="pip live"></div>
-          <div class="when">9 Jan 2023</div>
-          <div class="what">CC Road</div>
-          <div class="who">Chetan Kumar Hosalli Shivashankar</div>
-          <div class="money">
-            <div>Sanctioned<b>₹1.00 cr</b></div>
-            <div>Agreed<b>₹83.87 lakh</b><span class="cut">16.1% under</span></div>
-            <div>Paid<b>₹89.00 lakh</b></div>
-          </div>
-          <div class="dlp live"><div class="track"><i style="width:62%"></i></div>
-            <div class="cap">The contractor is still liable for defects on this
-            stretch until <b>30 Apr 2027</b>, another 7 months. Defects should
-            be put right at their cost.</div></div>
-        </div>
-      </div>
-    </div>
-    <p class="spec">The spine stops at the last entry rather than running past
-    it, so the line reads as this road's history and not an open-ended axis.
-    The liability bar is the only loud element on the page — it is the one fact
-    that says whether anyone is still answerable.</p>
-
-    <h3 class="sub">Filters and field</h3>
-    <div class="pane">
-      <input class="field" placeholder="Road, landmark, ward, contractor…">
-      <div style="display:flex;gap:7px;margin-top:var(--s3)">
-        <button class="tog on">More than one work</button>
-        <button class="tog">Contractor still liable</button>
-      </div>
-      <p class="spec">Two filters, each phrased as a question someone asks.
-      A filter nobody would say out loud does not belong on the page.</p>
-    </div>
-
-    <h3 class="sub">Disclosure</h3>
-    <div class="pane" style="padding:0">
-      <details><summary>Payments<span class="n">2 works</span></summary>
-        <div class="dbody">Sanctioned and paid are for the whole work. A work can
-        cover several roads, so these are not this road's spend alone.</div></details>
-      <details><summary>Source documents<span class="n">104</span></summary>
-        <div class="dbody">Published by BBMP. Contractor PAN, GST and licence
-        documents are deliberately excluded.</div></details>
-      <details><summary>How this road was identified<span class="n">high</span></summary>
-        <div class="dbody">Read twice on the sheet, in Segment_No and in the
-        contractor section, and the two agreed.</div></details>
-    </div>
-    <p class="spec">Evidence sits behind a disclosure. It must be reachable in
-    one click and must never compete with the timeline.</p>
-
-    <h3 class="sub">Finding</h3>
-    <p class="finding">Two works here, seven months apart. The 2023 work began
-    while the 2022 contractor was still liable for defects here.</p>
-    <p class="spec">Written from the data, never phrased by hand. A finding that
-    cannot be checked in code does not get printed.</p>
-  </section>
-
-  <section id="voice">
-    <h2>Voice</h2>
-    <p class="lede">The reader is a resident, not an engineer. Say what
-    happened and what it costs them.</p>
-
-    <div class="grid g2">
-      <div class="do"><b>Say this</b>The contractor is no longer liable for
-      defects on this stretch. Their liability ended on 31 Oct 2024. Repairs
-      after that date are paid for again by the city.</div>
-      <div class="dont"><b>Not this</b>Contractor stopped being answerable on
-      31 Oct 2024. — Flippant about something that costs the city money, and it
-      leaves out the consequence.</div>
-    </div>
-
-    <table style="margin-top:var(--s5)">
-      <tr><th>Rule</th><th>Because</th></tr>
-      <tr><td>Name the consequence, not just the state</td><td>"Liability ended" is a fact. "Repairs are paid for again" is what it means to a resident</td></tr>
-      <tr><td>Never imply absence is proof</td><td>A work with no tender linked is not a work without a tender. Say what was not found</td></tr>
-      <tr><td>Say how a number was got</td><td>"Read from a scanned agreement and checked against the sanctioned amount" — never present it as audited</td></tr>
-      <tr><td>An empty result is a finding</td><td>No road still under liability means every repair is now being paid for twice. Say that instead of "no results"</td></tr>
-      <tr><td>Sentence case throughout</td><td>Including buttons and headings. No all-caps labels</td></tr>
-    </table>
-  </section>
-
-  <section id="avoid">
-    <h2>What to avoid</h2>
-    <p class="lede">Each of these was in a previous build of this site and was
-    taken out. They are listed so they do not come back.</p>
-
-    <div class="grid g2">
-      <div class="dont"><b>All-caps eyebrow labels</b>A tracked-out
-      "WHAT HAPPENED HERE" above a section. Write a sentence instead.</div>
-      <div class="dont"><b>Meta strings joined with middle dots</b>
-      "Nayandahalli · ward 131 · West". Write "Ward 131, Nayandahalli, in West
-      zone".</div>
-      <div class="dont"><b>A progress bar for something with no end</b>
-      A road cannot be "76% done". BBMP files only the stretches it worked on,
-      so there is no denominator.</div>
-      <div class="dont"><b>Identical rounded cards with a soft grey shadow</b>
-      One radius on everything, one shadow under everything. Use a rule and the
-      page colour.</div>
-      <div class="dont"><b>The same fact in three places</b>Road name, work
-      count and dates repeated in a row, a bar and a drawer.</div>
-      <div class="dont"><b>A filter that can never match</b>If it returns
-      nothing for the whole dataset, either remove it or make the empty state
-      carry the finding.</div>
-    </div>
-  </section>
+<h2 class="bad">What to avoid</h2>
+<ul>
+  <li>Rounded cards, drop shadows, gradients, blurred glass.</li>
+  <li>A second type family, or an icon font standing in for a word.</li>
+  <li>Acid green used for anything but active liability.</li>
+  <li>Showing the same fact in two places at once.</li>
+  <li>Listing all 323 roads before anyone asked.</li>
+</ul>
 
 </div>
 </body>
