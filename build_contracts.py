@@ -84,6 +84,17 @@ STATE = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link") / "state.json"
 ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 DOCUMENTS = _path("DOCS_OUT", ROOT / "data" / "documents.json")
 OUT = _path("CONTRACTS_OUT", ROOT / "data" / "contracts.json")
+# Every completion-certificate run writes <run>/completion.json. There is more
+# than one run and they do NOT overlap: the pilot read 17 works, the scale-up
+# read a different 46. Reading only one silently drops the other's jobs. Glob.
+CC_GLOB = _path("CC_GLOB", ROOT / "pipeline")
+# A model misreading one scan is a TRANSCRIPTION error, not two documents
+# disagreeing. The rule above — nothing is corrected, publish the disagreement
+# — governs the second. This file governs the first: where a page was re-read
+# by eye and the extraction was simply wrong, the right value is recorded here
+# with its evidence. completion.json is regenerated output, so a hand edit
+# there dies on the next run and the wrong value returns looking fresh.
+CC_FIX = _path("CC_FIX", ROOT / "pipeline" / "cc_corrections.json")
 
 # A contract is bid below the estimate, sometimes well below, but never a
 # tenth of it and never above it by more than rounding. Outside this band the
@@ -112,6 +123,49 @@ def num(v):
 def clean_name(s):
     s = str(s or "").strip()
     return s if s and s.lower() not in ("null", "none", "n/a") else None
+
+
+def load_completion() -> dict:
+    """What the Completion Certificate says, across every CC run on disk.
+
+    The CC is the fourth money figure and the only one written AFTER the work
+    finished. It also carries the date the work was declared complete, which
+    is the date the defect liability clock starts from.
+    """
+    out, seen = {}, []
+    for f in sorted(CC_GLOB.glob("*/completion.json")):
+        try:
+            works = json.loads(f.read_text()).get("works") or []
+        except (OSError, ValueError):
+            continue
+        seen.append(f"{f.parent.name}:{len(works)}")
+        for w in works:
+            job = w.get("job")
+            if not job:
+                continue
+            prev = out.get(job)
+            # A later run wins, but a run that found nothing must never blank
+            # out a run that found something.
+            if prev and w.get("completion_date") is None and prev.get(
+                    "completion_date") is not None:
+                continue
+            out[job] = w
+    if seen:
+        print("completion runs read: " + ", ".join(seen))
+
+    if CC_FIX.exists():
+        fixes = json.loads(CC_FIX.read_text()).get("corrections") or {}
+        for job, fix in fixes.items():
+            rec = out.setdefault(job, {"job": job})
+            for field in ("completion_date", "final_cost", "saving", "excess",
+                          "verdict", "statement"):
+                if field in fix:
+                    rec[field] = fix[field]
+            rec["corrected"] = {k: v for k, v in fix.items() if k not in (
+                "completion_date", "final_cost", "saving", "excess",
+                "verdict", "statement")}
+        print(f"hand-verified corrections applied: {len(fixes)}")
+    return out
 
 
 def build_disagreement(job, sanc, best, basis, paid_gross, rh, doc_url):
@@ -177,6 +231,7 @@ def main() -> None:
     roads = json.loads(ROADS.read_text())
     docs = json.loads(DOCUMENTS.read_text()) if DOCUMENTS.exists() else {"money": {}}
     money = docs.get("money", {})
+    completion = load_completion()
 
     # Every published figure has to name the document it is printed on, so
     # index the file list by filename, and remember each job's Road History
@@ -321,6 +376,35 @@ def main() -> None:
             "payment_flag": flag,
             "candidates": cands,
         }
+
+        # --- the completion layer. Kept as its own named block so a CERTIFIED
+        # final cost can never be mistaken for a value read off an agreement.
+        # Different document, different date, different confidence.
+        cc = completion.get(job)
+        if cc:
+            entry["completion"] = {
+                "completed_on": cc.get("completion_date"),
+                "final_cost": cc.get("final_cost"),
+                "saving": cc.get("saving"),
+                "excess": cc.get("excess"),
+                "verdict": cc.get("verdict"),
+                "stated": cc.get("statement"),
+                "note": cc.get("note") or None,
+                "method": "completion_certificate_read_by_vision",
+                "confidence": ("low" if "inconsistent" in (cc.get("verdict") or "")
+                               else "medium"),
+                "source_slot": "WB-CC",
+            }
+            # A field checked against the page by eye is no longer a model
+            # guess. Say so, and say why.
+            fix = cc.get("corrected")
+            if fix:
+                entry["completion"]["corrected"] = fix
+                entry["completion"]["method"] = fix.get("method") or "re-read by eye"
+                entry["completion"]["confidence"] = fix.get("confidence") or "high"
+            tally["with_completion"] += 1
+        else:
+            entry["completion"] = None
         out[job] = entry
         tally["jobs"] += 1
         tally["with_contract_value"] += 1 if best else 0
@@ -350,6 +434,7 @@ def main() -> None:
     print(f"  payment flags raised    : {tally['flagged']}")
     print(f"  documents disagree      : {tally['disagreements']}")
     print(f"  package totals rejected : {tally['package_level_rejected']}")
+    print(f"  completion cert read    : {tally['with_completion']}")
     print(f"\nwrote {OUT}\n")
     print(f"{'job':<16}{'sanctioned':>14}{'contract':>14}{'below':>8}  flag")
     for job, e in out.items():

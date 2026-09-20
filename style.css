@@ -209,6 +209,23 @@ a{color:var(--ink)}
 
 /* Defect liability. The only place teal is allowed: it marks that a
    contractor can still be made to repair this stretch at their own cost. */
+/* The completion certificate. Built like the liability block because the two
+   are a pair and read as one sequence: declared finished, then the clock runs.
+   Quieter than it, though — liability is the only loud thing on the card. */
+.cc{margin-top:var(--s3);border:var(--border);border-radius:var(--r-card);
+  padding:var(--s3) var(--s4);background:var(--paper-2)}
+.cc .state{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gray)}
+.cc .cap{font-size:var(--t-caption);color:var(--gray);margin-top:var(--s2);
+  line-height:1.55}
+.cc .cap b{font-weight:600;color:var(--ink)}
+.cc .ccwarn{font-size:var(--t-caption);color:var(--error);margin-top:var(--s2)}
+.cc .ccsrc{font-size:var(--t-micro);color:var(--gray-2);margin-top:var(--s2);
+  line-height:1.5}
+.cc.shaky .state{color:var(--error)}
+.cc.none{color:var(--gray-2);font-size:var(--t-caption);line-height:1.55;
+  background:none;border-style:dashed}
+
 .liab{margin-top:var(--s3);border:var(--border);border-radius:var(--r-card);
   padding:var(--s3)}
 .liab.live{border-color:var(--liable);background:var(--liable-wash)}
