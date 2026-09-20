@@ -189,6 +189,16 @@ def main() -> None:
         print(f"  {c:>4}  {slot:<10} {SLOTS.get(slot, ('?',))[0]}")
     print(f"\nwrote {OUT}")
 
+    # This step runs last in the build, so it is the one place where both
+    # files exist. The names BBMP typed are canonicalised here rather than in
+    # either builder, so the rule lives in one file and a rebuild reproduces
+    # exactly what the live map shows. Raw values are kept alongside.
+    import normalise_names
+    stats, _, _ = normalise_names.apply(ROADS, OUT, write=True)
+    print("\nnames canonicalised:")
+    for k, v in sorted(stats.items()):
+        print(f"  {v:>5}  {k}")
+
 
 if __name__ == "__main__":
     main()

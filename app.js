@@ -306,7 +306,8 @@ function passes(r) {
   if (!query) return true;
   const q = query.toLowerCase();
   return [r.road_id, r.name, r.ward_name, r.zone, 'ward ' + r.ward_no]
-    .concat(r.summary.contractors, r.summary.work_types,
+    .concat(r.summary.contractor_aliases || r.summary.contractors,
+      r.summary.work_types,
       r.works.map(w => w.job_number),
       r.works.flatMap(w => w.segments_here.map(s => s.frm + ' ' + s.to)))
     .join(' ').toLowerCase().includes(q);
@@ -786,6 +787,7 @@ function timeline(r) {
 
   r.works.forEach((w, i) => {
     const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
+    const cc = c.completion || null;
     const live = w.dlp_status === 'ACTIVE';
 
     if (i > 0 && w.work_order_date && r.works[i - 1].work_order_date)
@@ -797,22 +799,65 @@ function timeline(r) {
       + '<h3 class="ev-what">' + esc((w.work_types || []).join(', ')
           || w.work_name || 'Work') + '</h3>'
       + '<div class="ev-who">Contractor <b>'
-          + esc(w.contractor || 'not stated on the sheet') + '</b></div>'
+          + esc(w.contractor_display || w.contractor
+                || 'not stated on the sheet') + '</b></div>'
+      + paidTo(w)
       + '<div class="money">'
       + '<div>Sanctioned<b>' + (money(w.sanctioned) || '—') + '</b></div>'
       + (c.contract_value ? '<div>Agreed<b>' + money(c.contract_value) + '</b>'
           + (c.discount_pct != null
               ? '<span class="cut">' + c.discount_pct + '% below</span>' : '')
           + '</div>' : '')
+      + (cc && cc.final_cost ? '<div>Final bill<b>' + money(cc.final_cost) + '</b>'
+          + (cc.saving ? '<span class="cut">' + money(cc.saving)
+                + ' under sanction</span>'
+             : cc.excess ? '<span class="cut">' + money(cc.excess)
+                + ' over sanction</span>' : '') + '</div>' : '')
       + (m.net_paid ? '<div>Paid<b>' + money(m.net_paid) + '</b>'
           + '<span class="cut">net, over ' + m.n_bills + ' bill'
           + (m.n_bills > 1 ? 's' : '') + '</span></div>' : '')
       + '</div>'
+      + completion(cc)
       + liability(w, live, today)
       + payments(w, c, m) + segments(r, w) + documents(w)
       + '</article>';
   });
   return h + '</div>';
+}
+
+// The Completion Certificate, stated rather than buried in the document list.
+// It sits directly above the liability block because that is the real order of
+// events: the work is declared finished, and only then does the defect
+// liability clock start. Without it the card shows a start and a payment and
+// leaves the citizen to assume the middle.
+function completion(cc) {
+  if (!cc) return '<div class="cc none">No completion certificate has been '
+    + 'read for this work. BBMP may still have filed one — see the documents '
+    + 'below.</div>';
+  const shaky = (cc.verdict || '').indexOf('inconsistent') >= 0;
+  let line = '';
+  if (cc.completed_on)
+    line += 'Declared finished on <b>' + niceDate(cc.completed_on) + '</b>. ';
+  if (cc.final_cost) {
+    line += 'The certified final cost was <b>' + money(cc.final_cost) + '</b>';
+    if (cc.saving) line += ', <b>' + money(cc.saving) + '</b> under the '
+      + 'sanctioned amount';
+    else if (cc.excess) line += ', <b>' + money(cc.excess) + '</b> over the '
+      + 'sanctioned amount';
+    line += '. ';
+  }
+  if (!line) line = 'A completion certificate was read, but it stated neither '
+    + 'a date nor a final cost. ';
+  return '<div class="cc' + (shaky ? ' shaky' : '') + '">'
+    + '<div class="state">Completion certificate</div>'
+    + '<div class="cap">' + line + '</div>'
+    + (shaky ? '<div class="ccwarn">' + esc(cc.note || 'The figures on this '
+        + 'certificate do not reconcile.') + '</div>' : '')
+    + '<div class="ccsrc">Read from the certificate BBMP filed (slot WB-CC). '
+    + (cc.corrected
+        ? esc(cc.corrected.card_note || 'A figure was corrected by hand after '
+            + 'the page was re-read.')
+        : 'Read by a model. Not audited.') + '</div></div>';
 }
 
 // The one fact that says whether anyone can still be made to repair this
@@ -842,6 +887,28 @@ function liability(w, live, today) {
     + '</div></div>';
 }
 
+// --- A ledger name is cut at 20 characters by the payments workbook, so a
+// name on that boundary has lost its tail and must not be read as whole.
+function payeeName(p) {
+  return esc(p.display) + (p.truncated
+    ? '<span class="cut" title="The payments workbook cuts this column at 20 '
+      + 'characters, so the rest of this name was never recorded.">…cut off</span>'
+    : '');
+}
+
+// --- The sheet says who was contracted. The ledger says who was paid. Of the
+// 113 jobs that carry both, tidying the spelling brings 25 into agreement.
+// The other 88 name genuinely different parties - 'SSS LEGACY INFRA' is the
+// payee on five jobs whose sheets name five different people. That is not a
+// spelling problem to be tidied away, so the card shows both and says so.
+function paidTo(w) {
+  const p = w.payees || [];
+  if (!p.length || w.payee_matches_contractor) return '';
+  return '<div class="ev-who">Paid to <b>' + p.map(payeeName).join(', ')
+    + '</b><span class="cut"> — a different name from the one on the sheet'
+    + '</span></div>';
+}
+
 // --- evidence, inside the event it belongs to
 function payments(w, c, m) {
   const rows = [
@@ -854,6 +921,10 @@ function payments(w, c, m) {
     m.gross_paid ? ['Paid', money(m.gross_paid) + ' gross, ' + money(m.net_paid)
       + ' net, over ' + m.n_bills + ' bill' + (m.n_bills > 1 ? 's' : '')] : null,
     m.last_bill ? ['Last bill', niceDate(m.last_bill)] : null,
+    (w.payees || []).length ? ['Paid to',
+      w.payees.map(payeeName).join(', ')] : null,
+    w.work_order_note ? ['On the work order field',
+      '<span class="flagtxt">' + esc(w.work_order_note) + '</span>'] : null,
     c.payment_flag ? ['Flag', '<span class="flagtxt">' + esc(c.payment_flag)
       + '</span>'] : null
   ].filter(Boolean);

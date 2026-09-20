@@ -120,6 +120,9 @@ pipeline/              how the PDFs are read — see pipeline/README.md
 python3 pipeline/extract_testset.py    # read the PDFs   (needs an API key)
 python3 build_roads.py                 # works  -> roads
 python3 build_documents.py             # documents and money
+python3 normalise_names.py --apply     # canonical spellings — ALWAYS after
+                                       # build_roads.py, which rewrites the
+                                       # file it tidies
 python3 pipeline/tender_link.py fetch   # tender documents (needs a key for vision)
 python3 build_contracts.py             # agreed value vs sanctioned
 python3 export_before_after.py         # the before/after workbook
