@@ -202,15 +202,36 @@ a{color:var(--ink)}
 /* More than one work on a road: they are one history, not a stack of
    sections, so a single pipe runs down the left of the whole timeline
    and each work is a node on it. Replaces the horizontal rules above
-   with one continuous vertical one. */
-.tl-rail{position:relative;margin-left:4px;padding-left:17px;
-  border-left:1px solid var(--rule-2)}
-.tl-rail .ev{border-top:0;padding:var(--s4) 0 var(--s5);position:relative}
-.tl-rail .ev:first-of-type{padding-top:0}
-.tl-rail .ev::before{content:'';position:absolute;left:-21.5px;top:3px;
-  width:9px;height:9px;border-radius:50%;background:var(--paper);
+   with one continuous vertical one.
+
+   The spine used to be 1px of --rule-2 against the panel paper - about
+   1.58:1 contrast, which is why the dates and nodes registered and the
+   line meant to connect them did not. 2px of --gray reads as a line
+   rather than a seam, without spending either field colour on it. */
+.tl-rail{position:relative;margin-left:4px;padding-left:20px;
+  border-left:2px solid var(--gray)}
+.tl-rail .ev{border-top:1px solid var(--rule);padding:var(--s4) 0 var(--s5);
+  position:relative}
+.tl-rail .ev:first-of-type{border-top:0;padding-top:0}
+/* Sized up from 9px to 13px so the node reads as a stop on the spine
+   rather than a stray dot beside it. */
+.tl-rail .ev::before{content:'';position:absolute;left:-27px;top:2px;
+  width:13px;height:13px;border-radius:50%;background:var(--paper);
   border:2px solid var(--ink)}
-.tl-rail .gap{border-top:0}
+/* The spine is a border on the whole rail, so left alone it runs on past
+   the last node to the bottom of whatever that work's disclosures happen
+   to render - an unexplained tail with nothing at the end of it. Painting
+   over that tail in the panel's own colour ends the line exactly at the
+   last node, with nothing measured in script. */
+.tl-rail .ev:last-of-type::after{content:'';position:absolute;left:-22px;
+  top:19px;bottom:0;width:2px;background:var(--paper)}
+
+/* The gap is not a caption floating near the spine - it is a break in the
+   spine itself, wide enough that the elapsed time is visible as space
+   before it is ever read as a number. */
+.tl-rail .gap{border-top:0;position:relative;padding:var(--s6) 0}
+.tl-rail .gap::before{content:'';position:absolute;left:-24.5px;top:50%;
+  transform:translateY(-50%);width:9px;height:2px;background:var(--repeat)}
 
 .money{display:flex;gap:var(--s5);margin-top:var(--s3);flex-wrap:wrap}
 .money div{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
@@ -348,30 +369,62 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
 .src { margin: .5rem 0; line-height: 1.45; }
 
 /* A work order is not a road. Where the same job also touches other
-   roads - true for most jobs in this set, one touches 37 - this opens
-   into the list of them, instead of each road reading as if the work
-   happened there alone. Overrides the generic details/summary rules
-   below: those are tuned for a short uppercase label, this holds a full
-   descriptive sentence and has to read like the plain note it replaced. */
-.wolink{border-top:0;margin:var(--s3) 0 0}
-.wolink summary{display:block;padding:0;margin:0;font-size:var(--t-caption);
-  font-weight:400;letter-spacing:0;text-transform:none;color:var(--gray);
-  line-height:1.5;cursor:pointer;list-style:none}
-.wolink summary::-webkit-details-marker{display:none}
-.wolink summary::after{content:'';display:inline-block;margin-left:5px;
-  width:5px;height:5px;border-right:1.5px solid var(--gray);
-  border-bottom:1.5px solid var(--gray);transform:rotate(45deg);
-  vertical-align:2px}
-.wolink[open] summary::after{transform:rotate(-135deg);vertical-align:0}
-.wolink summary:hover{color:var(--ink)}
-.wolink-n{display:inline-block;margin-left:6px;font-size:var(--t-micro);
-  font-weight:600;color:var(--ink);background:var(--paper-2);
-  border-radius:3px;padding:1px 6px;white-space:nowrap;vertical-align:1px}
-.wolink-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s2)}
-.road-link{font-size:var(--t-micro);font-weight:600;color:var(--ink);
-  background:var(--paper-2);border-radius:3px;padding:3px 8px;
-  text-decoration:none;cursor:pointer}
-.road-link:hover{background:var(--ink);color:var(--ink-on-dark)}
+   roads - true for most jobs in this set, one touches 37 - that is one of
+   this record's most distinctive findings, so it is a first-class block,
+   always open, not a disclosure hidden under the work order's description.
+   The current road sits inside the list, not filtered out of it. */
+.workgroup{margin:var(--s3) 0 0;border:var(--border);border-radius:var(--r-card);
+  padding:var(--s3) var(--s4);background:var(--paper-2)}
+.wg-lede{font-size:var(--t-caption);color:var(--gray);line-height:1.5}
+.wg-note{font-size:var(--t-small);color:var(--ink);line-height:1.5;
+  margin-top:var(--s2)}
+.wg-note b{font-weight:600}
+
+.wg-list{list-style:none;margin:var(--s3) 0 0;padding:0}
+.wg-item{display:flex;align-items:center;gap:var(--s2);padding:6px 0;
+  border-bottom:1px solid var(--rule)}
+.wg-item:last-child{border-bottom:0}
+.wg-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;
+  border:1.5px solid var(--gray-2)}
+.wg-item.current .wg-dot{background:var(--ink);border-color:var(--ink)}
+/* A handful of geometry-named stretches carry the whole work description as
+   their name, not a short road name - a data gap upstream, not something
+   to fix here. This list still has to read as destinations, not a wall of
+   text, so a name too long to be a road name is cut rather than wrapped. */
+.wg-name,.wg-link{flex:1 1 auto;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;font-size:var(--t-small)}
+.wg-name{font-weight:600;color:var(--ink)}
+.wg-link{font-weight:500;color:var(--ink);text-decoration:none;cursor:pointer}
+.wg-link:hover{color:var(--repeat);text-decoration:underline}
+.wg-meta{margin-left:auto;flex:0 0 auto;font-size:var(--t-micro);
+  color:var(--gray);white-space:nowrap;padding-left:var(--s2)}
+.wg-item.current .wg-meta{font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;font-size:10px}
+
+/* The primary action on this block. Seeing the whole work order together
+   on the map matters more than jumping to any one of the roads in it. */
+.wg-showall{display:block;width:100%;margin-top:var(--s3);
+  padding:8px var(--s3);text-align:center;font-size:var(--t-caption);
+  font-weight:600;letter-spacing:.02em;color:var(--ink);
+  border:var(--border-ink);border-radius:var(--r-control);
+  background:var(--paper)}
+.wg-showall:hover{background:var(--ink);color:var(--ink-on-dark)}
+
+/* --- the trail back through a work order, when a sibling-road link was
+   how the reader got here. Sits above the road head so the connection that
+   brought them here is never lost the moment the card is replaced. */
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  padding:var(--s3) var(--s4) 0;font-size:var(--t-caption);color:var(--gray)}
+.crumb .sep{color:var(--rule-2)}
+.crumb .here{color:var(--ink);font-weight:600}
+.crumb-back{color:var(--gray);font-weight:600;text-decoration:underline;
+  text-underline-offset:2px;text-decoration-color:var(--rule-2)}
+.crumb-back:hover{color:var(--ink);text-decoration-color:var(--ink)}
+
+/* A brief, flat flash - never a glow - marking the work a reader is
+   returned to via "Back to this work order". */
+@keyframes evflash{from{background:var(--paper-3)}to{background:transparent}}
+.ev.flash{animation:evflash 1.2s ease}
 
 /* A quiet trailing note — a span reads inline (payee name cut at 20
    characters, a discount off the sanctioned amount), a div reads as its

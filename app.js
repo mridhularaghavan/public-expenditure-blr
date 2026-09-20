@@ -14,6 +14,13 @@ let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {}, CONTRACTS = {}, META = {};
 let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
 let map, groups = {}, lines = {}, casings = {}, home;
 let sel = null, savedView = null;
+// Every road on the same work order as the one being read, highlighted on
+// the map the instant the card opens. Cleared on Back to map.
+let linkedRoads = new Set();
+// Set only when the reader arrived at this road via a sibling-road link
+// inside a work-order block, so Back can return them to that work order
+// rather than stranding them at the whole-city map.
+let navFrom = null;
 let query = '', onlyRepeat = false, onlyLiable = false, showAll = false;
 let here = null, located = false, nearby = [], hereMark = null, hereRing = null;
 // True once the reader has taken charge of the map. The opening auto-frame
@@ -277,7 +284,7 @@ function init() {
   $('fLiable').onclick = e => toggle(e.currentTarget, 'liable');
   $('fAll').onclick = e => toggle(e.currentTarget, 'all');
   $('locate').onclick = locate;
-  $('back').onclick = backToMap;
+  $('back').onclick = handleBack;
   $('grab').onclick = () => $('panel').classList.toggle('tall');
   $('aboutBtn').onclick = () => openInfo('About this project', aboutHTML());
   $('roadmapLink').onclick = e => {
@@ -374,11 +381,19 @@ function paint() {
     const chosen = sel === r.road_id;
     let line, cas;
 
+    const linked = !chosen && sel && linkedRoads.has(r.road_id);
+
     if (chosen) {
       line = { color: C_SELECT, weight: 6, opacity: 1 };
       // A chosen road that is still under liability keeps its teal casing,
       // because that fact outranks the fact that you tapped it.
       cas = { color: liable ? C_LIABLE : C_WASH, weight: 15, opacity: 1 };
+    } else if (linked) {
+      // On the same work order as the road being read. Secondary to it,
+      // but never folded into the quiet, dimmed-out rest of the map - the
+      // whole point of this state is that it is not "the rest".
+      line = { color: C_SELECT, weight: 4, opacity: .85 };
+      cas = { color: C_WASH, weight: 10, opacity: 1 };
     } else if (sel) {
       // One road is being read. Every other road steps back.
       line = { color: C_QUIET, weight: 2, opacity: .5 };
@@ -746,38 +761,71 @@ const boundsOf = r => r.geometry.length
 // this set touch more than one road - one touches 37 - and until now a
 // reader reading one road had no way to see the others the same work
 // covers. Cheap to compute: every road already carries the full works
-// array in memory.
-function siblingRoads(jobNumber, excludeRoadId) {
-  return ROADS.filter(r => r.road_id !== excludeRoadId
-    && r.works.some(w => w.job_number === jobNumber))
-    .map(r => ({ road_id: r.road_id, name: r.name }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+// array in memory. The current road is included, not filtered out: the
+// point of the block below is to show the whole set the reader is
+// implicitly part of, not just "the others".
+function roadsOnWork(jobNumber) {
+  return ROADS.filter(r => r.works.some(w => w.job_number === jobNumber))
+    .map(r => ({ road_id: r.road_id, name: r.name, ward_no: r.ward_no,
+      ward_name: r.ward_name }));
 }
 
 // 'Asphalting' names the tick box, not the project. The work order names
 // what was actually executed. Where that work order also touches other
-// roads - true for 107 of 122 works - the connector opens to list them,
-// rather than leaving each road reading as if it were done alone.
-function woConnector(w, roadId) {
+// roads - true for 107 of 122 works, one touches 37 - that is one of this
+// record's most distinctive findings, so it is a first-class block on the
+// card: stated in plain English, every road in the set listed (the current
+// one included, marked as such), and a map action rather than a chip that
+// reads like a filter.
+function workGroupBlock(w, r) {
   const lede = (w.work_order_no ? '<b>' + esc(w.work_order_no) + '</b>: ' : '')
     + esc(w.work_name);
-  const sibs = siblingRoads(w.job_number, roadId);
-  if (!sibs.length) return '<p class="note">' + lede + '</p>';
-  return '<details class="wolink"><summary class="note">' + lede
-    + '<span class="wolink-n">+' + sibs.length + (sibs.length === 1
-        ? ' other road on this work order' : ' other roads on this work order')
-    + '</span></summary><div class="wolink-list">' + sibs.map(s =>
-        '<a class="road-link" data-road="' + esc(s.road_id) + '">'
-        + esc(s.name) + '</a>').join('') + '</div></details>';
+  const all = roadsOnWork(w.job_number);
+  if (all.length < 2) return '<p class="note">' + lede + '</p>';
+
+  const rows = all.slice().sort((a, b) => (a.road_id === r.road_id ? -1
+    : b.road_id === r.road_id ? 1 : a.name.localeCompare(b.name)));
+
+  return '<div class="workgroup"><div class="wg-lede">' + lede + '</div>'
+    + '<div class="wg-note"><b>This work order covered ' + all.length
+    + ' roads.</b> The amounts below apply to the complete work order, '
+    + 'not only this road.</div>'
+    + '<ul class="wg-list">' + rows.map(x => {
+        const mine = x.road_id === r.road_id;
+        return '<li class="wg-item' + (mine ? ' current' : '') + '">'
+          + '<i class="wg-dot"></i>'
+          + (mine ? '<span class="wg-name">' + esc(x.name) + '</span>'
+              : '<a class="wg-link" data-road="' + esc(x.road_id)
+                + '" data-job="' + esc(w.job_number) + '">' + esc(x.name)
+                + '</a>')
+          + '<span class="wg-meta">' + (mine ? 'Current road'
+              : 'Ward ' + esc(x.ward_no || '?')) + '</span></li>';
+      }).join('') + '</ul>'
+    + '<button class="wg-showall" type="button" data-job="' + esc(w.job_number)
+    + '">Show all ' + all.length + ' on map</button></div>';
 }
 
-function openRoad(id) {
+// `from` is set only when the reader arrived here via a sibling-road link
+// inside a work-order block: { roadId, roadName, jobNumber, workOrderLabel }.
+// Any other way in - a map click, a search hit, "near me" - passes nothing,
+// which is what lets Back fall back to "Back to map".
+function openRoad(id, from) {
   const r = ROADS.find(x => x.road_id === id);
   if (!r) return;
   // Remember where the reader was, so Back to map returns them there and not
   // to the whole city.
   if (!sel) savedView = { center: map.getCenter(), zoom: map.getZoom() };
   sel = id;
+  navFrom = from || null;
+
+  // Every road on the same work order as this one, highlighted together the
+  // instant the card opens - this does not wait for a click, because the
+  // relationship is the point, not a detail to be found.
+  linkedRoads = new Set();
+  r.works.forEach(w => {
+    const all = roadsOnWork(w.job_number);
+    if (all.length > 1) all.forEach(x => linkedRoads.add(x.road_id));
+  });
 
   $('finder').hidden = true;
   $('results').hidden = true;
@@ -788,15 +836,32 @@ function openRoad(id) {
   $('panel').classList.remove('tall');
   $('panelScroll').scrollTop = 0;
   setFill();
+  updateBack();
 
   rec.querySelectorAll('.jump').forEach(j => j.onclick = () => {
     const g = r.geometry[+j.dataset.i];
     fitTo(L.latLngBounds([[g.a[1], g.a[0]], [g.b[1], g.b[0]]]));
   });
-  rec.querySelectorAll('.road-link').forEach(a => a.onclick = e => {
+  rec.querySelectorAll('.wg-link').forEach(a => a.onclick = e => {
     e.preventDefault();
-    openRoad(a.dataset.road);
+    const w = r.works.find(x => x.job_number === a.dataset.job);
+    openRoad(a.dataset.road, { roadId: r.road_id, roadName: r.name,
+      jobNumber: a.dataset.job,
+      workOrderLabel: (w && w.work_order_no) || a.dataset.job });
   });
+  // The primary action on a work-order block: fit the map to every road it
+  // touches, not just navigate to one of them.
+  rec.querySelectorAll('.wg-showall').forEach(b => b.onclick = () => {
+    const set = roadsOnWork(b.dataset.job);
+    linkedRoads = new Set(set.map(x => x.road_id));
+    paint();
+    const pts = set.flatMap(x => {
+      const road = ROADS.find(y => y.road_id === x.road_id);
+      return road ? road.geometry.flatMap(g => [[g.a[1], g.a[0]], [g.b[1], g.b[0]]]) : [];
+    });
+    if (pts.length) fitTo(L.latLngBounds(pts), 17);
+  });
+  rec.querySelectorAll('.crumb-back').forEach(b => b.onclick = returnToWorkOrder);
 
   paint();
   // A few roads have no coordinate that passed its length check, so there is
@@ -806,6 +871,8 @@ function openRoad(id) {
 
 function backToMap() {
   sel = null;
+  linkedRoads = new Set();
+  navFrom = null;
   $('record').hidden = true;
   $('record').innerHTML = '';
   $('finder').hidden = false;
@@ -817,6 +884,34 @@ function backToMap() {
   map.stop();
   if (savedView) map.setView(savedView.center, savedView.zoom);
   savedView = null;
+}
+
+// The back control names where it actually returns to. Arriving at a road
+// through a sibling-road link should not strand the reader at the whole
+// city map when they only meant to glance at the other end of one work
+// order.
+function updateBack() {
+  const t = $('back').querySelector('.backtxt');
+  if (t) t.textContent = navFrom ? 'Back to this work order' : 'Back to map';
+}
+
+function handleBack() {
+  if (navFrom) returnToWorkOrder(); else backToMap();
+}
+
+function returnToWorkOrder() {
+  if (!navFrom) { backToMap(); return; }
+  const from = navFrom;
+  openRoad(from.roadId);
+  // Land back on the specific work, not just the road it lives on.
+  requestAnimationFrame(() => {
+    const el = $('record').querySelector(
+      '.ev[data-job="' + from.jobNumber.replace(/"/g, '') + '"]');
+    if (!el) return;
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1200);
+  });
 }
 
 // --- the one sentence, written only from what the record states
@@ -877,13 +972,28 @@ function nameDoubt(r) {
     + '. Nothing in the sheet says which is the road.';
 }
 
+// Set only when the reader arrived here via a sibling-road link, so the
+// trail back through the work order that connected the two roads stays
+// visible rather than being lost the moment the new card replaces the old.
+function breadcrumbHTML(r) {
+  if (!navFrom) return '';
+  return '<nav class="crumb">'
+    + '<button type="button" class="crumb-back">' + esc(navFrom.roadName)
+    + '</button><span class="sep">→</span>'
+    + '<button type="button" class="crumb-back">Work order '
+    + esc(navFrom.workOrderLabel) + '</button>'
+    + '<span class="sep">→</span><span class="here">' + esc(r.name)
+    + '</span></nav>';
+}
+
 function roadView(r) {
   const s = r.summary, L2 = lead(r);
   const years = s.first_work_date
     ? yr(s.first_work_date) + (yr(s.last_work_date) !== yr(s.first_work_date)
         ? '–' + yr(s.last_work_date) : '') : '—';
 
-  return '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
+  return breadcrumbHTML(r)
+    + '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
     + '<div class="where">Ward ' + esc(r.ward_no || '?') + ' · '
     + esc(r.ward_name || '') + ' · ' + esc(r.zone || '') + ' zone'
     + betweenWords(r) + nameDoubt(r) + '</div>'
@@ -930,7 +1040,7 @@ function timeline(r) {
       h += '<div class="gap">' + gapWords(r.works[i - 1].work_order_date,
         w.work_order_date) + '</div>';
 
-    h += '<article class="ev">'
+    h += '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<div class="ev-date">' + niceDate(w.work_order_date) + '</div>'
       + '<h3 class="ev-what">' + esc((w.work_types || []).join(', ')
           || w.work_name || 'Work') + '</h3>'
@@ -942,7 +1052,7 @@ function timeline(r) {
       // names what was actually executed - the connector between the two
       // was missing, so a reader had no way to see they're the same thing.
       + ((w.work_types || []).length && w.work_name
-          ? woConnector(w, r.road_id) : '')
+          ? workGroupBlock(w, r) : '')
       + '<div class="money">'
       + '<div>Sanctioned<b>' + (money(w.sanctioned) || '—') + '</b></div>'
       + (c.contract_value ? '<div>Agreed<b>' + money(c.contract_value) + '</b>'
