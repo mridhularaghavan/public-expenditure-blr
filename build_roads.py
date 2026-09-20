@@ -157,7 +157,61 @@ def as_lnglat(pair):
     return [lng, lat]
 
 
-def load_sheets() -> list[dict]:
+def sheet_signature(sheet) -> tuple | None:
+    """What a sheet RECORDS, as a comparable key — job plus every segment row.
+
+    Returns None when there is nothing to compare, so a sheet with no usable
+    segments is never collapsed into another one.
+
+    Coordinates come off a scan, so two reads of the same row can disagree in
+    the last digits (…759302 against …759032). Round to 6 decimal places,
+    about 11 cm, so a transposed digit does not defeat the match while two
+    genuinely different segments still differ.
+    """
+    rows = []
+    for g in sheet.get("segments") or []:
+        pts = []
+        for end in (g.get("start"), g.get("end")):
+            try:
+                pts.append(tuple(round(float(v), 6) for v in (end or [])))
+            except (TypeError, ValueError):
+                pts.append(())
+        rows.append((g.get("n"), g.get("length_m"), pts[0], pts[1]))
+    if not any(r[2] and r[3] for r in rows):
+        return None
+    return (sheet["_job"], tuple(rows))
+
+
+def better_read(a, b) -> bool:
+    """True when sheet `a` is the better of two reads of the same sheet.
+
+    The corrected extraction carries a `road` block: one street id, taken from
+    Segment_No and section 3 together. The older one carries `street_id` as
+    the page-1 header list, which is every street in the ward and is not
+    identity. Prefer the corrected read; fall back to whichever filled more
+    fields, then to the file name so a rebuild picks the same copy twice.
+    """
+    def rank(s):
+        return (bool(s.get("road")),
+                isinstance(s.get("street_id"), str),
+                sum(1 for v in s.values() if v not in (None, "", [], {})),
+                s.get("_src") or "")
+    return rank(a) > rank(b)
+
+
+def load_sheets() -> tuple[list[dict], list[tuple[dict, dict]]]:
+    """Read every extraction, then drop the sheets that are the same sheet.
+
+    Two extraction runs can read one PDF under different file names.
+    pilot-P070.json and govind-155-23-000003.json are one sheet of job
+    155-23-000003, read twice. Left in, that sheet's segments are placed on
+    the road twice: the road's length doubles, and its landmarks get two votes
+    in the road's name. Deduplicate by what the sheet says, never by its file
+    name, and keep the better read of the two.
+
+    A PDF holding several DIFFERENT sheets is not a duplicate. Their segment
+    rows differ, so their signatures differ, and both survive.
+    """
     sheets = []
     for f in sorted(TESTSET.glob("*.json")):
         doc = json.loads(f.read_text())
@@ -165,10 +219,29 @@ def load_sheets() -> list[dict]:
             if not s.get("is_road_history_sheet"):
                 continue
             s["_file"] = doc.get("file")
+            s["_src"] = f.name
             s["_sheet_index"] = i
             s["_job"] = s.get("job_no") or doc.get("job_from_filename")
             sheets.append(s)
-    return sheets
+
+    kept: list[dict] = []
+    at: dict[tuple, int] = {}
+    dupes: list[tuple[dict, dict]] = []
+    for s in sheets:
+        sig = sheet_signature(s)
+        if sig is None:
+            kept.append(s)
+            continue
+        i = at.get(sig)
+        if i is None:
+            at[sig] = len(kept)
+            kept.append(s)
+        elif better_read(s, kept[i]):
+            dupes.append((kept[i], s))
+            kept[i] = s
+        else:
+            dupes.append((s, kept[i]))
+    return kept, dupes
 
 
 def load_segments(sheets) -> list[dict]:
@@ -315,12 +388,148 @@ def scope_of(roads) -> str:
     return f"{len(wards)} wards across {len(zones)} zones"
 
 
-def name_cluster(members, primary_sheets) -> tuple[str, str]:
+# The from/to columns are filled loosely. Some rows hold a chainage, some
+# hold the word for where the road stops, some hold a compass direction.
+# None of these tells a citizen which road they are standing on, so none may
+# ever become a road's name.
+GENERIC_LANDMARK = {
+    "dead end", "deadend", "dead  end", "road dead end", "end of road",
+    "end of the road", "road end", "end", "start", "starting", "st", "begin",
+    "beginning", "main road", "mainroad", "cross road", "crossroad", "road",
+    "cross", "main", "junction", "corner", "point", "left", "right", "lhs",
+    "rhs", "left side", "right side", "both side", "both sides", "na", "n/a",
+    "nil", "none", "null", "same", "ward boundary", "boundary",
+    "east", "west", "north", "south", "intermediate", "mian", "maim",
+}
+CHAINAGE = re.compile(r"\bch\s*\.?\s*\d", re.I)
+# "W0131", "I0161", "RIA01", "S12667". A street id is an id, never a name —
+# the whole point of naming a road is to stop showing one of these.
+STREET_ID_LIKE = re.compile(r"^[a-z]{0,3}[-/]?\d{2,6}$", re.I)
+# "Road dead edn". The cells are typed by hand, so the generic words arrive
+# misspelt. Match on the letters that survive, not on the exact string.
+DEAD_END = re.compile(r"^(road\s*)?dead\s*(end|edn|and)$", re.I)
+# "Near Madappa Layout" is not a name. It is a position, and the name is what
+# follows it. Strip the position word and keep the landmark.
+POSITION = re.compile(
+    r"^(near(by)?|opp\.?|opposite|towards?|from|behind|beside|next\s+to|"
+    r"in\s+front\s+of|back\s*side\s+of|infront\s+of|at|"
+    r"dead\s*(end|edn)\s+(of\s+)?)\s*", re.I)
+ROAD_WORD = re.compile(
+    r"\b(road|roads|rd|raod|main|mains|cross|crs|street|marg|circle|"
+    r"avenue|ave|link)\b", re.I)
+ORDINAL = re.compile(r"\b\d+\s*(st|nd|rd|th)\b", re.I)
+
+
+def landmark_candidates(text: str) -> list[str]:
+    """Turn one from/to cell into the road names it may contain.
+
+    A cell often holds the whole stretch — "Shubha Enclave 1st main to Dead
+    end" — so split on "to" and judge each side on its own. Anything left
+    that is a chainage, a generic word, or too short to say aloud is dropped,
+    not kept as a weak candidate.
+    """
+    out = []
+    for part in re.split(r"\s+to\s+", (text or "").strip(), flags=re.I):
+        part = re.sub(r"\s+", " ", part).strip(" ,.-–—")
+        part = POSITION.sub("", part).strip(" ,.-–—")
+        if not part or len(part) < 4:
+            continue
+        if CHAINAGE.search(part) or part.lower() in GENERIC_LANDMARK:
+            continue
+        if DEAD_END.match(part) or STREET_ID_LIKE.match(part):
+            continue
+        if not re.search(r"[a-z]", part, re.I):
+            continue
+        out.append(part)
+    return out
+
+
+def landmark_score(text: str) -> int:
+    """How much this phrase looks like the name of a road, not of a place.
+
+    A road word alone is not enough: "Main road" names nothing. What sets a
+    road apart is a proper name — "Teachers layout", "Pooja Garden" — and
+    after that a number. So the ladder is:
+
+        4  a road word AND a proper name   "Vinayaka layout Main road"
+        3  a road word AND a number only   "1st main road"
+        2  a proper name, no road word     "Likhith Condiments"
+        1  a road word, nothing else       "Cross road left side"
+        0  neither
+
+    A named shop beats a bare "Main road" on purpose. It is not the road's
+    name, but it does tell a citizen where they are standing, and the bare
+    one tells them nothing.
+    """
+    has_road = bool(ROAD_WORD.search(text))
+    named = bool(tokens(text))
+    numbered = bool(ORDINAL.search(text))
+    if has_road and named:
+        return 4
+    if has_road and numbered:
+        return 3
+    if named:
+        return 2
+    if has_road:
+        return 1
+    return 0
+
+
+def rank_landmarks(members) -> list[tuple[str, int, int]]:
+    """Every candidate on this road as (display text, score, votes).
+
+    Case is not meaning: "SUBBANNA GARDEN" and "Subbanna garden" are one
+    landmark written twice, and counting them apart was manufacturing ties.
+    Fold case to count, then show the copy that is not shouting.
+    """
+    votes: Counter = Counter()
+    forms: dict[str, Counter] = defaultdict(Counter)
+    for m in members:
+        for cell in (m["frm"], m["to"]):
+            for cand in landmark_candidates(cell):
+                key = cand.casefold()
+                votes[key] += 1
+                forms[key][cand] += 1
+
+    # "Main road from hosa road" is the tail of "Owners Court Main road from
+    # hosa road". They are one road written short and long, and counting them
+    # apart let the short, less useful form win on votes. Fold the short one
+    # into the long one — but only when there is exactly one longer phrase
+    # containing it. Where two contain it, it is the part they share, which
+    # is usually the locality, and it stands on its own.
+    for short in sorted(votes, key=len):
+        holders = [k for k in votes
+                   if k != short and len(k) > len(short) and short in k]
+        if len(holders) == 1 and votes[short]:
+            # Take the votes, not the spelling: the whole point is to show
+            # the fuller phrase, so the short form must not win the display.
+            votes[holders[0]] += votes[short]
+            votes[short] = 0
+    votes = Counter({k: v for k, v in votes.items() if v})
+
+    ranked = []
+    for key, n in votes.items():
+        # Prefer a mixed-case spelling over an all-caps one, then the most
+        # common spelling, then alphabetical, so a rebuild is reproducible.
+        display = sorted(forms[key].items(),
+                         key=lambda kv: (kv[0].isupper(), -kv[1], kv[0]))[0][0]
+        ranked.append((display, landmark_score(display), n))
+    ranked.sort(key=lambda r: (-r[1], -r[2], r[0].casefold()))
+    return ranked
+
+
+def name_cluster(members, primary_sheets) -> tuple[str, str, str, list[str]]:
     """A road needs a name a person can say. W0316 is not one.
+
+    Returns the name, how it was chosen, how much to trust it, and the names
+    it beat where it did not really beat them.
 
     The sheet's "Street Name" describes the sheet's PRIMARY road, so it may
     only be used for the cluster that is that sheet's primary. Everywhere
-    else the segments' own landmarks are the better evidence.
+    else the segments' own landmarks are the evidence — but a landmark names
+    a POINT, not a road, so it is ranked on how road-like it is before it is
+    counted. Where the top two cannot be separated, that is reported as a tie
+    rather than settled by whichever was read first.
     """
     names = Counter()
     for m in members:
@@ -330,16 +539,15 @@ def name_cluster(members, primary_sheets) -> tuple[str, str]:
         if sn and sn.lower() not in ("null", "none") and not is_id_list(sn):
             names[sn] += 1
     if names:
-        return names.most_common(1)[0][0], "sheet_street_name"
+        return names.most_common(1)[0][0], "sheet_street_name", "high", []
 
-    phrases = Counter()
-    for m in members:
-        for t in (m["frm"], m["to"]):
-            t = (t or "").strip()
-            if len(t) > 6 and tokens(t):
-                phrases[t] += 1
-    if phrases:
-        return phrases.most_common(1)[0][0], "most_common_landmark"
+    ranked = rank_landmarks(members)
+    if ranked:
+        top = ranked[0]
+        tied = [r[0] for r in ranked if (r[1], r[2]) == (top[1], top[2])]
+        if len(tied) > 1:
+            return top[0], "landmark_tied", "low", tied[1:]
+        return top[0], "landmark", "medium", []
 
     lm = Counter()
     for m in members:
@@ -347,8 +555,8 @@ def name_cluster(members, primary_sheets) -> tuple[str, str]:
         if v:
             lm[v] += 1
     if lm:
-        return lm.most_common(1)[0][0], "sheet_landmark"
-    return "Unnamed stretch", "none"
+        return lm.most_common(1)[0][0], "sheet_landmark", "low", []
+    return "Unnamed stretch", "none", "none", []
 
 
 def road_identity(members, primary_sheets) -> dict:
@@ -465,7 +673,8 @@ def primary_clusters(clusters: list[list[dict]]) -> set:
 def build_road(idx: int, members: list[dict], primary_sheets: set,
                used_ids: set) -> dict:
     ident = road_identity(members, primary_sheets)
-    name, name_method = name_cluster(members, primary_sheets)
+    name, name_method, name_conf, name_alts = name_cluster(
+        members, primary_sheets)
 
     # A street id names one road. If two clusters claim the same id, only the
     # first keeps it; the rest are distinct stretches that must not collide.
@@ -499,6 +708,11 @@ def build_road(idx: int, members: list[dict], primary_sheets: set,
         "road_id": road_id,
         "name": name,
         "name_method": name_method,
+        # How much to trust the name, and — where the name was a coin toss
+        # between landmarks that cannot be separated — what it was tossed
+        # against. A guess is never shown as a fact.
+        "name_confidence": name_conf,
+        "name_alternatives": name_alts,
         "identity": ident,
         "ward_no": ward_no,
         "ward_name": ward_name,
@@ -539,7 +753,7 @@ def main() -> None:
     if not TESTSET.exists():
         raise SystemExit(f"no extractions at {TESTSET} — "
                          f"run pilot/extract_testset.py first")
-    sheets = load_sheets()
+    sheets, dupes = load_sheets()
     segs = load_segments(sheets)
     clusters = sorted(cluster(segs),
                       key=lambda c: -len({s["job"] for s in c}))
@@ -563,6 +777,9 @@ def main() -> None:
                    "bearing_max_deg": BEARING_MAX_DEG},
         "counts": {
             "sheets": len(sheets),
+            # Sheets read twice under two file names, and dropped. Not a
+            # data loss: the better read of each pair is kept.
+            "sheets_dropped_as_duplicates": len(dupes),
             # Works that actually landed on a road. The sheet count is higher:
             # a sheet whose segments all failed the coordinate check places no
             # work anywhere, and must not be counted as if it did.
@@ -584,6 +801,11 @@ def main() -> None:
     c = payload["counts"]
     print(f"sheets {c['sheets']}  works {c['works']}  segments {c['segments_used']}"
           f"  (dropped {c['segments_dropped_bad_coords']})")
+    if dupes:
+        print(f"   {len(dupes)} sheets were the same sheet read twice — dropped:")
+        for drop, keep in dupes:
+            print(f"     {drop.get('_src')} (job {drop.get('_job')}) "
+                  f"-> kept {keep.get('_src')}")
     print(f"-> {c['roads']} roads, {c['roads_with_more_than_one_work']} with a history")
     print(f"   {c['works_spanning_more_than_one_road']} works span more than one road")
     if bad_len:
