@@ -306,7 +306,8 @@ function passes(r) {
   if (!query) return true;
   const q = query.toLowerCase();
   return [r.road_id, r.name, r.ward_name, r.zone, 'ward ' + r.ward_no]
-    .concat(r.summary.contractors, r.summary.work_types,
+    .concat(r.summary.contractor_aliases || r.summary.contractors,
+      r.summary.work_types,
       r.works.map(w => w.job_number),
       r.works.flatMap(w => w.segments_here.map(s => s.frm + ' ' + s.to)))
     .join(' ').toLowerCase().includes(q);
@@ -789,7 +790,9 @@ function timeline(r) {
       + '<h3 class="ev-what">' + esc((w.work_types || []).join(', ')
           || w.work_name || 'Work') + '</h3>'
       + '<div class="ev-who">Contractor <b>'
-          + esc(w.contractor || 'not stated on the sheet') + '</b></div>'
+          + esc(w.contractor_display || w.contractor
+                || 'not stated on the sheet') + '</b></div>'
+      + paidTo(w)
       + '<div class="money">'
       + '<div>Sanctioned<b>' + (money(w.sanctioned) || '—') + '</b></div>'
       + (c.contract_value ? '<div>Agreed<b>' + money(c.contract_value) + '</b>'
@@ -875,6 +878,28 @@ function liability(w, live, today) {
     + '</div></div>';
 }
 
+// --- A ledger name is cut at 20 characters by the payments workbook, so a
+// name on that boundary has lost its tail and must not be read as whole.
+function payeeName(p) {
+  return esc(p.display) + (p.truncated
+    ? '<span class="cut" title="The payments workbook cuts this column at 20 '
+      + 'characters, so the rest of this name was never recorded.">…cut off</span>'
+    : '');
+}
+
+// --- The sheet says who was contracted. The ledger says who was paid. Of the
+// 113 jobs that carry both, tidying the spelling brings 25 into agreement.
+// The other 88 name genuinely different parties - 'SSS LEGACY INFRA' is the
+// payee on five jobs whose sheets name five different people. That is not a
+// spelling problem to be tidied away, so the card shows both and says so.
+function paidTo(w) {
+  const p = w.payees || [];
+  if (!p.length || w.payee_matches_contractor) return '';
+  return '<div class="ev-who">Paid to <b>' + p.map(payeeName).join(', ')
+    + '</b><span class="cut"> — a different name from the one on the sheet'
+    + '</span></div>';
+}
+
 // --- evidence, inside the event it belongs to
 function payments(w, c, m) {
   const rows = [
@@ -887,6 +912,10 @@ function payments(w, c, m) {
     m.gross_paid ? ['Paid', money(m.gross_paid) + ' gross, ' + money(m.net_paid)
       + ' net, over ' + m.n_bills + ' bill' + (m.n_bills > 1 ? 's' : '')] : null,
     m.last_bill ? ['Last bill', niceDate(m.last_bill)] : null,
+    (w.payees || []).length ? ['Paid to',
+      w.payees.map(payeeName).join(', ')] : null,
+    w.work_order_note ? ['On the work order field',
+      '<span class="flagtxt">' + esc(w.work_order_note) + '</span>'] : null,
     c.payment_flag ? ['Flag', '<span class="flagtxt">' + esc(c.payment_flag)
       + '</span>'] : null
   ].filter(Boolean);
