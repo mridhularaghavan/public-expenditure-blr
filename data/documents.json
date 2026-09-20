@@ -1,5 +1,5 @@
 {
- "generated": "2026-09-19",
+ "generated": "2026-09-20",
  "note": "Contractor PAN, GST and trade licence documents (slots WO-11/12/13) are deliberately excluded.",
  "slot_legend": {
   "WO-1": {
@@ -42272,6 +42272,27 @@
  "money": {
   "002-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-09-03 00:00:00",
+     "gross": 1302700,
+     "net": 1228988,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1302700,
    "net_paid": 1228988,
    "deductions": 73712,
@@ -42296,6 +42317,34 @@
   },
   "002-24-000014": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-08-28 00:00:00",
+     "gross": 16779300,
+     "net": 16022865,
+     "budget_head": "P0190"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 150000,
+     "net": 135000,
+     "budget_head": "P0190"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P0190",
+     "official_name": "Works sanctioned by Hon Mayor",
+     "plain": "The Mayor chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 16929300,
    "net_paid": 16157865,
    "deductions": 771435,
@@ -42327,6 +42376,35 @@
   },
   "005-24-000004": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-08-28 00:00:00",
+     "gross": 6425100,
+     "net": 5872000,
+     "budget_head": "P0541"
+    },
+    {
+     "type": "Second and Final",
+     "date": null,
+     "gross": 3758300,
+     "net": 3417700,
+     "budget_head": "P0541"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Second and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P0541",
+     "official_name": "Commissioner Discretionary Grants",
+     "plain": "The Commissioner chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 10183400,
    "net_paid": 9289700,
    "deductions": 893700,
@@ -42351,6 +42429,27 @@
   },
   "010-21-000002": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-09-01 00:00:00",
+     "gross": 2725520,
+     "net": 2583000,
+     "budget_head": "P2178"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P2178",
+     "official_name": "Works sanctioned by Dy. Mayor",
+     "plain": "The Deputy Mayor chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 2725520,
    "net_paid": 2583000,
    "deductions": 142520,
@@ -42375,6 +42474,27 @@
   },
   "012-18-000016": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 10810230,
+     "net": 10024748,
+     "budget_head": "P0190"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P0190",
+     "official_name": "Works sanctioned by Hon Mayor",
+     "plain": "The Mayor chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 10810230,
    "net_paid": 10024748,
    "deductions": 785482,
@@ -42397,6 +42517,27 @@
   },
   "012-19-000047": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 18039894,
+     "net": 15634400,
+     "budget_head": "P3111"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3111",
+     "official_name": "State Finance Commission Untied Grant Works",
+     "plain": "State Finance Commission money, not tied to a scheme.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 18039894,
    "net_paid": 15634400,
    "deductions": 2405494,
@@ -42419,6 +42560,27 @@
   },
   "013-23-000011": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 2390295,
+     "net": 2181691,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2390295,
    "net_paid": 2181691,
    "deductions": 208604,
@@ -42441,6 +42603,27 @@
   },
   "014-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-07 00:00:00",
+     "gross": 1945183,
+     "net": 1855394,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1945183,
    "net_paid": 1855394,
    "deductions": 89789,
@@ -42465,6 +42648,27 @@
   },
   "018-17-000032": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-09-01 00:00:00",
+     "gross": 1998081,
+     "net": 1899357,
+     "budget_head": "P1771"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1771",
+     "official_name": "Zone Works - POW Works",
+     "plain": "The zone's general public works budget.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1998081,
    "net_paid": 1899357,
    "deductions": 98724,
@@ -42489,6 +42693,27 @@
   },
   "018-17-000045": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 3605089,
+     "net": 3273964,
+     "budget_head": "P3175"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3175",
+     "official_name": "Special development works in ward No.172, 154, 197, 77, 75, 192, 102, 18, 41 (Rs.400 lakhs each ward)",
+     "plain": "A special grant of Rs 4 crore each to nine named wards.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 3605089,
    "net_paid": 3273964,
    "deductions": 331125,
@@ -42511,6 +42736,27 @@
   },
   "018-20-000011": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-08-28 00:00:00",
+     "gross": 25728664,
+     "net": 22862778,
+     "budget_head": "P3591"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3591",
+     "official_name": "Special Developmental works at ward no. 18,82,94,116,134,189,128,196,181,96 (Each Ward 10 Cr)",
+     "plain": "A special grant of Rs 10 crore each to ten named wards.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 25728664,
    "net_paid": 22862778,
    "deductions": 2865886,
@@ -42535,6 +42781,27 @@
   },
   "018-20-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-08-28 00:00:00",
+     "gross": 25784211,
+     "net": 23012574,
+     "budget_head": "P3591"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3591",
+     "official_name": "Special Developmental works at ward no. 18,82,94,116,134,189,128,196,181,96 (Each Ward 10 Cr)",
+     "plain": "A special grant of Rs 10 crore each to ten named wards.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 25784211,
    "net_paid": 23012574,
    "deductions": 2771637,
@@ -42559,6 +42826,27 @@
   },
   "018-20-000129": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-05-15 00:00:00",
+     "gross": 5233490,
+     "net": 4452752,
+     "budget_head": "P3296"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3296",
+     "official_name": "14th Finance Commission Works - Road and Footpath Maintenance",
+     "plain": "14th Finance Commission money for road and footpath upkeep.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5233490,
    "net_paid": 4452752,
    "deductions": 780738,
@@ -42583,6 +42871,27 @@
   },
   "018-20-000130": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-05-15 00:00:00",
+     "gross": 5080729,
+     "net": 4282606,
+     "budget_head": "P3296"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3296",
+     "official_name": "14th Finance Commission Works - Road and Footpath Maintenance",
+     "plain": "14th Finance Commission money for road and footpath upkeep.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5080729,
    "net_paid": 4282606,
    "deductions": 798123,
@@ -42607,6 +42916,27 @@
   },
   "018-20-000131": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-05-15 00:00:00",
+     "gross": 5227834,
+     "net": 4549442,
+     "budget_head": "P3296"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3296",
+     "official_name": "14th Finance Commission Works - Road and Footpath Maintenance",
+     "plain": "14th Finance Commission money for road and footpath upkeep.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5227834,
    "net_paid": 4549442,
    "deductions": 678392,
@@ -42631,6 +42961,27 @@
   },
   "030-20-000048": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 1181942,
+     "net": 1050915,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1181942,
    "net_paid": 1050915,
    "deductions": 131027,
@@ -42653,6 +43004,27 @@
   },
   "032-23-000002": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-09 00:00:00",
+     "gross": 937341,
+     "net": 863655,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 937341,
    "net_paid": 863655,
    "deductions": 73686,
@@ -42677,6 +43049,27 @@
   },
   "032-23-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 2790020,
+     "net": 2512900,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2790020,
    "net_paid": 2512900,
    "deductions": 277120,
@@ -42699,6 +43092,27 @@
   },
   "032-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-08-21 00:00:00",
+     "gross": 2013452,
+     "net": 1856200,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2013452,
    "net_paid": 1856200,
    "deductions": 157252,
@@ -42723,6 +43137,27 @@
   },
   "033-23-000002": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-08-21 00:00:00",
+     "gross": 1971610,
+     "net": 1819200,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1971610,
    "net_paid": 1819200,
    "deductions": 152410,
@@ -42747,6 +43182,27 @@
   },
   "033-23-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-08-21 00:00:00",
+     "gross": 2686181,
+     "net": 2455400,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2686181,
    "net_paid": 2455400,
    "deductions": 230781,
@@ -42771,6 +43227,27 @@
   },
   "033-23-000010": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 4989322,
+     "net": 4563300,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4989322,
    "net_paid": 4563300,
    "deductions": 426022,
@@ -42793,6 +43270,27 @@
   },
   "033-23-000011": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 4983753,
+     "net": 4540100,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4983753,
    "net_paid": 4540100,
    "deductions": 443653,
@@ -42815,6 +43313,27 @@
   },
   "033-23-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 9752178,
+     "net": 8811611,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9752178,
    "net_paid": 8811611,
    "deductions": 940567,
@@ -42837,6 +43356,27 @@
   },
   "033-23-000014": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 9757061,
+     "net": 8737463,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9757061,
    "net_paid": 8737463,
    "deductions": 1019598,
@@ -42859,6 +43399,27 @@
   },
   "033-23-000015": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 9764738,
+     "net": 8849455,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9764738,
    "net_paid": 8849455,
    "deductions": 915283,
@@ -42881,6 +43442,27 @@
   },
   "039-20-000085": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 10182757,
+     "net": 9085711,
+     "budget_head": "P0190"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P0190",
+     "official_name": "Works sanctioned by Hon Mayor",
+     "plain": "The Mayor chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 10182757,
    "net_paid": 9085711,
    "deductions": 1097046,
@@ -42903,6 +43485,27 @@
   },
   "043-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 4707386,
+     "net": 4370300,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4707386,
    "net_paid": 4370300,
    "deductions": 337086,
@@ -42925,6 +43528,27 @@
   },
   "052-21-000011": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-19 00:00:00",
+     "gross": 2437509,
+     "net": 2165266,
+     "budget_head": "P0190"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P0190",
+     "official_name": "Works sanctioned by Hon Mayor",
+     "plain": "The Mayor chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 2437509,
    "net_paid": 2165266,
    "deductions": 272243,
@@ -42949,6 +43573,27 @@
   },
   "052-22-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Second and Final",
+     "date": "2026-07-27 00:00:00",
+     "gross": 7142681,
+     "net": 6727925,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Second and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 7142681,
    "net_paid": 6727925,
    "deductions": 414756,
@@ -42973,6 +43618,43 @@
   },
   "052-23-000001": {
    "n_bills": 3,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2025-05-14 00:00:00",
+     "gross": 5165412,
+     "net": 4860909,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "First and Final",
+     "date": "2025-08-04 00:00:00",
+     "gross": 410000,
+     "net": 369000,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Fifth and Final",
+     "date": "2026-05-13 00:00:00",
+     "gross": 7725182,
+     "net": 7270030,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "First and Final",
+    "Fifth and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 13300594,
    "net_paid": 12499939,
    "deductions": 800655,
@@ -43006,6 +43688,48 @@
   },
   "052-23-000003": {
    "n_bills": 3,
+   "bills": [
+    {
+     "type": "Second and Final",
+     "date": "2025-07-15 00:00:00",
+     "gross": 40572864,
+     "net": 34914717,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "First and Final",
+     "date": "2025-08-04 00:00:00",
+     "gross": 412000,
+     "net": 370800,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 1564924,
+     "net": 1487336,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Second and Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    },
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 42549788,
    "net_paid": 36772853,
    "deductions": 5776935,
@@ -43045,6 +43769,27 @@
   },
   "054-22-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-08 00:00:00",
+     "gross": 991802,
+     "net": 887572,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 991802,
    "net_paid": 887572,
    "deductions": 104230,
@@ -43069,6 +43814,48 @@
   },
   "054-23-000001": {
    "n_bills": 4,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2025-04-15 00:00:00",
+     "gross": 4950196,
+     "net": 4592216,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Running",
+     "date": "2025-07-18 00:00:00",
+     "gross": 4909887,
+     "net": 4276123,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Running",
+     "date": "2026-06-01 00:00:00",
+     "gross": 3253410,
+     "net": 2997925,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Running",
+     "date": "2026-06-22 00:00:00",
+     "gross": 2446955,
+     "net": 2284427,
+     "budget_head": "P3867"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 15560448,
    "net_paid": 14150691,
    "deductions": 1409757,
@@ -43096,6 +43883,35 @@
   },
   "054-23-000002": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Final",
+     "date": "2024-09-03 00:00:00",
+     "gross": 20390729,
+     "net": 19396528,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "First and Final",
+     "date": "2025-08-05 00:00:00",
+     "gross": 950500,
+     "net": 760400,
+     "budget_head": "P3867"
+    }
+   ],
+   "bill_types": [
+    "Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 21341229,
    "net_paid": 20156928,
    "deductions": 1184301,
@@ -43128,6 +43944,63 @@
   },
   "054-23-000004": {
    "n_bills": 5,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-05 00:00:00",
+     "gross": 13178179,
+     "net": 12664901,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Running",
+     "date": "2024-09-05 00:00:00",
+     "gross": 2485028,
+     "net": 2390725,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Final",
+     "date": "2025-05-21 00:00:00",
+     "gross": 22544606,
+     "net": 20182443,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "First and Final",
+     "date": "2025-08-05 00:00:00",
+     "gross": 710500,
+     "net": 568400,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 2454388,
+     "net": 2200397,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    },
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 41372701,
    "net_paid": 38006866,
    "deductions": 3365835,
@@ -43168,6 +44041,49 @@
   },
   "054-23-000006": {
    "n_bills": 4,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-12 00:00:00",
+     "gross": 17617860,
+     "net": 16450310,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2026-01-16 00:00:00",
+     "gross": 5440690,
+     "net": 4871190,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Sixth and Final",
+     "date": "2026-01-16 00:00:00",
+     "gross": 9931665,
+     "net": 9319878,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 688275,
+     "net": 619447,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Sixth and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 33678490,
    "net_paid": 31260825,
    "deductions": 2417665,
@@ -43200,6 +44116,27 @@
   },
   "056-23-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-12 00:00:00",
+     "gross": 5776198,
+     "net": 5191361,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5776198,
    "net_paid": 5191361,
    "deductions": 584837,
@@ -43224,6 +44161,27 @@
   },
   "064-23-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 5753120,
+     "net": 5282121,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5753120,
    "net_paid": 5282121,
    "deductions": 470999,
@@ -43246,6 +44204,35 @@
   },
   "064-24-000002": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-11-11 00:00:00",
+     "gross": 1569148,
+     "net": 1433537,
+     "budget_head": "P3726"
+    },
+    {
+     "type": "Second and Final",
+     "date": "2025-05-22 00:00:00",
+     "gross": 1430550,
+     "net": 1306913,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Second and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2999698,
    "net_paid": 2740450,
    "deductions": 259248,
@@ -43271,6 +44258,35 @@
   },
   "071-19-000034": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 9420120,
+     "net": 8165859,
+     "budget_head": "P3111"
+    },
+    {
+     "type": "Second and Final",
+     "date": null,
+     "gross": 4736177,
+     "net": 4105771,
+     "budget_head": "P3111"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Second and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3111",
+     "official_name": "State Finance Commission Untied Grant Works",
+     "plain": "State Finance Commission money, not tied to a scheme.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 14156297,
    "net_paid": 12271630,
    "deductions": 1884667,
@@ -43293,6 +44309,27 @@
   },
   "071-19-000036": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 13747796,
+     "net": 11899086,
+     "budget_head": "P3111"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3111",
+     "official_name": "State Finance Commission Untied Grant Works",
+     "plain": "State Finance Commission money, not tied to a scheme.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 13747796,
    "net_paid": 11899086,
    "deductions": 1848710,
@@ -43315,6 +44352,69 @@
   },
   "078-23-000014": {
    "n_bills": 7,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2025-07-09 00:00:00",
+     "gross": 18005908,
+     "net": 17067765,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-14 00:00:00",
+     "gross": 8888923,
+     "net": 8434709,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-16 00:00:00",
+     "gross": 16454378,
+     "net": 14590024,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-16 00:00:00",
+     "gross": 17966722,
+     "net": 15701236,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-16 00:00:00",
+     "gross": 9179055,
+     "net": 8713590,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-22 00:00:00",
+     "gross": 8690962,
+     "net": 8178373,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-22 00:00:00",
+     "gross": 9103159,
+     "net": 8551483,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 88289107,
    "net_paid": 81237180,
    "deductions": 7051927,
@@ -43342,6 +44442,69 @@
   },
   "078-23-000023": {
    "n_bills": 7,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2025-04-22 00:00:00",
+     "gross": 17281173,
+     "net": 16345677,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-04-24 00:00:00",
+     "gross": 17908136,
+     "net": 17082136,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-07-11 00:00:00",
+     "gross": 9062957,
+     "net": 8595877,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-07-11 00:00:00",
+     "gross": 18054936,
+     "net": 17146292,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-07-14 00:00:00",
+     "gross": 9071631,
+     "net": 8703449,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2026-04-28 00:00:00",
+     "gross": 1460747,
+     "net": 1409119,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 1496915,
+     "net": 1406204,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 74336495,
    "net_paid": 70688754,
    "deductions": 3647741,
@@ -43370,6 +44533,40 @@
   },
   "083-23-000002": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-19 00:00:00",
+     "gross": 1992533,
+     "net": 1907540,
+     "budget_head": "P3726"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 689000,
+     "net": 620100,
+     "budget_head": "P3867"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    },
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2681533,
    "net_paid": 2527640,
    "deductions": 153893,
@@ -43401,6 +44598,62 @@
   },
   "083-23-000003": {
    "n_bills": 5,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-03-11 00:00:00",
+     "gross": 2042969,
+     "net": 1877254,
+     "budget_head": "P3726"
+    },
+    {
+     "type": "Running",
+     "date": "2024-09-17 00:00:00",
+     "gross": 57002933,
+     "net": 50246404,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-04-22 00:00:00",
+     "gross": 16795300,
+     "net": 15887300,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-12-09 00:00:00",
+     "gross": 19973179,
+     "net": 16883179,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 631465,
+     "net": 568318,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "First and Final",
+    "Running"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    },
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 96445846,
    "net_paid": 85462455,
    "deductions": 10983391,
@@ -43442,6 +44695,27 @@
   },
   "083-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-03-11 00:00:00",
+     "gross": 3975841,
+     "net": 3791279,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 3975841,
    "net_paid": 3791279,
    "deductions": 184562,
@@ -43466,6 +44740,27 @@
   },
   "083-23-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-08 00:00:00",
+     "gross": 4270736,
+     "net": 4071078,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4270736,
    "net_paid": 4071078,
    "deductions": 199658,
@@ -43490,6 +44785,27 @@
   },
   "083-23-000008": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-03-11 00:00:00",
+     "gross": 2974073,
+     "net": 2812475,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2974073,
    "net_paid": 2812475,
    "deductions": 161598,
@@ -43514,6 +44830,35 @@
   },
   "083-23-000011": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-06-30 00:00:00",
+     "gross": 36412015,
+     "net": 34356170,
+     "budget_head": "P2415"
+    },
+    {
+     "type": "Second and Final",
+     "date": "2026-07-24 00:00:00",
+     "gross": 14695130,
+     "net": 13701307,
+     "budget_head": "P2415"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Second and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P2415",
+     "official_name": "Reserve fund for TandF Committee",
+     "plain": "The Taxation and Finance Committee's reserve fund.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 51107145,
    "net_paid": 48057477,
    "deductions": 3049668,
@@ -43539,6 +44884,27 @@
   },
   "086-24-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-12-16 00:00:00",
+     "gross": 1268738,
+     "net": 1144632,
+     "budget_head": "P1878"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1878",
+     "official_name": "18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards)",
+     "plain": "An earmarked welfare fund, 18 per cent of the ward's works.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1268738,
    "net_paid": 1144632,
    "deductions": 124106,
@@ -43563,6 +44929,27 @@
   },
   "087-20-000015": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-19 00:00:00",
+     "gross": 2588697,
+     "net": 2262995,
+     "budget_head": "P1771"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1771",
+     "official_name": "Zone Works - POW Works",
+     "plain": "The zone's general public works budget.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2588697,
    "net_paid": 2262995,
    "deductions": 325702,
@@ -43587,6 +44974,27 @@
   },
   "087-20-000040": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-20 00:00:00",
+     "gross": 4790576,
+     "net": 4396697,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4790576,
    "net_paid": 4396697,
    "deductions": 393879,
@@ -43611,6 +45019,27 @@
   },
   "087-20-000041": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-20 00:00:00",
+     "gross": 4861100,
+     "net": 4536533,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4861100,
    "net_paid": 4536533,
    "deductions": 324567,
@@ -43635,6 +45064,34 @@
   },
   "087-23-000002": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-19 00:00:00",
+     "gross": 3983021,
+     "net": 3817409,
+     "budget_head": "P3726"
+    },
+    {
+     "type": "First and Final",
+     "date": "2026-06-19 00:00:00",
+     "gross": 1038060,
+     "net": 977055,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5021081,
    "net_paid": 4794464,
    "deductions": 226617,
@@ -43666,6 +45123,27 @@
   },
   "091-23-000002": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-01-13 00:00:00",
+     "gross": 2544128,
+     "net": 2426269,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2544128,
    "net_paid": 2426269,
    "deductions": 117859,
@@ -43690,6 +45168,27 @@
   },
   "091-23-000007": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-19 00:00:00",
+     "gross": 2614352,
+     "net": 2459425,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2614352,
    "net_paid": 2459425,
    "deductions": 154927,
@@ -43714,6 +45213,27 @@
   },
   "091-23-000011": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-01-13 00:00:00",
+     "gross": 2576093,
+     "net": 2445596,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2576093,
    "net_paid": 2445596,
    "deductions": 130497,
@@ -43738,6 +45258,27 @@
   },
   "091-23-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-18 00:00:00",
+     "gross": 1036037,
+     "net": 948793,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1036037,
    "net_paid": 948793,
    "deductions": 87244,
@@ -43762,6 +45303,27 @@
   },
   "103-22-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 9426953,
+     "net": 8602491,
+     "budget_head": "P2178"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P2178",
+     "official_name": "Works sanctioned by Dy. Mayor",
+     "plain": "The Deputy Mayor chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9426953,
    "net_paid": 8602491,
    "deductions": 824462,
@@ -43784,6 +45346,27 @@
   },
   "107-23-000007": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-09 00:00:00",
+     "gross": 1998124,
+     "net": 1795334,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1998124,
    "net_paid": 1795334,
    "deductions": 202790,
@@ -43808,6 +45391,27 @@
   },
   "125-20-000063": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-02-11 00:00:00",
+     "gross": 5607962,
+     "net": 4741157,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5607962,
    "net_paid": 4741157,
    "deductions": 866805,
@@ -43832,6 +45436,35 @@
   },
   "126-23-000001": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Third and Final",
+     "date": "2025-07-21 00:00:00",
+     "gross": 25559471,
+     "net": 21960882,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "First and Final",
+     "date": "2026-06-12 00:00:00",
+     "gross": 1050000,
+     "net": 945000,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Third and Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 26609471,
    "net_paid": 22905882,
    "deductions": 3703589,
@@ -43864,6 +45497,34 @@
   },
   "128-20-000078": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-22 00:00:00",
+     "gross": 29764118,
+     "net": 24861692,
+     "budget_head": "P3588"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 240000,
+     "net": 216000,
+     "budget_head": "P3588"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3588",
+     "official_name": "Developmental works at Dasarahalli, Hebbala, RR Nagar, K.R.Pura, Jayanagar, BTM, Chamarajpet, Govindarajanagar Assembly constituencies Rs.20.00 Cr each constituencies",
+     "plain": "A special grant of Rs 20 crore to each of eight assembly constituencies.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 30004118,
    "net_paid": 25077692,
    "deductions": 4926426,
@@ -43895,6 +45556,27 @@
   },
   "128-23-000007": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 5488275,
+     "net": 5194291,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5488275,
    "net_paid": 5194291,
    "deductions": 293984,
@@ -43917,6 +45599,27 @@
   },
   "131-20-000006": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-22 00:00:00",
+     "gross": 5666089,
+     "net": 4729594,
+     "budget_head": "P1771"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1771",
+     "official_name": "Zone Works - POW Works",
+     "plain": "The zone's general public works budget.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5666089,
    "net_paid": 4729594,
    "deductions": 936495,
@@ -43941,6 +45644,27 @@
   },
   "131-20-000007": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-05-22 00:00:00",
+     "gross": 5744414,
+     "net": 4760226,
+     "budget_head": "P1771"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1771",
+     "official_name": "Zone Works - POW Works",
+     "plain": "The zone's general public works budget.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5744414,
    "net_paid": 4760226,
    "deductions": 984188,
@@ -43965,6 +45689,27 @@
   },
   "131-21-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-02-11 00:00:00",
+     "gross": 5584365,
+     "net": 4710211,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5584365,
    "net_paid": 4710211,
    "deductions": 874154,
@@ -43989,6 +45734,27 @@
   },
   "131-21-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-02-11 00:00:00",
+     "gross": 5737904,
+     "net": 4791439,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5737904,
    "net_paid": 4791439,
    "deductions": 946465,
@@ -44013,6 +45779,35 @@
   },
   "131-23-000002": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Second and Final",
+     "date": "2025-07-24 00:00:00",
+     "gross": 32857685,
+     "net": 22284926,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 900000,
+     "net": 810000,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Second and Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 33757685,
    "net_paid": 23094926,
    "deductions": 10662759,
@@ -44044,6 +45839,35 @@
   },
   "139-24-000001": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-12-10 00:00:00",
+     "gross": 2918205,
+     "net": 2571397,
+     "budget_head": "P3726"
+    },
+    {
+     "type": "Second and Final",
+     "date": "2025-08-30 00:00:00",
+     "gross": 2237517,
+     "net": 2149158,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Second and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5155722,
    "net_paid": 4720555,
    "deductions": 435167,
@@ -44069,6 +45893,35 @@
   },
   "142-20-000016": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Second and Final",
+     "date": "2025-05-07 00:00:00",
+     "gross": 53839604,
+     "net": 51400304,
+     "budget_head": "P3744"
+    },
+    {
+     "type": "First and Final",
+     "date": "2026-05-26 00:00:00",
+     "gross": 995000,
+     "net": 895500,
+     "budget_head": "P3744"
+    }
+   ],
+   "bill_types": [
+    "Second and Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3744",
+     "official_name": "CM Nava Nagarothana- Road Development",
+     "plain": "CM's Nava Nagarothana road development scheme.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 54834604,
    "net_paid": 52295804,
    "deductions": 2538800,
@@ -44101,6 +45954,27 @@
   },
   "149-21-000002": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-12 00:00:00",
+     "gross": 9794185,
+     "net": 8690185,
+     "budget_head": "P1878"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1878",
+     "official_name": "18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards)",
+     "plain": "An earmarked welfare fund, 18 per cent of the ward's works.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9794185,
    "net_paid": 8690185,
    "deductions": 1104000,
@@ -44125,6 +45999,27 @@
   },
   "149-21-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-12 00:00:00",
+     "gross": 9866026,
+     "net": 8693026,
+     "budget_head": "P1878"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1878",
+     "official_name": "18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards)",
+     "plain": "An earmarked welfare fund, 18 per cent of the ward's works.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9866026,
    "net_paid": 8693026,
    "deductions": 1173000,
@@ -44149,6 +46044,27 @@
   },
   "149-22-000010": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-07-01 00:00:00",
+     "gross": 2096863,
+     "net": 1832561,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2096863,
    "net_paid": 1832561,
    "deductions": 264302,
@@ -44173,6 +46089,27 @@
   },
   "149-22-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2025-06-05 00:00:00",
+     "gross": 4243721,
+     "net": 4007592,
+     "budget_head": "P2337"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P2337",
+     "official_name": "Developmental Programmes to Economically Backward Classes",
+     "plain": "A programme for economically backward classes.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4243721,
    "net_paid": 4007592,
    "deductions": 236129,
@@ -44197,6 +46134,49 @@
   },
   "149-23-000001": {
    "n_bills": 3,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2025-08-05 00:00:00",
+     "gross": 732150,
+     "net": 585720,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Third and Final",
+     "date": "2026-01-16 00:00:00",
+     "gross": 23228408,
+     "net": 14452146,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 3630833,
+     "net": 3342082,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Third and Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    },
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 27591391,
    "net_paid": 18379948,
    "deductions": 9211443,
@@ -44236,6 +46216,42 @@
   },
   "149-23-000004": {
    "n_bills": 3,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2025-05-05 00:00:00",
+     "gross": 14907553,
+     "net": 13164553,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Running",
+     "date": "2025-08-05 00:00:00",
+     "gross": 729000,
+     "net": 583200,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Fifth and Final",
+     "date": "2026-01-16 00:00:00",
+     "gross": 35549068,
+     "net": 31665822,
+     "budget_head": "P3867"
+    }
+   ],
+   "bill_types": [
+    "Running",
+    "Fifth and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 51185621,
    "net_paid": 45413575,
    "deductions": 5772046,
@@ -44269,6 +46285,49 @@
   },
   "149-23-000005": {
    "n_bills": 3,
+   "bills": [
+    {
+     "type": "Third and Final",
+     "date": "2025-05-14 00:00:00",
+     "gross": 10585258,
+     "net": 9913358,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "First and Final",
+     "date": "2025-08-05 00:00:00",
+     "gross": 808500,
+     "net": 646800,
+     "budget_head": "P3867"
+    },
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 12130742,
+     "net": 11148884,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Third and Final",
+    "First and Final",
+    "Running"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3867",
+     "official_name": "SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works",
+     "plain": "Repairing roads that BWSSB dug up to lay water pipes.",
+     "discretionary": false
+    },
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 23524500,
    "net_paid": 21709042,
    "deductions": 1815458,
@@ -44308,6 +46367,27 @@
   },
   "150-20-000013": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Final",
+     "date": "2026-06-09 00:00:00",
+     "gross": 1491323,
+     "net": 1312883,
+     "budget_head": "P1771"
+    }
+   ],
+   "bill_types": [
+    "Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1771",
+     "official_name": "Zone Works - POW Works",
+     "plain": "The zone's general public works budget.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1491323,
    "net_paid": 1312883,
    "deductions": 178440,
@@ -44332,6 +46412,27 @@
   },
   "150-21-000007": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-12 00:00:00",
+     "gross": 9860677,
+     "net": 8833677,
+     "budget_head": "P1878"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1878",
+     "official_name": "18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards)",
+     "plain": "An earmarked welfare fund, 18 per cent of the ward's works.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9860677,
    "net_paid": 8833677,
    "deductions": 1027000,
@@ -44356,6 +46457,27 @@
   },
   "150-21-000008": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-12 00:00:00",
+     "gross": 9829733,
+     "net": 8771733,
+     "budget_head": "P1878"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1878",
+     "official_name": "18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards)",
+     "plain": "An earmarked welfare fund, 18 per cent of the ward's works.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9829733,
    "net_paid": 8771733,
    "deductions": 1058000,
@@ -44380,6 +46502,27 @@
   },
   "150-21-000009": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-09-12 00:00:00",
+     "gross": 9809112,
+     "net": 8750112,
+     "budget_head": "P1878"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P1878",
+     "official_name": "18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards)",
+     "plain": "An earmarked welfare fund, 18 per cent of the ward's works.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9809112,
    "net_paid": 8750112,
    "deductions": 1059000,
@@ -44404,6 +46547,27 @@
   },
   "150-21-000015": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-01-16 00:00:00",
+     "gross": 9770522,
+     "net": 8513522,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9770522,
    "net_paid": 8513522,
    "deductions": 1257000,
@@ -44428,6 +46592,27 @@
   },
   "150-21-000016": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-01-16 00:00:00",
+     "gross": 9717635,
+     "net": 8424635,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9717635,
    "net_paid": 8424635,
    "deductions": 1293000,
@@ -44452,6 +46637,27 @@
   },
   "150-21-000017": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-02-09 00:00:00",
+     "gross": 9778607,
+     "net": 8639607,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9778607,
    "net_paid": 8639607,
    "deductions": 1139000,
@@ -44476,6 +46682,27 @@
   },
   "150-21-000018": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-01-16 00:00:00",
+     "gross": 8821202,
+     "net": 7795202,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 8821202,
    "net_paid": 7795202,
    "deductions": 1026000,
@@ -44500,6 +46727,27 @@
   },
   "150-21-000019": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-02-09 00:00:00",
+     "gross": 9299372,
+     "net": 8216372,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9299372,
    "net_paid": 8216372,
    "deductions": 1083000,
@@ -44524,6 +46772,27 @@
   },
   "150-21-000020": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-02-09 00:00:00",
+     "gross": 9778568,
+     "net": 8641568,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9778568,
    "net_paid": 8641568,
    "deductions": 1137000,
@@ -44548,6 +46817,27 @@
   },
   "150-21-000021": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-06-15 00:00:00",
+     "gross": 9696234,
+     "net": 8569234,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9696234,
    "net_paid": 8569234,
    "deductions": 1127000,
@@ -44572,6 +46862,27 @@
   },
   "150-21-000022": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2026-06-15 00:00:00",
+     "gross": 9933745,
+     "net": 8779745,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9933745,
    "net_paid": 8779745,
    "deductions": 1154000,
@@ -44596,6 +46907,27 @@
   },
   "150-21-000023": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Final",
+     "date": "2026-06-15 00:00:00",
+     "gross": 9846128,
+     "net": 8966128,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 9846128,
    "net_paid": 8966128,
    "deductions": 880000,
@@ -44620,6 +46952,62 @@
   },
   "150-23-000009": {
    "n_bills": 6,
+   "bills": [
+    {
+     "type": "Running",
+     "date": "2024-03-26 00:00:00",
+     "gross": 24320825,
+     "net": 22672879,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2024-03-26 00:00:00",
+     "gross": 20180358,
+     "net": 18832547,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2024-03-26 00:00:00",
+     "gross": 69803432,
+     "net": 65187184,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": "2025-04-24 00:00:00",
+     "gross": 29310766,
+     "net": 27722301,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 739575,
+     "net": 665617,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 27507920,
+     "net": 25880860,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 171862876,
    "net_paid": 160961388,
    "deductions": 10901488,
@@ -44652,6 +47040,27 @@
   },
   "151-23-000002": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 2635698,
+     "net": 2421784,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2635698,
    "net_paid": 2421784,
    "deductions": 213914,
@@ -44674,6 +47083,34 @@
   },
   "152-23-000001": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-02-20 00:00:00",
+     "gross": 2989349,
+     "net": 2500000,
+     "budget_head": "P3726"
+    },
+    {
+     "type": "First and Final",
+     "date": "2026-07-08 00:00:00",
+     "gross": 1708838,
+     "net": 1464631,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4698187,
    "net_paid": 3964631,
    "deductions": 733556,
@@ -44706,6 +47143,27 @@
   },
   "152-23-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 19413200,
+     "net": 18319324,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 19413200,
    "net_paid": 18319324,
    "deductions": 1093876,
@@ -44728,6 +47186,27 @@
   },
   "153-23-000001": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-11-25 00:00:00",
+     "gross": 3831766,
+     "net": 2206852,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 3831766,
    "net_paid": 2206852,
    "deductions": 1624914,
@@ -44752,6 +47231,27 @@
   },
   "153-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 9267196,
+     "net": 8810860,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9267196,
    "net_paid": 8810860,
    "deductions": 456336,
@@ -44774,6 +47274,27 @@
   },
   "155-23-000001": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 3494089,
+     "net": 3222357,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 3494089,
    "net_paid": 3222357,
    "deductions": 271732,
@@ -44796,6 +47317,27 @@
   },
   "155-23-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-12 00:00:00",
+     "gross": 9704841,
+     "net": 8900442,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 9704841,
    "net_paid": 8900442,
    "deductions": 804399,
@@ -44820,6 +47362,27 @@
   },
   "155-23-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 2781595,
+     "net": 2558961,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2781595,
    "net_paid": 2558961,
    "deductions": 222634,
@@ -44842,6 +47405,27 @@
   },
   "158-19-000023": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2024-07-26 00:00:00",
+     "gross": 5646900,
+     "net": 4913128,
+     "budget_head": "P3111"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3111",
+     "official_name": "State Finance Commission Untied Grant Works",
+     "plain": "State Finance Commission money, not tied to a scheme.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 5646900,
    "net_paid": 4913128,
    "deductions": 733772,
@@ -44866,6 +47450,27 @@
   },
   "159-23-000005": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 1996100,
+     "net": 1754399,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1996100,
    "net_paid": 1754399,
    "deductions": 241701,
@@ -44888,6 +47493,27 @@
   },
   "160-23-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Second and Final",
+     "date": "2024-08-22 00:00:00",
+     "gross": 7691186,
+     "net": 7282530,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Second and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 7691186,
    "net_paid": 7282530,
    "deductions": 408656,
@@ -44912,6 +47538,27 @@
   },
   "183-23-000001": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "Running",
+     "date": null,
+     "gross": 2599740,
+     "net": 2325410,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "Running"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2599740,
    "net_paid": 2325410,
    "deductions": 274330,
@@ -44934,6 +47581,27 @@
   },
   "184-22-000008": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-29 00:00:00",
+     "gross": 746000,
+     "net": 648548,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 746000,
    "net_paid": 648548,
    "deductions": 97452,
@@ -44958,6 +47626,27 @@
   },
   "185-22-000003": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-30 00:00:00",
+     "gross": 2392750,
+     "net": 2127497,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 2392750,
    "net_paid": 2127497,
    "deductions": 265253,
@@ -44982,6 +47671,35 @@
   },
   "194-23-000001": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "Second and Final",
+     "date": "2025-07-11 00:00:00",
+     "gross": 83387614,
+     "net": 78325540,
+     "budget_head": "P3877"
+    },
+    {
+     "type": "First and Final",
+     "date": "2025-08-01 00:00:00",
+     "gross": 1584000,
+     "net": 1425600,
+     "budget_head": "P3877"
+    }
+   ],
+   "bill_types": [
+    "Second and Final",
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3877",
+     "official_name": "Amruth Nagarothana",
+     "plain": "Amruth Nagarothana, a state scheme for city development.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 84971614,
    "net_paid": 79751140,
    "deductions": 5220474,
@@ -45014,6 +47732,34 @@
   },
   "204-24-000002": {
    "n_bills": 2,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-07-30 00:00:00",
+     "gross": 48781800,
+     "net": 46063790,
+     "budget_head": "P3075"
+    },
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 475000,
+     "net": 427500,
+     "budget_head": "P3075"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": true,
+   "budget_heads": [
+    {
+     "code": "P3075",
+     "official_name": "Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants)",
+     "plain": "The minister in charge of Bengaluru chose this work.",
+     "discretionary": true
+    }
+   ],
    "gross_paid": 49256800,
    "net_paid": 46491290,
    "deductions": 2765510,
@@ -45045,6 +47791,27 @@
   },
   "214-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": null,
+     "gross": 4328712,
+     "net": 3923577,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4328712,
    "net_paid": 3923577,
    "deductions": 405135,
@@ -45067,6 +47834,27 @@
   },
   "217-23-000006": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-29 00:00:00",
+     "gross": 4046280,
+     "net": 3590294,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 4046280,
    "net_paid": 3590294,
    "deductions": 455986,
@@ -45091,6 +47879,27 @@
   },
   "219-23-000006": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-30 00:00:00",
+     "gross": 3966800,
+     "net": 3538774,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 3966800,
    "net_paid": 3538774,
    "deductions": 428026,
@@ -45115,6 +47924,27 @@
   },
   "225-23-000004": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-04-06 00:00:00",
+     "gross": 1599600,
+     "net": 1489381,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1599600,
    "net_paid": 1489381,
    "deductions": 110219,
@@ -45139,6 +47969,27 @@
   },
   "228-23-000001": {
    "n_bills": 1,
+   "bills": [
+    {
+     "type": "First and Final",
+     "date": "2026-06-10 00:00:00",
+     "gross": 1177500,
+     "net": 1063647,
+     "budget_head": "P3726"
+    }
+   ],
+   "bill_types": [
+    "First and Final"
+   ],
+   "paid_in_instalments": false,
+   "budget_heads": [
+    {
+     "code": "P3726",
+     "official_name": "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+     "plain": "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one.",
+     "discretionary": false
+    }
+   ],
    "gross_paid": 1177500,
    "net_paid": 1063647,
    "deductions": 113853,

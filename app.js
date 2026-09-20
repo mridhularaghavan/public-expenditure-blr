@@ -909,6 +909,47 @@ function paidTo(w) {
     + '</span></div>';
 }
 
+// --- Which pot the money came out of. Populated on every bill in the set,
+// 17 distinct heads. Four of them are a named officeholder's discretionary
+// grant, which answers 'who chose this road' in one line, so that is said
+// plainly rather than left inside a budget code.
+function budgetHead(m) {
+  const hs = m.budget_heads || [];
+  if (!hs.length) return '';
+  return hs.map(h => '<div class="src">'
+    + (h.plain ? '<b class="lede">' + esc(h.plain) + '</b>' : '')
+    + (h.discretionary && !/chose this work/.test(h.plain || '')
+        ? '<span class="flagtxt">A named officeholder chose this work.</span>'
+        : '')
+    + '<span class="cut">' + esc([h.code, h.official_name]
+        .filter(Boolean).join(' — ')) + '</span></div>').join('');
+}
+
+// --- 'First and Final' is the common case, not the rule. 57 of 171 bills
+// are Running bills and 28 jobs are paid more than once, one of them seven
+// times. A single total hides that, so the instalments are listed.
+function instalments(m) {
+  const bills = m.bills || [];
+  const open = bills.length && bills[bills.length - 1].type === 'Running';
+  const note = open
+    ? '<div class="warnnote">A running bill is an interim payment, so no '
+      + 'final bill has been recorded for this work. That is what these '
+      + 'records show; it is not proof the work was left unfinished.</div>'
+    : '';
+  if (bills.length < 2) {
+    const t = (m.bill_types || [])[0];
+    return t ? '<div class="src">Paid once, as a <b>' + esc(t)
+      + '</b> bill.</div>' + note : '';
+  }
+  return '<div class="src">Paid in <b>' + bills.length + ' instalments</b>, '
+    + 'not in one go.</div>' + note
+    + '<table class="kv">' + bills.map(b =>
+        '<tr><td>' + (b.date ? niceDate(b.date) : '—') + '</td><td>'
+        + esc(b.type || 'not stated')
+        + (b.gross ? ' · ' + money(b.gross) : '') + '</td></tr>').join('')
+    + '</table>';
+}
+
 // --- evidence, inside the event it belongs to
 function payments(w, c, m) {
   const rows = [
@@ -920,6 +961,8 @@ function payments(w, c, m) {
     c.agreement_date ? ['Agreement dated', niceDate(c.agreement_date)] : null,
     m.gross_paid ? ['Paid', money(m.gross_paid) + ' gross, ' + money(m.net_paid)
       + ' net, over ' + m.n_bills + ' bill' + (m.n_bills > 1 ? 's' : '')] : null,
+    (m.bill_types || []).length ? ['Bill type',
+      m.bill_types.map(esc).join(', then ')] : null,
     m.last_bill ? ['Last bill', niceDate(m.last_bill)] : null,
     (w.payees || []).length ? ['Paid to',
       w.payees.map(payeeName).join(', ')] : null,
@@ -931,6 +974,10 @@ function payments(w, c, m) {
   return disclose('Payments', money(m.net_paid) || money(w.sanctioned) || '',
     '<table class="kv">' + rows.map(x =>
       '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>'
+    + ((m.budget_heads || []).length
+        ? '<div class="label">Where the money came from</div>'
+          + budgetHead(m) : '')
+    + instalments(m)
     + '<div class="warnnote">These figures are for the whole work. A work can '
     + 'cover several roads, so this is not this road’s spend alone.'
     + (c.contract_value ? ' The agreed figure was read from a scanned agreement '
