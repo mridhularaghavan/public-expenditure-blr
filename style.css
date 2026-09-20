@@ -321,3 +321,8 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   .rhead h2{font-size:27px}
   .panel-scroll{-webkit-overflow-scrolling:touch}
 }
+
+/* Where the money came from, and whether it arrived in one piece. */
+.src { margin: .5rem 0; line-height: 1.45; }
+.src b.lede { display: block; }
+.src .cut { display: block; margin-top: .15rem; }

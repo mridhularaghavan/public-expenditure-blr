@@ -322,7 +322,12 @@ def apply(roads_path=ROADS, docs_path=DOCS, write=False):
             wo = work_order_no(w.get("work_order_no"))
             if wo != w.get("work_order_no"):
                 stats["work_order_no"] += 1
-            if w.get("work_order_no") is not None:
+            # Written once, on the first pass. A rebuild re-reads a value
+            # that is already clean, so overwriting here would quietly
+            # replace the original with the normalised one and lose the
+            # provenance this file exists to keep.
+            if w.get("work_order_no") is not None \
+                    and "work_order_no_raw" not in w:
                 w["work_order_no_raw"] = w["work_order_no"]
             w["work_order_no"] = wo
             note = work_order_looks_wrong(wo)
