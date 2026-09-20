@@ -514,8 +514,7 @@ function nothingWords() {
       .filter(Boolean).sort().pop();
     return '<p><b>No road here still has a contractor answerable for '
       + 'defects.</b>' + (last ? ' The last defect liability period ended on '
-        + niceDate(last) + '. Every repair since then has been paid for again.'
-        : '') + '</p>';
+        + niceDate(last) + '.' : '') + '</p>';
   }
   if (onlyRepeat) return '<p><b>No road in this view has been worked on more '
     + 'than once.</b></p>';
@@ -882,8 +881,8 @@ function liability(w, live, today) {
       ? 'Defects on this stretch must be put right at the contractor’s cost '
         + 'until <b>' + niceDate(w.dlp_to) + '</b>, another ' + months
         + (months === 1 ? ' month' : ' months') + '.'
-      : 'The contractor stopped being answerable on <b>' + niceDate(w.dlp_to)
-        + '</b>. Repairs after that date are paid for again by the city.')
+      : 'The defect liability period ended on <b>' + niceDate(w.dlp_to)
+        + '</b>. Upkeep of this stretch has been the city’s since then.')
     + '</div></div>';
 }
 
@@ -975,7 +974,7 @@ function payments(w, c, m) {
     '<table class="kv">' + rows.map(x =>
       '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>'
     + ((m.budget_heads || []).length
-        ? '<div class="label">Where the money came from</div>'
+        ? '<div class="label">Budget head</div>'
           + budgetHead(m) : '')
     + instalments(m)
     + '<div class="warnnote">These figures are for the whole work. A work can '
