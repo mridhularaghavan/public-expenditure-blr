@@ -736,6 +736,15 @@ function betweenWords(r) {
       + '.' : '';
 }
 
+// A name the record could not settle must not be printed as if it were
+// settled. Say what else the same stretch is called, on the card.
+function nameDoubt(r) {
+  const alts = r.name_alternatives || [];
+  if (!alts.length) return '';
+  return '<br>Also recorded here as ' + alts.slice(0, 3).map(esc).join(', ')
+    + '. Nothing in the sheet says which is the road.';
+}
+
 function roadView(r) {
   const s = r.summary, L2 = lead(r);
   const years = s.first_work_date
@@ -745,7 +754,7 @@ function roadView(r) {
   return '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
     + '<div class="where">Ward ' + esc(r.ward_no || '?') + ' · '
     + esc(r.ward_name || '') + ' · ' + esc(r.zone || '') + ' zone'
-    + betweenWords(r) + '</div>'
+    + betweenWords(r) + nameDoubt(r) + '</div>'
     + '<p class="lead">' + esc(L2.one) + '</p>'
     + (L2.more.length ? '<div class="lead-more">' + L2.more.join(' ') + '</div>' : '')
     + '</div>'
@@ -906,16 +915,23 @@ function identity(r) {
   }[r.identity.method] || r.identity.method;
   const names = {
     sheet_street_name: 'the Street Name printed on the sheet',
+    landmark: 'the most road-like landmark recorded along it',
+    landmark_tied: 'a landmark that nothing separates from the others',
     most_common_landmark: 'the landmark named most often along it',
     sheet_landmark: 'the significant landmark on the sheet',
     none: 'no name available'
   }[r.name_method] || r.name_method;
+  const alts = r.name_alternatives || [];
   return disclose('How this road was matched', r.identity.confidence,
     '<table class="kv">'
     + '<tr><td>Road id</td><td>' + esc(r.road_id) + '</td></tr>'
     + '<tr><td>Method</td><td>' + esc(r.identity.method) + '</td></tr>'
     + '<tr><td>Confidence</td><td>' + esc(r.identity.confidence) + '</td></tr>'
-    + '<tr><td>Named from</td><td>' + esc(names) + '</td></tr>'
+    + '<tr><td>Named from</td><td>' + esc(names)
+    + (r.name_confidence ? ' (' + esc(r.name_confidence) + ' confidence)' : '')
+    + '</td></tr>'
+    + (alts.length ? '<tr><td>Could equally be</td><td>'
+        + alts.map(esc).join(', ') + '</td></tr>' : '')
     + (r.identity.note ? '<tr><td>Note</td><td>' + esc(r.identity.note)
         + '</td></tr>' : '')
     + '</table><div class="note">' + esc(words) + ' A model was never asked how '

@@ -1,5 +1,5 @@
 {
- "generated": "2026-09-19",
+ "generated": "2026-09-20",
  "scope": "51 wards across 8 zones",
  "params": {
   "perp_max_m": 25.0,
@@ -7,10 +7,11 @@
   "bearing_max_deg": 30.0
  },
  "counts": {
-  "sheets": 147,
+  "sheets": 143,
+  "sheets_dropped_as_duplicates": 4,
   "works": 122,
   "works_with_a_sheet": 134,
-  "segments_used": 743,
+  "segments_used": 731,
   "segments_dropped_bad_coords": 312,
   "segments_failing_length_check": 14,
   "roads": 547,
@@ -20,8 +21,12 @@
  "roads": [
   {
    "road_id": "W0574",
-   "name": "Shubha Enclave 2 gate road 1st avenue road",
-   "name_method": "most_common_landmark",
+   "name": "Shubha Enclave 1st main",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Shubha Enclave 2 gate road 1st avenue road"
+   ],
    "identity": {
     "road_key": "W0574",
     "method": "bbmp_street_id",
@@ -165,6 +170,8 @@
    "road_id": "W0116",
    "name": "2nd Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0116",
     "method": "bbmp_street_id",
@@ -338,6 +345,8 @@
    "road_id": "W0066",
    "name": "11th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0066",
     "method": "bbmp_street_id",
@@ -481,7 +490,9 @@
   {
    "road_id": "W1329",
    "name": "Owners Court Main road from hosa road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1329",
     "method": "conflicting_street_ids",
@@ -611,7 +622,9 @@
   {
    "road_id": "GEO-0004",
    "name": "kalkere main near anjeneya temple opp",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -756,6 +769,8 @@
    "road_id": "W0221",
    "name": "NA, Chowdeshwari Temple Rd, Ambedkar Nagar Slum",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0221",
     "method": "bbmp_street_id",
@@ -957,6 +972,8 @@
    "road_id": "W0135",
    "name": "Kengeri Upanagara and Surrounding area",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0135",
     "method": "bbmp_street_id",
@@ -1130,6 +1147,8 @@
    "road_id": "GEO-0007",
    "name": "NEW BEL Road",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -1271,6 +1290,8 @@
    "road_id": "W0254",
    "name": "Vibhuthipura Yallamma Temple Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0254",
     "method": "bbmp_street_id",
@@ -1413,8 +1434,14 @@
   },
   {
    "road_id": "W0130",
-   "name": "Vinayaka layout",
-   "name_method": "sheet_landmark",
+   "name": "1st cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "1st Main ITI Layout",
+    "ITI Layout 2nd Main road LHS",
+    "ITI layout 3rd Main"
+   ],
    "identity": {
     "road_key": "W0130",
     "method": "bbmp_street_id",
@@ -1557,8 +1584,12 @@
   },
   {
    "road_id": "GEO-0010",
-   "name": "SUBBANNA GARDEN",
-   "name_method": "most_common_landmark",
+   "name": "2ND B CROSS",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "2nd cross road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -1703,6 +1734,8 @@
    "road_id": "W0091",
    "name": "1st Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0091",
     "method": "bbmp_street_id",
@@ -1846,7 +1879,9 @@
   {
    "road_id": "GEO-0012",
    "name": "1st main Islampura",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -1990,7 +2025,12 @@
   {
    "road_id": "GEO-0013",
    "name": "pOOJA GARDEN 1ST CROSS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "POOJA GARDEN 3RD B CROSS ROAD",
+    "RAJARAO LAYOUT 5TH CROSS ROAD"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -2164,8 +2204,12 @@
   },
   {
    "road_id": "GEO-0014",
-   "name": "Jagadish nagar 3rd cross",
-   "name_method": "most_common_landmark",
+   "name": "4th cross Jagadish nagar",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Jagadish nagar 3rd cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -2309,6 +2353,8 @@
    "road_id": "W0185",
    "name": "12th Crs Mts Layout",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0185",
     "method": "conflicting_street_ids",
@@ -2453,6 +2499,8 @@
    "road_id": "W0454",
    "name": "4th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0454",
     "method": "bbmp_street_id",
@@ -2595,8 +2643,12 @@
   },
   {
    "road_id": "GEO-0017",
-   "name": "Muniyappa Garden 3rd Cross",
-   "name_method": "most_common_landmark",
+   "name": "3rd Cross Muniyappa Layout",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Muniyappa Garden 3rd Cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -2741,6 +2793,8 @@
    "road_id": "W0245",
    "name": "9th Crs Vinayaka Nagar",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0245",
     "method": "bbmp_street_id",
@@ -2941,8 +2995,10 @@
   },
   {
    "road_id": "W0354",
-   "name": "Near Madappa Layout",
-   "name_method": "most_common_landmark",
+   "name": "SLV Layout 3rd Cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0354",
     "method": "bbmp_street_id",
@@ -2976,23 +3032,11 @@
      ],
      "job": "155-23-000003",
      "n": 3
-    },
-    {
-     "a": [
-      77.5160973519087,
-      12.938807911457
-     ],
-     "b": [
-      77.51655600965024,
-      12.938637994439073
-     ],
-     "job": "155-23-000003",
-     "n": 3
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 3,
-   "length_m": 225.9,
+   "n_segments": 2,
+   "length_m": 172.7,
    "works": [
     {
      "job_number": "128-20-000078",
@@ -3070,23 +3114,6 @@
        "work": "CC Road",
        "length_check": true,
        "length_ratio": 1.0
-      },
-      {
-       "n": 3,
-       "len": 53.18,
-       "a": [
-        77.5160973519087,
-        12.938807911457
-       ],
-       "b": [
-        77.51655600965024,
-        12.938637994439073
-       ],
-       "frm": "Near Madappa Layout",
-       "to": "SLV Layout",
-       "work": "CC Road",
-       "length_check": true,
-       "length_ratio": 1.0
       }
      ],
      "work_types": [
@@ -3114,8 +3141,12 @@
   },
   {
    "road_id": "GEO-0020",
-   "name": "Vinayaka layout Byraveshwara Condiments",
-   "name_method": "most_common_landmark",
+   "name": "4th cross road Vinayaka layout",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "7th cross road Vinayaka layout"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -3258,8 +3289,13 @@
   },
   {
    "road_id": "GEO-0021",
-   "name": "Jagadish nagar 11th cross",
-   "name_method": "most_common_landmark",
+   "name": "10th cross jagadesh nagar",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "11th cross jagadesh nagar",
+    "Jagadish nagar 11th cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -3432,6 +3468,8 @@
    "road_id": "GEO-0022",
    "name": "Kengeri upanagara and surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -3574,8 +3612,10 @@
   },
   {
    "road_id": "GEO-0023",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Jaladarshini Layout Main Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -3724,7 +3764,9 @@
   {
    "road_id": "GEO-0024",
    "name": "Muniyappa Garden towards Kalway",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -3867,8 +3909,10 @@
   },
   {
    "road_id": "GEO-0025",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "NEW BEL Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -4068,8 +4112,13 @@
   },
   {
    "road_id": "GEO-0026",
-   "name": "SLV Layout Axilam Laminates",
-   "name_method": "most_common_landmark",
+   "name": "Gurusarvabownamanagara",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "SLV Layout Axilam Laminates",
+    "SLV Layout Sri Devi ICE Crems"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -4106,18 +4155,6 @@
     },
     {
      "a": [
-      77.51776535063982,
-      12.938467097013868
-     ],
-     "b": [
-      77.51813516020776,
-      12.938393901904933
-     ],
-     "job": "155-23-000003",
-     "n": 4
-    },
-    {
-     "a": [
       77.5169026851654,
       12.938879145864695
      ],
@@ -4130,8 +4167,8 @@
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 4,
-   "length_m": 179.9,
+   "n_segments": 3,
+   "length_m": 139.0,
    "works": [
     {
      "job_number": "128-20-000078",
@@ -4226,23 +4263,6 @@
        "work": "CC Road",
        "length_check": true,
        "length_ratio": 1.0
-      },
-      {
-       "n": 4,
-       "len": 40.9,
-       "a": [
-        77.51776535063982,
-        12.938467097013868
-       ],
-       "b": [
-        77.51813516020776,
-        12.938393901904933
-       ],
-       "frm": "Cross Road",
-       "to": "Gurusarvabomanagara",
-       "work": "CC Road",
-       "length_check": true,
-       "length_ratio": 1.0
       }
      ],
      "work_types": [
@@ -4272,6 +4292,8 @@
    "road_id": "W0036",
    "name": "11th Crs Jagadeeshnagar",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0036",
     "method": "bbmp_street_id",
@@ -4442,8 +4464,10 @@
   },
   {
    "road_id": "GEO-0028",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "In Jaladarshini Layout",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -4572,7 +4596,11 @@
   {
    "road_id": "GEO-0029",
    "name": "Shubha Enclave 10th main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Shubha Enclave 8th main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -4704,6 +4732,8 @@
    "road_id": "W0151",
    "name": "1st Main Rd Dollers Colony",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0151",
     "method": "bbmp_street_id",
@@ -4824,6 +4854,8 @@
    "road_id": "W0120",
    "name": "16th Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0120",
     "method": "bbmp_street_id",
@@ -4913,6 +4945,8 @@
    "road_id": "W0496",
    "name": "5th Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0496",
     "method": "bbmp_street_id",
@@ -5001,7 +5035,9 @@
   {
    "road_id": "GEO-0033",
    "name": "Robertson Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -5151,6 +5187,8 @@
    "road_id": "W0088",
    "name": "10th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0088",
     "method": "bbmp_street_id",
@@ -5706,6 +5744,8 @@
    "road_id": "W1138",
    "name": "Thanisandra Vidya Sagar Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1138",
     "method": "bbmp_street_id",
@@ -5794,7 +5834,9 @@
   {
    "road_id": "GEO-0036",
    "name": "Sindhi Colony",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -5915,6 +5957,8 @@
    "road_id": "W0957",
    "name": "8th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0957",
     "method": "bbmp_street_id",
@@ -6003,7 +6047,9 @@
   {
    "road_id": "GEO-0038",
    "name": "Govindapura Main Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -6121,7 +6167,9 @@
   {
    "road_id": "W1026",
    "name": "Belathur gate Opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1026",
     "method": "bbmp_street_id",
@@ -6210,7 +6258,9 @@
   {
    "road_id": "I0780",
    "name": "JAYANTHI NAGARA MAIN ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "I0780",
     "method": "bbmp_street_id",
@@ -6300,6 +6350,8 @@
    "road_id": "GEO-0041",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -6389,6 +6441,8 @@
    "road_id": "W0115",
    "name": "1st Main Rd 14th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0115",
     "method": "bbmp_street_id",
@@ -6476,8 +6530,10 @@
   },
   {
    "road_id": "GEO-0043",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -6743,6 +6799,8 @@
    "road_id": "GEO-0044",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -6832,6 +6890,8 @@
    "road_id": "W0553",
    "name": "2nd Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0553",
     "method": "bbmp_street_id",
@@ -6919,8 +6979,10 @@
   },
   {
    "road_id": "GEO-0046",
-   "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
-   "name_method": "sheet_landmark",
+   "name": "GCC Main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -7009,7 +7071,9 @@
   {
    "road_id": "W0946",
    "name": "HAL Lyt Ayyappa Nagara",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0946",
     "method": "bbmp_street_id",
@@ -7098,7 +7162,9 @@
   {
    "road_id": "GEO-0048",
    "name": "HDFC Bank Beside Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -7186,8 +7252,12 @@
   },
   {
    "road_id": "W0568",
-   "name": "Shubha Enclave 1st main road",
-   "name_method": "most_common_landmark",
+   "name": "Shubha Enclave 1st gate road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Shubha Enclave 1st main road"
+   ],
    "identity": {
     "road_key": "W0568",
     "method": "bbmp_street_id",
@@ -7308,6 +7378,8 @@
    "road_id": "W1056",
    "name": "Sai Gokulam Lyt",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1056",
     "method": "bbmp_street_id",
@@ -7395,8 +7467,10 @@
   },
   {
    "road_id": "GEO-0051",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -7604,6 +7678,8 @@
    "road_id": "W0205",
    "name": "1st Crs Puja Garden",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0205",
     "method": "bbmp_street_id",
@@ -7691,8 +7767,12 @@
   },
   {
    "road_id": "GEO-0053",
-   "name": "Anugraha Nilaya",
-   "name_method": "most_common_landmark",
+   "name": "A one Gold Enterance",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Anugraha Nilaya"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -7782,6 +7862,8 @@
    "road_id": "GEO-0054",
    "name": "Bulleward park",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -7929,8 +8011,10 @@
   },
   {
    "road_id": "GEO-0055",
-   "name": "SFS 4th phase Park",
-   "name_method": "most_common_landmark",
+   "name": "4th Main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8020,6 +8104,8 @@
    "road_id": "GEO-0056",
    "name": "Kengeri Upanagara limit",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8107,8 +8193,10 @@
   },
   {
    "road_id": "W0346",
-   "name": "Vinayaka layout",
-   "name_method": "most_common_landmark",
+   "name": "Vinayaka layout Main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0346",
     "method": "bbmp_street_id",
@@ -8229,6 +8317,8 @@
    "road_id": "W0135-0058",
    "name": "1st Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0135",
     "method": "bbmp_street_id",
@@ -8316,8 +8406,10 @@
   },
   {
    "road_id": "GEO-0059",
-   "name": "SUBBANNA GARDEN",
-   "name_method": "most_common_landmark",
+   "name": "2ND MAIN",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8407,6 +8499,8 @@
    "road_id": "W0248",
    "name": "Krishna Nagar New Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0248",
     "method": "bbmp_street_id",
@@ -8496,6 +8590,8 @@
    "road_id": "GEO-0061",
    "name": "Kengeri Upanagara and Surrounding area",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8584,7 +8680,9 @@
   {
    "road_id": "W1629",
    "name": "Blooming dale Layout road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1629",
     "method": "bbmp_street_id",
@@ -8673,7 +8771,9 @@
   {
    "road_id": "GEO-0063",
    "name": "ESTHER ENCLAVE MAIN ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8763,6 +8863,8 @@
    "road_id": "GEO-0064",
    "name": "Bulleward park",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8910,8 +9012,12 @@
   },
   {
    "road_id": "GEO-0065",
-   "name": "Vinayaka Layout main",
-   "name_method": "most_common_landmark",
+   "name": "Basavanapura Main",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Vinayaka Layout main"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -8986,8 +9092,10 @@
   },
   {
    "road_id": "GEO-0066",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "Bridge",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9076,7 +9184,9 @@
   {
    "road_id": "GEO-0067",
    "name": "POOJA GARDEN MAIN ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9166,6 +9276,8 @@
    "road_id": "GEO-0068",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9254,7 +9366,9 @@
   {
    "road_id": "GEO-0069",
    "name": "JRR Residency front road from sadaramangal",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9343,7 +9457,11 @@
   {
    "road_id": "GEO-0070",
    "name": "Byraveshwara Provision store",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Holy Angels School"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9433,6 +9551,8 @@
    "road_id": "GEO-0071",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9522,6 +9642,8 @@
    "road_id": "W0457",
    "name": "T C Palya Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0457",
     "method": "bbmp_street_id",
@@ -9610,7 +9732,9 @@
   {
    "road_id": "W1094",
    "name": "karmelram Railway station road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1094",
     "method": "bbmp_street_id_unconfirmed",
@@ -9699,7 +9823,9 @@
   {
    "road_id": "GEO-0074",
    "name": "16th main road from 18th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9789,6 +9915,8 @@
    "road_id": "GEO-0075",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9876,8 +10004,10 @@
   },
   {
    "road_id": "GEO-0076",
-   "name": "From Field",
-   "name_method": "most_common_landmark",
+   "name": "7th Cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -9899,23 +10029,11 @@
      ],
      "job": "071-19-000036",
      "n": 1
-    },
-    {
-     "a": [
-      77.5052,
-      13.007888
-     ],
-     "b": [
-      77.504756,
-      13.00561
-     ],
-     "job": "071-19-000036",
-     "n": 1
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 513.2,
+   "n_segments": 1,
+   "length_m": 256.6,
    "works": [
     {
      "job_number": "071-19-000036",
@@ -9934,25 +10052,8 @@
      "ward_name": "Hegganahalli",
      "zone": "DASARAHALLI",
      "primary_street_id": null,
-     "source_file": "P018.pdf",
+     "source_file": "P099.pdf",
      "segments_here": [
-      {
-       "n": 1,
-       "len": 256.6,
-       "a": [
-        77.5052,
-        13.007888
-       ],
-       "b": [
-        77.504756,
-        13.00561
-       ],
-       "frm": "From Field",
-       "to": "7th Cross",
-       "work": "Drain Maintenance",
-       "length_check": true,
-       "length_ratio": 1.005
-      },
       {
        "n": 1,
        "len": 256.6,
@@ -9971,9 +10072,7 @@
        "length_ratio": 1.005
       }
      ],
-     "work_types": [
-      "Drain Maintenance"
-     ]
+     "work_types": []
     }
    ],
    "summary": {
@@ -9985,9 +10084,7 @@
     "contractors": [
      "KRIDL"
     ],
-    "work_types": [
-     "Drain Maintenance"
-    ],
+    "work_types": [],
     "dlp_status": "EXPIRED",
     "dlp_active_until": null
    }
@@ -9996,6 +10093,8 @@
    "road_id": "W0230",
    "name": "Sangali Vanna Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0230",
     "method": "bbmp_street_id",
@@ -10144,7 +10243,9 @@
   {
    "road_id": "GEO-0078",
    "name": "Double road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -10292,6 +10393,8 @@
    "road_id": "GEO-0079",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -10380,7 +10483,9 @@
   {
    "road_id": "GEO-0080",
    "name": "2nd Main Chamundeshwari Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -10469,7 +10574,9 @@
   {
    "road_id": "GEO-0081",
    "name": "Vinayaka nagar 1st stage/main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -10559,6 +10666,8 @@
    "road_id": "GEO-0082",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -10648,6 +10757,8 @@
    "road_id": "W0045",
    "name": "6th Main Rd Kaveripura",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0045",
     "method": "bbmp_street_id",
@@ -10735,8 +10846,10 @@
   },
   {
    "road_id": "GEO-0084",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "RMV CLUB",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -10883,7 +10996,11 @@
   {
    "road_id": "W0491",
    "name": "Mazjid road Opp Kote temple",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Vasavi mahal road beside Sweet shop"
+   ],
    "identity": {
     "road_key": "W0491",
     "method": "bbmp_street_id",
@@ -11002,6 +11119,8 @@
    "road_id": "W0123",
    "name": "4th Main Metro Layout",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0123",
     "method": "bbmp_street_id",
@@ -11090,7 +11209,9 @@
   {
    "road_id": "GEO-0087",
    "name": "1st cross Road Kaveri Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -11179,7 +11300,9 @@
   {
    "road_id": "W0126",
    "name": "8th cross Teachers layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0126",
     "method": "bbmp_street_id",
@@ -11268,7 +11391,9 @@
   {
    "road_id": "GEO-0089",
    "name": "2nd Main road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -11357,7 +11482,9 @@
   {
    "road_id": "W0181",
    "name": "Shoba Super Market opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0181",
     "method": "bbmp_street_id",
@@ -11445,8 +11572,10 @@
   },
   {
    "road_id": "GEO-0091",
-   "name": "from mysore road",
-   "name_method": "most_common_landmark",
+   "name": "mysore road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -11536,6 +11665,8 @@
    "road_id": "GEO-0092",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -11625,6 +11756,8 @@
    "road_id": "GEO-0093",
    "name": "NEW BEL Road",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -11774,6 +11907,8 @@
    "road_id": "W0015",
    "name": "2nd A Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0015",
     "method": "bbmp_street_id",
@@ -11863,6 +11998,8 @@
    "road_id": "W0075",
    "name": "6th A Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0075",
     "method": "bbmp_street_id",
@@ -11952,6 +12089,8 @@
    "road_id": "W0621",
    "name": "41st Main Rd Mestri Munivenkatappas House Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0621",
     "method": "bbmp_street_id",
@@ -12040,7 +12179,9 @@
   {
    "road_id": "W0349",
    "name": "Gandhi Nagar 2nd cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0349",
     "method": "bbmp_street_id",
@@ -12129,7 +12270,9 @@
   {
    "road_id": "W0586",
    "name": "11th Cross road W1203",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0586",
     "method": "bbmp_street_id",
@@ -12218,7 +12361,9 @@
   {
    "road_id": "GEO-0099",
    "name": "BDA Flat Gunjur phase-2",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12306,8 +12451,10 @@
   },
   {
    "road_id": "W0088-0100",
-   "name": "KALKERE KHANE ROAD 8TH CROSS ROAD KHANE MAIN ROAD TO DEAD END",
-   "name_method": "most_common_landmark",
+   "name": "KALKERE KHANE ROAD 8TH CROSS ROAD KHANE MAIN ROAD",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0088",
     "method": "bbmp_street_id",
@@ -12396,7 +12543,9 @@
   {
    "road_id": "GEO-0101",
    "name": "Hegganahalli Main Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12418,23 +12567,11 @@
      ],
      "job": "071-19-000034",
      "n": 1
-    },
-    {
-     "a": [
-      77.504663,
-      13.001719
-     ],
-     "b": [
-      77.506562,
-      13.001385
-     ],
-     "job": "071-19-000034",
-     "n": 1
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 418.7,
+   "n_segments": 1,
+   "length_m": 209.3,
    "works": [
     {
      "job_number": "071-19-000034",
@@ -12453,25 +12590,8 @@
      "ward_name": "Hegganahalli",
      "zone": "DASARAHALLI",
      "primary_street_id": null,
-     "source_file": "P036.pdf",
+     "source_file": "P097.pdf",
      "segments_here": [
-      {
-       "n": 1,
-       "len": 209.34,
-       "a": [
-        77.504663,
-        13.001719
-       ],
-       "b": [
-        77.506562,
-        13.001385
-       ],
-       "frm": "Hegganahalli Main Road",
-       "to": "KTG Main Road",
-       "work": "Drain Maintenance",
-       "length_check": true,
-       "length_ratio": 0.999
-      },
       {
        "n": 1,
        "len": 209.34,
@@ -12490,9 +12610,7 @@
        "length_ratio": 0.999
       }
      ],
-     "work_types": [
-      "Drain Maintenance"
-     ]
+     "work_types": []
     }
    ],
    "summary": {
@@ -12504,17 +12622,17 @@
     "contractors": [
      "KRIDL"
     ],
-    "work_types": [
-     "Drain Maintenance"
-    ],
+    "work_types": [],
     "dlp_status": "EXPIRED",
     "dlp_active_until": null
    }
   },
   {
    "road_id": "GEO-0102",
-   "name": "Reliance fresh Mart",
-   "name_method": "most_common_landmark",
+   "name": "Link Road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12603,7 +12721,9 @@
   {
    "road_id": "GEO-0103",
    "name": "1st Main road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12691,8 +12811,10 @@
   },
   {
    "road_id": "GEO-0104",
-   "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
-   "name_method": "sheet_landmark",
+   "name": "VB Layout main",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12782,6 +12904,8 @@
    "road_id": "GEO-0105",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12870,7 +12994,9 @@
   {
    "road_id": "GEO-0106",
    "name": "Pooja Provision store opp ITI Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -12959,7 +13085,9 @@
   {
    "road_id": "GEO-0107",
    "name": "EV and PC Lane",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13049,6 +13177,8 @@
    "road_id": "GEO-0108",
    "name": "Mudalapalya Panchasheelanagara Annapoorneshwarinagara",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13138,6 +13268,8 @@
    "road_id": "W0235",
    "name": "8th Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0235",
     "method": "bbmp_street_id",
@@ -13226,7 +13358,9 @@
   {
    "road_id": "W1577",
    "name": "KPTCL Layout 13th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1577",
     "method": "bbmp_street_id",
@@ -13314,8 +13448,12 @@
   },
   {
    "road_id": "GEO-0111",
-   "name": "Market road",
-   "name_method": "most_common_landmark",
+   "name": "4th cross Pete Chennappa",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Market road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13404,7 +13542,9 @@
   {
    "road_id": "W0286",
    "name": "Nethravathi 2nd cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0286",
     "method": "bbmp_street_id",
@@ -13492,8 +13632,12 @@
   },
   {
    "road_id": "GEO-0113",
-   "name": "Saraswathinagar and MC layout",
-   "name_method": "sheet_landmark",
+   "name": "4th cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "9th cross from 2nd main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13582,7 +13726,9 @@
   {
    "road_id": "GEO-0114",
    "name": "Hegganahalli Main Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13604,23 +13750,11 @@
      ],
      "job": "071-19-000034",
      "n": 2
-    },
-    {
-     "a": [
-      77.504449,
-      13.000368
-     ],
-     "b": [
-      77.506222,
-      12.999947
-     ],
-     "job": "071-19-000034",
-     "n": 2
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 395.8,
+   "n_segments": 1,
+   "length_m": 197.9,
    "works": [
     {
      "job_number": "071-19-000034",
@@ -13639,25 +13773,8 @@
      "ward_name": "Hegganahalli",
      "zone": "DASARAHALLI",
      "primary_street_id": null,
-     "source_file": "P036.pdf",
+     "source_file": "P097.pdf",
      "segments_here": [
-      {
-       "n": 2,
-       "len": 197.89,
-       "a": [
-        77.504449,
-        13.000368
-       ],
-       "b": [
-        77.506222,
-        12.999947
-       ],
-       "frm": "Hegganahalli Main Road",
-       "to": "KTG Main Road",
-       "work": "Drain Maintenance",
-       "length_check": true,
-       "length_ratio": 0.999
-      },
       {
        "n": 2,
        "len": 197.89,
@@ -13676,9 +13793,7 @@
        "length_ratio": 0.999
       }
      ],
-     "work_types": [
-      "Drain Maintenance"
-     ]
+     "work_types": []
     }
    ],
    "summary": {
@@ -13690,17 +13805,19 @@
     "contractors": [
      "KRIDL"
     ],
-    "work_types": [
-     "Drain Maintenance"
-    ],
+    "work_types": [],
     "dlp_status": "EXPIRED",
     "dlp_active_until": null
    }
   },
   {
    "road_id": "GEO-0115",
-   "name": "Nagarbhavi main road",
-   "name_method": "most_common_landmark",
+   "name": "Byraveshwaranagara 2nd B Main road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Nagarbhavi main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13790,6 +13907,8 @@
    "road_id": "W0463",
    "name": "9th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0463",
     "method": "bbmp_street_id",
@@ -13877,8 +13996,12 @@
   },
   {
    "road_id": "GEO-0117",
-   "name": "HAL Lyt main road from ariya cafe to sadaramangala main road",
-   "name_method": "most_common_landmark",
+   "name": "HAL Lyt main road from ariya cafe",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "sadaramangala main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -13995,8 +14118,10 @@
   },
   {
    "road_id": "GEO-0118",
-   "name": "SUBBANNA GARDEN",
-   "name_method": "most_common_landmark",
+   "name": "3RD MAIN",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14085,7 +14210,9 @@
   {
    "road_id": "W1271",
    "name": "Sai Balaji road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1271",
     "method": "bbmp_street_id",
@@ -14174,7 +14301,9 @@
   {
    "road_id": "GEO-0120",
    "name": "Andrahalli Main Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14196,23 +14325,11 @@
      ],
      "job": "071-19-000036",
      "n": 2
-    },
-    {
-     "a": [
-      77.504448,
-      13.006322
-     ],
-     "b": [
-      77.504957,
-      13.007949
-     ],
-     "job": "071-19-000036",
-     "n": 2
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 376.6,
+   "n_segments": 1,
+   "length_m": 188.3,
    "works": [
     {
      "job_number": "071-19-000036",
@@ -14231,25 +14348,8 @@
      "ward_name": "Hegganahalli",
      "zone": "DASARAHALLI",
      "primary_street_id": null,
-     "source_file": "P018.pdf",
+     "source_file": "P099.pdf",
      "segments_here": [
-      {
-       "n": 2,
-       "len": 188.29,
-       "a": [
-        77.504448,
-        13.006322
-       ],
-       "b": [
-        77.504957,
-        13.007949
-       ],
-       "frm": "Andrahalli Main Road",
-       "to": "7th Cross",
-       "work": "Drain Maintenance",
-       "length_check": true,
-       "length_ratio": 1.004
-      },
       {
        "n": 2,
        "len": 188.29,
@@ -14268,9 +14368,7 @@
        "length_ratio": 1.004
       }
      ],
-     "work_types": [
-      "Drain Maintenance"
-     ]
+     "work_types": []
     }
    ],
    "summary": {
@@ -14282,9 +14380,7 @@
     "contractors": [
      "KRIDL"
     ],
-    "work_types": [
-     "Drain Maintenance"
-    ],
+    "work_types": [],
     "dlp_status": "EXPIRED",
     "dlp_active_until": null
    }
@@ -14293,6 +14389,8 @@
    "road_id": "GEO-0121",
    "name": "Vinayaka Layout and Harsha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14381,7 +14479,9 @@
   {
    "road_id": "W0644",
    "name": "Kasavanahalli road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0644",
     "method": "bbmp_street_id",
@@ -14470,7 +14570,9 @@
   {
    "road_id": "GEO-0123",
    "name": "Sangoli Rayanna Main Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14560,6 +14662,8 @@
    "road_id": "GEO-0124",
    "name": "NEW BEL Road",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14708,7 +14812,11 @@
   {
    "road_id": "GEO-0125",
    "name": "Fort D street road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Tippu sultan palace road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14797,7 +14905,9 @@
   {
    "road_id": "GEO-0126",
    "name": "Metro layout 3rd main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14887,6 +14997,8 @@
    "road_id": "GEO-0127",
    "name": "In Jaladarshini Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -14971,7 +15083,9 @@
   {
    "road_id": "GEO-0128",
    "name": "12th Cross road w1203",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15060,7 +15174,9 @@
   {
    "road_id": "GEO-0129",
    "name": "Vaddaraplya main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15149,7 +15265,9 @@
   {
    "road_id": "GEO-0130",
    "name": "Panchasheel anagara bus stop road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15266,8 +15384,10 @@
   },
   {
    "road_id": "GEO-0131",
-   "name": "POOJA GARDEN",
-   "name_method": "sheet_landmark",
+   "name": "7TH MAIN NRI LAYOUT",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15357,6 +15477,8 @@
    "road_id": "GEO-0132",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15445,7 +15567,9 @@
   {
    "road_id": "GEO-0133",
    "name": "Owners Court 4th cross friends paradise road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15535,6 +15659,8 @@
    "road_id": "GEO-0134",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15623,7 +15749,9 @@
   {
    "road_id": "GEO-0135",
    "name": "Ananda Gokula Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15713,6 +15841,8 @@
    "road_id": "W0129",
    "name": "2nd Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0129",
     "method": "bbmp_street_id",
@@ -15802,6 +15932,8 @@
    "road_id": "GEO-0137",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15889,8 +16021,10 @@
   },
   {
    "road_id": "GEO-0138",
-   "name": "POOJA GARDEN",
-   "name_method": "sheet_landmark",
+   "name": "6TH MAIN NRI LAYOUT",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -15979,7 +16113,9 @@
   {
    "road_id": "GEO-0139",
    "name": "POOJA GARDEN 3RD CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16069,6 +16205,8 @@
    "road_id": "GEO-0140",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16158,6 +16296,8 @@
    "road_id": "GEO-0141",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16247,6 +16387,8 @@
    "road_id": "W1601",
    "name": "4th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1601",
     "method": "bbmp_street_id",
@@ -16361,8 +16503,10 @@
   },
   {
    "road_id": "W0135-0143",
-   "name": "21st Main",
-   "name_method": "most_common_landmark",
+   "name": "2nd Main SUbbanna garden",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0135",
     "method": "bbmp_street_id_unconfirmed",
@@ -16480,7 +16624,9 @@
   {
    "road_id": "GEO-0144",
    "name": "20th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16567,7 +16713,9 @@
   {
    "road_id": "GEO-0145",
    "name": "18th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16654,7 +16802,9 @@
   {
    "road_id": "GEO-0146",
    "name": "SSM Spirits road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16743,7 +16893,9 @@
   {
    "road_id": "GEO-0147",
    "name": "Chainage upto 163 Mtrs",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16831,8 +16983,12 @@
   },
   {
    "road_id": "GEO-0148",
-   "name": "Shubha Enclave 4th main road",
-   "name_method": "most_common_landmark",
+   "name": "Shubha Enclave 3rd main road from gate",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Shubha Enclave 4th main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -16951,6 +17107,8 @@
    "road_id": "W0060",
    "name": "5th Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0060",
     "method": "bbmp_street_id",
@@ -17038,8 +17196,12 @@
   },
   {
    "road_id": "GEO-0150",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "1st C Cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "1st Cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17128,7 +17290,9 @@
   {
    "road_id": "GEO-0151",
    "name": "19th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17215,7 +17379,9 @@
   {
    "road_id": "GEO-0152",
    "name": "M R RICHES GARDEN 3RD A CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17304,7 +17470,9 @@
   {
    "road_id": "GEO-0153",
    "name": "4TH MAIN METRO LAYOUT",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17394,6 +17562,8 @@
    "road_id": "W0116-0154",
    "name": "3rd Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0116",
     "method": "bbmp_street_id",
@@ -17481,8 +17651,12 @@
   },
   {
    "road_id": "GEO-0155",
-   "name": "Reliable Tranquil Layout 3rd cross",
-   "name_method": "most_common_landmark",
+   "name": "Reliable Residency Layout 3rd cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Reliable Tranquil Layout 3rd cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17598,7 +17772,9 @@
   {
    "road_id": "GEO-0156",
    "name": "MR RICHES GARDEN 2ND A CROASS ROAD L SHAPE",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17688,6 +17864,8 @@
    "road_id": "W0119",
    "name": "2nd Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0119",
     "method": "bbmp_street_id",
@@ -17777,6 +17955,8 @@
    "road_id": "W0606",
    "name": "16th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0606",
     "method": "bbmp_street_id",
@@ -17866,6 +18046,8 @@
    "road_id": "GEO-0159",
    "name": "MTS Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -17953,8 +18135,12 @@
   },
   {
    "road_id": "GEO-0160",
-   "name": "Reliable Residency Layout 3rd cross",
-   "name_method": "most_common_landmark",
+   "name": "Reliable Residency Layout 2nd cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Reliable Residency Layout 3rd cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18070,7 +18256,9 @@
   {
    "road_id": "GEO-0161",
    "name": "POOJA GARDEN 4TH CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18158,8 +18346,10 @@
   },
   {
    "road_id": "GEO-0162",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18278,6 +18468,8 @@
    "road_id": "GEO-0163",
    "name": "opp.BVNHS School,third cross shanimahatamaswamy temple road,first main bajaj layout,second Main Bajaj Layout,second cross bajaj layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18367,6 +18559,8 @@
    "road_id": "W0644-0164",
    "name": "3rd Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0644",
     "method": "bbmp_street_id",
@@ -18485,8 +18679,12 @@
   },
   {
    "road_id": "GEO-0165",
-   "name": "Mudalapalya Panchasheelanagara Annapoorneshwarinagara",
-   "name_method": "sheet_landmark",
+   "name": "3rd cross road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "8th cross road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18575,7 +18773,9 @@
   {
    "road_id": "GEO-0166",
    "name": "Deepa Hospital",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18664,7 +18864,9 @@
   {
    "road_id": "GEO-0167",
    "name": "HDFC Bank Beside road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18753,7 +18955,9 @@
   {
    "road_id": "GEO-0168",
    "name": "GR Lane",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18842,7 +19046,9 @@
   {
    "road_id": "GEO-0169",
    "name": "Owners Court 4th cross Indian bridge construction building",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -18917,8 +19123,10 @@
   },
   {
    "road_id": "GEO-0170",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "RMV CLUB",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19124,6 +19332,8 @@
    "road_id": "GEO-0171",
    "name": "Vinayaka Layout and Harsha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19211,8 +19421,10 @@
   },
   {
    "road_id": "GEO-0172",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19302,6 +19514,8 @@
    "road_id": "GEO-0173",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19419,7 +19633,9 @@
   {
    "road_id": "GEO-0174",
    "name": "SLV Layout Vishwa Dharshni hotel",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19539,7 +19755,9 @@
   {
    "road_id": "GEO-0175",
    "name": "6th cross Nandini Parlar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19628,7 +19846,9 @@
   {
    "road_id": "GEO-0176",
    "name": "1st Cross Gayathri Saw mill Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19718,6 +19938,8 @@
    "road_id": "GEO-0177",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19806,7 +20028,9 @@
   {
    "road_id": "GEO-0178",
    "name": "YK Enterprises Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19895,7 +20119,9 @@
   {
    "road_id": "GEO-0179",
    "name": "Balagere Cross Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -19985,6 +20211,8 @@
    "road_id": "W0325",
    "name": "8th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0325",
     "method": "bbmp_street_id",
@@ -20105,6 +20333,8 @@
    "road_id": "GEO-0181",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20193,7 +20423,9 @@
   {
    "road_id": "GEO-0182",
    "name": "1st cross Gangodanahali RHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20281,8 +20513,12 @@
   },
   {
    "road_id": "GEO-0183",
-   "name": "Police station road",
-   "name_method": "most_common_landmark",
+   "name": "Nagarabhavi main road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Police station road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20371,7 +20607,9 @@
   {
    "road_id": "GEO-0184",
    "name": "7th cross Byrathi Mla office Opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20461,6 +20699,8 @@
    "road_id": "W0316",
    "name": "6th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0316",
     "method": "bbmp_street_id",
@@ -20549,7 +20789,9 @@
   {
    "road_id": "GEO-0186",
    "name": "SP Engineering Work Opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20637,8 +20879,10 @@
   },
   {
    "road_id": "GEO-0187",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "CROSS ROAD LHS",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20660,33 +20904,21 @@
      ],
      "job": "097-23-000007",
      "n": 11
-    },
-    {
-     "a": [
-      77.62067399919034,
-      13.013805799383107
-     ],
-     "b": [
-      77.61954680085184,
-      13.014406208629817
-     ],
-     "job": "097-23-000007",
-     "n": 11
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 279.5,
+   "n_segments": 1,
+   "length_m": 139.8,
    "works": [
     {
      "job_number": "097-23-000007",
-     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI UNDING AREA IN WARD NO.97, VENKATESHAPURA",
+     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
      "work_order_no": "NO.EE/SGN/WO/07/2023-24",
      "work_order_date": "2024-02-03",
      "sanctioned": 5600000,
-     "sanctioned_year": "2024",
+     "sanctioned_year": "2023-24",
      "contractor": "GMNANDAKUMAR",
-     "contractor_reg_no": "CBSC1CIVIL168652021",
+     "contractor_reg_no": "BBSP/PWD: CBSC1CIVIL168652021",
      "extension_days": 0,
      "dlp_from": "2024-05-02",
      "dlp_to": "2025-05-01",
@@ -20695,25 +20927,8 @@
      "ward_name": "Kadugondanahalli",
      "zone": "East",
      "primary_street_id": null,
-     "source_file": "P002.pdf",
+     "source_file": "P075.pdf",
      "segments_here": [
-      {
-       "n": 11,
-       "len": 139.76,
-       "a": [
-        77.62067399919034,
-        13.013805799383107
-       ],
-       "b": [
-        77.61954680085184,
-        13.014406208629817
-       ],
-       "frm": "W0223",
-       "to": "CROSS ROAD LHS",
-       "work": "Drainage Maintenance",
-       "length_check": true,
-       "length_ratio": 0.996
-      },
       {
        "n": 11,
        "len": 139.76,
@@ -20757,6 +20972,8 @@
    "road_id": "GEO-0188",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -20846,6 +21063,8 @@
    "road_id": "W1320",
    "name": "Valagerahalli and Surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1320",
     "method": "bbmp_street_id",
@@ -20933,8 +21152,10 @@
   },
   {
    "road_id": "GEO-0190",
-   "name": "Subbanna garden",
-   "name_method": "most_common_landmark",
+   "name": "6th cross road LHS and RHS",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21023,7 +21244,9 @@
   {
    "road_id": "W0182",
    "name": "Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0182",
     "method": "bbmp_street_id",
@@ -21112,7 +21335,9 @@
   {
    "road_id": "GEO-0192",
    "name": "1st main 13th cross Pailayout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21202,6 +21427,8 @@
    "road_id": "W0330",
    "name": "NA, R H B Colcny 2nd Main Rd, R H B Colcny, 4th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0330",
     "method": "bbmp_street_id",
@@ -21289,8 +21516,10 @@
   },
   {
    "road_id": "GEO-0194",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "1st MAIN",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21379,7 +21608,9 @@
   {
    "road_id": "GEO-0195",
    "name": "Byadarahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21468,7 +21699,9 @@
   {
    "road_id": "GEO-0196",
    "name": "Kanakapura main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21557,7 +21790,9 @@
   {
    "road_id": "GEO-0197",
    "name": "LVS Appartment OPP Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21645,8 +21880,10 @@
   },
   {
    "road_id": "GEO-0198",
-   "name": "SVG NAGARA AND PANCHASHEELANAGARA",
-   "name_method": "sheet_landmark",
+   "name": "10TH F CROSS ROAD",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21736,6 +21973,8 @@
    "road_id": "W0578",
    "name": "6th Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0578",
     "method": "bbmp_street_id",
@@ -21823,8 +22062,10 @@
   },
   {
    "road_id": "GEO-0200",
-   "name": "Aziz sait industrial area",
-   "name_method": "most_common_landmark",
+   "name": "Ganapathi metals road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -21913,7 +22154,9 @@
   {
    "road_id": "GEO-0201",
    "name": "1st main road Byraveshwaranagara",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22001,8 +22244,12 @@
   },
   {
    "road_id": "GEO-0202",
-   "name": "2nd A main Byraveshwaranagara",
-   "name_method": "most_common_landmark",
+   "name": "1st main road Byraveshwaranagara",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "2nd A main Byraveshwaranagara"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22091,7 +22338,9 @@
   {
    "road_id": "W1209",
    "name": "YVSR Apprt Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W1209",
     "method": "bbmp_street_id",
@@ -22181,6 +22430,8 @@
    "road_id": "W0221-0204",
    "name": "1st Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0221",
     "method": "bbmp_street_id",
@@ -22328,6 +22579,8 @@
    "road_id": "W0008",
    "name": "2nd A Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0008",
     "method": "bbmp_street_id",
@@ -22416,7 +22669,9 @@
   {
    "road_id": "GEO-0206",
    "name": "Byadarahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22537,6 +22792,8 @@
    "road_id": "GEO-0207",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22654,7 +22911,9 @@
   {
    "road_id": "GEO-0208",
    "name": "June berries international school road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22743,7 +23002,9 @@
   {
    "road_id": "GEO-0209",
    "name": "UTTARAHA LLI MAIN ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22833,6 +23094,8 @@
    "road_id": "GEO-0210",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -22918,6 +23181,8 @@
    "road_id": "W0942",
    "name": "NA, 1st Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0942",
     "method": "bbmp_street_id",
@@ -23031,7 +23296,9 @@
   {
    "road_id": "GEO-0212",
    "name": "Vinayaka nagar 1st main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23120,7 +23387,9 @@
   {
    "road_id": "GEO-0213",
    "name": "Venkatesh Nilaya road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23210,6 +23479,8 @@
    "road_id": "GEO-0214",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23298,7 +23569,9 @@
   {
    "road_id": "GEO-0215",
    "name": "Serenity Layout Adhithi apartment road bothside",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23388,6 +23661,8 @@
    "road_id": "GEO-0216",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23475,8 +23750,14 @@
   },
   {
    "road_id": "GEO-0217",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "3rd Cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "4th Cross",
+    "5th Cross",
+    "6th Cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23595,6 +23876,8 @@
    "road_id": "GEO-0218",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23682,8 +23965,10 @@
   },
   {
    "road_id": "GEO-0219",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Jaladarshini Layout Main Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -23802,6 +24087,8 @@
    "road_id": "W0127",
    "name": "Shakthi Nagar Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0127",
     "method": "bbmp_street_id",
@@ -23920,8 +24207,12 @@
   },
   {
    "road_id": "GEO-0221",
-   "name": "Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name": "upto RO Plant Road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Vinayaka layout main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24011,6 +24302,8 @@
    "road_id": "GEO-0222",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24099,7 +24392,9 @@
   {
    "road_id": "GEO-0223",
    "name": "MJR Gulmohar Avenue road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24187,8 +24482,10 @@
   },
   {
    "road_id": "GEO-0224",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24395,7 +24692,9 @@
   {
    "road_id": "GEO-0225",
    "name": "DOUBLE ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24484,7 +24783,9 @@
   {
    "road_id": "GEO-0226",
    "name": "New Cake House beside road Vevek lyt",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24572,8 +24873,10 @@
   },
   {
    "road_id": "GEO-0227",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "2nd main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24663,6 +24966,8 @@
    "road_id": "GEO-0228",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24750,8 +25055,12 @@
   },
   {
    "road_id": "GEO-0229",
-   "name": "ch 116 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "2nd Cross road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "3rd Cross road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24869,7 +25178,9 @@
   {
    "road_id": "GEO-0230",
    "name": "Bamboo bazar Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -24957,8 +25268,10 @@
   },
   {
    "road_id": "GEO-0231",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25137,6 +25450,8 @@
    "road_id": "GEO-0232",
    "name": "Valagerahalli and Surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25226,6 +25541,8 @@
    "road_id": "GEO-0233",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25310,7 +25627,9 @@
   {
    "road_id": "GEO-0234",
    "name": "Vinayaka Layuot main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25400,6 +25719,8 @@
    "road_id": "GEO-0235",
    "name": "Jaladarshini Layout Main Road",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25487,8 +25808,10 @@
   },
   {
    "road_id": "GEO-0236",
-   "name": "Annapoorneshwarinagara cormel school",
-   "name_method": "most_common_landmark",
+   "name": "1st cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25577,7 +25900,9 @@
   {
    "road_id": "GEO-0237",
    "name": "3rd Cross Halashalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25666,7 +25991,9 @@
   {
    "road_id": "GEO-0238",
    "name": "2nd main road Teachers layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25754,8 +26081,10 @@
   },
   {
    "road_id": "GEO-0239",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "RMV CLUB",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25844,7 +26173,9 @@
   {
    "road_id": "GEO-0240",
    "name": "Thimmaiah Flour Mill Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -25928,8 +26259,10 @@
   },
   {
    "road_id": "GEO-0241",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "12th main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26037,7 +26370,9 @@
   {
    "road_id": "GEO-0242",
    "name": "2nd Cross road Halasahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26127,6 +26462,8 @@
    "road_id": "W0943",
    "name": "3rd Main Rd",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0943",
     "method": "bbmp_street_id",
@@ -26244,7 +26581,9 @@
   {
    "road_id": "GEO-0244",
    "name": "ESTHER ENCLAVE 7TH CROSS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26334,6 +26673,8 @@
    "road_id": "GEO-0245",
    "name": "Bulleward park",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26423,6 +26764,8 @@
    "road_id": "GEO-0246",
    "name": "Valagerahalli and Surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26511,7 +26854,9 @@
   {
    "road_id": "GEO-0247",
    "name": "Green Green Cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26599,8 +26944,12 @@
   },
   {
    "road_id": "GEO-0248",
-   "name": "PANCHASHEELANAGARA",
-   "name_method": "most_common_landmark",
+   "name": "BDA APARTMENT",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "PANCHASHEELANAGARA"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26689,7 +27038,9 @@
   {
    "road_id": "GEO-0249",
    "name": "Rajeshwari Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26778,7 +27129,9 @@
   {
    "road_id": "GEO-0250",
    "name": "7th cross Teachers Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -26867,7 +27220,9 @@
   {
    "road_id": "W0384",
    "name": "Subbayya Garden 1st cross both side",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0384",
     "method": "bbmp_street_id",
@@ -26956,7 +27311,9 @@
   {
    "road_id": "GEO-0252",
    "name": "10th cross road Teachers layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27044,8 +27401,12 @@
   },
   {
    "road_id": "GEO-0253",
-   "name": "Kaveripura and Pattegarapalay",
-   "name_method": "sheet_landmark",
+   "name": "10th A cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "10th main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27134,7 +27495,9 @@
   {
    "road_id": "GEO-0254",
    "name": "SLV Layout Madappa Tiffin Center road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27254,7 +27617,11 @@
   {
    "road_id": "W0508",
    "name": "Cross road 1 Devarabisanahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Nehru conent school road"
+   ],
    "identity": {
     "road_key": "W0508",
     "method": "bbmp_street_id",
@@ -27374,7 +27741,9 @@
   {
    "road_id": "GEO-0256",
    "name": "Vinayaka Layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27463,7 +27832,9 @@
   {
    "road_id": "GEO-0257",
    "name": "10th cross Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27552,7 +27923,9 @@
   {
    "road_id": "GEO-0258",
    "name": "Panchasheela nagara Bus stop road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27641,7 +28014,9 @@
   {
    "road_id": "GEO-0259",
    "name": "6th cross Kaveripura",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27730,7 +28105,9 @@
   {
    "road_id": "GEO-0260",
    "name": "Shubha Enclave 5th main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27819,7 +28196,9 @@
   {
    "road_id": "GEO-0261",
    "name": "Pushpa Manjuntha House road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -27908,7 +28287,9 @@
   {
    "road_id": "GEO-0262",
    "name": "Ananda Gokula Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28027,6 +28408,8 @@
    "road_id": "GEO-0263",
    "name": "Vinayaka Layout and Harsha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28114,8 +28497,10 @@
   },
   {
    "road_id": "GEO-0264",
-   "name": "Shubha Enclave Bron apartment",
-   "name_method": "most_common_landmark",
+   "name": "Shubha Enclave 13th Main",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28233,7 +28618,9 @@
   {
    "road_id": "GEO-0265",
    "name": "Subbayya Garden Main road both side",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28322,7 +28709,9 @@
   {
    "road_id": "GEO-0266",
    "name": "Mudalapalya main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28411,7 +28800,9 @@
   {
    "road_id": "GEO-0267",
    "name": "Byrathi Mla office beside road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28501,6 +28892,8 @@
    "road_id": "GEO-0268",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28511,18 +28904,6 @@
    "ward_name": "Kadugondanahalli",
    "zone": "East",
    "geometry": [
-    {
-     "a": [
-      77.62065991759302,
-      13.014455861560076
-     ],
-     "b": [
-      77.61984955519439,
-      13.014871051133781
-     ],
-     "job": "097-23-000007",
-     "n": 6
-    },
     {
      "a": [
       77.62065991759032,
@@ -28537,18 +28918,18 @@
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 198.4,
+   "n_segments": 1,
+   "length_m": 99.2,
    "works": [
     {
      "job_number": "097-23-000007",
-     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI UNDING AREA IN WARD NO.97, VENKATESHAPURA",
+     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
      "work_order_no": "NO.EE/SGN/WO/07/2023-24",
      "work_order_date": "2024-02-03",
      "sanctioned": 5600000,
-     "sanctioned_year": "2024",
+     "sanctioned_year": "2023-24",
      "contractor": "GMNANDAKUMAR",
-     "contractor_reg_no": "CBSC1CIVIL168652021",
+     "contractor_reg_no": "BBSP/PWD: CBSC1CIVIL168652021",
      "extension_days": 0,
      "dlp_from": "2024-05-02",
      "dlp_to": "2025-05-01",
@@ -28557,25 +28938,8 @@
      "ward_name": "Kadugondanahalli",
      "zone": "East",
      "primary_street_id": null,
-     "source_file": "P002.pdf",
+     "source_file": "P075.pdf",
      "segments_here": [
-      {
-       "n": 6,
-       "len": 99.19,
-       "a": [
-        77.62065991759302,
-        13.014455861560076
-       ],
-       "b": [
-        77.61984955519439,
-        13.014871051133781
-       ],
-       "frm": "W0237",
-       "to": "W0223",
-       "work": "Concrete Road",
-       "length_check": true,
-       "length_ratio": 1.0
-      },
       {
        "n": 6,
        "len": 99.19,
@@ -28618,7 +28982,9 @@
   {
    "road_id": "GEO-0269",
    "name": "12 th Cross Balagere road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28707,7 +29073,9 @@
   {
    "road_id": "GEO-0270",
    "name": "Gayathri Saw mill End",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28795,8 +29163,12 @@
   },
   {
    "road_id": "GEO-0271",
-   "name": "Owners Court 2nd cross RHS",
-   "name_method": "most_common_landmark",
+   "name": "Owners Court 2nd cross LHS",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Owners Court 2nd cross RHS"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -28915,6 +29287,8 @@
    "road_id": "GEO-0272",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29003,7 +29377,9 @@
   {
    "road_id": "GEO-0273",
    "name": "Shubha Enclave Bren apartment",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29092,7 +29468,9 @@
   {
    "road_id": "GEO-0274",
    "name": "Colony Main road Devarabisanahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29181,7 +29559,11 @@
   {
    "road_id": "GEO-0275",
    "name": "Metro Layout 3rd Main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Service Road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29271,6 +29653,8 @@
    "road_id": "GEO-0276",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29292,33 +29676,21 @@
      ],
      "job": "097-23-000007",
      "n": 2
-    },
-    {
-     "a": [
-      77.62048825621605,
-      13.01418407697788
-     ],
-     "b": [
-      77.61970102787019,
-      13.014572153910468
-     ],
-     "job": "097-23-000007",
-     "n": 2
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 191.2,
+   "n_segments": 1,
+   "length_m": 95.6,
    "works": [
     {
      "job_number": "097-23-000007",
-     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI UNDING AREA IN WARD NO.97, VENKATESHAPURA",
+     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
      "work_order_no": "NO.EE/SGN/WO/07/2023-24",
      "work_order_date": "2024-02-03",
      "sanctioned": 5600000,
-     "sanctioned_year": "2024",
+     "sanctioned_year": "2023-24",
      "contractor": "GMNANDAKUMAR",
-     "contractor_reg_no": "CBSC1CIVIL168652021",
+     "contractor_reg_no": "BBSP/PWD: CBSC1CIVIL168652021",
      "extension_days": 0,
      "dlp_from": "2024-05-02",
      "dlp_to": "2025-05-01",
@@ -29327,25 +29699,8 @@
      "ward_name": "Kadugondanahalli",
      "zone": "East",
      "primary_street_id": null,
-     "source_file": "P002.pdf",
+     "source_file": "P075.pdf",
      "segments_here": [
-      {
-       "n": 2,
-       "len": 95.61,
-       "a": [
-        77.62048825621605,
-        13.01418407697788
-       ],
-       "b": [
-        77.61970102787019,
-        13.014572153910468
-       ],
-       "frm": "W0237",
-       "to": "W0223",
-       "work": "Concrete Road",
-       "length_check": true,
-       "length_ratio": 1.0
-      },
       {
        "n": 2,
        "len": 95.61,
@@ -29388,7 +29743,9 @@
   {
    "road_id": "GEO-0277",
    "name": "Dargha road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29478,6 +29835,8 @@
    "road_id": "GEO-0278",
    "name": "KPTCL Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29565,8 +29924,10 @@
   },
   {
    "road_id": "GEO-0279",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "1st main",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29655,7 +30016,9 @@
   {
    "road_id": "GEO-0280",
    "name": "3rd main Islampura",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29744,7 +30107,11 @@
   {
    "road_id": "GEO-0281",
    "name": "Brahmins street",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "KGN Hotel road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29862,7 +30229,9 @@
   {
    "road_id": "GEO-0282",
    "name": "Railway track Parallel road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -29950,8 +30319,10 @@
   },
   {
    "road_id": "GEO-0283",
-   "name": "ch 94 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "Cross road 1",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30040,7 +30411,9 @@
   {
    "road_id": "GEO-0284",
    "name": "Chikkanna layout 2nd cross LHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30129,7 +30502,9 @@
   {
    "road_id": "GEO-0285",
    "name": "Madhura Nagara 1st Cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30218,7 +30593,9 @@
   {
    "road_id": "GEO-0286",
    "name": "6th cross Ramesh nagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30307,7 +30684,9 @@
   {
    "road_id": "GEO-0287",
    "name": "Yallappa house road Vivek lyt",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30395,8 +30774,10 @@
   },
   {
    "road_id": "GEO-0288",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "13th main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30485,7 +30866,9 @@
   {
    "road_id": "GEO-0289",
    "name": "PRKH Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30574,7 +30957,9 @@
   {
    "road_id": "GEO-0290",
    "name": "Gayathri Saw mill road Slum Area",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30663,7 +31048,9 @@
   {
    "road_id": "GEO-0291",
    "name": "Balagere Colony 9th Cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30752,7 +31139,11 @@
   {
    "road_id": "GEO-0292",
    "name": "Owners Court 1st cross RHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Owners Court 2nd cross RHS"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30870,7 +31261,9 @@
   {
    "road_id": "GEO-0293",
    "name": "Basavasamithi Main Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -30989,6 +31382,8 @@
    "road_id": "W0129-0294",
    "name": "Kengeri upanagara and surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0129",
     "method": "bbmp_street_id",
@@ -31077,7 +31472,9 @@
   {
    "road_id": "GEO-0295",
    "name": "Indiragandhi street 4th main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -31166,7 +31563,9 @@
   {
    "road_id": "GEO-0296",
    "name": "1st cross Doddamma Chikkayalappa Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -31255,7 +31654,9 @@
   {
    "road_id": "GEO-0297",
    "name": "5th Cross road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -31372,8 +31773,10 @@
   },
   {
    "road_id": "W0241",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Jaladarshini Layout Main Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0241",
     "method": "bbmp_street_id",
@@ -31552,6 +31955,8 @@
    "road_id": "GEO-0299",
    "name": "Jaladarshini Layout Main Road",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -31641,6 +32046,8 @@
    "road_id": "W0460",
    "name": "Indiragandhi street main road",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0460",
     "method": "bbmp_street_id",
@@ -31759,8 +32166,10 @@
   },
   {
    "road_id": "GEO-0301",
-   "name": "CH 100 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "Cross road 1",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -31850,6 +32259,8 @@
    "road_id": "W0740",
    "name": "3rd Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0740",
     "method": "bbmp_street_id",
@@ -31966,8 +32377,12 @@
   },
   {
    "road_id": "GEO-0303",
-   "name": "7th cross road Vinayaka layout",
-   "name_method": "most_common_landmark",
+   "name": "4th cross road Vinayaka layout Near Kalikamba temple",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "7th cross road Vinayaka layout"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32056,7 +32471,9 @@
   {
    "road_id": "GEO-0304",
    "name": "1st main 14th A cross Pailayout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32144,8 +32561,12 @@
   },
   {
    "road_id": "GEO-0305",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "2nd Cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "3rd Cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32235,6 +32656,8 @@
    "road_id": "GEO-0306",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32322,8 +32745,10 @@
   },
   {
    "road_id": "GEO-0307",
-   "name": "SANKALPA GREEN PARK MAIN ROAD UP TO SURESH VILLA",
-   "name_method": "most_common_landmark",
+   "name": "SANKALPA GREEN PARK MAIN ROAD UP",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32412,7 +32837,9 @@
   {
    "road_id": "GEO-0308",
    "name": "Panchasheel anagara bus stop",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32501,7 +32928,9 @@
   {
    "road_id": "GEO-0309",
    "name": "1st cross Jagadish nagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32590,7 +33019,9 @@
   {
    "road_id": "GEO-0310",
    "name": "7th Main turning",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32679,7 +33110,9 @@
   {
    "road_id": "GEO-0311",
    "name": "Indira gandhi street temrrind appartment road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32768,7 +33201,9 @@
   {
    "road_id": "GEO-0312",
    "name": "Jagadish nagar 7th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32857,7 +33292,9 @@
   {
    "road_id": "GEO-0313",
    "name": "Byadarahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -32975,7 +33412,9 @@
   {
    "road_id": "GEO-0314",
    "name": "3rd cross Vinayakanagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33063,8 +33502,12 @@
   },
   {
    "road_id": "GEO-0315",
-   "name": "Owners Court 2nd cross RHS",
-   "name_method": "most_common_landmark",
+   "name": "Owners Court 2nd cross LHS",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Owners Court 2nd cross RHS"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33183,6 +33626,8 @@
    "road_id": "GEO-0316",
    "name": "RMV CLUB",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33271,7 +33716,9 @@
   {
    "road_id": "GEO-0317",
    "name": "Indiragandhi street 2nd main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33359,8 +33806,10 @@
   },
   {
    "road_id": "GEO-0318",
-   "name": "SVG NAGARA AND PANCHASHEELANAGARA",
-   "name_method": "sheet_landmark",
+   "name": "1ST CROSS ROAD",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33449,7 +33898,9 @@
   {
    "road_id": "GEO-0319",
    "name": "Owners Court 1st cross from Main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33538,7 +33989,9 @@
   {
    "road_id": "GEO-0320",
    "name": "APPROACH",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33628,6 +34081,8 @@
    "road_id": "W0721",
    "name": "13th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0721",
     "method": "bbmp_street_id",
@@ -33716,7 +34171,9 @@
   {
    "road_id": "GEO-0322",
    "name": "2nd cross near bake palace",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33805,7 +34262,9 @@
   {
    "road_id": "GEO-0323",
    "name": "Jagadish nagar 1st main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33893,8 +34352,10 @@
   },
   {
    "road_id": "GEO-0324",
-   "name": "T C Palya Main road",
-   "name_method": "sheet_landmark",
+   "name": "2nd main",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -33983,7 +34444,9 @@
   {
    "road_id": "GEO-0325",
    "name": "3rd Cross road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34102,6 +34565,8 @@
    "road_id": "GEO-0326",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34189,8 +34654,12 @@
   },
   {
    "road_id": "GEO-0327",
-   "name": "Saraswathinagar and MC layout",
-   "name_method": "sheet_landmark",
+   "name": "11th cross from 8th cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "2nd main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34279,7 +34748,9 @@
   {
    "road_id": "GEO-0328",
    "name": "Ambabhavani Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34367,8 +34838,12 @@
   },
   {
    "road_id": "GEO-0329",
-   "name": "Saraswathinagar and MC layout",
-   "name_method": "sheet_landmark",
+   "name": "12th cross from 8th cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "2nd main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34458,6 +34933,8 @@
    "road_id": "GEO-0330",
    "name": "Kengeri Upanagara and Surrounding area",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34546,7 +35023,9 @@
   {
    "road_id": "W0022",
    "name": "Margondanahalli rd Cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0022",
     "method": "bbmp_street_id",
@@ -34635,7 +35114,9 @@
   {
    "road_id": "GEO-0332",
    "name": "Serenity Layout entrance main LHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34724,7 +35205,9 @@
   {
    "road_id": "GEO-0333",
    "name": "Subbayya Garden Main road both side",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34812,8 +35295,10 @@
   },
   {
    "road_id": "GEO-0334",
-   "name": "opp.BVNHS School,third cross shanimahatamaswamy temple road,first main bajaj layout,second Main Bajaj Layout,second cross bajaj layout",
-   "name_method": "sheet_landmark",
+   "name": "School",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -34933,7 +35418,9 @@
   {
    "road_id": "GEO-0335",
    "name": "11th cross Teachers layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35022,7 +35509,9 @@
   {
    "road_id": "GEO-0336",
    "name": "4th Cross road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35168,8 +35657,10 @@
   },
   {
    "road_id": "GEO-0337",
-   "name": "V B Layout Srinivasa Layout",
-   "name_method": "sheet_landmark",
+   "name": "V B Layout 1st Cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35258,7 +35749,9 @@
   {
    "road_id": "GEO-0338",
    "name": "Vinayaka layout 10th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35347,7 +35840,9 @@
   {
    "road_id": "GEO-0339",
    "name": "Masijed road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35437,6 +35932,8 @@
    "road_id": "GEO-0340",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35525,7 +36022,9 @@
   {
    "road_id": "GEO-0341",
    "name": "BUS STAND",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35614,7 +36113,9 @@
   {
    "road_id": "GEO-0342",
    "name": "Hoovadgarabidi street",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35703,7 +36204,9 @@
   {
    "road_id": "GEO-0343",
    "name": "Kumbaraguni layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35791,8 +36294,10 @@
   },
   {
    "road_id": "GEO-0344",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "NEW BEL Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -35912,7 +36417,9 @@
   {
    "road_id": "GEO-0345",
    "name": "Police station road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36000,8 +36507,12 @@
   },
   {
    "road_id": "GEO-0346",
-   "name": "Saraswathinagar and MC layout",
-   "name_method": "sheet_landmark",
+   "name": "10th cross from 8th cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "2nd main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36090,7 +36601,9 @@
   {
    "road_id": "GEO-0347",
    "name": "3rd Cross road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36179,7 +36692,9 @@
   {
    "road_id": "GEO-0348",
    "name": "Owners Court 3rd cross RHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36268,7 +36783,9 @@
   {
    "road_id": "GEO-0349",
    "name": "Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36356,8 +36873,10 @@
   },
   {
    "road_id": "GEO-0350",
-   "name": "ch 76 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "1st Cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36446,7 +36965,9 @@
   {
    "road_id": "GEO-0351",
    "name": "2nd Cross road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36563,8 +37084,10 @@
   },
   {
    "road_id": "GEO-0352",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "12th main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36672,7 +37195,9 @@
   {
    "road_id": "GEO-0353",
    "name": "9th cross Teachers layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36760,8 +37285,10 @@
   },
   {
    "road_id": "GEO-0354",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Jaladarshini Layout Main Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36868,8 +37395,10 @@
   },
   {
    "road_id": "GEO-0355",
-   "name": "Near Railway track Murugan cranes",
-   "name_method": "most_common_landmark",
+   "name": "Railway track Murugan cranes",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -36959,6 +37488,8 @@
    "road_id": "GEO-0356",
    "name": "Near AECS Community Hall",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37048,6 +37579,8 @@
    "road_id": "GEO-0357",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37165,7 +37698,9 @@
   {
    "road_id": "GEO-0358",
    "name": "Chikkanna layout 4th cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37255,6 +37790,8 @@
    "road_id": "GEO-0359",
    "name": "Kengeri Upanagara",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37343,7 +37880,11 @@
   {
    "road_id": "GEO-0360",
    "name": "Cross road 1 kasavanahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Cross road 3 kasavanahalli"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37460,8 +38001,10 @@
   },
   {
    "road_id": "GEO-0361",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Jaladarshini Layout Main Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37580,6 +38123,8 @@
    "road_id": "GEO-0362",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37667,8 +38212,10 @@
   },
   {
    "road_id": "GEO-0363",
-   "name": "ch 52 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "5th Cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37758,6 +38305,8 @@
    "road_id": "GEO-0364",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37779,33 +38328,21 @@
      ],
      "job": "097-23-000007",
      "n": 1
-    },
-    {
-     "a": [
-      77.62038767337799,
-      13.01398742496697
-     ],
-     "b": [
-      77.62073300778866,
-      13.014534914231175
-     ],
-     "job": "097-23-000007",
-     "n": 1
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 142.9,
+   "n_segments": 1,
+   "length_m": 71.5,
    "works": [
     {
      "job_number": "097-23-000007",
-     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI UNDING AREA IN WARD NO.97, VENKATESHAPURA",
+     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
      "work_order_no": "NO.EE/SGN/WO/07/2023-24",
      "work_order_date": "2024-02-03",
      "sanctioned": 5600000,
-     "sanctioned_year": "2024",
+     "sanctioned_year": "2023-24",
      "contractor": "GMNANDAKUMAR",
-     "contractor_reg_no": "CBSC1CIVIL168652021",
+     "contractor_reg_no": "BBSP/PWD: CBSC1CIVIL168652021",
      "extension_days": 0,
      "dlp_from": "2024-05-02",
      "dlp_to": "2025-05-01",
@@ -37814,25 +38351,8 @@
      "ward_name": "Kadugondanahalli",
      "zone": "East",
      "primary_street_id": null,
-     "source_file": "P002.pdf",
+     "source_file": "P075.pdf",
      "segments_here": [
-      {
-       "n": 1,
-       "len": 71.47,
-       "a": [
-        77.62038767337799,
-        13.01398742496697
-       ],
-       "b": [
-        77.62073300778866,
-        13.014534914231175
-       ],
-       "frm": "W0249",
-       "to": "DEAD END ROAD",
-       "work": "Concrete Road",
-       "length_check": true,
-       "length_ratio": 1.0
-      },
       {
        "n": 1,
        "len": 71.47,
@@ -37874,8 +38394,10 @@
   },
   {
    "road_id": "GEO-0365",
-   "name": "MADHURANAGARA",
-   "name_method": "most_common_landmark",
+   "name": "1ST MAIN",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -37964,7 +38486,9 @@
   {
    "road_id": "GEO-0366",
    "name": "KANAKANAGARA KHANE ROAD KARI GOWDA LAYOUT 1st CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38053,7 +38577,9 @@
   {
    "road_id": "GEO-0367",
    "name": "Owners Court 4th cross LHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38142,7 +38668,9 @@
   {
    "road_id": "GEO-0368",
    "name": "5th CRoss Srinivasa Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38250,7 +38778,9 @@
   {
    "road_id": "GEO-0369",
    "name": "Balagere road Ambedkar statue",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38369,6 +38899,8 @@
    "road_id": "GEO-0370",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38485,8 +39017,10 @@
   },
   {
    "road_id": "GEO-0371",
-   "name": "ch 70 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "6th Cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38575,7 +39109,9 @@
   {
    "road_id": "GEO-0372",
    "name": "16TH CROSS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38664,7 +39200,9 @@
   {
    "road_id": "GEO-0373",
    "name": "Reliable Residency Layout 1st cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38751,7 +39289,9 @@
   {
    "road_id": "GEO-0374",
    "name": "6th cross prashanth layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38839,8 +39379,10 @@
   },
   {
    "road_id": "GEO-0375",
-   "name": "V B Layout Srinivasa Layout",
-   "name_method": "sheet_landmark",
+   "name": "5th Cross End road V B Layout",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -38929,7 +39471,9 @@
   {
    "road_id": "GEO-0376",
    "name": "Post Office road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39017,8 +39561,10 @@
   },
   {
    "road_id": "GEO-0377",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "2nd cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39107,7 +39653,9 @@
   {
    "road_id": "GEO-0378",
    "name": "SLN Builders beside road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39196,7 +39744,9 @@
   {
    "road_id": "GEO-0379",
    "name": "Anand nilaya beside road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39285,7 +39835,11 @@
   {
    "road_id": "GEO-0380",
    "name": "2nd cross road SS hardwaer opp",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Aquarium shop 1st cross road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39403,7 +39957,9 @@
   {
    "road_id": "GEO-0381",
    "name": "Sai Babba temple",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39492,7 +40048,9 @@
   {
    "road_id": "GEO-0382",
    "name": "1st main 14th B cross Pailayout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39581,7 +40139,9 @@
   {
    "road_id": "GEO-0383",
    "name": "9th cross prashanth layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39669,8 +40229,10 @@
   },
   {
    "road_id": "GEO-0384",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "1st cross Sp Road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39760,6 +40322,8 @@
    "road_id": "W0269",
    "name": "8th Crs",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0269",
     "method": "bbmp_street_id",
@@ -39847,8 +40411,12 @@
   },
   {
    "road_id": "GEO-0386",
-   "name": "Kaikondrahally Serenity Layout",
-   "name_method": "sheet_landmark",
+   "name": "Road from SWD",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "SWD road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -39967,6 +40535,8 @@
    "road_id": "GEO-0387",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40055,7 +40625,9 @@
   {
    "road_id": "GEO-0388",
    "name": "4th cross road Raja reddy office opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40143,8 +40715,12 @@
   },
   {
    "road_id": "GEO-0389",
-   "name": "Vinayaka temple",
-   "name_method": "most_common_landmark",
+   "name": "Sollapurada mma temple",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Vinayaka temple"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40232,8 +40808,10 @@
   },
   {
    "road_id": "GEO-0390",
-   "name": "Athlya Engineering Work Beside road",
-   "name_method": "most_common_landmark",
+   "name": "hlya Engineering Work Beside road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40321,8 +40899,10 @@
   },
   {
    "road_id": "GEO-0391",
-   "name": "Opp to Narayana School",
-   "name_method": "most_common_landmark",
+   "name": "Narayana School",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40411,7 +40991,9 @@
   {
    "road_id": "GEO-0392",
    "name": "SS Lane",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40500,7 +41082,11 @@
   {
    "road_id": "GEO-0393",
    "name": "Owners Court 5th cross LHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Owners Court 5th cross RHS"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40618,7 +41204,9 @@
   {
    "road_id": "GEO-0394",
    "name": "Devarabisanahalli cross road 3",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40707,7 +41295,9 @@
   {
    "road_id": "GEO-0395",
    "name": "Double road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40796,7 +41386,9 @@
   {
    "road_id": "GEO-0396",
    "name": "3rd cross road Sware early center",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40885,7 +41477,9 @@
   {
    "road_id": "GEO-0397",
    "name": "S R P Nivas Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -40974,7 +41568,9 @@
   {
    "road_id": "GEO-0398",
    "name": "Ambabhavani Layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41063,7 +41659,9 @@
   {
    "road_id": "GEO-0399",
    "name": "Cross road 2 Devarabisanhalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41152,7 +41750,9 @@
   {
    "road_id": "GEO-0400",
    "name": "5ht cross road Maya clinic opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41241,7 +41841,9 @@
   {
    "road_id": "GEO-0401",
    "name": "2nd cross LBS nagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41330,7 +41932,9 @@
   {
    "road_id": "GEO-0402",
    "name": "VK Reddy nivas beside road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41418,8 +42022,10 @@
   },
   {
    "road_id": "GEO-0403",
-   "name": "Mothinagar potters colony",
-   "name_method": "most_common_landmark",
+   "name": "Kanpower Industries opp road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41539,7 +42145,9 @@
   {
    "road_id": "GEO-0404",
    "name": "1st-Cross Vasavi mahal road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41628,7 +42236,9 @@
   {
    "road_id": "GEO-0405",
    "name": "5th Cross road Kuvempu Nagara Byrathi",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41716,8 +42326,12 @@
   },
   {
    "road_id": "GEO-0406",
-   "name": "Thotada road 1st cross",
-   "name_method": "most_common_landmark",
+   "name": "Thigalara badavane Main road",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Thotada road 1st cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41806,7 +42420,11 @@
   {
    "road_id": "GEO-0407",
    "name": "Nayandahalli thotada road 2nd cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Thigalara badavane road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41895,7 +42513,9 @@
   {
    "road_id": "GEO-0408",
    "name": "Sapathagiri school road lyt road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -41984,7 +42604,9 @@
   {
    "road_id": "GEO-0409",
    "name": "2nd cross Vasavi mahal road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42073,7 +42695,9 @@
   {
    "road_id": "GEO-0410",
    "name": "10th A Cross road Pattegarapalaya",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42161,8 +42785,12 @@
   },
   {
    "road_id": "GEO-0411",
-   "name": "Thimmaiah Flour Mill Road",
-   "name_method": "most_common_landmark",
+   "name": "1st A Main Road (Southern Side Only)",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Thimmaiah Flour Mill Road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42246,8 +42874,12 @@
   },
   {
    "road_id": "GEO-0412",
-   "name": "Thimmaiah Flour Mill Road",
-   "name_method": "most_common_landmark",
+   "name": "1st A Main Road (Southern Side Only)",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Thimmaiah Flour Mill Road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42333,6 +42965,8 @@
    "road_id": "GEO-0413",
    "name": "Kengeri upanagara and surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42422,6 +43056,8 @@
    "road_id": "GEO-0414",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42510,7 +43146,9 @@
   {
    "road_id": "GEO-0415",
    "name": "Shakthi nagara 1st cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42598,8 +43236,12 @@
   },
   {
    "road_id": "GEO-0416",
-   "name": "K CHANASANDRA VILLAGE INSIDE THOPU",
-   "name_method": "most_common_landmark",
+   "name": "CHANDRASHEKAR HOME",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "K CHANASANDRA VILLAGE INSIDE THOPU"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42687,8 +43329,10 @@
   },
   {
    "road_id": "GEO-0417",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Bulleward park",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42764,7 +43408,9 @@
   {
    "road_id": "GEO-0418",
    "name": "Nirvigna the Convention center opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42853,7 +43499,9 @@
   {
    "road_id": "GEO-0419",
    "name": "Om Shathi Temple Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -42941,8 +43589,10 @@
   },
   {
    "road_id": "GEO-0420",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "3rd cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43031,7 +43681,9 @@
   {
    "road_id": "GEO-0421",
    "name": "SILVER CLOUD APARTMENT 2ND MAIN ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43120,7 +43772,9 @@
   {
    "road_id": "GEO-0422",
    "name": "Ayyappa swamy temple back side road Byrathi Mla house road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43209,7 +43863,9 @@
   {
    "road_id": "GEO-0423",
    "name": "Montex Forgeindia Company road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43297,8 +43953,10 @@
   },
   {
    "road_id": "GEO-0424",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "2ND CROSS",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43386,8 +44044,10 @@
   },
   {
    "road_id": "GEO-0425",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "2ND CROSS",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43477,6 +44137,8 @@
    "road_id": "GEO-0426",
    "name": "VAISHNAVI LAYOUT",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43565,7 +44227,9 @@
   {
    "road_id": "GEO-0427",
    "name": "Byadarahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43655,6 +44319,8 @@
    "road_id": "GEO-0428",
    "name": "Kengeri upanagara and surrounding",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43743,7 +44409,9 @@
   {
    "road_id": "GEO-0429",
    "name": "Brahmins 1st Cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43831,8 +44499,10 @@
   },
   {
    "road_id": "GEO-0430",
-   "name": "subbanna garden",
-   "name_method": "most_common_landmark",
+   "name": "3rd cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -43920,8 +44590,10 @@
   },
   {
    "road_id": "GEO-0431",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "4th cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44009,8 +44681,10 @@
   },
   {
    "road_id": "GEO-0432",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "5th cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44099,7 +44773,11 @@
   {
    "road_id": "GEO-0433",
    "name": "DS Lane",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Gutta Lock and Hardware From no 33"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44216,8 +44894,10 @@
   },
   {
    "road_id": "GEO-0434",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "Jaladarshini Layout Main Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44307,6 +44987,8 @@
    "road_id": "GEO-0435",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44390,8 +45072,10 @@
   },
   {
    "road_id": "GEO-0436",
-   "name": "Byraveshwaranagara",
-   "name_method": "sheet_landmark",
+   "name": "8th main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44480,7 +45164,9 @@
   {
    "road_id": "GEO-0437",
    "name": "POOJA GARDENM 3RD A CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44570,6 +45256,8 @@
    "road_id": "GEO-0438",
    "name": "H T LINE",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44659,6 +45347,8 @@
    "road_id": "GEO-0439",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44748,6 +45438,8 @@
    "road_id": "GEO-0440",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44836,7 +45528,9 @@
   {
    "road_id": "GEO-0441",
    "name": "Gourav industries opp road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -44925,7 +45619,9 @@
   {
    "road_id": "GEO-0442",
    "name": "BBMP PU COLLEGE ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45013,8 +45709,10 @@
   },
   {
    "road_id": "GEO-0443",
-   "name": "Annapoorneshwarinagara cormel school",
-   "name_method": "most_common_landmark",
+   "name": "1st cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45103,7 +45801,9 @@
   {
    "road_id": "GEO-0444",
    "name": "Byadarahalli",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45252,7 +45952,9 @@
   {
    "road_id": "GEO-0445",
    "name": "PS Condiments near Multispeciality Road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45274,23 +45976,11 @@
      ],
      "job": "155-23-000003",
      "n": 1
-    },
-    {
-     "a": [
-      77.52436727285387,
-      12.942315364961413
-     ],
-     "b": [
-      77.52420768141747,
-      12.94192194706972
-     ],
-     "job": "155-23-000003",
-     "n": 1
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 94.1,
+   "n_segments": 1,
+   "length_m": 47.0,
    "works": [
     {
      "job_number": "155-23-000003",
@@ -45311,23 +46001,6 @@
      "primary_street_id": "W0354",
      "source_file": "155-23-000003__WB-RH--47867513-Road 85.pdf",
      "segments_here": [
-      {
-       "n": 1,
-       "len": 47.04,
-       "a": [
-        77.52436727285387,
-        12.942315364961413
-       ],
-       "b": [
-        77.52420768141747,
-        12.94192194706972
-       ],
-       "frm": "PS Condiments near Multispeciality Road",
-       "to": "Pantarapalya",
-       "work": "Concrete Road and Drain",
-       "length_check": true,
-       "length_ratio": 1.0
-      },
       {
        "n": 1,
        "len": 47.04,
@@ -45370,7 +46043,9 @@
   {
    "road_id": "GEO-0446",
    "name": "Pantarapalya door No 13A",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45459,7 +46134,9 @@
   {
    "road_id": "GEO-0447",
    "name": "Shammanna reddy layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45548,7 +46225,9 @@
   {
    "road_id": "GEO-0448",
    "name": "2nd cross road Islampura",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45667,6 +46346,8 @@
    "road_id": "GEO-0449",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45785,6 +46466,8 @@
    "road_id": "GEO-0450",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45872,8 +46555,10 @@
   },
   {
    "road_id": "GEO-0451",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "2ND CROSS",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -45963,6 +46648,8 @@
    "road_id": "GEO-0452",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46108,8 +46795,10 @@
   },
   {
    "road_id": "GEO-0453",
-   "name": "V B Layout Srinivasa Layout",
-   "name_method": "sheet_landmark",
+   "name": "V B Layout 1st main 1st Cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46199,6 +46888,8 @@
    "road_id": "W0209",
    "name": "3rd Crs Rajaram Lyt",
    "name_method": "sheet_street_name",
+   "name_confidence": "high",
+   "name_alternatives": [],
    "identity": {
     "road_key": "W0209",
     "method": "bbmp_street_id",
@@ -46288,6 +46979,8 @@
    "road_id": "GEO-0455",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46372,7 +47065,9 @@
   {
    "road_id": "GEO-0456",
    "name": "Gayathri Saw Mill road 2nd Cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46461,7 +47156,9 @@
   {
    "road_id": "GEO-0457",
    "name": "Vijaya sai Lumbini Apartment road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46550,7 +47247,9 @@
   {
    "road_id": "GEO-0458",
    "name": "KAILASAGIRI TEMPLE",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46639,7 +47338,9 @@
   {
    "road_id": "GEO-0459",
    "name": "Gayatri saw mill road 3rd Cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46715,7 +47416,9 @@
   {
    "road_id": "GEO-0460",
    "name": "Manjunatha Krupe",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46803,8 +47506,10 @@
   },
   {
    "road_id": "GEO-0461",
-   "name": "5th Main from Dr Enterprises to Manjunath nilaya",
-   "name_method": "most_common_landmark",
+   "name": "5th Main from Dr Enterprises",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46893,7 +47598,9 @@
   {
    "road_id": "GEO-0462",
    "name": "Kasavanahalli cross road 2",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -46983,6 +47690,8 @@
    "road_id": "GEO-0463",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47072,6 +47781,8 @@
    "road_id": "GEO-0464",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47218,7 +47929,9 @@
   {
    "road_id": "GEO-0465",
    "name": "ESTHER ENCLAVE 3RD CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47308,6 +48021,8 @@
    "road_id": "GEO-0466",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47397,6 +48112,8 @@
    "road_id": "GEO-0467",
    "name": "Jaladarshini Layout Main Road",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47485,7 +48202,9 @@
   {
    "road_id": "GEO-0468",
    "name": "Jai Bhuvaneshwari Layout 4th Cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47573,8 +48292,12 @@
   },
   {
    "road_id": "GEO-0469",
-   "name": "vasavi mahal road",
-   "name_method": "most_common_landmark",
+   "name": "New Bazzar street",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "vasavi mahal road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47663,7 +48386,9 @@
   {
    "road_id": "GEO-0470",
    "name": "2nd cross LBS nagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47752,7 +48477,9 @@
   {
    "road_id": "GEO-0471",
    "name": "ESTHER ENCLAVE 2ND CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47841,7 +48568,9 @@
   {
    "road_id": "GEO-0472",
    "name": "Relince smart point 2nd cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -47930,7 +48659,9 @@
   {
    "road_id": "GEO-0473",
    "name": "Maruthi Enterprises",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48005,8 +48736,10 @@
   },
   {
    "road_id": "GEO-0474",
-   "name": "ch 39 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "1st Cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48095,7 +48828,9 @@
   {
    "road_id": "GEO-0475",
    "name": "Relince smart point 1st cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48184,7 +48919,9 @@
   {
    "road_id": "GEO-0476",
    "name": "Manjunatha Layout Main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48301,8 +49038,10 @@
   },
   {
    "road_id": "GEO-0477",
-   "name": "V B Layout Srinivasa Layout",
-   "name_method": "sheet_landmark",
+   "name": "4th Cross V B Layout",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48391,7 +49130,9 @@
   {
    "road_id": "GEO-0478",
    "name": "V Legacy road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48481,6 +49222,8 @@
    "road_id": "GEO-0479",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48597,8 +49340,12 @@
   },
   {
    "road_id": "GEO-0480",
-   "name": "Kenchenahalli 10th cross dead end Beside old house",
-   "name_method": "most_common_landmark",
+   "name": "Kenchenahalli 10th cross dead beside old house",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Kenchenahalli 10th cross dead end Beside old house"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48687,7 +49434,11 @@
   {
    "road_id": "GEO-0481",
    "name": "3rd cross prashanth layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "8th cross prashanth layout"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48805,7 +49556,9 @@
   {
    "road_id": "GEO-0482",
    "name": "5th cross road Islampura",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48894,7 +49647,9 @@
   {
    "road_id": "GEO-0483",
    "name": "Dargha cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -48982,8 +49737,10 @@
   },
   {
    "road_id": "GEO-0484",
-   "name": "V B Layout Srinivasa Layout",
-   "name_method": "sheet_landmark",
+   "name": "5th CrOSS V B Layout",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49071,8 +49828,10 @@
   },
   {
    "road_id": "GEO-0485",
-   "name": "Shubha Enclave 1st avenue road to 4th main",
-   "name_method": "most_common_landmark",
+   "name": "Shubha Enclave 1st avenue road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49161,7 +49920,9 @@
   {
    "road_id": "GEO-0486",
    "name": "ESTHER ENCLAVE 1ST CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49250,7 +50011,9 @@
   {
    "road_id": "GEO-0487",
    "name": "Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49369,6 +50132,8 @@
    "road_id": "GEO-0488",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49457,7 +50222,9 @@
   {
    "road_id": "GEO-0489",
    "name": "Devarabisanahalli cross 5",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49545,8 +50312,12 @@
   },
   {
    "road_id": "GEO-0490",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "1st C Cross",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "1st Cross"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49635,7 +50406,9 @@
   {
    "road_id": "GEO-0491",
    "name": "W0263 LHS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49657,33 +50430,21 @@
      ],
      "job": "097-23-000007",
      "n": 10
-    },
-    {
-     "a": [
-      77.61843636631966,
-      13.014109597497074
-     ],
-     "b": [
-      77.61815808713438,
-      13.014218050066948
-     ],
-     "job": "097-23-000007",
-     "n": 10
     }
    ],
    "segments_not_drawn": 0,
-   "n_segments": 2,
-   "length_m": 64.9,
+   "n_segments": 1,
+   "length_m": 32.5,
    "works": [
     {
      "job_number": "097-23-000007",
-     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI UNDING AREA IN WARD NO.97, VENKATESHAPURA",
+     "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
      "work_order_no": "NO.EE/SGN/WO/07/2023-24",
      "work_order_date": "2024-02-03",
      "sanctioned": 5600000,
-     "sanctioned_year": "2024",
+     "sanctioned_year": "2023-24",
      "contractor": "GMNANDAKUMAR",
-     "contractor_reg_no": "CBSC1CIVIL168652021",
+     "contractor_reg_no": "BBSP/PWD: CBSC1CIVIL168652021",
      "extension_days": 0,
      "dlp_from": "2024-05-02",
      "dlp_to": "2025-05-01",
@@ -49692,25 +50453,8 @@
      "ward_name": "Kadugondanahalli",
      "zone": "East",
      "primary_street_id": null,
-     "source_file": "P002.pdf",
+     "source_file": "P075.pdf",
      "segments_here": [
-      {
-       "n": 10,
-       "len": 32.47,
-       "a": [
-        77.61843636631966,
-        13.014109597497074
-       ],
-       "b": [
-        77.61815808713438,
-        13.014218050066948
-       ],
-       "frm": "W0255",
-       "to": "W0263 LHS",
-       "work": "Drainage Maintenance",
-       "length_check": true,
-       "length_ratio": 1.0
-      },
       {
        "n": 10,
        "len": 32.47,
@@ -49754,6 +50498,8 @@
    "road_id": "GEO-0492",
    "name": "VAISHNAVI LAYOUT",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49843,6 +50589,8 @@
    "road_id": "GEO-0493",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -49932,6 +50680,8 @@
    "road_id": "GEO-0494",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50049,7 +50799,9 @@
   {
    "road_id": "GEO-0495",
    "name": "SLV Enterprises",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50138,7 +50890,9 @@
   {
    "road_id": "GEO-0496",
    "name": "Shubha Enclave 9th main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50228,6 +50982,8 @@
    "road_id": "GEO-0497",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50316,7 +51072,9 @@
   {
    "road_id": "GEO-0498",
    "name": "Shubha Enclave 11th C main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50404,8 +51162,10 @@
   },
   {
    "road_id": "GEO-0499",
-   "name": "Vinayaka layout RO Plant",
-   "name_method": "most_common_landmark",
+   "name": "Vinayaka layout Main road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50493,8 +51253,10 @@
   },
   {
    "road_id": "GEO-0500",
-   "name": "ch 30 Mtrs",
-   "name_method": "most_common_landmark",
+   "name": "4th Cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50583,7 +51345,9 @@
   {
    "road_id": "GEO-0501",
    "name": "kanakagiri ksm enclave 1st cross",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50673,6 +51437,8 @@
    "road_id": "GEO-0502",
    "name": "Vinayaka Layout and Harsha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50762,6 +51528,8 @@
    "road_id": "GEO-0503",
    "name": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50850,7 +51618,9 @@
   {
    "road_id": "GEO-0504",
    "name": "N S Residency road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -50940,6 +51710,8 @@
    "road_id": "GEO-0505",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51028,7 +51800,9 @@
   {
    "road_id": "GEO-0506",
    "name": "KALKERE KHANE ROAD 8TH CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51117,7 +51891,9 @@
   {
    "road_id": "GEO-0507",
    "name": "Govt school Parallel road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51206,7 +51982,9 @@
   {
    "road_id": "GEO-0508",
    "name": "Udayashankar road 2nd main",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51295,7 +52073,9 @@
   {
    "road_id": "GEO-0509",
    "name": "Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51383,8 +52163,10 @@
   },
   {
    "road_id": "GEO-0510",
-   "name": "V B Layout Srinivasa Layout",
-   "name_method": "sheet_landmark",
+   "name": "V B Layout Cross road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51473,7 +52255,9 @@
   {
    "road_id": "GEO-0511",
    "name": "1st cross Surya layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51561,8 +52345,10 @@
   },
   {
    "road_id": "GEO-0512",
-   "name": "intermediate",
-   "name_method": "most_common_landmark",
+   "name": "NEW BEL Road",
+   "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51650,8 +52436,13 @@
   },
   {
    "road_id": "GEO-0513",
-   "name": "K CHANNASANDRA GURU LAYOUT 2ND CROSS ROAD",
-   "name_method": "most_common_landmark",
+   "name": "BANJARA LAYOUT 4TH A CROSS ROAD",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "K CHANNASANDRA GURU LAYOUT 1ST CROSS ROAD",
+    "K CHANNASANDRA GURU LAYOUT 2ND CROSS ROAD"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51771,7 +52562,9 @@
   {
    "road_id": "GEO-0514",
    "name": "Cross road krishna house",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51860,7 +52653,9 @@
   {
    "road_id": "GEO-0515",
    "name": "Govt school back side road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -51950,6 +52745,8 @@
    "road_id": "GEO-0516",
    "name": "VAISHNAVI LAYOUT",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52038,7 +52835,9 @@
   {
    "road_id": "GEO-0517",
    "name": "Ambika Fancy store",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52127,7 +52926,9 @@
   {
    "road_id": "GEO-0518",
    "name": "Vinayaka layout main road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52217,6 +53018,8 @@
    "road_id": "GEO-0519",
    "name": "H T LINE",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52306,6 +53109,8 @@
    "road_id": "GEO-0520",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52395,6 +53200,8 @@
    "road_id": "GEO-0521",
    "name": "Muneshwara Temple and Vishriruthe Housee",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52479,7 +53286,9 @@
   {
    "road_id": "GEO-0522",
    "name": "2nd cross Jagadish nagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52567,8 +53376,10 @@
   },
   {
    "road_id": "GEO-0523",
-   "name": "Nayandahalli Near Aralikatte",
-   "name_method": "most_common_landmark",
+   "name": "Railway station road",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52657,7 +53468,9 @@
   {
    "road_id": "GEO-0524",
    "name": "4th cross prashanth layout",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52746,7 +53559,9 @@
   {
    "road_id": "GEO-0525",
    "name": "Devarabisanahalli cross 4",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52835,7 +53650,9 @@
   {
    "road_id": "GEO-0526",
    "name": "3rd cross Jagadish nagar",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -52925,6 +53742,8 @@
    "road_id": "GEO-0527",
    "name": "Unnamed stretch",
    "name_method": "none",
+   "name_confidence": "none",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53012,8 +53831,10 @@
   },
   {
    "road_id": "GEO-0528",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "7th E cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53101,8 +53922,10 @@
   },
   {
    "road_id": "GEO-0529",
-   "name": "Opp Muniyappa Garden",
-   "name_method": "most_common_landmark",
+   "name": "Muniyappa Garden",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53190,8 +54013,12 @@
   },
   {
    "road_id": "GEO-0530",
-   "name": "In Front Of Park",
-   "name_method": "most_common_landmark",
+   "name": "Kalway",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "Park"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53309,7 +54136,9 @@
   {
    "road_id": "GEO-0531",
    "name": "GAyathri saw mill End road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53397,8 +54226,12 @@
   },
   {
    "road_id": "GEO-0532",
-   "name": "5th Cross Muniyappa Garden Main road",
-   "name_method": "most_common_landmark",
+   "name": "5th Cross Muniyappa garden Inside",
+   "name_method": "landmark_tied",
+   "name_confidence": "low",
+   "name_alternatives": [
+    "5th Cross Muniyappa Garden Main road"
+   ],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53517,6 +54350,8 @@
    "road_id": "GEO-0533",
    "name": "H T LINE",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53605,7 +54440,9 @@
   {
    "road_id": "GEO-0534",
    "name": "Bhimba cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53694,7 +54531,9 @@
   {
    "road_id": "GEO-0535",
    "name": "Bhimba cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53783,7 +54622,9 @@
   {
    "road_id": "GEO-0536",
    "name": "Bhimba cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53871,8 +54712,10 @@
   },
   {
    "road_id": "GEO-0537",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "8th A Main",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -53961,7 +54804,9 @@
   {
    "road_id": "GEO-0538",
    "name": "CULVERTS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54191,7 +55036,9 @@
   {
    "road_id": "GEO-0539",
    "name": "CULVERTS",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54363,7 +55210,9 @@
   {
    "road_id": "GEO-0540",
    "name": "Bhimba cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54451,8 +55300,10 @@
   },
   {
    "road_id": "GEO-0541",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "8th B Main",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54541,7 +55392,9 @@
   {
    "road_id": "GEO-0542",
    "name": "Bhimba cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54629,8 +55482,10 @@
   },
   {
    "road_id": "GEO-0543",
-   "name": "Unnamed stretch",
-   "name_method": "none",
+   "name": "5th cross",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54720,6 +55575,8 @@
    "road_id": "GEO-0544",
    "name": "H T LINE",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54808,7 +55665,9 @@
   {
    "road_id": "GEO-0545",
    "name": "Bhimba cross road",
-   "name_method": "most_common_landmark",
+   "name_method": "landmark",
+   "name_confidence": "medium",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
@@ -54898,6 +55757,8 @@
    "road_id": "GEO-0546",
    "name": "H T LINE",
    "name_method": "sheet_landmark",
+   "name_confidence": "low",
+   "name_alternatives": [],
    "identity": {
     "road_key": null,
     "method": "geometry",
