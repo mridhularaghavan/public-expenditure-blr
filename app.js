@@ -96,15 +96,103 @@ const normal = s => String(s == null ? '' : s).toLowerCase()
 
 function measureCoverage() {
   const jobs = new Set(), wards = new Set(), zones = new Set(), names = [];
+  let namedRoads = 0, dateFrom = null, dateTo = null;
   ROADS.forEach(r => {
-    r.works.forEach(w => jobs.add(w.job_number));
+    r.works.forEach(w => {
+      jobs.add(w.job_number);
+      if (w.work_order_date) {
+        if (!dateFrom || w.work_order_date < dateFrom) dateFrom = w.work_order_date;
+        if (!dateTo || w.work_order_date > dateTo) dateTo = w.work_order_date;
+      }
+    });
     if (r.ward_no != null) wards.add(String(r.ward_no));
     if (r.zone) zones.add(normal(r.zone));
     if (r.ward_name) names.push(r.ward_name);
+    if ((r.identity || {}).method === 'bbmp_street_id') namedRoads++;
   });
   COVER = { works: jobs.size, wards: wards.size, zones: zones.size,
-            wardNames: names };
+            wardNames: names, namedRoads, dateFrom, dateTo };
 }
+
+// --- The persistent About panel. Written once here, in the same voice as
+// the rest of the card: state the consequence, say how a number was got,
+// name the limitation rather than let a reader assume there isn't one.
+function aboutHTML() {
+  const roads = ROADS.length;
+  const pctNamed = roads ? Math.round(COVER.namedRoads / roads * 100) : 0;
+  return '<p>BBMP works on Bengaluru’s roads constantly, and it does file '
+    + 'the paperwork — sanction, contractor, amount, completion. But it '
+    + 'sits in scanned PDFs nobody reads end to end, so a resident asking '
+    + '‘what happened on my road, and what did it cost’ has had no '
+    + 'way to answer that. This site reads those records and lays them out '
+    + 'by road, not by department form.</p>'
+
+    + '<p>It converts BBMP’s <b>Road History Data Sheets</b> — the '
+    + 'department’s own record of a work, filed as a scanned PDF — '
+    + 'into a timeline per road: what was done, when, by which contractor, '
+    + 'for how much, and the documents behind each figure.</p>'
+
+    + '<div class="label">What this covers</div>'
+    + '<p>' + roads + ' roads, carrying ' + COVER.works + ' public works, '
+    + 'across ' + COVER.wards + ' wards and ' + COVER.zones + ' zones.'
+    + (COVER.dateFrom ? ' Work order dates run from ' + monthYear(COVER.dateFrom)
+        + ' to ' + monthYear(COVER.dateTo) + '.' : '')
+    + ' A road missing here has not been read — that is not evidence no '
+    + 'work happened on it.</p>'
+
+    + '<div class="label">How roads and segments were matched</div>'
+    + '<p>Each work’s sheet prints a street id twice: once for every '
+    + 'street in the ward, and once for the one street the work was '
+    + 'actually on. Only the second is used, and only when it agrees with '
+    + 'the id printed on the segment itself. That happened for '
+    + COVER.namedRoads + ' of ' + roads + ' roads (' + pctNamed + '%). The '
+    + 'rest carry no BBMP street id and are grouped by geometry instead — '
+    + 'stretches that sit on one line, not a confirmed named road — so '
+    + 'their name is a best reading, not a certainty.</p>'
+
+    + '<div class="warnnote">'
+    + '<b>Important limits.</b> A work’s sanctioned and paid amounts are '
+    + 'for the <b>whole work</b>, which can cover several roads — they '
+    + 'are never this one road’s spend alone. Most works could not be '
+    + 'matched to a KPPP tender record; an unmatched work is not evidence '
+    + 'the tender never existed, only that the two systems do not print a '
+    + 'shared key. Figures read off scans by a model are checked by '
+    + 'arithmetic where possible, but are not an audit. Contractor PAN, GST '
+    + 'and trade licence documents are excluded and never published.'
+    + '</div>';
+}
+
+// --- What's built and what isn't, in the site's own words rather than a
+// separate tracker only its maintainer can see. Kept short: a citizen
+// opening this wants to know the state of the record, not a backlog.
+function roadmapHTML() {
+  return '<div class="label">Built</div>'
+    + '<ul class="roadmap"><li>The road, not the work order, as the record’s '
+    + 'core object — a citizen asks about a road, not a job number</li>'
+    + '<li>' + ROADS.length + ' roads with a timeline of every work read '
+    + 'on them, each with its budget head, defect liability, completion '
+    + 'certificate, and the documents behind it</li></ul>'
+
+    + '<div class="label">Next</div>'
+    + '<ul class="roadmap">'
+    + '<li>Scale the road model past the pilot it was built and tested on</li>'
+    + '<li>The tender ↔ work join: 2 of 19 works link so far in testing. '
+    + 'Most Road History documents print a different, BBMP-internal number '
+    + 'that does not reach the tender records — this needs a real fix, '
+    + 'not a wider search</li>'
+    + '<li>Move locations from ward-level to segment-level, citywide</li>'
+    + '<li>Bring this map onto the corrected road model at full scale</li>'
+    + '<li>Read the contents of Measurement Book, Quality Control and '
+    + 'Completion Certificate documents — today they are classified '
+    + 'but unread</li></ul>';
+}
+
+function openInfo(title, html) {
+  $('aboutTitle').textContent = title;
+  $('aboutBody').innerHTML = html;
+  $('aboutOverlay').hidden = false;
+}
+function closeAbout() { $('aboutOverlay').hidden = true; }
 
 // Is this locality one of the wards that has been read? Spellings vary
 // between sheets - Bellandur, Bellanduru, Bollanduru are the same ward - so
@@ -191,7 +279,18 @@ function init() {
   $('locate').onclick = locate;
   $('back').onclick = backToMap;
   $('grab').onclick = () => $('panel').classList.toggle('tall');
+  $('aboutBtn').onclick = () => openInfo('About this project', aboutHTML());
+  $('roadmapLink').onclick = e => {
+    e.preventDefault();
+    openInfo('Public roadmap', roadmapHTML());
+  };
+  // No feedback destination decided yet — inert rather than a dead link
+  // to nowhere. Swap for a real address or form and this guard goes.
+  $('feedbackLink').onclick = e => e.preventDefault();
+  $('aboutClose').onclick = closeAbout;
+  $('aboutOverlay').onclick = e => { if (e.target.id === 'aboutOverlay') closeAbout(); };
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !$('aboutOverlay').hidden) { closeAbout(); return; }
     if (e.key === 'Escape' && sel) backToMap();
   });
   keyboardLift();
@@ -643,6 +742,35 @@ const boundsOf = r => r.geometry.length
   ? L.latLngBounds(r.geometry.flatMap(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]))
   : null;
 
+// --- A work order is not the same thing as a road. 107 of 122 works in
+// this set touch more than one road - one touches 37 - and until now a
+// reader reading one road had no way to see the others the same work
+// covers. Cheap to compute: every road already carries the full works
+// array in memory.
+function siblingRoads(jobNumber, excludeRoadId) {
+  return ROADS.filter(r => r.road_id !== excludeRoadId
+    && r.works.some(w => w.job_number === jobNumber))
+    .map(r => ({ road_id: r.road_id, name: r.name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+// 'Asphalting' names the tick box, not the project. The work order names
+// what was actually executed. Where that work order also touches other
+// roads - true for 107 of 122 works - the connector opens to list them,
+// rather than leaving each road reading as if it were done alone.
+function woConnector(w, roadId) {
+  const lede = (w.work_order_no ? '<b>' + esc(w.work_order_no) + '</b>: ' : '')
+    + esc(w.work_name);
+  const sibs = siblingRoads(w.job_number, roadId);
+  if (!sibs.length) return '<p class="note">' + lede + '</p>';
+  return '<details class="wolink"><summary class="note">' + lede
+    + '<span class="wolink-n">+' + sibs.length + (sibs.length === 1
+        ? ' other road on this work order' : ' other roads on this work order')
+    + '</span></summary><div class="wolink-list">' + sibs.map(s =>
+        '<a class="road-link" data-road="' + esc(s.road_id) + '">'
+        + esc(s.name) + '</a>').join('') + '</div></details>';
+}
+
 function openRoad(id) {
   const r = ROADS.find(x => x.road_id === id);
   if (!r) return;
@@ -664,6 +792,10 @@ function openRoad(id) {
   rec.querySelectorAll('.jump').forEach(j => j.onclick = () => {
     const g = r.geometry[+j.dataset.i];
     fitTo(L.latLngBounds([[g.a[1], g.a[0]], [g.b[1], g.b[0]]]));
+  });
+  rec.querySelectorAll('.road-link').forEach(a => a.onclick = e => {
+    e.preventDefault();
+    openRoad(a.dataset.road);
   });
 
   paint();
@@ -780,9 +912,14 @@ function roadView(r) {
 // --- what happened here, in order, with its evidence folded inside
 function timeline(r) {
   const today = new Date().toISOString().slice(0, 10);
+  const piped = r.works.length > 1;
   let h = '<div class="tl"><span class="label">'
-    + (r.works.length > 1 ? 'Everything done here, oldest first'
-                          : 'The work done here') + '</span>';
+    + (piped ? 'Everything done here, oldest first'
+             : 'The work done here') + '</span>'
+    // More than one work on a road is not several unrelated sections —
+    // it is one history. A single pipe runs down the left of it and
+    // each work is a node on that pipe, instead of a stack of panels.
+    + (piped ? '<div class="tl-rail">' : '');
 
   r.works.forEach((w, i) => {
     const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
@@ -801,6 +938,11 @@ function timeline(r) {
           + esc(w.contractor_display || w.contractor
                 || 'not stated on the sheet') + '</b></div>'
       + paidTo(w)
+      // 'Asphalting' names the tick box, not the project. The work order
+      // names what was actually executed - the connector between the two
+      // was missing, so a reader had no way to see they're the same thing.
+      + ((w.work_types || []).length && w.work_name
+          ? woConnector(w, r.road_id) : '')
       + '<div class="money">'
       + '<div>Sanctioned<b>' + (money(w.sanctioned) || '—') + '</b></div>'
       + (c.contract_value ? '<div>Agreed<b>' + money(c.contract_value) + '</b>'
@@ -821,7 +963,7 @@ function timeline(r) {
       + payments(w, c, m) + segments(r, w) + documents(w)
       + '</article>';
   });
-  return h + '</div>';
+  return h + (piped ? '</div>' : '') + '</div>';
 }
 
 // The Completion Certificate, stated rather than buried in the document list.
@@ -845,6 +987,13 @@ function completion(cc) {
       + 'sanctioned amount';
     line += '. ';
   }
+  // Stated because the certificate states it, not computed from the two
+  // dates already on this card. Whether that counts as on time is for the
+  // reader, not a verdict this line hands them.
+  if (cc.stipulated_days) line += (cc.certified_within_time
+    ? 'It certified the work as completed within the stipulated '
+    : 'It stated a stipulated time of ') + '<b>' + cc.stipulated_days
+    + ' days</b>. ';
   if (!line) line = 'A completion certificate was read, but it stated neither '
     + 'a date nor a final cost. ';
   return '<div class="cc' + (shaky ? ' shaky' : '') + '">'
@@ -909,19 +1058,26 @@ function paidTo(w) {
 }
 
 // --- Which pot the money came out of. Populated on every bill in the set,
-// 17 distinct heads. Four of them are a named officeholder's discretionary
-// grant, which answers 'who chose this road' in one line, so that is said
-// plainly rather than left inside a budget code.
+// 17 distinct heads. Four are a named officeholder's discretionary grant —
+// the official wording already says so ('Commissioner Discretionary
+// Grants'), so the card states the code and that wording plainly and adds
+// no sentence of its own on who 'chose' the work.
 function budgetHead(m) {
   const hs = m.budget_heads || [];
   if (!hs.length) return '';
-  return hs.map(h => '<div class="src">'
-    + (h.plain ? '<b class="lede">' + esc(h.plain) + '</b>' : '')
-    + (h.discretionary && !/chose this work/.test(h.plain || '')
-        ? '<span class="flagtxt">A named officeholder chose this work.</span>'
-        : '')
-    + '<span class="cut">' + esc([h.code, h.official_name]
-        .filter(Boolean).join(' — ')) + '</span></div>').join('');
+  return hs.map(h => {
+    const name = h.official_name || '';
+    // A trailing '(...)' is the sheet's own aside — split it out as quiet
+    // metadata, but never reword what is inside it.
+    const p = name.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    const main = p ? p[1] : name;
+    const meta = p ? p[2] : '';
+    return '<div class="bhead">'
+      + (h.code ? '<code class="bcode">' + esc(h.code) + '</code>' : '')
+      + esc(main)
+      + (meta ? '<div class="cut">' + esc(meta) + '</div>' : '')
+      + '</div>';
+  }).join('');
 }
 
 // --- 'First and Final' is the common case, not the rule. 57 of 171 bills
@@ -958,6 +1114,10 @@ function payments(w, c, m) {
     c.contract_value ? ['Agreed', money(c.contract_value)
       + (c.discount_pct != null ? ' (' + c.discount_pct + '% below sanction)' : '')] : null,
     c.agreement_date ? ['Agreement dated', niceDate(c.agreement_date)] : null,
+    (c.tender_notification_numbers || []).length ? ['Tender notification',
+      c.tender_notification_numbers.map(esc).join(', ')
+      + '<div class="cut">BBMP’s own number for this tender — does not '
+      + 'reach the KPPP e-procurement record.</div>'] : null,
     m.gross_paid ? ['Paid', money(m.gross_paid) + ' gross, ' + money(m.net_paid)
       + ' net, over ' + m.n_bills + ' bill' + (m.n_bills > 1 ? 's' : '')] : null,
     (m.bill_types || []).length ? ['Bill type',
@@ -973,10 +1133,10 @@ function payments(w, c, m) {
   return disclose('Payments', money(m.net_paid) || money(w.sanctioned) || '',
     '<table class="kv">' + rows.map(x =>
       '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>'
+    + instalments(m)
     + ((m.budget_heads || []).length
         ? '<div class="label">Budget head</div>'
           + budgetHead(m) : '')
-    + instalments(m)
     + '<div class="warnnote">These figures are for the whole work. A work can '
     + 'cover several roads, so this is not this road’s spend alone.'
     + (c.contract_value ? ' The agreed figure was read from a scanned agreement '

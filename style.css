@@ -199,6 +199,19 @@ a{color:var(--ink)}
 /* The gap already draws the rule between two entries. */
 .gap + .ev{border-top:0;padding-top:var(--s3)}
 
+/* More than one work on a road: they are one history, not a stack of
+   sections, so a single pipe runs down the left of the whole timeline
+   and each work is a node on it. Replaces the horizontal rules above
+   with one continuous vertical one. */
+.tl-rail{position:relative;margin-left:4px;padding-left:17px;
+  border-left:1px solid var(--rule-2)}
+.tl-rail .ev{border-top:0;padding:var(--s4) 0 var(--s5);position:relative}
+.tl-rail .ev:first-of-type{padding-top:0}
+.tl-rail .ev::before{content:'';position:absolute;left:-21.5px;top:3px;
+  width:9px;height:9px;border-radius:50%;background:var(--paper);
+  border:2px solid var(--ink)}
+.tl-rail .gap{border-top:0}
+
 .money{display:flex;gap:var(--s5);margin-top:var(--s3);flex-wrap:wrap}
 .money div{font-size:var(--t-micro);letter-spacing:.07em;text-transform:uppercase;
   color:var(--gray);font-weight:600}
@@ -320,9 +333,103 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   .facts{margin:var(--s3)}
   .rhead h2{font-size:27px}
   .panel-scroll{-webkit-overflow-scrolling:touch}
+  .info-strip{padding:var(--s3)}
+
+  /* The about card becomes a sheet of its own, anchored to the bottom -
+     the same idiom as the panel itself, not a second floating dialog
+     language on top of it. */
+  .about-overlay{align-items:flex-end;padding:0}
+  .about-card{max-width:none;max-height:80vh;border-radius:var(--r-pane)
+    var(--r-pane) 0 0;border-left:0;border-right:0;border-bottom:0;
+    padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom))}
 }
 
 /* Where the money came from, and whether it arrived in one piece. */
 .src { margin: .5rem 0; line-height: 1.45; }
-.src b.lede { display: block; }
-.src .cut { display: block; margin-top: .15rem; }
+
+/* A work order is not a road. Where the same job also touches other
+   roads - true for most jobs in this set, one touches 37 - this opens
+   into the list of them, instead of each road reading as if the work
+   happened there alone. Overrides the generic details/summary rules
+   below: those are tuned for a short uppercase label, this holds a full
+   descriptive sentence and has to read like the plain note it replaced. */
+.wolink{border-top:0;margin:var(--s3) 0 0}
+.wolink summary{display:block;padding:0;margin:0;font-size:var(--t-caption);
+  font-weight:400;letter-spacing:0;text-transform:none;color:var(--gray);
+  line-height:1.5;cursor:pointer;list-style:none}
+.wolink summary::-webkit-details-marker{display:none}
+.wolink summary::after{content:'';display:inline-block;margin-left:5px;
+  width:5px;height:5px;border-right:1.5px solid var(--gray);
+  border-bottom:1.5px solid var(--gray);transform:rotate(45deg);
+  vertical-align:2px}
+.wolink[open] summary::after{transform:rotate(-135deg);vertical-align:0}
+.wolink summary:hover{color:var(--ink)}
+.wolink-n{display:inline-block;margin-left:6px;font-size:var(--t-micro);
+  font-weight:600;color:var(--ink);background:var(--paper-2);
+  border-radius:3px;padding:1px 6px;white-space:nowrap;vertical-align:1px}
+.wolink-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s2)}
+.road-link{font-size:var(--t-micro);font-weight:600;color:var(--ink);
+  background:var(--paper-2);border-radius:3px;padding:3px 8px;
+  text-decoration:none;cursor:pointer}
+.road-link:hover{background:var(--ink);color:var(--ink-on-dark)}
+
+/* A quiet trailing note — a span reads inline (payee name cut at 20
+   characters, a discount off the sanctioned amount), a div reads as its
+   own line (a budget head's parenthetical aside). Same colour either way. */
+.cut{font-size:var(--t-micro);color:var(--gray)}
+
+/* A disclose() section's own sub-heading, e.g. 'Budget head'. Matches the
+   gray micro-caps label used everywhere else on the card (.gap, .cc .state,
+   .liab .state) — this one had been left with no rule, so it rendered as
+   plain body text, no calmer or quieter than the sentence below it. */
+.dbody > .label, #aboutBody .label{font-size:var(--t-micro);
+  letter-spacing:.09em;text-transform:uppercase;font-weight:600;
+  color:var(--gray);margin:var(--s4) 0 var(--s2)}
+
+/* One budget head: a compact code, the source wording, and — only if the
+   sheet itself set an aside in parentheses — that aside as a quiet second
+   line. No sentence is added interpreting what the code means. */
+.bhead{font-size:var(--t-small);line-height:1.45;padding:6px 0;
+  border-bottom:1px solid var(--rule)}
+.bhead:last-child{border-bottom:0}
+.bcode{display:inline-block;font-size:var(--t-micro);font-weight:600;
+  color:var(--ink);background:var(--paper-2);border-radius:3px;
+  padding:1px 5px;margin-right:6px;vertical-align:1px}
+
+/* --- The info strip: persistent, slim, outside panel-scroll so it never
+   scrolls away and never covers the map. Same three quiet controls as
+   .back — text, not buttons dressed up as buttons. */
+.info-strip{display:flex;align-items:center;flex:0 0 auto;
+  border-top:var(--border);padding:var(--s3) var(--s4);gap:var(--s4)}
+.info-strip button,.info-strip a{font-size:var(--t-caption);
+  font-weight:600;letter-spacing:.02em;color:var(--gray);
+  text-decoration:none;white-space:nowrap}
+.info-strip button:hover,.info-strip a:hover{color:var(--ink)}
+.info-strip a:last-child{margin-left:auto}
+.info-strip .pending{opacity:.5;cursor:default}
+.info-strip .pending:hover{color:var(--gray)}
+
+.roadmap{margin:0 0 var(--s3);padding-left:1.1em;font-size:var(--t-small);
+  line-height:1.6}
+.roadmap li{margin-bottom:var(--s2)}
+.roadmap li:last-child{margin-bottom:0}
+
+/* --- About: opened on request, so it may cover part of the screen while
+   open — the persistent strip that opens it does not. Flat, bordered,
+   no shadow, same as every other surface on this site. */
+.about-overlay{position:fixed;inset:0;z-index:900;
+  background:rgba(16,25,32,.45);display:flex;align-items:center;
+  justify-content:center;padding:var(--s4)}
+.about-card{position:relative;width:100%;max-width:540px;
+  max-height:min(640px,86vh);overflow:auto;background:var(--paper);
+  border:var(--border-ink);border-radius:var(--r-pane);
+  padding:var(--s5) var(--s5) var(--s6)}
+.about-card h2{font-size:var(--t-display);font-weight:400;
+  letter-spacing:0;margin:0 0 var(--s4)}
+.about-card p{font-size:var(--t-small);line-height:1.6;margin:0 0 var(--s3)}
+.about-close{position:absolute;top:var(--s4);right:var(--s4);
+  width:28px;height:28px;display:flex;align-items:center;
+  justify-content:center;border:var(--border-ink);border-radius:var(--r-control);
+  color:var(--ink)}
+.about-close:hover{background:var(--ink);color:var(--ink-on-dark)}
+.about-close svg{width:13px;height:13px}
