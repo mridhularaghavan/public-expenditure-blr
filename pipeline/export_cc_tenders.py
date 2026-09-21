@@ -19,8 +19,8 @@ def _path(var: str, default: pathlib.Path) -> pathlib.Path:
     return pathlib.Path(v).expanduser().resolve() if v else default
 
 
-CC = _path("CC_OUT", ROOT / "pipeline/cc") / "completion.json"
-LINKS = _path("TENDER_OUT", ROOT / "pipeline/tender_link") / "links.json"
+CC = _path("CC_OUT", ROOT / "pipeline/cc_current") / "completion.json"
+LINKS = _path("TENDER_OUT", ROOT / "pipeline/tender_link_current") / "links.json"
 CONTRACTS = _path("CONTRACTS_OUT", ROOT / "data/contracts.json")
 OUT = _path("CSV_OUT", ROOT / "out")
 

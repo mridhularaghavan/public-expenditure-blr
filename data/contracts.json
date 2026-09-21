@@ -1,16 +1,16 @@
 {
- "generated": "2026-09-19",
+ "generated": "2026-09-20",
  "scope": "51 wards across 8 zones",
  "source": "WO-6 Agreement, WO-4 Schedule B and WO-9 Tender notification, read by vision; every figure checked against the sanctioned amount from the Road History sheet.",
  "caveat": "The contract value is read from a scanned document by a model. It is checked by arithmetic, not confirmed by a second source. Never present it as audited.",
  "counts": {
-  "with_completion": 59,
-  "jobs": 78,
-  "with_contract_value": 56,
+  "with_completion": 57,
+  "jobs": 65,
+  "with_contract_value": 55,
   "with_indent": 30,
   "flagged": 13,
   "disagreements": 6,
-  "package_level_rejected": 19
+  "package_level_rejected": 10
  },
  "contracts": {
   "018-17-000045": {
@@ -696,7 +696,7 @@
    "paid_net": 6727925,
    "paid_gross": 7142681,
    "net_vs_contract": 0.195,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 34537337.0,
@@ -765,7 +765,18 @@
      "ratio_to_net_paid": 7.0222
     }
    ],
-   "completion": null
+   "completion": {
+    "completed_on": null,
+    "final_cost": null,
+    "saving": null,
+    "excess": null,
+    "verdict": "rejected",
+    "stated": null,
+    "note": "final is 0.04x sanction \u2014 misread",
+    "method": "completion_certificate_read_by_vision",
+    "confidence": "medium",
+    "source_slot": "WB-CC"
+   }
   },
   "052-23-000003": {
    "job_number": "052-23-000003",
@@ -792,7 +803,7 @@
    "paid_net": 36772853,
    "paid_gross": 42549788,
    "net_vs_contract": 0.419,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 412000.0,
@@ -943,7 +954,7 @@
    "paid_net": 20156928,
    "paid_gross": 21341229,
    "net_vs_contract": 0.16,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 140691070.0,
@@ -1019,7 +1030,7 @@
    "paid_net": 38006866,
    "paid_gross": 41372701,
    "net_vs_contract": 0.367,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 105700000.0,
@@ -1100,7 +1111,7 @@
    "paid_net": 31260825,
    "paid_gross": 33678490,
    "net_vs_contract": 0.218,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 143248797.0,
@@ -1135,7 +1146,7 @@
    "paid_net": 2527640,
    "paid_gross": 2681533,
    "net_vs_contract": 1.494,
-   "payment_flag": "net paid is 1.49x the agreed amount — check",
+   "payment_flag": "net paid is 1.49x the agreed amount \u2014 check",
    "candidates": [
     {
      "value": 100000000.0,
@@ -1225,13 +1236,13 @@
    "tender_notification_numbers": [
     "No.EE/MDP/E-PMT/07/22-23",
     "TND. No.09/2022-23",
-    "ಕಂ/ಮ/ಮ/ಟೆಂಡರ್/07/2022-23"
+    "\u0c95\u0c82/\u0cae/\u0cae/\u0c9f\u0cc6\u0c82\u0ca1\u0cb0\u0ccd/07/2022-23"
    ],
    "tender_indent": null,
    "paid_net": 85462455,
    "paid_gross": 96445846,
    "net_vs_contract": 45.984,
-   "payment_flag": "net paid is 45.98x the agreed amount — check",
+   "payment_flag": "net paid is 45.98x the agreed amount \u2014 check",
    "candidates": [
     {
      "value": 128615560.0,
@@ -1269,7 +1280,7 @@
    "sanctioned": 2000000,
    "contract_value": 3414372.0,
    "discount_pct": null,
-   "method": "agreement_read_by_vision, checked against the amount actually paid — the sanctioned amount disagrees",
+   "method": "agreement_read_by_vision, checked against the amount actually paid \u2014 the sanctioned amount disagrees",
    "confidence": "low",
    "confidence_note": "This figure is far above the sanctioned amount on the Road History sheet, but within a plausible band of what BBMP actually paid. The two documents disagree and we have not decided which is right.",
    "disagreement": {
@@ -1346,7 +1357,7 @@
    "sanctioned": 40000000,
    "contract_value": 3671112.0,
    "discount_pct": null,
-   "method": "agreement_read_by_vision, checked against the amount actually paid — the sanctioned amount disagrees",
+   "method": "agreement_read_by_vision, checked against the amount actually paid \u2014 the sanctioned amount disagrees",
    "confidence": "low",
    "confidence_note": "This figure is far above the sanctioned amount on the Road History sheet, but within a plausible band of what BBMP actually paid. The two documents disagree and we have not decided which is right.",
    "disagreement": {
@@ -1672,7 +1683,7 @@
    "paid_net": 4794464,
    "paid_gross": 5021081,
    "net_vs_contract": 1.418,
-   "payment_flag": "net paid is 1.42x the agreed amount — check",
+   "payment_flag": "net paid is 1.42x the agreed amount \u2014 check",
    "candidates": [
     {
      "value": 3381881.0,
@@ -1847,7 +1858,7 @@
    "sanctioned": 100000,
    "contract_value": 879379.0,
    "discount_pct": null,
-   "method": "agreement_read_by_vision, checked against the amount actually paid — the sanctioned amount disagrees",
+   "method": "agreement_read_by_vision, checked against the amount actually paid \u2014 the sanctioned amount disagrees",
    "confidence": "low",
    "confidence_note": "This figure is far above the sanctioned amount on the Road History sheet, but within a plausible band of what BBMP actually paid. The two documents disagree and we have not decided which is right.",
    "disagreement": {
@@ -2069,7 +2080,7 @@
    "paid_net": 22905882,
    "paid_gross": 26609471,
    "net_vs_contract": 0.175,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 150000000.0,
@@ -2446,7 +2457,7 @@
    "tender_notification_numbers": [
     "EE/MDP/R-PMT/16/21-22",
     "EE/MDP/TEND/16/21-22",
-    "ಸಾ.ನ್ಯಾ.ಸ್ಥಾ.ಸ./9/2020-21"
+    "\u0cb8\u0cbe.\u0ca8\u0ccd\u0caf\u0cbe.\u0cb8\u0ccd\u0ca5\u0cbe.\u0cb8./9/2020-21"
    ],
    "tender_indent": "49756",
    "paid_net": 8690185,
@@ -2665,7 +2676,7 @@
    "paid_net": 18379948,
    "paid_gross": 27591391,
    "net_vs_contract": 5.829,
-   "payment_flag": "net paid is 5.83x the agreed amount — check",
+   "payment_flag": "net paid is 5.83x the agreed amount \u2014 check",
    "candidates": [
     {
      "value": 120000000.0,
@@ -2717,9 +2728,9 @@
     "final_cost": null,
     "saving": null,
     "excess": null,
-    "verdict": "rejected",
+    "verdict": "not stated",
     "stated": null,
-    "note": "final is 0.18x sanction — misread",
+    "note": null,
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
@@ -2750,7 +2761,7 @@
    "paid_net": 45413575,
    "paid_gross": 51185621,
    "net_vs_contract": 0.381,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 120000000.0,
@@ -2827,7 +2838,7 @@
    "paid_net": 21709042,
    "paid_gross": 23524500,
    "net_vs_contract": 0.182,
-   "payment_flag": "net paid is far below the agreed amount — part billed, or the bills do not cover this contract",
+   "payment_flag": "net paid is far below the agreed amount \u2014 part billed, or the bills do not cover this contract",
    "candidates": [
     {
      "value": 120000000.0,
@@ -2911,7 +2922,7 @@
    ],
    "contractor_on_road_history": "KRISHNAMURTHY P A",
    "tender_notification_numbers": [
-    "BBMP/EE/MD/TENØ/05/2019-20",
+    "BBMP/EE/MD/TEN\u00d8/05/2019-20",
     "CE/AS/65/19-20"
    ],
    "tender_indent": null,
@@ -2987,7 +2998,7 @@
    "contractor_on_agreement": [],
    "contractor_on_road_history": "chowdeshwarianterprisespropganilkumar",
    "tender_notification_numbers": [
-    "ಬಿಬಿಎಂಪಿ/ಕಾಅ/ಮುವಿ/ಇ-ಪ್ರ/16/21-22"
+    "\u0cac\u0cbf\u0cac\u0cbf\u0c8e\u0c82\u0caa\u0cbf/\u0c95\u0cbe\u0c85/\u0cae\u0cc1\u0cb5\u0cbf/\u0c87-\u0caa\u0ccd\u0cb0/16/21-22"
    ],
    "tender_indent": null,
    "paid_net": 8750112,
@@ -3067,11 +3078,11 @@
    "disagreement": null,
    "agreement_date": null,
    "contractor_on_agreement": [
-    "ಶ್ರೀ.ಅಜಯ್.ಆರ್ (ಎ.ಡಿ.ಆರ್.ಕನ್‌ಸ್ಟಕ್ಷನ್‌)"
+    "\u0cb6\u0ccd\u0cb0\u0cc0.\u0c85\u0c9c\u0caf\u0ccd.\u0c86\u0cb0\u0ccd (\u0c8e.\u0ca1\u0cbf.\u0c86\u0cb0\u0ccd.\u0c95\u0ca8\u0ccd\u200c\u0cb8\u0ccd\u0c9f\u0c95\u0ccd\u0cb7\u0ca8\u0ccd\u200c)"
    ],
    "contractor_on_road_history": "AjayRADRconstructionContractor",
    "tender_notification_numbers": [
-    "ಬಿಬಿಎಂಪಿ/ಕಾಅ/ಮವಿ/ಇ-ಪ್ರು/21/20-21"
+    "\u0cac\u0cbf\u0cac\u0cbf\u0c8e\u0c82\u0caa\u0cbf/\u0c95\u0cbe\u0c85/\u0cae\u0cb5\u0cbf/\u0c87-\u0caa\u0ccd\u0cb0\u0cc1/21/20-21"
    ],
    "tender_indent": null,
    "paid_net": 8424635,
@@ -3222,14 +3233,14 @@
    "tender_notification_numbers": [
     "EE(BTM)/Ae/e-Proc/07/22-23",
     "EE(GRN)/TN/GL-13/2022-23",
-    "EE/ಬಿ.ಎಫ್.ಇ/ಟಿ/ಎ-ಪ್ರೊಕ್ಯೂರ್/07/2022-23",
+    "EE/\u0cac\u0cbf.\u0c8e\u0cab\u0ccd.\u0c87/\u0c9f\u0cbf/\u0c8e-\u0caa\u0ccd\u0cb0\u0cca\u0c95\u0ccd\u0caf\u0cc2\u0cb0\u0ccd/07/2022-23",
     "No.EE.A.(29.30.20.)/2.2/2-25/07/2022-23"
    ],
    "tender_indent": null,
    "paid_net": 3964631,
    "paid_gross": 4698187,
    "net_vs_contract": 1.532,
-   "payment_flag": "net paid is 1.53x the agreed amount — check",
+   "payment_flag": "net paid is 1.53x the agreed amount \u2014 check",
    "candidates": [
     {
      "value": 1529777.0,
@@ -3716,365 +3727,18 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
-  },
-  "204-24-000002": {
-   "job_number": "204-24-000002",
-   "sanctioned": 50000000,
-   "contract_value": 41346969.23,
-   "discount_pct": 17.3,
-   "method": "agreement_read_by_claude, checked against the sanctioned amount",
-   "confidence": "medium",
-   "confidence_note": "Read directly from the Work Agreement (No EE/BSD/AGR/34/2023-24), no Gemini key configured this session so read by Claude, not the usual vision pipeline. The document itself frames the awarded rate as '4.56% Above' a separate SR-2021-22 schedule-rate estimate of Rs 3,95,45,245.16 — that is not the administrative sanction. discount_pct here is against the sanctioned amount (Rs 5.00 cr), matching this site's convention elsewhere, not the document's own framing. Not confirmed against a second document for the exact contract figure.",
-   "disagreement": null,
-   "agreement_date": "2024-02-21",
-   "contractor_on_agreement": [
-    "H B Rajendra"
-   ],
-   "contractor_on_road_history": "SRIHBRAJENDRA",
-   "tender_notification_numbers": [
-    "EE/BSD/Tend/16/2022-23"
-   ],
-   "tender_indent": null,
-   "paid_net": 46063790,
-   "paid_gross": 48781800,
-   "net_vs_contract": 1.114,
-   "payment_flag": null,
-   "candidates": [
-    {
-     "value": 41346969.23,
-     "slot": "WO-6",
-     "doc": "204-24-000002-WO-6--64491118-Agree.pdf",
-     "pass": "claude_read",
-     "ratio_to_sanctioned": 0.8269,
-     "verdict": "contract_value"
-    },
-    {
-     "value": 475000.0,
-     "slot": "WO-6",
-     "doc": "204-24-000002-WO-6--81787428-Agree.pdf",
-     "pass": "claude_read",
-     "ratio_to_sanctioned": 0.0095,
-     "verdict": "different_contract_dpr_consultancy"
-    }
-   ],
-   "completion": {
-    "completed_on": "2024-09-06",
-    "final_cost": 48781800,
-    "saving": 1218200,
-    "excess": null,
-    "verdict": "under sanction",
-    "stated": null,
-    "note": "Confirmed three independent ways: the printed Excess/Savings figure (Rs 12,18,200) matches sanctioned minus claimed exactly; the claimed-bill figure (Rs 4,87,81,800) matches this job's first bill gross in the payments ledger to the rupee; and the handwritten completion date matches this road's independently-sourced defect-liability start date (2024-09-06) exactly. Note: the agreement's own clause 7 states a one-year guarantee period, but the recorded defect liability period runs three years (2024-09-06 to 2027-09-06) — not reconciled here, flagged as-is.",
-    "method": "completion_certificate_read_by_claude",
-    "confidence": "high",
-    "source_slot": "WB-CC",
-    "stipulated_days": 180,
-    "certified_within_time": true
-   }
-  },
-  "018-17-000032": {
-   "job_number": "018-17-000032",
-   "sanctioned": 2000000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "No agreement (WO-6) document was catalogued for this job.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "N Dileep Kumar",
-   "tender_notification_numbers": [],
-   "tender_indent": null,
-   "paid_net": 1899357,
-   "paid_gross": 1998081,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
    "completion": {
     "completed_on": null,
-    "final_cost": 1998081,
-    "saving": 1919,
+    "final_cost": 4046280,
+    "saving": 953720,
     "excess": null,
     "verdict": "under sanction",
     "stated": null,
-    "note": "The claimed-bill figure was hard to read on the scan (looked like Rs 1,99,808), but the printed Savings figure (Rs 1,919) only reconciles against the sanctioned amount (Rs 20,00,000) if the true claimed figure is Rs 19,98,081 — used here per this project's rule that arithmetic decides over a raw read. Confirmed: matches this job's gross paid in the ledger to the rupee. Date of completion and stipulated time were left blank on the form.",
-    "method": "completion_certificate_read_by_claude",
-    "confidence": "high",
+    "note": null,
+    "method": "completion_certificate_read_by_vision",
+    "confidence": "medium",
     "source_slot": "WB-CC"
    }
-  },
-  "131-20-000006": {
-   "job_number": "131-20-000006",
-   "sanctioned": 6000000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "No agreement (WO-6) document was catalogued for this job.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AJAYR",
-   "tender_notification_numbers": [],
-   "tender_indent": null,
-   "paid_net": 4729594,
-   "paid_gross": 5666089,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": {
-    "completed_on": "2022-12-16",
-    "final_cost": 5666089,
-    "saving": 333911,
-    "excess": null,
-    "verdict": "under sanction",
-    "stated": null,
-    "note": "Sanctioned printed as Rs 60,60,610 on the scan but that does not reconcile; Rs 60,00,000 does (claimed + savings = sanctioned exactly), and matches this job's own sanctioned amount already on record. Final cost confirmed against the ledger to the rupee. This road's recorded defect-liability start (2021-06-05) predates this completion date by ~18 months — noted, not reconciled. Stipulated time (90 days) was stated but neither certification option on the form was legibly marked, so no on-time/delayed reading is recorded either way.",
-    "method": "completion_certificate_read_by_claude",
-    "confidence": "high",
-    "source_slot": "WB-CC"
-   }
-  },
-  "131-20-000007": {
-   "job_number": "131-20-000007",
-   "sanctioned": 6000000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "No agreement (WO-6) document was catalogued for this job.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AJAYR",
-   "tender_notification_numbers": [],
-   "tender_indent": null,
-   "paid_net": 4760226,
-   "paid_gross": 5744414,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": {
-    "completed_on": null,
-    "final_cost": 5744414,
-    "saving": 255586,
-    "excess": null,
-    "verdict": "under sanction",
-    "stated": null,
-    "note": "Confirmed against the ledger to the rupee. Date of completion was left blank on the form. Stipulated time (90 days) was stated but neither certification option was legibly marked.",
-    "method": "completion_certificate_read_by_claude",
-    "confidence": "high",
-    "source_slot": "WB-CC"
-   }
-  },
-  "149-21-000003": {
-   "job_number": "149-21-000003",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 10 jobs at once (150-21-000007/008/009, 149-21-000002/003/004, 084-21-000003/004/017/018) under one combined contract price (Rs 8,91,77,934) — Tender Notification EE/MDP/E-PMT/16/21-22. The per-job line-item estimates in the table were not legible on the scan. No completion report was found either: the file catalogued under WB-CC is a Job Number Certificate, a different document that carries no completion date or final cost. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "chowdeshwarianterprisesproppanganilkumar",
-   "tender_notification_numbers": [
-    "EE/MDP/E-PMT/16/21-22"
-   ],
-   "tender_indent": null,
-   "paid_net": 8693026,
-   "paid_gross": 9866026,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000008": {
-   "job_number": "150-21-000008",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 10 jobs at once (150-21-000007/008/009, 149-21-000002/003/004, 084-21-000003/004/017/018) under one combined contract price (Rs 8,91,77,934) — Tender Notification EE/MDP/E-PMT/16/21-22. The per-job line-item estimates in the table were not legible on the scan. No completion report was found either: the file catalogued under WB-CC is a Job Number Certificate, a different document that carries no completion date or final cost. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "chowdoshwarienterprisespropganilkumar",
-   "tender_notification_numbers": [
-    "EE/MDP/E-PMT/16/21-22"
-   ],
-   "tender_indent": null,
-   "paid_net": 8771733,
-   "paid_gross": 9829733,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000017": {
-   "job_number": "150-21-000017",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "SriAjayRADRconstructionContractor",
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 8639607,
-   "paid_gross": 9778607,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000018": {
-   "job_number": "150-21-000018",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AjayRADRconstructionContractor",
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 7795202,
-   "paid_gross": 8821202,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000019": {
-   "job_number": "150-21-000019",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AjayRADRconstructionContractor",
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 8216372,
-   "paid_gross": 9299372,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000020": {
-   "job_number": "150-21-000020",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AjayRADRconstructionContractor",
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 8641568,
-   "paid_gross": 9778568,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000021": {
-   "job_number": "150-21-000021",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AjayRADRconstructionContractor",
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 8569234,
-   "paid_gross": 9696234,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000022": {
-   "job_number": "150-21-000022",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": "AjayRADRconstructionContractor",
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 8779745,
-   "paid_gross": 9933745,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
-  },
-  "150-21-000023": {
-   "job_number": "150-21-000023",
-   "sanctioned": 9999000,
-   "contract_value": null,
-   "discount_pct": null,
-   "method": null,
-   "confidence": "none",
-   "confidence_note": "The only WO-6 catalogued for this job is a PACKAGE agreement covering 9 jobs (150-21-000015 through 000023) under one combined contract price (Rs 8,92,29,511) — Tender Notification EE/MD/E-PMT/21/20-21, Indent No 46208. Each job's own pre-negotiation estimate (Rs 99.99 lakh) is legible per-line and matches this job's sanctioned amount, but the awarded/final figures are only given as a package total, never broken out per job. A package-level Completion Certificate for the whole 9-work package also exists (Agreement Rs 8,92,29,511, Actual Expenditure Rs 8,66,42,014, completed 22 May 2022 — matching this job's own recorded defect-liability start date) but again gives no individual figure. Consistent with this project's rule that a package total is never attributed to one job in it — recorded as checked and blocked, not left silently absent.",
-   "disagreement": null,
-   "agreement_date": null,
-   "contractor_on_agreement": [],
-   "contractor_on_road_history": null,
-   "tender_notification_numbers": [
-    "EE/MD/E-PMT/21/20-21"
-   ],
-   "tender_indent": null,
-   "paid_net": 8966128,
-   "paid_gross": 9846128,
-   "net_vs_contract": null,
-   "payment_flag": null,
-   "candidates": [],
-   "completion": null
   }
  }
 }

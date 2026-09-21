@@ -80,7 +80,7 @@ def _path(var: str, default: Path) -> Path:
     return Path(v).expanduser().resolve() if v else default
 
 
-STATE = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link") / "state.json"
+STATE = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link_current") / "state.json"
 ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 DOCUMENTS = _path("DOCS_OUT", ROOT / "data" / "documents.json")
 OUT = _path("CONTRACTS_OUT", ROOT / "data" / "contracts.json")

@@ -37,6 +37,7 @@ import argparse
 import concurrent.futures as cf
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import time
@@ -339,17 +340,63 @@ def cmd_report(_a):
     contracts = json.loads(CONTRACTS.read_text())["contracts"] \
         if CONTRACTS.exists() else {}
 
-    per = defaultdict(dict)
+    # A job can carry several WB-CC files — a package-level PMC certificate
+    # bundled with 5-9 other works, a part bill, the job's own certificate.
+    # Taking the first non-null value per FIELD (the old approach) stitches
+    # together numbers from different documents, e.g. a package's small
+    # final_cost against this job's own much larger sanctioned_amount. Score
+    # each document instead and use ONE document's numbers together.
+    by_job = defaultdict(list)
     for r in state.values():
         cc = r.get("cc")
         if not isinstance(cc, dict) or "error" in cc:
             continue
-        p = per[r["job"]]
+        by_job[r["job"]].append((cc, r.get("filename") or ""))
+
+    def filename_matches(job, filename):
+        # BBMP filenames often carry the job number stripped of leading
+        # zeros, e.g. job 054-23-000004 as "54-23-04". A weak but useful
+        # tiebreaker when nothing inside the document self-identifies it.
+        ward, fy, serial = job.split("-")
+        pat = rf"{int(ward)}[-_ ]?{fy}[-_ ]?0*{int(serial)}\b"
+        return re.search(pat, filename, re.IGNORECASE) is not None
+
+    def score(job, cc, filename):
+        s = 0
+        if cc.get("job_number") == job:
+            s += 100
+        if filename_matches(job, filename):
+            s += 50
+        dt = (cc.get("document_type") or "").lower()
+        if "certificate" in dt or "report" in dt:
+            s += 10
+        final, sanc = cc.get("final_cost"), cc.get("sanctioned_amount")
+        if final and sanc:
+            ratio = final / sanc
+            if FINAL_MIN <= ratio <= FINAL_MAX:
+                s += 20
+                stated = cc.get("excess_amount") or cc.get("savings_amount")
+                if stated:
+                    gap = sanc - final
+                    want = gap if cc.get("savings_amount") else -gap
+                    if abs(want - stated) <= AGREE_TOL * sanc:
+                        s += 20
+        # A final_cost with no sanctioned_amount alongside it cannot be
+        # checked, and is often a package-level figure from an unrelated
+        # work sharing this job's WB-CC slot — no bonus, so a document
+        # that states nothing verifiable never outranks one that does.
+        return s
+
+    per = {}
+    for job, docs in by_job.items():
+        best = max(docs, key=lambda d: score(job, d[0], d[1]))[0]
+        p = {}
         for f in ("final_cost", "excess_amount", "savings_amount",
                   "completion_date", "excess_or_saving_text", "sanctioned_amount",
                   "agreement_amount", "quality_certified"):
-            if cc.get(f) not in (None, "", []) and f not in p:
-                p[f] = cc[f]
+            if best.get(f) not in (None, "", []):
+                p[f] = best[f]
+        per[job] = p
 
     rows, tally = [], Counter()
     for job in sorted(per):
