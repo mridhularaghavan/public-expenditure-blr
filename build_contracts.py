@@ -311,6 +311,18 @@ def main() -> None:
         for ind in rec.get("indents_known") or []:
             seen[job]["indents"].add(ind)
 
+    # A job earns a card entry from ANY of three sources — an agreement
+    # record, a read completion certificate, or a verified tender — not
+    # only the first. Without this, a job whose WO-6 was never run through
+    # the agreement pipeline gets no entry at all, so its completion
+    # certificate (already read, sitting right here) has nothing to attach
+    # to. Touching seen[job] on a defaultdict creates its empty shape; the
+    # loop below already treats an empty one as "no agreement data".
+    for job in completion:
+        seen[job]
+    for job in tender_links:
+        seen[job]
+
     out, tally = {}, defaultdict(int)
     for job, s in sorted(seen.items()):
         sanc = sanctioned.get(job)
@@ -390,6 +402,9 @@ def main() -> None:
             "confidence": ("none" if not best else
                            "medium" if by_sanction else "low"),
             "confidence_note": (
+                "No agreement document has been read for this job — this is "
+                "not evidence one does not exist."
+                if not best and not cands else
                 "No value in the agreement passed the arithmetic check."
                 if not best else
                 "A model read this from a scan. It is accepted only because it "
