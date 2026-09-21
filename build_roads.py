@@ -63,7 +63,7 @@ def _path(var: str, default: Path) -> Path:
     return Path(v).expanduser().resolve() if v else default
 
 
-TESTSET = _path("RH_EXTRACTED", ROOT / "pipeline" / "testset")
+TESTSET = _path("RH_EXTRACTED", ROOT / "pipeline" / "rh_extracted_current")
 OUT = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 
 # A road is a line, not a blob. Judging membership by distance between

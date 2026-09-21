@@ -1,0 +1,91 @@
+{
+ "checked": {
+  "jobs_with_documents": 114,
+  "sheets_extracted": 168
+ },
+ "missing_sheets": [],
+ "old_schema_sheets": [
+  {
+   "job": "097-23-000007",
+   "file": "pilot-P075.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "159-23-000005",
+   "file": "pilot-P003.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "058-23-000007",
+   "file": "pilot-P004.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "082-20-000073",
+   "file": "pilot-P005.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "100-24-000004",
+   "file": "pilot-P010.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "106-23-0000013",
+   "file": "pilot-P014.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "085-22-000007",
+   "file": "pilot-P032.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "086-23-000011",
+   "file": "pilot-P065.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  },
+  {
+   "job": "093-23-000001",
+   "file": "pilot-P072.json",
+   "sheet_index": 0,
+   "reason": "old schema - street_id may be the ward header list, not this work's street"
+  }
+ ],
+ "conflicting_street_ids": [
+  {
+   "road_id": "W1329",
+   "name": "Owners Court Main road from hosa road",
+   "jobs": [
+    "150-21-000021",
+    "150-21-000022"
+   ],
+   "note": "two works name this stretch differently: W1329x1, W1178x1"
+  },
+  {
+   "road_id": "W0185",
+   "name": "12th Crs Mts Layout",
+   "jobs": [
+    "033-23-000003",
+    "033-23-000013"
+   ],
+   "note": "two works name this stretch differently: W0185x1, W0062x1"
+  },
+  {
+   "road_id": "W0200",
+   "name": "1st Crs",
+   "jobs": [
+    "078-23-000014"
+   ],
+   "note": "two works name this stretch differently: W0200x1, W0174x1"
+  }
+ ]
+}
