@@ -1230,6 +1230,15 @@ function payments(w, c, m) {
     c.contract_value ? ['Agreed', money(c.contract_value)
       + (c.discount_pct != null ? ' (' + c.discount_pct + '% below sanction)' : '')] : null,
     c.agreement_date ? ['Agreement dated', niceDate(c.agreement_date)] : null,
+    c.tender ? ['Tender', esc(c.tender.tender_number
+        || ('Indent ' + c.tender.indent))
+      + '<div class="cut">Published ' + niceDate(c.tender.published)
+      + ' · ' + esc(c.tender.status || 'status not stated')
+      + (c.tender.prior_calls ? ', retendered ' + c.tender.prior_calls
+          + (c.tender.prior_calls === 1 ? ' time' : ' times')
+          + ' before this' : '')
+      + '. Matched from this job’s own tender documents and checked '
+      + 'against the KPPP tender record.</div>'] : null,
     (c.tender_notification_numbers || []).length ? ['Tender notification',
       c.tender_notification_numbers.map(esc).join(', ')
       + '<div class="cut">BBMP’s own number for this tender — does not '

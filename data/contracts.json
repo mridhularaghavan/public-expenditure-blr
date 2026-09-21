@@ -1,6 +1,6 @@
 {
- "generated": "2026-09-20",
- "scope": "51 wards across 8 zones",
+ "generated": "2026-09-21",
+ "scope": "56 wards across 8 zones",
  "source": "WO-6 Agreement, WO-4 Schedule B and WO-9 Tender notification, read by vision; every figure checked against the sanctioned amount from the Road History sheet.",
  "caveat": "The contract value is read from a scanned document by a model. It is checked by arithmetic, not confirmed by a second source. Never present it as audited.",
  "counts": {
@@ -8,9 +8,10 @@
   "jobs": 65,
   "with_contract_value": 55,
   "with_indent": 30,
-  "flagged": 13,
-  "disagreements": 6,
-  "package_level_rejected": 10
+  "flagged": 12,
+  "disagreements": 5,
+  "package_level_rejected": 10,
+  "with_tender": 27
  },
  "contracts": {
   "018-17-000045": {
@@ -52,7 +53,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "018-20-000011": {
    "job_number": "018-20-000011",
@@ -86,7 +88,8 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": null
   },
   "018-20-000013": {
    "job_number": "018-20-000013",
@@ -132,7 +135,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "018-20-000129": {
    "job_number": "018-20-000129",
@@ -186,6 +190,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "45264",
+    "tender_number": "BBMP/2020-21/OW/WORK_INDENT45264",
+    "published": "2020-12-02",
+    "status": "RECALLED",
+    "estimated_value": 4464176.85,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "018-20-000130": {
@@ -231,6 +245,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "45263",
+    "tender_number": "BBMP/2020-21/OW/WORK_INDENT45263",
+    "published": "2020-12-02",
+    "status": "RECALLED",
+    "estimated_value": 4463431.61,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "018-20-000131": {
@@ -278,7 +302,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "033-23-000002": {
    "job_number": "033-23-000002",
@@ -332,7 +357,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "033-23-000003": {
    "job_number": "033-23-000003",
@@ -386,7 +412,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "033-23-000010": {
    "job_number": "033-23-000010",
@@ -439,6 +466,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "55104",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT55104",
+    "published": "2022-11-23",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "033-23-000011": {
@@ -481,7 +518,8 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": null
   },
   "033-23-000013": {
    "job_number": "033-23-000013",
@@ -528,6 +566,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "56735",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT56735",
+    "published": "2023-03-09",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "033-23-000014": {
@@ -574,6 +622,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "low",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "56736",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT56736",
+    "published": "2023-03-09",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "033-23-000015": {
@@ -621,6 +679,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "56721",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT56721",
+    "published": "2023-03-09",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "052-21-000011": {
@@ -675,7 +743,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "052-22-000013": {
    "job_number": "052-22-000013",
@@ -718,6 +787,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "48876",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT48876",
+    "published": "2021-11-08",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "052-23-000001": {
@@ -776,6 +855,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "52501",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT52501",
+    "published": "2022-07-19",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "052-23-000003": {
@@ -843,6 +932,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "52499",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT52499",
+    "published": "2022-07-19",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "054-22-000003": {
@@ -890,6 +989,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49558",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49558",
+    "published": "2022-01-14",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 887614.66,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "054-23-000001": {
@@ -925,7 +1034,8 @@
      "ratio_to_net_paid": 7.4625
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": null
   },
   "054-23-000002": {
    "job_number": "054-23-000002",
@@ -1001,7 +1111,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "054-23-000004": {
    "job_number": "054-23-000004",
@@ -1087,7 +1198,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "054-23-000006": {
    "job_number": "054-23-000006",
@@ -1122,7 +1234,17 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": {
+    "indent": "52281",
+    "tender_number": "BBMP/2022-23/RD/WORK_INDENT52281",
+    "published": "2022-07-14",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
+   }
   },
   "083-23-000002": {
    "job_number": "083-23-000002",
@@ -1186,47 +1308,18 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "083-23-000003": {
    "job_number": "083-23-000003",
-   "sanctioned": 2000000,
-   "contract_value": 1858525.0,
-   "discount_pct": 7.1,
+   "sanctioned": 144500000,
+   "contract_value": 128615560.0,
+   "discount_pct": 11.0,
    "method": "agreement_read_by_vision, checked against the sanctioned amount",
    "confidence": "medium",
    "confidence_note": "A model read this from a scan. It is accepted only because it sits below the sanctioned amount and within a plausible band. It is not confirmed against a second document.",
-   "disagreement": {
-    "kind": "payment_far_above_sheet_and_agreement",
-    "figures": [
-     {
-      "label": "Sanctioned",
-      "value": 2000000,
-      "source": "Road History sheet",
-      "slot": "WB-RH",
-      "doc": "WB-RH--33793910-job 003 ward-83 Road history.pdf",
-      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WB-RH--33793910-job%20003%20ward-83%20Road%20history.pdf"
-     },
-     {
-      "label": "Agreed",
-      "value": 1858525,
-      "source": "Agreement",
-      "slot": "WO-6",
-      "doc": "WO-6--29328564-agg(3).pdf",
-      "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6--29328564-agg(3).pdf"
-     },
-     {
-      "label": "Paid, gross",
-      "value": 96445846,
-      "source": "BBMP bill ledger",
-      "slot": null,
-      "doc": null,
-      "url": null
-     }
-    ],
-    "note": "The sheet and the agreement agree. What BBMP paid does not match either.",
-    "adjudicated": false
-   },
+   "disagreement": null,
    "agreement_date": "2022-09-26",
    "contractor_on_agreement": [
     "K.VENKATARAJU",
@@ -1241,25 +1334,25 @@
    "tender_indent": null,
    "paid_net": 85462455,
    "paid_gross": 96445846,
-   "net_vs_contract": 45.984,
-   "payment_flag": "net paid is 45.98x the agreed amount \u2014 check",
+   "net_vs_contract": 0.664,
+   "payment_flag": null,
    "candidates": [
     {
      "value": 128615560.0,
      "slot": "WO-6",
      "doc": "WO-6-L4-ifms356-76027208-4-Agreement.pdf",
      "pass": "vision",
-     "ratio_to_sanctioned": 64.3078,
-     "verdict": "out_of_band",
-     "ratio_to_net_paid": 1.5049
+     "ratio_to_sanctioned": 0.8901,
+     "verdict": "contract_value"
     },
     {
      "value": 1858525.0,
      "slot": "WO-6",
      "doc": "WO-6--29328564-agg(3).pdf",
      "pass": "vision",
-     "ratio_to_sanctioned": 0.9293,
-     "verdict": "contract_value"
+     "ratio_to_sanctioned": 0.0129,
+     "verdict": "out_of_band",
+     "ratio_to_net_paid": 0.0217
     }
    ],
    "completion": {
@@ -1273,7 +1366,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "083-23-000004": {
    "job_number": "083-23-000004",
@@ -1350,7 +1444,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "083-23-000005": {
    "job_number": "083-23-000005",
@@ -1427,7 +1522,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "083-23-000008": {
    "job_number": "083-23-000008",
@@ -1473,7 +1569,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "083-23-000011": {
    "job_number": "083-23-000011",
@@ -1510,7 +1607,17 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": {
+    "indent": "55438",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT55438",
+    "published": "2022-12-09",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
+   }
   },
   "087-20-000015": {
    "job_number": "087-20-000015",
@@ -1556,6 +1663,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "38144",
+    "tender_number": "BBMP/2019-20/OW/WORK_INDENT38144",
+    "published": "2019-10-10",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 2204571.11,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "087-20-000040": {
@@ -1602,6 +1719,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "42706",
+    "tender_number": "BBMP/2020-21/OW/WORK_INDENT42706",
+    "published": "2020-06-22",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 4457578.18,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "087-20-000041": {
@@ -1656,7 +1783,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "087-23-000002": {
    "job_number": "087-23-000002",
@@ -1714,6 +1842,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "54711",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT54711",
+    "published": "2022-11-22",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 842870.36,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "091-23-000002": {
@@ -1760,6 +1898,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "54772",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT54772",
+    "published": "2022-11-22",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 2113133.93,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "091-23-000007": {
@@ -1806,7 +1954,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "091-23-000011": {
    "job_number": "091-23-000011",
@@ -1851,6 +2000,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "54771",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT54771",
+    "published": "2022-11-22",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 2113612.64,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "091-23-000013": {
@@ -1927,7 +2086,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "103-22-000013": {
    "job_number": "103-22-000013",
@@ -1990,7 +2150,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "125-20-000063": {
    "job_number": "125-20-000063",
@@ -2054,7 +2215,8 @@
      "source_png": "cc_png/125-20-000063__18564906/p1.png",
      "card_note": "The completion date was corrected by hand after re-reading the page. The model read the month as 09; the form says 02."
     }
-   }
+   },
+   "tender": null
   },
   "126-23-000001": {
    "job_number": "126-23-000001",
@@ -2126,7 +2288,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "128-20-000078": {
    "job_number": "128-20-000078",
@@ -2197,7 +2360,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "low",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "131-21-000003": {
    "job_number": "131-21-000003",
@@ -2268,7 +2432,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "131-21-000004": {
    "job_number": "131-21-000004",
@@ -2321,7 +2486,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "131-23-000002": {
    "job_number": "131-23-000002",
@@ -2392,7 +2558,8 @@
      "ratio_to_net_paid": 3.7796
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": null
   },
   "139-24-000001": {
    "job_number": "139-24-000001",
@@ -2436,7 +2603,8 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": null
   },
   "149-21-000002": {
    "job_number": "149-21-000002",
@@ -2453,7 +2621,7 @@
     "SRI. CHOWDESHWARI ENTERPRISES (ANILKUMAR.G)",
     "Sri.Anilkumar.G (Sri.Chowdeshwari Enterprises)"
    ],
-   "contractor_on_road_history": "chowdeshwarientrprisespropganilkumar",
+   "contractor_on_road_history": "chowdeshwariantrisespropganilkumar",
    "tender_notification_numbers": [
     "EE/MDP/R-PMT/16/21-22",
     "EE/MDP/TEND/16/21-22",
@@ -2504,6 +2672,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49756",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49756",
+    "published": "2022-01-20",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "149-22-000010": {
@@ -2551,6 +2729,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49546",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49546",
+    "published": "2022-01-12",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 2351575.82,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "149-22-000013": {
@@ -2617,6 +2805,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "51374",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT51374",
+    "published": "2022-04-16",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "149-23-000001": {
@@ -2734,6 +2932,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49172",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49172",
+    "published": "2021-12-19",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 105248683.08,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "149-23-000004": {
@@ -2809,6 +3017,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49170",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49170",
+    "published": "2021-12-19",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 105257448.28,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "149-23-000005": {
@@ -2904,6 +3122,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49164",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49164",
+    "published": "2021-12-19",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 105246631.84,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "150-20-000013": {
@@ -2951,7 +3179,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "low",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "150-21-000007": {
    "job_number": "150-21-000007",
@@ -2983,6 +3212,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "49756",
+    "tender_number": "BBMP/2021-22/OW/WORK_INDENT49756",
+    "published": "2022-01-20",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "150-21-000009": {
@@ -3017,7 +3256,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "150-21-000015": {
    "job_number": "150-21-000015",
@@ -3065,6 +3305,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "46208",
+    "tender_number": "BBMP/2020-21/OW/WORK_INDENT46208/CALL-3",
+    "published": "2021-03-12",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 75872602.18,
+    "prior_calls": 2,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "150-21-000016": {
@@ -3111,7 +3361,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "150-23-000009": {
    "job_number": "150-23-000009",
@@ -3156,7 +3407,17 @@
      "verdict": "contract_value"
     }
    ],
-   "completion": null
+   "completion": null,
+   "tender": {
+    "indent": "52338",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT52338",
+    "published": "2022-07-14",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": null,
+    "prior_calls": 0,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
+   }
   },
   "151-23-000002": {
    "job_number": "151-23-000002",
@@ -3211,7 +3472,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "152-23-000001": {
    "job_number": "152-23-000001",
@@ -3322,7 +3584,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "low",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "152-23-000005": {
    "job_number": "152-23-000005",
@@ -3394,7 +3657,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "153-23-000001": {
    "job_number": "153-23-000001",
@@ -3456,7 +3720,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "153-23-000004": {
    "job_number": "153-23-000004",
@@ -3511,7 +3776,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "155-23-000001": {
    "job_number": "155-23-000001",
@@ -3581,7 +3847,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "155-23-000003": {
    "job_number": "155-23-000003",
@@ -3636,7 +3903,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   },
   "155-23-000005": {
    "job_number": "155-23-000005",
@@ -3683,6 +3951,16 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
+   },
+   "tender": {
+    "indent": "54884",
+    "tender_number": "BBMP/2022-23/OW/WORK_INDENT54884/CALL-2",
+    "published": "2022-12-06",
+    "status": "EVALUATION_COMPLETED",
+    "estimated_value": 2542126.7,
+    "prior_calls": 1,
+    "method": "text_layer_of_WO4_WO9",
+    "confidence": "high"
    }
   },
   "217-23-000006": {
@@ -3738,7 +4016,8 @@
     "method": "completion_certificate_read_by_vision",
     "confidence": "medium",
     "source_slot": "WB-CC"
-   }
+   },
+   "tender": null
   }
  }
 }

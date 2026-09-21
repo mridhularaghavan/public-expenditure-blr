@@ -81,6 +81,9 @@ def _path(var: str, default: Path) -> Path:
 
 
 STATE = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link_current") / "state.json"
+# The unambiguous text-layer links: one indent per job, already checked
+# against the real tenders workbook by tender_link.py's report step.
+TENDER_LINKS = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link_current") / "links.json"
 ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 DOCUMENTS = _path("DOCS_OUT", ROOT / "data" / "documents.json")
 OUT = _path("CONTRACTS_OUT", ROOT / "data" / "contracts.json")
@@ -168,6 +171,39 @@ def load_completion() -> dict:
     return out
 
 
+def load_tender_links() -> dict:
+    """The unambiguous tender for a job, read for free off the text layer of
+    its own WO-4 (Schedule B/BoQ) and WO-9 (Tender notification) documents,
+    and checked against the real tenders workbook — an indent matching no
+    known tender is never accepted. Where a job was retendered, the workbook
+    carries one row per call; the most recent is what BBMP is currently
+    running the work under, so that is what is shown, with the earlier calls
+    counted rather than dropped.
+    """
+    if not TENDER_LINKS.exists():
+        return {}
+    raw = json.loads(TENDER_LINKS.read_text())
+    out = {}
+    for job, rec in raw.items():
+        calls = rec.get("tenders") or []
+        if not calls:
+            continue
+        current = calls[-1]
+        ev = current.get("estimated_value")
+        ev = num(ev) if ev not in (None, "") else None
+        out[job] = {
+            "indent": rec.get("indent"),
+            "tender_number": current.get("tender_number"),
+            "published": current.get("published"),
+            "status": current.get("status"),
+            "estimated_value": ev,
+            "prior_calls": len(calls) - 1,
+            "method": rec.get("method"),
+            "confidence": rec.get("confidence"),
+        }
+    return out
+
+
 def build_disagreement(job, sanc, best, basis, paid_gross, rh, doc_url):
     """The figures BBMP printed, side by side, when they do not agree.
 
@@ -232,6 +268,7 @@ def main() -> None:
     docs = json.loads(DOCUMENTS.read_text()) if DOCUMENTS.exists() else {"money": {}}
     money = docs.get("money", {})
     completion = load_completion()
+    tender_links = load_tender_links()
 
     # Every published figure has to name the document it is printed on, so
     # index the file list by filename, and remember each job's Road History
@@ -405,6 +442,15 @@ def main() -> None:
             tally["with_completion"] += 1
         else:
             entry["completion"] = None
+
+        # --- the tender. Read off the job's own WO-4/WO-9 text layer and
+        # checked against the real tenders workbook, so a link here is never
+        # a guess — but most jobs have none, because the two systems mostly
+        # do not print a shared key. Absence is not evidence of no tender.
+        entry["tender"] = tender_links.get(job)
+        if entry["tender"]:
+            tally["with_tender"] += 1
+
         out[job] = entry
         tally["jobs"] += 1
         tally["with_contract_value"] += 1 if best else 0
@@ -435,6 +481,7 @@ def main() -> None:
     print(f"  documents disagree      : {tally['disagreements']}")
     print(f"  package totals rejected : {tally['package_level_rejected']}")
     print(f"  completion cert read    : {tally['with_completion']}")
+    print(f"  tender verified         : {tally['with_tender']}")
     print(f"\nwrote {OUT}\n")
     print(f"{'job':<16}{'sanctioned':>14}{'contract':>14}{'below':>8}  flag")
     for job, e in out.items():
