@@ -1024,7 +1024,7 @@ function timeline(r) {
   const today = new Date().toISOString().slice(0, 10);
   const piped = r.works.length > 1;
   let h = '<div class="tl"><span class="label">'
-    + (piped ? 'Everything done here, oldest first'
+    + (piped ? 'Recorded work linked to this road, oldest first'
              : 'The work done here') + '</span>'
     // More than one work on a road is not several unrelated sections —
     // it is one history. A single pipe runs down the left of it and
@@ -1142,7 +1142,9 @@ function liability(w, live, today) {
         + (months === 1 ? ' month' : ' months') + '.'
       : 'The defect liability period ended on <b>' + niceDate(w.dlp_to)
         + '</b>. Upkeep of this stretch has been the city’s since then.')
-    + '</div></div>';
+    + '</div>'
+    + '<div class="ccsrc">Read from the Road History sheet BBMP filed '
+    + '(slot WB-RH). Read by a model. Not audited.</div></div>';
 }
 
 // --- A ledger name is cut at 20 characters by the payments workbook, so a

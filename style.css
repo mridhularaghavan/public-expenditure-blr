@@ -215,7 +215,7 @@ a{color:var(--ink)}
 .tl-rail .ev:first-of-type{border-top:0;padding-top:0}
 /* Sized up from 9px to 13px so the node reads as a stop on the spine
    rather than a stray dot beside it. */
-.tl-rail .ev::before{content:'';position:absolute;left:-27px;top:2px;
+.tl-rail .ev::before{content:'';position:absolute;left:-27.5px;top:2px;
   width:13px;height:13px;border-radius:50%;background:var(--paper);
   border:2px solid var(--ink)}
 /* The spine is a border on the whole rail, so left alone it runs on past
@@ -254,8 +254,8 @@ a{color:var(--ink)}
   line-height:1.55}
 .cc .cap b{font-weight:600;color:var(--ink)}
 .cc .ccwarn{font-size:var(--t-caption);color:var(--error);margin-top:var(--s2)}
-.cc .ccsrc{font-size:var(--t-micro);color:var(--gray-2);margin-top:var(--s2);
-  line-height:1.5}
+.cc .ccsrc,.liab .ccsrc{font-size:var(--t-micro);color:var(--gray-2);
+  margin-top:var(--s2);line-height:1.5}
 .cc.shaky .state{color:var(--error)}
 .cc.none{color:var(--gray-2);font-size:var(--t-caption);line-height:1.55;
   background:none;border-style:dashed}
