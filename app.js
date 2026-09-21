@@ -1222,6 +1222,10 @@ function payments(w, c, m) {
   const rows = [
     ['Job number', esc(w.job_number)],
     ['Work order', esc(w.work_order_no || '—')],
+    w.extension_days ? ['Extension of time', w.extension_days
+      + (w.extension_days === 1 ? ' day' : ' days')
+      + '<div class="cut">Granted beyond the original work order — the sheet '
+      + 'does not state why.</div>'] : null,
     ['Sanctioned', money(w.sanctioned) || '—'],
     c.contract_value ? ['Agreed', money(c.contract_value)
       + (c.discount_pct != null ? ' (' + c.discount_pct + '% below sanction)' : '')] : null,
