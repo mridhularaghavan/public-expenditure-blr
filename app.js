@@ -48,6 +48,43 @@ function niceDate(d) {
   const p = String(d).slice(0, 10).split('-');
   return p.length === 3 ? (+p[2]) + ' ' + MON[+p[1] - 1] + ' ' + p[0] : d;
 }
+// How a tender was tied to the work. A title match is a derived link, so the
+// card says so plainly rather than presenting it as a printed key.
+function tenderBasis(t) {
+  const rec = t.portal === 'eproc' ? 'the old eProc tender record'
+    : 'the KPPP tender record';
+  if (t.method === 'title_match+notification_number')
+    return 'Matched by work name to ' + rec + ', and confirmed by BBMP’s '
+      + 'notification number, printed in both the tender and this job’s documents.';
+  if (t.method === 'title_match')
+    return 'Matched by work name to ' + rec + '. Not yet confirmed by a '
+      + 'second source.';
+  return 'Matched from this job’s own tender documents and checked against '
+    + rec + '.';
+}
+
+// The amount the selected contractor quoted on the tender portal. It is not
+// the contract price: the signed agreement can be lower after negotiation,
+// so where both exist the card shows both and names each for what it is.
+function winningBid(c, w) {
+  const q = c.tender && c.tender.quoted_bid;
+  if (!q) return null;
+  const pct = q.vs_estimate_pct;
+  const side = pct === 0 ? 'at the tender estimate'
+    : Math.abs(pct).toFixed(2) + '% ' + (pct > 0 ? 'above' : 'below')
+      + ' the tender estimate';
+  // A tender far larger than this work's sanction covered a package of
+  // works; its bid is for the whole package, not this job.
+  const pkg = w.sanctioned && q.tender_estimate > 1.5 * w.sanctioned;
+  const agreed = c.contract_value && Math.abs(c.contract_value - q.amount) > 1
+    ? ' The signed agreement is for a different amount, shown below.' : '';
+  return ['Winning bid', money(q.amount)
+    + '<div class="cut">The selected bid on the eProc tender, ' + side + '.'
+    + (pkg ? ' This bid covers the whole package of works, not this job alone.'
+        : agreed)
+    + '</div>'];
+}
+
 const yr = d => d ? String(d).slice(0, 4) : '';
 const monthYear = d => d
   ? FULLMON[+String(d).slice(5, 7) - 1] + ' ' + yr(d) : '';
@@ -183,10 +220,9 @@ function roadmapHTML() {
     + '<div class="label">Next</div>'
     + '<ul class="roadmap">'
     + '<li>Scale the road model past the pilot it was built and tested on</li>'
-    + '<li>The tender ↔ work join: 2 of 19 works link so far in testing. '
-    + 'Most Road History documents print a different, BBMP-internal number '
-    + 'that does not reach the tender records — this needs a real fix, '
-    + 'not a wider search</li>'
+    + '<li>The tender ↔ work join: all 20 Govindarajanagar pilot works now '
+    + 'link, by work name, and 17 are confirmed by BBMP’s notification '
+    + 'number. Scale this past the pilot</li>'
     + '<li>Move locations from ward-level to segment-level, citywide</li>'
     + '<li>Bring this map onto the corrected road model at full scale</li>'
     + '<li>Read the contents of Measurement Book, Quality Control and '
@@ -1227,8 +1263,11 @@ function payments(w, c, m) {
       + '<div class="cut">Granted beyond the original work order — the sheet '
       + 'does not state why.</div>'] : null,
     ['Sanctioned', money(w.sanctioned) || '—'],
+    winningBid(c, w),
     c.contract_value ? ['Agreed', money(c.contract_value)
-      + (c.discount_pct != null ? ' (' + c.discount_pct + '% below sanction)' : '')] : null,
+      + (c.discount_pct != null ? ' (' + c.discount_pct + '% below sanction)' : '')
+      + (c.agreement ? '<div class="cut">Read by eye from the signed '
+          + 'agreement, ' + esc(c.agreement.agreement_no) + '.</div>' : '')] : null,
     c.agreement_date ? ['Agreement dated', niceDate(c.agreement_date)] : null,
     c.tender ? ['Tender', esc(c.tender.tender_number
         || ('Indent ' + c.tender.indent))
@@ -1237,12 +1276,14 @@ function payments(w, c, m) {
       + (c.tender.prior_calls ? ', retendered ' + c.tender.prior_calls
           + (c.tender.prior_calls === 1 ? ' time' : ' times')
           + ' before this' : '')
-      + '. Matched from this job’s own tender documents and checked '
-      + 'against the KPPP tender record.</div>'] : null,
+      + '. ' + tenderBasis(c.tender) + '</div>'] : null,
     (c.tender_notification_numbers || []).length ? ['Tender notification',
       c.tender_notification_numbers.map(esc).join(', ')
-      + '<div class="cut">BBMP’s own number for this tender — does not '
-      + 'reach the KPPP e-procurement record.</div>'] : null,
+      + '<div class="cut">BBMP’s own number for this tender. '
+      + (/notification_number/.test(c.tender && c.tender.method || '')
+          ? 'The same number is printed in the tender’s documents.'
+          : 'It does not appear in the e-procurement record.')
+      + '</div>'] : null,
     m.gross_paid ? ['Paid', money(m.gross_paid) + ' gross, ' + money(m.net_paid)
       + ' net, over ' + m.n_bills + ' bill' + (m.n_bills > 1 ? 's' : '')] : null,
     (m.bill_types || []).length ? ['Bill type',

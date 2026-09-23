@@ -84,6 +84,11 @@ STATE = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link_current") / "state.
 # The unambiguous text-layer links: one indent per job, already checked
 # against the real tenders workbook by tender_link.py's report step.
 TENDER_LINKS = _path("TENDER_OUT", ROOT / "pipeline" / "tender_link_current") / "links.json"
+# Links found the other way round: the work name on the Road History sheet
+# matched to a tender title, then confirmed by the BBMP notification number
+# printed in both the tender's documents and the job's. Most of these are old
+# eProc tenders, which the job's own papers almost never cite by indent.
+TITLE_LINKS = _path("TITLE_LINKS", ROOT / "pipeline" / "tender_title_links.json")
 ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 DOCUMENTS = _path("DOCS_OUT", ROOT / "data" / "documents.json")
 OUT = _path("CONTRACTS_OUT", ROOT / "data" / "contracts.json")
@@ -98,6 +103,9 @@ CC_GLOB = _path("CC_GLOB", ROOT / "pipeline")
 # with its evidence. completion.json is regenerated output, so a hand edit
 # there dies on the next run and the wrong value returns looking fresh.
 CC_FIX = _path("CC_FIX", ROOT / "pipeline" / "cc_corrections.json")
+# The same rule for agreements: a signed agreement re-read by eye wins over
+# the model's read of it, and records what the model said under "was".
+AG_FIX = _path("AG_FIX", ROOT / "pipeline" / "agreement_corrections.json")
 
 # A contract is bid below the estimate, sometimes well below, but never a
 # tenth of it and never above it by more than rounding. Outside this band the
@@ -180,9 +188,15 @@ def load_tender_links() -> dict:
     running the work under, so that is what is shown, with the earlier calls
     counted rather than dropped.
     """
-    if not TENDER_LINKS.exists():
-        return {}
-    raw = json.loads(TENDER_LINKS.read_text())
+    raw = json.loads(TENDER_LINKS.read_text()) if TENDER_LINKS.exists() else {}
+    # A document-read link wins over a title match, except where the title
+    # file names that exact link as wrong and says why (see "replaces").
+    if TITLE_LINKS.exists():
+        for job, rec in json.loads(TITLE_LINKS.read_text())["links"].items():
+            held = raw.get(job)
+            if held and held.get("indent") != (rec.get("replaces") or {}).get("indent"):
+                continue
+            raw[job] = rec
     out = {}
     for job, rec in raw.items():
         calls = rec.get("tenders") or []
@@ -200,6 +214,9 @@ def load_tender_links() -> dict:
             "prior_calls": len(calls) - 1,
             "method": rec.get("method"),
             "confidence": rec.get("confidence"),
+            "portal": current.get("source"),
+            "replaces": rec.get("replaces"),
+            "quoted_bid": rec.get("quoted_bid"),
         }
     return out
 
@@ -269,6 +286,8 @@ def main() -> None:
     money = docs.get("money", {})
     completion = load_completion()
     tender_links = load_tender_links()
+    agreement_fix = (json.loads(AG_FIX.read_text()).get("corrections") or {}
+                     if AG_FIX.exists() else {})
 
     # Every published figure has to name the document it is printed on, so
     # index the file list by filename, and remember each job's Road History
@@ -465,6 +484,28 @@ def main() -> None:
         entry["tender"] = tender_links.get(job)
         if entry["tender"]:
             tally["with_tender"] += 1
+
+        # --- the signed agreement, re-read by eye. The date and the
+        # notification number are the agreement's own, so they replace the
+        # model's, which on a shared job number can come from the other
+        # work's papers. The contract value is only confirmed, never
+        # introduced: where the arithmetic gate rejected it (a package-level
+        # price), a human read does not make it this job's contract.
+        fix = agreement_fix.get(job)
+        if fix:
+            entry["agreement_date"] = fix.get("agreement_date") or entry["agreement_date"]
+            if fix.get("tender_notification_number"):
+                entry["tender_notification_numbers"] = [fix["tender_notification_number"]]
+            if fix.get("contractor"):
+                entry["contractor_on_agreement"] = [fix["contractor"]]
+            if entry["contract_value"] and fix.get("contract_value") and abs(
+                    entry["contract_value"] - fix["contract_value"]) <= 1:
+                entry["method"] = fix["method"]
+                entry["confidence"] = fix["confidence"]
+                entry["confidence_note"] = ("Read by eye from the signed "
+                                            "agreement. Not audited.")
+            entry["agreement"] = {k: v for k, v in fix.items()}
+            tally["agreement_read_by_eye"] += 1
 
         out[job] = entry
         tally["jobs"] += 1

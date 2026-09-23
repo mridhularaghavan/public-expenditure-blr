@@ -1,0 +1,719 @@
+{
+ "generated": "2026-09-24",
+ "scope": "20 Govindarajanagar pilot jobs",
+ "method": "Work name on the Road History sheet matched to tender titles in data/tenders.parquet, within 18 months before the work order, BBMP only. Confirmed where the BBMP notification number (EE(GRN)/TN/GL-NN) printed in the downloaded tender documents equals the one printed in the job's own documents.",
+ "caveat": "A title match is a derived link, not a key printed by both systems. 'medium' means the title matches but no notification number was available to confirm it.",
+ "links": {
+  "103-22-000013": {
+   "indent": "51991",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT51991",
+     "title": "Improvements of Drains and asphalting to cross roads and main roads in ward no 103 Kaveripura",
+     "estimated_value": "8402926.24",
+     "published": "2022-06-24",
+     "status": "AWARDED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Improvements of drains and asphalting to cross roads and main road in ward no. 103 Kaveripura",
+    "tender_title": "Improvements of Drains and asphalting to cross roads and main roads in ward no 103 Kaveripura",
+    "title_similarity": 0.95,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-07/2021-22",
+     "EE(GRN)/TN/GL-07/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-07/2022-23"
+    ],
+    "note": "Two tenders carry this title (indents 51991 and 52630). 51991 is chosen: its notification GL-07 is the one the job's documents print, and its value is 0.84 of the sanction."
+   },
+   "quoted_bid": {
+    "amount": 8822236,
+    "tender_estimate": 8402926,
+    "vs_estimate_pct": 4.99,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "125-20-000062": {
+   "indent": "46228",
+   "method": "title_match",
+   "confidence": "medium",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2020-21/OW/WORK_INDENT46228",
+     "title": "Re Asphalting  to roads in MC laytout and surrounding area in ward no. 125 Marenahalli ward  jurisdictions",
+     "estimated_value": "4824522.17",
+     "published": "2021-01-02",
+     "status": "RETENDERED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    },
+    {
+     "tender_number": "BBMP/2020-21/OW/WORK_INDENT46228/CALL-2",
+     "title": "Re Asphalting  to roads in MC laytout and surrounding area in ward no. 125 Marenahalli ward  jurisdictions",
+     "estimated_value": "4824522.17",
+     "published": "2021-05-24",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Re Asphalting to Rosds in MC Layout and Surrounding Area  in ward No 125 Marenahalli ward Jurisdiction",
+    "tender_title": "Re Asphalting  to roads in MC laytout and surrounding area in ward no. 125 Marenahalli ward  jurisdictions",
+    "title_similarity": 0.7,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-18/2020-21"
+    ],
+    "notification_in_job_docs": []
+   },
+   "quoted_bid": {
+    "amount": 5065730,
+    "tender_estimate": 4824522,
+    "vs_estimate_pct": 5.0,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "125-20-000063": {
+   "indent": "47256",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2021-22/OW/WORK_INDENT47256",
+     "title": "Reasphalting to roads in marenahalli village and surrounding area in ward -125",
+     "estimated_value": "5097377.26",
+     "published": "2021-04-06",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Re Asphalting to Roads in Marenahalli village and surrounding area in ward no. 125 Marenahalli ward Juridictions",
+    "tender_title": "Reasphalting to roads in marenahalli village and surrounding area in ward -125",
+    "title_similarity": 0.65,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-27/2020-21"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-27/2020-21"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 5607088,
+    "tender_estimate": 5097377,
+    "vs_estimate_pct": 10.0,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "126-23-000001": {
+   "indent": "52249",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT52249",
+     "title": "Comprehensive Developments of roads, drain and footpath in Maruthi Mandira Ward in  Ward No.126. (Package-GRN- 4)",
+     "estimated_value": "131917198.12",
+     "published": "2022-07-15",
+     "status": "AWARDED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Comprehensive Developments of roads, drain and footpath in Maruthi Mandira Ward in  Ward No.126. (Package-GRN- 4)",
+    "tender_title": "Comprehensive Developments of roads, drain and footpath in Maruthi Mandira Ward in  Ward No.126. (Package-GRN- 4)",
+    "title_similarity": 0.96,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-08/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE (GRN)/TN/GL-10 /2022-23",
+     "EE(GRN)/TN/GL-08/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 137061624,
+    "tender_estimate": 131917198,
+    "vs_estimate_pct": 3.9,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "128-20-000078": {
+   "indent": "47249",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2021-22/OW/WORK_INDENT47249",
+     "title": "Improvements to roads and drains in Chandra layout Sub Division",
+     "estimated_value": "25210083.34",
+     "published": "2021-04-06",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Improvments to roads and Drain in Chandralayout sub division",
+    "tender_title": "Improvements to roads and drains in Chandra layout Sub Division",
+    "title_similarity": 0.66,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-27/2020-21"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-27/2020-2021",
+     "EE(GRN)/TN/GL-27/2020-21"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 27731086,
+    "tender_estimate": 25210083,
+    "vs_estimate_pct": 10.0,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "131-20-000006": {
+   "indent": "41053",
+   "method": "title_match",
+   "confidence": "medium",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2019-20/OW/WORK_INDENT41053",
+     "title": "Improvements drain CC road and asphalting roads in Nayandahalli metro layout in ward no. 131",
+     "estimated_value": "5018414.12",
+     "published": "2020-03-24",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Improvements drain CC Road and Asphalting road in Nayandahalli Metro layout in ward No 131",
+    "tender_title": "Improvements drain CC road and asphalting roads in Nayandahalli metro layout in ward no. 131",
+    "title_similarity": 0.95,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-16/2019-20"
+    ],
+    "notification_in_job_docs": []
+   },
+   "quoted_bid": {
+    "amount": 5419892,
+    "tender_estimate": 5018414,
+    "vs_estimate_pct": 8.0,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "131-20-000007": {
+   "indent": "41057",
+   "method": "title_match",
+   "confidence": "medium",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2019-20/OW/WORK_INDENT41057",
+     "title": "Improvements drain CC road and Asphalting roads in Gangondanahalli and ITI layout in ward no. 131",
+     "estimated_value": "5040279.47",
+     "published": "2020-04-21",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "IMPROVEMENTS DRAIN CC ROAD AND ASPHALTING ROADS IN GANGODANAHALLI AND ITI LAYOUT IN WARD NO 131",
+    "tender_title": "Improvements drain CC road and Asphalting roads in Gangondanahalli and ITI layout in ward no. 131",
+    "title_similarity": 0.87,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-16/2019-20"
+    ],
+    "notification_in_job_docs": []
+   },
+   "quoted_bid": {
+    "amount": 5291783,
+    "tender_estimate": 5040279,
+    "vs_estimate_pct": 4.99,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "131-21-000003": {
+   "indent": "46247",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2020-21/OW/WORK_INDENT46247",
+     "title": "Resurfacing of bad roads in ITI Layout stage-1 2 and 3 surrounding area in Nayandahalli  ward no 131",
+     "estimated_value": "5038235.41",
+     "published": "2021-01-02",
+     "status": "RETENDERED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    },
+    {
+     "tender_number": "BBMP/2020-21/OW/WORK_INDENT46247/CALL-2",
+     "title": "Resurfacing of bad roads in ITI Layout stage-1 2 and 3 surrounding area in Nayandahalli  ward no 131",
+     "estimated_value": "5038235.41",
+     "published": "2021-02-02",
+     "status": "RETENDERED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    },
+    {
+     "tender_number": "BBMP/2020-21/OW/WORK_INDENT46247/CALL-3",
+     "title": "Resurfacing of bad roads in ITI Layout stage-1 2 and 3 surrounding area in Nayandahalli  ward no 131",
+     "estimated_value": "5038235.41",
+     "published": "2021-05-24",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Resurfacing of Bad roads In ITI Layout stage 1 2 and 3 Surrounding area In Nayandahalli ward In",
+    "tender_title": "Resurfacing of bad roads in ITI Layout stage-1 2 and 3 surrounding area in Nayandahalli  ward no 131",
+    "title_similarity": 0.88,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-18/2020-21"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-04/2020-21",
+     "EE(GRN)/TN/GL-04/2021-22"
+    ],
+    "note": "Call 1 ran under GL-18/2020-21 and was retendered; call 3 ran under GL-04/2021-22, the number the job's own documents print."
+   },
+   "quoted_bid": {
+    "amount": 5290149,
+    "tender_estimate": 5038235,
+    "vs_estimate_pct": 5.0,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "131-21-000004": {
+   "indent": "47254",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2021-22/OW/WORK_INDENT47254",
+     "title": "Resurfacing of bad roads in Vinayaka layout and Gangodanahalli surrounding area in Nayandahalli in ward No 131",
+     "estimated_value": "5123513.76",
+     "published": "2021-04-06",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Resurfacing of Bad roads in Vinayaka layout and Gangodanahalli surrounding area in Nayandahalli ward No 131",
+    "tender_title": "Resurfacing of bad roads in Vinayaka layout and Gangodanahalli surrounding area in Nayandahalli in ward No 131",
+    "title_similarity": 0.95,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-27/2020-21"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-27/2020-21"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 5635860,
+    "tender_estimate": 5123514,
+    "vs_estimate_pct": 10.0,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "131-23-000002": {
+   "indent": "52270",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT52270",
+     "title": "Comprehensive Developments of roads, drain and footpath in ITI Layout 1st stage, 2nd and 3rd Stage surrounding, Vinayaka Layout surrounding and other areas of Nayanadalli Ward in Ward No.131. (Package-GRN- 8)",
+     "estimated_value": "87943486.12",
+     "published": "2022-07-15",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Comprehensive Developments of roads, drain and footpath in ITI Layout 1st stage , 2nd and 3rd Stage surrounding . Vinayaka Layout surroundin",
+    "tender_title": "Comprehensive Developments of roads, drain and footpath in ITI Layout 1st stage, 2nd and 3rd Stage surrounding, Vinayaka Layout surrounding",
+    "title_similarity": 0.86,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-08/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE (GRN)/TN/GL-10 /2022-23",
+     "EE (GRN)/TN/GL-10/2022-23",
+     "EE(GRN)/TN/GL-08/2022-23",
+     "EE(GRN)/TN/GL-10/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 91452509,
+    "tender_estimate": 87943486,
+    "vs_estimate_pct": 3.99,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "139-24-000001": {
+   "indent": "980",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2023-24/OW/WORK_INDENT980",
+     "title": "Maintenance of Road, drains and footpath work in Ward No 139 Moodalapalya",
+     "estimated_value": "4659761.72",
+     "published": "2023-12-19",
+     "status": "AWARDED",
+     "source": "kppp",
+     "office": "BBMP Govindrajnagar West"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "MAINTENANCE OF ROAD DRAINS AND FOOTPATH WORK IN WARD NO 139 MUDALAPALYA",
+    "tender_title": "Maintenance of Road, drains and footpath work in Ward No 139 Moodalapalya",
+    "title_similarity": 0.81,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-05/2023-24"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-05/2023-2024",
+     "EE(GRN)/TN/GL-05/2023-24"
+    ]
+   }
+  },
+  "149-23-000001": {
+   "indent": "53349",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT53349",
+     "title": "Flood Control works and Disilting of drains at Flood affected areas in ward jurisdiction Kaveripura in ward no 149 (Old ward 103)",
+     "estimated_value": "3250944.54",
+     "published": "2022-09-23",
+     "status": "AWARDED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Flood control work and Desilting of drains at flood Effected area in ward Jurisdiction Kaveripura ward no. 149",
+    "tender_title": "Flood Control works and Disilting of drains at Flood affected areas in ward jurisdiction Kaveripura in ward no 149 (Old ward 103)",
+    "title_similarity": 0.7,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-13/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "BBMP/EE/MHD/TEND/10/21-22",
+     "EE(GRN)/TN/GL-13/2022-23",
+     "EE/M Pura/TEND/12/2021-22",
+     "EE/MPURA/TEND/22/2021-22/6"
+    ]
+   },
+   "replaces": {
+    "indent": "49172",
+    "method": "text_layer_of_WO4_WO9",
+    "reason": "Indent 49172 is a Varthur road-restoration package (Mahadevapura). This job's Road History sheet names a flood-control work in Kaveripura, ward 149 of the new scheme. The job number is shared by two works under different ward schemes, and its document folder mixes both; 49172 was read off the Varthur work's papers."
+   },
+   "quoted_bid": {
+    "amount": 3153099,
+    "tender_estimate": 3250945,
+    "vs_estimate_pct": -3.01,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "151-23-000002": {
+   "indent": "54937",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT54937",
+     "title": "Improvements of footpath in ward jurisdiction road in ward no 151 Maruthimandira.",
+     "estimated_value": "2539867.40",
+     "published": "2022-11-21",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Improvements of Footpath in ward Jurisdiction road in ward NO 151 Maruthimandira",
+    "tender_title": "Improvements of footpath in ward jurisdiction road in ward no 151 Maruthimandira.",
+    "title_similarity": 0.94,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-19/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-19/2022-2023",
+     "EE(GRN)/TN/GL-19/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 2334138,
+    "tender_estimate": 2539867,
+    "vs_estimate_pct": -8.1,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "152-23-000001": {
+   "indent": "53353",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT53353",
+     "title": "Flood Control works and Desilting of drains at Flood affected areas in ward jurisdiction Mudalpalya in ward no 152 (Old ward 127)",
+     "estimated_value": "3245600.73",
+     "published": "2022-09-23",
+     "status": "AWARDED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Flood control works and Desilting of Drains at Flood Effected areas in ward Jurisdiction Mudalapalya in ward No 152 (old ward No 127)",
+    "tender_title": "Flood Control works and Desilting of drains at Flood affected areas in ward jurisdiction Mudalpalya in ward no 152 (Old ward 127)",
+    "title_similarity": 0.85,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-13/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(BTM)/Ae/e-Proc/07/22-23",
+     "EE(GRN)/TN/GL-13/2022-23",
+     "EE/ಬಿ.ಎಫ್.ಇ/ಟಿ/ಎ-ಪ್ರೊಕ್ಯೂರ್/07/2022-23",
+     "No.EE.A.(29.30.20.)/2.2/2-25/07/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 2588364,
+    "tender_estimate": 3245601,
+    "vs_estimate_pct": -20.25,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "152-23-000005": {
+   "indent": "55970",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT55970",
+     "title": "Improvements of CC roads and drains in ward jurisdiction 152 Mudalapalya",
+     "estimated_value": "15899238.99",
+     "published": "2023-01-03",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Improvements of CC Roads and drains in ward Jurisdiction 152 Mudalapalya",
+    "tender_title": "Improvements of CC roads and drains in ward jurisdiction 152 Mudalapalya",
+    "title_similarity": 0.94,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-29/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-29/2022-2023",
+     "EE(GRN)/TN/GL-29/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 16494002,
+    "tender_estimate": 15899239,
+    "vs_estimate_pct": 3.74,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "153-23-000001": {
+   "indent": "53346",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT53346",
+     "title": "Flood Control works and Desilting of drains at Flood affected areas in ward jurisdiction Nagarbhavi in ward 153 (Old ward 128)",
+     "estimated_value": "3246314.70",
+     "published": "2022-09-23",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Flood control works and Desilting of drains at Flood Effected areas in ward Jurisdiction Nagarabhavi in ward No 153 old ward 128",
+    "tender_title": "Flood Control works and Desilting of drains at Flood affected areas in ward jurisdiction Nagarbhavi in ward 153 (Old ward 128)",
+    "title_similarity": 0.85,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-13/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-13/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 3405361,
+    "tender_estimate": 3246315,
+    "vs_estimate_pct": 4.9,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "153-23-000004": {
+   "indent": "55165",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT55165",
+     "title": "Improvements of CC roads and drains in ward jurisdiction 153 Nagarabhavi",
+     "estimated_value": "8346567.52",
+     "published": "2022-11-29",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "improvements of CC Road and drain in ward Jurisdiction 153 Nagarbhavi",
+    "tender_title": "Improvements of CC roads and drains in ward jurisdiction 153 Nagarabhavi",
+    "title_similarity": 0.75,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-16/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-16/2022-2023",
+     "EE(GRN)/TN/GL-19/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 7917687,
+    "tender_estimate": 8346568,
+    "vs_estimate_pct": -5.14,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "155-23-000001": {
+   "indent": "53355",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT53355",
+     "title": "Flood Control works and Desilting of drains at Flood affected areas in ward jurisdiction Nayandahalli in ward no 155 ((Old ward 131)",
+     "estimated_value": "3250843.24",
+     "published": "2022-09-23",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Flood control works and Desilting of dat Flood afferains cted areas in ward Jurisdiction Nayandahalli in ward No 155 (old ward 131",
+    "tender_title": "Flood Control works and Desilting of drains at Flood affected areas in ward jurisdiction Nayandahalli in ward no 155 ((Old ward 131)",
+    "title_similarity": 0.84,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-13/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-13/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 3109738,
+    "tender_estimate": 3250843,
+    "vs_estimate_pct": -4.34,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "155-23-000003": {
+   "indent": "55170",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT55170",
+     "title": "Improvements to roads and drains in ward jurisdiction 155 Nayandahalli",
+     "estimated_value": "8387260.51",
+     "published": "2022-11-29",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "Improvements to Roads and Drains to ward Jurisdiction 155 Nayandahalli",
+    "tender_title": "Improvements to roads and drains in ward jurisdiction 155 Nayandahalli",
+    "title_similarity": 0.94,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-16/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-16/2022-2023",
+     "EE(GRN)/TN/GL-16/2022-23"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 7959513,
+    "tender_estimate": 8387261,
+    "vs_estimate_pct": -5.1,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  },
+  "155-23-000005": {
+   "indent": "54884",
+   "method": "title_match+notification_number",
+   "confidence": "high",
+   "tenders": [
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT54884",
+     "title": "Improvements of footpath in ward jurisdiction road in ward no 155 Nayandahalli.",
+     "estimated_value": "2542126.70",
+     "published": "2022-11-21",
+     "status": "RETENDERED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    },
+    {
+     "tender_number": "BBMP/2022-23/OW/WORK_INDENT54884/CALL-2",
+     "title": "Improvements of footpath in ward jurisdiction road in ward no 155 Nayandahalli.",
+     "estimated_value": "2542126.70",
+     "published": "2022-12-06",
+     "status": "EVALUATION_COMPLETED",
+     "source": "eproc",
+     "office": "BBMP_EE_GVND"
+    }
+   ],
+   "evidence": {
+    "work_name_on_road_history": "IMPROVEMENTS OF FOOTPATH IN WARD JURISDICITON ROAD IN WARD NO 155 NAYANDAHALLI",
+    "tender_title": "Improvements of footpath in ward jurisdiction road in ward no 155 Nayandahalli.",
+    "title_similarity": 0.8,
+    "notification_in_tender_docs": [
+     "EE(GRN)/TN/GL-19/2022-23"
+    ],
+    "notification_in_job_docs": [
+     "EE(GRN)/TN/GL-19/2022-2023",
+     "SL-09 (T-19)"
+    ]
+   },
+   "quoted_bid": {
+    "amount": 2515278,
+    "tender_estimate": 2542127,
+    "vs_estimate_pct": -1.06,
+    "source": "eProc selected-bid amount, via Vonter/blr-tenders-bids (data/tenders.parquet, Aug 2026)"
+   }
+  }
+ },
+ "quoted_bid_note": "quoted_bid is the amount the selected contractor quoted on eProc. The signed agreement can be lower after negotiation. KPPP does not publish it."
+}
