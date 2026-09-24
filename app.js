@@ -330,14 +330,23 @@ function init() {
   // No feedback destination decided yet — inert rather than a dead link
   // to nowhere. Swap for a real address or form and this guard goes.
   $('feedbackLink').onclick = e => e.preventDefault();
+  // Shows the design in use, not the one a click would switch to. With no
+  // road open there is no card to redraw, so say where to look.
   const dl = $('designLink');
-  dl.textContent = DESIGN === 2 ? 'Design v1' : 'Design v2';
+  const label = () => {
+    dl.innerHTML = 'Card design <b>v' + DESIGN + '</b> · switch to v'
+      + (DESIGN === 2 ? 1 : 2);
+  };
+  label();
   dl.onclick = e => {
     e.preventDefault();
     DESIGN = DESIGN === 2 ? 1 : 2;
     try { localStorage.setItem('design', String(DESIGN)); } catch (err) {}
-    dl.textContent = DESIGN === 2 ? 'Design v1' : 'Design v2';
-    if (sel) openRoad(sel, navFrom);
+    label();
+    if (sel) { openRoad(sel, navFrom); return; }
+    dl.innerHTML = 'Card design <b>v' + DESIGN + '</b> · open any road to see it';
+    clearTimeout(dl._t);
+    dl._t = setTimeout(label, 3500);
   };
   $('aboutClose').onclick = closeAbout;
   $('aboutOverlay').onclick = e => { if (e.target.id === 'aboutOverlay') closeAbout(); };
@@ -668,9 +677,21 @@ function wellKnown(q) {
 
 // An empty result is a finding, not a dead end. Say what it means.
 function nothingWords() {
+  // Say which filters emptied the list. A search that finds nothing only
+  // because a filter is on must never read as a statement about the city.
+  const on = [query ? '“' + esc(query) + '”' : null,
+    onlyRepeat ? 'worked twice' : null, onlyLiable ? 'still liable' : null]
+    .filter(Boolean);
+  if (on.length > 1 || (query && (onlyRepeat || onlyLiable)))
+    return '<p><b>No road matches all of: ' + on.join(', ') + '.</b> '
+      + 'Turn a filter off to see more.</p>';
   if (onlyLiable) {
+    if (ROADS.some(r => r.summary.dlp_status === 'ACTIVE'))
+      return '<p><b>No road in this view still has a contractor answerable '
+        + 'for defects.</b></p>';
+    const today = new Date().toISOString().slice(0, 10);
     const last = ROADS.flatMap(r => r.works.map(w => w.dlp_to))
-      .filter(Boolean).sort().pop();
+      .filter(d => d && d <= today).sort().pop();
     return '<p><b>No road here still has a contractor answerable for '
       + 'defects.</b>' + (last ? ' The last defect liability period ended on '
         + niceDate(last) + '.' : '') + '</p>';

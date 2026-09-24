@@ -461,6 +461,7 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
 .info-strip #roadmapLink{margin-left:auto}
 .info-strip .tiny{font-size:var(--t-micro);font-weight:500;letter-spacing:.03em;
   color:var(--gray-2)}
+.info-strip .tiny b{color:var(--ink);font-weight:600}
 .info-strip .pending{opacity:.5;cursor:default}
 .info-strip .pending:hover{color:var(--gray)}
 
