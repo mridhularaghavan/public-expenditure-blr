@@ -898,6 +898,8 @@ function openRoad(id, from) {
   const rec = $('record');
   rec.hidden = false;
   rec.innerHTML = roadView(r);
+  rec.querySelectorAll('.csvbtn').forEach(b =>
+    b.onclick = () => downloadCSV(b.dataset.road));
   $('panel').dataset.mode = 'read';
   $('panel').classList.remove('tall');
   $('panelScroll').scrollTop = 0;
@@ -1115,6 +1117,7 @@ function roadView(r) {
         + r.n_segments + ' segment' + (r.n_segments === 1 ? '' : 's')
         + ' here, but none of the coordinates agreed with the length printed '
         + 'beside them, so none is trustworthy enough to draw.</div></div>')
+    + csvBlock(r)
     + (DESIGN === 2 ? timelineV2(r) : timeline(r))
     + '<div class="foot">' + identity(r) + sources() + '</div>';
 }
@@ -1215,6 +1218,53 @@ function eventsFor(w, c, m) {
   return E.map((e, i) => Object.assign(e, { i }))
     .sort((a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase)
       || (a.date && b.date ? a.date.localeCompare(b.date) : a.i - b.i));
+}
+
+// --- Download the timeline as CSV. Trial on one road only; widen the set
+// once the format is agreed. Built from eventsFor(), the same rows the v2
+// card draws, so the file and the card cannot disagree.
+const CSV_ROADS = new Set(['W0354']);
+
+function csvBlock(r) {
+  if (!CSV_ROADS.has(r.road_id)) return '';
+  return '<div class="tl csvdl"><button type="button" class="csvbtn" '
+    + 'data-road="' + esc(r.road_id) + '">Download as CSV</button>'
+    + '<div class="cut">These documents have been collated using OCR and AI '
+    + 'methods to make them machine-readable and easier for analysis. We make '
+    + 'every effort to ensure accuracy, but we encourage users to double-check '
+    + 'numbers.</div></div>';
+}
+
+function timelineCSV(r) {
+  const plain = h => { const d = document.createElement('div');
+    d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ')
+      .replace(/…cut off/g, '… [name cut off in the ledger]').trim(); };
+  const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Stage', 'Date', 'Action', 'Source']];
+  r.works.forEach(w => {
+    const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
+    rows.push(['Work', w.work_order_date || '', 'Job ' + w.job_number + ': '
+      + (w.work_name || '') + '. Contractor ' + (w.contractor_display
+        || w.contractor || 'not stated'), 'Road History']);
+    eventsFor(w, c, m).forEach(e => {
+      rows.push([e.phase, e.range ? (w.dlp_from + ' to ' + w.dlp_to)
+        : (e.date || e.undated || ''), plain(e.text), e.src]);
+      if (e.note) rows.push([e.phase, e.date || '', plain(e.note), 'Our check']);
+    });
+  });
+  return '\ufeff' + rows.map(x => x.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+
+function downloadCSV(roadId) {
+  const r = ROADS.find(x => x.road_id === roadId);
+  if (!r) return;
+  const blob = new Blob([timelineCSV(r)], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (r.name || r.road_id).toLowerCase().replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '') + '-timeline.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
 function timelineV2(r) {

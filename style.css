@@ -515,3 +515,12 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   padding:4px 8px;margin-top:4px}
 .steps .wait{font-size:var(--t-micro);font-style:italic;color:var(--gray-2);
   margin:-2px 0 var(--s3)}
+
+/* --- Download as CSV: a quiet outlined control, with the accuracy note
+   directly under it so the two are never read apart. */
+.csvdl{margin:0 0 var(--s4)}
+.csvbtn{font:inherit;font-size:var(--t-caption);font-weight:600;
+  letter-spacing:.02em;color:var(--ink);background:transparent;
+  border:1px solid var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer}
+.csvbtn:hover{background:var(--paper-2)}
+.csvdl .cut{display:block;margin-top:var(--s2);line-height:1.5}
