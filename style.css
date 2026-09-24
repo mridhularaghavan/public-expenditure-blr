@@ -452,13 +452,15 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
 /* --- The info strip: persistent, slim, outside panel-scroll so it never
    scrolls away and never covers the map. Same three quiet controls as
    .back — text, not buttons dressed up as buttons. */
-.info-strip{display:flex;align-items:center;flex:0 0 auto;
-  border-top:var(--border);padding:var(--s3) var(--s4);gap:var(--s4)}
+.info-strip{display:flex;align-items:center;flex:0 0 auto;flex-wrap:wrap;
+  border-top:var(--border);padding:var(--s3) var(--s4);gap:var(--s1) var(--s4)}
 .info-strip button,.info-strip a{font-size:var(--t-caption);
   font-weight:600;letter-spacing:.02em;color:var(--gray);
   text-decoration:none;white-space:nowrap}
 .info-strip button:hover,.info-strip a:hover{color:var(--ink)}
-.info-strip a:last-child{margin-left:auto}
+.info-strip #roadmapLink{margin-left:auto}
+.info-strip .tiny{font-size:var(--t-micro);font-weight:500;letter-spacing:.03em;
+  color:var(--gray-2)}
 .info-strip .pending{opacity:.5;cursor:default}
 .info-strip .pending:hover{color:var(--gray)}
 
@@ -486,3 +488,29 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   color:var(--ink)}
 .about-close:hover{background:var(--ink);color:var(--ink-on-dark)}
 .about-close svg{width:13px;height:13px}
+
+/* --- Design v2: one work as a list of events in time order. A thin rule
+   runs down the left; each event is a dot on it, with the date above the
+   line and its source at the end in small grey. */
+.v2 .ev-what{font-size:var(--t-body);line-height:1.35}
+.steps{list-style:none;margin:var(--s4) 0 var(--s3);padding:0 0 0 18px;
+  position:relative}
+.steps::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;
+  width:1px;background:var(--rule-2)}
+.steps .ph{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--gray);margin:var(--s3) 0 var(--s2) -18px;padding-left:18px}
+.steps .ph:first-child{margin-top:0}
+.steps .st{position:relative;padding-bottom:var(--s3)}
+.steps .st::before{content:'';position:absolute;left:-18px;top:4px;width:9px;
+  height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
+.steps .st.undated::before{border-style:dashed;border-color:var(--gray)}
+.steps .st.open::before{border-color:var(--repeat)}
+.st-date{font-size:var(--t-micro);color:var(--gray);letter-spacing:.02em}
+.st-text{font-size:var(--t-small);line-height:1.5}
+.st-text b{font-weight:600}
+.st-src{font-size:var(--t-micro);color:var(--gray-2);margin-left:6px;white-space:nowrap}
+.st-note{font-size:var(--t-caption);line-height:1.45;color:var(--ink);
+  background:var(--paper-2);border-left:2px solid var(--repeat);
+  padding:4px 8px;margin-top:4px}
+.steps .wait{font-size:var(--t-micro);font-style:italic;color:var(--gray-2);
+  margin:-2px 0 var(--s3)}

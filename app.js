@@ -330,6 +330,15 @@ function init() {
   // No feedback destination decided yet — inert rather than a dead link
   // to nowhere. Swap for a real address or form and this guard goes.
   $('feedbackLink').onclick = e => e.preventDefault();
+  const dl = $('designLink');
+  dl.textContent = DESIGN === 2 ? 'Design v1' : 'Design v2';
+  dl.onclick = e => {
+    e.preventDefault();
+    DESIGN = DESIGN === 2 ? 1 : 2;
+    try { localStorage.setItem('design', String(DESIGN)); } catch (err) {}
+    dl.textContent = DESIGN === 2 ? 'Design v1' : 'Design v2';
+    if (sel) openRoad(sel, navFrom);
+  };
   $('aboutClose').onclick = closeAbout;
   $('aboutOverlay').onclick = e => { if (e.target.id === 'aboutOverlay') closeAbout(); };
   document.addEventListener('keydown', e => {
@@ -950,6 +959,37 @@ function returnToWorkOrder() {
   });
 }
 
+// --- Do two works on one road cover the same stretch? Each segment is the
+// straight line between the two points BBMP recorded. Walk one segment in
+// 2 m steps and count the length that lies within OVERLAP_TOL_M of any
+// segment of the other work. The tolerance absorbs GPS error and road
+// width; the minimum stops two roads that merely touch at a junction from
+// counting as a shared stretch.
+const OVERLAP_TOL_M = 12, OVERLAP_MIN_M = 20;
+
+function sharedMetres(w1, w2) {
+  const A = w1.segments_here || [], B = w2.segments_here || [];
+  if (!A.length || !B.length) return 0;
+  const kx = 111320 * Math.cos(A[0].a[1] * Math.PI / 180), ky = 110540;
+  const xy = p => [p[0] * kx, p[1] * ky];
+  const toSeg = (p, s) => {
+    const [ax, ay] = xy(s.a), [bx, by] = xy(s.b), [px, py] = p;
+    const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+    const t = L2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / L2)) : 0;
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  let shared = 0;
+  for (const s of A) {
+    const [ax, ay] = xy(s.a), [bx, by] = xy(s.b);
+    const len = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.round(len / 2));
+    for (let i = 0; i <= n; i++) {
+      const p = [ax + (bx - ax) * i / n, ay + (by - ay) * i / n];
+      if (B.some(t => toSeg(p, t) <= OVERLAP_TOL_M)) shared += len / (n + 1);
+    }
+  }
+  return shared;
+}
+
 // --- the one sentence, written only from what the record states
 function lead(r) {
   const w = r.works, dated = w.filter(x => x.work_order_date);
@@ -965,13 +1005,16 @@ function lead(r) {
 
   const more = [];
   // A road opened again while the previous contractor was still liable for
-  // defects on it.
+  // defects on it. Only where the two works share a stretch: two works on
+  // different parts of one named road is not a second visit to the same
+  // piece, and saying so would imply a repair the record does not show.
   outer:
   for (const later of dated) {
     for (const earlier of dated) {
       if (earlier === later || !earlier.dlp_from || !earlier.dlp_to) continue;
       const d = later.work_order_date;
-      if (d > earlier.dlp_from && d <= earlier.dlp_to) {
+      if (d > earlier.dlp_from && d <= earlier.dlp_to
+          && sharedMetres(earlier, later) >= OVERLAP_MIN_M) {
         more.push('The <b>' + yr(d) + '</b> work began while the '
           + yr(earlier.work_order_date) + ' contractor was still liable for '
           + 'defects here.');
@@ -1051,8 +1094,161 @@ function roadView(r) {
         + r.n_segments + ' segment' + (r.n_segments === 1 ? '' : 's')
         + ' here, but none of the coordinates agreed with the length printed '
         + 'beside them, so none is trustworthy enough to draw.</div></div>')
-    + timeline(r)
+    + (DESIGN === 2 ? timelineV2(r) : timeline(r))
     + '<div class="foot">' + identity(r) + sources() + '</div>';
+}
+
+// --- Design v2: each work as one list of events in the order they happened,
+// sanction to payment, with the source on every line. v1 folds the tender
+// inside Payments and the liability into its own box; v2 puts them in time.
+// Toggled from the footer so the two can be compared on the same road.
+let DESIGN = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get('design');
+    if (q === '1' || q === '2') return +q;
+    return +localStorage.getItem('design') === 2 ? 2 : 1;
+  } catch (e) { return 1; }
+})();
+
+const PHASES = ['Tendered', 'Contracted', 'Built', 'Guaranteed', 'Paid'];
+
+function eventsFor(w, c, m) {
+  const E = [], t = c.tender, q = t && t.quoted_bid, cc = c.completion;
+  const portal = t && t.portal === 'kppp' ? 'KPPP' : 'eProc';
+  const add = (phase, date, text, src, opts) =>
+    E.push(Object.assign({ phase, date, text, src }, opts || {}));
+  const pct = (a, b) => ((a / b - 1) * 100);
+  const vs = (a, b, what) => {
+    const p = pct(a, b);
+    return Math.abs(p) < 0.05 ? 'at ' + what
+      : Math.abs(p).toFixed(2) + '% ' + (p > 0 ? 'above ' : 'below ') + what;
+  };
+
+  if (t) {
+    const est = (q && q.tender_estimate) || t.estimated_value;
+    add('Tendered', t.published, 'Tender published'
+      + (est ? ', estimate <b>' + money(est) + '</b>' : '')
+      + (t.prior_calls ? '. Retendered ' + t.prior_calls
+          + (t.prior_calls === 1 ? ' time' : ' times') + ' before this.' : ''),
+      portal);
+    if (t.closes) add('Tendered', t.closes, 'Bidding closes', portal);
+    if (q) add('Tendered', null, esc(q.bidder || 'A contractor')
+      + ' selected at <b>' + money(q.amount) + '</b>, '
+      + vs(q.amount, q.tender_estimate, 'the estimate'), portal,
+      { undated: 'Date not published' });
+  }
+  if (c.agreement_date || c.contract_value) {
+    const est = q && q.tender_estimate;
+    add('Contracted', c.agreement_date, 'Agreement signed'
+      + (c.contract_value ? ' at <b>' + money(c.contract_value) + '</b>'
+          + (est ? ', ' + vs(c.contract_value, est, 'the estimate') : '') : ''),
+      c.agreement ? 'Agreement, read by eye' : 'Agreement, read by a model');
+  }
+  if (w.work_order_date) add('Contracted', w.work_order_date,
+    'Work order issued. Sanctioned <b>' + (money(w.sanctioned) || '—') + '</b>',
+    'Road History');
+  if (cc && cc.completed_on) {
+    const note = /inconsistent/.test(cc.verdict || '')
+      ? 'The saving printed on the certificate does not equal sanction minus '
+        + 'final cost.' : '';
+    add('Built', cc.completed_on, 'Certified complete'
+      + (cc.final_cost ? '. Final cost <b>' + money(cc.final_cost) + '</b>'
+          + (c.contract_value ? ', ' + vs(cc.final_cost, c.contract_value,
+              'the agreed price') : '') : ''),
+      cc.corrected ? 'Completion cert., read by eye'
+        : 'Completion cert., read by a model', { note });
+  }
+  if (w.dlp_from && w.dlp_to) add('Guaranteed', w.dlp_from,
+    'Contractor liable for defects until <b>' + niceDate(w.dlp_to) + '</b>'
+    + (w.dlp_status === 'ACTIVE' ? '. Still liable today.' : ''),
+    'Road History', { range: niceDate(w.dlp_from) + ' – ' + niceDate(w.dlp_to) });
+
+  const bills = (m.bills || []);
+  const paidGross = bills.filter(b => b.date).reduce((s, b) => s + (b.gross || 0), 0);
+  bills.forEach((b, i) => {
+    // The ledger name is raw and cut at 20 characters; use the cleaned payee
+    // spelling where one matches.
+    const k = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+    const p = b.contractor && (w.payees || []).find(x => k(x.raw)
+      && (k(b.contractor).includes(k(x.raw)) || k(x.raw).includes(k(b.contractor))));
+    const who = b.contractor ? ' by ' + (p ? payeeName(p)
+      : esc(b.contractor.replace(/^\d+\s*/, ''))) : '';
+    let note = '';
+    if (i === 0 && cc && cc.final_cost && paidGross
+        && Math.abs(paidGross - cc.final_cost) > 0.01 * cc.final_cost)
+      note = money(Math.abs(paidGross - cc.final_cost))
+        + (paidGross > cc.final_cost ? ' more' : ' less')
+        + ' than the certified final cost.';
+    const kind = b.type ? b.type.charAt(0) + b.type.slice(1).toLowerCase()
+      + ' bill' : 'Bill';
+    add('Paid', b.submitted, kind + ' submitted' + who
+      + ', <b>' + money(b.gross) + '</b> gross'
+      + (b.date ? '' : '. Not yet paid' + (b.status ? ', last recorded with '
+          + esc(b.status) : '') + '.'),
+      'Ledger', { note, open: !b.date });
+    if (b.date) add('Paid', b.date.slice(0, 10), 'Paid <b>' + money(b.net)
+      + '</b> net' + who.replace(/^ by /, ' to '), 'Ledger');
+  });
+
+  // Phase order first, then date. An undated event stays where it was added.
+  return E.map((e, i) => Object.assign(e, { i }))
+    .sort((a, b) => PHASES.indexOf(a.phase) - PHASES.indexOf(b.phase)
+      || (a.date && b.date ? a.date.localeCompare(b.date) : a.i - b.i));
+}
+
+function timelineV2(r) {
+  let h = '<div class="tl v2"><span class="label">'
+    + (r.works.length > 1 ? 'Each work on this road, oldest first'
+                          : 'The work done here') + '</span>';
+  r.works.forEach((w, i) => {
+    const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
+    if (i > 0 && w.work_order_date && r.works[i - 1].work_order_date)
+      h += '<div class="gap">' + gapWords(r.works[i - 1].work_order_date,
+        w.work_order_date) + '</div>';
+    h += '<article class="ev" data-job="' + esc(w.job_number) + '">'
+      + '<h3 class="ev-what">' + esc(w.work_name || (w.work_types || []).join(', ')
+          || 'Work') + '</h3>'
+      + '<div class="ev-who">Contractor <b>' + esc(w.contractor_display
+          || w.contractor || 'not stated on the sheet') + '</b> · job '
+          + esc(w.job_number) + '</div>'
+      + '<ol class="steps">';
+    let phase = null, last = null;
+    eventsFor(w, c, m).forEach(e => {
+      // A long wait is stated as a plain number of months, between the two
+      // events it separates and ahead of any phase heading.
+      if (last && e.date && monthsBetween(last, e.date) >= 6)
+        h += '<li class="wait">' + monthsBetween(last, e.date) + ' months</li>';
+      if (e.date) last = e.date;
+      if (e.phase !== phase) {
+        h += '<li class="ph">' + e.phase + '</li>';
+        phase = e.phase;
+      }
+      h += '<li class="st' + (e.date ? '' : ' undated') + (e.open ? ' open' : '')
+        + '"><div class="st-date">' + (e.range || (e.date ? niceDate(e.date)
+            : e.undated)) + '</div>'
+        + '<div class="st-text">' + e.text
+        + '<span class="st-src">' + esc(e.src) + '</span></div>'
+        + (e.note ? '<div class="st-note">' + e.note + '</div>' : '') + '</li>';
+    });
+    h += '</ol>'
+      + otherWork(m)
+      + disclose('Details and documents', '',
+          '<table class="kv">' + [
+            ['Work order', esc(w.work_order_no || '—')],
+            c.tender ? ['Tender', esc(c.tender.tender_number)
+              + '<div class="cut">' + tenderBasis(c.tender) + '</div>'] : null,
+            (c.tender_notification_numbers || []).length ? ['Tender notification',
+              c.tender_notification_numbers.map(esc).join(', ')] : null,
+            c.agreement ? ['Agreement', esc(c.agreement.agreement_no)] : null
+          ].filter(Boolean).map(x => '<tr><td>' + x[0] + '</td><td>' + x[1]
+            + '</td></tr>').join('') + '</table>'
+          + ((w.work_types || []).length && w.work_name ? workGroupBlock(w, r) : '')
+          + ((m.budget_heads || []).length
+              ? '<div class="label">Budget head</div>' + budgetHead(m) : ''))
+      + segments(r, w) + documents(w)
+      + '</article>';
+  });
+  return h + '</div>';
 }
 
 // --- what happened here, in order, with its evidence folded inside
@@ -1083,7 +1279,7 @@ function timeline(r) {
       + '<div class="ev-who">Contractor <b>'
           + esc(w.contractor_display || w.contractor
                 || 'not stated on the sheet') + '</b></div>'
-      + paidTo(w)
+      + paidTo(w, m)
       // 'Asphalting' names the tick box, not the project. The work order
       // names what was actually executed - the connector between the two
       // was missing, so a reader had no way to see they're the same thing.
@@ -1101,8 +1297,13 @@ function timeline(r) {
              : cc.excess ? '<span class="cut">' + money(cc.excess)
                 + ' over sanction</span>' : '') + '</div>' : '')
       + (m.net_paid ? '<div>Paid<b>' + money(m.net_paid) + '</b>'
-          + '<span class="cut">net, over ' + m.n_bills + ' bill'
-          + (m.n_bills > 1 ? 's' : '') + '</span></div>' : '')
+          + '<span class="cut">net, over ' + m.n_paid + ' bill'
+          + (m.n_paid > 1 ? 's' : '')
+          + (m.pending ? '; ' + money(m.pending.net) + ' more not yet paid' : '')
+          + '</span></div>'
+         : m.pending ? '<div>Paid<b>Nothing yet</b><span class="cut">'
+          + money(m.pending.net) + ' net billed, with no payment date</span></div>'
+         : '')
       + '</div>'
       + completion(cc)
       + liability(w, live, today)
@@ -1197,8 +1398,8 @@ function payeeName(p) {
 // The other 88 name genuinely different parties - 'SSS LEGACY INFRA' is the
 // payee on five jobs whose sheets name five different people. That is not a
 // spelling problem to be tidied away, so the card shows both and says so.
-function paidTo(w) {
-  const p = w.payees || [];
+function paidTo(w, m) {
+  const p = paidPayees(w, m || {});
   if (!p.length || w.payee_matches_contractor) return '';
   return '<div class="ev-who">Paid to <b>' + p.map(payeeName).join(', ')
     + '</b><span class="cut"> — a different name from the one on the sheet'
@@ -1231,26 +1432,78 @@ function budgetHead(m) {
 // --- 'First and Final' is the common case, not the rule. 57 of 171 bills
 // are Running bills and 28 jobs are paid more than once, one of them seven
 // times. A single total hides that, so the instalments are listed.
+// Payees named on a bill that has a payment date. A firm whose only bill is
+// still waiting has not been paid, so it is not listed as paid.
+function paidPayees(w, m) {
+  const key = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+  const paid = (m.bills || []).filter(b => b.date && b.contractor)
+    .map(b => key(b.contractor));
+  // No per-bill contractor in older data: keep the list as it was.
+  if (!(m.bills || []).some(b => 'contractor' in b)) return w.payees || [];
+  return (w.payees || []).filter(p => {
+    const k = key(String(p.raw || '').replace(/….*$/, ''));
+    return k && paid.some(c => c.includes(k) || k.includes(c));
+  });
+}
+
+// Two works in two ward schemes can share a job number, and the ledger files
+// both under it. The other work's bills are left out of every figure above;
+// say which work they belong to, so nothing is silently missing.
+function otherWork(m) {
+  const o = m.other_work;
+  if (!o) return '';
+  if (o.undecided) return '<div class="warnnote">' + esc(o.note) + '</div>';
+  return (o.bills || []).map(b =>
+    '<div class="warnnote">This job number is also used by a different work: '
+    + '<b>' + esc(b.description) + '</b> (' + esc(b.ward_name) + ', '
+    + esc(b.ward_scheme) + '-ward scheme'
+    + (b.division ? ', ' + esc(b.division.replace(/^ddo\d+\s*/i, '')) : '')
+    + '). Its ' + (b.n_bills > 1 ? b.n_bills + ' bills' : 'bill')
+    + (b.gross_paid ? ', ' + money(b.gross_paid) + ' paid,' : '')
+    + (b.n_bills > 1 ? ' are' : ' is') + ' not counted here.</div>').join('');
+}
+
+function pendingWhere(m) {
+  const at = [...new Set((m.bills || []).filter(b => !b.date && b.status)
+    .map(b => b.status))];
+  return at.length ? 'Last recorded with ' + at.map(esc).join(', ') + '.' : '';
+}
+
 function instalments(m) {
-  const bills = m.bills || [];
+  // Only bills with a payment date were paid. The rest are listed, but
+  // never counted as paid.
+  const all = m.bills || [];
+  const bills = all.filter(b => b.date);
+  const unpaid = all.filter(b => !b.date);
+  const waiting = unpaid.length
+    ? '<table class="kv">' + unpaid.map(b =>
+        '<tr><td>Not yet paid</td><td>' + esc(b.type || 'not stated')
+        + (b.gross ? ' · ' + money(b.gross) : '')
+        + (b.status ? ' · with ' + esc(b.status) : '') + '</td></tr>').join('')
+      + '</table>'
+    : '';
   const open = bills.length && bills[bills.length - 1].type === 'Running';
   const note = open
     ? '<div class="warnnote">A running bill is an interim payment, so no '
       + 'final bill has been recorded for this work. That is what these '
       + 'records show; it is not proof the work was left unfinished.</div>'
     : '';
+  if (!bills.length) {
+    return unpaid.length
+      ? '<div class="src">No bill has a payment date yet.</div>' + waiting : '';
+  }
   if (bills.length < 2) {
-    const t = (m.bill_types || [])[0];
-    return t ? '<div class="src">Paid once, as a <b>' + esc(t)
-      + '</b> bill.</div>' + note : '';
+    const t = bills[0].type;
+    return (t ? '<div class="src">Paid once, as a <b>' + esc(t)
+      + '</b> bill.</div>' + note : '') + waiting;
   }
   return '<div class="src">Paid in <b>' + bills.length + ' instalments</b>, '
     + 'not in one go.</div>' + note
     + '<table class="kv">' + bills.map(b =>
-        '<tr><td>' + (b.date ? niceDate(b.date) : '—') + '</td><td>'
+        '<tr><td>' + niceDate(b.date) + '</td><td>'
         + esc(b.type || 'not stated')
         + (b.gross ? ' · ' + money(b.gross) : '') + '</td></tr>').join('')
-    + '</table>';
+    + '</table>' + waiting;
 }
 
 // --- evidence, inside the event it belongs to
@@ -1285,12 +1538,16 @@ function payments(w, c, m) {
           : 'It does not appear in the e-procurement record.')
       + '</div>'] : null,
     m.gross_paid ? ['Paid', money(m.gross_paid) + ' gross, ' + money(m.net_paid)
-      + ' net, over ' + m.n_bills + ' bill' + (m.n_bills > 1 ? 's' : '')] : null,
+      + ' net, over ' + m.n_paid + ' bill' + (m.n_paid > 1 ? 's' : '')] : null,
+    m.pending ? ['Not yet paid', money(m.pending.gross) + ' gross, over '
+      + m.pending.n + ' bill' + (m.pending.n > 1 ? 's' : '')
+      + '<div class="cut">Submitted, with no payment date recorded. '
+      + pendingWhere(m) + '</div>'] : null,
     (m.bill_types || []).length ? ['Bill type',
       m.bill_types.map(esc).join(', then ')] : null,
     m.last_bill ? ['Last bill', niceDate(m.last_bill)] : null,
-    (w.payees || []).length ? ['Paid to',
-      w.payees.map(payeeName).join(', ')] : null,
+    paidPayees(w, m).length ? ['Paid to',
+      paidPayees(w, m).map(payeeName).join(', ')] : null,
     w.work_order_note ? ['On the work order field',
       '<span class="flagtxt">' + esc(w.work_order_note) + '</span>'] : null,
     c.payment_flag ? ['Flag', '<span class="flagtxt">' + esc(c.payment_flag)
@@ -1300,6 +1557,7 @@ function payments(w, c, m) {
     '<table class="kv">' + rows.map(x =>
       '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>'
     + instalments(m)
+    + otherWork(m)
     + ((m.budget_heads || []).length
         ? '<div class="label">Budget head</div>'
           + budgetHead(m) : '')
