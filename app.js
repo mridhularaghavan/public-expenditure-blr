@@ -1154,23 +1154,24 @@ function eventsFor(w, c, m) {
       + (est ? ', estimate <b>' + money(est) + '</b>' : '')
       + (t.prior_calls ? '. Retendered ' + t.prior_calls
           + (t.prior_calls === 1 ? ' time' : ' times') + ' before this.' : ''),
-      portal);
+      portal, { amount: est });
     if (t.closes) add('Tendered', t.closes, 'Bidding closes', portal);
     if (q) add('Tendered', null, esc(q.bidder || 'A contractor')
       + ' selected at <b>' + money(q.amount) + '</b>, '
       + vs(q.amount, q.tender_estimate, 'the estimate'), portal,
-      { undated: 'Date not published' });
+      { undated: 'Date not published', amount: q.amount });
   }
   if (c.agreement_date || c.contract_value) {
     const est = q && q.tender_estimate;
     add('Contracted', c.agreement_date, 'Agreement signed'
       + (c.contract_value ? ' at <b>' + money(c.contract_value) + '</b>'
           + (est ? ', ' + vs(c.contract_value, est, 'the estimate') : '') : ''),
-      c.agreement ? 'Agreement, read by eye' : 'Agreement, read by a model');
+      c.agreement ? 'Agreement, read by eye' : 'Agreement, read by a model',
+      { amount: c.contract_value });
   }
   if (w.work_order_date) add('Contracted', w.work_order_date,
     'Work order issued. Sanctioned <b>' + (money(w.sanctioned) || '—') + '</b>',
-    'Road History');
+    'Road History', { amount: w.sanctioned });
   if (cc && cc.completed_on) {
     const note = /inconsistent/.test(cc.verdict || '')
       ? 'The saving printed on the certificate does not equal sanction minus '
@@ -1180,7 +1181,7 @@ function eventsFor(w, c, m) {
           + (c.contract_value ? ', ' + vs(cc.final_cost, c.contract_value,
               'the agreed price') : '') : ''),
       cc.corrected ? 'Completion cert., read by eye'
-        : 'Completion cert., read by a model', { note });
+        : 'Completion cert., read by a model', { note, amount: cc.final_cost });
   }
   if (w.dlp_from && w.dlp_to) add('Guaranteed', w.dlp_from,
     'Contractor liable for defects until <b>' + niceDate(w.dlp_to) + '</b>'
@@ -1209,9 +1210,10 @@ function eventsFor(w, c, m) {
       + ', <b>' + money(b.gross) + '</b> gross'
       + (b.date ? '' : '. Not yet paid' + (b.status ? ', last recorded with '
           + esc(b.status) : '') + '.'),
-      'Ledger', { note, open: !b.date });
+      'Ledger', { note, open: !b.date, amount: b.gross,
+        noteAmount: note ? Math.abs(paidGross - cc.final_cost) : null });
     if (b.date) add('Paid', b.date.slice(0, 10), 'Paid <b>' + money(b.net)
-      + '</b> net' + who.replace(/^ by /, ' to '), 'Ledger');
+      + '</b> net' + who.replace(/^ by /, ' to '), 'Ledger', { amount: b.net });
   });
 
   // Phase order first, then date. An undated event stays where it was added.
@@ -1224,15 +1226,15 @@ function eventsFor(w, c, m) {
 // once the format is agreed. Built from eventsFor(), the same rows the v2
 // card draws, so the file and the card cannot disagree.
 const CSV_ROADS = new Set(['W0354']);
+const CSV_NOTE = 'These documents have been collated using OCR and AI methods '
+  + 'to make them machine-readable and easier for analysis. We make every '
+  + 'effort to ensure accuracy, but we encourage users to double-check numbers.';
 
 function csvBlock(r) {
   if (!CSV_ROADS.has(r.road_id)) return '';
   return '<div class="tl csvdl"><button type="button" class="csvbtn" '
     + 'data-road="' + esc(r.road_id) + '">Download as CSV</button>'
-    + '<div class="cut">These documents have been collated using OCR and AI '
-    + 'methods to make them machine-readable and easier for analysis. We make '
-    + 'every effort to ensure accuracy, but we encourage users to double-check '
-    + 'numbers.</div></div>';
+    + '<div class="cut">' + CSV_NOTE + '</div></div>';
 }
 
 function timelineCSV(r) {
@@ -1240,18 +1242,26 @@ function timelineCSV(r) {
     d.innerHTML = h; return d.textContent.replace(/\s+/g, ' ')
       .replace(/…cut off/g, '… [name cut off in the ledger]').trim(); };
   const cell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const rows = [['Stage', 'Date', 'Action', 'Source']];
+  const rs = v => v == null || v === '' ? '' : Math.round(+v);
+  const rows = [['Stage', 'Date', 'Action', 'Amount (Rs)', 'Source']];
   r.works.forEach(w => {
     const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
     rows.push(['Work', w.work_order_date || '', 'Job ' + w.job_number + ': '
       + (w.work_name || '') + '. Contractor ' + (w.contractor_display
-        || w.contractor || 'not stated'), 'Road History']);
+        || w.contractor || 'not stated'), '', 'Road History']);
     eventsFor(w, c, m).forEach(e => {
       rows.push([e.phase, e.range ? (w.dlp_from + ' to ' + w.dlp_to)
-        : (e.date || e.undated || ''), plain(e.text), e.src]);
-      if (e.note) rows.push([e.phase, e.date || '', plain(e.note), 'Our check']);
+        : (e.date || e.undated || ''), plain(e.text), rs(e.amount), e.src]);
+      if (e.note) rows.push([e.phase, e.date || '', plain(e.note),
+        rs(e.noteAmount), 'Our check']);
     });
   });
+  // The note travels with the file, so a forwarded copy still carries it.
+  rows.push([]);
+  rows.push(['Note', '', CSV_NOTE, '', '']);
+  rows.push(['Note', '', 'Amounts are whole rupees. Gross or net is stated in '
+    + 'the Action column. Downloaded ' + new Date().toISOString().slice(0, 10)
+    + ' from ' + location.origin + '.', '', '']);
   return '\ufeff' + rows.map(x => x.map(cell).join(',')).join('\r\n') + '\r\n';
 }
 
