@@ -209,6 +209,7 @@ def load_tender_links() -> dict:
             "indent": rec.get("indent"),
             "tender_number": current.get("tender_number"),
             "published": current.get("published"),
+            "closes": current.get("closes"),
             "status": current.get("status"),
             "estimated_value": ev,
             "prior_calls": len(calls) - 1,

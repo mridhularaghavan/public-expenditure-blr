@@ -149,6 +149,76 @@ def tail_of(fname: str) -> str:
     return f.split("-")[-1].strip()
 
 
+# A job number is ward-FY-serial, and the ward is meaningless without its
+# scheme - so two works in two ward schemes can carry the same job number.
+# 149-23-000001 is a flood-control work in Kaveripura (243 scheme) AND a
+# Rs 12 cr road package in Varthur (198 scheme). The ledger files both under
+# one number, so the Varthur money and papers landed on the Kaveripura card.
+#
+# Each bill carries its own work description, so split by (scheme, ward) and
+# keep the group whose description matches the Road History sheet's work
+# name. Across the 8 jobs this affects, the right group scores 0.74 to 1.00
+# and the wrong one 0.04 to 0.18. Anything in between is kept whole and
+# flagged: a close call is not ours to make.
+KEEP_SIM, DROP_SIM = 0.5, 0.3
+
+
+def _trigrams(s):
+    s = " ".join(re.findall(r"[a-z]{3,}|\d+", (s or "").lower()))
+    return {s[i:i + 3] for i in range(len(s) - 2)}
+
+
+def _similar(a, b):
+    A, B = _trigrams(a), _trigrams(b)
+    return len(A & B) / len(A | B) if A | B else 0.0
+
+
+def split_other_work(bills, work_names):
+    """Return (bills that belong to the sheet's work, {job: set-aside info})."""
+    keep, aside = [], {}
+    for job, grp in bills.groupby("job_number"):
+        groups = list(grp.groupby([grp.ward_scheme.fillna("?"),
+                                   grp.ward_name.fillna("?")]))
+        if len(groups) < 2 or not work_names.get(job):
+            keep.append(grp)
+            continue
+        scored = [(_similar(work_names[job], g.work_description.iloc[0]), k, g)
+                  for k, g in groups]
+        if not any(s >= KEEP_SIM for s, _, _ in scored) or any(
+                DROP_SIM <= s < KEEP_SIM for s, _, _ in scored):
+            keep.append(grp)
+            aside[job] = {"undecided": True,
+                          "note": "Bills from more than one ward sit under this "
+                                  "job number, and their descriptions do not "
+                                  "settle which belong to this work. All are "
+                                  "counted."}
+            continue
+        out = []
+        for s, (scheme, ward), g in scored:
+            if s >= KEEP_SIM:
+                keep.append(g)
+                continue
+            paid = g[g.date.notna()]
+            out.append({
+                "ward_scheme": scheme, "ward_name": ward,
+                "division": (g.ddo_name.dropna().iloc[0].strip()
+                             if g.ddo_name.notna().any() else None),
+                "description": g.work_description.iloc[0],
+                "n_bills": len(g),
+                "gross_paid": int(pd.to_numeric(paid.gross_amount).sum()),
+                "similarity": round(s, 2),
+            })
+        aside[job] = {"undecided": False, "bills": out,
+                      "method": "bill description matched to the Road History "
+                                "work name, split by ward scheme",
+                      "confidence": "high"}
+    kept = pd.concat(keep) if keep else bills.iloc[0:0]
+    n = sum(len(a.get("bills", [])) for a in aside.values())
+    print(f"{len(aside)} job numbers carry bills from another work; "
+          f"{n} ward group(s) set aside")
+    return kept, aside
+
+
 def main() -> None:
     if not ROADS.exists():
         raise SystemExit(f"{ROADS} not found — run build_roads.py first")
@@ -162,6 +232,9 @@ def main() -> None:
     bills = pd.read_excel(BILLS, dtype=str)
     bills = bills[bills.job_number.isin(jobs)]
     print(f"{len(bills)} bills matched")
+    names = {w["job_number"]: w.get("work_name") for r in roads["roads"]
+             for w in r["works"]}
+    bills, set_aside = split_other_work(bills, names)
 
     docs = defaultdict(list)
     seen = set()
@@ -202,8 +275,14 @@ def main() -> None:
     #                question 'who chose this road' answered in one line.
     money = {}
     for job, grp in bills.groupby("job_number"):
-        def total(col):
-            v = pd.to_numeric(grp[col], errors="coerce").sum()
+        # `date` is the RTGS payment date. A bill without one was submitted
+        # but not paid - it can sit at an approval level for years - so it
+        # must never count towards what was paid.
+        paid = grp[grp.date.notna()]
+        pending = grp[grp.date.isna()]
+
+        def total(col, rows=paid):
+            v = pd.to_numeric(rows[col], errors="coerce").sum()
             return int(v) if pd.notna(v) else None
         # One row per bill, oldest first, so a citizen can see a job that was
         # paid in instalments as a sequence rather than a single total.
@@ -225,19 +304,33 @@ def main() -> None:
                 "type": (str(r.get("bill_type")).strip()
                          if pd.notna(r.get("bill_type")) else None),
                 "date": str(r["date"]) if pd.notna(r.get("date")) else None,
+                "submitted": (str(r["sbr_date"])[:10]
+                              if pd.notna(r.get("sbr_date")) else None),
                 "gross": rupees(r.get("gross_amount")),
                 "net": rupees(r.get("net_amount")),
                 "budget_head": code,
+                # Where an unpaid bill is waiting, e.g. 'SC(F) / CE'.
+                "status": (None if pd.notna(r.get("date")) else
+                           str(r.get("current_level_name")).strip()
+                           if pd.notna(r.get("current_level_name")) else None),
+                "contractor": (str(r.get("contractor_name")).strip()
+                               if pd.notna(r.get("contractor_name")) else None),
             })
 
         money[job] = {
+            "other_work": set_aside.get(job),
             "n_bills": len(grp),
+            "n_paid": len(paid),
+            "pending": ({"n": len(pending),
+                         "gross": total("gross_amount", pending),
+                         "net": total("net_amount", pending)}
+                        if len(pending) else None),
             "bills": bill_rows,
             # In the order they were paid, repeats collapsed. 'Running, then
             # Second and Final' is the story; 'First and Final' alone is not.
             "bill_types": list(dict.fromkeys(
                 b["type"] for b in bill_rows if b["type"])),
-            "paid_in_instalments": len(bill_rows) > 1,
+            "paid_in_instalments": len(paid) > 1,
             "budget_heads": list(heads.values()),
             "gross_paid": total("gross_amount"),
             "net_paid": total("net_amount"),
