@@ -48,3 +48,8 @@ __pycache__/
 #   cp pipeline/testset_from_pilot/*.json pipeline/all_testset/
 pipeline/all_testset/
 pipeline/all_tender_link/
+/jira ticket maker
+*.docx
+
+# session notes live outside the repo
+PROGRESS-*.md
