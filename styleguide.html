@@ -104,9 +104,12 @@ road or reading one — never both, and there is no second surface.</p>
 </ul>
 
 <h2>Colour</h2>
-<p>The basemap is desaturated so that the only saturated colour anywhere is a
-field colour. An atlas basemap draws its arterials in terracotta; ours must
-not, because terracotta here means one thing only.</p>
+<p>The basemap keeps soft atlas colours inside the city - cream land, blue
+water, green parks - and drains to near grey at street zoom, where it sits
+beside the works. Its arterials must never read as terracotta, because
+terracotta here means one thing only. Outside the BBMP edge the map is laid
+over in paper (<code>--fence</code>), with a dashed ink edge and an inward
+shadow.</p>
 
 <div class="strip">
   <i style="background:var(--paper)"></i><i style="background:var(--paper-2)"></i>
@@ -146,7 +149,8 @@ not, because terracotta here means one thing only.</p>
   <li><code>--error</code> is close to <code>--repeat</code> in hue, so it is
   confined to text. The two never appear as two strokes side by side.</li>
   <li>Basemap filter:
-  <code>grayscale(1) brightness(1.06) contrast(.82) sepia(.22) saturate(.9)</code>.</li>
+  <code>saturate(.6) sepia(.14) contrast(.9) brightness(1.04)</code>; from zoom 14,
+  <code>saturate(.22) sepia(.08) contrast(.84) brightness(1.07)</code>.</li>
 </ul>
 
 <h2>Type</h2>

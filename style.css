@@ -17,12 +17,20 @@ a{color:var(--ink)}
 #map{position:fixed;inset:0;z-index:0}
 .leaflet-container{background:var(--paper);font-family:var(--font)}
 
-/* The basemap is drawn in ink on paper, not in the tile service's own
-   colours. It must stay effectively neutral: an atlas basemap draws its
-   arterials in terracotta, and terracotta here means one thing only - a road
-   dug more than once. */
-.leaflet-tile-pane{filter:grayscale(1) brightness(1.06) contrast(.82)
-  sepia(.22) saturate(.9)}
+/* The basemap keeps its atlas colours - cream land, blue water, green
+   parks - but softened, so a field colour still wins. OSM draws its
+   arterials orange; the filter pulls them to a pale sand, because
+   terracotta here means one thing only, a road dug more than once. */
+.leaflet-tile-pane{filter:saturate(.6) sepia(.14) contrast(.9) brightness(1.04)}
+/* At street level OSM's brown arterials and red clinic marks sit right beside
+   the works, so the colour drains further there. */
+.street .leaflet-tile-pane{filter:saturate(.22) sepia(.08) contrast(.84)
+  brightness(1.07)}
+
+/* The BBMP edge. The paper mask outside the city casts a soft shadow inward,
+   so the city reads as the lit sheet and the rest as the table under it. */
+.leaflet-fence-pane{pointer-events:none}
+.fence-mask{filter:drop-shadow(0 0 6px var(--fence-shadow))}
 
 .leaflet-bar{border:0!important;box-shadow:none!important}
 .leaflet-control-zoom a{border:var(--border-ink)!important;color:var(--ink)!important;

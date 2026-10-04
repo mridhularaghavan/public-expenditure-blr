@@ -43,6 +43,11 @@
   --select:#101920;
   --select-wash:#DCD6C6;  /* the pale casing drawn outside it */
 
+  /* The geofence: paper over everything outside the BBMP edge. */
+  --fence:#EFEDE4;        /* the mask outside the city */
+  --fence-edge:#101920;   /* the city edge, dashed */
+  --fence-shadow:rgba(16,25,32,.28);
+
   --error:#9B2226;        /* a true error. Not a warning, not a caveat.
                              Text only - never a line on the map, so it is
                              never seen beside terracotta as a stroke. */
