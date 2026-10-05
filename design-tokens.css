@@ -4,90 +4,91 @@
    consumes them. A colour or a size written literally in style.css is a
    mistake.
 
-   The reference object is a printed municipal atlas: warm cream paper, navy
-   ink, and two muted field colours of the kind used on an engineering plan.
-   Colour is scarce on purpose. Each of the two accents means exactly one
-   thing, so that when one appears it can only be read one way.
+   The look is a pared-back work tool: cool neutral grays, white surfaces
+   that sit on a soft gray shell, pill controls, and one typeface. The map
+   underneath is in full colour, so the interface stays quiet and lets the
+   map carry the colour. Each field colour still means exactly one thing.
 
-   Flat colour only. No gradients, no glass, no glow, no decorative shadow.
-   Surfaces are paper with rounded edges; separation is a rule, not a shadow. */
+   Flat colour. Shape and surface, not borders, separate one thing from the
+   next. The one shadow lifts the panel off the map, nothing else. */
 
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap');
 
 :root{
-  /* --- paper and ink --------------------------------------------------
-     Sampled from the reference sheet. The paper is warm but not yellow;
-     the ink is a navy-black, not carbon, which is what keeps the whole
-     page reading as printed rather than as a screen. */
-  --paper:#F7F6F0;        /* every surface */
-  --paper-2:#EAE9E3;      /* an inset: a field, a hover, a quiet card */
-  --paper-3:#E1E0D8;      /* pressed, or a second inset */
-  --ink:#101920;          /* text, borders, dark fills, the selected road */
-  --ink-on-dark:#F7F6F0;  /* paper, used as text on an ink fill */
-  --gray:#596265;         /* secondary text, units, captions */
-  --gray-2:#8A9295;       /* placeholder, disabled */
-  --rule:#DEDCD6;         /* the ruled line on a form */
-  --rule-2:#C7C6BF;       /* a stronger divider */
+  /* --- surfaces and ink ------------------------------------------------ */
+  --paper:#FFFFFF;        /* a surface: the panel, a card */
+  --paper-2:#F4F4F5;      /* an inset: a field, a chip, a quiet card */
+  --paper-3:#E9E9EC;      /* pressed, or a second inset */
+  --canvas:#ECECEE;       /* the desk outside the map circle */
+  --ink:#18181B;          /* text, the primary button, the selected road */
+  --ink-on-dark:#FFFFFF;  /* text on an ink fill */
+  --gray:#6B6B73;         /* secondary text, units, captions */
+  --gray-2:#A1A1AA;       /* placeholder, disabled */
+  --rule:#EDEDEF;         /* a divider inside a surface */
+  --rule-2:#DCDCE0;       /* a stronger divider */
 
-  /* --- the two field colours -------------------------------------------
-     Terracotta is the story: a road dug more than once. Teal is the one
-     fact a citizen can act on: someone is still answerable for this
-     stretch. Nothing else may use either. */
-  --road:#6E7A7D;         /* a road with one recorded work */
-  --repeat:#B25839;       /* worked on more than once */
-  --liable:#316A84;       /* a contractor is still liable for defects */
-  --liable-wash:#E4EDF1;  /* the fill behind a live liability block */
+  /* --- the field colours ------------------------------------------------
+     Chosen against a full-colour basemap: blue water, green parks, pale
+     yellow and orange main roads. Vermilion is redder than any road the
+     map draws. Violet is a hue the map never uses, so it can only mean
+     liability. Nothing else may use either. */
+  --road:#18181B;         /* a road with one recorded work */
+  --repeat:#D2381E;       /* worked on more than once */
+  --repeat-wash:#FCEBE7;  /* the fill behind a "worked twice" count */
+  --liable:#6B3FA0;       /* a contractor is still liable for defects */
+  --liable-wash:#F1ECF8;  /* the fill behind a live liability block */
 
   /* Selection is an interaction state, not a fact about the road, so it
-     takes weight and ink rather than a hue of its own. */
-  --select:#101920;
-  --select-wash:#DCD6C6;  /* the pale casing drawn outside it */
+     takes weight and a white halo rather than a hue of its own. */
+  --select:#18181B;
+  --select-wash:#FFFFFF;  /* the halo drawn outside it */
+  --linked:#6B6B73;       /* a road on the same work order as the selection */
 
-  /* The geofence: paper over everything outside the BBMP edge. */
-  --fence:#EFEDE4;        /* the mask outside the city */
-  --fence-edge:#101920;   /* the city edge, dashed */
-  --fence-shadow:rgba(16,25,32,.28);
+  /* The geofence. A circle frames the city; outside it the map is hidden.
+     Inside the circle but outside BBMP, a veil says "not BBMP, no data".
+     The real BBMP edge stays as a dashed line. */
+  --fence:#ECECEE;        /* outside the circle: the canvas */
+  --veil:#FFFFFF;         /* inside the circle, outside BBMP */
+  --veil-opacity:.6;
+  --fence-edge:#18181B;   /* the BBMP edge, dashed */
+  --fence-shadow:rgba(24,24,27,.18);
 
-  --error:#9B2226;        /* a true error. Not a warning, not a caveat.
-                             Text only - never a line on the map, so it is
-                             never seen beside terracotta as a stroke. */
+  --lift:0 1px 2px rgba(24,24,27,.06),0 8px 28px rgba(24,24,27,.10);
+
+  --error:#B42318;        /* a true error. Text only, never a map line. */
 
   /* --- type -----------------------------------------------------------
-     Two families with one job each. Instrument Serif names things: the
-     masthead and a road. Work Sans does the work: labels, money, buttons,
-     every number. Hierarchy comes from scale and weight.
+     One family. Geist is a plain, even grotesk: it reads as a work tool,
+     not an editorial page. Hierarchy comes from size and weight only.
+     Labels are sentence case, never caps. */
+  --font:'Geist',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --font-display:var(--font);
 
-     Instrument Serif ships ONE weight. Never set font-weight on it. */
-  --font:'Work Sans',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
-  --font-display:'Instrument Serif',Georgia,'Times New Roman',serif;
-
-  --t-display:32px;   /* a road name */
-  --t-lead:19px;      /* the one sentence that carries the finding */
-  --t-title:17px;     /* a work in the timeline */
+  --t-display:30px;   /* a road name */
+  --t-lead:18px;      /* the one sentence that carries the finding */
+  --t-title:16px;     /* a work in the timeline */
   --t-body:15px;
-  --t-small:13.5px;
-  --t-caption:12.5px;
-  --t-micro:11px;     /* a label, set in caps */
+  --t-small:14px;
+  --t-caption:13px;
+  --t-micro:12px;     /* a label */
 
   --lh-tight:1.15;
-  --lh-body:1.55;
+  --lh-body:1.5;
 
   /* --- space: a 4px base ---------------------------------------------- */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
 
   /* --- shape -----------------------------------------------------------
-     Three radii, each with a job. The pane is the panel the page is built
-     from. The card is a block inside it. The control is something you
-     press or type into. A single radius everywhere is what makes an
-     interface look like a kit. */
-  --r-pane:14px;
-  --r-card:10px;
-  --r-control:8px;
+     Three radii, each with a job. The pane is the panel. The card is a
+     block inside it. The control is something you press or type into, and
+     it is always a pill. */
+  --r-pane:24px;
+  --r-card:16px;
+  --r-control:999px;  /* every control is a pill */
 
   --border:1px solid var(--rule);
-  --border-ink:1px solid var(--ink);
-  /* Focus cannot be ink: ink is already the border colour of every panel. */
-  --focus:2px solid var(--repeat);
+  --border-ink:1px solid var(--rule-2);
+  --focus:2px solid var(--ink);
 }
 
 html{background:var(--paper)}
@@ -104,12 +105,11 @@ h1,h2,h3,h4{margin:0;font-weight:600;line-height:var(--lh-tight)}
 
 /* The display face names things. It has one weight, so weight is never set
    on it - size and the face itself carry the emphasis. */
-.display{font-family:var(--font-display);font-weight:400;letter-spacing:0}
+.display{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em}
 
-/* A label on an engineering sheet is small, spaced, and in caps. It is
-   never bold body text pretending to be a heading. */
-.label{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
-  font-weight:600;color:var(--gray)}
+/* A label is small, gray and in sentence case. It is never bold body text
+   pretending to be a heading. */
+.label{font-size:var(--t-micro);font-weight:500;color:var(--gray)}
 
 :focus-visible{outline:var(--focus);outline-offset:1px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -13,7 +13,7 @@ body{margin:0;background:var(--paper)}
 .wrap{max-width:900px;margin:0 auto;padding:var(--s7) var(--s5) 96px}
 header{border-bottom:2px solid var(--ink);padding-bottom:var(--s4);
   margin-bottom:var(--s6)}
-h1{font-family:var(--font-display);font-weight:400;font-size:44px;
+h1{font-family:var(--font-display);font-weight:500;letter-spacing:-.025em;font-size:44px;
   line-height:1.05}
 h2{font-size:var(--t-lead);margin:var(--s7) 0 var(--s3);
   border-bottom:var(--border-ink);padding-bottom:var(--s2)}
@@ -27,7 +27,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;
 table{width:100%;border-collapse:collapse;margin-bottom:var(--s4)}
 th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--rule);
   font-size:var(--t-small);vertical-align:top}
-th{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
+th{font-size:var(--t-micro);
   color:var(--gray);border-bottom:var(--border-ink)}
 .chip{display:inline-block;width:26px;height:14px;border:1px solid var(--ink);
   vertical-align:-2px;margin-right:var(--s2);border-radius:2px}
@@ -36,14 +36,14 @@ th{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
 .scale div{border-bottom:1px solid var(--rule);padding:var(--s3) 0;
   display:flex;align-items:baseline;gap:var(--s4)}
 .scale div:last-child{border-bottom:0}
-.scale span.k{font-size:var(--t-micro);letter-spacing:.09em;
-  text-transform:uppercase;color:var(--gray);width:130px;flex:0 0 auto;
+.scale span.k{font-size:var(--t-micro);
+  color:var(--gray);width:130px;flex:0 0 auto;
   font-weight:600}
 .strip{display:flex;height:36px;border:1px solid var(--ink);
   border-radius:var(--r-control);overflow:hidden}
 .strip i{flex:1}
 .radii{display:flex;gap:var(--s4);align-items:flex-end}
-.radii div{background:var(--paper-2);border:var(--border-ink);width:96px;
+.radii div{background:var(--paper-2);border:0;width:96px;
   height:72px;display:flex;align-items:flex-end;justify-content:center;
   font-size:var(--t-micro);font-weight:600;color:var(--gray);padding-bottom:6px}
 .bad{color:var(--error)}
@@ -66,16 +66,19 @@ th{font-size:var(--t-micro);letter-spacing:.09em;text-transform:uppercase;
 </header>
 
 <h2>The reference object</h2>
-<p>A printed municipal atlas. Warm cream paper, navy ink, and two muted field
-colours of the kind used on an engineering plan.</p>
+<p>A pared-back work tool. Cool neutral grays, white surfaces on a soft gray
+inset, pill controls, and one typeface. The map underneath is in full colour,
+so the interface stays quiet and the map carries the colour.</p>
 <p>Three consequences follow, and they are not negotiable:</p>
 <ul>
-  <li><b>Flat colour only.</b> No gradient, no glass, no glow, no decorative
-  shadow. Separation is a rule or an edge, never a shadow.</li>
+  <li><b>Flat colour.</b> No gradient, no glass, no glow. Surface and shape
+  separate things, not borders. One soft shadow lifts the panel, the legend
+  and the zoom buttons off the map. Nothing else has a shadow.</li>
   <li><b>Colour is scarce.</b> Two accents, each meaning exactly one thing, so
-  that when one appears it can only be read one way.</li>
-  <li><b>Two type families, one job each.</b> Instrument Serif names things.
-  Work Sans does the work. Hierarchy comes from scale and weight.</li>
+  that when one appears it can only be read one way. The one ink pill is the
+  primary action.</li>
+  <li><b>One type family.</b> Geist, in three weights. Hierarchy comes from
+  size and weight. Labels are sentence case, never caps.</li>
 </ul>
 
 <h2>Layout</h2>
@@ -104,12 +107,13 @@ road or reading one — never both, and there is no second surface.</p>
 </ul>
 
 <h2>Colour</h2>
-<p>The basemap keeps soft atlas colours inside the city - cream land, blue
-water, green parks - and drains to near grey at street zoom, where it sits
-beside the works. Its arterials must never read as terracotta, because
-terracotta here means one thing only. Outside the BBMP edge the map is laid
-over in paper (<code>--fence</code>), with a dashed ink edge and an inward
-shadow.</p>
+<p>The basemap is OpenFreeMap "Liberty", in its own colours, with no filter:
+blue water, green parks, pale yellow and orange main roads. A circle frames
+the city. Outside the circle the map is hidden under the canvas
+(<code>--fence</code>), with an inward shadow. Inside the circle but outside
+BBMP, a white veil (<code>--veil</code>) says "not BBMP, no data". The real
+BBMP edge stays as a dashed ink line, because the circle is a frame, not a
+boundary.</p>
 
 <div class="strip">
   <i style="background:var(--paper)"></i><i style="background:var(--paper-2)"></i>
@@ -121,53 +125,54 @@ shadow.</p>
 
 <table>
 <tr><th>Token</th><th>Value</th><th>The one thing it means</th></tr>
-<tr><td><span class="chip" style="background:var(--paper)"></span><code>--paper</code></td><td>#F7F6F0</td><td>The sheet. Every surface.</td></tr>
-<tr><td><span class="chip" style="background:var(--paper-2)"></span><code>--paper-2</code></td><td>#EAE9E3</td><td>An inset: a field, a hover, a quiet card.</td></tr>
-<tr><td><span class="chip" style="background:var(--paper-3)"></span><code>--paper-3</code></td><td>#E1E0D8</td><td>Pressed, or a second inset.</td></tr>
-<tr><td><span class="chip" style="background:var(--rule)"></span><code>--rule</code></td><td>#DEDCD6</td><td>The ruled line on a form.</td></tr>
-<tr><td><span class="chip" style="background:var(--rule-2)"></span><code>--rule-2</code></td><td>#C7C6BF</td><td>A stronger divider.</td></tr>
-<tr><td><span class="chip" style="background:var(--gray)"></span><code>--gray</code></td><td>#596265</td><td>Secondary text, units, captions.</td></tr>
-<tr><td><span class="chip" style="background:var(--ink)"></span><code>--ink</code></td><td>#101920</td><td>Text, borders, dark fills, and the selected road.</td></tr>
-<tr><td><span class="chip" style="background:var(--road)"></span><code>--road</code></td><td>#6E7A7D</td><td>A road with one recorded work.</td></tr>
-<tr><td><span class="chip" style="background:var(--repeat)"></span><code>--repeat</code></td><td>#B25839</td><td>Worked on more than once. The story.</td></tr>
-<tr><td><span class="chip" style="background:var(--liable)"></span><code>--liable</code></td><td>#316A84</td><td>A contractor is still liable for defects. Nothing else.</td></tr>
-<tr><td><span class="chip" style="background:var(--select-wash)"></span><code>--select-wash</code></td><td>#DCD6C6</td><td>The pale casing outside the selected road.</td></tr>
-<tr><td><span class="chip" style="background:var(--error)"></span><code>--error</code></td><td>#9B2226</td><td>A true error. Text only, never a line.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper)"></span><code>--paper</code></td><td>#FFFFFF</td><td>A surface: the panel, a card.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper-2)"></span><code>--paper-2</code></td><td>#F4F4F5</td><td>An inset: a field, a chip, a quiet card.</td></tr>
+<tr><td><span class="chip" style="background:var(--paper-3)"></span><code>--paper-3</code></td><td>#E9E9EC</td><td>Pressed, or a second inset.</td></tr>
+<tr><td><span class="chip" style="background:var(--canvas)"></span><code>--canvas</code></td><td>#ECECEE</td><td>The desk outside the map circle.</td></tr>
+<tr><td><span class="chip" style="background:var(--rule)"></span><code>--rule</code></td><td>#EDEDEF</td><td>A divider inside a surface.</td></tr>
+<tr><td><span class="chip" style="background:var(--rule-2)"></span><code>--rule-2</code></td><td>#DCDCE0</td><td>A stronger divider.</td></tr>
+<tr><td><span class="chip" style="background:var(--gray)"></span><code>--gray</code></td><td>#6B6B73</td><td>Secondary text, units, captions.</td></tr>
+<tr><td><span class="chip" style="background:var(--ink)"></span><code>--ink</code></td><td>#18181B</td><td>Text, the primary button, and the selected road.</td></tr>
+<tr><td><span class="chip" style="background:var(--road)"></span><code>--road</code></td><td>#18181B</td><td>A road with one recorded work.</td></tr>
+<tr><td><span class="chip" style="background:var(--linked)"></span><code>--linked</code></td><td>#6B6B73</td><td>A road on the same work order as the selected road.</td></tr>
+<tr><td><span class="chip" style="background:var(--repeat)"></span><code>--repeat</code></td><td>#D2381E</td><td>Worked on more than once. The story.</td></tr>
+<tr><td><span class="chip" style="background:var(--liable)"></span><code>--liable</code></td><td>#6B3FA0</td><td>A contractor is still liable for defects. Nothing else.</td></tr>
+<tr><td><span class="chip" style="background:var(--select-wash)"></span><code>--select-wash</code></td><td>#FFFFFF</td><td>The white halo outside the selected road.</td></tr>
+<tr><td><span class="chip" style="background:var(--error)"></span><code>--error</code></td><td>#B42318</td><td>A true error. Text only, never a line.</td></tr>
 </table>
 
 <h3>Rules for using colour</h3>
 <ul>
-  <li><b>Teal appears only</b> where a contractor can still be made to repair a
-  stretch at their own cost. If nothing is under liability, the page shows no
-  teal at all, and that absence is the finding.</li>
+  <li><b>Violet appears only</b> where a contractor can still be made to repair
+  a stretch at their own cost. The basemap never uses violet, so it cannot be
+  mistaken for water or a park. If nothing is under liability, the page shows
+  no violet at all, and that absence is the finding.</li>
+  <li><b>Vermilion</b> is redder than any road the basemap draws, so "worked
+  twice" never reads as a main road.</li>
   <li><b>Selection is not a hue.</b> It is an interaction state, not a fact
-  about the road, so it takes ink and weight over a pale casing. A selected
-  road that is still under liability keeps its teal casing — that fact
-  outranks the fact that you tapped it.</li>
-  <li><b>Terracotta is 4.4:1 on paper.</b> Good for lines, rules, chips and
-  headings. Never small body text; that stays ink or gray.</li>
+  about the road. The selected road is ink, heavier, with a white halo. Roads
+  on the same work order turn mid gray. Every other road fades to light gray.
+  A selected road that is still under liability keeps its violet casing — that
+  fact outranks the fact that you tapped it.</li>
   <li><code>--error</code> is close to <code>--repeat</code> in hue, so it is
   confined to text. The two never appear as two strokes side by side.</li>
-  <li>Basemap filter:
-  <code>saturate(.6) sepia(.14) contrast(.9) brightness(1.04)</code>; from zoom 14,
-  <code>saturate(.22) sepia(.08) contrast(.84) brightness(1.07)</code>.</li>
+  <li>The basemap has no filter. If a new basemap competes with a field
+  colour, change the field colour test first, not the map.</li>
 </ul>
 
 <h2>Type</h2>
-<p><b>Instrument Serif</b> names things: the masthead and a road. It ships one
-weight, so <code>font-weight</code> is never set on it — size and the face
-carry the emphasis.</p>
-<p><b>Work Sans</b> does everything else. It has real tabular figures, which a
-register of money needs: any figure read against another figure gets
-<code>font-variant-numeric:tabular-nums</code>.</p>
+<p><b>Geist</b> does everything, in weights 400, 500 and 600. Names (the
+masthead, a road) are 500 with slightly tight tracking. It has tabular
+figures, which a register of money needs: any figure read against another
+figure gets <code>font-variant-numeric:tabular-nums</code>.</p>
 
 <div class="demo scale">
-  <div><span class="k">display 32 · serif</span><span style="font-family:var(--font-display);font-size:var(--t-display)">Chowdeshwari Temple Road</span></div>
-  <div><span class="k">lead 19/600</span><b style="font-size:var(--t-lead)">2 public works, 21 months apart.</b></div>
-  <div><span class="k">title 17/600</span><b style="font-size:var(--t-title)">Asphalting</b></div>
+  <div><span class="k">display 30/500</span><span style="font-family:var(--font-display);font-size:var(--t-display)">Chowdeshwari Temple Road</span></div>
+  <div><span class="k">lead 18/500</span><b style="font-size:var(--t-lead)">2 public works, 21 months apart.</b></div>
+  <div><span class="k">title 16/500</span><b style="font-size:var(--t-title)">Asphalting</b></div>
   <div><span class="k">body 15</span><span style="font-size:var(--t-body)">The contractor stopped being answerable on 21 May 2024.</span></div>
-  <div><span class="k">small 13.5</span><span style="font-size:var(--t-small);color:var(--gray)">Bellanduru · Ward 150 · 517 m</span></div>
-  <div><span class="k">micro 11 caps</span><span class="label">Everything done here, oldest first</span></div>
+  <div><span class="k">small 14</span><span style="font-size:var(--t-small);color:var(--gray)">Bellanduru · Ward 150 · 517 m</span></div>
+  <div><span class="k">micro 12</span><span class="label">Everything done here, oldest first</span></div>
   <div><span class="k">tabular figures</span><span class="tnum" style="font-size:var(--t-title);font-weight:600">₹1,11,111 &nbsp; ₹99,999 &nbsp; ₹10,000</span></div>
 </div>
 
@@ -175,18 +180,16 @@ register of money needs: any figure read against another figure gets
 <p>A 4px base: <code>--s1</code> 4, <code>--s2</code> 8, <code>--s3</code> 12,
 <code>--s4</code> 16, <code>--s5</code> 24, <code>--s6</code> 32,
 <code>--s7</code> 48.</p>
-<p>Three radii, each with a job. A single radius everywhere is what makes an
-interface look like a kit.</p>
+<p>Three radii, each with a job: the panel, a card inside it, and a control.
+Every control is a pill.</p>
 
 <div class="demo radii">
-  <div style="border-radius:var(--r-pane)">--r-pane 14</div>
-  <div style="border-radius:var(--r-card)">--r-card 10</div>
-  <div style="border-radius:var(--r-control)">--r-control 8</div>
-  <div style="border-radius:0">swatches 0</div>
+  <div style="border-radius:var(--r-pane)">--r-pane 24</div>
+  <div style="border-radius:var(--r-card)">--r-card 16</div>
+  <div style="border-radius:var(--r-control)">--r-control pill</div>
 </div>
-<p class="sub">A swatch is a sample of a line, so it stays square. Rounding it
-would make it an object. Focus is a 2px terracotta outline — it cannot be ink,
-because ink is already the border colour of every panel.</p>
+<p class="sub">Focus is a 2px ink outline. Panels have no border, so ink is
+free for it.</p>
 
 <h2>Components</h2>
 
@@ -197,13 +200,13 @@ belong to an event, not to the road.</p>
 
 <h3>Liability</h3>
 <p>The one fact that says whether anyone can still be made to repair a stretch.
-Live: a teal-washed card with a teal rule and the share of the period elapsed.
-Ended: a plain ruled card and a sentence saying repairs are now paid for again
+Live: a violet-washed card with a violet bar for the share of the period
+elapsed. Ended: a plain gray card and a sentence saying repairs are now paid for again
 by the city.</p>
 
 <h3>Disclosure</h3>
-<p>A caps label, a count, and a chevron. Closed by default. Its border-top is a
-rule inside an event, and a carbon edge at the foot of the record.</p>
+<p>A sentence-case label, a count, and a chevron. Closed by default. Its
+border-top is a light rule.</p>
 
 <h2>Voice</h2>
 <ul>
@@ -223,10 +226,11 @@ rule inside an event, and a carbon edge at the foot of the record.</p>
 
 <h2 class="bad">What to avoid</h2>
 <ul>
-  <li>Drop shadows, gradients, blurred glass.</li>
+  <li>Gradients, blurred glass, and any shadow other than the one lift.</li>
+  <li>All-caps labels.</li>
   <li>A second surface. There is one panel.</li>
-  <li>A third type family, or an icon standing in for a word.</li>
-  <li>Teal used for anything but active liability.</li>
+  <li>A second type family, or an icon standing in for a word.</li>
+  <li>Violet used for anything but active liability.</li>
   <li>Showing the same fact in two places at once.</li>
   <li>Listing all 547 roads before anyone asked.</li>
 </ul>

@@ -116,7 +116,7 @@ const dist = m => m < 950 ? Math.round(m / 5) * 5 + ' m'
 // the tokens.
 const tok = n => getComputedStyle(document.documentElement)
   .getPropertyValue(n).trim();
-let C_ROAD, C_REPEAT, C_LIABLE, C_SELECT, C_WASH, C_QUIET;
+let C_ROAD, C_REPEAT, C_LIABLE, C_SELECT, C_WASH, C_QUIET, C_LINKED;
 
 Promise.all([
   fetch('data/roads.json').then(r => r.json()),
@@ -259,20 +259,36 @@ function coveredWard(locality) {
 
 // ---------------------------------------------------------------- setup
 
-// The city is the only lit part of the map. Everything outside the BBMP edge
-// is laid over in paper, so the eye goes to where the record is. The mask is
-// a world-sized polygon with the city cut out of it. It sits in its own SVG
-// pane, under the roads, so it can carry a CSS shadow and never catch a click.
-// It is decoration: if the file fails to load the map works without it.
+// The city sits inside a circle. Outside the circle the map is hidden, as on
+// a printed inset. Inside the circle but outside BBMP, a veil says "not BBMP,
+// no data". The real BBMP edge stays as a dashed line, because the circle is
+// a frame, not a boundary. All three sit in their own SVG pane, under the
+// roads, so they never catch a click. It is decoration: if the file fails to
+// load, the map works without it.
 function fence() {
   map.createPane('fence').style.zIndex = 350;
   const svg = L.svg({ pane: 'fence', padding: 1 });
   fetch('data/bbmp_boundary.geojson').then(r => r.json()).then(f => {
     const edge = f.geometry.coordinates[0].map(p => [p[1], p[0]]);
+    const lats = edge.map(p => p[0]), lngs = edge.map(p => p[1]);
+    const c = [(Math.max(...lats) + Math.min(...lats)) / 2,
+               (Math.max(...lngs) + Math.min(...lngs)) / 2];
+    const k = Math.cos(c[0] * Math.PI / 180);
+    // Radius: the farthest BBMP point, plus a margin of about 1.5 km.
+    const r = Math.max(...edge.map(p =>
+      Math.hypot(p[0] - c[0], (p[1] - c[1]) * k))) + .0135;
+    const ring = [];
+    for (let i = 0; i < 180; i++) {
+      const t = i / 180 * 2 * Math.PI;
+      ring.push([c[0] + r * Math.sin(t), c[1] + r * Math.cos(t) / k]);
+    }
     const world = [[-89, -179], [-89, 179], [89, 179], [89, -179]];
-    L.polygon([world, edge], { pane: 'fence', renderer: svg,
+    L.polygon([world, ring], { pane: 'fence', renderer: svg,
       interactive: false, stroke: false, fillColor: tok('--fence'),
-      fillOpacity: .88, className: 'fence-mask' }).addTo(map);
+      fillOpacity: 1, className: 'fence-mask' }).addTo(map);
+    L.polygon([ring, edge], { pane: 'fence', renderer: svg,
+      interactive: false, stroke: false, fillColor: tok('--veil'),
+      fillOpacity: +tok('--veil-opacity') }).addTo(map);
     L.polygon(edge, { pane: 'fence', renderer: svg, interactive: false,
       fill: false, color: tok('--fence-edge'), weight: 1.25, opacity: .7,
       dashArray: '5 3', className: 'fence-edge' }).addTo(map);
@@ -282,17 +298,17 @@ function fence() {
 function init() {
   C_ROAD = tok('--road'); C_REPEAT = tok('--repeat'); C_LIABLE = tok('--liable');
   C_SELECT = tok('--select'); C_WASH = tok('--select-wash');
-  C_QUIET = tok('--gray-2');
+  C_QUIET = tok('--gray-2'); C_LINKED = tok('--linked');
   measureCoverage();
 
   map = L.map('map', { zoomControl: true, attributionControl: true,
     zoomSnap: .5, preferCanvas: true });
   map.attributionControl.setPrefix('');
-  // The stylesheet desaturates and warms these tiles to survey paper, so the
-  // basemap never competes with a field colour.
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  // OpenFreeMap "Liberty": blue water, green parks, pale roads. Free, with
+  // no key and no account. It is a vector style, drawn by MapLibre inside
+  // a Leaflet layer.
+  L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty',
+    attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   fence();
   const street = () => map.getContainer().classList.toggle('street', map.getZoom() >= 14);
@@ -461,16 +477,17 @@ function paint() {
     const linked = !chosen && sel && linkedRoads.has(r.road_id);
 
     if (chosen) {
-      line = { color: C_SELECT, weight: 6, opacity: 1 };
-      // A chosen road that is still under liability keeps its teal casing,
+      line = { color: C_SELECT, weight: 7, opacity: 1 };
+      // A chosen road that is still under liability keeps its violet casing,
       // because that fact outranks the fact that you tapped it.
       cas = { color: liable ? C_LIABLE : C_WASH, weight: 15, opacity: 1 };
     } else if (linked) {
       // On the same work order as the road being read. Secondary to it,
       // but never folded into the quiet, dimmed-out rest of the map - the
-      // whole point of this state is that it is not "the rest".
-      line = { color: C_SELECT, weight: 4, opacity: .85 };
-      cas = { color: C_WASH, weight: 10, opacity: 1 };
+      // whole point of this state is that it is not "the rest". It is a
+      // mid gray, so it never looks the same as the road being read.
+      line = { color: C_LINKED, weight: 4, opacity: 1 };
+      cas = { color: C_WASH, weight: 8, opacity: .9 };
     } else if (sel) {
       // One road is being read. Every other road steps back.
       line = { color: C_QUIET, weight: 2, opacity: .5 };
