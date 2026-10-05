@@ -301,8 +301,10 @@ function init() {
   C_QUIET = tok('--gray-2'); C_LINKED = tok('--linked');
   measureCoverage();
 
-  map = L.map('map', { zoomControl: true, attributionControl: true,
+  // The panel owns the top left, so zoom sits bottom right, above the legend.
+  map = L.map('map', { zoomControl: false, attributionControl: true,
     zoomSnap: .5, preferCanvas: true });
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
   map.attributionControl.setPrefix('');
   // OpenFreeMap "Liberty": blue water, green parks, pale roads. Free, with
   // no key and no account. It is a vector style, drawn by MapLibre inside

@@ -31,6 +31,8 @@ a{color:var(--ink)}
   height:36px!important;line-height:36px!important;
   border-radius:var(--r-control)!important;box-shadow:var(--lift)}
 .leaflet-control-zoom a:hover{background:var(--paper-2)}
+/* Stacked above the legend, on the same right edge. */
+.leaflet-right .leaflet-control-zoom{margin:0 var(--s3) 58px 0}
 .leaflet-tooltip{border:0;border-radius:var(--r-control);background:var(--ink);
   color:var(--ink-on-dark);box-shadow:none;font-size:var(--t-caption);
   padding:5px 9px;font-weight:500}
