@@ -321,9 +321,26 @@ function init() {
   // OpenFreeMap "Liberty": blue water, green parks, pale roads. Free, with
   // no key and no account. It is a vector style, drawn by MapLibre inside
   // a Leaflet layer.
-  L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty',
+  const base = L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty',
     attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
+  // Repaint the land, water and parks in the site's own atlas colours.
+  // The MapLibre map exists only once Leaflet has added the layer, and its
+  // style can be repainted only once it has loaded.
+  const repaint = gl => {
+    const water = tok('--water'), land = tok('--land'), park = tok('--park');
+    gl.getStyle().layers.forEach(l => {
+      const src = l['source-layer'];
+      if (l.type === 'background') gl.setPaintProperty(l.id, 'background-color', land);
+      else if (l.type === 'fill' && src === 'water') gl.setPaintProperty(l.id, 'fill-color', water);
+      else if (l.type === 'fill' && src === 'park') gl.setPaintProperty(l.id, 'fill-color', park);
+      else if (l.type === 'fill' && /residential|suburb|neighbourhood/.test(l.id)) gl.setPaintProperty(l.id, 'fill-color', land);
+      else if (l.type === 'line' && src === 'waterway') gl.setPaintProperty(l.id, 'line-color', water);
+    });
+  };
+  const onGl = () => { const gl = base.getMaplibreMap();
+    gl.isStyleLoaded() ? repaint(gl) : gl.once('load', () => repaint(gl)); };
+  base.getMaplibreMap() ? onGl() : base.once('add', onGl);
   fence();
   const street = () => map.getContainer().classList.toggle('street', map.getZoom() >= 14);
   map.on('zoomend', street); street();

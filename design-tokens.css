@@ -4,10 +4,8 @@
    consumes them. A colour or a size written literally in style.css is a
    mistake.
 
-   The look is a pared-back work tool: cool neutral grays, white surfaces
-   that sit on a soft gray shell, pill controls, and one typeface. The map
-   underneath is in full colour, so the interface stays quiet and lets the
-   map carry the colour. Each field colour still means exactly one thing.
+   The look is an atlas: deep navy ink, sea-blue water, pale green land,
+   white surfaces with blue-tinted insets, pill controls, and one typeface. Each field colour still means exactly one thing.
 
    Flat colour. Shape and surface, not borders, separate one thing from the
    next. The one shadow lifts the panel off the map, nothing else. */
@@ -17,43 +15,50 @@
 :root{
   /* --- surfaces and ink ------------------------------------------------ */
   --paper:#FFFFFF;        /* a surface: the panel, a card */
-  --paper-2:#F4F4F5;      /* an inset: a field, a chip, a quiet card */
-  --paper-3:#E9E9EC;      /* pressed, or a second inset */
-  --canvas:#ECECEE;       /* the desk outside the map circle */
-  --ink:#18181B;          /* text, the primary button, the selected road */
+  --paper-2:#EEF5FB;      /* an inset: a field, a chip, a quiet card */
+  --paper-3:#DDEBF7;      /* pressed, or a second inset */
+  --canvas:#8DD3F5;       /* the desk outside the map circle: sea blue */
+  --ink:#16235E;          /* deep navy: text, the primary button, the selected road */
   --ink-on-dark:#FFFFFF;  /* text on an ink fill */
-  --gray:#6B6B73;         /* secondary text, units, captions */
-  --gray-2:#A1A1AA;       /* placeholder, disabled */
-  --rule:#EDEDEF;         /* a divider inside a surface */
-  --rule-2:#DCDCE0;       /* a stronger divider */
+  --gray:#5A6788;         /* secondary text, units, captions */
+  --gray-2:#A3AEC6;       /* placeholder, disabled */
+  --rule:#E3ECF5;         /* a divider inside a surface */
+  --rule-2:#C9D8E8;       /* a stronger divider */
+
+  /* --- the basemap ----------------------------------------------------
+     Sampled from an atlas-style map: bright sea, pale green land. app.js
+     repaints the OpenFreeMap style with these. */
+  --water:#8DD3F5;
+  --land:#E4EFCB;
+  --park:#C9E3A6;
 
   /* --- the field colours ------------------------------------------------
      Chosen against a full-colour basemap: blue water, green parks, pale
      yellow and orange main roads. Vermilion is redder than any road the
      map draws. Violet is a hue the map never uses, so it can only mean
      liability. Nothing else may use either. */
-  --road:#18181B;         /* a road with one recorded work */
+  --road:#16235E;         /* a road with one recorded work */
   --repeat:#D2381E;       /* worked on more than once */
   --repeat-wash:#FCEBE7;  /* the fill behind a "worked twice" count */
-  --liable:#6B3FA0;       /* a contractor is still liable for defects */
-  --liable-wash:#F1ECF8;  /* the fill behind a live liability block */
+  --liable:#8E4A9C;       /* a contractor is still liable for defects */
+  --liable-wash:#F5ECF6;  /* the fill behind a live liability block */
 
   /* Selection is an interaction state, not a fact about the road, so it
      takes weight and a white halo rather than a hue of its own. */
-  --select:#18181B;
+  --select:#16235E;
   --select-wash:#FFFFFF;  /* the halo drawn outside it */
-  --linked:#6B6B73;       /* a road on the same work order as the selection */
+  --linked:#5A6788;       /* a road on the same work order as the selection */
 
   /* The geofence. A circle frames the city; outside it the map is hidden.
      Inside the circle but outside BBMP, a veil says "not BBMP, no data".
      The real BBMP edge stays as a dashed line. */
-  --fence:#ECECEE;        /* outside the circle: the canvas */
+  --fence:#8DD3F5;        /* outside the circle: the canvas */
   --veil:#FFFFFF;         /* inside the circle, outside BBMP */
   --veil-opacity:.6;
-  --fence-edge:#18181B;   /* the BBMP edge, dashed */
-  --fence-shadow:rgba(24,24,27,.18);
+  --fence-edge:#16235E;   /* the BBMP edge, dashed */
+  --fence-shadow:rgba(22,35,94,.22);
 
-  --lift:0 1px 2px rgba(24,24,27,.06),0 8px 28px rgba(24,24,27,.10);
+  --lift:0 1px 2px rgba(22,35,94,.08),0 8px 28px rgba(22,35,94,.14);
 
   --error:#B42318;        /* a true error. Text only, never a map line. */
 
