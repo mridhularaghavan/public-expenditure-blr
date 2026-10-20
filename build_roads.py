@@ -65,6 +65,8 @@ def _path(var: str, default: Path) -> Path:
 
 TESTSET = _path("RH_EXTRACTED", ROOT / "pipeline" / "rh_extracted_current")
 OUT = _path("ROADS_OUT", ROOT / "data" / "roads.json")
+CONTRACTS = ROOT / "data" / "contracts.json"
+WORK_ORDERS = ROOT / "data" / "work_orders.json"
 
 # A road is a line, not a blob. Judging membership by distance between
 # midpoints only merges segments that OVERLAP; it never joins two stretches
@@ -619,6 +621,33 @@ def dlp_status(sheet) -> str:
     return "ACTIVE" if str(to) >= TODAY else "EXPIRED"
 
 
+def _load_tenders() -> dict:
+    """Tender per job. contracts.json first; work_orders.json (WO-7 letters,
+    WO-4 text) only where contracts.json has none. Medium and low confidence
+    work-order tenders are kept out: a printed indent that KPPP does not hold
+    is not a tender we can show."""
+    out = {}
+    if WORK_ORDERS.exists():
+        rank = {"high": 0, "medium": 1}
+        for job, v in json.loads(WORK_ORDERS.read_text())["jobs"].items():
+            ts = [t for t in v.get("tenders") or [] if t.get("confidence") in rank]
+            if ts:
+                t = min(ts, key=lambda t: rank[t["confidence"]])
+                out[job] = {"indent": t.get("indent"), "tender_number": t.get("tender_number"),
+                            "title": t.get("title"), "published": t.get("published"),
+                            "estimated_value": t.get("estimated_value"), "status": t.get("status"),
+                            "method": "work_orders.json: " + ", ".join(t.get("methods") or []),
+                            "confidence": t["confidence"], "source": "work_orders"}
+    if CONTRACTS.exists():
+        for job, c in json.loads(CONTRACTS.read_text())["contracts"].items():
+            if c.get("tender"):
+                out[job] = {**c["tender"], "source": "contracts"}
+    return out
+
+
+TENDERS = _load_tenders()
+
+
 def build_work(job: str, members: list[dict]) -> dict:
     sh = members[0]["sheet"]
     return {
@@ -638,6 +667,7 @@ def build_work(job: str, members: list[dict]) -> dict:
         "ward_name": sh.get("ward_name"),
         "zone": sh.get("zone"),
         "primary_street_id": (sh.get("road") or {}).get("road_key"),
+        "tender": TENDERS.get(job),
         "source_file": sh.get("_file"),
         "segments_here": [
             {"n": m["n"], "len": m["len"], "a": m["a"], "b": m["b"],
@@ -796,7 +826,8 @@ def main() -> None:
         "roads": roads,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, indent=1))
+    # Compact: at 552 works the indented file passes the 10 MB per-file limit.
+    OUT.write_text(json.dumps(payload, separators=(",", ":")))
 
     c = payload["counts"]
     print(f"sheets {c['sheets']}  works {c['works']}  segments {c['segments_used']}"

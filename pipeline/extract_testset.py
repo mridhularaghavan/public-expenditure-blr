@@ -226,10 +226,15 @@ TRAILING_HYPHEN = re.compile(r"(\d)-(?=\s*[,\]\}])")
 # "12.94918635406844-77.52193316817285" — latitude and longitude fused into
 # one token. The longitude is already emitted as the next array element, so
 # keep the part before the hyphen.
-FUSED_PAIR = re.compile(r"(\d+\.\d+)-\d+\.\d+")
+FUSED_PAIR = re.compile(r"(\d+\.\d+)\s*-\s*\d+\.\d+")   # also split by a line break
+# "13.006216890261877.54953309593613" — the same pair fused with the hyphen
+# dropped. Only repaired when the token ends with the exact longitude that
+# follows it, so a well-formed value can never match.
+FUSED_NO_HYPHEN = re.compile(r"(\d+\.\d+?)(\d+\.\d+)(\s*,\s*)\2(?!\d)")
 
 
 def repair_json(text: str) -> str:
+    text = FUSED_NO_HYPHEN.sub(r"\1\3\2", text)
     return TRAILING_HYPHEN.sub(r"\1", FUSED_PAIR.sub(r"\1", text))
 
 

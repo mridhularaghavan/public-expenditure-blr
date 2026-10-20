@@ -53,6 +53,11 @@ function niceDate(d) {
 function tenderBasis(t) {
   const rec = t.portal === 'eproc' ? 'the old eProc tender record'
     : 'the KPPP tender record';
+  if (t.source === 'work_orders')
+    return 'Tender number printed on this job’s own papers — work order or BoQ (read by a '
+      + 'model from a scan) and found in ' + rec + '.'
+      + (t.confidence === 'high' ? '' : ' The job number on that page did '
+        + 'not confirm it, so treat it as likely, not certain.');
   if (t.method === 'title_match+notification_number')
     return 'Matched by work name to ' + rec + ', and confirmed by BBMP’s '
       + 'notification number, printed in both the tender and this job’s documents.';
@@ -61,6 +66,13 @@ function tenderBasis(t) {
       + 'second source.';
   return 'Matched from this job’s own tender documents and checked against '
     + rec + '.';
+}
+
+// The contract layer for a work. contracts.json wins; where it has no tender,
+// the tender build_roads.py took from work_orders.json fills the gap.
+function contractOf(w) {
+  const c = CONTRACTS[w.job_number] || {};
+  return c.tender || !w.tender ? c : Object.assign({}, c, { tender: w.tender });
 }
 
 // The amount the selected contractor quoted on the tender portal. It is not
@@ -1287,7 +1299,7 @@ function timelineCSV(r) {
   const rs = v => v == null || v === '' ? '' : Math.round(+v);
   const rows = [['Stage', 'Date', 'Action', 'Amount (Rs)', 'Source']];
   r.works.forEach(w => {
-    const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
+    const c = contractOf(w), m = MONEY[w.job_number] || {};
     rows.push(['Work', w.work_order_date || '', 'Job ' + w.job_number + ': '
       + (w.work_name || '') + '. Contractor ' + (w.contractor_display
         || w.contractor || 'not stated'), '', 'Road History']);
@@ -1324,7 +1336,7 @@ function timelineV2(r) {
     + (r.works.length > 1 ? 'Each work on this road, oldest first'
                           : 'The work done here') + '</span>';
   r.works.forEach((w, i) => {
-    const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
+    const c = contractOf(w), m = MONEY[w.job_number] || {};
     if (i > 0 && w.work_order_date && r.works[i - 1].work_order_date)
       h += '<div class="gap">' + gapWords(r.works[i - 1].work_order_date,
         w.work_order_date) + '</div>';
@@ -1387,7 +1399,7 @@ function timeline(r) {
     + (piped ? '<div class="tl-rail">' : '');
 
   r.works.forEach((w, i) => {
-    const c = CONTRACTS[w.job_number] || {}, m = MONEY[w.job_number] || {};
+    const c = contractOf(w), m = MONEY[w.job_number] || {};
     const cc = c.completion || null;
     const live = w.dlp_status === 'ACTIVE';
 
