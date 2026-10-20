@@ -47,7 +47,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
+import sys
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -825,6 +827,20 @@ def main() -> None:
         },
         "roads": roads,
     }
+    # Refuse to shrink the map. The Road History extracts are not the same on
+    # every machine; a rebuild where fewer sheets live silently drops works.
+    # On 20 Oct a rebuild on the second machine would have cut 883 works to 124.
+    # Set ROADS_ALLOW_SHRINK=1 when a drop is intended.
+    if OUT.exists() and not os.environ.get("ROADS_ALLOW_SHRINK"):
+        try:
+            before = json.loads(OUT.read_text())["counts"]["works"]
+        except (ValueError, KeyError, TypeError):
+            before = 0
+        after = payload["counts"]["works"]
+        if before and after < 0.9 * before:
+            sys.exit(f"refusing to write {OUT}: works would fall from {before} "
+                     f"to {after}. Are the Road History extracts on this machine "
+                     f"complete? Set ROADS_ALLOW_SHRINK=1 to write anyway.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     # Compact: at 552 works the indented file passes the 10 MB per-file limit.
     OUT.write_text(json.dumps(payload, separators=(",", ":")))
