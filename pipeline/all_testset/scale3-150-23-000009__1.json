@@ -1,0 +1,164 @@
+{
+ "file": "150-23-000009__1",
+ "job_from_filename": "150-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0395",
+    "W0256",
+    "W1397",
+    "W1395",
+    "W1393",
+    "W0936",
+    "W0952",
+    "W0944",
+    "W0938",
+    "W0940",
+    "W0294",
+    "W1791",
+    "W1793",
+    "W1176",
+    "W1787",
+    "W1174",
+    "W0953",
+    "W0951",
+    "W0931",
+    "W0941",
+    "W0943",
+    "W1629"
+   ],
+   "street_id": "W1629",
+   "segment_no": "150/S-W1629/S5269",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Green Green Layout nd Cross,Post Office road, Crystal agate and Jasper layout, Blooming dale Layout road Ambalipura residency road,th Cross Gobal reliable residency road",
+   "total_length_m": 1027.03,
+   "job_no": "150-23-000009",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom at ward no.150 Bellanduru under Manya Mukya Mantgrigala Amruth Nagarothana Yojana additional Grants in Mahadevapura Constituency Package No Amrtuth MDP-08 Go SI no.24 to 41 18 Works",
+   "sanctioned_amount": 173000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/08-02/200//2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2026-03-30",
+   "contractor_name": "CRGIRISHRAMACOMPANY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 108.05,
+     "start": [
+      12.92833884646345,
+      77.67281949520113
+     ],
+     "end": [
+      12.927402955104977,
+      77.67255127429964
+     ],
+     "from_landmark": "Green Green Layout 2nd Cross",
+     "to_landmark": "Ch 108 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 8,
+     "length_m": 304.5,
+     "start": [
+      12.908820341302603,
+      77.68031358718873
+     ],
+     "end": [
+      12.906430749043583,
+      77.67999708652498
+     ],
+     "from_landmark": "Blooming dale Layout road",
+     "to_landmark": "Ch 306 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 68.13,
+     "start": [
+      12.929992333093873,
+      77.67536222934724
+     ],
+     "end": [
+      12.929993640193594,
+      77.6747359334227
+     ],
+     "from_landmark": "Post Office road",
+     "to_landmark": "Ch 68 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 5,
+     "length_m": 81.03,
+     "start": [
+      12.899967754925717,
+      77.67531394958496
+     ],
+     "end": [
+      12.90002004519225,
+      77.67456829547884
+     ],
+     "from_landmark": "Crystal agate and Jasper layout",
+     "to_landmark": "Ch 80 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 57.01,
+     "start": [
+      12.900009587139806,
+      77.67368853092195
+     ],
+     "end": [
+      12.89949714203517,
+      77.67367243766786
+     ],
+     "from_landmark": "W1176",
+     "to_landmark": "CH 57 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 101.88,
+     "start": [
+      12.901846275893574,
+      77.67565727233888
+     ],
+     "end": [
+      12.901516849436987,
+      77.67653435468675
+     ],
+     "from_landmark": "M0156",
+     "to_landmark": "CH 104 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1629",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W1629",
+     "series": "S5269"
+    },
+    "section3_street_id": "W1629",
+    "note": ""
+   }
+  }
+ ]
+}

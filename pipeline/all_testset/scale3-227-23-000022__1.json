@@ -1,0 +1,70 @@
+{
+ "file": "227-23-000022__1",
+ "job_from_filename": "227-23-000022__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0923",
+    "W0814",
+    "W1013",
+    "W0937",
+    "W0935",
+    "W0939",
+    "W0933"
+   ],
+   "street_id": "W0939",
+   "segment_no": "192/S-W0939/S11718",
+   "ward_no": 192,
+   "ward_name": "Begur",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "AD Colony, Begur",
+   "total_length_m": 154.05,
+   "job_no": "227-23-000022",
+   "work_name": "Modified Estimate of Improvements to Roads and Drains at Begur Church Street and surrounding area in Ward No 227 Begur",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/257/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-23",
+   "dlp_to": "2024-05-22",
+   "contractor_name": "RajannaM",
+   "contractor_reg_no": "CBSC1CIVIL146312020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 154.05,
+     "start": [
+      12.87332261327872,
+      77.6251255274474
+     ],
+     "end": [
+      12.873313539414081,
+      77.62379086018429
+     ],
+     "from_landmark": "Koppa Begur Main Road",
+     "to_landmark": "W1013 Water Tank",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0939",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "192",
+     "kind": "S",
+     "street_id": "W0939",
+     "series": "S11718"
+    },
+    "section3_street_id": "W0939",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+ "file": "078-23-000010__1",
+ "job_from_filename": "078-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0088",
+    "W0058",
+    "W0089",
+    "W0034",
+    "W0048",
+    "W0048",
+    "W0056",
+    "W0060",
+    "W0085",
+    "W0046",
+    "W0062",
+    "W0088",
+    "W0090",
+    "W0094",
+    "W0139",
+    "W0155",
+    "W0155",
+    "W0138"
+   ],
+   "street_id": "W0089",
+   "segment_no": "61/S-W0089/S5348",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "2nd Crs",
+   "significant_landmark": "NEAR KGF BUILDING",
+   "total_length_m": 558.5,
+   "job_no": "078-23-000010",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAIN AT KGF BUILDING AND SURROUNDING AREA IN WARD NO.78 SK GARDEN",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/(PN)/TEND/WO/000156/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-03",
+   "dlp_to": "2024-04-02",
+   "contractor_name": "DEVANANDV",
+   "contractor_reg_no": "BBMPC1CIVIL3292022",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 17.94,
+     "start": [
+      13.004311757421112,
+      77.61160477995874
+     ],
+     "end": [
+      13.004291830102266,
+      77.6117690652609
+     ],
+     "from_landmark": "w0139",
+     "to_landmark": "18MTRS",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 41.12,
+     "start": [
+      13.009917803985708,
+      77.60770216584207
+     ],
+     "end": [
+      13.009554546722615,
+      77.60763108730318
+     ],
+     "from_landmark": "w0048",
+     "to_landmark": "w0085",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 60.47,
+     "start": [
+      13.009962231096464,
+      77.60748356580736
+     ],
+     "end": [
+      13.00943041192439,
+      77.60736688971521
+     ],
+     "from_landmark": "w0048",
+     "to_landmark": "w0062",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 129.1,
+     "start": [
+      13.004301630423203,
+      77.61159405112268
+     ],
+     "end": [
+      13.00315695031968,
+      77.61140361428262
+     ],
+     "from_landmark": "w0088",
+     "to_landmark": "Cross Rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 1,
+     "length_m": 142.72,
+     "start": [
+      13.004087329983728,
+      77.60463505983354
+     ],
+     "end": [
+      13.002950489190878,
+      77.60402351617815
+     ],
+     "from_landmark": "w0136",
+     "to_landmark": "w0138",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 137.91,
+     "start": [
+      13.004097783667996,
+      77.6045760512352
+     ],
+     "end": [
+      13.002997530982178,
+      77.60398864746095
+     ],
+     "from_landmark": "w0136",
+     "to_landmark": "w0138",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 29.24,
+     "start": [
+      13.00297139665477,
+      77.60395377874376
+     ],
+     "end": [
+      13.003089001106382,
+      77.6037123799324
+     ],
+     "from_landmark": "w0155",
+     "to_landmark": "i0151",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0089",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0089",
+     "series": "S5348"
+    },
+    "section3_street_id": "W0089",
+    "note": ""
+   }
+  }
+ ]
+}

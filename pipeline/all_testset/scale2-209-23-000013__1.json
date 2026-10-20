@@ -1,0 +1,212 @@
+{
+ "file": "209-23-000013__1",
+ "job_from_filename": "209-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0008",
+    "W0031",
+    "W0033",
+    "W0037",
+    "W0095",
+    "W0093",
+    "W0091",
+    "W0122",
+    "W0130",
+    "W0237",
+    "W0056",
+    "W0223",
+    "W0153",
+    "W0098",
+    "W0106",
+    "W0217",
+    "W0133",
+    "W0020",
+    "W0008",
+    "W0031",
+    "W0033"
+   ],
+   "street_id": "W0056",
+   "segment_no": "161/S-W0056/S11986",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Hosakerehalli",
+   "total_length_m": 606.88,
+   "job_no": "209-23-000013",
+   "work_name": "Improvements to roads and Drains in Dwarakanagar and Venkatappa Layout Surroundings area in Ward No-209 Hosakerehalli (Old Ward No-161).",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/140/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 1,
+   "dlp_from": "2023-10-07",
+   "dlp_to": "2024-10-06",
+   "contractor_name": "GouthamConstructions",
+   "contractor_reg_no": "CBSC1CIVIL139812020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 38.95,
+     "start": [
+      12.933673752315967,
+      77.53728948533536
+     ],
+     "end": [
+      12.934023396089119,
+      77.53730960190298
+     ],
+     "from_landmark": "W0008",
+     "to_landmark": "W0031",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 6,
+     "length_m": 34.38,
+     "start": [
+      12.934377614140951,
+      77.53764420747758
+     ],
+     "end": [
+      12.934069143836277,
+      77.53762274980546
+     ],
+     "from_landmark": "Service road",
+     "to_landmark": "W0008",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 10,
+     "length_m": 60.17,
+     "start": [
+      12.929046644650551,
+      77.5362414121628
+     ],
+     "end": [
+      12.929012006374158,
+      77.5357022881508
+     ],
+     "from_landmark": "W0095",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 11,
+     "length_m": 88.19,
+     "start": [
+      12.925525933369011,
+      77.53995761275293
+     ],
+     "end": [
+      12.926312820243838,
+      77.54005953669548
+     ],
+     "from_landmark": "W0130",
+     "to_landmark": "W0122",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 24,
+     "length_m": 24.22,
+     "start": [
+      12.928607130315363,
+      77.53885254263878
+     ],
+     "end": [
+      12.928597653789588,
+      77.53907583653927
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "2nd main",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 26,
+     "length_m": 111.09,
+     "start": [
+      12.92751209904052,
+      77.53539316356182
+     ],
+     "end": [
+      12.927469944651904,
+      77.53639530390502
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "2nd main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 19,
+     "length_m": 114.62,
+     "start": [
+      12.928243427533083,
+      77.53810018301012
+     ],
+     "end": [
+      12.928391130793399,
+      77.53705881536007
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "Eshwari School",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 8,
+     "length_m": 96.39,
+     "start": [
+      12.933038837183542,
+      77.53807939589025
+     ],
+     "end": [
+      12.933059750522963,
+      77.53719024360181
+     ],
+     "from_landmark": "W0039",
+     "to_landmark": "W0027",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 5,
+     "length_m": 38.87,
+     "start": [
+      12.933673752315967,
+      77.53729820251466
+     ],
+     "end": [
+      12.934022415780158,
+      77.53732167184354
+     ],
+     "from_landmark": "W0008",
+     "to_landmark": "W0031",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0056",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0056",
+     "series": "S11986"
+    },
+    "section3_street_id": "W0056",
+    "note": ""
+   }
+  }
+ ]
+}

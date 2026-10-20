@@ -1,0 +1,75 @@
+{
+ "file": "034-23-000011__1",
+ "job_from_filename": "034-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0276",
+    "W0489",
+    "W0491",
+    "W0493",
+    "W0463",
+    "W0285",
+    "W0269",
+    "W0461",
+    "W0457",
+    "W0453",
+    "W0447",
+    "W0443"
+   ],
+   "street_id": "W0276",
+   "segment_no": "159/S-W0276/S12272",
+   "ward_no": 159,
+   "ward_name": "Kengeri",
+   "zone": "RR Nagara",
+   "street_name": "Sun City Rd",
+   "significant_landmark": "Suncity main road (From Main Road)",
+   "total_length_m": 721.18,
+   "job_no": "034-23-000011",
+   "work_name": "Comprehensive Development of roads, Drains in Bandemata and Surrounding area of ward No.34, Bandemutt at RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(P)/RRN/AG/93/22-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2026-10-29",
+   "contractor_name": "Ramlingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 721.18,
+     "start": [
+      12.91323570617398,
+      77.46940256552764
+     ],
+     "end": [
+      12.912009166927714,
+      77.47589944037111
+     ],
+     "from_landmark": "W0043",
+     "to_landmark": "W0276 721Mtrs only",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0276 Sunsily Main Road 721 mlrs"
+    }
+   ],
+   "road": {
+    "road_key": "W0276",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "159",
+     "kind": "S",
+     "street_id": "W0276",
+     "series": "S12272"
+    },
+    "section3_street_id": "W0276",
+    "note": ""
+   }
+  }
+ ]
+}

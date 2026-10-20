@@ -1,0 +1,606 @@
+{
+ "file": "067-23-000013__1",
+ "job_from_filename": "067-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0250",
+    "W0283",
+    "W0285",
+    "W0250",
+    "W0248",
+    "W0291",
+    "W0276",
+    "W0269",
+    "W0274",
+    "W0270",
+    "W0264",
+    "W0280",
+    "W0283",
+    "W0191",
+    "W0006",
+    "W0005",
+    "W0011",
+    "I0126",
+    "W0013",
+    "I0011",
+    "W0006",
+    "W0005",
+    "W0006",
+    "W0005",
+    "W0191",
+    "W0191",
+    "W0264",
+    "W0264",
+    "W0264",
+    "W0264",
+    "W0274",
+    "W0269",
+    "W0291",
+    "W0280",
+    "W0291",
+    "W0280",
+    "W0269",
+    "W0270",
+    "W0270",
+    "W0264",
+    "W0248",
+    "W0264",
+    "W0264",
+    "W0250",
+    "W0285",
+    "W0283",
+    "W0285"
+   ],
+   "street_id": "W0028",
+   "segment_no": "19/S-W0028/S12113",
+   "ward_no": 19,
+   "ward_name": "Sanjay Nagara",
+   "zone": "East",
+   "street_name": "5th Crs",
+   "significant_landmark": "Daffodills School",
+   "total_length_m": 2046.96,
+   "job_no": "067-23-000013",
+   "work_name": "Comprehensive Development and Improvement to Roads And drains in 6th main postal Colony road Connecting from 60 feet road to Daffodills School Surrounding areas in Ward No.67 Sanjaynagar",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/HBL/116/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2025-05-30",
+   "contractor_name": "Kshankarreddy",
+   "contractor_reg_no": "CIVIL12145",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 73.04,
+     "start": [
+      13.036331807546905,
+      77.57779432659997
+     ],
+     "end": [
+      13.036254537976589,
+      77.57846390384374
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 11,
+     "length_m": 61.41,
+     "start": [
+      13.035750683872873,
+      77.57850181558007
+     ],
+     "end": [
+      13.036300902396647,
+      77.5785173863694
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 21,
+     "length_m": 200.88,
+     "start": [
+      13.036100088913566,
+      77.57599317078305
+     ],
+     "end": [
+      13.03431660354101,
+      77.5758848371381
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 5,
+     "length_m": 58.17,
+     "start": [
+      13.035730753921623,
+      77.57813843279511
+     ],
+     "end": [
+      13.036253863057732,
+      77.57813781530474
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 33,
+     "length_m": 66.36,
+     "start": [
+      13.042178478293176,
+      77.58240715970283
+     ],
+     "end": [
+      13.041608611950616,
+      77.58222531804641
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 36,
+     "length_m": 69.09,
+     "start": [
+      13.04588442730214,
+      77.57579301667475
+     ],
+     "end": [
+      13.046501555576654,
+      77.57586717347165
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 43,
+     "length_m": 121.43,
+     "start": [
+      13.043808914757115,
+      77.57546870447463
+     ],
+     "end": [
+      13.044238391722144,
+      77.57443974045383
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 50,
+     "length_m": 67.24,
+     "start": [
+      13.045830398434614,
+      77.57615405051882
+     ],
+     "end": [
+      13.046429883105452,
+      77.57623522975442
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 44,
+     "length_m": 117.88,
+     "start": [
+      13.043840786571232,
+      77.57547699705488
+     ],
+     "end": [
+      13.044255646248493,
+      77.5744772130955
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 37,
+     "length_m": 69.29,
+     "start": [
+      13.0458857141187,
+      77.57577771312457
+     ],
+     "end": [
+      13.046504252240284,
+      77.57585451196782
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 38,
+     "length_m": 69.13,
+     "start": [
+      13.045882545268384,
+      77.57580471446681
+     ],
+     "end": [
+      13.046499851835062,
+      77.57588059799632
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 34,
+     "length_m": 66.74,
+     "start": [
+      13.042176483934137,
+      77.5824202465837
+     ],
+     "end": [
+      13.041604489791602,
+      77.58223373723052
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 35,
+     "length_m": 65.74,
+     "start": [
+      13.04218063507032,
+      77.58239538261876
+     ],
+     "end": [
+      13.041615780238066,
+      77.58221653975643
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 6,
+     "length_m": 59.69,
+     "start": [
+      13.035724150588225,
+      77.57810725373263
+     ],
+     "end": [
+      13.036260944913673,
+      77.578105677954
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 7,
+     "length_m": 58.53,
+     "start": [
+      13.035726638588384,
+      77.57816765337019
+     ],
+     "end": [
+      13.036252953354465,
+      77.57817387778637
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 22,
+     "length_m": 53.19,
+     "start": [
+      13.036102288708488,
+      77.57603485964587
+     ],
+     "end": [
+      13.035629582462889,
+      77.5759596207712
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 23,
+     "length_m": 35.11,
+     "start": [
+      13.035590231868513,
+      77.57595263523984
+     ],
+     "end": [
+      13.03527629414318,
+      77.57592796269199
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 24,
+     "length_m": 32.88,
+     "start": [
+      13.035217299262419,
+      77.57593063966351
+     ],
+     "end": [
+      13.034922550594828,
+      77.57595451642884
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 26,
+     "length_m": 38.31,
+     "start": [
+      13.034861586242931,
+      77.57594526042068
+     ],
+     "end": [
+      13.03451738341536,
+      77.57595974735605
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 27,
+     "length_m": 13.58,
+     "start": [
+      13.034437370426867,
+      77.57589111878544
+     ],
+     "end": [
+      13.034315395779286,
+      77.5758964851364
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 28,
+     "length_m": 13.7,
+     "start": [
+      13.034438388381306,
+      77.57586403203894
+     ],
+     "end": [
+      13.034315410466235,
+      77.5758714076531
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 29,
+     "length_m": 37.99,
+     "start": [
+      13.03451418157951,
+      77.57590665016617
+     ],
+     "end": [
+      13.034855355140014,
+      77.57588841011649
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 31,
+     "length_m": 32.55,
+     "start": [
+      13.034928755269563,
+      77.575761667475
+     ],
+     "end": [
+      13.035221124545423,
+      77.57586121454227
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 32,
+     "length_m": 82.4,
+     "start": [
+      13.03526624331635,
+      77.57585608720834
+     ],
+     "end": [
+      13.036001597972643,
+      77.57593333237135
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 12,
+     "length_m": 53.51,
+     "start": [
+      13.035735167069877,
+      77.57846705273366
+     ],
+     "end": [
+      13.036216307070436,
+      77.57845935237135
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 14,
+     "length_m": 61.44,
+     "start": [
+      13.03574709860664,
+      77.57853793738427
+     ],
+     "end": [
+      13.036296874684684,
+      77.5785532074394
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 16,
+     "length_m": 114.39,
+     "start": [
+      13.035707435814539,
+      77.5766057960838
+     ],
+     "end": [
+      13.036726818375762,
+      77.5778343607134
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 17,
+     "length_m": 65.72,
+     "start": [
+      13.035710122881047,
+      77.5773057778483
+     ],
+     "end": [
+      13.036297856220147,
+      77.5778483778637
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 18,
+     "length_m": 40.8,
+     "start": [
+      13.03626242766856,
+      77.57794417778518
+     ],
+     "end": [
+      13.03672509570338,
+      77.5778483803459
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 2,
+     "length_m": 75.92,
+     "start": [
+      13.03636761191399,
+      77.577915753803
+     ],
+     "end": [
+      13.036281988897253,
+      77.57848690101324
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 3,
+     "length_m": 37.67,
+     "start": [
+      13.03630264601835,
+      77.57777610601835
+     ],
+     "end": [
+      13.03626035909451,
+      77.5781210990587
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 4,
+     "length_m": 33.18,
+     "start": [
+      13.03625457576762,
+      77.57816935099278
+     ],
+     "end": [
+      13.036215949797244,
+      77.57847303021241
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    }
+   ],
+   "road": {
+    "road_key": "W0028",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "19",
+     "kind": "S",
+     "street_id": "W0028",
+     "series": "S12113"
+    },
+    "section3_street_id": "W0028",
+    "note": ""
+   }
+  }
+ ]
+}

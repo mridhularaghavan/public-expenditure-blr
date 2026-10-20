@@ -1,0 +1,251 @@
+{
+ "file": "110-23-000002__1",
+ "job_from_filename": "110-23-000002__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Certificate",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0568",
+    "W0602",
+    "W1091",
+    "W0090",
+    "W0090",
+    "W1179",
+    "W0668",
+    "W0187",
+    "W1075",
+    "W0582",
+    "W1067",
+    "W0580",
+    "W0284"
+   ],
+   "street_id": "W0284",
+   "segment_no": "84/S-W0284/S12831",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Bore well road and ramagondahalli and siddapura cross roads",
+   "total_length_m": 54.28,
+   "job_no": "110-23-000002",
+   "work_name": "Maintenance of Culverts and Drains in Whitefield ward no 110",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-57/WO/285/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-09-25",
+   "dlp_to": "2024-09-24",
+   "contractor_name": "HARISHG",
+   "contractor_reg_no": "KPWD32916",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 5.42,
+     "start": [
+      12.95542883042827,
+      77.73077297955753
+     ],
+     "end": [
+      12.955477514920936,
+      77.73077465593815
+     ],
+     "from_landmark": "sawdhati yellamma temple road",
+     "to_landmark": "Ch 6",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 10,
+     "length_m": 4.65,
+     "start": [
+      12.954590736831104,
+      77.7318307753778
+     ],
+     "end": [
+      12.95463255989228,
+      77.7318307753778
+     ],
+     "from_landmark": "Omshathi Temple 1st Main road siddpaura",
+     "to_landmark": "Ch 4 8",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 11,
+     "length_m": 6.4,
+     "start": [
+      12.95342360919779,
+      77.73139625787736
+     ],
+     "end": [
+      12.953366102207745,
+      77.73139894008638
+     ],
+     "from_landmark": "Patel Narayana layout towards HAL layout siddapura",
+     "to_landmark": "Ch 6 6",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 7.41,
+     "start": [
+      12.971370369099176,
+      77.74482607841493
+     ],
+     "end": [
+      12.971357300272139,
+      77.7448931336403
+     ],
+     "from_landmark": "5th dords worth layout towards borewell road",
+     "to_landmark": "Ch 7 2",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 4.97,
+     "start": [
+      12.971294569892885,
+      77.7451801300049
+     ],
+     "end": [
+      12.971289342360556,
+      77.74522572755815
+     ],
+     "from_landmark": "5th dords worth layout towards borewell road 2",
+     "to_landmark": "ch 4 4",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 8,
+     "length_m": 3.66,
+     "start": [
+      12.956425717034623,
+      77.73873746395113
+     ],
+     "end": [
+      12.956458391061027,
+      77.73873344063759
+     ],
+     "from_landmark": "Ramagondahalli 1st Main road Ihs 1st Cross",
+     "to_landmark": "Ch 3 7",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 15,
+     "length_m": 6.4,
+     "start": [
+      12.971163881551924,
+      77.74660706520082
+     ],
+     "end": [
+      12.9712213844304,
+      77.74660438299179
+     ],
+     "from_landmark": "Outer Circle 5th Cross 5th Cross inwards dords worth layout",
+     "to_landmark": "Ch 5 4",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 12,
+     "length_m": 8.89,
+     "start": [
+      12.951248790150435,
+      77.72997736930849
+     ],
+     "end": [
+      12.951170370839767,
+      77.72996127605438
+     ],
+     "from_landmark": "Anjaneya Temple near towards khhofarm road siddapura",
+     "to_landmark": "Ch 8 1",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 13,
+     "length_m": 4.59,
+     "start": [
+      12.95286683641809,
+      77.72960990667345
+     ],
+     "end": [
+      12.95287467829687
+     ],
+     "from_landmark": "Anjaneya temple near Ramakrishna house front siddapua",
+     "to_landmark": "Ch 4 8",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 16,
+     "length_m": 1.89,
+     "start": [
+      12.97621493596592,
+      77.76970759034157
+     ],
+     "end": [
+      12.976197946821594
+     ],
+     "from_landmark": "Nagondanahalli colony road",
+     "to_landmark": "Ch 1 2",
+     "work_type": "Others",
+     "other_work": "slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0284",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "S",
+     "street_id": "W0284",
+     "series": "S12831"
+    },
+    "section3_street_id": "W0284",
+    "note": ""
+   }
+  }
+ ]
+}

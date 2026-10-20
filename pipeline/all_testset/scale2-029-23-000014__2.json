@@ -1,0 +1,94 @@
+{
+ "file": "029-23-000014__2",
+ "job_from_filename": "029-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1635",
+    "W1633",
+    "W1641",
+    "W1052",
+    "W1919",
+    "W1947",
+    "W1977",
+    "W1356",
+    "W1923",
+    "W1935",
+    "W1959",
+    "W1951",
+    "W1933",
+    "W1925",
+    "W1945"
+   ],
+   "street_id": "W1356",
+   "segment_no": "40/S-W1356/S12499",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "6th Main Rd",
+   "significant_landmark": "Balaji Nagra",
+   "total_length_m": 504.98,
+   "job_no": "029-23-000014",
+   "work_name": "Comphrensive Development of road drains in Balaji Nagar and Janani Enclave and Surrounding Area of Ward No:29 Vidyamanyanagara at RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "82/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2023-12-21",
+   "dlp_to": "2026-12-20",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 230.16,
+     "start": [
+      13.005028159803842,
+      77.48406171798707
+     ],
+     "end": [
+      13.007097972848056,
+      77.48408317565918
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 274.82,
+     "start": [
+      13.00264471733008,
+      77.48591244220735
+     ],
+     "end": [
+      13.00181625663421,
+      77.48830229043962
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W1356",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1356",
+     "series": "S12499"
+    },
+    "section3_street_id": "W1356",
+    "note": ""
+   }
+  }
+ ]
+}

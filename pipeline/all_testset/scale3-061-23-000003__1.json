@@ -1,0 +1,100 @@
+{
+ "file": "061-23-000003__1",
+ "job_from_filename": "061-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0004",
+    "W0021",
+    "W0003",
+    "10206",
+    "W0010"
+   ],
+   "street_id": "W0004",
+   "segment_no": "61/C-W0004/S013012",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "EAST",
+   "street_name": "NA, 8th Crs",
+   "significant_landmark": "Near Urdhu School",
+   "total_length_m": 249.1,
+   "job_no": "061-23-000003",
+   "work_name": "Flood Preventation & Improvements of Works Bangaragirinagar & Surroundings area in Ward No 61 S K Garden",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(PN)/TEND/WO/000051/2022-23",
+   "work_order_date": "2022-10-10",
+   "extension_days": null,
+   "dlp_from": "2022-12-14",
+   "dlp_to": "2023-12-15",
+   "contractor_name": "K Narayana Swamy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 131.3,
+     "start": [
+      13.012528,
+      77.603741
+     ],
+     "end": [
+      13.01136,
+      77.603735
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 28.04,
+     "start": [
+      13.012264,
+      77.604556
+     ],
+     "end": [
+      13.012018,
+      77.604495
+     ],
+     "from_landmark": "6th Cross Bangaragiri",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 89.76,
+     "start": [
+      13.012361,
+      77.603725
+     ],
+     "end": [
+      13.012136,
+      77.604519
+     ],
+     "from_landmark": "5th Cross",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0004",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "C",
+     "street_id": "W0004",
+     "series": "S013012"
+    },
+    "section3_street_id": "W0004",
+    "note": ""
+   }
+  }
+ ]
+}

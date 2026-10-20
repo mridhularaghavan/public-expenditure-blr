@@ -1,0 +1,146 @@
+{
+ "file": "198-23-000004__1",
+ "job_from_filename": "198-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2162",
+    "W2166",
+    "W2164",
+    "W2639",
+    "W2631",
+    "W2162",
+    "W2166",
+    "W2164",
+    "W2639",
+    "W2631",
+    "W2162",
+    "W2166",
+    "W2164",
+    "W2629",
+    "W2158",
+    "W2611",
+    "W2811",
+    "W2813",
+    "W2257"
+   ],
+   "street_id": "W2166",
+   "segment_no": "198/S-W2166/S12124",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Vajarahalli and Manjunatha Nagara",
+   "total_length_m": 1116.04,
+   "job_no": "198-23-000004",
+   "work_name": "Improvements of Roads and Drains in Peri Garden, Ganigarapalya, Nanjundeshwara Layout, Chudaiahnapura and Surrounding area in Ward No-198 Hemmigepura",
+   "sanctioned_amount": 200000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/47/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-17",
+   "dlp_to": "2024-03-16",
+   "contractor_name": "PBKARIGOWDA",
+   "contractor_reg_no": "12444",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 78.34,
+     "start": [
+      12.874405557220117,
+      77.54445224898792
+     ],
+     "end": [
+      12.87380963494418,
+      77.54442840717357
+     ],
+     "from_landmark": "W2639",
+     "to_landmark": "W2162",
+     "work_type": "Concrete Road",
+     "other_work": "W2166 One side RCC Drain and CC Road of Shrimathi Puttamma and Jalapatheshwara Provision Store rd 81 Mtrs"
+    },
+    {
+     "n": 7,
+     "length_m": 76.55,
+     "start": [
+      12.873815961173086,
+      77.54443064304478
+     ],
+     "end": [
+      12.87440242152679,
+      77.54444628908692
+     ],
+     "from_landmark": "W2162",
+     "to_landmark": "W2639",
+     "work_type": "Concrete Road",
+     "other_work": "W2164 Shrimathi puttamma and W2631 Jalapathaleshwara Provision Rd 74M"
+    },
+    {
+     "n": 5,
+     "length_m": 164.48,
+     "start": [
+      12.87438293968801,
+      77.54402987842568
+     ],
+     "end": [
+      12.874446892261512,
+      77.54428766728603
+     ],
+     "from_landmark": "Byraveshwara Provision store opp road",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "W2166 Byraveshwara Provision store opp road and W2162 Nanjundeshwara House Road 165M"
+    },
+    {
+     "n": 4,
+     "length_m": 162.95,
+     "start": [
+      12.874746523274336,
+      77.54392970277547
+     ],
+     "end": [
+      12.874771595546267,
+      77.54377659408445
+     ],
+     "from_landmark": "W2611",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "W2158 Dead end road 164M"
+    },
+    {
+     "n": 2,
+     "length_m": 149.61,
+     "start": [
+      12.866818616456293,
+      77.51676380066844
+     ],
+     "end": [
+      12.866911641124089,
+      77.51538693998324
+     ],
+     "from_landmark": "W02813",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "W2811 Vajarahalli Village main road 149M"
+    }
+   ],
+   "road": {
+    "road_key": "W2166",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2166",
+     "series": "S12124"
+    },
+    "section3_street_id": "W2166",
+    "note": ""
+   }
+  }
+ ]
+}

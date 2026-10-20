@@ -1,0 +1,119 @@
+{
+ "file": "044-23-000002__6",
+ "job_from_filename": "044-23-000002__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0118",
+    "W0145",
+    "W0130",
+    "W0152",
+    "W0136",
+    "W0173",
+    "W0151",
+    "W"
+   ],
+   "street_id": "W0118",
+   "segment_no": "68/C-W0118/S103944",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "6th cross 13th cross road and surrounding",
+   "total_length_m": 402.91,
+   "job_no": "044-23-000002",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43, 44 & 68 CONSTRUCTION OF RCC DRAINS AND CONCRETE ROADS AND OTHER IMPROVEMENT",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "SRI C R GIRISH M/S RAM AND COMPANY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 22.52,
+     "start": [
+      13.00699,
+      77.535756
+     ],
+     "end": [
+      13.006858,
+      77.535913
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 76.14,
+     "start": [
+      13.006516,
+      77.535131
+     ],
+     "end": [
+      13.006178,
+      77.535702
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 118.34,
+     "start": [
+      13.006403,
+      77.534906
+     ],
+     "end": [
+      13.006978,
+      77.535775
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 185.91,
+     "start": [
+      13.003634,
+      77.53603
+     ],
+     "end": [
+      13.005061,
+      77.536933
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0118",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "C",
+     "street_id": "W0118",
+     "series": "S103944"
+    },
+    "section3_street_id": "W0118",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "file": "003-23-000004__6",
+ "job_from_filename": "003-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0248",
+    "W0375",
+    "W0747",
+    "W0369",
+    "W0731",
+    "W0359",
+    "W0723",
+    "W0375",
+    "W0379",
+    "W0749",
+    "W0729",
+    "W0735",
+    "W0727",
+    "W0378",
+    "W0276",
+    "W0412",
+    "W0755",
+    "W0743",
+    "W0745",
+    "W0412",
+    "W0759",
+    "W0745",
+    "W0414",
+    "W0689",
+    "W0876",
+    "W0223",
+    "W0138",
+    "W0142",
+    "W0149"
+   ],
+   "street_id": "W0375",
+   "segment_no": "3/S-W0375/S12494",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Attur Layout akshyanagara, santosh nagara front of Dmart, Sainagara",
+   "total_length_m": 1737.56,
+   "job_no": "003-23-000004",
+   "work_name": "Improvements to roads, drains and other developmental works at Akshaya, Tirumala Nagar, Attur layout, Santhosh nagara, Muneshwara layout, Sri Sai layout, B sector and surrounding areas in ward No 03 & 04 of Yelahanka Division under Amruth Nagarothan Grants. (PACKAGE No-03)",
+   "sanctioned_amount": 213500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-33/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": 122,
+   "dlp_from": "2023-12-21",
+   "dlp_to": "2026-12-20",
+   "contractor_name": "KVENKATARAJU",
+   "contractor_reg_no": "CBSC1CIVIL139512020",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 63.91,
+     "start": [
+      13.105377171229717,
+      77.57182493805885
+     ],
+     "end": [
+      13.105369334179425,
+      77.57241502404214
+     ],
+     "from_landmark": "2nd main 5th cross attur layout",
+     "to_landmark": "2nd main 5th cross attur layout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 124.86,
+     "start": [
+      13.103902495205897,
+      77.57311642169954
+     ],
+     "end": [
+      13.102781787766313,
+      77.57318884134294
+     ],
+     "from_landmark": "4th main attur layout",
+     "to_landmark": "4th main attur layout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 460.54,
+     "start": [
+      13.10252838700858,
+      77.56987631320955
+     ],
+     "end": [
+      13.102745214477169,
+      77.5741195678711
+     ],
+     "from_landmark": "4th cross near Vivekananda Park",
+     "to_landmark": "4th cross near Vivekananda Park",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 14,
+     "length_m": 191.06,
+     "start": [
+      13.10019552035603,
+      77.57445216178895
+     ],
+     "end": [
+      13.099751411097818,
+      77.57596492767335
+     ],
+     "from_landmark": "2nd main near D mart",
+     "to_landmark": "2nd main near D mart",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 15,
+     "length_m": 211.24,
+     "start": [
+      13.099573767170236,
+      77.57646381855012
+     ],
+     "end": [
+      13.099829783378071,
+      77.57461845874788
+     ],
+     "from_landmark": "1st main near D Mart",
+     "to_landmark": "1st main near D Mart",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 16,
+     "length_m": 367.68,
+     "start": [
+      13.099693938076443,
+      77.57455408573152
+     ],
+     "end": [
+      13.09867509592539,
+      77.57175385951997
+     ],
+     "from_landmark": "1st main near D Mart",
+     "to_landmark": "1st main near D Mart",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 116.58,
+     "start": [
+      13.097954066625013,
+      77.56671398878099
+     ],
+     "end": [
+      13.099000342147077,
+      77.56664559245111
+     ],
+     "from_landmark": "Attur Layout 3rd Main",
+     "to_landmark": "Attur Layout 3rd Main",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": null,
+     "length_m": 201.69,
+     "start": [
+      13.106836164410499,
+      77.563114464283
+     ],
+     "end": [
+      13.105051933433002,
+      77.56278455257416
+     ],
+     "from_landmark": "Attur Layout Akshaya Devi Temple Road",
+     "to_landmark": "Attur Layout Akshaya Devi Temple Road",
+     "work_type": "Others",
+     "other_work": "Curb Stones"
+    }
+   ],
+   "road": {
+    "road_key": "W0375",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0375",
+     "series": "S12494"
+    },
+    "section3_street_id": "W0375",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "file": "003-23-000001__6",
+ "job_from_filename": "003-23-000001__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1023",
+    "W1025",
+    "W0350",
+    "W0552",
+    "W1009",
+    "W0550",
+    "W0987",
+    "W0985",
+    "W0656",
+    "W1015",
+    "W0658",
+    "W0350",
+    "W0656",
+    "W0656",
+    "W1239",
+    "W0985",
+    "W0987",
+    "W1013",
+    "W1259",
+    "W1015",
+    "W1009",
+    "W1011",
+    "W0983",
+    "W0552",
+    "W0981",
+    "W1009",
+    "W1007",
+    "W1005",
+    "W1011",
+    "W1025",
+    "W0983",
+    "W0546",
+    "W0983",
+    "W1009",
+    "W1011",
+    "W1025",
+    "W1247",
+    "W1245",
+    "W1249",
+    "W1259",
+    "W0660",
+    "W0656"
+   ],
+   "street_id": "W1023",
+   "segment_no": "3/S-W1023/S13154",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Doddabettahalli Colony Main and Cross Roads",
+   "total_length_m": 569.98,
+   "job_no": "003-23-000001",
+   "work_name": "Construction of Concrete road and drains at Doddabettahalli Colony",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-131/2023-24",
+   "work_order_date": "2024-03-09",
+   "extension_days": 0,
+   "dlp_from": "2024-06-05",
+   "dlp_to": "2025-06-04",
+   "contractor_name": "PALAKSHAMURTHYHS",
+   "contractor_reg_no": "CBSC1CIVIL120122020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 20.63,
+     "start": [
+      13.092407817779208,
+      77.55907773971559
+     ],
+     "end": [
+      13.09222233108608,
+      77.55907773971559
+     ],
+     "from_landmark": "Doddabettahalli 1st Cross",
+     "to_landmark": "Doddabettahalli 1st Cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 57.82,
+     "start": [
+      13.092423492704624,
+      77.55876660346985
+     ],
+     "end": [
+      13.091903607146381,
+      77.55875855684282
+     ],
+     "from_landmark": "Doddabettahalli 2nd Cross",
+     "to_landmark": "Doddabettahalli 2nd Cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 30.2,
+     "start": [
+      13.092483579909489,
+      77.55818992853166
+     ],
+     "end": [
+      13.092214493617101,
+      77.55815237760544
+     ],
+     "from_landmark": "Doddabettahalli 3rd Cross",
+     "to_landmark": "Doddabettahalli 3rd Cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 25.28,
+     "start": [
+      13.092107381516017,
+      77.55802765488626
+     ],
+     "end": [
+      13.091880094708271,
+      77.55802363157274
+     ],
+     "from_landmark": "Doddabettahalli 4th Cross",
+     "to_landmark": "Doddabettahalli 4th Cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 20.23,
+     "start": [
+      13.09212828144183,
+      77.55786940455437
+     ],
+     "end": [
+      13.091946713277094,
+      77.55785733461381
+     ],
+     "from_landmark": "Doddabettahalli 5th Cross",
+     "to_landmark": "Doddabettahalli 5th Cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 26.01,
+     "start": [
+      13.092056437939416,
+      77.55845949053764
+     ],
+     "end": [
+      13.091822619850099,
+      77.5584514439106
+     ],
+     "from_landmark": "Doddabettahalli 5th Main",
+     "to_landmark": "Doddabettahalli 5th Main",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 135.81,
+     "start": [
+      13.09183960105959,
+      77.55841657519342
+     ],
+     "end": [
+      13.091857888514657,
+      77.55826637272195
+     ],
+     "from_landmark": "Doddabettahalli 5th Main",
+     "to_landmark": "Doddabettahalli 5th Main",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 146.42,
+     "start": [
+      13.092218412351617,
+      77.55744695663454
+     ],
+     "end": [
+      13.092457455036095,
+      77.55869284272195
+     ],
+     "from_landmark": "Doddabettahalli 4th Main",
+     "to_landmark": "Doddabettahalli 4th Main",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 4.87,
+     "start": [
+      13.092612897974563,
+      77.55751937627794
+     ],
+     "end": [
+      13.092457455036095,
+      77.55886182188989
+     ],
+     "from_landmark": "Doddabettahalli 6th Main",
+     "to_landmark": "Doddabettahalli 6th Main",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 5.1,
+     "start": [
+      13.092534523397772,
+      77.55790024995805
+     ],
+     "end": [
+      13.092492723613281,
+      77.55788683891298
+     ],
+     "from_landmark": "Doddabettahalli 6th cross",
+     "to_landmark": "Doddabettahalli 6th cross",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 12,
+     "length_m": 5.52,
+     "start": [
+      13.09250056107342,
+      77.5581993162632
+     ],
+     "end": [
+      13.092454842552467,
+      77.55819529294969
+     ],
+     "from_landmark": "Doddabettahalli Road",
+     "to_landmark": "Doddabettahalli 6th main Road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 13,
+     "length_m": 5.14,
+     "start": [
+      13.092462680013801,
+      77.55848094820976
+     ],
+     "end": [
+      13.092413042746465,
+      77.55847960710527
+     ],
+     "from_landmark": "Doddabettahalli Road",
+     "to_landmark": "Doddabettahalli 6th main Road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 15,
+     "length_m": 66.66,
+     "start": [
+      13.092431330166963,
+      77.55877725900969
+     ],
+     "end": [
+      13.091642357707983,
+      77.55771651864053
+     ],
+     "from_landmark": "Doddabettahalli near Maramma temple opp",
+     "to_landmark": "Doddabettahalli near Maramma temple opp",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1023",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W1023",
+     "series": "S13154"
+    },
+    "section3_street_id": "W1023",
+    "note": ""
+   }
+  }
+ ]
+}

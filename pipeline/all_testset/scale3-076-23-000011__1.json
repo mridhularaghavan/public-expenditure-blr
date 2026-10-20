@@ -1,0 +1,74 @@
+{
+ "file": "076-23-000011__1",
+ "job_from_filename": "076-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0108",
+    "W0132",
+    "W0078",
+    "W0136",
+    "W0112",
+    "W0110",
+    "W0076",
+    "W0038",
+    "W0113",
+    "W0073",
+    "W0232"
+   ],
+   "street_id": "I0001",
+   "segment_no": "48/S-I0001/S11839",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "Dj Halli Main Rd",
+   "significant_landmark": "Shampura Main Road",
+   "total_length_m": 665.78,
+   "job_no": "076-23-000011",
+   "work_name": "Improvements To Drain And Footpath In Shampura Main Road From Indira Canteen To Muneshwara Temple In Ward No 76 Muneshwaranagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/AGR/197/2022-23",
+   "work_order_date": "2023-03-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-04",
+   "dlp_to": "2024-05-03",
+   "contractor_name": "SriSridharRamaiah",
+   "contractor_reg_no": "16660",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 665.78,
+     "start": [
+      13.010896849319112,
+      77.61344061711236
+     ],
+     "end": [
+      13.016861262415008,
+      77.61301630611634
+     ],
+     "from_landmark": "Indira Canteen",
+     "to_landmark": "Muneshwara Temple",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "I0001",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "I0001",
+     "series": "S11839"
+    },
+    "section3_street_id": "I0001",
+    "note": ""
+   }
+  }
+ ]
+}

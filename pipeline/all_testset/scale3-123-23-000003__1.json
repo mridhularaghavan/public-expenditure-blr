@@ -1,0 +1,83 @@
+{
+ "file": "123-23-000003__1",
+ "job_from_filename": "123-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0290",
+    "W0292",
+    "W0290",
+    "W0337"
+   ],
+   "street_id": "W0025",
+   "segment_no": "57/S-W0025/S11721",
+   "ward_no": 57,
+   "ward_name": "CV Raman Nagara",
+   "zone": "East",
+   "street_name": "Nagavar Palya Main Rd",
+   "significant_landmark": "Kaggadasapura railway crossing",
+   "total_length_m": 128.97,
+   "job_no": "123-23-000003",
+   "work_name": "Improvements to Roads (CC Road) at Kaggadasapura 19th C Cross in Ward No.123, Jalakanteshwara Nagara",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/95/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-04-21",
+   "dlp_to": "2024-04-20",
+   "contractor_name": "RNIENTERPRISES",
+   "contractor_reg_no": "28118",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 52.91,
+     "start": [
+      12.983183000954673,
+      77.6790288090706
+     ],
+     "end": [
+      12.982898113905577,
+      77.67941638827325
+     ],
+     "from_landmark": "19th Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 76.06,
+     "start": [
+      12.982896807083494,
+      77.67942577600479
+     ],
+     "end": [
+      12.982523055686979,
+      77.67914414405824
+     ],
+     "from_landmark": "19th C Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0025",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "57",
+     "kind": "S",
+     "street_id": "W0025",
+     "series": "S11721"
+    },
+    "section3_street_id": "W0025",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "file": "171-23-000006__1",
+ "job_from_filename": "171-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0187",
+    "W0197",
+    "W0269"
+   ],
+   "street_id": "W0187",
+   "segment_no": "118/S-W0187/S12563",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "sudhamnagar ward",
+   "total_length_m": 293.86,
+   "job_no": "171-23-000006",
+   "work_name": "Improvements to CC roads in Rajgopal garden and surrounding areas in ward 171",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/(CKP/ONLINE WO/131/22-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-04-25",
+   "dlp_to": "2024-04-24",
+   "contractor_name": "MSSHREESAIENTERPRISENRSHIVAKUMAR",
+   "contractor_reg_no": "CBSC2CIVIL91022022",
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 65.68,
+     "start": [
+      12.958989961593145,
+      77.58389353752136
+     ],
+     "end": [
+      12.95957547346697,
+      77.5839686393738
+     ],
+     "from_landmark": "2nd cross Sindhi Colony",
+     "to_landmark": "Sindhi Colony",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 140.03,
+     "start": [
+      12.958008441948168,
+      77.58556187152864
+     ],
+     "end": [
+      12.959234360690035,
+      77.58585691452028
+     ],
+     "from_landmark": "2nd Cross SGN Layout",
+     "to_landmark": "SGN Layout",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 88.15,
+     "start": [
+      12.95669887176353,
+      77.58262753486635
+     ],
+     "end": [
+      12.95644270752889,
+      77.58339732885362
+     ],
+     "from_landmark": "Lion Eye Hospital road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0187",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0187",
+     "series": "S12563"
+    },
+    "section3_street_id": "W0187",
+    "note": ""
+   }
+  }
+ ]
+}

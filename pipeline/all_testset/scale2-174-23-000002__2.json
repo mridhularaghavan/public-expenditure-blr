@@ -1,0 +1,100 @@
+{
+ "file": "174-23-000002__2",
+ "job_from_filename": "174-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0157",
+    "W0131",
+    "W0100",
+    "W0085",
+    "W0086",
+    "W0070"
+   ],
+   "street_id": "W0157",
+   "segment_no": "143/S-W0157/S12357",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "V.V.PURAM SURROUNDING AREA",
+   "total_length_m": 972.77,
+   "job_no": "174-23-000002",
+   "work_name": "Improvements to Conservencies in Basavanagudi, Vvpuram and surrounding areas in ward 174",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/(CKP)ONLINE WO/138/2022-23",
+   "work_order_date": "2022-03-10",
+   "extension_days": 0,
+   "dlp_from": "2023-09-04",
+   "dlp_to": "2024-09-03",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 139.58,
+     "start": [
+      12.952032981899496,
+      77.57902801036836
+     ],
+     "end": [
+      12.951034443976134,
+      77.57928013801576
+     ],
+     "from_landmark": "Conservancy road",
+     "to_landmark": "between Ramiyengar road and middle school road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 141.31,
+     "start": [
+      12.949063496120495,
+      77.57595956325532
+     ],
+     "end": [
+      12.95003851604013,
+      77.57671862840654
+     ],
+     "from_landmark": "Consrevancy road between",
+     "to_landmark": "National high school road Vasavi temple road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 204.64,
+     "start": [
+      12.953465432454927,
+      77.57589787244798
+     ],
+     "end": [
+      12.955266439803403,
+      77.57607221603395
+     ],
+     "from_landmark": "APS Road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0157",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0157",
+     "series": "S12357"
+    },
+    "section3_street_id": "W0157",
+    "note": ""
+   }
+  }
+ ]
+}

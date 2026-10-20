@@ -1,0 +1,88 @@
+{
+ "file": "205-23-000007__1",
+ "job_from_filename": "205-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0346",
+    "W0339",
+    "W0333",
+    "W0337",
+    "W0329",
+    "W0323",
+    "W0327",
+    "W0335",
+    "I0271"
+   ],
+   "street_id": "W0346",
+   "segment_no": "182/S-W0346/S8627",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": "1st Crs Bhbcs",
+   "significant_landmark": "BHCS Layout",
+   "total_length_m": 961.73,
+   "job_no": "205-23-000007",
+   "work_name": "Improvements to roads and drains in BHCS layout and Surroundings areas in Ward No-205 Vikram Nagar (Old Ward No-181 and 182).",
+   "sanctioned_amount": 5700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/127/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-07-18",
+   "dlp_to": "2024-07-17",
+   "contractor_name": "MSGOUTHAMCONSTRUCTIONSPROPSRIMAYURAV",
+   "contractor_reg_no": "CBSC1CIVIL139812020",
+   "segments": [
+    {
+     "n": 28,
+     "length_m": 476.78,
+     "start": [
+      12.9077588841032,
+      77.5493574142456
+     ],
+     "end": [
+      12.906368002330813,
+      77.55350947380067
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "12th Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 484.95,
+     "start": [
+      12.907805943877472,
+      77.54935204982759
+     ],
+     "end": [
+      12.906368002330813,
+      77.553568482399
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "12th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0346",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0346",
+     "series": "S8627"
+    },
+    "section3_street_id": "W0346",
+    "note": ""
+   }
+  }
+ ]
+}

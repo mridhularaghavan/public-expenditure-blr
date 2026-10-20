@@ -1,0 +1,201 @@
+{
+ "file": "028-23-000017__1",
+ "job_from_filename": "028-23-000017",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0220",
+    "W0400",
+    "W0595",
+    "W0591",
+    "W0589",
+    "W0587",
+    "W0593",
+    "W0404",
+    "W0595",
+    "W0591",
+    "W0597",
+    "W0593",
+    "W0408",
+    "W0593",
+    "W0404",
+    "W0408",
+    "W0599",
+    "W0597",
+    "W0601",
+    "W0599",
+    "W0597",
+    "W0601",
+    "W0418",
+    "W0416",
+    "W0395",
+    "W0342"
+   ],
+   "street_id": "W0395",
+   "segment_no": "40/S-W0395/S12469",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Navilunagara surrounding",
+   "total_length_m": 1033.69,
+   "job_no": "028-23-000017",
+   "work_name": "Comprenshive Development of road, drains in Sambrama Nagara and Navilunagara and Surrounding layout areas of ward No 28 Doddabidrakallu at RRnagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "70/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2022-12-18",
+   "dlp_to": "2026-12-17",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 156.55,
+     "start": [
+      13.038052943773621,
+      77.49682098627092
+     ],
+     "end": [
+      13.037956260428524,
+      77.49537929892541
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting roads"
+    },
+    {
+     "n": 2,
+     "length_m": 173.81,
+     "start": [
+      13.037774652421424,
+      77.49697118997575
+     ],
+     "end": [
+      13.037676662434173,
+      77.4953699119386
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 192.16,
+     "start": [
+      13.037291234774454,
+      77.49725416302682
+     ],
+     "end": [
+      13.037181485771702,
+      77.495483905077
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 240.19,
+     "start": [
+      13.037009022954745,
+      77.49744996428491
+     ],
+     "end": [
+      13.036853545009166,
+      77.49523848295213
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 29.5,
+     "start": [
+      13.037207616491063,
+      77.49617055058481
+     ],
+     "end": [
+      13.03694238956146,
+      77.49617859721185
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 28.92,
+     "start": [
+      13.036895354214204,
+      77.4962764978409
+     ],
+     "end": [
+      13.036635353105645,
+      77.49628320336343
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 63.35,
+     "start": [
+      13.036039570640748,
+      77.4963489174843
+     ],
+     "end": [
+      13.036606609247736,
+      77.49629259109497
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 149.21,
+     "start": [
+      13.038341687052323,
+      77.49359965324403
+     ],
+     "end": [
+      13.037009022954745,
+      77.49343872070314
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0395",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W0395",
+     "series": "S12469"
+    },
+    "section3_street_id": "W0395",
+    "note": ""
+   }
+  }
+ ]
+}

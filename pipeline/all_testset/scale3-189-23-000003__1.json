@@ -1,0 +1,132 @@
+{
+ "file": "189-23-000003__1",
+ "job_from_filename": "189-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0301",
+    "W0311",
+    "W0292",
+    "W0313",
+    "W0307",
+    "W0305",
+    "W0315",
+    "W0309",
+    "W0303",
+    "W0294",
+    "W0283",
+    "W0276",
+    "W0270",
+    "W0282",
+    "W0288",
+    "W0295",
+    "W0307",
+    "W0302",
+    "W0298",
+    "W0313",
+    "W0315"
+   ],
+   "street_id": "W0307",
+   "segment_no": "189/S-W0307/S10688",
+   "ward_no": 189,
+   "ward_name": "Hongasandra",
+   "zone": "Bommanahalli",
+   "street_name": "Munisubba Reddy Lyt",
+   "significant_landmark": "MSR Layout",
+   "total_length_m": 591.21,
+   "job_no": "189-23-000003",
+   "work_name": "De-Silting Of Low Lying Areas In Ward Drains, Removal And Refixing Of Drains Slabs, Missing Drain Slabs, Debris Clearance, Culverts Repairs And New Culverts, Left Out Tree Branches And Leaf Waste Clearance, Purchasing Water Pumps, Missing Bits Of Sewage Drains, RCC Hume Pipe For Road Side Drains Leading To SWD In Ward No 189 Hongasandra",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "27",
+   "work_order_date": "2022-10-01",
+   "extension_days": 0,
+   "dlp_from": "2022-11-16",
+   "dlp_to": "2023-11-16",
+   "contractor_name": "VinodKumarM",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 136.29,
+     "start": [
+      12.897761095716223,
+      77.63019382953645
+     ],
+     "end": [
+      12.897868291696307,
+      77.6289412379265
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Road End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Work"
+    },
+    {
+     "n": 8,
+     "length_m": 258.49,
+     "start": [
+      12.897290478674938,
+      77.62798905372621
+     ],
+     "end": [
+      12.899559890471725,
+      77.62849330902101
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Culverts"
+    },
+    {
+     "n": 5,
+     "length_m": 40.77,
+     "start": [
+      12.898234326404069,
+      77.62945890426637
+     ],
+     "end": [
+      12.897876135302791,
+      77.62937843799592
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 155.66,
+     "start": [
+      12.897036868013457,
+      77.6303815841675
+     ],
+     "end": [
+      12.897755866642846,
+      77.62968152761461
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0307",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "189",
+     "kind": "S",
+     "street_id": "W0307",
+     "series": "S10688"
+    },
+    "section3_street_id": "W0307",
+    "note": ""
+   }
+  }
+ ]
+}

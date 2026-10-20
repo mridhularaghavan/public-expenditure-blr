@@ -1,0 +1,215 @@
+{
+ "file": "083-23-000001__9",
+ "job_from_filename": "083-23-000001__9",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0663",
+    "W0290",
+    "W0633",
+    "W0635",
+    "W0665",
+    "W0298",
+    "W0669",
+    "W"
+   ],
+   "street_id": "W0663",
+   "segment_no": "84/C-W0663/S051130",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 8th Crs, Manjunath Floor Mill Rd, 2nd Crs",
+   "significant_landmark": "Nagondanahlli Cross , Rama mandira NKM Apart and N",
+   "total_length_m": 450.8,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re -construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Kadugudi ward No 83 and",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-10-28",
+   "dlp_to": "2023-10-27",
+   "contractor_name": "Surya Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.1,
+     "start": [
+      12.973291,
+      77.769331
+     ],
+     "end": [
+      12.973095,
+      77.769659
+     ],
+     "from_landmark": "NKM Apprt Sub road W0314",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 23.53,
+     "start": [
+      12.973106,
+      77.769605
+     ],
+     "end": [
+      12.973009,
+      77.769798
+     ],
+     "from_landmark": "NMK Apprt Road W0253",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 38.25,
+     "start": [
+      12.975811,
+      77.767672
+     ],
+     "end": [
+      12.975474,
+      77.767642
+     ],
+     "from_landmark": "Park beside road W0284",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 44.56,
+     "start": [
+      12.974928,
+      77.770406
+     ],
+     "end": [
+      12.974525,
+      77.77039
+     ],
+     "from_landmark": "Manju House roadW0220",
+     "to_landmark": "CH:44 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 57.88,
+     "start": [
+      12.975241,
+      77.770782
+     ],
+     "end": [
+      12.974844,
+      77.770905
+     ],
+     "from_landmark": "Yellamma Temple W0304",
+     "to_landmark": "CH:55 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 28.57,
+     "start": [
+      12.975505,
+      77.770634
+     ],
+     "end": [
+      12.975489,
+      77.770897
+     ],
+     "from_landmark": "Rama mandira road W0669",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 36.73,
+     "start": [
+      12.975447,
+      77.770201
+     ],
+     "end": [
+      12.975779,
+      77.770195
+     ],
+     "from_landmark": "Rama mandira 5th Cross W0635",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 62.51,
+     "start": [
+      12.976072,
+      77.770716
+     ],
+     "end": [
+      12.975507,
+      77.77074
+     ],
+     "from_landmark": "Rama mandira 3rd Cross W0290",
+     "to_landmark": "w0298",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 57.36,
+     "start": [
+      12.975606,
+      77.770517
+     ],
+     "end": [
+      12.976124,
+      77.770549
+     ],
+     "from_landmark": "NRM Store road W0635",
+     "to_landmark": "CH:55 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 44.31,
+     "start": [
+      12.975102,
+      77.771062
+     ],
+     "end": [
+      12.97477,
+      77.771126
+     ],
+     "from_landmark": "Mani Beauty Parlar",
+     "to_landmark": "ch:42 Mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0663",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "C",
+     "street_id": "W0663",
+     "series": "S051130"
+    },
+    "section3_street_id": "W0663",
+    "note": ""
+   }
+  }
+ ]
+}

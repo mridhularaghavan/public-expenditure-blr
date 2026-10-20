@@ -1,0 +1,86 @@
+{
+ "file": "068-23-000001__21",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0052",
+    "W0097",
+    "W0044",
+    "W0034",
+    "W0056",
+    "I0091",
+    "W0093",
+    "W"
+   ],
+   "street_id": "W0052",
+   "segment_no": "68/C-W0052/S094240",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "WEST",
+   "street_name": "NA, 16th Crs, Om Shakthi Lyt 3rd Crs, 15th Crs, Om Shakthi Lyt 2nd Crs",
+   "significant_landmark": "chapathimane road and surouding in AGB Layout",
+   "total_length_m": 379.64,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68, 74, 75 & 102 IMPROVEMENTS TO ROAD TO CHAPATHIMANE ROAD AND SURROUND",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2023-03-04",
+   "dlp_to": "2026-03-04",
+   "contractor_name": "SRI.T.N.NIJAGUNA GOWDA M/S NIJAGUNA LAND DEVELOPERS AND BUILDERS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 200.92,
+     "start": [
+      13.040939,
+      77.538647
+     ],
+     "end": [
+      13.007196,
+      77.53842
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 178.72,
+     "start": [
+      13.007234,
+      77.537486
+     ],
+     "end": [
+      13.00679,
+      77.538717
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0052",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "C",
+     "street_id": "W0052",
+     "series": "S094240"
+    },
+    "section3_street_id": "W0052",
+    "note": ""
+   }
+  }
+ ]
+}

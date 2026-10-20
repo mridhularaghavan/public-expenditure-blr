@@ -1,0 +1,118 @@
+{
+ "file": "068-23-000001__26",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0156",
+    "W0201",
+    "W0210",
+    "W0154",
+    "W0267",
+    "W0265",
+    "W0261",
+    "W0198"
+   ],
+   "street_id": "W0198",
+   "segment_no": "75/S-W0198/S12638",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "GRUHALAKSHMI LAYOUT",
+   "total_length_m": 307.12,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-03-16",
+   "dlp_to": "2026-03-15",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 41.58,
+     "start": [
+      12.997757486917697,
+      77.54008166616647
+     ],
+     "end": [
+      12.997629101351702,
+      77.54044208546726
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 5,
+     "length_m": 122.45,
+     "start": [
+      12.997209056455839,
+      77.53839924169229
+     ],
+     "end": [
+      12.99828193433594,
+      77.53814443362847
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and drains"
+    },
+    {
+     "n": 6,
+     "length_m": 72.74,
+     "start": [
+      12.99773456483612,
+      77.53444164999414
+     ],
+     "end": [
+      12.997080370115906,
+      77.53443829725644
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 11,
+     "length_m": 70.35,
+     "start": [
+      12.99689304145359,
+      77.53360312465901
+     ],
+     "end": [
+      12.996882410767128,
+      77.5341638700363
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Drains and Roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0198",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0198",
+     "series": "S12638"
+    },
+    "section3_street_id": "W0198",
+    "note": ""
+   }
+  }
+ ]
+}

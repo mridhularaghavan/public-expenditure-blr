@@ -1,0 +1,80 @@
+{
+ "file": "169-23-000008__1",
+ "job_from_filename": "169-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0118",
+    "W0122"
+   ],
+   "street_id": "W0083",
+   "segment_no": "136/S-W0083/S12916",
+   "ward_no": 136,
+   "ward_name": "Jagajivanram Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vinayaka Temple Road,Devaraj URS Nagar",
+   "total_length_m": 194.08,
+   "job_no": "169-23-000008",
+   "work_name": "Improvements to drains,cc Roads and other developmental works in Vinayaka temple road,Devraj URS Nagar and surroundings in JJR Nagar Ward No 169",
+   "sanctioned_amount": 5700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/73/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2025-01-30",
+   "contractor_name": "SRISOMASHEKARG",
+   "contractor_reg_no": "CBSC1CIVIL105842016",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 74.88,
+     "start": [
+      12.961974534561197,
+      77.5522137547288
+     ],
+     "end": [
+      12.961898808598097,
+      77.55290020409626
+     ],
+     "from_landmark": "W0087",
+     "to_landmark": "W0083",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 5,
+     "length_m": 62.26,
+     "start": [
+      12.96168271458483,
+      77.55152471771859
+     ],
+     "end": [
+      12.961596543558484,
+      77.55209184287958
+     ],
+     "from_landmark": "W0083",
+     "to_landmark": "W0087",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0083",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "136",
+     "kind": "S",
+     "street_id": "W0083",
+     "series": "S12916"
+    },
+    "section3_street_id": "W0083",
+    "note": ""
+   }
+  }
+ ]
+}

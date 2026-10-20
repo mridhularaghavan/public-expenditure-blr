@@ -1,0 +1,68 @@
+{
+ "file": "079-23-000013__1",
+ "job_from_filename": "079-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "10245",
+    "W0241",
+    "W0154",
+    "W0140",
+    "W0040"
+   ],
+   "street_id": "W0154",
+   "segment_no": "60/S-W0154/S11890",
+   "ward_no": 60,
+   "ward_name": "Sagayapuram",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Lazar Layout",
+   "total_length_m": 348.9,
+   "job_no": "079-23-000013",
+   "work_name": "Improvements To Roads And Drains In Old Bagalur Layout And Surrounding Area In Ward No 79 Sagayapuram",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/AGR/179/2022-23",
+   "work_order_date": "2023-02-28",
+   "extension_days": 0,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2024-05-24",
+   "contractor_name": "SriRSThyagaraj",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 348.9,
+     "start": [
+      13.002904516625575,
+      77.61973815295887
+     ],
+     "end": [
+      13.000409351993214,
+      77.62019258444236
+     ],
+     "from_landmark": "1st Cross Lazar Layout",
+     "to_landmark": "Pollery Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0154",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0154",
+     "series": "S11890"
+    },
+    "section3_street_id": "W0154",
+    "note": ""
+   }
+  }
+ ]
+}

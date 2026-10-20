@@ -1,0 +1,80 @@
+{
+ "file": "083-23-000002__6",
+ "job_from_filename": "083-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0339",
+    "W0036"
+   ],
+   "street_id": "W0339",
+   "segment_no": "83/S-W0339/S110236",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Dinnur Village 8th Cross and Gas Gowdown Road",
+   "total_length_m": 181.13,
+   "job_no": "083-23-000002",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Kadugodi ward no 83 in",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-15/136/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": null,
+   "dlp_from": "2023-03-26",
+   "dlp_to": "2024-03-25",
+   "contractor_name": "Sri Chodeshwari Enterprises Prop G Anil Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 90.52,
+     "start": [
+      12.99108,
+      77.748383
+     ],
+     "end": [
+      12.990848,
+      77.748993
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "CH:86 Mtrs",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 90.61,
+     "start": [
+      12.992754,
+      77.768772
+     ],
+     "end": [
+      12.991939,
+      77.768711
+     ],
+     "from_landmark": "Near W0224",
+     "to_landmark": "CH:86Mtrs",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0339",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "S",
+     "street_id": "W0339",
+     "series": "S110236"
+    },
+    "section3_street_id": "W0339",
+    "note": ""
+   }
+  }
+ ]
+}

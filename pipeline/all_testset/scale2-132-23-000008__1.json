@@ -1,0 +1,101 @@
+{
+ "file": "132-23-000008__1",
+ "job_from_filename": "132-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0190",
+    "W0145",
+    "W0180",
+    "W0175",
+    "W0167",
+    "W0173"
+   ],
+   "street_id": "W0190",
+   "segment_no": "77/S-W0190/S12666",
+   "ward_no": 77,
+   "ward_name": "Dattatreya Temple",
+   "zone": "West",
+   "street_name": "2nd Crs Nagappa St",
+   "significant_landmark": "Pipeline Road Surroundings",
+   "total_length_m": 561.67,
+   "job_no": "132-23-000008",
+   "work_name": "comprehensive Development of Roads and REstoration works in Anjaneya block, Basappa garden, Muneshwara Block, Vivekanada Block, Nagappa Street, Pipeline road and Surrounding Area in Ward No-132",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE(GNR)/AE/WO/106/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "BNNaveenkumar",
+   "contractor_reg_no": "CBSCC1CIVIL1692021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 133.25,
+     "start": [
+      12.995971919202049,
+      77.5782805569632
+     ],
+     "end": [
+      12.99597889427327,
+      77.57951042735176
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    },
+    {
+     "n": 4,
+     "length_m": 26.37,
+     "start": [
+      12.997471577995071,
+      77.57797308903875
+     ],
+     "end": [
+      12.997234423217732,
+      77.57797308903875
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    },
+    {
+     "n": 2,
+     "length_m": 402.05,
+     "start": [
+      12.996564808496409,
+      77.57834491066914
+     ],
+     "end": [
+      12.99657178387028,
+      77.57840926437511
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0190",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "77",
+     "kind": "S",
+     "street_id": "W0190",
+     "series": "S12666"
+    },
+    "section3_street_id": "W0190",
+    "note": ""
+   }
+  }
+ ]
+}

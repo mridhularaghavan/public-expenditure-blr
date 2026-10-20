@@ -1,0 +1,180 @@
+{
+ "file": "205-23-000008__1",
+ "job_from_filename": "205-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0316",
+    "W0277",
+    "W0359",
+    "I0349",
+    "W0339",
+    "W0347",
+    "I0349",
+    "I0172",
+    "I0349",
+    "W0370",
+    "W0343",
+    "W0339",
+    "W0345",
+    "W0310",
+    "W0277",
+    "W0359",
+    "W0357",
+    "W0286",
+    "W0277",
+    "W0303",
+    "W0359",
+    "W0361"
+   ],
+   "street_id": "W0339",
+   "segment_no": "182/S-W0339/S4218",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": "8th Main Bhbcs Rd",
+   "significant_landmark": "BHCS Layout",
+   "total_length_m": 990.11,
+   "job_no": "205-23-000008",
+   "work_name": "Improvements to roads and drains in Gowdanapalya and Surroundings areas in ward No-205 Vikram Nagar (Old Ward No-181 and 182)",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/130/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-02",
+   "dlp_to": "2024-02-01",
+   "contractor_name": "KSSirinivasan",
+   "contractor_reg_no": "CBSC1CIVIL157372020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 129.41,
+     "start": [
+      12.908085687908313,
+      77.5543060898781
+     ],
+     "end": [
+      12.90768567999229,
+      77.55542725324632
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 217.62,
+     "start": [
+      12.904265978353957,
+      77.55170702934267
+     ],
+     "end": [
+      12.90581373901422,
+      77.55293548107149
+     ],
+     "from_landmark": "W0362",
+     "to_landmark": "W0368",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 32.61,
+     "start": [
+      12.90514966720343,
+      77.55250096321106
+     ],
+     "end": [
+      12.90499802851038,
+      77.5527584552765
+     ],
+     "from_landmark": "12th Main",
+     "to_landmark": "W0347",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 174.93,
+     "start": [
+      12.90660853131093,
+      77.5519645214081
+     ],
+     "end": [
+      12.906033352930072,
+      77.55346655845644
+     ],
+     "from_landmark": "W0339",
+     "to_landmark": "12th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 160.99,
+     "start": [
+      12.90554183581074,
+      77.55098283290864
+     ],
+     "end": [
+      12.904548340811019,
+      77.55187869071962
+     ],
+     "from_landmark": "W0364",
+     "to_landmark": "W0147",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 127.36,
+     "start": [
+      12.908391575882844,
+      77.55467355251314
+     ],
+     "end": [
+      12.90792620770478,
+      77.5557464361191
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 147.19,
+     "start": [
+      12.908689620215966,
+      77.55501419305803
+     ],
+     "end": [
+      12.908185036180397,
+      77.5556269466877
+     ],
+     "from_landmark": "W0277",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0339",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0339",
+     "series": "S4218"
+    },
+    "section3_street_id": "W0339",
+    "note": ""
+   }
+  }
+ ]
+}

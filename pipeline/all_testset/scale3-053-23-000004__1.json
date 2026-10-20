@@ -1,0 +1,486 @@
+{
+ "file": "053-23-000004__1",
+ "job_from_filename": "053-23-000004__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0361",
+    "W0363",
+    "W0371",
+    "W0880",
+    "W0874",
+    "W0872",
+    "W0890",
+    "W0878",
+    "W0884",
+    "W0876",
+    "W0886",
+    "W0633",
+    "W0403",
+    "W0391",
+    "W0389",
+    "W0373",
+    "W0371",
+    "W0363",
+    "W0361",
+    "W0373",
+    "W0389",
+    "W0391",
+    "W0332",
+    "W0403",
+    "W0383",
+    "W0381",
+    "W0367",
+    "W0273",
+    "W0401",
+    "W0395",
+    "W0413",
+    "W0385",
+    "W0371",
+    "W0363",
+    "W0361",
+    "W0373",
+    "W0389",
+    "W0391",
+    "W0231",
+    "W0358",
+    "W0540",
+    "W0562",
+    "W0564",
+    "W0570",
+    "W0572",
+    "W0576",
+    "W0578",
+    "W0272",
+    "W0340",
+    "W0278",
+    "W0274",
+    "W0332",
+    "W0330",
+    "W0273",
+    "W0413",
+    "W0288",
+    "W0286",
+    "W0284",
+    "W0348",
+    "W0350",
+    "W0352",
+    "W0279"
+   ],
+   "street_id": "W0633",
+   "segment_no": "53/S-W0633/S12246",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Bethal nagar First Main,Gods gift layout Main road,Cross Road one,Cross road two,cross Road Three,Cross Road Four,Cross Road Five Cross Road Six,Second Mian Priyanka Nagar,First Main Priyanka nagar,Mallappa Layout Main Road",
+   "total_length_m": 2479.56,
+   "job_no": "053-23-000004",
+   "work_name": "Flood Preventive and Emergency Works in Ward No-53 Basavanapura",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/06(9)/119/2022-23",
+   "work_order_date": "2022-11-23",
+   "extension_days": 0,
+   "dlp_from": "2022-11-23",
+   "dlp_to": "2023-01-23",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSCCIVIL36632015",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 43.07,
+     "start": [
+      13.013751573013925,
+      77.71738439798357
+     ],
+     "end": [
+      13.013367414781777,
+      77.71733343601228
+     ],
+     "from_landmark": "W0403",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 58.86,
+     "start": [
+      13.01373589309735,
+      77.71773844957353
+     ],
+     "end": [
+      13.013210615332259,
+      77.71767139434816
+     ],
+     "from_landmark": "W0403",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 60.98,
+     "start": [
+      13.013709759901879,
+      77.71808981895448
+     ],
+     "end": [
+      13.01316357547807,
+      77.7180388569832
+     ],
+     "from_landmark": "W0403",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 1,
+     "length_m": 528.53,
+     "start": [
+      13.004481956259351,
+      77.71633297204973
+     ],
+     "end": [
+      13.008937792165195,
+      77.71759629249574
+     ],
+     "from_landmark": "Kodigehalli Main Road",
+     "to_landmark": "W0874",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 230.92,
+     "start": [
+      13.013829972580014,
+      77.71696597337724
+     ],
+     "end": [
+      13.013660106822172,
+      77.71909028291704
+     ],
+     "from_landmark": "W0359",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and missing slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 65.06,
+     "start": [
+      13.013681013383271,
+      77.71842241287233
+     ],
+     "end": [
+      13.013098242332456,
+      77.71836876869203
+     ],
+     "from_landmark": "W0403",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 7,
+     "length_m": 78.59,
+     "start": [
+      13.013652266861316,
+      77.71873086690904
+     ],
+     "end": [
+      13.012949282696033,
+      77.71865576505662
+     ],
+     "from_landmark": "W0403",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and missing slabs"
+    },
+    {
+     "n": 8,
+     "length_m": 84.32,
+     "start": [
+      13.013633973618328,
+      77.7190124988556
+     ],
+     "end": [
+      13.012878722837028,
+      77.71894276142122
+     ],
+     "from_landmark": "W0403",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing slabs"
+    },
+    {
+     "n": 9,
+     "length_m": 312.4,
+     "start": [
+      13.01441535522298,
+      77.71688282489778
+     ],
+     "end": [
+      13.014760312204555,
+      77.71973669528963
+     ],
+     "from_landmark": "W0359",
+     "to_landmark": "W0273",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing slabs"
+    },
+    {
+     "n": 10,
+     "length_m": 714.6,
+     "start": [
+      13.016571328481868,
+      77.7197849750519
+     ],
+     "end": [
+      13.010283674072515,
+      77.71939873695375
+     ],
+     "from_landmark": "I0258",
+     "to_landmark": "W0058",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 11,
+     "length_m": 302.23,
+     "start": [
+      13.016485089911557,
+      77.7202194929123
+     ],
+     "end": [
+      13.01453034093684,
+      77.72122263908388
+     ],
+     "from_landmark": "W0277",
+     "to_landmark": "W0354",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0633",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0633",
+     "series": "S12246"
+    },
+    "section3_street_id": "W0633",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0430",
+    "W0428",
+    "W0495",
+    "W0499",
+    "W0454",
+    "W0430",
+    "W0428",
+    "W0507",
+    "W0505",
+    "W0920",
+    "W1037",
+    "W0930",
+    "W0902",
+    "W1053",
+    "W1035",
+    "W0916",
+    "W0940",
+    "W1037",
+    "W0902",
+    "W0934",
+    "W0928",
+    "W0914",
+    "W0906",
+    "W0938",
+    "W0942",
+    "W0948",
+    "W1035",
+    "W1037",
+    "W0960",
+    "W0950",
+    "W1059",
+    "W0952",
+    "W0954",
+    "W0956",
+    "W0948",
+    "W1023",
+    "W1045",
+    "W0960",
+    "W1027",
+    "W1025",
+    "W1059",
+    "W1041",
+    "W10767",
+    "W1045",
+    "W0962",
+    "W1027",
+    "W1025",
+    "W1041",
+    "W10767"
+   ],
+   "street_id": "W0499",
+   "segment_no": "53/S-W0499/S12243",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "15th Crs",
+   "significant_landmark": "fifteenth cross gayatri layout,Sixteenth cross gayatri layout,Masjid area cross roadfive,masjid area crossroad four,cross road one,Annayappa Layout Main road,third cross annayappa layout",
+   "total_length_m": 1585.99,
+   "job_no": "053-23-000004",
+   "work_name": "Flood Preventive and Emergency Works in Ward No-53 Basavanapura",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/06(9)/119/2022-23",
+   "work_order_date": "2022-11-23",
+   "extension_days": 0,
+   "dlp_from": "2022-11-24",
+   "dlp_to": "2023-01-23",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 222.68,
+     "start": [
+      13.010375141509874,
+      77.705757021904
+     ],
+     "end": [
+      13.012356056589416,
+      77.70597696304323
+     ],
+     "from_landmark": "10392",
+     "to_landmark": "W0495",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 210.94,
+     "start": [
+      13.010333327828421,
+      77.70608156919481
+     ],
+     "end": [
+      13.012216243181395,
+      77.70631626248361
+     ],
+     "from_landmark": "I0392",
+     "to_landmark": "W0495",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 179.66,
+     "start": [
+      13.00261074265562,
+      77.70062059164049
+     ],
+     "end": [
+      13.004011540759599,
+      77.70052134990694
+     ],
+     "from_landmark": "W1037",
+     "to_landmark": "W0902",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 234.13,
+     "start": [
+      13.001931248189491,
+      77.70047307014465
+     ],
+     "end": [
+      13.004008927337663,
+      77.70050525665285
+     ],
+     "from_landmark": "W0948",
+     "to_landmark": "W0902",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 137.17,
+     "start": [
+      13.000964272087332,
+      77.70077347755434
+     ],
+     "end": [
+      13.001909033915918,
+      77.70048379898071
+     ],
+     "from_landmark": "W0948",
+     "to_landmark": "W0960",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 7,
+     "length_m": 204.7,
+     "start": [
+      13.001189029030984,
+      77.69937068223955
+     ],
+     "end": [
+      13.000893708818836,
+      77.7012348175049
+     ],
+     "from_landmark": "I0767",
+     "to_landmark": "W1061",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 8,
+     "length_m": 128.76,
+     "start": [
+      13.000542198904688,
+      77.69925668835641
+     ],
+     "end": [
+      13.000444194193008,
+      77.70044088363647
+     ],
+     "from_landmark": "I0767",
+     "to_landmark": "W1045",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0499",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0499",
+     "series": "S12243"
+    },
+    "section3_street_id": "W0499",
+    "note": ""
+   }
+  }
+ ]
+}

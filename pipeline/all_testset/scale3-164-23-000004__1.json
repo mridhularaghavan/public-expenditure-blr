@@ -1,0 +1,196 @@
+{
+ "file": "164-23-000004__1",
+ "job_from_filename": "164-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0276",
+    "W0292",
+    "W0325",
+    "W0202",
+    "W0249",
+    "W0313",
+    "W0251",
+    "I0212",
+    "W0138",
+    "W0159",
+    "W0161",
+    "W0163",
+    "W0165",
+    "W0138",
+    "W0161",
+    "W0163",
+    "W0255",
+    "W0276",
+    "W0301",
+    "W0303",
+    "W0319"
+   ],
+   "street_id": "W0251",
+   "segment_no": "158/S-W0251/S12196",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Old Avalahalli",
+   "total_length_m": 739.02,
+   "job_no": "164-23-000004",
+   "work_name": "Improvements to roads and drains Old Avalahalli area and surrounding in ward no.164 Avalahalli",
+   "sanctioned_amount": 3700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/138/22-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-01",
+   "dlp_to": "2024-06-01",
+   "contractor_name": "MahadevaCM",
+   "contractor_reg_no": "CBSCICIVIL181472022",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 109.49,
+     "start": [
+      12.94468239438804,
+      77.54752814769746
+     ],
+     "end": [
+      12.943709967569955,
+      77.54741549491884
+     ],
+     "from_landmark": "Old Avalahalli",
+     "to_landmark": "19th A main",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 20,
+     "length_m": 89.75,
+     "start": [
+      12.94492288645688,
+      77.54637479782106
+     ],
+     "end": [
+      12.94443144589491,
+      77.54672080278398
+     ],
+     "from_landmark": "Near 2nd cross",
+     "to_landmark": "Ganapathi Temple",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 17,
+     "length_m": 63.41,
+     "start": [
+      12.945660045483177,
+      77.54712849855424
+     ],
+     "end": [
+      12.945563326160713,
+      77.54770517349245
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "8th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 18,
+     "length_m": 128.09,
+     "start": [
+      12.947142199054486,
+      77.53527313470842
+     ],
+     "end": [
+      12.946867726835888,
+      77.53642112016679
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "5th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 19,
+     "length_m": 63.28,
+     "start": [
+      12.947097760715787,
+      77.5355386734009
+     ],
+     "end": [
+      12.946938305435257,
+      77.536099255085
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "9th cross",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 11,
+     "length_m": 25.9,
+     "start": [
+      12.94550058928283,
+      77.5477695465088
+     ],
+     "end": [
+      12.945270553928859,
+      77.5477319955826
+     ],
+     "from_landmark": "19th main",
+     "to_landmark": "Old Avalahalli",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 223.54,
+     "start": [
+      12.944447130183129,
+      77.54162192344667
+     ],
+     "end": [
+      12.944342568243016,
+      77.5436818599701
+     ],
+     "from_landmark": "21st main",
+     "to_landmark": "Old Avalahalli Area",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": null,
+     "length_m": 35.56,
+     "start": [
+      12.943845898428503,
+      77.54712581634523
+     ],
+     "end": [
+      12.94416219879322,
+      77.5471740961075
+     ],
+     "from_landmark": "Old Avalahalli",
+     "to_landmark": "Near 19th main road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0251",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0251",
+     "series": "S12196"
+    },
+    "section3_street_id": "W0251",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "file": "090-23-000004__1",
+ "job_from_filename": "090-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0142",
+    "W0153",
+    "W0128",
+    "W0137",
+    "W0128",
+    "W0149",
+    "W0145",
+    "W0151",
+    "I0131",
+    "W0127",
+    "W0128",
+    "W0118",
+    "W0108",
+    "W0140",
+    "W0130",
+    "W0112",
+    "W0106",
+    "W0126",
+    "W0120",
+    "W0116",
+    "W0114"
+   ],
+   "street_id": "W0127",
+   "segment_no": "90/S-W0127/S12738",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": "S N T St",
+   "significant_landmark": "Guptha Layout and Surrounding Area",
+   "total_length_m": 994.64,
+   "job_no": "090-23-000004",
+   "work_name": "Upkeeping of Road Side Drains and Culverts for Monsoon Preparedness at Gupta Layout and Surroundings in Halasuru Ward No.90",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SJN/WO/000077/2022-23",
+   "work_order_date": "2022-12-05",
+   "extension_days": 0,
+   "dlp_from": "2022-12-15",
+   "dlp_to": "2024-12-14",
+   "contractor_name": "GaneshMS",
+   "contractor_reg_no": "pwd697civil1920",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 337.61,
+     "start": [
+      12.97873389047816,
+      77.62538865208626
+     ],
+     "end": [
+      12.978742384963825,
+      77.62538999319078
+     ],
+     "from_landmark": "4th Cross Road From Nala Road",
+     "to_landmark": "4th Cross Road Deadend Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 Side of Drain Improvement Works and Culvert Work"
+    },
+    {
+     "n": 4,
+     "length_m": 198.75,
+     "start": [
+      12.979768255328052,
+      77.62373372912407
+     ],
+     "end": [
+      12.979444159160908,
+      77.6255375146866
+     ],
+     "from_landmark": "6th Cross Road From 4th Cross Road",
+     "to_landmark": "6th Cross Road to SNT Street",
+     "work_type": "Others",
+     "other_work": "1 Side of Drain Improvement Works and Culvert Work"
+    },
+    {
+     "n": 1,
+     "length_m": 458.28,
+     "start": [
+      12.978590791022311,
+      77.6235144585371
+     ],
+     "end": [
+      12.978594711556449,
+      77.62353658676149
+     ],
+     "from_landmark": "SNT Street from Nala Road",
+     "to_landmark": "SNT Street to Annaiah Reddy Road Cross",
+     "work_type": "Others",
+     "other_work": "2 Side of Drain Improvement Works and Culvert Works"
+    }
+   ],
+   "road": {
+    "road_key": "W0127",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0127",
+     "series": "S12738"
+    },
+    "section3_street_id": "W0127",
+    "note": ""
+   }
+  }
+ ]
+}

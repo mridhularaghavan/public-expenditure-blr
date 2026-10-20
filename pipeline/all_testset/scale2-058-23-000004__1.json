@@ -1,0 +1,121 @@
+{
+ "file": "058-23-000004__1",
+ "job_from_filename": "058-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0166",
+    "W0225",
+    "W0168",
+    "W0169",
+    "W0176",
+    "W0174",
+    "W0172",
+    "W0161",
+    "W0182",
+    "W0159"
+   ],
+   "street_id": "W0169",
+   "segment_no": "102/S-W0169/S12094",
+   "ward_no": 102,
+   "ward_name": "Vrisabhavathi Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vrushabhavathinagara and Surroundings",
+   "total_length_m": 558.99,
+   "job_no": "058-23-000004",
+   "work_name": "IMPROVEMENTS TO CONCRETE ROADS AT SHIVA FARM ROADS AND CC PATCHS TO BAD REACHES IN WARD NO.58 VRUSHABHAVATHINAGARA",
+   "sanctioned_amount": 8200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/138/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2025-03-18",
+   "contractor_name": "RAVINDRA",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 186.54,
+     "start": [
+      12.987527715028563,
+      77.5230275043753
+     ],
+     "end": [
+      12.986291234737159,
+      77.52239048421579
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "Improvements to concrete road"
+    },
+    {
+     "n": 9,
+     "length_m": 27.3,
+     "start": [
+      12.989826023852665,
+      77.52654924922005
+     ],
+     "end": [
+      12.989587235374152,
+      77.52649057631061
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "Improvements to concrete roads"
+    },
+    {
+     "n": 10,
+     "length_m": 177.17,
+     "start": [
+      12.990417512133094,
+      77.52561048248047
+     ],
+     "end": [
+      12.989984095551515,
+      77.52718291645317
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "Improvements to Concrete road"
+    },
+    {
+     "n": 11,
+     "length_m": 167.98,
+     "start": [
+      12.990025510712432,
+      77.52576470155262
+     ],
+     "end": [
+      12.988880633276825,
+      77.52514109234382
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "Improvements to Concrete roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0169",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "102",
+     "kind": "S",
+     "street_id": "W0169",
+     "series": "S12094"
+    },
+    "section3_street_id": "W0169",
+    "note": ""
+   }
+  }
+ ]
+}

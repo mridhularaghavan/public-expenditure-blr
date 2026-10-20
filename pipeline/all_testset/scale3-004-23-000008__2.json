@@ -1,0 +1,88 @@
+{
+ "file": "004-23-000008__2",
+ "job_from_filename": "004-23-000008__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1349",
+    "W1351",
+    "W1361",
+    "W1353",
+    "W1359",
+    "W1357",
+    "W1355",
+    "W0818",
+    "W0820"
+   ],
+   "street_id": "W0818",
+   "segment_no": "3/S-W0818/S12389",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": "9th Main Rd",
+   "significant_landmark": "th Cross Adithya nagara and Adithya nagara th Main",
+   "total_length_m": 249.38,
+   "job_no": "004-23-000008",
+   "work_name": "Repairs and maintenance of footpaths in Atturu ward No:04 of Yelahanka Satellite Town Sub Division",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-61/2022-23",
+   "work_order_date": "2023-01-03",
+   "extension_days": 0,
+   "dlp_from": "2023-12-05",
+   "dlp_to": "2024-12-04",
+   "contractor_name": "GmahendrashreeManojavaEnterprises",
+   "contractor_reg_no": "CBSC1CIVIL161522020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 28.96,
+     "start": [
+      13.086141686470715,
+      77.55130335688592
+     ],
+     "end": [
+      13.085889574872642,
+      77.55123630166054
+     ],
+     "from_landmark": "5th Cross Adithya nagara",
+     "to_landmark": "5th Cross Adithya nagara",
+     "work_type": "Others",
+     "other_work": "New Kerb Stones"
+    },
+    {
+     "n": 4,
+     "length_m": 220.42,
+     "start": [
+      13.084977790878265,
+      77.5530642271042
+     ],
+     "end": [
+      13.08583471117465,
+      77.55125373601915
+     ],
+     "from_landmark": "Adithya nagara 9th Main",
+     "to_landmark": "Adithya nagara 9th Main",
+     "work_type": "Others",
+     "other_work": "Missing bits of Old Kerb stone and reset"
+    }
+   ],
+   "road": {
+    "road_key": "W0818",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0818",
+     "series": "S12389"
+    },
+    "section3_street_id": "W0818",
+    "note": ""
+   }
+  }
+ ]
+}

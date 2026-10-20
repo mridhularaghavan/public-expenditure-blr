@@ -1,0 +1,99 @@
+{
+ "file": "005-23-000001__4",
+ "job_from_filename": "005-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0858",
+    "W0880",
+    "W1201"
+   ],
+   "street_id": "W1201",
+   "segment_no": "5/S-W1201/S3136",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Green Garden Layout",
+   "total_length_m": 977.17,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No. 05 (Package 01 (Package Consists of 6 works)",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-13",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "KRSanthoshKumar",
+   "contractor_reg_no": "BBMP/PWD: 13091",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 182.16,
+     "start": [
+      13.086265908662732,
+      77.62394822671958
+     ],
+     "end": [
+      13.08589425440024,
+      77.62555726408692
+     ],
+     "from_landmark": "NR Green wood Appt Main Road",
+     "to_landmark": "Green Garden Phase 2",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 2,
+     "length_m": 179.15,
+     "start": [
+      13.083985391395593,
+      77.62368988530119
+     ],
+     "end": [
+      13.083914400686846,
+      77.62534183024546
+     ],
+     "from_landmark": "NR Green Wood Appt Main Road",
+     "to_landmark": "Green Garden Layout Phase 1",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 615.86,
+     "start": [
+      13.085871809517954,
+      77.61840391116495
+     ],
+     "end": [
+      13.086160235540234,
+      77.61285495731046
+     ],
+     "from_landmark": "Agrahara Main Road",
+     "to_landmark": "Jakkur Lake",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1201",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W1201",
+     "series": "S3136"
+    },
+    "section3_street_id": "W1201",
+    "note": ""
+   },
+   "job_no_as_read": "005-23-"
+  }
+ ]
+}

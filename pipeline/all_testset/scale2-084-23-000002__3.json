@@ -1,0 +1,183 @@
+{
+ "file": "084-23-000002__3",
+ "job_from_filename": "084-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W2127",
+    "W2123",
+    "W1894",
+    "W2119",
+    "W2131",
+    "W2052",
+    "W2119",
+    "W2123",
+    "W2127"
+   ],
+   "street_id": "W2058",
+   "segment_no": "25/S-W2058/S12424",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": "18th Crs",
+   "significant_landmark": "HOYSALANAGARA",
+   "total_length_m": 487.35,
+   "job_no": "084-23-000002",
+   "work_name": "Improvements to Drains at Vigneshwara Layout and Extension in Ramamurthy Nagara Ward No-84",
+   "sanctioned_amount": 4750000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE / KPD/TND / NPW /09/31/182/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 3,
+   "dlp_from": "2023-08-23",
+   "dlp_to": "2025-08-25",
+   "contractor_name": "HANUMANTHAIAH",
+   "contractor_reg_no": "12277",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 32.16,
+     "start": [
+      13.02143814919476,
+      77.66807188130394
+     ],
+     "end": [
+      13.021154114042924,
+      77.66801608306388
+     ],
+     "from_landmark": "VIGNESHWARA LAYOUT 5TH A CROSS ADHI PARASHAKTHI TEMPLE ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE AND CULVERT"
+    },
+    {
+     "n": 8,
+     "length_m": 36.34,
+     "start": [
+      13.021521688845844,
+      77.66777357632306
+     ],
+     "end": [
+      13.021206326388002,
+      77.66768558670248
+     ],
+     "from_landmark": "VIGNESHWARA LAYOUT 4TH A CROSS ADHI PARASHAKTHI TEMPLE ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN AND CULVERT"
+    },
+    {
+     "n": 9,
+     "length_m": 37.46,
+     "start": [
+      13.021580166648565,
+      77.66748600109288
+     ],
+     "end": [
+      13.021258538722076,
+      77.66738298929738
+     ],
+     "from_landmark": "VIGNESHWARA LAYOUT 3RD A CROSS ADHI PARASHAKTHI TEMPLE ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN AND CULVERT"
+    },
+    {
+     "n": 10,
+     "length_m": 17.15,
+     "start": [
+      13.021427706736398,
+      77.66840237766534
+     ],
+     "end": [
+      13.02128777781558,
+      77.66833584934712
+     ],
+     "from_landmark": null,
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 11,
+     "length_m": 13.43,
+     "start": [
+      13.020535665297405,
+      77.66826815610492
+     ],
+     "end": [
+      13.020487629746567,
+      77.66838189830598
+     ],
+     "from_landmark": "18TH CROSS VIGNESHWARA LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 67.71,
+     "start": [
+      13.022218624509108,
+      77.66764697284829
+     ],
+     "end": [
+      13.021625494013108,
+      77.66750533136343
+     ],
+     "from_landmark": "VIGNESHWARA LAYOUT 3RD CROSS ADHI PARASHAKTHI TEMPLE ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 74.92,
+     "start": [
+      13.02157954729148,
+      77.66779290610245
+     ],
+     "end": [
+      13.022231155387217,
+      77.66796888501621
+     ],
+     "from_landmark": "VIGNESHWARA LAYOUT 4TH CROSS ADHI PARASHAKTHI TEMPLE ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 4,
+     "length_m": 69.18,
+     "start": [
+      13.0221810317913,
+      77.6682779205664
+     ],
+     "end": [
+      13.02157954729148,
+      77.66681148182704
+     ],
+     "from_landmark": "VIGNESHWARA LAYOUT 5TH CROSS ADHI PARASHAKTHI TEMPLE ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE AND CULVERT 1"
+    }
+   ],
+   "road": {
+    "road_key": "W2058",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W2058",
+     "series": "S12424"
+    },
+    "section3_street_id": "W2058",
+    "note": ""
+   }
+  }
+ ]
+}

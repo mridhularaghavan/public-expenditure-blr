@@ -1,0 +1,82 @@
+{
+ "file": "035-23-000003__1",
+ "job_from_filename": "035-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0940",
+    "W1305",
+    "W0942",
+    "W1305"
+   ],
+   "street_id": "W0940",
+   "segment_no": "198/S-W0940/S4195",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Hemmigepura Temple Opp. roads",
+   "total_length_m": 86.31,
+   "job_no": "035-23-000003",
+   "work_name": "Maintenance of Roads and Footpath in Ward No-35, Hemmigepura",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/81/2022-23",
+   "work_order_date": "2023-01-06",
+   "extension_days": 0,
+   "dlp_from": "2023-03-23",
+   "dlp_to": "2024-03-22",
+   "contractor_name": "TRmadhusudhan",
+   "contractor_reg_no": "8908",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 49.57,
+     "start": [
+      12.884742973296879,
+      77.48585611582315
+     ],
+     "end": [
+      12.88480828526431,
+      77.48630851507016
+     ],
+     "from_landmark": "W1305",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 36.74,
+     "start": [
+      12.884231734833904,
+      77.48597234488727
+     ],
+     "end": [
+      12.884295305275527,
+      77.48630493884606
+     ],
+     "from_landmark": "W1305",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0940",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0940",
+     "series": "S4195"
+    },
+    "section3_street_id": "W0940",
+    "note": ""
+   }
+  }
+ ]
+}

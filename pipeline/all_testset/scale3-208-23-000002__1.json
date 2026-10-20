@@ -1,0 +1,135 @@
+{
+ "file": "208-23-000002__1",
+ "job_from_filename": "208-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0127",
+    "I0176",
+    "W0182",
+    "I0149",
+    "W0189",
+    "W0187",
+    "W0178",
+    "W"
+   ],
+   "street_id": "W0127,I0176,W0182,I0149,W0189,W0187,",
+   "segment_no": "183/C-W0127//S031534",
+   "ward_no": 183,
+   "ward_name": "Chikkalasandra",
+   "zone": "SOUTH",
+   "street_name": "NA,",
+   "significant_landmark": "Naidu Layout",
+   "total_length_m": 393.46,
+   "job_no": "208-23-000002",
+   "work_name": "Intimation to start the work of Improvements to roads and drains naidu layout and surrounding areas in ward No-208 Deen Dayalu ward(Old ward No-161 and 183)",
+   "sanctioned_amount": 4700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN//WO/78 /2022-23",
+   "work_order_date": "2023-03-06",
+   "extension_days": null,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-02",
+   "contractor_name": "Chelavaraju.D",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 61.39,
+     "start": [
+      12.918096,
+      77.543157
+     ],
+     "end": [
+      12.918088,
+      77.542736
+     ],
+     "from_landmark": "W0178",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 140.76,
+     "start": [
+      12.917782,
+      77.544388
+     ],
+     "end": [
+      12.918072,
+      77.543286
+     ],
+     "from_landmark": "W0189",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 37.94,
+     "start": [
+      12.918289,
+      77.544514
+     ],
+     "end": [
+      12.918632,
+      77.544533
+     ],
+     "from_landmark": "W0176",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 73.38,
+     "start": [
+      12.918213,
+      77.544506
+     ],
+     "end": [
+      12.91756,
+      77.544402
+     ],
+     "from_landmark": "W0176",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 79.99,
+     "start": [
+      12.918212,
+      77.544784
+     ],
+     "end": [
+      12.917493,
+      77.544708
+     ],
+     "from_landmark": "W0176",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0127",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "C",
+     "street_id": "W0127",
+     "series": "/S031534"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

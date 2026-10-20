@@ -1,0 +1,98 @@
+{
+ "file": "014-23-000008__1",
+ "job_from_filename": "014-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0247",
+    "W0164",
+    "W0225"
+   ],
+   "street_id": "W0247",
+   "segment_no": "10/S-W0247/S12138",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": "1st Main",
+   "significant_landmark": "Raghavendra Matta",
+   "total_length_m": 102.67,
+   "job_no": "014-23-",
+   "work_name": "Improvements to Roads and Drains at Venkatagiriyappa Layout, Seethappa Layout Roads and Surrounding areas in Ward No. 14 (Vidyaranyapura).",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/138/2022-23",
+   "work_order_date": "2023-03-03",
+   "extension_days": 5,
+   "dlp_from": "2023-10-12",
+   "dlp_to": "2026-10-11",
+   "contractor_name": "DARavindra",
+   "contractor_reg_no": "CBSC2CIVIL56072019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 30.28,
+     "start": [
+      13.062359766379412,
+      77.55734503269197
+     ],
+     "end": [
+      13.06218732112778,
+      77.5572243332863
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "1st Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 27.31,
+     "start": [
+      13.062179482704392,
+      77.5569561123848
+     ],
+     "end": [
+      13.062176869896545,
+      77.55720824003221
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 45.08,
+     "start": [
+      13.062602757211419,
+      77.55584299564363
+     ],
+     "end": [
+      13.062197772358584,
+      77.55582422018053
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0247",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0247",
+     "series": "S12138"
+    },
+    "section3_street_id": "W0247",
+    "note": ""
+   }
+  }
+ ]
+}

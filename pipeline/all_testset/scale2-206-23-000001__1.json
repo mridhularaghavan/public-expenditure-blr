@@ -1,0 +1,164 @@
+{
+ "file": "206-23-000001__1",
+ "job_from_filename": "206-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0392",
+    "W0423",
+    "W0115",
+    "W0113",
+    "W0112",
+    "W0115",
+    "W0117",
+    "W0197",
+    "W0197",
+    "W0197"
+   ],
+   "street_id": "W0197",
+   "segment_no": null,
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "PADMANABHANAGAR",
+   "total_length_m": 235.73,
+   "job_no": "206-23-000001",
+   "work_name": "IMPROVEMENTS ROADS AND DRAIN NEAR MAHESHWARAMMA TEMPLE AND SURROUNDING AREA IN WARD NO 206, PADMANABHANAGAR(OLD WARD NO.182",
+   "sanctioned_amount": 3500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/86/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2024-06-28",
+   "dlp_to": "2025-06-27",
+   "contractor_name": "RANGASWAMYCS",
+   "contractor_reg_no": "CBSC2CIVIL85842022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.88,
+     "start": [
+      12.90396307261992,
+      77.55610854832811
+     ],
+     "end": [
+      12.903720282470724,
+      77.55659133722114
+     ],
+     "from_landmark": "50FT RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 6,
+     "length_m": 35.77,
+     "start": [
+      12.916970119689733,
+      77.55818079163558
+     ],
+     "end": [
+      12.916655661368576,
+      77.5581112050077
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "1ST CRS RD",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 7,
+     "length_m": 29.15,
+     "start": [
+      12.91620804014625,
+      77.5580161088397
+     ],
+     "end": [
+      12.916470117057983,
+      77.55802281261631
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "4TH CRS RD",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 3,
+     "length_m": 55.93,
+     "start": [
+      12.91707625393597,
+      77.55798016732909
+     ],
+     "end": [
+      12.916900422063936,
+      77.55846355309083
+     ],
+     "from_landmark": "1ST MAIN RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 10,
+     "length_m": 21.67,
+     "start": [
+      12.916209854166032,
+      77.55832393843403
+     ],
+     "end": [
+      12.916404488495493,
+      77.55833389482024
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "4TH CRS RD",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 12,
+     "length_m": 11.32,
+     "start": [
+      12.916560411748193,
+      77.55834020258129
+     ],
+     "end": [
+      12.91645885536386,
+      77.55833349599689
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "4TH CRS RD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE"
+    },
+    {
+     "n": 15,
+     "length_m": 23.01,
+     "start": [
+      12.91619656000873,
+      77.55835028831292
+     ],
+     "end": [
+      12.916403369047124,
+      77.55835577322475
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "4TH CRS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0197",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0197",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

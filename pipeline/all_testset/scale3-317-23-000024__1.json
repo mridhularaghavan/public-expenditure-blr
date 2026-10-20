@@ -1,0 +1,328 @@
+{
+ "file": "317-23-000024__1",
+ "job_from_filename": "317-23-000024__1",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0177",
+    "W0147",
+    "W0165",
+    "W0175",
+    "W0173",
+    "W0167",
+    "I0150",
+    "W0097",
+    "W0105",
+    "W0101",
+    "W0107",
+    "W0075",
+    "W0069",
+    "W0067",
+    "W0061",
+    "W0081",
+    "W0071",
+    "W0065",
+    "W0130",
+    "W0148",
+    "W0140",
+    "W0193",
+    "W0144",
+    "W0116",
+    "W0183",
+    "W0187",
+    "W0189",
+    "W0113",
+    "W0149",
+    "W0157",
+    "W0165",
+    "W0104",
+    "W0201",
+    "W0150",
+    "W0144",
+    "W0147",
+    "W0191",
+    "W0149"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-2/12997",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Magadi road",
+   "total_length_m": 1935.56,
+   "job_no": "317-23-00000",
+   "work_name": "Improvements and asphalting of roads in Govindrajnagara Constituency RI West zone-WZ 2022-23-Package No 04",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RI-West/WO/16/2022-23",
+   "work_order_date": "2022-09-29",
+   "extension_days": 0,
+   "dlp_from": "2023-02-20",
+   "dlp_to": "2026-02-19",
+   "contractor_name": "PSGConstructions",
+   "contractor_reg_no": "12935",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 497.45,
+     "start": [
+      12.980795428291682,
+      77.54920721054079
+     ],
+     "end": [
+      12.980607244249528,
+      77.55379378795625
+     ],
+     "from_landmark": "Chord road service road",
+     "to_landmark": "4th main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 690.79,
+     "start": [
+      12.980027009222667,
+      77.55500078201295
+     ],
+     "end": [
+      12.975134162704355,
+      77.55232930183412
+     ],
+     "from_landmark": "10th C main road",
+     "to_landmark": "Magadi main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 747.32,
+     "start": [
+      12.974964270470583,
+      77.54849106073381
+     ],
+     "end": [
+      12.975573268247812,
+      77.55432218313217
+     ],
+     "from_landmark": "Toll gate Jn",
+     "to_landmark": "Magadi road metro station",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "I0166",
+    "W0198",
+    "W0245",
+    "W0200",
+    "W0190",
+    "W0155",
+    "W0237",
+    "W0240",
+    "W0178",
+    "W0150",
+    "W0153",
+    "W0216",
+    "W0157",
+    "W0160",
+    "W0156",
+    "W0176",
+    "W0146",
+    "W0136",
+    "W0134",
+    "W0210",
+    "W0152",
+    "W0166",
+    "W0174",
+    "W0264",
+    "W0284",
+    "W0148"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-2/12996",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "West zone",
+   "total_length_m": 1296.51,
+   "job_no": "317-23-000024",
+   "work_name": "Improvements and asphalting of roads in Govindrajnagara Constituency RI West zone-WZ 2022-23-Package No 04",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RI-West/WO/16/2022-23",
+   "work_order_date": "2022-09-29",
+   "extension_days": 0,
+   "dlp_from": "2023-02-20",
+   "dlp_to": "2025-02-19",
+   "contractor_name": "PSGConstructions",
+   "contractor_reg_no": "12935",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 360.53,
+     "start": [
+      12.97428731410948,
+      77.54482448101045
+     ],
+     "end": [
+      12.977418548543193,
+      77.5456827878952
+     ],
+     "from_landmark": "Chord road service road",
+     "to_landmark": "Magadi main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 935.98,
+     "start": [
+      12.951954562835663,
+      77.52108693122864
+     ],
+     "end": [
+      12.959035704757863,
+      77.52366185188295
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "Chandralayout main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "I0163",
+    "W0055",
+    "W0145",
+    "W0053",
+    "W0033",
+    "W0007",
+    "W0027",
+    "W0015",
+    "W0061",
+    "W0057",
+    "W0073",
+    "W0075",
+    "W0077",
+    "W0055",
+    "W0063",
+    "W0071",
+    "W0011",
+    "W0091",
+    "W0071",
+    "W0093",
+    "W0005",
+    "W0063",
+    "W0089",
+    "W0029",
+    "W0163",
+    "W0131",
+    "W0145",
+    "W0155",
+    "W0159",
+    "W0161",
+    "W0171",
+    "W0129",
+    "W0169",
+    "W0062",
+    "W0083",
+    "W0107",
+    "W0031",
+    "W0039",
+    "W0043",
+    "W0091",
+    "W0111",
+    "W0105",
+    "M0021"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-2/12998",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "West zone",
+   "total_length_m": 3363.93,
+   "job_no": "317-23-000024",
+   "work_name": "Improvements and asphalting of roads in Govindrajnagara Constituency RI West zone-WZ 2022-23-Package No 04",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RI-West/WO/16/2022-23",
+   "work_order_date": "2022-09-29",
+   "extension_days": 0,
+   "dlp_from": "2023-02-20",
+   "dlp_to": "2024-02-19",
+   "contractor_name": "PSGConstructions",
+   "contractor_reg_no": "12935",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 2614.68,
+     "start": [
+      12.988022110430013,
+      77.53757715225221
+     ],
+     "end": [
+      12.987899271657874,
+      77.53752619028093
+     ],
+     "from_landmark": "Maruthi Suzuki Showroom",
+     "to_landmark": "Siddiah Puranik road",
+     "work_type": "Footpath Layering",
+     "other_work": "CC Drain And Footpath"
+    },
+    {
+     "n": 2,
+     "length_m": 749.25,
+     "start": [
+      12.959885219146908,
+      77.51555085182191
+     ],
+     "end": [
+      12.959451313698045,
+      77.51573860645296
+     ],
+     "from_landmark": "Nagarbhavi circle",
+     "to_landmark": "SWD",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

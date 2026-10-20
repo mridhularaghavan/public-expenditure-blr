@@ -1,0 +1,197 @@
+{
+ "file": "035-23-000016__1",
+ "job_from_filename": "035-23-000016",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W2062",
+    "W2056",
+    "W2459",
+    "W2471",
+    "W2469",
+    "W2465",
+    "W2461",
+    "W2463",
+    "W2457",
+    "W2483",
+    "W2481",
+    "W2479",
+    "W2477",
+    "W2475",
+    "W2455",
+    "W2054",
+    "W2062",
+    "W2056",
+    "W2459",
+    "W2471",
+    "W2469",
+    "W2465",
+    "W2461",
+    "W2463",
+    "W2457",
+    "W2483",
+    "W2481",
+    "W2479",
+    "W2056",
+    "W2457",
+    "W2056",
+    "W2471",
+    "W2056",
+    "W2483",
+    "W2056",
+    "W2481",
+    "W2479",
+    "W2056",
+    "W2457"
+   ],
+   "street_id": "W2457",
+   "segment_no": "198/S-W2457/S12275",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Thalaghattapura",
+   "total_length_m": 540.54,
+   "job_no": "035-23-000016",
+   "work_name": "Comprehensive Development of Road, Drains in Thalaghattapura and Surrounding areas of ward No.35 Hemmigepura at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO. No/106/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2024-10-29",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "BBMP/PWD: 12548",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 238.77,
+     "start": [
+      12.87058922766548,
+      77.53544122489268
+     ],
+     "end": [
+      12.870435157750045,
+      77.53763764549007
+     ],
+     "from_landmark": "W2455",
+     "to_landmark": "R1A59",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W2056 Library Road 238Mtrs"
+    },
+    {
+     "n": 2,
+     "length_m": 34.62,
+     "start": [
+      12.870474403928249,
+      77.53739699659087
+     ],
+     "end": [
+      12.870783997128935,
+      77.53742977900372
+     ],
+     "from_landmark": "W2056",
+     "to_landmark": "W2054",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road W2471 shiva Bhavan Road 35Mtrs"
+    },
+    {
+     "n": 4,
+     "length_m": 48.95,
+     "start": [
+      12.870442507181611,
+      77.53737181186051
+     ],
+     "end": [
+      12.870009366666899,
+      77.53729134598271
+     ],
+     "from_landmark": "W2058",
+     "to_landmark": "W2056",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road Shree Dhanvanthari clinic Road"
+    },
+    {
+     "n": 5,
+     "length_m": 53.18,
+     "start": [
+      12.87047448398295,
+      77.5370976318142
+     ],
+     "end": [
+      12.869999773876886,
+      77.53705888894773
+     ],
+     "from_landmark": "W2058",
+     "to_landmark": "W2056",
+     "work_type": "Concrete Road",
+     "other_work": "CC road Banashankari Krupa 53Mtrs"
+    },
+    {
+     "n": 6,
+     "length_m": 52.94,
+     "start": [
+      12.870497739814137,
+      77.53688901659359
+     ],
+     "end": [
+      12.870026808632723,
+      77.5368174913143
+     ],
+     "from_landmark": "W2058",
+     "to_landmark": "W2056",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W2479 Mangalagowri Nilaya Road 53mtrs"
+    },
+    {
+     "n": 7,
+     "length_m": 75.08,
+     "start": [
+      12.869925470128484,
+      77.5373369405202
+     ],
+     "end": [
+      12.869995237808222,
+      77.53664851297
+     ],
+     "from_landmark": "W2477",
+     "to_landmark": "R1A59",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W2058 SLV Condiments"
+    },
+    {
+     "n": 8,
+     "length_m": 37.0,
+     "start": [
+      12.870559937428643,
+      77.53596082426726
+     ],
+     "end": [
+      12.870881025361093,
+      77.53602489864784
+     ],
+     "from_landmark": "W2056",
+     "to_landmark": "W2457",
+     "work_type": "Concrete Road",
+     "other_work": "CC road W2457 36mtrs only"
+    }
+   ],
+   "road": {
+    "road_key": "W2457",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2457",
+     "series": "S12275"
+    },
+    "section3_street_id": "W2457",
+    "note": ""
+   }
+  }
+ ]
+}

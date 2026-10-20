@@ -1,0 +1,195 @@
+{
+ "file": "179-23-000006__1",
+ "job_from_filename": "179-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0181",
+    "W0203",
+    "W0201",
+    "W0191",
+    "W0166",
+    "W0195",
+    "W0197",
+    "W0193",
+    "W0168",
+    "W0164",
+    "W0160",
+    "W0191",
+    "W0164",
+    "W0191",
+    "W0168",
+    "W0181",
+    "W0164",
+    "W0160",
+    "W0191",
+    "W0200",
+    "W0181"
+   ],
+   "street_id": "W0181",
+   "segment_no": "89/S-W0181/S13036",
+   "ward_no": 89,
+   "ward_name": "Jogapalya",
+   "zone": "East",
+   "street_name": "6th D Main Rd",
+   "significant_landmark": "Jogapalya",
+   "total_length_m": 589.23,
+   "job_no": "179-23-000006",
+   "work_name": "Improvements to Roads and Drains and Footpath at 13th cross Indiranagara 2nd stage surrounding area in ward no 179 Jogupalaya",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN/AE/WO/02/2023-24",
+   "work_order_date": "2024-01-18",
+   "extension_days": 0,
+   "dlp_from": "2024-01-18",
+   "dlp_to": "2025-01-17",
+   "contractor_name": "NRDAYANAND",
+   "contractor_reg_no": "CBSC2CIVIL85062022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 124.0,
+     "start": [
+      12.971464464633463,
+      77.63380408287048
+     ],
+     "end": [
+      12.971971534399955,
+      77.63482332229616
+     ],
+     "from_landmark": "6th D Cross road",
+     "to_landmark": "6th D Cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 9,
+     "length_m": 129.63,
+     "start": [
+      12.973616890260008,
+      77.63592034578325
+     ],
+     "end": [
+      12.973874343686917,
+      77.63707771897316
+     ],
+     "from_landmark": "Appereddy palya 6th main road",
+     "to_landmark": "Appereddy palya 6th main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 10,
+     "length_m": 82.35,
+     "start": [
+      12.973803772723324,
+      77.63590961694719
+     ],
+     "end": [
+      12.974177537228634,
+      77.63625830411912
+     ],
+     "from_landmark": "A T street Cross road",
+     "to_landmark": "A T street Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 12,
+     "length_m": 30.74,
+     "start": [
+      12.973751497922544,
+      77.6363790035248
+     ],
+     "end": [
+      12.974018099291566,
+      77.63630390167238
+     ],
+     "from_landmark": "6th main road",
+     "to_landmark": "Anjanaya temple street",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 8,
+     "length_m": 115.56,
+     "start": [
+      12.971955851845355,
+      77.63482868671419
+     ],
+     "end": [
+      12.971477533454864,
+      77.63388186693193
+     ],
+     "from_landmark": "6th D cross",
+     "to_landmark": "6th D Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain work"
+    },
+    {
+     "n": 11,
+     "length_m": 82.39,
+     "start": [
+      12.973803772723324,
+      77.63591766357422
+     ],
+     "end": [
+      12.974180150964452,
+      77.6362529397011
+     ],
+     "from_landmark": "A T street cross road",
+     "to_landmark": "A T street cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 12.63,
+     "start": [
+      12.97198198943582,
+      77.63489305973054
+     ],
+     "end": [
+      12.97193755530396,
+      77.63500034809114
+     ],
+     "from_landmark": "6th D cross",
+     "to_landmark": "6th D Cross",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 7,
+     "length_m": 11.93,
+     "start": [
+      12.97216233873515,
+      77.63487964868547
+     ],
+     "end": [
+      12.972055174674502,
+      77.63487428426744
+     ],
+     "from_landmark": "Mookambika Temple Road",
+     "to_landmark": "Mookambika Temple Raod",
+     "work_type": "Others",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0181",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "89",
+     "kind": "S",
+     "street_id": "W0181",
+     "series": "S13036"
+    },
+    "section3_street_id": "W0181",
+    "note": ""
+   }
+  }
+ ]
+}

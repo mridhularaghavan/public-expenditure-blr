@@ -1,0 +1,62 @@
+{
+ "file": "003-23-000005__5",
+ "job_from_filename": "003-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0256",
+   "segment_no": "3/S-W0256/S8606",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Behind Government School",
+   "total_length_m": 52.49,
+   "job_no": "003-23-000005",
+   "work_name": "Construction of compound wall to Govt School at 707 SFS 4th phase Yelahanka new town in ward no -03 of Yelahanka Satellite town sub division.",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-69/2022-23",
+   "work_order_date": "2023-01-11",
+   "extension_days": 0,
+   "dlp_from": "2023-07-24",
+   "dlp_to": "2024-07-23",
+   "contractor_name": "SAMBASHIVAREDDYC",
+   "contractor_reg_no": "BBMPC1CIVIL1862021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 52.49,
+     "start": [
+      13.10459215878632,
+      77.57523000240327
+     ],
+     "end": [
+      13.104388394747785,
+      77.5756672024727
+     ],
+     "from_landmark": "Behind Government School",
+     "to_landmark": "Behind Government School",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0256",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0256",
+     "series": "S8606"
+    },
+    "section3_street_id": "W0256",
+    "note": ""
+   }
+  }
+ ]
+}

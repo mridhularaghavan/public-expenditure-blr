@@ -1,0 +1,70 @@
+{
+ "file": "046-24-000001__1",
+ "job_from_filename": "046-24-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0228",
+    "W0199",
+    "W0232",
+    "W0234",
+    "W0236",
+    "W0230",
+    "W0238"
+   ],
+   "street_id": "W0199",
+   "segment_no": "44/S-W0199/S13712",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "MARAPPANAPALYA AND SURROUNDINGS",
+   "total_length_m": 241.5,
+   "job_no": "046-24-000001",
+   "work_name": "Maintenance of road drains and footpath work in ward no.46 Rajeevnagara",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2024",
+   "work_order_no": "EE/MLP/WO/23/2024-25",
+   "work_order_date": "2024-03-07",
+   "extension_days": 0,
+   "dlp_from": "2024-09-04",
+   "dlp_to": "2027-09-04",
+   "contractor_name": "PUTTASWAMY",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 241.5,
+     "start": [
+      13.011869903055135,
+      77.5379003643072
+     ],
+     "end": [
+      13.012955800606537,
+      77.53971084265532
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "Maintenance of road drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0199",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0199",
+     "series": "S13712"
+    },
+    "section3_street_id": "W0199",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "file": "170-23-000004__1",
+ "job_from_filename": "170-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0104",
+   "segment_no": "141/S-W0104/S13378",
+   "ward_no": 141,
+   "ward_name": "Azad Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Rudrappa Garden",
+   "total_length_m": 55.28,
+   "job_no": "170-23-000004",
+   "work_name": "Improvements to drain and footpath near Rudrappa Garden and Azad Nagar surrounding area in ward no 170",
+   "sanctioned_amount": 5700000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CMP/TEND/WO/56/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2024-03-13",
+   "dlp_to": "2025-03-12",
+   "contractor_name": "SRIRHEMANTHKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 55.28,
+     "start": [
+      12.953696767219155,
+      77.55312913655418
+     ],
+     "end": [
+      12.953608938436666,
+      77.55363124607358
+     ],
+     "from_landmark": "Vittal Nagar 1st Cross Road",
+     "to_landmark": "9th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "SSM Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0104",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "141",
+     "kind": "S",
+     "street_id": "W0104",
+     "series": "S13378"
+    },
+    "section3_street_id": "W0104",
+    "note": ""
+   }
+  }
+ ]
+}

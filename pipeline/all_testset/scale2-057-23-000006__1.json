@@ -1,0 +1,138 @@
+{
+ "file": "057-23-000006__1",
+ "job_from_filename": "057-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0035",
+    "W0025",
+    "W0090",
+    "W0082",
+    "I0080",
+    "W0035",
+    "W0078",
+    "W0082",
+    "W0035",
+    "I0084",
+    "I0088",
+    "W0090",
+    "I0086",
+    "W0108",
+    "W0077",
+    "W0104",
+    "W0114",
+    "W0122",
+    "W0112",
+    "W0102",
+    "W0106",
+    "W0116",
+    "W0124",
+    "W0128",
+    "W0110",
+    "W0118",
+    "W0126"
+   ],
+   "street_id": "W0077",
+   "segment_no": "74/S-W0077/S6563",
+   "ward_no": 74,
+   "ward_name": "Shakthi Ganapathi Nagar",
+   "zone": "West",
+   "street_name": "1st Crs",
+   "significant_landmark": "SHAKTHIGANAPATHINAGARA",
+   "total_length_m": 882.26,
+   "job_no": "057-23-000006",
+   "work_name": "RESURFACING AND ASPHALTING TO BAD REACHES IN WAD NO.57 SHAKTHIGANAPATHINAGARA",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/122/2023-24",
+   "work_order_date": "2023-05-18",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2026-05-21",
+   "contractor_name": "KPCONSTRUCTIONS",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 271.49,
+     "start": [
+      12.996957814741316,
+      77.52858102321625
+     ],
+     "end": [
+      12.996273077791408,
+      77.5309842824936
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing and asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 50.59,
+     "start": [
+      12.997313903343754,
+      77.53133431077003
+     ],
+     "end": [
+      12.997249872770341,
+      77.53173261880876
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing and asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 231.86,
+     "start": [
+      12.99799275708073,
+      77.53160655498506
+     ],
+     "end": [
+      12.996032635360939,
+      77.53098984518051
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing and asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 328.32,
+     "start": [
+      12.996361936891558,
+      77.52944469451904
+     ],
+     "end": [
+      12.9934870675209,
+      77.52876877784729
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing and Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0077",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "74",
+     "kind": "S",
+     "street_id": "W0077",
+     "series": "S6563"
+    },
+    "section3_street_id": "W0077",
+    "note": ""
+   }
+  }
+ ]
+}

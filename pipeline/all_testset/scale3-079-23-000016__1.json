@@ -1,0 +1,78 @@
+{
+ "file": "079-23-000016__1",
+ "job_from_filename": "079-23-000016__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0074",
+    "W0173",
+    "I0070",
+    "W0072",
+    "W0002",
+    "W0000",
+    "W0070",
+    "W0030",
+    "W0176",
+    "W0068",
+    "W0163",
+    "W0082",
+    "W0185",
+    "W0084",
+    "W0078"
+   ],
+   "street_id": "W0185",
+   "segment_no": "60/S-W0185/S11891",
+   "ward_no": 0,
+   "ward_name": "Sagayapuram",
+   "zone": "East",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Pillanna Gardon",
+   "total_length_m": 345.91,
+   "job_no": "079-23-000016",
+   "work_name": "Improvements To Roads And Drains In New Bagalur Layout And Surrounding Area In Ward No 79 Sagayapuram",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000189/2022-23",
+   "work_order_date": "2023-03-03",
+   "extension_days": 0,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2024-05-24",
+   "contractor_name": "SriRSThyagaraj",
+   "contractor_reg_no": "12187",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 345.91,
+     "start": [
+      13.008369151365619,
+      77.61579609676379
+     ],
+     "end": [
+      13.00611762202293,
+      77.61434337435024
+     ],
+     "from_landmark": "Ramabal Colony",
+     "to_landmark": "Davis Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0185",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0185",
+     "series": "S11891"
+    },
+    "section3_street_id": "W0185",
+    "note": ""
+   }
+  }
+ ]
+}

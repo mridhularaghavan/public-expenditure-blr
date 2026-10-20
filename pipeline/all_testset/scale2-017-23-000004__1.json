@@ -1,0 +1,158 @@
+{
+ "file": "017-23-000004__1",
+ "job_from_filename": "017-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0029",
+    "W0034",
+    "W0032",
+    "W0036",
+    "W0040",
+    "W0038",
+    "W0033",
+    "W0034",
+    "W0034",
+    "W0036",
+    "W0040",
+    "W0038",
+    "W0039",
+    "W0037",
+    "10066"
+   ],
+   "street_id": "10066",
+   "segment_no": "12/S-I0066/S12749",
+   "ward_no": 12,
+   "ward_name": "Shettihalli",
+   "zone": "Dasarahalli",
+   "street_name": null,
+   "significant_landmark": "Choudappa Layout surroundings",
+   "total_length_m": 615.67,
+   "job_no": "017-23-000004",
+   "work_name": "Construction of Roads and Drains In Choudappa Layout in ward no.17",
+   "sanctioned_amount": 9000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/DD/WO/164/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-11-23",
+   "dlp_to": "2024-11-24",
+   "contractor_name": "GAshwathappa",
+   "contractor_reg_no": "CBSC1CIVIL118862020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 130.84,
+     "start": [
+      13.077459631401684,
+      77.52239115943917
+     ],
+     "end": [
+      13.077334557100889,
+      77.52359227771363
+     ],
+     "from_landmark": "W0034",
+     "to_landmark": "W0034",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 122.63,
+     "start": [
+      13.077269894069179,
+      77.52240155268066
+     ],
+     "end": [
+      13.077130922513042,
+      77.52352471980404
+     ],
+     "from_landmark": "W0036",
+     "to_landmark": "W0036",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 115.38,
+     "start": [
+      13.077043453295872,
+      77.52238646512174
+     ],
+     "end": [
+      13.076920831226056,
+      77.5234442538603
+     ],
+     "from_landmark": "W0040",
+     "to_landmark": "W0040",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 44.4,
+     "start": [
+      13.076932052072252,
+      77.52350460357498
+     ],
+     "end": [
+      13.077314632711055,
+      77.5236219493938
+     ],
+     "from_landmark": "W0033",
+     "to_landmark": "W0033",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 7,
+     "length_m": 128.2,
+     "start": [
+      13.076999354545098,
+      77.52357333838876
+     ],
+     "end": [
+      13.076778634736106,
+      77.5247350619955
+     ],
+     "from_landmark": "W0038",
+     "to_landmark": "W0038",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 8,
+     "length_m": 74.22,
+     "start": [
+      13.076940461929805,
+      77.53024080993724
+     ],
+     "end": [
+      13.076915120029772,
+      77.53092560660873
+     ],
+     "from_landmark": "I0066",
+     "to_landmark": "I0066",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "12",
+     "kind": "S",
+     "street_id": "I0066",
+     "series": "S12749"
+    },
+    "section3_street_id": "10066",
+    "note": "conflict I0066 vs 10066"
+   }
+  }
+ ]
+}

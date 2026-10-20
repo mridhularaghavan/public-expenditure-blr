@@ -1,0 +1,62 @@
+{
+ "file": "098-23-000002__1",
+ "job_from_filename": "098-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0558",
+   "segment_no": "24/S-W0558/S3163",
+   "ward_no": 24,
+   "ward_name": "HBR Layout",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Near neo super market",
+   "total_length_m": 301.01,
+   "job_no": "098-23-000002",
+   "work_name": "IMPROVEMENTS TO FOOTPATH AND DRAIN AT 10TH MAIN ROAD HBR LAYOUT IN WARD NO.98, KACHARAKANAHALLI",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/80/2022-23",
+   "work_order_date": "2023-01-30",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2024-03-30",
+   "contractor_name": "SDEEPAKKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL1172792021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 301.01,
+     "start": [
+      13.030323887199682,
+      77.62522221861595
+     ],
+     "end": [
+      13.029661519896177,
+      77.62791633553238
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "W0439",
+     "work_type": "Footpath Layering",
+     "other_work": "footpath layng and drain maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0558",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "24",
+     "kind": "S",
+     "street_id": "W0558",
+     "series": "S3163"
+    },
+    "section3_street_id": "W0558",
+    "note": ""
+   }
+  }
+ ]
+}

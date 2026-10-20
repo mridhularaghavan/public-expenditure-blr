@@ -1,0 +1,135 @@
+{
+ "file": "070-24-000005__1",
+ "job_from_filename": "070-24-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0024",
+    "W0015",
+    "W0113",
+    "W0100",
+    "W0108",
+    "W0028",
+    "W0094",
+    "W0098",
+    "W0102",
+    "W0096",
+    "W0030",
+    "W0015",
+    "W0034",
+    "W0024",
+    "W0042",
+    "W0040",
+    "W0038",
+    "W0036",
+    "W0119",
+    "W0127",
+    "W0100",
+    "W0102",
+    "W0106",
+    "W0104"
+   ],
+   "street_id": "W0024",
+   "segment_no": "31/S-W0024/S13503",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "1st Crs, Basavanagar",
+   "significant_landmark": "Ashoknagar",
+   "total_length_m": 534.44,
+   "job_no": "070-24-000005",
+   "work_name": "Improvements To Roads And Drains In Tamil School And Surrounding Area In Ward No 70 (Old Ward No 31) Kushalnagar (Block No 25)",
+   "sanctioned_amount": 1200000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000037/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-24",
+   "dlp_to": "2025-05-23",
+   "contractor_name": "MFBuildersDevelopers",
+   "contractor_reg_no": "11634",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 66.43,
+     "start": [
+      13.020076321870517,
+      77.61281995772958
+     ],
+     "end": [
+      13.019973985224944,
+      77.61342407959742
+     ],
+     "from_landmark": "Basavanagar",
+     "to_landmark": "Basavanagar",
+     "work_type": "Concrete Road",
+     "other_work": "R"
+    },
+    {
+     "n": 1,
+     "length_m": 220.3,
+     "start": [
+      13.017407376833905,
+      77.61302833126197
+     ],
+     "end": [
+      13.019347188802527,
+      77.61341014212881
+     ],
+     "from_landmark": "1st Main Ashoknagar",
+     "to_landmark": "1st Main Ashoknagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 74.03,
+     "start": [
+      13.019405016345983,
+      77.6133864494847
+     ],
+     "end": [
+      13.020059500596556,
+      77.61351147159307
+     ],
+     "from_landmark": "1st Main Ashoknagar",
+     "to_landmark": "1st Main Ashoknagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 173.68,
+     "start": [
+      13.018686623859834,
+      77.61366192337003
+     ],
+     "end": [
+      13.01715913624021,
+      77.61332714797747
+     ],
+     "from_landmark": "2nd Main Ashoknagar",
+     "to_landmark": "2nd Main Ashoknagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    }
+   ],
+   "road": {
+    "road_key": "W0024",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0024",
+     "series": "S13503"
+    },
+    "section3_street_id": "W0024",
+    "note": ""
+   }
+  }
+ ]
+}

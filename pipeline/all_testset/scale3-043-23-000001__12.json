@@ -1,0 +1,116 @@
+{
+ "file": "043-23-000001__12",
+ "job_from_filename": "043-23-000001__12",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0052",
+    "W0021",
+    "W0036",
+    "W0038",
+    "W0043",
+    "W"
+   ],
+   "street_id": "W0052",
+   "segment_no": "43/C-W0052/S122852",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "NA, 8th Crs, Om Shakthi Lyt 7th Crs",
+   "significant_landmark": "Nandini Layout and surroundings",
+   "total_length_m": 399.92,
+   "job_no": "043-23-000001",
+   "work_name": "PACKAGE-1 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-01-24",
+   "dlp_to": "2026-01-24",
+   "contractor_name": "GOPAL KRISHNNA M/S KARTHIK ENTERPRISES",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 113.84,
+     "start": [
+      13.018479,
+      77.535108
+     ],
+     "end": [
+      13.018145,
+      77.536101
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 119.96,
+     "start": [
+      13.019734,
+      77.53483
+     ],
+     "end": [
+      13.018678,
+      77.534577
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 103.13,
+     "start": [
+      13.019185,
+      77.536739
+     ],
+     "end": [
+      13.018819,
+      77.537614
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 62.99,
+     "start": [
+      13.016477,
+      77.537313
+     ],
+     "end": [
+      13.016112,
+      77.537042
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0052",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0052",
+     "series": "S122852"
+    },
+    "section3_street_id": "W0052",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "file": "126-23-000001__1",
+ "job_from_filename": "126-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0126",
+    "W0047",
+    "W0029",
+    "W0035",
+    "W0043",
+    "W0128",
+    "W0019",
+    "W"
+   ],
+   "street_id": "W0126",
+   "segment_no": "126/C-W0126/S122009",
+   "ward_no": 126,
+   "ward_name": "Maruthi Mandira Ward",
+   "zone": "WEST",
+   "street_name": "NA, 8th Crs",
+   "significant_landmark": "ANUBHAVANAGARA AND CANARA BANK COLONY",
+   "total_length_m": 1147.92,
+   "job_no": "126-23-000001",
+   "work_name": "Comprehensive Developments of Roads Drain and Footpath in Maruthimandira ward No 126 (Package GRN 4)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/98/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": null,
+   "dlp_from": "2023-02-15",
+   "dlp_to": "2024-02-29",
+   "contractor_name": "M RAJESH SRI NANJUNDESHWARA CONSTRUCTION",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 64.82,
+     "start": [
+      12.96373,
+      77.524972
+     ],
+     "end": [
+      12.963609,
+      77.525557
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "ANUBHAVANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 94.19,
+     "start": [
+      12.96408,
+      77.524181
+     ],
+     "end": [
+      12.96373,
+      77.524972
+     ],
+     "from_landmark": "3RD CROSS",
+     "to_landmark": "ANUBHAVANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 78.88,
+     "start": [
+      12.962742,
+      77.523756
+     ],
+     "end": [
+      12.962755,
+      77.524483
+     ],
+     "from_landmark": "4TH CROSS",
+     "to_landmark": "ANUBHAVANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 126.76,
+     "start": [
+      12.963955,
+      77.524153
+     ],
+     "end": [
+      12.96281,
+      77.524104
+     ],
+     "from_landmark": "5TH CROSS",
+     "to_landmark": "ANUBHAVANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 109.28,
+     "start": [
+      12.963163,
+      77.524981
+     ],
+     "end": [
+      12.962177,
+      77.524912
+     ],
+     "from_landmark": "2ND MAIN",
+     "to_landmark": "ANUBHAVANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 124.44,
+     "start": [
+      12.963216,
+      77.525079
+     ],
+     "end": [
+      12.963156,
+      77.526225
+     ],
+     "from_landmark": "3RD MAIN",
+     "to_landmark": "ANUBHAVANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 97.55,
+     "start": [
+      12.963158,
+      77.525382
+     ],
+     "end": [
+      12.962278,
+      77.525342
+     ],
+     "from_landmark": "1ST MAIN ROAD",
+     "to_landmark": "CANARA BANK COLONY",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 85.05,
+     "start": [
+      12.96313,
+      77.525704
+     ],
+     "end": [
+      12.962361,
+      77.525683
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "CANARA BANK COLONY",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 75.53,
+     "start": [
+      12.963114,
+      77.526042
+     ],
+     "end": [
+      12.962432,
+      77.526015
+     ],
+     "from_landmark": "3RD MAIN",
+     "to_landmark": "CANARA BANK COLONY",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 145.71,
+     "start": [
+      12.962132,
+      77.524977
+     ],
+     "end": [
+      12.962438,
+      77.526283
+     ],
+     "from_landmark": "4TH MAIN",
+     "to_landmark": "CANARA BANK COLONY",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 145.71,
+     "start": [
+      12.962132,
+      77.524977
+     ],
+     "end": [
+      12.962438,
+      77.526283
+     ],
+     "from_landmark": "6th MAIN",
+     "to_landmark": "CANARA BANK COLONY",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0126",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "126",
+     "kind": "C",
+     "street_id": "W0126",
+     "series": "S122009"
+    },
+    "section3_street_id": "W0126",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0116",
+    "W0037",
+    "W0025",
+    "W0110",
+    "W0072",
+    "W0068",
+    "W"
+   ],
+   "street_id": "W0116",
+   "segment_no": "126/C-W0116/S125803",
+   "ward_no": 126,
+   "ward_name": "Maruthi Mandira Ward",
+   "zone": "WEST",
+   "street_name": "NA, 8th Crs",
+   "significant_landmark": "CANARA BANK COLONY",
+   "total_length_m": 597.2,
+   "job_no": "126-23-000001",
+   "work_name": "Comprehensive Development of roads, Drain and Footpath in maruthimandira ward in ward No 126 (Package - GRN-4)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/98/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": null,
+   "dlp_from": "2023-02-15",
+   "dlp_to": "2024-02-29",
+   "contractor_name": "M RAJESH SRI NANJUNDESHWARA CONSTRUCTION",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 113.42,
+     "start": [
+      12.964693,
+      77.525557
+     ],
+     "end": [
+      12.963669,
+      77.525592
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "canara bank colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 93.94,
+     "start": [
+      12.966711,
+      77.525881
+     ],
+     "end": [
+      12.965896,
+      77.52564
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "canara bank colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 107.16,
+     "start": [
+      12.965657,
+      77.524605
+     ],
+     "end": [
+      12.965336,
+      77.525536
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "canara bank colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 93.02,
+     "start": [
+      12.96499,
+      77.524739
+     ],
+     "end": [
+      12.9647,
+      77.525544
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "Canara bank colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 110.84,
+     "start": [
+      12.964859,
+      77.525002
+     ],
+     "end": [
+      12.963963,
+      77.524546
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "canara bank colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 78.82,
+     "start": [
+      12.964483,
+      77.524863
+     ],
+     "end": [
+      12.96425,
+      77.525549
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "canara bank colony",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0116",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "126",
+     "kind": "C",
+     "street_id": "W0116",
+     "series": "S125803"
+    },
+    "section3_street_id": "W0116",
+    "note": ""
+   }
+  }
+ ]
+}

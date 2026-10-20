@@ -1,0 +1,666 @@
+{
+ "file": "181-23-000002__4",
+ "job_from_filename": "181-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0206",
+    "W0260",
+    "W0509",
+    "W0511",
+    "W0499",
+    "W0497",
+    "W0511",
+    "W0495",
+    "W0511",
+    "W0513",
+    "W0531",
+    "W0515",
+    "W0533",
+    "W0513",
+    "W0284",
+    "W0485",
+    "W0485",
+    "W0274",
+    "W0300",
+    "I0319",
+    "W0270",
+    "W0272",
+    "I0319",
+    "W0266",
+    "W0268",
+    "I0319",
+    "I0319",
+    "I0493",
+    "W0495",
+    "W0533",
+    "W0515",
+    "W0221",
+    "W0223",
+    "W0178",
+    "W0323",
+    "W0325",
+    "W0327",
+    "W0465",
+    "W0463",
+    "W0327",
+    "W0325",
+    "W0178",
+    "W0180",
+    "W0323",
+    "W0471",
+    "W0473",
+    "W0471",
+    "W0473",
+    "W0469",
+    "W0188",
+    "W0186",
+    "W0329",
+    "W0210",
+    "W0208",
+    "W0329",
+    "W0218",
+    "W0222",
+    "W0216",
+    "W0216",
+    "W0259"
+   ],
+   "street_id": "W0473",
+   "segment_no": "181/S-W0473/S12074",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": "24th Crs",
+   "significant_landmark": "Kumaraswamy Layout",
+   "total_length_m": 2940.77,
+   "job_no": "181-23-000002",
+   "work_name": "Comprehensive Development of roads & drains in ward no 181 under chief minister amrutha nagarathana yojane (comprising of 2 works in G0 SL NO 63 & 64) Package no cmany-PN-02",
+   "sanctioned_amount": 130000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/44/2022-23",
+   "work_order_date": "2022-10-28",
+   "extension_days": 0,
+   "dlp_from": "2022-10-28",
+   "dlp_to": "2022-10-25",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 38,
+     "length_m": 127.15,
+     "start": [
+      12.904444415777096,
+      77.56024383008481
+     ],
+     "end": [
+      12.904911097666428,
+      77.55917295813562
+     ],
+     "from_landmark": "64th cross rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 39,
+     "length_m": 136.8,
+     "start": [
+      12.90316267014106,
+      77.55968123674394
+     ],
+     "end": [
+      12.903520853672656,
+      77.55847692489625
+     ],
+     "from_landmark": "64th main rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 40,
+     "length_m": 92.4,
+     "start": [
+      12.897532323653943,
+      77.5575341284275
+     ],
+     "end": [
+      12.896993728030003,
+      77.55818322300912
+     ],
+     "from_landmark": "pipe line rd",
+     "to_landmark": "10th main rd",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 41,
+     "length_m": 62.48,
+     "start": [
+      12.897032292561025,
+      77.55804106593133
+     ],
+     "end": [
+      12.896606121481337,
+      77.55766555666925
+     ],
+     "from_landmark": "16th cross rd",
+     "to_landmark": "10th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 42,
+     "length_m": 100.29,
+     "start": [
+      12.896523109545457,
+      77.55759447813035
+     ],
+     "end": [
+      12.895852476675744,
+      77.55697622895242
+     ],
+     "from_landmark": "10th main rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 44,
+     "length_m": 128.68,
+     "start": [
+      12.896002813635178,
+      77.55872502923013
+     ],
+     "end": [
+      12.896539450479901,
+      77.5576736032963
+     ],
+     "from_landmark": "6th main road",
+     "to_landmark": "10th main rd",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 47,
+     "length_m": 107.01,
+     "start": [
+      12.895607361874283,
+      77.55710363388063
+     ],
+     "end": [
+      12.896449575327296,
+      77.55758106708527
+     ],
+     "from_landmark": "6th main rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 48,
+     "length_m": 148.1,
+     "start": [
+      12.898782070198664,
+      77.55670788917543
+     ],
+     "end": [
+      12.897783319276838,
+      77.55670398473741
+     ],
+     "from_landmark": "14th cross rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 49,
+     "length_m": 36.52,
+     "start": [
+      12.897493759199977,
+      77.55695275962354
+     ],
+     "end": [
+      12.897722204480404,
+      77.55671102553607
+     ],
+     "from_landmark": "9th cross rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 50,
+     "length_m": 89.86,
+     "start": [
+      12.908667397624443,
+      77.55852017551663
+     ],
+     "end": [
+      12.909475252917577,
+      77.55854330956937
+     ],
+     "from_landmark": "35th cross rd",
+     "to_landmark": "1st main rd",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 51,
+     "length_m": 51.03,
+     "start": [
+      12.909534730833542,
+      77.55854062736034
+     ],
+     "end": [
+      12.909993355999537,
+      77.5585312396288
+     ],
+     "from_landmark": "35th cros rd",
+     "to_landmark": "1st main rd",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 52,
+     "length_m": 58.02,
+     "start": [
+      12.910041599752065,
+      77.55852453410627
+     ],
+     "end": [
+      12.9105458532398,
+      77.55839377641679
+     ],
+     "from_landmark": "35th cross rd",
+     "to_landmark": "1st main rd",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 55,
+     "length_m": 59.97,
+     "start": [
+      12.91065206333392,
+      77.55831733345985
+     ],
+     "end": [
+      12.911181152362015,
+      77.5584239512682
+     ],
+     "from_landmark": "35th cross rd",
+     "to_landmark": "1st main rd",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 43,
+     "length_m": 70.51,
+     "start": [
+      12.89689437531252,
+      77.5578546524048
+     ],
+     "end": [
+      12.897287864133359,
+      77.55734503269197
+     ],
+     "from_landmark": "pipe line rd",
+     "to_landmark": "6th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 45,
+     "length_m": 106.97,
+     "start": [
+      12.89524982065339,
+      77.55787879228593
+     ],
+     "end": [
+      12.896099552152632,
+      77.558341473341
+     ],
+     "from_landmark": "10th main rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 46,
+     "length_m": 108.77,
+     "start": [
+      12.896327018249023,
+      77.55793780088426
+     ],
+     "end": [
+      12.895451141915563,
+      77.55749121308327
+     ],
+     "from_landmark": "10th main rd",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 36,
+     "length_m": 126.3,
+     "start": [
+      12.909549763711173,
+      77.56511673331262
+     ],
+     "end": [
+      12.91068556036119,
+      77.56511757150294
+     ],
+     "from_landmark": "50ft road",
+     "to_landmark": "9th cross rd",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 37,
+     "length_m": 120.41,
+     "start": [
+      12.909560221364623,
+      77.56550163030624
+     ],
+     "end": [
+      12.9063997173016,
+      77.56545267999172
+     ],
+     "from_landmark": "50ft road",
+     "to_landmark": "9th cross rd",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 12,
+     "length_m": 73.83,
+     "start": [
+      12.908969363258,
+      77.5699031352997
+     ],
+     "end": [
+      12.908842563880539,
+      77.56923526525499
+     ],
+     "from_landmark": "OUTER RING ROAD",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 8,
+     "length_m": 56.09,
+     "start": [
+      12.902107725153476,
+      77.56149038672447
+     ],
+     "end": [
+      12.902572450538347,
+      77.5616915524006
+     ],
+     "from_landmark": "69th Cross",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 9,
+     "length_m": 57.42,
+     "start": [
+      12.902145635273477,
+      77.56132677197458
+     ],
+     "end": [
+      12.902625393881836,
+      77.56152257323265
+     ],
+     "from_landmark": "69th cross",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 13,
+     "length_m": 21.12,
+     "start": [
+      12.908735699406808,
+      77.56975427269936
+     ],
+     "end": [
+      12.908925571727691,
+      77.56975024938585
+     ],
+     "from_landmark": "1ST MAIN ROAD",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "C\u00f2CRETE"
+    },
+    {
+     "n": null,
+     "length_m": 60.99,
+     "start": [
+      12.908352359496757,
+      77.56958663463594
+     ],
+     "end": [
+      12.908900081131891,
+      77.56958663463594
+     ],
+     "from_landmark": "1ST MAIN ROAD",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 18,
+     "length_m": 53.21,
+     "start": [
+      12.908830635585282,
+      77.56925772875549
+     ],
+     "end": [
+      12.90835366670973,
+      77.56929762614557
+     ],
+     "from_landmark": "1st Main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 22,
+     "length_m": 51.72,
+     "start": [
+      12.902795335402487,
+      77.56251633167268
+     ],
+     "end": [
+      12.90248257755306,
+      77.5621632859111
+     ],
+     "from_landmark": "69th cross road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 23,
+     "length_m": 30.03,
+     "start": [
+      12.902872462669928,
+      77.562374509871
+     ],
+     "end": [
+      12.902615916370547,
+      77.56228800863029
+     ],
+     "from_landmark": "69th cross rd",
+     "to_landmark": "24cross road",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 24,
+     "length_m": 40.6,
+     "start": [
+      12.902954165257793,
+      77.56219379603863
+     ],
+     "end": [
+      12.902603170751359,
+      77.56209053099157
+     ],
+     "from_landmark": "69th cross road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 26,
+     "length_m": 87.06,
+     "start": [
+      12.904492129791745,
+      77.55728468298912
+     ],
+     "end": [
+      12.903727397227772,
+      77.55713045597078
+     ],
+     "from_landmark": "7th cross road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 27,
+     "length_m": 100.81,
+     "start": [
+      12.905535953286169,
+      77.55858287215234
+     ],
+     "end": [
+      12.90516273950025,
+      77.55943045020103
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 28,
+     "length_m": 97.9,
+     "start": [
+      12.905363072363519,
+      77.55836293101312
+     ],
+     "end": [
+      12.90501469569881,
+      77.55919240415098
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 31,
+     "length_m": 92.2,
+     "start": [
+      12.906049039630728,
+      77.55919508635999
+     ],
+     "end": [
+      12.90570197114854,
+      77.55996756255627
+     ],
+     "from_landmark": "49thmain road",
+     "to_landmark": "9th main road",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 32,
+     "length_m": 95.13,
+     "start": [
+      12.9061993704622,
+      77.55937680602074
+     ],
+     "end": [
+      12.90584380521926,
+      77.56017342209817
+     ],
+     "from_landmark": "9th main road",
+     "to_landmark": "49th main road",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 33,
+     "length_m": 86.87,
+     "start": [
+      12.90586929612665,
+      77.55901303142309
+     ],
+     "end": [
+      12.905548045142073,
+      77.55974359810352
+     ],
+     "from_landmark": "49th main road",
+     "to_landmark": "9th main road",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 34,
+     "length_m": 23.37,
+     "start": [
+      12.905983678371468,
+      77.55874514579774
+     ],
+     "end": [
+      12.905900015934689,
+      77.55894295871259
+     ],
+     "from_landmark": "50ft road",
+     "to_landmark": "9th main road",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    },
+    {
+     "n": 35,
+     "length_m": 138.56,
+     "start": [
+      12.908164774364957,
+      77.55935937166215
+     ],
+     "end": [
+      12.908962827209187,
+      77.5603410601616
+     ],
+     "from_landmark": "35th cross road",
+     "to_landmark": "34th cross rd",
+     "work_type": "Concrete Road",
+     "other_work": "COCRETE"
+    }
+   ],
+   "road": {
+    "road_key": "W0473",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0473",
+     "series": "S12074"
+    },
+    "section3_street_id": "W0473",
+    "note": ""
+   }
+  }
+ ]
+}

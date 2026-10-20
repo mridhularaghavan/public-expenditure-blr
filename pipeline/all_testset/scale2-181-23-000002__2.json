@@ -1,0 +1,215 @@
+{
+ "file": "181-23-000002__2",
+ "job_from_filename": "181-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0130",
+    "W0219",
+    "W0297",
+    "W0172",
+    "W0263",
+    "W0144",
+    "W0239",
+    "W"
+   ],
+   "street_id": "W0130",
+   "segment_no": "181/C-W0130/S120031",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "SOUTH",
+   "street_name": "NA, Chowdeshwari Temple Rd, Old Panchayathi Office Rd, 3rd Crs, Ambedkar Nagar Slum",
+   "significant_landmark": "Govinayakanahalli",
+   "total_length_m": 1052.78,
+   "job_no": "181-23-000002",
+   "work_name": "Comprehensive development of roads and drains in Ward No. 181 under Chief Minister Amrutha Nagarothana Yojana. (Comprising of 2 Works in G.O. Sl. No.",
+   "sanctioned_amount": 130000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/44/2022-23",
+   "work_order_date": "2022-10-28",
+   "extension_days": null,
+   "dlp_from": "2023-01-21",
+   "dlp_to": "2026-01-20",
+   "contractor_name": "Sri. ANANDA KUMAR",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 109.58,
+     "start": [
+      12.90715,
+      77.561459
+     ],
+     "end": [
+      12.907795,
+      77.562225
+     ],
+     "from_landmark": "W0281",
+     "to_landmark": "W0156",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 164.81,
+     "start": [
+      12.907197,
+      77.56106
+     ],
+     "end": [
+      12.908144,
+      77.562233
+     ],
+     "from_landmark": "W0281",
+     "to_landmark": "W0156",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 212.56,
+     "start": [
+      12.907232,
+      77.560677
+     ],
+     "end": [
+      12.908445,
+      77.562194
+     ],
+     "from_landmark": "W0281",
+     "to_landmark": "W0156",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 51.29,
+     "start": [
+      12.908326,
+      77.564447
+     ],
+     "end": [
+      12.908319,
+      77.564919
+     ],
+     "from_landmark": "W0297",
+     "to_landmark": "W0301",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 55.79,
+     "start": [
+      12.90859,
+      77.56448
+     ],
+     "end": [
+      12.908615,
+      77.564993
+     ],
+     "from_landmark": "W0297",
+     "to_landmark": "W0301",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 70.87,
+     "start": [
+      12.908857,
+      77.564495
+     ],
+     "end": [
+      12.908901,
+      77.565147
+     ],
+     "from_landmark": "W0297",
+     "to_landmark": "W0301",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 95.42,
+     "start": [
+      12.909145,
+      77.5645
+     ],
+     "end": [
+      12.909175,
+      77.565379
+     ],
+     "from_landmark": "W0297",
+     "to_landmark": "W0301",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 127.02,
+     "start": [
+      12.910719,
+      77.564812
+     ],
+     "end": [
+      12.909571,
+      77.564835
+     ],
+     "from_landmark": "W0237",
+     "to_landmark": "W0130",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 90.35,
+     "start": [
+      12.907106,
+      77.558968
+     ],
+     "end": [
+      12.907639,
+      77.559599
+     ],
+     "from_landmark": "W0144",
+     "to_landmark": "W0239",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 75.09,
+     "start": [
+      12.907343,
+      77.558815
+     ],
+     "end": [
+      12.907784,
+      77.559341
+     ],
+     "from_landmark": "W0144",
+     "to_landmark": "W0239",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0130",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "C",
+     "street_id": "W0130",
+     "series": "S120031"
+    },
+    "section3_street_id": "W0130",
+    "note": ""
+   }
+  }
+ ]
+}

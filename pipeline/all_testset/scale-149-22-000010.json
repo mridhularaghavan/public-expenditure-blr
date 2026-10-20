@@ -1,0 +1,183 @@
+{
+ "file": "S032",
+ "job_from_filename": "149-22-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0550",
+    "W0503",
+    "W0540",
+    "W0542",
+    "W0519",
+    "W0332",
+    "W0477",
+    "W0481",
+    "W0552",
+    "W0503",
+    "W0513",
+    "W0542",
+    "W0332",
+    "W0477",
+    "W0471",
+    "W0497",
+    "W0481",
+    "W0475",
+    "W0374",
+    "W0390",
+    "W0380",
+    "W0378",
+    "W0372",
+    "W0465",
+    "W0457"
+   ],
+   "street_id": "W0008",
+   "segment_no": "149/S-W0008/S12136",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "2nd A Crs",
+   "significant_landmark": "Hoovadgarabidi street KGN Hotel road Dargha road Brahmins street Chowdeshwari",
+   "total_length_m": 516.19,
+   "job_no": "149-22-000010",
+   "work_name": "Improvements to roads and drains at Brahmins Street, Hoovadigar steet and surrounding area in Varthur at ward No 149 Varthur",
+   "sanctioned_amount": 2635000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/18-21/WO/26/2022-23",
+   "work_order_date": "2022-06-02",
+   "extension_days": 0,
+   "dlp_from": "2023-03-17",
+   "dlp_to": "2024-03-16",
+   "contractor_name": "KUSHALPREDDY",
+   "contractor_reg_no": "CBSC2CIVIL79672021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 30.11,
+     "start": [
+      12.940894613701289,
+      77.74707645177843
+     ],
+     "end": [
+      12.940923368636867,
+      77.74735271930696
+     ],
+     "from_landmark": "KGN Hotel road",
+     "to_landmark": "Ch 29 30 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 36.05,
+     "start": [
+      12.941077599598366,
+      77.74801790714265
+     ],
+     "end": [
+      12.94140174571499,
+      77.74801254272462
+     ],
+     "from_landmark": "Dargha cross road",
+     "to_landmark": "ch 36 8 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 7,
+     "length_m": 52.4,
+     "start": [
+      12.940779593925825,
+      77.74663120508195
+     ],
+     "end": [
+      12.940309057928253,
+      77.74660438299179
+     ],
+     "from_landmark": "Brahmins 1st Cross road",
+     "to_landmark": "Ch 53 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 1,
+     "length_m": 78.85,
+     "start": [
+      12.940510342880323,
+      77.74712473154068
+     ],
+     "end": [
+      12.940601835986655,
+      77.7478462457657
+     ],
+     "from_landmark": "Hoovadgarabidi street",
+     "to_landmark": "Ch 79 50 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Disilting of drain"
+    },
+    {
+     "n": 3,
+     "length_m": 95.36,
+     "start": [
+      12.941090670014447,
+      77.74706572294237
+     ],
+     "end": [
+      12.941088055931287,
+      77.74794548749925
+     ],
+     "from_landmark": "Dargha road",
+     "to_landmark": "ch 94 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Disilting of drain"
+    },
+    {
+     "n": 6,
+     "length_m": 94.01,
+     "start": [
+      12.940795278443781,
+      77.74700403213502
+     ],
+     "end": [
+      12.940818805218878,
+      77.74613767862321
+     ],
+     "from_landmark": "Brahmins street",
+     "to_landmark": "Ch 94 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Disilting Of Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 129.41,
+     "start": [
+      12.939642463745157,
+      77.74627715349199
+     ],
+     "end": [
+      12.938502714268935,
+      77.74630665779115
+     ],
+     "from_landmark": "Chowdeshwari 2nd Street cross",
+     "to_landmark": "Ch 130 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0008",
+     "series": "S12136"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

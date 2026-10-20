@@ -1,0 +1,85 @@
+{
+ "file": "190-23-000001__1",
+ "job_from_filename": "190-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0053",
+    "W0217",
+    "I0038",
+    "W0055",
+    "W0137",
+    "W0135"
+   ],
+   "street_id": "W0053",
+   "segment_no": "172/C-W0053/S34155",
+   "ward_no": 172,
+   "ward_name": "Madivala",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "Madivala",
+   "total_length_m": 82.89,
+   "job_no": "190-23-000001",
+   "work_name": "Maintenance of foorptaths and Other improvement works in ward no 190 madiwala",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "86/22-23/10-02-22",
+   "work_order_date": "2022-02-10",
+   "extension_days": null,
+   "dlp_from": "2023-03-30",
+   "dlp_to": "2024-03-29",
+   "contractor_name": "N Chandrareddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 38.57,
+     "start": [
+      12.922684,
+      77.617729
+     ],
+     "end": [
+      12.922883,
+      77.617568
+     ],
+     "from_landmark": "Behind Ayyappa swamy Temple Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 44.32,
+     "start": [
+      12.924233,
+      77.617956
+     ],
+     "end": [
+      12.923891,
+      77.618168
+     ],
+     "from_landmark": "Post office road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0053",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "172",
+     "kind": "C",
+     "street_id": "W0053",
+     "series": "S34155"
+    },
+    "section3_street_id": "W0053",
+    "note": ""
+   }
+  }
+ ]
+}

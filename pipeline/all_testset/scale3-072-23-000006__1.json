@@ -1,0 +1,72 @@
+{
+ "file": "072-23-000006__1",
+ "job_from_filename": "072-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0119",
+    "W0115",
+    "W0111",
+    "W0105",
+    "W0103",
+    "W0067",
+    "W0192",
+    "W0190",
+    "W0194"
+   ],
+   "street_id": "W0192",
+   "segment_no": "72/S-W0192/S12280",
+   "ward_no": 72,
+   "ward_name": "Herohalli",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Mahadeshwaranagara Main Road",
+   "total_length_m": 753.04,
+   "job_no": "072-23-000006",
+   "work_name": "Comprehensive Development work of Roads Drains and other basic Infrastructure at Nagarahalenagara Mahadeshwaranagara and Surrounding areas in Herohalli Ward No-72",
+   "sanctioned_amount": 30000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "39/2022-2023",
+   "work_order_date": "2022-09-08",
+   "extension_days": 180,
+   "dlp_from": "2023-02-28",
+   "dlp_to": "2026-03-01",
+   "contractor_name": "MNaveen",
+   "contractor_reg_no": "136372020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 753.04,
+     "start": [
+      12.999053829847645,
+      77.4903917312622
+     ],
+     "end": [
+      12.997637322824392,
+      77.49695241451265
+     ],
+     "from_landmark": "Andrahalli Main Road",
+     "to_landmark": "Nagarahole Nagara",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0192",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "72",
+     "kind": "S",
+     "street_id": "W0192",
+     "series": "S12280"
+    },
+    "section3_street_id": "W0192",
+    "note": ""
+   }
+  }
+ ]
+}

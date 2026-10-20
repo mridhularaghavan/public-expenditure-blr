@@ -1,0 +1,66 @@
+{
+ "file": "034-23-000012__1",
+ "job_from_filename": "034-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0447",
+    "W0445",
+    "W0449"
+   ],
+   "street_id": "W0478",
+   "segment_no": "198/S-W0478/S12274",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": "10th Crs",
+   "significant_landmark": "Balaji Nagara and Swathi Layout",
+   "total_length_m": 149.21,
+   "job_no": "034-23-000012",
+   "work_name": "Comprehensive Development of Road, Drains in Balaji Nagara and Swathi Layout and Surrounding areas of ward No.34 Bandemata at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(P)/RRN/AG/95/22-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2026-10-29",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 149.21,
+     "start": [
+      12.906772800769023,
+      77.4789530007551
+     ],
+     "end": [
+      12.906049587502938,
+      77.47851490691406
+     ],
+     "from_landmark": "W0447",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0449 Main RoadVenkat eshwra nilaya 149 Mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W0478",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0478",
+     "series": "S12274"
+    },
+    "section3_street_id": "W0478",
+    "note": ""
+   }
+  }
+ ]
+}

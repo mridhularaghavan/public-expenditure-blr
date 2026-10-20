@@ -1,0 +1,174 @@
+{
+ "file": "097-23-000002__1",
+ "job_from_filename": "097-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0348",
+    "W0350",
+    "W0336",
+    "W0330",
+    "W0335",
+    "W0341",
+    "W0355",
+    "W0064",
+    "W0044",
+    "W0075",
+    "W0210",
+    "W0220",
+    "W0262",
+    "W0250",
+    "W0260",
+    "W0271"
+   ],
+   "street_id": "W0271",
+   "segment_no": "30/S-W0271/S1067",
+   "ward_no": 30,
+   "ward_name": "Kadugondanahalli",
+   "zone": "East",
+   "street_name": "2nd Crs Akyamma Lyt",
+   "significant_landmark": "BM LAYOUT SURROUNDING",
+   "total_length_m": 613.34,
+   "job_no": "097-23-000002",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT BM LAYOUT AND 4TH MAIN AMBEDKAR PARK AND PILLANNA GARDEN AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
+   "sanctioned_amount": 6700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/84/2022-23",
+   "work_order_date": "2023-02-06",
+   "extension_days": 0,
+   "dlp_from": "2023-03-27",
+   "dlp_to": "2024-03-26",
+   "contractor_name": "KESHAVAREDDYR",
+   "contractor_reg_no": "BBMPC1CIVIL3652022",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 30.18,
+     "start": [
+      13.010066948498642,
+      77.61982738995619
+     ],
+     "end": [
+      13.009944923618143,
+      77.6200762381157
+     ],
+     "from_landmark": "W0348",
+     "to_landmark": "W0365",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALTING"
+    },
+    {
+     "n": 3,
+     "length_m": 42.53,
+     "start": [
+      13.009850618782483,
+      77.619755865035
+     ],
+     "end": [
+      13.009677750043213,
+      77.62010604057805
+     ],
+     "from_landmark": "W0365",
+     "to_landmark": "W0367",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 4,
+     "length_m": 72.22,
+     "start": [
+      13.011347258409382,
+      77.61827677413623
+     ],
+     "end": [
+      13.010731325927743,
+      77.61806517860697
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0336",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 72.02,
+     "start": [
+      13.011300772970618,
+      77.61850923117123
+     ],
+     "end": [
+      13.010684840333626,
+      77.61830359609553
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0336",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 88.86,
+     "start": [
+      13.01121361280432,
+      77.61918872091529
+     ],
+     "end": [
+      13.010452509366187,
+      77.6189386762729
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0336",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 1,
+     "length_m": 161.23,
+     "start": [
+      13.019876537093728,
+      77.62205898750857
+     ],
+     "end": [
+      13.018450857375493,
+      77.62179374695054
+     ],
+     "from_landmark": "W0064",
+     "to_landmark": "W0151",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 146.3,
+     "start": [
+      13.014498102499447,
+      77.61927068271756
+     ],
+     "end": [
+      13.013346412974178,
+      77.61861801206719
+     ],
+     "from_landmark": "W0210",
+     "to_landmark": "W0320",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0271",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "30",
+     "kind": "S",
+     "street_id": "W0271",
+     "series": "S1067"
+    },
+    "section3_street_id": "W0271",
+    "note": ""
+   }
+  }
+ ]
+}

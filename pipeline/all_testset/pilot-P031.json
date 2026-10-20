@@ -1,0 +1,50 @@
+{
+ "file": "P031.pdf",
+ "job_from_filename": "064-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 65,
+   "ward_name": "Kadu Malleshwara Ward",
+   "zone": "West",
+   "street_id": [
+    "W0007",
+    "W0032"
+   ],
+   "segment_no": "65/S-W0032/S12936",
+   "total_length_m": 67.07,
+   "job_no": "064-23-000005",
+   "work_name": "Improvements to Road and Drain Vyalikaval and Surrounding area in ward No 64",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "100",
+   "work_order_date": "2023-01-18",
+   "extension_days": 3,
+   "dlp_from": "2024-03-12",
+   "dlp_to": "2025-03-11",
+   "contractor_name": "NISCHALKLAKSHMAN",
+   "contractor_reg_no": "BBMPC1CIVIL1582021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 67.07,
+     "start": [
+      13.006956185903666,
+      77.57392708147012
+     ],
+     "end": [
+      13.006353004973636,
+      77.57392952013875
+     ],
+     "from_landmark": "Sai Babba temple",
+     "to_landmark": "road",
+     "work_type": "Concrete Road",
+     "other_work": "road"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P031.json"
+}

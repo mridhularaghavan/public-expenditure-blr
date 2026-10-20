@@ -1,0 +1,85 @@
+{
+ "file": "015-23-000009__1",
+ "job_from_filename": "015-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0188",
+    "W0190",
+    "O0192",
+    "W0250",
+    "W0319",
+    "W0313"
+   ],
+   "street_id": "W0319",
+   "segment_no": "11/S-W0319/S12313",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "Yelahanka",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Vesper Groups",
+   "total_length_m": 228.03,
+   "job_no": "015-23-000009",
+   "work_name": "Improvements to Footpaths in Ward No. 15 (Kuvempunagara)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/185/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 5,
+   "dlp_from": "2023-11-02",
+   "dlp_to": "2024-11-01",
+   "contractor_name": "Venkateshappas",
+   "contractor_reg_no": "BBMPC1CIVIL272021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 180.61,
+     "start": [
+      13.078589983230689,
+      77.53606438636781
+     ],
+     "end": [
+      13.080032153039589,
+      77.53683149814607
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Vesper Groups",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Covering Slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 47.42,
+     "start": [
+      13.078344395502603,
+      77.53538310527803
+     ],
+     "end": [
+      13.078751966491968,
+      77.53551185131074
+     ],
+     "from_landmark": "Abbigere Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Covering Slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0319",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "S",
+     "street_id": "W0319",
+     "series": "S12313"
+    },
+    "section3_street_id": "W0319",
+    "note": ""
+   }
+  }
+ ]
+}

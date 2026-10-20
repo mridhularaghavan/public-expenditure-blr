@@ -1,0 +1,65 @@
+{
+ "file": "198-23-000014__1",
+ "job_from_filename": "198-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0057",
+    "W0059"
+   ],
+   "street_id": "W0059",
+   "segment_no": "170/S-W0059/S4140",
+   "ward_no": 170,
+   "ward_name": "Jayanagara East",
+   "zone": "South",
+   "street_name": "B Main Rd",
+   "significant_landmark": "East End Main road",
+   "total_length_m": 69.77,
+   "job_no": "198-23-000014",
+   "work_name": "Improvements to drains and footpath of 39th cross from East End main road to East End B main road in ward No. 198 J P Nagara",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/JN/TEND/WO/PR/84/22-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 90,
+   "dlp_from": "2023-04-26",
+   "dlp_to": "2024-04-25",
+   "contractor_name": "MAHEDVATS",
+   "contractor_reg_no": "BBMPC1CIVIL82021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 69.77,
+     "start": [
+      12.920490844364702,
+      77.59706854820253
+     ],
+     "end": [
+      12.920490844364702,
+      77.5977122783661
+     ],
+     "from_landmark": "East End main road",
+     "to_landmark": "East End B Main road",
+     "work_type": "Footpath Layering",
+     "other_work": "Drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0059",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "170",
+     "kind": "S",
+     "street_id": "W0059",
+     "series": "S4140"
+    },
+    "section3_street_id": "W0059",
+    "note": ""
+   }
+  }
+ ]
+}

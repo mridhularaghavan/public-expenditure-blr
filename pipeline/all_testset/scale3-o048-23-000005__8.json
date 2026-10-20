@@ -1,0 +1,108 @@
+{
+ "file": "o048-23-000005__8",
+ "job_from_filename": "o048-23-000005__8",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0171",
+    "W0173",
+    "W0181",
+    "W0177",
+    "W0189",
+    "W0187",
+    "W0167",
+    "W0159",
+    "W0165",
+    "W0112",
+    "I0151",
+    "W0136",
+    "W0169",
+    "W0155",
+    "W0185",
+    "W0171",
+    "W0173",
+    "W0181",
+    "W0177",
+    "W0189",
+    "W0187",
+    "W0167",
+    "W0159",
+    "W0165",
+    "W0112",
+    "I0151",
+    "W0169",
+    "W0155",
+    "W0185"
+   ],
+   "street_id": "W0136",
+   "segment_no": "61/S-W0136/S13260",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "1st Main Rd S K G",
+   "significant_landmark": "SK Garden Main Road",
+   "total_length_m": 1010.14,
+   "job_no": null,
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at D.J. Halli, S.R Block Slum, Vishweshwaraiah Layout & Muneshwara Temple Back side, SR Block Amudha Gully Slum, Velangana Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams town, Srinivasnagar Slum, Thippu Mohalla Zanda Galli & surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 05, (Govt SI No: 25,26,28,57,43,44,58,61,40,45)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/WO/000073/2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": null,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2024-10-29",
+   "contractor_name": "SriAbbuSambaslvaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 504.91,
+     "start": [
+      13.004480897789149,
+      77.60394853083653
+     ],
+     "end": [
+      13.002836402141126,
+      77.6082757007783
+     ],
+     "from_landmark": "SK Garden Main Road",
+     "to_landmark": "SK Garden Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 505.23,
+     "start": [
+      13.004512000844358,
+      77.60396242276896
+     ],
+     "end": [
+      13.002868292808401,
+      77.60829266750866
+     ],
+     "from_landmark": "SK Garden Main Road",
+     "to_landmark": "SK Garden Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0136",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0136",
+     "series": "S13260"
+    },
+    "section3_street_id": "W0136",
+    "note": ""
+   }
+  }
+ ]
+}

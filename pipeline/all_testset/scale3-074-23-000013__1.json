@@ -1,0 +1,124 @@
+{
+ "file": "074-23-000013__1",
+ "job_from_filename": "074-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0017",
+    "W0080",
+    "W0072",
+    "W0086",
+    "W0017",
+    "W0015",
+    "W0072",
+    "W0017",
+    "W0015",
+    "W0072",
+    "W0041",
+    "W0030",
+    "W0020"
+   ],
+   "street_id": "W0041",
+   "segment_no": "32/S-W0041/S11957",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "2nd Crs Atm Ananda Clony",
+   "significant_landmark": "Ganesha Block",
+   "total_length_m": 510.11,
+   "job_no": "074-23-",
+   "work_name": "Improvements To Roads & Drain In Ganesha Block 4th Cross And Surrounding Area In Ward No 74 Kavalbyrasandra",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000181/2022-23",
+   "work_order_date": "2023-03-02",
+   "extension_days": null,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-29",
+   "contractor_name": "CSambasivaReddy",
+   "contractor_reg_no": "18445",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 106.56,
+     "start": [
+      13.023321066592628,
+      77.60040863946921
+     ],
+     "end": [
+      13.024206578881543,
+      77.6007820576167
+     ],
+     "from_landmark": "Dinnur Main Road",
+     "to_landmark": "Ganesha Block",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 97.27,
+     "start": [
+      13.024068025743277,
+      77.60125541136793
+     ],
+     "end": [
+      13.024361455512333,
+      77.60041307448769
+     ],
+     "from_landmark": "Ganesha Block",
+     "to_landmark": "Ganesha Block",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 96.74,
+     "start": [
+      13.024095175749132,
+      77.60126399572516
+     ],
+     "end": [
+      13.024376074776805,
+      77.60041951275561
+     ],
+     "from_landmark": "Ganesha Block",
+     "to_landmark": "Ganesha Block",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 209.54,
+     "start": [
+      13.025513009975462,
+      77.60271216991728
+     ],
+     "end": [
+      13.027286447338932,
+      77.60336549161866
+     ],
+     "from_landmark": "Athmananda Colony",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0041",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0041",
+     "series": "S11957"
+    },
+    "section3_street_id": "W0041",
+    "note": ""
+   }
+  }
+ ]
+}

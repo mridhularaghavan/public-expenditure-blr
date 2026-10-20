@@ -1,0 +1,135 @@
+{
+ "file": "074-23-000001__1",
+ "job_from_filename": "074-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0099",
+    "W0109",
+    "W0107",
+    "W0113",
+    "W0098",
+    "W0106",
+    "W0097",
+    "W"
+   ],
+   "street_id": "W0099, W0109, W0107, W0113, W0000 11/",
+   "segment_no": "43/C-W0099/S055650",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "NA, Subhash Chandra Bose Lyt, 3rd Crs, 16th Crs",
+   "significant_landmark": "Nandini Layout",
+   "total_length_m": 457.9,
+   "job_no": "074-23-000001",
+   "work_name": "AUGMENTATION OF WATER SUPPLY THROUGH BOREWELLS NETWORK OF PIPELINE GROUND WATER RECHARGE FACILITIES IN MAHALAKSHMILAYOUT CONSTITUENCY",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/83/2022-23",
+   "work_order_date": "2022-11-04",
+   "extension_days": null,
+   "dlp_from": "2023-02-03",
+   "dlp_to": "2026-02-03",
+   "contractor_name": "T N ARASU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 157.68,
+     "start": [
+      13.017115,
+      77.536931
+     ],
+     "end": [
+      13.017115,
+      77.537357
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 87.91,
+     "start": [
+      13.015732,
+      77.536805
+     ],
+     "end": [
+      13.015642,
+      77.536542
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 48.76,
+     "start": [
+      13.016814,
+      77.53651
+     ],
+     "end": [
+      13.016904,
+      77.536904
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 110.35,
+     "start": [
+      13.017159,
+      77.536019
+     ],
+     "end": [
+      13.01621,
+      77.53633
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 52.6,
+     "start": [
+      13.016203,
+      77.535842
+     ],
+     "end": [
+      13.015781,
+      77.536022
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0099",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0099",
+     "series": "S055650"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

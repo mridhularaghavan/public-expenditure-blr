@@ -1,0 +1,814 @@
+{
+ "file": "184-23-000003__3",
+ "job_from_filename": "184-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1060",
+    "W0436",
+    "W0426",
+    "W0415",
+    "W0426",
+    "W0415",
+    "W0417",
+    "W0426",
+    "W0428",
+    "W0419",
+    "W0426",
+    "W0439",
+    "W0428",
+    "W0439",
+    "W0702",
+    "W1092",
+    "W1096",
+    "W1098",
+    "W1100",
+    "W1094",
+    "W1271",
+    "W0214",
+    "W0223",
+    "W0216",
+    "W0245",
+    "W0216",
+    "W0239",
+    "W0233",
+    "W0235",
+    "W0237",
+    "W0214",
+    "W0216",
+    "W0239",
+    "W0216",
+    "W0237",
+    "W0214",
+    "W0225",
+    "W0216",
+    "W0200",
+    "W0245",
+    "W0212",
+    "W0235",
+    "W1062",
+    "W1211",
+    "W0317",
+    "W0321",
+    "W0357",
+    "W0319",
+    "W0359",
+    "W0357",
+    "W0357",
+    "W0359",
+    "W0357",
+    "W0370",
+    "W0357",
+    "W0359",
+    "W0708",
+    "W1098",
+    "W1267",
+    "W1269",
+    "W1269",
+    "W0728",
+    "W0705",
+    "W0772",
+    "W0757",
+    "W0747",
+    "W0748",
+    "W0742",
+    "W0744",
+    "W0772",
+    "W0755",
+    "W0744",
+    "W0742",
+    "W0744",
+    "W0702",
+    "W0708",
+    "I0699",
+    "W0702",
+    "W0708",
+    "W1062",
+    "W1211",
+    "W0600",
+    "W0631",
+    "W0641",
+    "W0396",
+    "W0389",
+    "W0389",
+    "W0542",
+    "W0546",
+    "W0538",
+    "W0587",
+    "W0560",
+    "W0591",
+    "W0548",
+    "W0562"
+   ],
+   "street_id": "W0389",
+   "segment_no": "184/S-W0389/S3112",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "UTTARAHALLI",
+   "total_length_m": 4119.92,
+   "job_no": "184-23-000003",
+   "work_name": "Comprehensive Development of roads, drains and other allied works at ward no 184 Uttarahalli.",
+   "sanctioned_amount": 170000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BSD/ONLINEWO/86/2022-23",
+   "work_order_date": "2022-09-27",
+   "extension_days": 6,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2026-06-12",
+   "contractor_name": "SRIRAGHAVENDRACIVILPROJECTSPROPSRIKUDAYKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL541CIVIL2015",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 168.04,
+     "start": [
+      12.888591747683078,
+      77.538620531559
+     ],
+     "end": [
+      12.889109444370867,
+      77.54007697105409
+     ],
+     "from_landmark": "W1211",
+     "to_landmark": "W1213",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALTING ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 149.85,
+     "start": [
+      12.90194954838388,
+      77.52679467201234
+     ],
+     "end": [
+      12.900631840498521,
+      77.52650499343873
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "NPS SCHOOL ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 93.97,
+     "start": [
+      12.902033212142245,
+      77.52654254436494
+     ],
+     "end": [
+      12.901855426622284,
+      77.52739012241365
+     ],
+     "from_landmark": "7TH MAIN",
+     "to_landmark": "4TH MAIN",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 184.62,
+     "start": [
+      12.902132562818954,
+      77.52748668193819
+     ],
+     "end": [
+      12.90050634414743,
+      77.52714335918428
+     ],
+     "from_landmark": "1ST CROSS",
+     "to_landmark": "NPS SCHOOL ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 106.05,
+     "start": [
+      12.901831896176343,
+      77.52747327089311
+     ],
+     "end": [
+      12.901635809040812,
+      77.52843081951143
+     ],
+     "from_landmark": "4TH MAIN",
+     "to_landmark": "W0435",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 11,
+     "length_m": 190.14,
+     "start": [
+      12.90160966407777,
+      77.52837717533113
+     ],
+     "end": [
+      12.899941609788367,
+      77.52799093723299
+     ],
+     "from_landmark": "W0426",
+     "to_landmark": "NPS SCHOOL ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 12,
+     "length_m": 91.32,
+     "start": [
+      12.905507847889117,
+      77.54751339554787
+     ],
+     "end": [
+      12.905383661213133,
+      77.548346221447
+     ],
+     "from_landmark": "BHCS MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 1,
+     "length_m": 171.73,
+     "start": [
+      12.88709878810962,
+      77.53758788108827
+     ],
+     "end": [
+      12.885561370350127,
+      77.53743767738344
+     ],
+     "from_landmark": "80FT ROAD",
+     "to_landmark": "W1098",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 24,
+     "length_m": 174.39,
+     "start": [
+      12.910514480401789,
+      77.54093527793886
+     ],
+     "end": [
+      12.910067417032456,
+      77.5424775481224
+     ],
+     "from_landmark": "5TH MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 25,
+     "length_m": 187.84,
+     "start": [
+      12.910164150109992,
+      77.54082530736925
+     ],
+     "end": [
+      12.909688327584053,
+      77.54248827695847
+     ],
+     "from_landmark": "5TH MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 27,
+     "length_m": 38.71,
+     "start": [
+      12.910498793981313,
+      77.54091113805772
+     ],
+     "end": [
+      12.91016676451697,
+      77.54080384969713
+     ],
+     "from_landmark": "W0214",
+     "to_landmark": "W0216",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 28,
+     "length_m": 43.88,
+     "start": [
+      12.909714471702403,
+      77.54229247570039
+     ],
+     "end": [
+      12.909345839381169,
+      77.54214897751808
+     ],
+     "from_landmark": "W0216",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 29,
+     "length_m": 45.0,
+     "start": [
+      12.909811204916512,
+      77.54195585846902
+     ],
+     "end": [
+      12.909433422286872,
+      77.5418069958687
+     ],
+     "from_landmark": "W0216",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 31,
+     "length_m": 313.45,
+     "start": [
+      12.912104032572325,
+      77.54309982061388
+     ],
+     "end": [
+      12.90941642859116,
+      77.54253655672075
+     ],
+     "from_landmark": "HANUMAHILLS MAIN ROAD",
+     "to_landmark": "LAKE GATE",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 32,
+     "length_m": 29.91,
+     "start": [
+      12.909907938093191,
+      77.54161387681961
+     ],
+     "end": [
+      12.909656954638423,
+      77.54151463508607
+     ],
+     "from_landmark": "W0216",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 39,
+     "length_m": 209.42,
+     "start": [
+      12.888267533050703,
+      77.53669738769533
+     ],
+     "end": [
+      12.888181250053627,
+      77.53861516714096
+     ],
+     "from_landmark": "W1275",
+     "to_landmark": "80FT ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 41,
+     "length_m": 152.67,
+     "start": [
+      12.908658247145011,
+      77.53450602293016
+     ],
+     "end": [
+      12.909596823148306,
+      77.53416538238527
+     ],
+     "from_landmark": "BEST CLUB ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 42,
+     "length_m": 67.3,
+     "start": [
+      12.90934845379671,
+      77.53441482782365
+     ],
+     "end": [
+      12.908775896140824,
+      77.53421366214754
+     ],
+     "from_landmark": "BEST CLUB ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 43,
+     "length_m": 78.56,
+     "start": [
+      12.909552378124564,
+      77.53419220444754
+     ],
+     "end": [
+      12.908890930660972,
+      77.533937394619
+     ],
+     "from_landmark": "BEST CLUB ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 44,
+     "length_m": 65.16,
+     "start": [
+      12.90882557014465,
+      77.53391325473787
+     ],
+     "end": [
+      12.908294842119389,
+      77.53365844488145
+     ],
+     "from_landmark": "BEST CLUB ROAD",
+     "to_landmark": "W0370",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 45,
+     "length_m": 83.25,
+     "start": [
+      12.908077844621998,
+      77.53403395414354
+     ],
+     "end": [
+      12.908391575882844,
+      77.53333365797997
+     ],
+     "from_landmark": "VISHNUVARDHANA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 46,
+     "length_m": 61.76,
+     "start": [
+      12.908718378860899,
+      77.53418684005739
+     ],
+     "end": [
+      12.90851837548905,
+      77.53378182649614
+     ],
+     "from_landmark": "BEST CLUB ROAD",
+     "to_landmark": "W0357",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 14,
+     "length_m": 104.2,
+     "start": [
+      12.90524770941292,
+      77.54734441637993
+     ],
+     "end": [
+      12.90512744429726,
+      77.54829660058023
+     ],
+     "from_landmark": "BHCS MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 76.44,
+     "start": [
+      12.885624122280165,
+      77.53740012645723
+     ],
+     "end": [
+      12.885681644868882,
+      77.53669738769533
+     ],
+     "from_landmark": "W1271",
+     "to_landmark": "W1267",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 49.26,
+     "start": [
+      12.886126137154397,
+      77.53722846508028
+     ],
+     "end": [
+      12.885686874194477,
+      77.53716945648195
+     ],
+     "from_landmark": "W1098",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 104.06,
+     "start": [
+      12.903580986624036,
+      77.5462728738785
+     ],
+     "end": [
+      12.902650231495903,
+      77.54617631435396
+     ],
+     "from_landmark": "HINDUSTHAN GRANITE FACTORY ROAD",
+     "to_landmark": "SHANTHINIKETHAN SCHOOL",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 19,
+     "length_m": 37.35,
+     "start": [
+      12.901485475466112,
+      77.54498273134233
+     ],
+     "end": [
+      12.901157355784957,
+      77.5449089705944
+     ],
+     "from_landmark": "AGARBATTI FACTORY ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 20,
+     "length_m": 63.14,
+     "start": [
+      12.901468481230253,
+      77.5465974211693
+     ],
+     "end": [
+      12.901565217634381,
+      77.54717141389847
+     ],
+     "from_landmark": "T LAKSHMAIAH ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 21,
+     "length_m": 46.3,
+     "start": [
+      12.902020139681854,
+      77.54664570093156
+     ],
+     "end": [
+      12.902103803416592,
+      77.54706412553789
+     ],
+     "from_landmark": "T LAKSHMAIAH ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 18,
+     "length_m": 50.14,
+     "start": [
+      12.901532536420941,
+      77.54477620124818
+     ],
+     "end": [
+      12.901097222509,
+      77.54465550184251
+     ],
+     "from_landmark": "AGARBATTI FACTORY ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 22,
+     "length_m": 48.43,
+     "start": [
+      12.901761304825254,
+      77.54662156105043
+     ],
+     "end": [
+      12.90182143819966,
+      77.54706412553789
+     ],
+     "from_landmark": "T LAKSHMAIAH ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 23,
+     "length_m": 26.62,
+     "start": [
+      12.902075044010923,
+      77.54706948995592
+     ],
+     "end": [
+      12.901835817917489,
+      77.54706144332887
+     ],
+     "from_landmark": "W0742",
+     "to_landmark": "W0744",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 13,
+     "length_m": 92.06,
+     "start": [
+      12.905502618977682,
+      77.54750803112985
+     ],
+     "end": [
+      12.905377125070581,
+      77.54834756255151
+     ],
+     "from_landmark": "BHCS MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN FLAGGIN COURSE"
+    },
+    {
+     "n": 15,
+     "length_m": 104.28,
+     "start": [
+      12.905254245558844,
+      77.54734843969345
+     ],
+     "end": [
+      12.905123522607743,
+      77.54830062389375
+     ],
+     "from_landmark": "BHCS MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN FLAGGIN COURSE"
+    },
+    {
+     "n": 17,
+     "length_m": 59.57,
+     "start": [
+      12.905371896156423,
+      77.54836499691011
+     ],
+     "end": [
+      12.904843775262774,
+      77.5482738018036
+     ],
+     "from_landmark": "W0702",
+     "to_landmark": "BALAJI LAKE SIDE APARTMENT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN FLAGGIN COURSE"
+    },
+    {
+     "n": 40,
+     "length_m": 212.72,
+     "start": [
+      12.888251845235262,
+      77.53670275211336
+     ],
+     "end": [
+      12.888155103685008,
+      77.53865003585817
+     ],
+     "from_landmark": "W1275",
+     "to_landmark": "80FT ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 33,
+     "length_m": 84.63,
+     "start": [
+      12.903826747231502,
+      77.54070729017258
+     ],
+     "end": [
+      12.903165284621256,
+      77.54032105207445
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 34,
+     "length_m": 26.54,
+     "start": [
+      12.903546998435921,
+      77.53914892673494
+     ],
+     "end": [
+      12.90332999681821,
+      77.53904700279237
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 35,
+     "length_m": 26.24,
+     "start": [
+      12.906043810730615,
+      77.52841472625732
+     ],
+     "end": [
+      12.90609609972682,
+      77.52865076065065
+     ],
+     "from_landmark": "7TH MAIN",
+     "to_landmark": "APPROACH",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 36,
+     "length_m": 67.74,
+     "start": [
+      12.906059497430636,
+      77.52838790416719
+     ],
+     "end": [
+      12.906655591301721,
+      77.5285166501999
+     ],
+     "from_landmark": "3RD CROSS",
+     "to_landmark": "CULVERT JUNCTION",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 37,
+     "length_m": 51.21,
+     "start": [
+      12.906692193510656,
+      77.52851128578187
+     ],
+     "end": [
+      12.907141877354537,
+      77.52861320972443
+     ],
+     "from_landmark": "CULVERT JUNCTION",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 38,
+     "length_m": 81.97,
+     "start": [
+      12.905374510613514,
+      77.54214562475681
+     ],
+     "end": [
+      12.904911751281915,
+      77.54243128001691
+     ],
+     "from_landmark": "MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0389",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0389",
+     "series": "S3112"
+    },
+    "section3_street_id": "W0389",
+    "note": ""
+   }
+  }
+ ]
+}

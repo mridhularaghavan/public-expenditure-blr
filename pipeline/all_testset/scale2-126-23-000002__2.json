@@ -1,0 +1,179 @@
+{
+ "file": "126-23-000002__2",
+ "job_from_filename": "126-23-000002",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0054",
+    "W0055",
+    "W0057",
+    "W0307",
+    "10309",
+    "W0090",
+    "W0117"
+   ],
+   "street_id": "W0055",
+   "segment_no": "63/S-W0055/S5467",
+   "ward_no": 63,
+   "ward_name": "Jayamahal",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Development of Asphalting work and RCC drain work at Benson cross roads and surrounding area in ward No.",
+   "total_length_m": 348.63,
+   "job_no": "126-23-000002",
+   "work_name": "Development of Asphalting work and RCC drain work at Benson cross roads and surrounding area in ward No.126",
+   "sanctioned_amount": 2700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/AE/WO/000129/22-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 3,
+   "dlp_from": "2023-05-20",
+   "dlp_to": "2024-05-19",
+   "contractor_name": "BSGurubabu",
+   "contractor_reg_no": "BBMP/PWD: 024376",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 83.58,
+     "start": [
+      13.001366627521772,
+      77.6015052945695
+     ],
+     "end": [
+      13.000616020346516,
+      77.60154674397018
+     ],
+     "from_landmark": "Benson road",
+     "to_landmark": "Benson",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 2,
+     "length_m": 92.81,
+     "start": [
+      13.000501263150534,
+      77.60164690544828
+     ],
+     "end": [
+      12.999689084675904,
+      77.60184434674008
+     ],
+     "from_landmark": "Benson cross road",
+     "to_landmark": "Benson cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 172.24,
+     "start": [
+      12.997761055496284,
+      77.60512013840334
+     ],
+     "end": [
+      12.99800566110804,
+      77.60655829122823
+     ],
+     "from_landmark": "Harish road",
+     "to_landmark": "Harish road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0055",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "63",
+     "kind": "S",
+     "street_id": "W0055",
+     "series": "S5467"
+    },
+    "section3_street_id": "W0055",
+    "note": ""
+   },
+   "job_no_as_read": "126-23-00002"
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0100",
+    "10215",
+    "W0096",
+    "W0094",
+    "W0084",
+    "W0082",
+    "W0136",
+    "10215",
+    "W0112"
+   ],
+   "street_id": "I0215",
+   "segment_no": "62/S-10215/S5465",
+   "ward_no": 62,
+   "ward_name": "Ramaswamy Palya",
+   "zone": "East",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Development of Asphalting work and RCC drain work at Benson cross roads and surrounding area in ward No.",
+   "total_length_m": 257.17,
+   "job_no": "126-23-000002",
+   "work_name": "Development of Asphalting work and RCC drain work at Benson cross roads and surrounding area in ward No.126",
+   "sanctioned_amount": 2700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/AE/WO/000129/22-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 3,
+   "dlp_from": "2023-05-20",
+   "dlp_to": "2024-05-19",
+   "contractor_name": "BSGurubabu",
+   "contractor_reg_no": "BBMP/PWD: 024376",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 216.84,
+     "start": [
+      13.00647372953196,
+      77.6048347041349
+     ],
+     "end": [
+      13.00471642333384,
+      77.60396693736867
+     ],
+     "from_landmark": "1st ITI park",
+     "to_landmark": "1st ITI park",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 40.33,
+     "start": [
+      13.00466301240734,
+      77.60393915634958
+     ],
+     "end": [
+      13.004330547599576,
+      77.6037904660162
+     ],
+     "from_landmark": "1st ITI park",
+     "to_landmark": "1st ITI park",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "I0215",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "I0215",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

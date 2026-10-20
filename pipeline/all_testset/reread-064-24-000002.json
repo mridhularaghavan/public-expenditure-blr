@@ -1,0 +1,137 @@
+{
+ "file": "WB-RH--34659841-ROAD HISTORY_0001.pdf",
+ "job_from_filename": "064-24-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0198",
+    "W0198",
+    "W0179",
+    "W0196",
+    "W0198",
+    "W0179",
+    "W0196",
+    "W0198",
+    "W0067"
+   ],
+   "street_id": "W0198",
+   "segment_no": "22/S-W0198/S13720",
+   "ward_no": 22,
+   "ward_name": "Vishwanatha Nagenahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "V Nagenahalli Main Road",
+   "total_length_m": 244.33,
+   "job_no": "064-24-000002",
+   "work_name": "Desilting of Drains, Removal of Silt and Debris in Ward No. 64, Vishwanatha Nagenahalli for the Year 2023-24",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/H/AE/WO/34/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-08-23",
+   "dlp_to": "2025-08-23",
+   "contractor_name": "ChethanP",
+   "contractor_reg_no": "18620",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 66.32,
+     "start": [
+      13.039168971615762,
+      77.60667486549718
+     ],
+     "end": [
+      13.03917523664586,
+      77.60606269588655
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 69.46,
+     "start": [
+      13.039211260530951,
+      77.60667754809862
+     ],
+     "end": [
+      13.039217003482529,
+      77.60603640638465
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 29.31,
+     "start": [
+      13.039482397966806,
+      77.60601899951342
+     ],
+     "end": [
+      13.039219079684301,
+      77.60600773188943
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 37.45,
+     "start": [
+      13.03947971985618,
+      77.60598574700305
+     ],
+     "end": [
+      13.039155855988707,
+      77.60602705998996
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 41.79,
+     "start": [
+      13.039925995554478,
+      77.60654485220837
+     ],
+     "end": [
+      13.039550856869514,
+      77.60652215384843
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0198",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "22",
+     "kind": "S",
+     "street_id": "W0198",
+     "series": "S13720"
+    },
+    "section3_street_id": "W0198",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

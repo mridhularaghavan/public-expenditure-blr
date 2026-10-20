@@ -1,0 +1,239 @@
+{
+ "file": "106-23-000015__1",
+ "job_from_filename": "106-23-000015",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1207",
+    "W0885",
+    "W0860",
+    "W1170"
+   ],
+   "street_id": "W0511",
+   "segment_no": "54/S-W0688/S13554",
+   "ward_no": 82,
+   "ward_name": "Garudachar Palya",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Bhima jeweller beside road Ayyappa Nagara,ICIC Bank beside, Euro school road",
+   "total_length_m": 214.05,
+   "job_no": "106-23-000015",
+   "work_name": "Maintenance of culverts and Drains in Hudi, Kodigehalli, Ayyappanagar, Thigalarap alya, Basavanna Nagara, Seetharama palya and Surrounding area in Hudi Ward No:106 (Rs.20.00 Lakhs) Construction of roads and drains at Sumadhura savan appartment Road and Euro School road and surrounding area in Hudi Ward No:106. (Rs.34.00 Lakhs) Construction of CC Drains and Roads in Ayyappanagar and surrounding area in Hudi Ward No:106 (Rs.20.00 Lakhs)",
+   "sanctioned_amount": 7400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/16-15/WO/328/ 2024-25",
+   "work_order_date": "2024-02-11",
+   "extension_days": 0,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-29",
+   "contractor_name": "SriSRVenugopalContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 93.82,
+     "start": [
+      12.99190759295094,
+      77.71327316390867
+     ],
+     "end": [
+      12.991149852877513,
+      77.7128922553624
+     ],
+     "from_landmark": "Sumadhura savan appartment, Euro School road",
+     "to_landmark": "CH 00 to CH 94",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 3,
+     "length_m": 6.16,
+     "start": [
+      12.998448638760149,
+      77.72117855196024
+     ],
+     "end": [
+      12.998466928527339,
+      77.72112490286922
+     ],
+     "from_landmark": "Near car point Basi reddy lyt Hoodi",
+     "to_landmark": "CH 00 to CH 6",
+     "work_type": "Others",
+     "other_work": "Deck Slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 114.07,
+     "start": [
+      12.992263136518018,
+      77.71870194513333
+     ],
+     "end": [
+      12.993256032382504,
+      77.71892727131566
+     ],
+     "from_landmark": "Bhima jeweller beside road Ayyappa Nagara",
+     "to_landmark": "Road CH 00 to CH 113 and Drain CH 00 to 31",
+     "work_type": "Others",
+     "other_work": "CC Road and Drian"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0688",
+     "series": "S13554"
+    },
+    "section3_street_id": "W0511",
+    "note": "conflict W0688 vs W0511"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0528",
+    "W0530",
+    "W0503",
+    "W0532",
+    "W0511",
+    "W0516"
+   ],
+   "street_id": "W0511",
+   "segment_no": "82/S-W0511/S13553",
+   "ward_no": 82,
+   "ward_name": "Garudachar Palya",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Sumadhura savan Appartment,Euro school road,",
+   "total_length_m": 327.06,
+   "job_no": "106-23-000015",
+   "work_name": "Maintenance of culverts and Drains in Hudi, Kodigehalli, Ayyappanagar, Thigalarap alya, Basavanna Nagara, Seetharama palya and Surrounding area in Hudi Ward No:106 (Rs.20.00 Lakhs) Construction of roads and drains at Sumadhura savan appartment Road and Euro School road and surrounding area in Hudi Ward No:106. (Rs.34.00 Lakhs) Construction of CC Drains and Roads in Ayyappanagar and surrounding area in Hudi Ward No:106 (Rs.20.00 Lakhs)",
+   "sanctioned_amount": 7400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/16-15/WO/328/ 2024-25",
+   "work_order_date": "2024-02-11",
+   "extension_days": 0,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-29",
+   "contractor_name": "SriSRVenugopalContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 39.24,
+     "start": [
+      12.98650840164242,
+      77.71136851652314
+     ],
+     "end": [
+      12.98650840164242,
+      77.71100638515875
+     ],
+     "from_landmark": "1st cross Santhosh roadAyyappa nagara",
+     "to_landmark": "CH 00 to CH 37",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 50.29,
+     "start": [
+      12.986205299302167,
+      77.7113658340686
+     ],
+     "end": [
+      12.986213138160451,
+      77.71090176943127
+     ],
+     "from_landmark": "3rd cross Harika Annexe road Ayyappa nagara",
+     "to_landmark": "CH 00 to CH 50",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 46.49,
+     "start": [
+      12.985105065104518,
+      77.71333997894381
+     ],
+     "end": [
+      12.985523139084677,
+      77.7133453438529
+     ],
+     "from_landmark": "Sumadhura savan Appartment ,Euro school road",
+     "to_landmark": "CH 00 to CH 46",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 31.36,
+     "start": [
+      12.98506325766783,
+      77.71324341057993
+     ],
+     "end": [
+      12.985026676154941,
+      77.71295638794301
+     ],
+     "from_landmark": "Euro school road",
+     "to_landmark": "CH 00 to CH 30",
+     "work_type": "Others",
+     "other_work": "Drain covering Slabs"
+    },
+    {
+     "n": 1,
+     "length_m": 44.31,
+     "start": [
+      12.988962504002869,
+      77.71569227796861
+     ],
+     "end": [
+      12.98858885561811,
+      77.71555010787739
+     ],
+     "from_landmark": "SV Subharao house, Sumadhura savan Appartment road",
+     "to_landmark": "CH 00 to CH 44",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 115.37,
+     "start": [
+      12.98880572852526,
+      77.71647287224296
+     ],
+     "end": [
+      12.988189077353299,
+      77.71680817906183
+     ],
+     "from_landmark": "Sumadhura savan appartment road",
+     "to_landmark": "CH 00 to CH 115",
+     "work_type": "Others",
+     "other_work": "CC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0511",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "82",
+     "kind": "S",
+     "street_id": "W0511",
+     "series": "S13553"
+    },
+    "section3_street_id": "W0511",
+    "note": ""
+   }
+  }
+ ]
+}

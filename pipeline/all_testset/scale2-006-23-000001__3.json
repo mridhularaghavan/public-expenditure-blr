@@ -1,0 +1,694 @@
+{
+ "file": "006-23-000001__3",
+ "job_from_filename": "006-23-000001",
+ "n_sheets": 6,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0302",
+    "W0294",
+    "W0292",
+    "W0589"
+   ],
+   "street_id": "W0589",
+   "segment_no": "6/S-W0589/S5448",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Rachenahalli lake Near",
+   "total_length_m": 196.08,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06(Package 02) (Package Consists of 11 Works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": 0,
+   "dlp_from": "2022-06-16",
+   "dlp_to": "2026-06-15",
+   "contractor_name": "CGChandrappa",
+   "contractor_reg_no": "CBSC1CIVIL124102020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 196.08,
+     "start": [
+      13.060713693157286,
+      77.6109141111374
+     ],
+     "end": [
+      13.062208223588941,
+      77.61160612106325
+     ],
+     "from_landmark": "Buddis School Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0589",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0589",
+     "series": "S5448"
+    },
+    "section3_street_id": "W0589",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0086",
+    "W0203",
+    "W0205",
+    "W0201",
+    "W0177",
+    "W0177",
+    "W0201",
+    "W0203",
+    "W0205"
+   ],
+   "street_id": "W0086",
+   "segment_no": "6/S-W0086/S5440",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": "Shabari Nagar Main Rd",
+   "significant_landmark": "Shabarinagara",
+   "total_length_m": 287.01,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of roads in ward no. 06 (Package 02) (Package Consists of 11 Works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": 0,
+   "dlp_from": "2022-06-19",
+   "dlp_to": "2026-06-18",
+   "contractor_name": "CGChandrappa",
+   "contractor_reg_no": "CBSC1civil124102020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 138.03,
+     "start": [
+      13.071228456803093,
+      77.6381581345369
+     ],
+     "end": [
+      13.07123263296122,
+      77.63943249203496
+     ],
+     "from_landmark": "Shabarinagara Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 33.09,
+     "start": [
+      13.07125471506066,
+      77.63852979254516
+     ],
+     "end": [
+      13.07155226498428,
+      77.63852657447893
+     ],
+     "from_landmark": "Ganesha Temple Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 4,
+     "length_m": 38.32,
+     "start": [
+      13.071252626981792,
+      77.63882585541518
+     ],
+     "end": [
+      13.071597158462314,
+      77.63881941928274
+     ],
+     "from_landmark": "Ganesha Temple Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 5,
+     "length_m": 38.78,
+     "start": [
+      13.071257847159018,
+      77.63911440943673
+     ],
+     "end": [
+      13.071606554764145,
+      77.63911762746206
+     ],
+     "from_landmark": "Ganesha Temple Road 13th Crs",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 6,
+     "length_m": 38.79,
+     "start": [
+      13.071256803139502,
+      77.63942978066319
+     ],
+     "end": [
+      13.071605510726219,
+      77.6394394349028
+     ],
+     "from_landmark": "Ganesha Temple Road 14th Crs",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0086",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0086",
+     "series": "S5440"
+    },
+    "section3_street_id": "W0086",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0784",
+    "W0759",
+    "W1157",
+    "W1201",
+    "W1189",
+    "W0754",
+    "W1147",
+    "W1159",
+    "W1151",
+    "W1169",
+    "W1161",
+    "W1171",
+    "W1181",
+    "W1179",
+    "W1155",
+    "W1405",
+    "W0759",
+    "W1409",
+    "W1413",
+    "W0962",
+    "W1405",
+    "W0954",
+    "W0759",
+    "W0956",
+    "W0964",
+    "W0956",
+    "W0964",
+    "W1211"
+   ],
+   "street_id": "W0754",
+   "segment_no": "6/S-W0754/S5451",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Bharathnagara",
+   "total_length_m": 1135.6,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06(Package 02) (Package Consists of 11 Works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": 0,
+   "dlp_from": "2022-06-19",
+   "dlp_to": "2026-06-18",
+   "contractor_name": "CGChandrappa",
+   "contractor_reg_no": "CBSC1CIVIL120422020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 285.04,
+     "start": [
+      13.05297177627047,
+      77.62541681528093
+     ],
+     "end": [
+      13.052342065309256,
+      77.62796759605409
+     ],
+     "from_landmark": "Bharathnagar 1st Main Road",
+     "to_landmark": "Julka masjid Road End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 3,
+     "length_m": 134.02,
+     "start": [
+      13.054152806609526,
+      77.62633681297304
+     ],
+     "end": [
+      13.053807904527632,
+      77.62752234935762
+     ],
+     "from_landmark": "Bharathnagar 1st Main Road",
+     "to_landmark": "Al Khayum Masjid Road End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 5,
+     "length_m": 82.45,
+     "start": [
+      13.05132564049729,
+      77.62669891119005
+     ],
+     "end": [
+      13.05115318754373,
+      77.62743920087816
+     ],
+     "from_landmark": "Anjanadri Layout 1st Main Road",
+     "to_landmark": "Abubakar Masjid Road End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 6,
+     "length_m": 82.54,
+     "start": [
+      13.051542512980195,
+      77.6267793774605
+     ],
+     "end": [
+      13.051346543877427,
+      77.62751430273057
+     ],
+     "from_landmark": "Anjanadri Layout main Road",
+     "to_landmark": "KM Naveed Store Beside Road End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 7,
+     "length_m": 84.69,
+     "start": [
+      13.05175938527288,
+      77.62685447931291
+     ],
+     "end": [
+      13.051547738820805,
+      77.62760549783708
+     ],
+     "from_landmark": "Anjanadri layout 1st main Road",
+     "to_landmark": "3rd cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 8,
+     "length_m": 51.02,
+     "start": [
+      13.051563416341986,
+      77.62767255306245
+     ],
+     "end": [
+      13.051448447830245,
+      77.62812852859498
+     ],
+     "from_landmark": "Nagakaliamma Temple Main Road",
+     "to_landmark": "W1211 Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 9,
+     "length_m": 50.73,
+     "start": [
+      13.05129428542377,
+      77.62756258249284
+     ],
+     "end": [
+      13.051215897722575,
+      77.6280239224434
+     ],
+     "from_landmark": "Nagakaliamma Temple Road",
+     "to_landmark": "Cross Road W1211",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": null,
+     "length_m": 81.69,
+     "start": [
+      13.050745570993376,
+      77.62790054082872
+     ],
+     "end": [
+      13.051437996144724,
+      77.6281526684761
+     ],
+     "from_landmark": "Abubakkar Masjid Road",
+     "to_landmark": "W0956 Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0754",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0754",
+     "series": "S5451"
+    },
+    "section3_street_id": "W0754",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0954",
+    "W0800",
+    "W0962",
+    "W1405",
+    "W1439",
+    "W1459",
+    "W1467",
+    "W1475"
+   ],
+   "street_id": "W1405",
+   "segment_no": "6/S-W1405/S5455",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Bharathnagara",
+   "total_length_m": 316.71,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of roads in ward no 06 (Package 02) (Package Consists of 11 Works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": 0,
+   "dlp_from": "2022-06-19",
+   "dlp_to": "2026-06-18",
+   "contractor_name": "CGChandrappa",
+   "contractor_reg_no": "CBSC1CIVIL120422020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 94.45,
+     "start": [
+      13.051328253419891,
+      77.6266747713089
+     ],
+     "end": [
+      13.052133032270342,
+      77.62695372104646
+     ],
+     "from_landmark": "Ajnajadri Layout 1st main Raod",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Providing CC road"
+    },
+    {
+     "n": 2,
+     "length_m": 40.72,
+     "start": [
+      13.050635827961123,
+      77.6291584968567
+     ],
+     "end": [
+      13.050999024953075,
+      77.62920677661897
+     ],
+     "from_landmark": "Abuvakkar masjid Road",
+     "to_landmark": "End1st Cross End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 60.29,
+     "start": [
+      13.050609698660544,
+      77.62951254844667
+     ],
+     "end": [
+      13.05114796169476,
+      77.62957960367204
+     ],
+     "from_landmark": "Abubakkar Masjid Road",
+     "to_landmark": "2nd Cross End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 60.74,
+     "start": [
+      13.050588795218095,
+      77.62970566749574
+     ],
+     "end": [
+      13.051132284147243,
+      77.62976199388505
+     ],
+     "from_landmark": "Abubakkar Masjid Road",
+     "to_landmark": "3rd Cross End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 60.51,
+     "start": [
+      13.05056266591254,
+      77.62992024421693
+     ],
+     "end": [
+      13.05110354197419,
+      77.62998193502428
+     ],
+     "from_landmark": "Abubakkar Masjid Road",
+     "to_landmark": "4th Cross End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1405",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W1405",
+     "series": "S5455"
+    },
+    "section3_street_id": "W1405",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0780",
+    "W0752",
+    "W0746",
+    "W0748",
+    "W0750",
+    "W0387",
+    "W1189",
+    "W0754",
+    "W1159",
+    "W1151",
+    "W1169",
+    "W1161",
+    "W1171",
+    "W1181",
+    "W1179",
+    "W1155",
+    "W0746"
+   ],
+   "street_id": "W0754",
+   "segment_no": "6/S-W0754/S5456",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Bharathnagara and Anjanadri layout",
+   "total_length_m": 339.77,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06(Package 02) (Package Consists of 11 Works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": 0,
+   "dlp_from": "2022-06-19",
+   "dlp_to": "2026-06-18",
+   "contractor_name": "CGChandrappa",
+   "contractor_reg_no": "CBSC1CIVIL120422020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 157.86,
+     "start": [
+      13.053157292471727,
+      77.62544631958008
+     ],
+     "end": [
+      13.054401031294814,
+      77.626149058342
+     ],
+     "from_landmark": "Anjanadri Layout Main Road",
+     "to_landmark": "W0754 Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 135.0,
+     "start": [
+      13.054160645287613,
+      77.62634485960008
+     ],
+     "end": [
+      13.053802678734806,
+      77.6275357604027
+     ],
+     "from_landmark": "Anjanadri Layout Main Road",
+     "to_landmark": "Amarajyothi Layout 2nd Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 3,
+     "length_m": 46.91,
+     "start": [
+      13.054284757657483,
+      77.62601897120477
+     ],
+     "end": [
+      13.054474192207111,
+      77.62563206255436
+     ],
+     "from_landmark": "Anjanadri Layout Main Road",
+     "to_landmark": "W0476 End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Raod"
+    }
+   ],
+   "road": {
+    "road_key": "W0754",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0754",
+     "series": "S5456"
+    },
+    "section3_street_id": "W0754",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1080",
+    "W1601",
+    "W1617",
+    "W1621",
+    "W1633",
+    "W1635",
+    "W1651",
+    "W1673",
+    "W1679",
+    "W1671",
+    "W1675",
+    "W1677",
+    "W1687"
+   ],
+   "street_id": "W1080",
+   "segment_no": "6/S-W1080/S5457",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Vidyasagara Layout Main Road",
+   "total_length_m": 255.5,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of roads in ward No 06(Package 02) (Package Consists of 11 Works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": 0,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 255.5,
+     "start": [
+      13.048474925472737,
+      77.63407230377199
+     ],
+     "end": [
+      13.048033336061833,
+      77.63638436794282
+     ],
+     "from_landmark": "Vidyasagara Layout main Road",
+     "to_landmark": "Ward Boundry",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1080",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W1080",
+     "series": "S5457"
+    },
+    "section3_street_id": "W1080",
+    "note": ""
+   }
+  }
+ ]
+}

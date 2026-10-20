@@ -1,0 +1,180 @@
+{
+ "file": "204-23-000001__2",
+ "job_from_filename": "204-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0144",
+    "W0171",
+    "W0165",
+    "W0144",
+    "W0171",
+    "W0165",
+    "W0142",
+    "W0163",
+    "W0165",
+    "W0142",
+    "W0163",
+    "W0159",
+    "W0161",
+    "W0142",
+    "W0163",
+    "W0165",
+    "W0161",
+    "W0142",
+    "W0159",
+    "W0161",
+    "W0142"
+   ],
+   "street_id": "W0144",
+   "segment_no": "182/S-W0144/S12361",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "chikkalsandra main road",
+   "total_length_m": 325.06,
+   "job_no": "182-22-000009",
+   "work_name": "ANNUAL MAINTAINENCE OF BOREWELLS & WATER SUPPLY PIPE LINE IN WARD JURISDICTION IN WARD NO 182",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/19/2022-23",
+   "work_order_date": "2022-05-23",
+   "extension_days": 0,
+   "dlp_from": "2023-11-10",
+   "dlp_to": "2024-11-09",
+   "contractor_name": "CHELUVARAJUD",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 31.4,
+     "start": [
+      12.916081790283767,
+      77.55204163491727
+     ],
+     "end": [
+      12.915902707581107,
+      77.55226559937002
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 32.77,
+     "start": [
+      12.915884897341796,
+      77.55226895213127
+     ],
+     "end": [
+      12.916070679316894,
+      77.55203425884248
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 78.85,
+     "start": [
+      12.915912184588672,
+      77.5525888055563
+     ],
+     "end": [
+      12.916313813302512,
+      77.55198933184147
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 6,
+     "length_m": 85.66,
+     "start": [
+      12.916333420871684,
+      77.55196720361711
+     ],
+     "end": [
+      12.916768054926619,
+      77.55131475627424
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 24.99,
+     "start": [
+      12.916212670900398,
+      77.55210500210525
+     ],
+     "end": [
+      12.91633930314214,
+      77.55191456526519
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 9,
+     "length_m": 31.14,
+     "start": [
+      12.916362178637026,
+      77.55187802016736
+     ],
+     "end": [
+      12.916521326664919,
+      77.55164165049793
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 10,
+     "length_m": 40.25,
+     "start": [
+      12.916550084408634,
+      77.55159806460142
+     ],
+     "end": [
+      12.91675302248321,
+      77.5512906163931
+     ],
+     "from_landmark": "CHUIKKLASANDRA BUS STOP",
+     "to_landmark": "7TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0144",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0144",
+     "series": "S12361"
+    },
+    "section3_street_id": "W0144",
+    "note": ""
+   }
+  }
+ ]
+}

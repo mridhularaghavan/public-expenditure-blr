@@ -1,0 +1,230 @@
+{
+ "file": "163-23-000006__2",
+ "job_from_filename": "163-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0140",
+    "W0140",
+    "W0142",
+    "W0142",
+    "W0291",
+    "W0144",
+    "W0177",
+    "W0283",
+    "W0287",
+    "W0144",
+    "W0142",
+    "W0177",
+    "W0138",
+    "W0094",
+    "W0157",
+    "W0184",
+    "W0215",
+    "W0223",
+    "W0312",
+    "W0369",
+    "W0359",
+    "W0361",
+    "W0365",
+    "W0367"
+   ],
+   "street_id": "W0312",
+   "segment_no": "158/S-W0312/S12300",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": "4th Crs",
+   "significant_landmark": "BDA Layout",
+   "total_length_m": 901.34,
+   "job_no": "163-23-000006",
+   "work_name": "Improvements to roads and Drains in Eranna Gudde BDA Layout in ward no 163 Veerabadranagar",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/123/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-19",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153152020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.23,
+     "start": [
+      12.945173834455256,
+      77.53742694854738
+     ],
+     "end": [
+      12.945124167683973,
+      77.53794327378276
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "SWD",
+     "work_type": "Routine Maintenance",
+     "other_work": "Right Side Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 58.84,
+     "start": [
+      12.94515618968238,
+      77.53742761909962
+     ],
+     "end": [
+      12.94509933429461,
+      77.53796741366386
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "SWD",
+     "work_type": "Routine Maintenance",
+     "other_work": "Left Side Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 64.12,
+     "start": [
+      12.944956215502465,
+      77.53744907677174
+     ],
+     "end": [
+      12.944914390817106,
+      77.53803916275503
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "SWD",
+     "work_type": "Routine Maintenance",
+     "other_work": "Right Side Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 64.56,
+     "start": [
+      12.944931382096373,
+      77.53744639456272
+     ],
+     "end": [
+      12.944888250385183,
+      77.53804050385953
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "SWD",
+     "work_type": "Routine Maintenance",
+     "other_work": "Left Side Drains"
+    },
+    {
+     "n": 5,
+     "length_m": 158.16,
+     "start": [
+      12.943364911980764,
+      77.53817796707153
+     ],
+     "end": [
+      12.941942859664291,
+      77.53821015357971
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "BDA Park",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 72.66,
+     "start": [
+      12.944701346217101,
+      77.53738470375538
+     ],
+     "end": [
+      12.944661482023257,
+      77.53805391490461
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "50 feet road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 25.6,
+     "start": [
+      12.94488498283101,
+      77.53805860877037
+     ],
+     "end": [
+      12.944654946908903,
+      77.53806799650194
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "8th cross",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 21,
+     "length_m": 165.05,
+     "start": [
+      12.948362943259909,
+      77.53542602062227
+     ],
+     "end": [
+      12.946899095104742,
+      77.53517389297487
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": null,
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 28,
+     "length_m": 79.35,
+     "start": [
+      12.945777677040988,
+      77.53457993602753
+     ],
+     "end": [
+      12.94506927281998,
+      77.5343491423005
+     ],
+     "from_landmark": "5th main road",
+     "to_landmark": "Kalikambha Temple road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 31,
+     "length_m": 156.77,
+     "start": [
+      12.939485617796052,
+      77.53405004739763
+     ],
+     "end": [
+      12.939642463745157,
+      77.53548771142961
+     ],
+     "from_landmark": "Hosakerehalli road",
+     "to_landmark": "Sri Ranga Nagara",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0312",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0312",
+     "series": "S12300"
+    },
+    "section3_street_id": "W0312",
+    "note": ""
+   }
+  }
+ ]
+}

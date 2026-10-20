@@ -1,0 +1,121 @@
+{
+ "file": "086-23-000007__1",
+ "job_from_filename": "086-23-000007",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0186",
+    "W0179",
+    "W0193"
+   ],
+   "street_id": "W0186",
+   "segment_no": "52/S-W0186/S7557",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": "4th D Crs",
+   "significant_landmark": "Fourth Cross Anandapura",
+   "total_length_m": 110.26,
+   "job_no": "086-23-000007",
+   "work_name": "Improvements to Roads & Drains at Anandapura surrounding areas in ward no. 86",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/49/170/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "BMRaghupathy",
+   "contractor_reg_no": "bbmpc1civil3382021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 110.26,
+     "start": [
+      13.022939833291227,
+      77.69210591912271
+     ],
+     "end": [
+      13.022988177900713,
+      77.69312247633934
+     ],
+     "from_landmark": "Anandapura main road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0186",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0186",
+     "series": "S7557"
+    },
+    "section3_street_id": "W0186",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0198",
+   "segment_no": "52/S-W0198/S7558",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "second Cross K v Layout",
+   "total_length_m": 26.32,
+   "job_no": "086-23-000007",
+   "work_name": "Improvements to Roads & Drains at Anandapura surrounding areas in ward no. 86",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/49/170/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 26.32,
+     "start": [
+      13.022466839587237,
+      77.69311308860779
+     ],
+     "end": [
+      13.02245769329124,
+      77.69335582852365
+     ],
+     "from_landmark": "K V Layout Main road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0198",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0198",
+     "series": "S7558"
+    },
+    "section3_street_id": "W0198",
+    "note": ""
+   }
+  }
+ ]
+}

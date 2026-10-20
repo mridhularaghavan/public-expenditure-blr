@@ -1,0 +1,171 @@
+{
+ "file": "208-23-000005__1",
+ "job_from_filename": "208-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0190",
+    "W0056",
+    "W0196",
+    "W0208",
+    "W0349",
+    "W0204",
+    "W0337",
+    "W0335",
+    "W0212",
+    "W0309",
+    "W0349",
+    "W0271",
+    "W0273"
+   ],
+   "street_id": "W0204",
+   "segment_no": "161/S-W0204/S5509",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Maruthi Nagar",
+   "total_length_m": 418.93,
+   "job_no": "208-23-000000",
+   "work_name": "Improvements to roads and drains Maruthi nagar and surrounding areas in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/Wo/94/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": null,
+   "dlp_from": "2023-06-05",
+   "dlp_to": "2024-06-04",
+   "contractor_name": "ManjunathS",
+   "contractor_reg_no": "CBSC1CIVIL122762020",
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 36.87,
+     "start": [
+      12.923393385233927,
+      77.54324734210968
+     ],
+     "end": [
+      12.923385281017625,
+      77.54357725381853
+     ],
+     "from_landmark": "Ittamadu Drain",
+     "to_landmark": "W0309",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 18,
+     "length_m": 51.66,
+     "start": [
+      12.923335348530111,
+      77.54298985004426
+     ],
+     "end": [
+      12.923494655785907,
+      77.54253655672075
+     ],
+     "from_landmark": "Ittamadu Main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 19,
+     "length_m": 44.83,
+     "start": [
+      12.922715602856261,
+      77.54343509674072
+     ],
+     "end": [
+      12.922736517060626,
+      77.54302203655244
+     ],
+     "from_landmark": "Ittamadu Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 21,
+     "length_m": 16.49,
+     "start": [
+      12.922830630958543,
+      77.54145830869676
+     ],
+     "end": [
+      12.922807102487399,
+      77.5416085124016
+     ],
+     "from_landmark": "1st A Main Road",
+     "to_landmark": "14 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "CC Raod"
+    },
+    {
+     "n": 20,
+     "length_m": 96.17,
+     "start": [
+      12.922503846438508,
+      77.54345521330835
+     ],
+     "end": [
+      12.922296011261269,
+      77.54346191883089
+     ],
+     "from_landmark": "Ittamadu Main road",
+     "to_landmark": "Ittamadu Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 72.33,
+     "start": [
+      12.926331119909094,
+      77.54353165626527
+     ],
+     "end": [
+      12.926971607347811,
+      77.5436443090439
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 8,
+     "length_m": 100.58,
+     "start": [
+      12.926200407985013,
+      77.54378378391267
+     ],
+     "end": [
+      12.925324636328213,
+      77.54355311393739
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0204",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0204",
+     "series": "S5509"
+    },
+    "section3_street_id": "W0204",
+    "note": ""
+   }
+  }
+ ]
+}

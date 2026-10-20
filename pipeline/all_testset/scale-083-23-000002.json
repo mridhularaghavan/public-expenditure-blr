@@ -1,0 +1,196 @@
+{
+ "file": "S063",
+ "job_from_filename": "083-23-000002",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0578",
+    "W0430",
+    "W0003"
+   ],
+   "street_id": "W0578",
+   "segment_no": "26/S-W0578/S12923",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "6th Main Rd",
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 183.97,
+   "job_no": "083-23-000002",
+   "work_name": "Constrction of culverts in kalkere ward area in kalkere ward no-83",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND / NPW /90/20/174/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 3,
+   "dlp_from": "2023-07-19",
+   "dlp_to": "2024-07-22",
+   "contractor_name": "kemppannasrinivas",
+   "contractor_reg_no": "12817",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 131.37,
+     "start": [
+      13.026951629796576,
+      77.68080894779811
+     ],
+     "end": [
+      13.02693492209147,
+      77.68202148379427
+     ],
+     "from_landmark": "NRI LAYOUT 5TH TO 7TH CROSS",
+     "to_landmark": "1ST A B AND C cross",
+     "work_type": "Others",
+     "other_work": "3 rcc culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 23.48,
+     "start": [
+      13.030329029662967,
+      77.67927474998203
+     ],
+     "end": [
+      13.030329029662967,
+      77.6790579958217
+     ],
+     "from_landmark": "kalkere main near anjeneya temple opp",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "rcc culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 29.12,
+     "start": [
+      13.042777157371331,
+      77.66589899410373
+     ],
+     "end": [
+      13.043038196104101,
+      77.66592045491494
+     ],
+     "from_landmark": "kanakagiri ksm enclave 1st cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "rcc culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0578",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0578",
+     "series": "S12923"
+    },
+    "section3_street_id": "W0578",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Details document page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Field Inspection Details sheet",
+   "header_street_ids": [],
+   "street_id": "W0578",
+   "segment_no": null,
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE / KPD/TND / NPW /90/20/174/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 3,
+   "dlp_from": "2023-07-19",
+   "dlp_to": "2024-07-22",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": "W0578",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0578",
+    "note": "segment_no not read"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Kannada Road History Certificate page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 83,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "083-23-000002",
+   "work_name": "Construction of culverts in kalkere ward areain kalkere ward no-83",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/KPD/TND/ NPW /09/20/174/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

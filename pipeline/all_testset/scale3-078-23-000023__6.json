@@ -1,0 +1,300 @@
+{
+ "file": "078-23-000023__6",
+ "job_from_filename": "078-23-000023__6",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0036",
+    "W0036"
+   ],
+   "street_id": "W0046",
+   "segment_no": "78/S-W0046/S13657",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": "Standard Rd",
+   "significant_landmark": "Standage Road",
+   "total_length_m": 220.67,
+   "job_no": "078-23-00002",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Compound Wall To Nelson Mandela Park, Modi Road Cement Gully And Cross Roads, Kenchappa Road , Stephens road Reach-1, ITI Layout, A.K. Colony, Bangaragiri Nagar, Periyarnagar Slum, Jhani Bhai Compound, Lababin Masjid, Ayodi Das Nagar & surrounding area in ward no 48, Muneshwaranagar, 47, D.J. Halli & 61, S.K. Garden & 78 Pulikeshinagar Package No 07, (Govt SI No: 50,62,68,69,53,54,63,29,32,33)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000218/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": null,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-29",
+   "contractor_name": "KLakshminarayanaReddy",
+   "contractor_reg_no": "124",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 112.81,
+     "start": [
+      12.999981276416708,
+      77.61605784400771
+     ],
+     "end": [
+      12.999987475409558,
+      77.61709332818872
+     ],
+     "from_landmark": "MDM Road",
+     "to_landmark": "MDM Road",
+     "work_type": "Asphalting",
+     "other_work": "A"
+    },
+    {
+     "n": 2,
+     "length_m": 107.86,
+     "start": [
+      12.999851583560643,
+      77.61720580769044
+     ],
+     "end": [
+      12.999738795176672,
+      77.61819300504627
+     ],
+     "from_landmark": "MDM Road",
+     "to_landmark": "MDM Road",
+     "work_type": "Asphalting",
+     "other_work": "A"
+    }
+   ],
+   "road": {
+    "road_key": "W0046",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0046",
+     "series": "S13657"
+    },
+    "section3_street_id": "W0046",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0102",
+    "W0122",
+    "W0120",
+    "W0098",
+    "W0104",
+    "W0106",
+    "W0100",
+    "W0185",
+    "I0151",
+    "I0151",
+    "W0155",
+    "W0116",
+    "W0112",
+    "W0104",
+    "W0106",
+    "W0155",
+    "W108",
+    "W0110",
+    "W0104",
+    "W0106",
+    "W0169",
+    "W0102",
+    "W0108",
+    "W0110",
+    "W0104",
+    "W0106",
+    "W0169",
+    "W0102",
+    "W0122",
+    "W0120",
+    "W0104",
+    "W0106",
+    "W0185",
+    "W0122",
+    "W0120",
+    "W0106",
+    "W0185"
+   ],
+   "street_id": "W0185",
+   "segment_no": "61/S-W0185/S13656",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "SK Garden",
+   "total_length_m": 1368.94,
+   "job_no": "078-23-000023",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Compound Wall To Nelson Mandela Park, Modi Road Cement Gully And Cross Roads, Kenchappa Road , Stephens road Reach-1, ITI Layout, A.K. Colony, Bangaragiri Nagar, Periyarnagar Slum, Jhani Bhai Compound, Lababin Masjid, Ayodi Das Nagar & surrounding area in ward no 48, Muneshwaranagar, 47, D.J. Halli & 61, S.K. Garden & 78 Pulikeshinagar Package No 07, (Govt SI No: 50,62,68,69,53,54,63,29,32,33)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000218/2022-23",
+   "work_order_date": "2023-03-31",
+   "extension_days": null,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-29",
+   "contractor_name": "KLakshminarayanaReddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 218.83,
+     "start": [
+      13.003114207312692,
+      77.60737802002687
+     ],
+     "end": [
+      13.004901320509783,
+      77.60822276892635
+     ],
+     "from_landmark": "SK Garden",
+     "to_landmark": "SK Garden",
+     "work_type": "Asphalting",
+     "other_work": "A"
+    },
+    {
+     "n": 1,
+     "length_m": 119.39,
+     "start": [
+      13.004379629544712,
+      77.60426352449232
+     ],
+     "end": [
+      13.005325750346861,
+      77.60478436926913
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 2,
+     "length_m": 109.38,
+     "start": [
+      13.004385494549819,
+      77.60430204612426
+     ],
+     "end": [
+      13.005249148973183,
+      77.6047851879498
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 3,
+     "length_m": 182.3,
+     "start": [
+      13.004221472392574,
+      77.6046353159513
+     ],
+     "end": [
+      13.005685071698128,
+      77.60539060549006
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 4,
+     "length_m": 134.74,
+     "start": [
+      13.004187616835448,
+      77.60468694939605
+     ],
+     "end": [
+      13.005260565161542,
+      77.605263709874
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 5,
+     "length_m": 138.14,
+     "start": [
+      13.003530804740658,
+      77.60642879733474
+     ],
+     "end": [
+      13.004628973423364,
+      77.60702448352912
+     ],
+     "from_landmark": "SK Garden",
+     "to_landmark": "SK Garden",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 6,
+     "length_m": 165.33,
+     "start": [
+      13.003509207767381,
+      77.60646281249336
+     ],
+     "end": [
+      13.004821564578197,
+      77.6071798991102
+     ],
+     "from_landmark": "SK Garden",
+     "to_landmark": "SK Garden",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 7,
+     "length_m": 122.34,
+     "start": [
+      13.003347222155035,
+      77.60746347267363
+     ],
+     "end": [
+      13.004355636324377,
+      77.60791469528654
+     ],
+     "from_landmark": "SK Garden",
+     "to_landmark": "SK Garden",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 8,
+     "length_m": 178.49,
+     "start": [
+      13.003172716765647,
+      77.60743486146995
+     ],
+     "end": [
+      13.004631825529694,
+      77.60812106271689
+     ],
+     "from_landmark": "SK Garden",
+     "to_landmark": "SK Garden",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    }
+   ],
+   "road": {
+    "road_key": "W0185",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0185",
+     "series": "S13656"
+    },
+    "section3_street_id": "W0185",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "file": "205-23-000006__1",
+ "job_from_filename": "205-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0409",
+    "W0509",
+    "W0489",
+    "W0531",
+    "W0529",
+    "W0499",
+    "W0517"
+   ],
+   "street_id": "W0489",
+   "segment_no": "181/S-W0489/S13283",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": "14th Crs Isro Layout",
+   "significant_landmark": "ISRO Layout Bus stand",
+   "total_length_m": 597.84,
+   "job_no": "205-23-000006",
+   "work_name": "Foot path maintainance in Ward No-205 Vikram Nagar (Old Ward No-181 and 182).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/115/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 3,
+   "dlp_from": "2024-06-10",
+   "dlp_to": "2025-06-09",
+   "contractor_name": "BShivashankar",
+   "contractor_reg_no": "BBMPC1CIVIL1592021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 317.17,
+     "start": [
+      12.900569615248276,
+      77.5602289104731
+     ],
+     "end": [
+      12.898629759667315,
+      77.5580983283363
+     ],
+     "from_landmark": "18 Main Road",
+     "to_landmark": "14th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 280.67,
+     "start": [
+      12.898338365441019,
+      77.55823745385513
+     ],
+     "end": [
+      12.89674082394555,
+      77.5602412735665
+     ],
+     "from_landmark": "Pipe Line Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Foothpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0489",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0489",
+     "series": "S13283"
+    },
+    "section3_street_id": "W0489",
+    "note": ""
+   }
+  }
+ ]
+}

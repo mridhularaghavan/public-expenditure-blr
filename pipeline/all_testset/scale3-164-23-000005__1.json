@@ -1,0 +1,177 @@
+{
+ "file": "164-23-000005__1",
+ "job_from_filename": "164-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0210",
+    "W0237",
+    "W0309",
+    "W0202",
+    "W0245",
+    "W0249",
+    "W0309",
+    "W0313",
+    "W0251",
+    "W0265",
+    "W0257",
+    "W0184",
+    "W0225",
+    "W0227",
+    "W0184",
+    "W0215",
+    "W0223",
+    "W0286"
+   ],
+   "street_id": "W0223",
+   "segment_no": "158/S-W0223/S12315",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Byatarayanapura New Ext",
+   "total_length_m": 488.73,
+   "job_no": "164-23-000005",
+   "work_name": "Improvements to roads and drains bytarayanapura new ext and surrounding area in ward no 164 Avalahalli",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/126/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2024-06-21",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153152020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 72.36,
+     "start": [
+      12.944579139569887,
+      77.54558086395265
+     ],
+     "end": [
+      12.944375243854012,
+      77.54619374871255
+     ],
+     "from_landmark": "RK Public School",
+     "to_landmark": "4th cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 70.96,
+     "start": [
+      12.944962097098287,
+      77.54610389471055
+     ],
+     "end": [
+      12.944860149417817,
+      77.54675030708314
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "1st A croaa",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 30.95,
+     "start": [
+      12.944536007797748,
+      77.53102719783783
+     ],
+     "end": [
+      12.94425891865933,
+      77.53105401992799
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "Avalahalli",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 22.63,
+     "start": [
+      12.945192132736931,
+      77.54779905080797
+     ],
+     "end": [
+      12.944992158585844,
+      77.54776015877724
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "Avalahalli",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 123.99,
+     "start": [
+      12.944835316002159,
+      77.54481375217439
+     ],
+     "end": [
+      12.945057509633271,
+      77.54369258880617
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "Byatarayanapura",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 80.88,
+     "start": [
+      12.945801203345896,
+      77.5435879826459
+     ],
+     "end": [
+      12.94507972898549,
+      77.54349410533906
+     ],
+     "from_landmark": "6th main",
+     "to_landmark": "5th main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 86.96,
+     "start": [
+      12.943466860272727,
+      77.54605829715729
+     ],
+     "end": [
+      12.943228980859947,
+      77.54682272672655
+     ],
+     "from_landmark": "Muneshwara block",
+     "to_landmark": "17th main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0223",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0223",
+     "series": "S12315"
+    },
+    "section3_street_id": "W0223",
+    "note": ""
+   }
+  }
+ ]
+}

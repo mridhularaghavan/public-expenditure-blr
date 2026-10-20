@@ -1,0 +1,77 @@
+{
+ "file": "317-23-000027__1",
+ "job_from_filename": "317-23-000027__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0941",
+    "W0935",
+    "W0933",
+    "W0925",
+    "W0923",
+    "W0913",
+    "W0909",
+    "W0907",
+    "W0833",
+    "W0831",
+    "W0819",
+    "W0789",
+    "W0783",
+    "W0777",
+    "W0775",
+    "W0771",
+    "W0759",
+    "W0739",
+    "W0940"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-4/12716",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Muddayanapalya Main road",
+   "total_length_m": 749.4,
+   "job_no": "317-23-000027",
+   "work_name": "Improvement and asphalting to selected arterial, sub arterial and other connecting roads Yeshwanthpura conctituency in RI-RR Nagara Division Package-03",
+   "sanctioned_amount": 350000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RI/RRN/WO/24/2022-23",
+   "work_order_date": "2022-10-12",
+   "extension_days": 0,
+   "dlp_from": "2023-08-24",
+   "dlp_to": "2026-08-23",
+   "contractor_name": "ShankaragoudaHosamani",
+   "contractor_reg_no": "CBSC1Civil12124",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 749.4,
+     "start": [
+      12.971291956126718,
+      77.488009929657
+     ],
+     "end": [
+      12.970301336779624,
+      77.49463766813278
+     ],
+     "from_landmark": "SWD Bridge near Open Mart",
+     "to_landmark": "Muddayanapalya Circle",
+     "work_type": "Asphalting",
+     "other_work": "Resurfacing"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "file": "067-23-000002__1",
+ "job_from_filename": "067-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0177",
+    "W0055",
+    "W0041",
+    "W0051",
+    "W0178",
+    "W0063",
+    "W0169",
+    "W0049",
+    "W0159",
+    "W0093",
+    "W0165",
+    "W0161",
+    "W0048",
+    "W0073",
+    "W0087",
+    "W0089",
+    "W0091",
+    "W0177",
+    "W0041",
+    "W0151",
+    "W0178",
+    "W0169",
+    "W0173",
+    "W0033",
+    "W0179",
+    "W0143",
+    "W0147",
+    "W0159",
+    "W0165",
+    "W0191",
+    "W0149",
+    "W0161",
+    "W0187",
+    "W0183",
+    "W0174",
+    "W0048",
+    "W0019",
+    "W0151",
+    "W0017",
+    "W0033",
+    "W0023",
+    "W0149"
+   ],
+   "street_id": "I0092",
+   "segment_no": "19/S-I0092/S10694",
+   "ward_no": 19,
+   "ward_name": "Sanjay Nagara",
+   "zone": "East",
+   "street_name": "Bhoop Sandra Main Rd",
+   "significant_landmark": "Bhoopsandra Main Road",
+   "total_length_m": 1464.42,
+   "job_no": "067-23-000002",
+   "work_name": "Improvements to Footpath in Ward No. 67, Sanjaynagar",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/H/AE/WO/91/2022-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2024-05-30",
+   "contractor_name": "Siddesha",
+   "contractor_reg_no": "36982",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 609.6,
+     "start": [
+      13.042669837387502,
+      77.57703733439091
+     ],
+     "end": [
+      13.042208103571003,
+      77.58262282917447
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 732.62,
+     "start": [
+      13.042149156396603,
+      77.5826205222793
+     ],
+     "end": [
+      13.04248276950734,
+      77.57590870591591
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 122.2,
+     "start": [
+      13.04254437478117,
+      77.57590441373729
+     ],
+     "end": [
+      13.042668719610655,
+      77.57702454720943
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "I0092",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "19",
+     "kind": "S",
+     "street_id": "I0092",
+     "series": "S10694"
+    },
+    "section3_street_id": "I0092",
+    "note": ""
+   }
+  }
+ ]
+}

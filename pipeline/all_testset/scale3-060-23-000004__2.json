@@ -1,0 +1,119 @@
+{
+ "file": "060-23-000004__2",
+ "job_from_filename": "060-23-000004__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0171",
+    "W0082",
+    "10076",
+    "W0078",
+    "W0086",
+    "W0080",
+    "10161",
+    "W"
+   ],
+   "street_id": "W0171",
+   "segment_no": "60/C-W0171/S054500",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "EAST",
+   "street_name": "NA, Om Shakthi Lyt, 9th Crs, 8th Crs, Om Shakthi Lyt 8th Crs",
+   "significant_landmark": "Pillanna Garden",
+   "total_length_m": 560.85,
+   "job_no": "060-23-000004",
+   "work_name": "Flood Prevention & Improvements Of Works Near Football Ground Pillanna Garden & Surrounding Area In Ward No 60 Sagayapuram",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/AGR/63/2022-23",
+   "work_order_date": "2022-11-08",
+   "extension_days": null,
+   "dlp_from": "2022-12-13",
+   "dlp_to": "2023-12-12",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 257.91,
+     "start": [
+      13.008205,
+      77.61571
+     ],
+     "end": [
+      13.00706,
+      77.617761
+     ],
+     "from_landmark": "New Bagalur Layout",
+     "to_landmark": "New Bagalur Layout",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 139.56,
+     "start": [
+      13.008,
+      77.614732
+     ],
+     "end": [
+      13.009075,
+      77.615405
+     ],
+     "from_landmark": "2nd Main Pillanna Garden",
+     "to_landmark": "2nd Main Pillanna Garden",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 78.22,
+     "start": [
+      13.007128,
+      77.614236
+     ],
+     "end": [
+      13.007716,
+      77.614637
+     ],
+     "from_landmark": "2nd Main Pillanna Garden",
+     "to_landmark": "2nd Main Pillanna Garden",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 85.16,
+     "start": [
+      13.007504,
+      77.613492
+     ],
+     "end": [
+      13.008146,
+      77.613925
+     ],
+     "from_landmark": "5th Cross Pillanna Garden",
+     "to_landmark": "5th Cross Pillanna Garden",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0171",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "C",
+     "street_id": "W0171",
+     "series": "S054500"
+    },
+    "section3_street_id": "W0171",
+    "note": ""
+   }
+  }
+ ]
+}

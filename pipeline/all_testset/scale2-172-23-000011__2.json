@@ -1,0 +1,165 @@
+{
+ "file": "172-23-000011__2",
+ "job_from_filename": "172-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0429",
+    "W0246",
+    "W0429",
+    "W0186",
+    "W0172",
+    "W0188",
+    "W0254",
+    "W0194",
+    "W0192",
+    "W0256",
+    "W0477",
+    "W0473",
+    "W0246",
+    "W0244",
+    "W0242",
+    "W0248",
+    "W0385",
+    "W0387",
+    "W0158",
+    "W0097",
+    "W0062",
+    "W0068"
+   ],
+   "street_id": "W0097",
+   "segment_no": "119/S-W0097/S12901",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": "2nd Crs Cubbon Pet",
+   "significant_landmark": "Dharmarayaswamy temple",
+   "total_length_m": 1066.25,
+   "job_no": "172-23-000011",
+   "work_name": "Construction and improvements of roads and drains in kalasipalya cross roads, Ragipet, Thigalarapet and surroundings in Ward No 172 Dharmaraya Temple",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CKP/ONLINE WO/158/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-08-11",
+   "dlp_to": "2024-08-10",
+   "contractor_name": "SRIGOPIREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL2142021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 61.38,
+     "start": [
+      12.958622709023198,
+      77.582024037838
+     ],
+     "end": [
+      12.958136523293117,
+      77.58175581693651
+     ],
+     "from_landmark": "JC Road Signal",
+     "to_landmark": "Kumbaragundi main road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road and Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 210.24,
+     "start": [
+      12.959608147080079,
+      77.58031815290452
+     ],
+     "end": [
+      12.958722037173832,
+      77.58203208446504
+     ],
+     "from_landmark": "Tomata bund Road",
+     "to_landmark": "Kumbaragundi main road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road and desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 306.23,
+     "start": [
+      12.960831444069374,
+      77.58323371410371
+     ],
+     "end": [
+      12.963398257101202,
+      77.58398473262788
+     ],
+     "from_landmark": "JC Road signal",
+     "to_landmark": "Kumbaragundi main road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road and desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 287.65,
+     "start": [
+      12.959163785574393,
+      77.57999897003175
+     ],
+     "end": [
+      12.961445704179523,
+      77.58124887943269
+     ],
+     "from_landmark": "JC Road Signal",
+     "to_landmark": "1st cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road and Desilting"
+    },
+    {
+     "n": 13,
+     "length_m": 100.25,
+     "start": [
+      12.964279122682754,
+      77.58223325014116
+     ],
+     "end": [
+      12.964331399473872,
+      77.58131191134454
+     ],
+     "from_landmark": "SJP Road",
+     "to_landmark": "SP Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 17,
+     "length_m": 100.5,
+     "start": [
+      12.96685210796472,
+      77.58489601314068
+     ],
+     "end": [
+      12.967703229303803,
+      77.58520647883417
+     ],
+     "from_landmark": "2nd cross road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0097",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0097",
+     "series": "S12901"
+    },
+    "section3_street_id": "W0097",
+    "note": ""
+   }
+  }
+ ]
+}

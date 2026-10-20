@@ -1,0 +1,190 @@
+{
+ "file": "032-23-000006__2",
+ "job_from_filename": "032-23-000006__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0129",
+    "W0156",
+    "W0168",
+    "W0176",
+    "W0174",
+    "W0164",
+    "W0160",
+    "W0135",
+    "W0133",
+    "W0188",
+    "W0139",
+    "W0141",
+    "W0188",
+    "W0135",
+    "W0133",
+    "W0188",
+    "W0135",
+    "W0133",
+    "W0188",
+    "W0156",
+    "W0168",
+    "W0176",
+    "W0174",
+    "W0164",
+    "W0160",
+    "W0129",
+    "W0150",
+    "W0168",
+    "W0176",
+    "W0174",
+    "W0164",
+    "W0160"
+   ],
+   "street_id": "W0129",
+   "segment_no": "32/S-W0129/S12265",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Muniveerappa Layout",
+   "total_length_m": 1831.93,
+   "job_no": "032-23-00000",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Siddartha Layout, (Gundu Thopu) Slum, 2nd & 4th Cross Ganesha Block Athmananda Colony, Ambedkarnagar cross roads, Muniveerappa Layout, BDA Layout, Adarshanagar 1st to 4th cross roads, Adarshanagar 5th to 8th cross roads, Shani Mahathma Temple, Skin Mandi, Chikkanna Lane, Kaverinagar& surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 03, (Govt Sl No: 13,14,16,19,20,21,22,23,30,31)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000067/2022-2",
+   "work_order_date": "2022-11-28",
+   "extension_days": null,
+   "dlp_from": "2023-04-28",
+   "dlp_to": "2024-04-27",
+   "contractor_name": "SriKLakshminarayanaReddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 262.23,
+     "start": [
+      13.027937207337574,
+      77.6120149913163
+     ],
+     "end": [
+      13.029950429243039,
+      77.61326503499711
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 261.53,
+     "start": [
+      13.02978312663938,
+      77.61350638820744
+     ],
+     "end": [
+      13.02775401839983,
+      77.61228587508823
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 258.84,
+     "start": [
+      13.027640504309867,
+      77.61248252001593
+     ],
+     "end": [
+      13.029635669441175,
+      77.61371214992789
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 262.72,
+     "start": [
+      13.029794834432112,
+      77.61349777873762
+     ],
+     "end": [
+      13.027756841775396,
+      77.61227091578962
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 262.02,
+     "start": [
+      13.027737703776333,
+      77.61229556271309
+     ],
+     "end": [
+      13.029768652688103,
+      77.61352185262739
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 262.57,
+     "start": [
+      13.02794273856516,
+      77.61199203109065
+     ],
+     "end": [
+      13.029964022310587,
+      77.61323835704086
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 262.02,
+     "start": [
+      13.02994108697789,
+      77.61329481090807
+     ],
+     "end": [
+      13.0279272699186,
+      77.61204643714976
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0129",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0129",
+     "series": "S12265"
+    },
+    "section3_street_id": "W0129",
+    "note": ""
+   }
+  }
+ ]
+}

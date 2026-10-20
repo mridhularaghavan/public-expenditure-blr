@@ -1,0 +1,93 @@
+{
+ "file": "074-24-000015__1",
+ "job_from_filename": "074-24-000015",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0049",
+    "W0053",
+    "W0049"
+   ],
+   "street_id": "W0049",
+   "segment_no": "60/S-W0049/S13549",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": "18th Crs Old Bagaluru Lyt",
+   "significant_landmark": "Old Bagalur Layout",
+   "total_length_m": 113.18,
+   "job_no": "074-24-000015",
+   "work_name": "Improvements To Drains & CC Road In 17th Cross Old Bagalur Layout And Surrounding Area In Ward No 74 (Old Ward No 60) Sagayapuram (Block No 11)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000017/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-13",
+   "dlp_to": "2025-05-12",
+   "contractor_name": "SSRoadDevelopersPropASMani",
+   "contractor_reg_no": "BBMP/PWD: 292",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 49.63,
+     "start": [
+      13.008856036370721,
+      77.61824099887642
+     ],
+     "end": [
+      13.009264882328
+     ],
+     "from_landmark": "18th Cross OBL",
+     "to_landmark": "18th Cross OBL",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 27.79,
+     "start": [
+      13.008787883090235
+     ],
+     "end": [
+      13.00901240725708
+     ],
+     "from_landmark": "17th Cross OBL",
+     "to_landmark": "17th Cross OBL",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 35.76,
+     "start": [
+      13.008790700030916
+     ],
+     "end": [
+      13.00849411891415
+     ],
+     "from_landmark": "18th Cross OBL",
+     "to_landmark": "18th Cross OBL",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0049",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0049",
+     "series": "S13549"
+    },
+    "section3_street_id": "W0049",
+    "note": ""
+   }
+  }
+ ]
+}

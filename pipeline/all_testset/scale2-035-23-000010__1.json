@@ -1,0 +1,205 @@
+{
+ "file": "035-23-000010__1",
+ "job_from_filename": "035-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2018",
+    "W2367",
+    "W2383",
+    "W2365",
+    "W2014",
+    "W2016",
+    "W2375",
+    "W2012",
+    "W2391",
+    "W2393",
+    "W2389",
+    "W2004",
+    "W1937",
+    "W2377",
+    "W2363",
+    "W1903",
+    "W2357",
+    "W2004",
+    "W1948",
+    "W1950",
+    "W1946",
+    "W2363",
+    "W1903",
+    "W1950",
+    "W2357",
+    "W2030",
+    "W2445",
+    "W2419",
+    "W2451",
+    "W2417"
+   ],
+   "street_id": "W2451",
+   "segment_no": "198/S-W2451/S12346",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Ganigarapalya",
+   "total_length_m": 569.21,
+   "job_no": "035-23-000010",
+   "work_name": "Comprehensive Development of Roads drains in Kodipalya and surrounding areas of ward no.35 Hemmigepura at RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WONO./107/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-11-06",
+   "dlp_to": "2024-11-05",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 134.06,
+     "start": [
+      12.872050542751685,
+      77.53127574992462
+     ],
+     "end": [
+      12.871864497114137,
+      77.53249763914407
+     ],
+     "from_landmark": "W2365",
+     "to_landmark": "W2395",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W2018 Om Sri Raghavendraswamy General Store road 134Mtrs"
+    },
+    {
+     "n": 2,
+     "length_m": 80.89,
+     "start": [
+      12.872146808472753,
+      77.53216326196193
+     ],
+     "end": [
+      12.872870640668786,
+      77.53223776738616
+     ],
+     "from_landmark": "W2008",
+     "to_landmark": "W2016",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at 2375 Channakeshavanilaya road 81mtrs"
+    },
+    {
+     "n": 3,
+     "length_m": 34.2,
+     "start": [
+      12.87280031010616,
+      77.53269821641715
+     ],
+     "end": [
+      12.872723275839602,
+      77.53300368876293
+     ],
+     "from_landmark": "W2389",
+     "to_landmark": "W2391",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at 2012 Lingayath Beedhi 34Mtrs"
+    },
+    {
+     "n": 4,
+     "length_m": 91.66,
+     "start": [
+      12.87326667519381,
+      77.53228038532072
+     ],
+     "end": [
+      12.873169292446825,
+      77.53151893964679
+     ],
+     "from_landmark": "W2357",
+     "to_landmark": "W2377",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W2363 Maramma Temple 92mtrs"
+    },
+    {
+     "n": 6,
+     "length_m": 31.42,
+     "start": [
+      12.873196908464282,
+      77.53260820928556
+     ],
+     "end": [
+      12.873284116893128,
+      77.53233253908493
+     ],
+     "from_landmark": "W2377",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "W2004 Lakshminarasimha Krupa house road 312Mtrs"
+    },
+    {
+     "n": 8,
+     "length_m": 49.9,
+     "start": [
+      12.873297056583274,
+      77.5315925478662
+     ],
+     "end": [
+      12.873730191418545,
+      77.53149122048268
+     ],
+     "from_landmark": "W2363",
+     "to_landmark": "W1946",
+     "work_type": "Concrete Road",
+     "other_work": "W1946 Maramma Temple siddheshwar Developmant a Krupa roads dr 48Mtrs"
+    },
+    {
+     "n": 10,
+     "length_m": 35.9,
+     "start": [
+      12.873358102498193,
+      77.53116637682646
+     ],
+     "end": [
+      12.873366823284954,
+      77.53149718093628
+     ],
+     "from_landmark": "W2357",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W1950 Maramma temple Back side Road 35mtrs"
+    },
+    {
+     "n": 11,
+     "length_m": 111.18,
+     "start": [
+      12.871291248377178,
+      77.53448397235807
+     ],
+     "end": [
+      12.870715667523395,
+      77.53488332160225
+     ],
+     "from_landmark": "W2491",
+     "to_landmark": "W2030",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road at W2451 Muddhamma Nilaya to SLV Provision Store 110Mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W2451",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2451",
+     "series": "S12346"
+    },
+    "section3_street_id": "W2451",
+    "note": ""
+   }
+  }
+ ]
+}

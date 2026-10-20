@@ -1,0 +1,135 @@
+{
+ "file": "229-23-000003__1",
+ "job_from_filename": "229-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0503",
+    "W0499",
+    "W0503",
+    "W0499",
+    "W0574",
+    "W0414",
+    "W0416",
+    "W0333"
+   ],
+   "street_id": "W0503",
+   "segment_no": "174/S-W0503/S12871",
+   "ward_no": 174,
+   "ward_name": "HSR Layout",
+   "zone": "Bommanahalli",
+   "street_name": "26th Crs",
+   "significant_landmark": "HSR Layout",
+   "total_length_m": 330.41,
+   "job_no": "229-23-000003",
+   "work_name": "Construction and Improvements of selected roads and rcc drains in somshundrapalya and surrounding area at ward no.229 Ibbaluru",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/W.O/189/22-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 6,
+   "dlp_from": "2024-03-01",
+   "dlp_to": "2025-02-07",
+   "contractor_name": "Anandakumar",
+   "contractor_reg_no": "cbsc1civil163982021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 81.41,
+     "start": [
+      12.905761449962185,
+      77.64516323804857
+     ],
+     "end": [
+      12.905029402040622,
+      77.64515250921251
+     ],
+     "from_landmark": "19th main connecting road",
+     "to_landmark": "dead end road",
+     "work_type": "Asphalting",
+     "other_work": "New Drain work"
+    },
+    {
+     "n": 7,
+     "length_m": 71.34,
+     "start": [
+      12.90580066675466,
+      77.64483064413072
+     ],
+     "end": [
+      12.905160125040933,
+      77.64479309320451
+     ],
+     "from_landmark": "19th main connecting road",
+     "to_landmark": "dead end road",
+     "work_type": "Asphalting",
+     "other_work": "New drain work"
+    },
+    {
+     "n": 8,
+     "length_m": 98.58,
+     "start": [
+      12.904875148812366,
+      77.64541000127792
+     ],
+     "end": [
+      12.905042474343727,
+      77.64451682567598
+     ],
+     "from_landmark": "19th main adjoining",
+     "to_landmark": "dead end road",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 2,
+     "length_m": 34.1,
+     "start": [
+      12.922058111663683,
+      77.65057995915413
+     ],
+     "end": [
+      12.922080333064267,
+      77.65026614069939
+     ],
+     "from_landmark": "24th A main road",
+     "to_landmark": "1st cross perpendicular",
+     "work_type": "Concrete Road",
+     "other_work": "No work"
+    },
+    {
+     "n": 3,
+     "length_m": 44.98,
+     "start": [
+      12.921799297558383,
+      77.65060141682625
+     ],
+     "end": [
+      12.921850276115476,
+      77.65018969774248
+     ],
+     "from_landmark": "24th A main road",
+     "to_landmark": "1st cross road",
+     "work_type": "Concrete Road",
+     "other_work": "No work"
+    }
+   ],
+   "road": {
+    "road_key": "W0503",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "174",
+     "kind": "S",
+     "street_id": "W0503",
+     "series": "S12871"
+    },
+    "section3_street_id": "W0503",
+    "note": ""
+   }
+  }
+ ]
+}

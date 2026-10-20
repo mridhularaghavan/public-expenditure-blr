@@ -1,0 +1,142 @@
+{
+ "file": "092-23-000007__1",
+ "job_from_filename": "092-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0540",
+    "W0559",
+    "W0555",
+    "W0534",
+    "W0532",
+    "W0559",
+    "W0565",
+    "W0536",
+    "W0540",
+    "W0559",
+    "W0528",
+    "W0534",
+    "W0530",
+    "W0532",
+    "W0565",
+    "W0492"
+   ],
+   "street_id": "W0532",
+   "segment_no": "81/S-W0532/S12183",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd 4th Crs",
+   "significant_landmark": "Ramaiah reddy B sector",
+   "total_length_m": 576.99,
+   "job_no": "092-23-000007",
+   "work_name": "Asphalting of roads in ward No.92 Vignan Nagara Ward area",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/123/280/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-20",
+   "contractor_name": null,
+   "contractor_reg_no": "CBSC1CIVIL1755720",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 71.02,
+     "start": [
+      12.96938978053118,
+      77.67928831279279
+     ],
+     "end": [
+      12.969271506679943,
+      77.67993237823248
+     ],
+     "from_landmark": "5th cross ramaiah reddy B sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 70.6,
+     "start": [
+      12.969683177853081,
+      77.67966315150261
+     ],
+     "end": [
+      12.96961521948415,
+      77.6803109049797
+     ],
+     "from_landmark": "4th cross Ramaiah reddy B sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 63.32,
+     "start": [
+      12.969609991916537,
+      77.67996355891228
+     ],
+     "end": [
+      12.96904149328339,
+      77.6799300312996
+     ],
+     "from_landmark": "4th to 5th cross B sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 94.05,
+     "start": [
+      12.96910161044165,
+      77.68020093441011
+     ],
+     "end": [
+      12.969938021571263,
+      77.68032968044282
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "aasphalt"
+    },
+    {
+     "n": 1,
+     "length_m": 278.0,
+     "start": [
+      12.972197624452338,
+      77.6818370819092
+     ],
+     "end": [
+      12.972012047661451,
+      77.68432617187501
+     ],
+     "from_landmark": "1st main L N reddy colony",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0532",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0532",
+     "series": "S12183"
+    },
+    "section3_street_id": "W0532",
+    "note": ""
+   }
+  }
+ ]
+}

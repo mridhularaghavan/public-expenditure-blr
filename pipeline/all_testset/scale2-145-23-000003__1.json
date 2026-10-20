@@ -1,0 +1,108 @@
+{
+ "file": "145-23-000003__1",
+ "job_from_filename": "145-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0066",
+    "W0039",
+    "W0122",
+    "W0106",
+    "W0109",
+    "W0071",
+    "W0065",
+    "W0069",
+    "W0050",
+    "W0073",
+    "W0067",
+    "W0048"
+   ],
+   "street_id": "W0039",
+   "segment_no": "101/S-W0039/S5380",
+   "ward_no": 101,
+   "ward_name": "Kamakshipalya",
+   "zone": "West",
+   "street_name": "1st I Crs",
+   "significant_landmark": "Patellamma road and surrounding",
+   "total_length_m": 528.68,
+   "job_no": "145-23-000003",
+   "work_name": "Repairs to road and desilting of drains in Gadimuddanna road and Sriramanagar in ward no. 145 Kamakshipalya",
+   "sanctioned_amount": 3700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "49/22-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-21",
+   "dlp_to": "2023-05-15",
+   "contractor_name": "SukeshJinagarKrishnalah",
+   "contractor_reg_no": "CBSC1CIVIL118472019",
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 111.35,
+     "start": [
+      12.989992749661814,
+      77.53457576036455
+     ],
+     "end": [
+      12.989067544330236,
+      77.53418415784837
+     ],
+     "from_landmark": "Patellamma road",
+     "to_landmark": "dead end road",
+     "work_type": "Concrete Road",
+     "other_work": "conrete work"
+    },
+    {
+     "n": 7,
+     "length_m": 239.44,
+     "start": [
+      12.987183146542987,
+      77.53164410591127
+     ],
+     "end": [
+      12.985113167450754,
+      77.53109693527223
+     ],
+     "from_landmark": "Gadimuddan na house",
+     "to_landmark": "dead end road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    },
+    {
+     "n": 1,
+     "length_m": 177.89,
+     "start": [
+      12.988573577360697,
+      77.53069862723352
+     ],
+     "end": [
+      12.98821551603325,
+      77.53229454159737
+     ],
+     "from_landmark": "Near Somanna house",
+     "to_landmark": "Ambhamaheshwari templeroad",
+     "work_type": "Road",
+     "other_work": "road work"
+    }
+   ],
+   "road": {
+    "road_key": "W0039",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "101",
+     "kind": "S",
+     "street_id": "W0039",
+     "series": "S5380"
+    },
+    "section3_street_id": "W0039",
+    "note": ""
+   },
+   "job_no_as_read": "145-23-00003"
+  }
+ ]
+}

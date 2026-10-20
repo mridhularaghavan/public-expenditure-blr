@@ -1,0 +1,137 @@
+{
+ "file": "164-23-000007__1",
+ "job_from_filename": "164-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0327",
+    "W0276",
+    "W0292",
+    "W0325",
+    "W0251",
+    "W0202",
+    "W0317",
+    "W0319",
+    "W0253",
+    "W0333"
+   ],
+   "street_id": "I0212",
+   "segment_no": "158/S-I0212/S4209",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Munehshwara Block",
+   "total_length_m": 410.35,
+   "job_no": "164-23-000007",
+   "work_name": "Impt to roads and drains 19th main, 19th A main surrounding area in Munehshwara block in ward n0.164 Avalahalli",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/125/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-07",
+   "dlp_to": "2024-06-07",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153152020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 47.81,
+     "start": [
+      12.944190953351928,
+      77.54792511463167
+     ],
+     "end": [
+      12.943764862733289,
+      77.54786610603334
+     ],
+     "from_landmark": "Muneshwara block",
+     "to_landmark": "19th main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 103.27,
+     "start": [
+      12.94468239438804,
+      77.54752814769746
+     ],
+     "end": [
+      12.943757020567839,
+      77.54744768142702
+     ],
+     "from_landmark": "Muneshwara Block",
+     "to_landmark": "19th A Main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    },
+    {
+     "n": 3,
+     "length_m": 30.4,
+     "start": [
+      12.94468631545623,
+      77.54675164818764
+     ],
+     "end": [
+      12.944415761605713,
+      77.54671141505241
+     ],
+     "from_landmark": "Muneshwara block",
+     "to_landmark": "19th B main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    },
+    {
+     "n": 4,
+     "length_m": 49.75,
+     "start": [
+      12.944797412362956,
+      77.54703730344774
+     ],
+     "end": [
+      12.944745131471846,
+      77.54749327898027
+     ],
+     "from_landmark": "Maramma Temple",
+     "to_landmark": "Near 19th main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    },
+    {
+     "n": 5,
+     "length_m": 179.12,
+     "start": [
+      12.944086391304364,
+      77.54825234413148
+     ],
+     "end": [
+      12.942486586507773,
+      77.54805922508241
+     ],
+     "from_landmark": "Muneshwara Block",
+     "to_landmark": "18th main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    }
+   ],
+   "road": {
+    "road_key": "I0212",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "I0212",
+     "series": "S4209"
+    },
+    "section3_street_id": "I0212",
+    "note": ""
+   }
+  }
+ ]
+}

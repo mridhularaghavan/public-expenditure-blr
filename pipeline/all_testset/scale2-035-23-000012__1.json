@@ -1,0 +1,107 @@
+{
+ "file": "035-23-000012__1",
+ "job_from_filename": "035-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1676",
+    "W2190",
+    "W2188",
+    "W2711",
+    "W2707",
+    "W2705",
+    "W2709",
+    "W2713",
+    "W2190",
+    "W2709",
+    "W2190",
+    "W2713"
+   ],
+   "street_id": "W2190",
+   "segment_no": "198/S-W2190/S12268",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "BCMC Raghuvanahalli",
+   "total_length_m": 338.66,
+   "job_no": "035-23-000012",
+   "work_name": "Comprehensive Development of Road, Drains in BCMC Layout and BCMC Layout and Surrounding areas of ward No.35 Hemmigepura at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO.No/104/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2026-10-29",
+   "contractor_name": "YHAVINASHMASTI",
+   "contractor_reg_no": "11510",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 236.92,
+     "start": [
+      12.874401309676703,
+      77.55018054914586
+     ],
+     "end": [
+      12.875302457822182,
+      77.54832983379225
+     ],
+     "from_landmark": "W1678",
+     "to_landmark": "W2715",
+     "work_type": "Asphalting",
+     "other_work": "W2160 7th cross 236m and RHS Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 55.98,
+     "start": [
+      12.874663160821926,
+      77.5493580085378
+     ],
+     "end": [
+      12.874308514914425,
+      77.5489914417065
+     ],
+     "from_landmark": "W2709",
+     "to_landmark": "W2190",
+     "work_type": "Asphalting",
+     "other_work": "55m Asphalting at W2709 and Both side RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 45.76,
+     "start": [
+      12.874563403236973,
+      77.54969060014352
+     ],
+     "end": [
+      12.874258175120902,
+      77.54940747949868
+     ],
+     "from_landmark": "W2190",
+     "to_landmark": "W2713 45 mtrs",
+     "work_type": "Others",
+     "other_work": "LHS drain at W2713 length 45 mtrs only"
+    }
+   ],
+   "road": {
+    "road_key": "W2190",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2190",
+     "series": "S12268"
+    },
+    "section3_street_id": "W2190",
+    "note": ""
+   }
+  }
+ ]
+}

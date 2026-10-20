@@ -1,0 +1,81 @@
+{
+ "file": "031-23-000005__7",
+ "job_from_filename": "031-23-000005__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0187",
+    "W0175"
+   ],
+   "street_id": "W0173",
+   "segment_no": "31/S-W0173/S12225",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "1st Crs, Venugopala Temple Rd",
+   "significant_landmark": "Anwar Layout",
+   "total_length_m": 97.42,
+   "job_no": "031-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Ashoknagar Slum, Basavanagar Slum, Saukarlane Slum, Kushalnagar, BDA Layout, Anwar Layout P & T Colony, Sophia School & surrounding area in ward no 31, Kushalanagar Package No 01, (Govt SI No: 1,2,3,5,6,7,9,10,11,12)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2023-07-30",
+   "dlp_to": "2024-07-20",
+   "contractor_name": "SundoopConstructionsPropASandoopChowdry",
+   "contractor_reg_no": "16087",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 51.87,
+     "start": [
+      13.015224959266092,
+      77.61427081553113
+     ],
+     "end": [
+      13.014782272474704,
+      77.61411996791884
+     ],
+     "from_landmark": "Anwar Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Periodic Manintainance",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 45.55,
+     "start": [
+      13.01533201199748,
+      77.61388622351517
+     ],
+     "end": [
+      13.014923323746784,
+      77.61385795184971
+     ],
+     "from_landmark": "Anwar Layout Main Road",
+     "to_landmark": "DEad End",
+     "work_type": "Periodic Manintainance",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0173",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0173",
+     "series": "S12225"
+    },
+    "section3_street_id": "W0173",
+    "note": ""
+   }
+  }
+ ]
+}

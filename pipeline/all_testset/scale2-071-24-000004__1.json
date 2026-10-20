@@ -1,0 +1,85 @@
+{
+ "file": "071-24-000004__1",
+ "job_from_filename": "071-24-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0180",
+    "W0198",
+    "W0188",
+    "W0184",
+    "W0203"
+   ],
+   "street_id": "W0180",
+   "segment_no": "48/S-W0180/S13505",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Mariyamma Kovil Street",
+   "total_length_m": 134.56,
+   "job_no": "071-24-000004",
+   "work_name": "Improvements To Roads And Drains In Mariyamman Kovil Street And Surrounding Area In Ward No 71 (Old Ward No 48) Muneshwaranagar (Block No 44)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000036/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": null,
+   "dlp_from": "18/05/2023",
+   "dlp_to": "17/05/2025",
+   "contractor_name": "M.Bulldursh Developers",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 33.39,
+     "start": [
+      13.009930375165121,
+      77.61234439142437
+     ],
+     "end": [
+      13.010223821693028,
+      77.61240984696398
+     ],
+     "from_landmark": "Mariyamma Kovil Street",
+     "to_landmark": "Mariyamma Kovil Street",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 101.17,
+     "start": [
+      13.008791704451854,
+      77.6117805535106
+     ],
+     "end": [
+      13.009685218799866,
+      77.6119466279467
+     ],
+     "from_landmark": "Thiruvallvur Road",
+     "to_landmark": "Thiruvallvur Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0180",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0180",
+     "series": "S13505"
+    },
+    "section3_street_id": "W0180",
+    "note": ""
+   },
+   "job_no_as_read": "071-24-00000"
+  }
+ ]
+}

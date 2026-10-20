@@ -1,0 +1,1133 @@
+{
+ "file": "180-23-000001__6",
+ "job_from_filename": "180-23-000001__6",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0098",
+    "W0105",
+    "W0101",
+    "W0099",
+    "W0099",
+    "W0098",
+    "W0105",
+    "W0101",
+    "W0099",
+    "W0162",
+    "I0169",
+    "W0156",
+    "W0036",
+    "W0038",
+    "W0019",
+    "W0017",
+    "W0004",
+    "W0088"
+   ],
+   "street_id": "W0019",
+   "segment_no": "89/S-W0019/S12875",
+   "ward_no": 89,
+   "ward_name": "Jogapalya",
+   "zone": "East",
+   "street_name": "Marappa Rd",
+   "significant_landmark": "Jogupalya",
+   "total_length_m": 959.85,
+   "job_no": "180-23-000001",
+   "work_name": "Comprehensive development of roads, drains and footpath in Ward No 89,112, 114 and 115 of Domlur sub division (Total 15 No of Works ) Package- 02",
+   "sanctioned_amount": 25000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SN/AE/WO/65/2022-23",
+   "work_order_date": "2022-12-30",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2024-12-28",
+   "contractor_name": "LokeshR",
+   "contractor_reg_no": "bbmpc1civil2462021",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 143.92,
+     "start": [
+      12.974715966227805,
+      77.63144373893739
+     ],
+     "end": [
+      12.974350043733931,
+      77.63271778821947
+     ],
+     "from_landmark": "Shamanna Garden",
+     "to_landmark": "5th cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 8,
+     "length_m": 97.4,
+     "start": [
+      12.974629713117041,
+      77.63163149356843
+     ],
+     "end": [
+      12.9738586612523,
+      77.63154298067094
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "4th main",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 5,
+     "length_m": 145.4,
+     "start": [
+      12.974715966227805,
+      77.63143569231035
+     ],
+     "end": [
+      12.97434742999988,
+      77.6327231526375
+     ],
+     "from_landmark": "Shamanna Garden",
+     "to_landmark": "5th cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": 9,
+     "length_m": 93.44,
+     "start": [
+      12.9739423008922,
+      77.63312816619873
+     ],
+     "end": [
+      12.974674146541478,
+      77.6335519552231
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "17th E cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 1,
+     "length_m": 249.57,
+     "start": [
+      12.975693499392337,
+      77.62783885002138
+     ],
+     "end": [
+      12.977575370599794,
+      77.62909412384035
+     ],
+     "from_landmark": "Marappa Road",
+     "to_landmark": "12th street",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 115.06,
+     "start": [
+      12.975515766375523,
+      77.63150274753572
+     ],
+     "end": [
+      12.975134162704355,
+      77.6324898004532
+     ],
+     "from_landmark": "Saraswathipuram",
+     "to_landmark": "5th cross",
+     "work_type": "Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0019",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "89",
+     "kind": "S",
+     "street_id": "W0019",
+     "series": "S12875"
+    },
+    "section3_street_id": "W0019",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0236",
+    "W0228",
+    "W0187",
+    "W0226",
+    "W0186",
+    "W0260",
+    "W0184",
+    "W0254",
+    "W0222",
+    "W0242",
+    "W0256",
+    "W0252",
+    "W0173",
+    "W0228",
+    "W0202",
+    "W0212",
+    "W0198",
+    "W0163",
+    "W0155",
+    "W0196",
+    "W0234",
+    "W0232",
+    "W0149"
+   ],
+   "street_id": "W0187",
+   "segment_no": "114/S-W0187/S12903",
+   "ward_no": 114,
+   "ward_name": "Agara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Agaram",
+   "total_length_m": 702.13,
+   "job_no": "180-23-000001",
+   "work_name": "Comprehensive development of roads, drains and footpath in Ward No 89,112, 114 and 115 of Domlur sub division (Total 15 No of Works ) Package- 02",
+   "sanctioned_amount": 25000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SN/AE/WO/65/2022-23",
+   "work_order_date": "2022-12-30",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2024-12-28",
+   "contractor_name": "LokeshR",
+   "contractor_reg_no": "bbmpc1civil2462021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 463.92,
+     "start": [
+      12.972023809574843,
+      77.62551069259645
+     ],
+     "end": [
+      12.968071775375773,
+      77.62657284736635
+     ],
+     "from_landmark": "Ranka corner",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 207.26,
+     "start": [
+      12.969744601747498,
+      77.62450218200685
+     ],
+     "end": [
+      12.968071775375773,
+      77.62529611587526
+     ],
+     "from_landmark": "2nd main 2nd stage",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 30.95,
+     "start": [
+      12.96897353473917,
+      77.6233944296837
+     ],
+     "end": [
+      12.968735679688205,
+      77.62340784072877
+     ],
+     "from_landmark": "Adhiambikai road",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0187",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "114",
+     "kind": "S",
+     "street_id": "W0187",
+     "series": "S12903"
+    },
+    "section3_street_id": "W0187",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0091",
+    "W0127",
+    "W0049",
+    "W0043",
+    "W0047",
+    "W0065",
+    "W0061",
+    "W0057",
+    "W0146",
+    "W0161",
+    "I0037",
+    "W0151",
+    "W0029",
+    "W0155",
+    "W0149",
+    "W0170",
+    "W0156",
+    "W0148",
+    "W0176",
+    "W0172",
+    "W0150",
+    "W0174",
+    "W0161",
+    "W0151",
+    "W0192",
+    "W0194",
+    "W0202",
+    "W0043",
+    "W0185",
+    "W0175",
+    "W0187",
+    "W0183",
+    "W0173",
+    "W0062",
+    "W0049",
+    "W0043",
+    "W0047",
+    "W0059",
+    "W0063",
+    "W0055",
+    "W0051",
+    "W0065",
+    "W0061",
+    "W0057",
+    "W0053",
+    "W0045",
+    "W0173",
+    "W0050",
+    "W0042",
+    "W0054",
+    "W0033",
+    "W0004",
+    "W0009",
+    "W0005",
+    "W0006",
+    "W0004",
+    "W0008",
+    "W0009",
+    "W0005",
+    "W0009",
+    "W0005",
+    "W0007",
+    "W0232",
+    "W0283",
+    "W0287",
+    "W0287",
+    "W0291",
+    "W0297",
+    "W0303",
+    "W0307",
+    "W0309",
+    "W0313",
+    "W0317",
+    "W0329",
+    "W0333",
+    "W0335",
+    "W0337",
+    "W0339",
+    "W0062",
+    "W0064",
+    "W0182",
+    "W0051",
+    "W0055",
+    "W0063",
+    "I0279",
+    "W0240",
+    "W0327",
+    "W0305",
+    "W0319",
+    "W0315",
+    "I0295",
+    "W0301",
+    "W0339",
+    "W0337",
+    "W0335",
+    "W0297",
+    "W0303",
+    "W0307",
+    "W0309",
+    "W0313",
+    "W0317",
+    "W0321",
+    "W0323",
+    "W0325",
+    "W0329",
+    "W0331",
+    "W0333",
+    "I0279",
+    "W0240",
+    "W0305",
+    "W0301",
+    "W0297",
+    "W0303",
+    "W0307",
+    "W0006",
+    "I0002",
+    "W0026",
+    "W0004",
+    "W0192",
+    "W0194",
+    "W0202",
+    "W0043",
+    "W0175",
+    "W0187",
+    "W0173"
+   ],
+   "street_id": "W0043",
+   "segment_no": "115/S-W0043/S12878",
+   "ward_no": 115,
+   "ward_name": "Vannarpete",
+   "zone": "East",
+   "street_name": "Bazaar St Main Rd",
+   "significant_landmark": "Vannarpete",
+   "total_length_m": 3245.68,
+   "job_no": "180-23-000001",
+   "work_name": "Comprehensive development of roads, drains and footpath in Ward No 89,112, 114 and 115 of Domlur sub division (Total 15 No of Works ) Package- 02",
+   "sanctioned_amount": 25000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SN/AE/WO/65/2022-23",
+   "work_order_date": "2022-12-30",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2024-12-28",
+   "contractor_name": "LokeshR",
+   "contractor_reg_no": "bbmpc1civil2462021",
+   "segments": [
+    {
+     "n": 37,
+     "length_m": 217.72,
+     "start": [
+      12.956761605821637,
+      77.61901438236238
+     ],
+     "end": [
+      12.956565561837568,
+      77.62092679739
+     ],
+     "from_landmark": "OM shakthi layout",
+     "to_landmark": "lower agaram road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 38,
+     "length_m": 151.84,
+     "start": [
+      12.955844118647246,
+      77.61594057083131
+     ],
+     "end": [
+      12.95571342193524,
+      77.61733531951906
+     ],
+     "from_landmark": "2nd stage",
+     "to_landmark": "East street",
+     "work_type": "Asphalting",
+     "other_work": "Asphaliting"
+    },
+    {
+     "n": 39,
+     "length_m": 178.52,
+     "start": [
+      12.955718650052997,
+      77.61686866151045
+     ],
+     "end": [
+      12.955411369204269,
+      77.61682569980623
+     ],
+     "from_landmark": "Ejipura Main road",
+     "to_landmark": "6th main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 219.86,
+     "start": [
+      12.954897874773037,
+      77.61861205101015
+     ],
+     "end": [
+      12.953564762662502,
+      77.61784493923189
+     ],
+     "from_landmark": "Bazar street main Road",
+     "to_landmark": "bazar street cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 31,
+     "length_m": 217.75,
+     "start": [
+      12.95598265681333,
+      77.61886149644853
+     ],
+     "end": [
+      12.95612642275323,
+      77.62084901332857
+     ],
+     "from_landmark": "Lower agaram road",
+     "to_landmark": "2nd main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 181.81,
+     "start": [
+      12.956048004978108,
+      77.61757671833038
+     ],
+     "end": [
+      12.954516239486,
+      77.61796832084657
+     ],
+     "from_landmark": "Vannarpete main road",
+     "to_landmark": "Bazer street main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 101.17,
+     "start": [
+      12.956999472315092,
+      77.6172548532486
+     ],
+     "end": [
+      12.956095055646145,
+      77.61735677719118
+     ],
+     "from_landmark": "3rd cross road",
+     "to_landmark": "East street",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 7,
+     "length_m": 112.48,
+     "start": [
+      12.957360192497985,
+      77.61336028575899
+     ],
+     "end": [
+      12.957386331621377,
+      77.61438488960268
+     ],
+     "from_landmark": "B D A Layout",
+     "to_landmark": "K B R Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 8,
+     "length_m": 176.12,
+     "start": [
+      12.957417698565807,
+      77.61381089687349
+     ],
+     "end": [
+      12.956748536227499,
+      77.61289894580842
+     ],
+     "from_landmark": "Parappa Garden",
+     "to_landmark": "B D A layout",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 9,
+     "length_m": 82.34,
+     "start": [
+      12.957268705544537,
+      77.61349439620973
+     ],
+     "end": [
+      12.956722397037176,
+      77.61363118886948
+     ],
+     "from_landmark": "Parappa Garden",
+     "to_landmark": "B D A layout",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 10,
+     "length_m": 205.98,
+     "start": [
+      12.953486344080867,
+      77.61781275272371
+     ],
+     "end": [
+      12.952226415484732,
+      77.6188910007477
+     ],
+     "from_landmark": "Ejipura Main road",
+     "to_landmark": "Muthappa Garden",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 11,
+     "length_m": 73.91,
+     "start": [
+      12.953031515820573,
+      77.61875152587892
+     ],
+     "end": [
+      12.952404165133341,
+      77.61852622032167
+     ],
+     "from_landmark": "Muttappa Garden",
+     "to_landmark": "Ejipura Main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 12,
+     "length_m": 79.62,
+     "start": [
+      12.95291650164618,
+      77.61896610260011
+     ],
+     "end": [
+      12.952242099282357,
+      77.61871933937074
+     ],
+     "from_landmark": "Ejipura Main road",
+     "to_landmark": "Muttappa garden",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 14,
+     "length_m": 36.33,
+     "start": [
+      12.952056507613825,
+      77.61910289525987
+     ],
+     "end": [
+      12.951729761382554,
+      77.61910021305086
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "1st cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 15,
+     "length_m": 34.88,
+     "start": [
+      12.952069577454177,
+      77.61922895908357
+     ],
+     "end": [
+      12.951755901096815,
+      77.61922359466554
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "2nd cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 16,
+     "length_m": 32.26,
+     "start": [
+      12.95207480539011,
+      77.6193791627884
+     ],
+     "end": [
+      12.951784654779356,
+      77.61937648057939
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "3rd cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 17,
+     "length_m": 28.79,
+     "start": [
+      12.95207219142215,
+      77.61949986219408
+     ],
+     "end": [
+      12.951813408458577,
+      77.61949181556702
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "4th cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 19,
+     "length_m": 27.9,
+     "start": [
+      12.952066963486164,
+      77.61963665485384
+     ],
+     "end": [
+      12.951816022429234,
+      77.61963665485384
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "5th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 20,
+     "length_m": 26.16,
+     "start": [
+      12.952066963486164,
+      77.61976808309556
+     ],
+     "end": [
+      12.951831706252698,
+      77.61976540088655
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "6th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 24,
+     "length_m": 16.13,
+     "start": [
+      12.95193234409644,
+      77.62016102671625
+     ],
+     "end": [
+      12.951793803677644,
+      77.62011677026749
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "10 cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": null,
+     "length_m": 13.98,
+     "start": [
+      12.951872222792085,
+      77.62029379606247
+     ],
+     "end": [
+      12.951754594111176,
+      77.62024819850923
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "12 th cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 26,
+     "length_m": 13.04,
+     "start": [
+      12.95181863639988,
+      77.62041851878168
+     ],
+     "end": [
+      12.951710156595045,
+      77.62037292122841
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "13th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 27,
+     "length_m": 13.7,
+     "start": [
+      12.951782040808355,
+      77.62053117156029
+     ],
+     "end": [
+      12.951665719071,
+      77.62048959732057
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "14th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete roaad"
+    },
+    {
+     "n": 28,
+     "length_m": 12.56,
+     "start": [
+      12.951742831240027,
+      77.62062504887581
+     ],
+     "end": [
+      12.951634351402179,
+      77.62059286236763
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "15th cross",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 32,
+     "length_m": 27.36,
+     "start": [
+      12.955987884667142,
+      77.61950790882112
+     ],
+     "end": [
+      12.955747403278098,
+      77.61956155300142
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "lower agaram road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 33,
+     "length_m": 33.42,
+     "start": [
+      12.956061074609012,
+      77.61990755796434
+     ],
+     "end": [
+      12.955768314712442,
+      77.61997729539873
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "lower agaram road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 36,
+     "length_m": 21.09,
+     "start": [
+      12.956076758165194,
+      77.62054055929185
+     ],
+     "end": [
+      12.955891169353807,
+      77.62058079242708
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "lower agaram road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 29,
+     "length_m": 260.76,
+     "start": [
+      12.951638272360995,
+      77.61896073818207
+     ],
+     "end": [
+      12.951371647020848,
+      77.62127548456193
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "Ejipura main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 30,
+     "length_m": 43.22,
+     "start": [
+      12.951651342223279,
+      77.61897414922716
+     ],
+     "end": [
+      12.951737603297122,
+      77.61936306953432
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "4th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": 1,
+     "length_m": 408.24,
+     "start": [
+      12.958452805515746,
+      77.61217474937439
+     ],
+     "end": [
+      12.956769447577788,
+      77.61436343193056
+     ],
+     "from_landmark": "Mother Teresa road",
+     "to_landmark": "K B R road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": 3,
+     "length_m": 196.74,
+     "start": [
+      12.955033799528573,
+      77.61853694915773
+     ],
+     "end": [
+      12.953564762662502,
+      77.61782348155977
+     ],
+     "from_landmark": "Bazar street Main road",
+     "to_landmark": "Bazar street cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0043",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "115",
+     "kind": "S",
+     "street_id": "W0043",
+     "series": "S12878"
+    },
+    "section3_street_id": "W0043",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0187",
+    "W0163",
+    "W0157",
+    "W0134",
+    "W0155",
+    "W0165",
+    "W0161",
+    "W0167",
+    "W0159",
+    "W0153",
+    "W0011",
+    "W0019",
+    "W0005",
+    "W0017",
+    "W0009",
+    "W0013",
+    "W0007",
+    "W0061",
+    "W0069",
+    "W0042",
+    "W0040",
+    "W0154",
+    "W0225",
+    "W0152",
+    "W0265",
+    "W0207",
+    "W0269",
+    "W0160",
+    "W0281",
+    "W0287",
+    "W0211",
+    "W0209",
+    "W0277",
+    "W0279",
+    "W0158",
+    "W0267",
+    "W0271",
+    "W0285",
+    "W0289",
+    "W0148",
+    "W0213",
+    "W0389",
+    "W0359",
+    "W0395",
+    "W0393",
+    "W0290",
+    "W0353",
+    "W0387",
+    "W0397",
+    "W0349",
+    "W0391",
+    "W0379",
+    "W0351",
+    "W0383",
+    "W0385",
+    "W0304",
+    "W0383",
+    "W0294",
+    "W0349",
+    "W0292",
+    "W0294",
+    "W0353",
+    "W0302",
+    "W0294",
+    "W0351",
+    "W0351",
+    "W0011",
+    "W0016",
+    "W0019",
+    "W0005",
+    "W0003",
+    "W0017",
+    "W0009",
+    "W0007",
+    "W0015",
+    "W0224",
+    "W0371",
+    "W0248",
+    "W0252",
+    "W0258",
+    "W0371",
+    "W0258",
+    "W0373",
+    "W0369"
+   ],
+   "street_id": "W0042",
+   "segment_no": "112/S-W0042/S12877",
+   "ward_no": 112,
+   "ward_name": "Domlur",
+   "zone": "East",
+   "street_name": "11th Main Rd",
+   "significant_landmark": "Domlur",
+   "total_length_m": 3853.82,
+   "job_no": "180-23-000001",
+   "work_name": "Comprehensive development of roads, drains and footpath in Ward No 89,112, 114 and 115 of Domlur sub division (Total 15 No of Works ) Package- 02",
+   "sanctioned_amount": 25000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SN/AE/WO/65/2022-23",
+   "work_order_date": "2022-12-30",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2024-12-28",
+   "contractor_name": "LokeshR",
+   "contractor_reg_no": "bbmpc1civil2462021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 862.03,
+     "start": [
+      12.969211389562739,
+      77.6291048526764
+     ],
+     "end": [
+      12.97185652897654,
+      77.63658285140991
+     ],
+     "from_landmark": "Cambridge road",
+     "to_landmark": "100 feet road",
+     "work_type": "Asphalting",
+     "other_work": "Asphaliting"
+    },
+    {
+     "n": 7,
+     "length_m": 289.65,
+     "start": [
+      12.970366681185252,
+      77.6360946893692
+     ],
+     "end": [
+      12.970554872977603,
+      77.63876080513002
+     ],
+     "from_landmark": "11th main road",
+     "to_landmark": "100 feet road",
+     "work_type": "Asphalting",
+     "other_work": "Asphaliting"
+    },
+    {
+     "n": 8,
+     "length_m": 665.45,
+     "start": [
+      12.965405685099817,
+      77.63426542282106
+     ],
+     "end": [
+      12.961369901950043,
+      77.63851404190065
+     ],
+     "from_landmark": "Domlur main road",
+     "to_landmark": "airport road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 161.66,
+     "start": [
+      12.962572279421156,
+      77.6378917694092
+     ],
+     "end": [
+      12.961464001265945,
+      77.63885736465456
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Airport road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 524.11,
+     "start": [
+      12.956251891142053,
+      77.63646483421327
+     ],
+     "end": [
+      12.956424410073485,
+      77.6412981748581
+     ],
+     "from_landmark": "Patel ram reddy road",
+     "to_landmark": "100 feet road",
+     "work_type": "Asphalting",
+     "other_work": "Asphaliting"
+    }
+   ],
+   "road": {
+    "road_key": "W0042",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "112",
+     "kind": "S",
+     "street_id": "W0042",
+     "series": "S12877"
+    },
+    "section3_street_id": "W0042",
+    "note": ""
+   }
+  }
+ ]
+}

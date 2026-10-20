@@ -1,0 +1,791 @@
+{
+ "file": "184-23-000003__1",
+ "job_from_filename": "184-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0659",
+    "W0656",
+    "W0654",
+    "W0652",
+    "W0588",
+    "W0601",
+    "W0592",
+    "W"
+   ],
+   "street_id": null,
+   "segment_no": "184/C-W0659/S020309",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "BOMMANAHALLI",
+   "street_name": "NA, 1st Main Rd, 3rd Crs, 2nd Crs, 2nd Main Rd, 1st Crs, 6th Crs, Shetty Lyt, 3rd Main Rd, Garudacha",
+   "significant_landmark": "UTTARAHALLI, GUNDU MUNESHWARA TEMPLE, T LAKSHMAIAH",
+   "total_length_m": 4751.07,
+   "job_no": "184-23-000003",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER ALLIED WORKS AT WARD NO 184 UTTARAHALLI",
+   "sanctioned_amount": 170000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BSD/ONLINE/WO/86/2022-23",
+   "work_order_date": "2022-09-27",
+   "extension_days": null,
+   "dlp_from": "2023-02-13",
+   "dlp_to": "2026-02-13",
+   "contractor_name": "SRI RAGHAVENDRA CIVIL PROJECTS PROP SRI K UDAY KUMAR",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 61.54,
+     "start": [
+      12.902978,
+      77.545851
+     ],
+     "end": [
+      12.902456,
+      77.545667
+     ],
+     "from_landmark": "W0738",
+     "to_landmark": "W0734",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 29.18,
+     "start": [
+      12.902408,
+      77.545612
+     ],
+     "end": [
+      12.902181,
+      77.545475
+     ],
+     "from_landmark": "W0738",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 34.37,
+     "start": [
+      12.902834,
+      77.54553
+     ],
+     "end": [
+      12.902564,
+      77.545373
+     ],
+     "from_landmark": "W0738",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 28.38,
+     "start": [
+      12.902516,
+      77.545344
+     ],
+     "end": [
+      12.902297,
+      77.545207
+     ],
+     "from_landmark": "W0738",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 235.36,
+     "start": [
+      12.902819,
+      77.544549
+     ],
+     "end": [
+      12.902232,
+      77.546599
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 278.93,
+     "start": [
+      12.91545,
+      77.541751
+     ],
+     "end": [
+      12.914533,
+      77.544133
+     ],
+     "from_landmark": "ITTAMADU MAIN ROAD",
+     "to_landmark": "W0179",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 206.24,
+     "start": [
+      12.913858,
+      77.544077
+     ],
+     "end": [
+      12.912064,
+      77.543559
+     ],
+     "from_landmark": "W0190",
+     "to_landmark": "W0201",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 257.6,
+     "start": [
+      12.916083,
+      77.544778
+     ],
+     "end": [
+      12.913942,
+      77.54397
+     ],
+     "from_landmark": "W0201",
+     "to_landmark": "W0219",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 142.76,
+     "start": [
+      12.916448,
+      77.543516
+     ],
+     "end": [
+      12.916114,
+      77.544787
+     ],
+     "from_landmark": "W0179",
+     "to_landmark": "W0143",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 110.86,
+     "start": [
+      12.916767,
+      77.543298
+     ],
+     "end": [
+      12.915887,
+      77.543786
+     ],
+     "from_landmark": "KEB ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 104.35,
+     "start": [
+      12.916826,
+      77.542921
+     ],
+     "end": [
+      12.915999,
+      77.543384
+     ],
+     "from_landmark": "KEB ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 108.04,
+     "start": [
+      12.916969,
+      77.542475
+     ],
+     "end": [
+      12.916106,
+      77.542941
+     ],
+     "from_landmark": "KEB ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 139.14,
+     "start": [
+      12.917314,
+      77.541995
+     ],
+     "end": [
+      12.916198,
+      77.542587
+     ],
+     "from_landmark": "KEB ROAD",
+     "to_landmark": "ITTAMADU MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 137.12,
+     "start": [
+      12.916176,
+      77.542549
+     ],
+     "end": [
+      12.915875,
+      77.543775
+     ],
+     "from_landmark": "19TH MAIN",
+     "to_landmark": "22ND MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 91.46,
+     "start": [
+      12.901438,
+      77.529127
+     ],
+     "end": [
+      12.900628,
+      77.528961
+     ],
+     "from_landmark": "W0426",
+     "to_landmark": "W0430",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 88.29,
+     "start": [
+      12.901391,
+      77.529417
+     ],
+     "end": [
+      12.900607,
+      77.529267
+     ],
+     "from_landmark": "W0426",
+     "to_landmark": "W0430",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 84.67,
+     "start": [
+      12.901349,
+      77.529728
+     ],
+     "end": [
+      12.900596,
+      77.529589
+     ],
+     "from_landmark": "W0426",
+     "to_landmark": "W0430",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 118.07,
+     "start": [
+      12.901323,
+      77.529868
+     ],
+     "end": [
+      12.900267,
+      77.530023
+     ],
+     "from_landmark": "W0426",
+     "to_landmark": "W0434",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 141.59,
+     "start": [
+      12.90057,
+      77.528634
+     ],
+     "end": [
+      12.900518,
+      77.529937
+     ],
+     "from_landmark": "W0441",
+     "to_landmark": "W0449",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 188.16,
+     "start": [
+      12.900251,
+      77.528564
+     ],
+     "end": [
+      12.900194,
+      77.530297
+     ],
+     "from_landmark": "W0441",
+     "to_landmark": "W0451",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 190.85,
+     "start": [
+      12.901626,
+      77.528398
+     ],
+     "end": [
+      12.901334,
+      77.530131
+     ],
+     "from_landmark": "W0439",
+     "to_landmark": "W0451",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 22,
+     "length_m": 172.56,
+     "start": [
+      12.891102,
+      77.540371
+     ],
+     "end": [
+      12.890673,
+      77.5419
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 23,
+     "length_m": 203.1,
+     "start": [
+      12.890851,
+      77.542211
+     ],
+     "end": [
+      12.890396,
+      77.544024
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 24,
+     "length_m": 198.02,
+     "start": [
+      12.891039,
+      77.542323
+     ],
+     "end": [
+      12.890584,
+      77.544088
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 25,
+     "length_m": 188.84,
+     "start": [
+      12.89141,
+      77.542527
+     ],
+     "end": [
+      12.890981,
+      77.544211
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 26,
+     "length_m": 250.04,
+     "start": [
+      12.892941,
+      77.53565
+     ],
+     "end": [
+      12.890985,
+      77.534778
+     ],
+     "from_landmark": "W0938",
+     "to_landmark": "W1179",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 27,
+     "length_m": 114.68,
+     "start": [
+      12.902212,
+      77.546607
+     ],
+     "end": [
+      12.901177,
+      77.546556
+     ],
+     "from_landmark": "W0772",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 28,
+     "length_m": 48.18,
+     "start": [
+      12.902027,
+      77.546636
+     ],
+     "end": [
+      12.902102,
+      77.547074
+     ],
+     "from_landmark": "W0747",
+     "to_landmark": "CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 29,
+     "length_m": 46.9,
+     "start": [
+      12.901765,
+      77.54662
+     ],
+     "end": [
+      12.901815,
+      77.547049
+     ],
+     "from_landmark": "W0747",
+     "to_landmark": "CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 30,
+     "length_m": 26.91,
+     "start": [
+      12.902074,
+      77.547068
+     ],
+     "end": [
+      12.90183,
+      77.547063
+     ],
+     "from_landmark": "W0744",
+     "to_landmark": "W0742",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 31,
+     "length_m": 62.87,
+     "start": [
+      12.901472,
+      77.546604
+     ],
+     "end": [
+      12.901566,
+      77.547176
+     ],
+     "from_landmark": "W0747",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 32,
+     "length_m": 28.32,
+     "start": [
+      12.905444,
+      77.542584
+     ],
+     "end": [
+      12.90536,
+      77.542828
+     ],
+     "from_landmark": "W0591",
+     "to_landmark": "W0587",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 33,
+     "length_m": 23.27,
+     "start": [
+      12.905276,
+      77.542256
+     ],
+     "end": [
+      12.905211,
+      77.54246
+     ],
+     "from_landmark": "W0591",
+     "to_landmark": "W0587",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 34,
+     "length_m": 57.76,
+     "start": [
+      12.905481,
+      77.542306
+     ],
+     "end": [
+      12.904974,
+      77.542199
+     ],
+     "from_landmark": "W0532",
+     "to_landmark": "W0562",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 35,
+     "length_m": 14.53,
+     "start": [
+      12.905457,
+      77.542146
+     ],
+     "end": [
+      12.905414,
+      77.542273
+     ],
+     "from_landmark": "W0587",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 36,
+     "length_m": 11.04,
+     "start": [
+      12.905373,
+      77.542157
+     ],
+     "end": [
+      12.905341,
+      77.542254
+     ],
+     "from_landmark": "W0587",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 37,
+     "length_m": 11.41,
+     "start": [
+      12.905102,
+      77.542198
+     ],
+     "end": [
+      12.905136,
+      77.542099
+     ],
+     "from_landmark": "W0587",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 38,
+     "length_m": 65.44,
+     "start": [
+      12.905047,
+      77.541833
+     ],
+     "end": [
+      12.904913,
+      77.542421
+     ],
+     "from_landmark": "W0587",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 39,
+     "length_m": 105.67,
+     "start": [
+      12.904035,
+      77.54227
+     ],
+     "end": [
+      12.904406,
+      77.541375
+     ],
+     "from_landmark": "W0605",
+     "to_landmark": "5TH MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 40,
+     "length_m": 57.57,
+     "start": [
+      12.904615,
+      77.542246
+     ],
+     "end": [
+      12.904124,
+      77.542072
+     ],
+     "from_landmark": "1ST CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 41,
+     "length_m": 15.47,
+     "start": [
+      12.904322,
+      77.541954
+     ],
+     "end": [
+      12.904189,
+      77.541911
+     ],
+     "from_landmark": "1ST CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 42,
+     "length_m": 23.64,
+     "start": [
+      12.904315,
+      77.542136
+     ],
+     "end": [
+      12.904383,
+      77.54193
+     ],
+     "from_landmark": "W0601",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 43,
+     "length_m": 61.68,
+     "start": [
+      12.901779,
+      77.54164
+     ],
+     "end": [
+      12.901507,
+      77.542136
+     ],
+     "from_landmark": "W0659",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 44,
+     "length_m": 59.91,
+     "start": [
+      12.901517,
+      77.541525
+     ],
+     "end": [
+      12.901245,
+      77.542002
+     ],
+     "from_landmark": "W0659",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 45,
+     "length_m": 54.52,
+     "start": [
+      12.901287,
+      77.541332
+     ],
+     "end": [
+      12.901031,
+      77.541761
+     ],
+     "from_landmark": "W0659",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 46,
+     "length_m": 71.78,
+     "start": [
+      12.901854,
+      77.541659
+     ],
+     "end": [
+      12.901292,
+      77.541334
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "W0656",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0659",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "C",
+     "street_id": "W0659",
+     "series": "S020309"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

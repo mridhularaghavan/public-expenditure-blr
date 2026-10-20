@@ -1,0 +1,134 @@
+{
+ "file": "173-23-000003__1",
+ "job_from_filename": "173-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0176",
+    "W0176",
+    "W0205",
+    "W0178",
+    "W0205",
+    "W0192",
+    "W0215"
+   ],
+   "street_id": "W0192",
+   "segment_no": "142/S-W0192/S11751",
+   "ward_no": 142,
+   "ward_name": "Sunkenahalli",
+   "zone": "South",
+   "street_name": "3rd Crs Shankara Pura",
+   "significant_landmark": "shankarpuram and surrounding area",
+   "total_length_m": 1076.44,
+   "job_no": "173-23-000003",
+   "work_name": "Annual maintenance and Improvements of footpath and drains in Ward No 173",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CKP/ONLINE WO/150/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-08-17",
+   "dlp_to": "2024-08-16",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 205.78,
+     "start": [
+      12.9524851980193,
+      77.56992727518083
+     ],
+     "end": [
+      12.95314652994185,
+      77.57119327783586
+     ],
+     "from_landmark": "2nd cross shankarapuram",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Improvement s drain and culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 155.85,
+     "start": [
+      12.95313868807163,
+      77.57129520177843
+     ],
+     "end": [
+      12.95262635201575,
+      77.57218301296236
+     ],
+     "from_landmark": "2nd cross shankarapuram",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Improvement s drain and culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 142.57,
+     "start": [
+      12.952423769866234,
+      77.5699219107628
+     ],
+     "end": [
+      12.952506109727516,
+      77.57123485207558
+     ],
+     "from_landmark": "2nd cross shankarapuram",
+     "to_landmark": "shankarpuram",
+     "work_type": "Others",
+     "other_work": "Improvement drain and culverts"
+    },
+    {
+     "n": 6,
+     "length_m": 89.71,
+     "start": [
+      12.952513951617657,
+      77.5713475048542
+     ],
+     "end": [
+      12.952566230878897,
+      77.5721736252308
+     ],
+     "from_landmark": "2nd cross shankarpura",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Improvement drain and culverts"
+    },
+    {
+     "n": 7,
+     "length_m": 482.53,
+     "start": [
+      12.951839548164061,
+      77.56996214389802
+     ],
+     "end": [
+      12.95177681286264,
+      77.5699943304062
+     ],
+     "from_landmark": "3rd cross shankarapur am",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Improvement drain and culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0192",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "142",
+     "kind": "S",
+     "street_id": "W0192",
+     "series": "S11751"
+    },
+    "section3_street_id": "W0192",
+    "note": ""
+   }
+  }
+ ]
+}

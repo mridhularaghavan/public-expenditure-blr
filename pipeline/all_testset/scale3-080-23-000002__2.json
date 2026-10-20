@@ -1,0 +1,100 @@
+{
+ "file": "080-23-000002__2",
+ "job_from_filename": "080-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0087",
+    "W0128",
+    "W0093",
+    "W0091",
+    "W0124"
+   ],
+   "street_id": "W0087",
+   "segment_no": "78/C-W0087/S043831",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "EAST",
+   "street_name": "NA, 16th Crs, 15th Crs, Om Shakthi Lyt 3rd Crs",
+   "significant_landmark": "Standanger Road",
+   "total_length_m": 239.57,
+   "job_no": "080-23-000002",
+   "work_name": "Improvements To Footpath At Buddavihara Road In Ward No 80 Pulikeshinagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/000110/2022-23",
+   "work_order_date": "2023-02-02",
+   "extension_days": null,
+   "dlp_from": "2023-03-18",
+   "dlp_to": "2024-03-17",
+   "contractor_name": "Sri. N.B Nagaraj",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 88.78,
+     "start": [
+      77.611251,
+      12.999164
+     ],
+     "end": [
+      77.611887,
+      12.998658
+     ],
+     "from_landmark": "MDM Road",
+     "to_landmark": "MDM Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 87.65,
+     "start": [
+      77.61117,
+      12.999021
+     ],
+     "end": [
+      77.611814,
+      12.998543
+     ],
+     "from_landmark": "Standage Road",
+     "to_landmark": "Standage Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 63.14,
+     "start": [
+      77.610674,
+      12.99945
+     ],
+     "end": [
+      77.611131,
+      12.999097
+     ],
+     "from_landmark": "Standage Road",
+     "to_landmark": "Standage Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0087",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "C",
+     "street_id": "W0087",
+     "series": "S043831"
+    },
+    "section3_street_id": "W0087",
+    "note": ""
+   }
+  }
+ ]
+}

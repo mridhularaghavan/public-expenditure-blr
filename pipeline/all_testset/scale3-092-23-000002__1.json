@@ -1,0 +1,81 @@
+{
+ "file": "092-23-000002__1",
+ "job_from_filename": "092-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 92,
+   "ward_name": "Vignan Nagara",
+   "zone": "\u0cb9\u0cc6\u0c9a\u0ccd.\u0c8e.\u0c8e\u0cb2\u0ccd.\u0c8f\u0cb0\u0ccd\u0caa\u0ccb\u0cb0\u0ccd\u0c9f\u0ccd \u0c89\u0caa \u0cb5\u0cbf\u0cad\u0cbe\u0c97",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "092-23-000002",
+   "work_name": "Auxiliary works to New constructed Multipurpose Building in Basava Nagara in Vignan Nagara ward No-92",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/129/234/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Basavanagara 2nd Cross",
+     "to_landmark": "Buliding Front Portion",
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Basavanagara 4th Cross",
+     "to_landmark": "Buliding",
+     "work_type": "RCC Drain",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "8th A Main Basavanagara",
+     "to_landmark": "Buliding",
+     "work_type": "RCC Drain",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "5th Cross Basavanagara",
+     "to_landmark": "Buliding",
+     "work_type": "RCC Drain",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

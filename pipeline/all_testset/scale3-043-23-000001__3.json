@@ -1,0 +1,307 @@
+{
+ "file": "043-23-000001__3",
+ "job_from_filename": "043-23-000001__3",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0135",
+    "W0131",
+    "W0074",
+    "W0129",
+    "W0200",
+    "W"
+   ],
+   "street_id": "W0135, W0131, W0074, W0129",
+   "segment_no": "43/C-W0135/S025138",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "NA, Kaveri Nagar Near Society Mahadevpura Post Whitefield Rd",
+   "significant_landmark": "Circular park and surrounding Nandini Layout",
+   "total_length_m": 1073.71,
+   "job_no": "043-23-000001",
+   "work_name": "PACKAGE-1 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2022-12-26",
+   "dlp_to": "2025-12-26",
+   "contractor_name": "GOPAL KRISHNNA M/S KARTHIK ENTERPRISES",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 93.63,
+     "start": [
+      13.010166,
+      77.536719
+     ],
+     "end": [
+      13.0094,
+      77.53651
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 188.16,
+     "start": [
+      13.013875,
+      77.538431
+     ],
+     "end": [
+      13.014087,
+      77.536919
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 143.15,
+     "start": [
+      13.013857,
+      77.536382
+     ],
+     "end": [
+      13.012566,
+      77.536471
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 288.14,
+     "start": [
+      13.012602,
+      77.535361
+     ],
+     "end": [
+      13.013011,
+      77.537756
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 53.11,
+     "start": [
+      13.013128,
+      77.536188
+     ],
+     "end": [
+      13.012967,
+      77.535727
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 129.76,
+     "start": [
+      13.016177,
+      77.538682
+     ],
+     "end": [
+      13.016987,
+      77.539061
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 116.72,
+     "start": [
+      13.012144,
+      77.539727
+     ],
+     "end": [
+      13.011258,
+      77.539591
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 61.04,
+     "start": [
+      13.014687,
+      77.534367
+     ],
+     "end": [
+      13.015092,
+      77.534185
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0135",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0135",
+     "series": "S025138"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0204",
+    "W0179",
+    "W0236",
+    "W0173",
+    "I0181",
+    "W0177",
+    "W0224",
+    "W"
+   ],
+   "street_id": "W0204, W0179, W0236, W0173",
+   "segment_no": "43/C-W0204/S023129",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "NA, 2nd Main Rd, Vinayaka Lyt 3rd Crs, Kaveri Nagar Near Society Mahadevpura Post Whitefield Rd",
+   "significant_landmark": "Nandini Layout and surroundings in Circular park",
+   "total_length_m": 612.49,
+   "job_no": "043-23-000001",
+   "work_name": "PACKAGE-1 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2022-12-26",
+   "dlp_to": "2025-12-26",
+   "contractor_name": "GOPAL KRISHNNA M/S KARTHIK ENTERPRISES",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 110.38,
+     "start": [
+      13.014084,
+      77.536911
+     ],
+     "end": [
+      13.014186,
+      77.537788
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 144.98,
+     "start": [
+      13.013862,
+      77.53638
+     ],
+     "end": [
+      13.012556,
+      77.536482
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 101.29,
+     "start": [
+      13.012141,
+      77.539829
+     ],
+     "end": [
+      13.011253,
+      77.539604
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 63.37,
+     "start": [
+      13.011548,
+      77.538032
+     ],
+     "end": [
+      13.011474,
+      77.538612
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 192.47,
+     "start": [
+      13.011002,
+      77.537321
+     ],
+     "end": [
+      13.010016,
+      77.53878
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0204",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0204",
+     "series": "S023129"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

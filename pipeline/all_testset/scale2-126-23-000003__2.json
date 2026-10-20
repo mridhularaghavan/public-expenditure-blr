@@ -1,0 +1,102 @@
+{
+ "file": "126-23-000003__2",
+ "job_from_filename": "126-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0065",
+    "W0069",
+    "W0063",
+    "W0073",
+    "W0071",
+    "W0085",
+    "W0167"
+   ],
+   "street_id": "W0055",
+   "segment_no": "63/S-W0055/S5468",
+   "ward_no": 63,
+   "ward_name": "Jayamahal",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Development of Asphalting work and RCC drain work at Bore bank road and surrounding",
+   "total_length_m": 324.8,
+   "job_no": "126-23-000003",
+   "work_name": "Development of Asphalting work and RCC drain work at Bore bank road and surrounding areas in ward No.126",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/AE/WO/000130/22-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 3,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-14",
+   "contractor_name": "BSGurubabu",
+   "contractor_reg_no": "024376",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 209.7,
+     "start": [
+      12.99750857648252,
+      77.59927494084695
+     ],
+     "end": [
+      12.997565585402725,
+      77.60090853639485
+     ],
+     "from_landmark": "1st cross Nandi durga road",
+     "to_landmark": "5th cross Nandi durga raod",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 75.85,
+     "start": [
+      12.9982510572868,
+      77.60234542434905
+     ],
+     "end": [
+      12.998892254717662,
+      77.60258430406193
+     ],
+     "from_landmark": "Benson A Cross road",
+     "to_landmark": "Benson A Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 39.25,
+     "start": [
+      12.99539979359663,
+      77.60620361881436
+     ],
+     "end": [
+      12.995105363622526,
+      77.6060003758207
+     ],
+     "from_landmark": "Bore bank road",
+     "to_landmark": "Bore bank road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0055",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "63",
+     "kind": "S",
+     "street_id": "W0055",
+     "series": "S5468"
+    },
+    "section3_street_id": "W0055",
+    "note": ""
+   }
+  }
+ ]
+}

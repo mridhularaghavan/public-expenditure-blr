@@ -1,0 +1,83 @@
+{
+ "file": "053-23-000010__7",
+ "job_from_filename": "053-23-000010__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0067",
+    "W0059",
+    "W0018",
+    "W0086"
+   ],
+   "street_id": "W0018",
+   "segment_no": "68/S-W0018/S12233",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "Ganesha Block 4th Crs",
+   "significant_landmark": "Mahalakshmipuram",
+   "total_length_m": 233.51,
+   "job_no": "053-23-000010",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER DEVELOPMENT WORKS IN MAHALAKSHMI LAYOUT CONSTITUENCY RENOVATION OF NAMMA CLINIC IN WARD NO.52 MAHALAKSHMIPURAM",
+   "sanctioned_amount": 225000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-08-28",
+   "dlp_to": "2025-08-28",
+   "contractor_name": "ESHWARARAJU",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 187.76,
+     "start": [
+      13.009715490672972,
+      77.54194680943849
+     ],
+     "end": [
+      13.009640262000806,
+      77.54326611171624
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Renovation work"
+    },
+    {
+     "n": 2,
+     "length_m": 54.75,
+     "start": [
+      13.009684465217521,
+      77.5437690286662
+     ],
+     "end": [
+      13.00996902567626,
+      77.54418141540106
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Renovation of work"
+    }
+   ],
+   "road": {
+    "road_key": "W0018",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0018",
+     "series": "S12233"
+    },
+    "section3_street_id": "W0018",
+    "note": ""
+   }
+  }
+ ]
+}

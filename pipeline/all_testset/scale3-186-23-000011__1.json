@@ -1,0 +1,71 @@
+{
+ "file": "186-23-000011__1",
+ "job_from_filename": "186-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0107",
+    "W0111",
+    "W0123",
+    "W0092",
+    "W0101",
+    "W0105",
+    "W0127",
+    "W0103"
+   ],
+   "street_id": "W0092",
+   "segment_no": "151/S-W0092/S12380",
+   "ward_no": 151,
+   "ward_name": "Koramangala",
+   "zone": "South",
+   "street_name": "6th Crs",
+   "significant_landmark": "koramangala sixth block",
+   "total_length_m": 333.4,
+   "job_no": "186-23-000011",
+   "work_name": "Maintenance of Footpath and other Improvements works in ward no.186 Koramangala",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BTM/AE/WO/177/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 3,
+   "dlp_from": "2023-09-30",
+   "dlp_to": "2024-09-29",
+   "contractor_name": "siddarajuG",
+   "contractor_reg_no": "CBSC2CIVIL76802021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 333.4,
+     "start": [
+      12.936140854450901,
+      77.62538999319078
+     ],
+     "end": [
+      12.938455660279521,
+      77.62343466281892
+     ],
+     "from_landmark": "17th main",
+     "to_landmark": "18th main",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath maintannace"
+    }
+   ],
+   "road": {
+    "road_key": "W0092",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "151",
+     "kind": "S",
+     "street_id": "W0092",
+     "series": "S12380"
+    },
+    "section3_street_id": "W0092",
+    "note": ""
+   }
+  }
+ ]
+}

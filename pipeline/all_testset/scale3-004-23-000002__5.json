@@ -1,0 +1,462 @@
+{
+ "file": "004-23-000002__5",
+ "job_from_filename": "004-23-000002__5",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0737",
+    "W0349",
+    "W0347",
+    "W0208",
+    "W0349",
+    "W0339",
+    "W0353",
+    "W0214",
+    "W0701",
+    "W0695",
+    "W0364",
+    "W0339",
+    "W0737",
+    "W0735",
+    "W0388",
+    "W0735",
+    "W0745",
+    "W1339",
+    "W0798",
+    "W1345"
+   ],
+   "street_id": "W1345",
+   "segment_no": "3/S-W1345/S12994",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Adithyanagara, SFS Escort Engineers layout & Santosh nagara",
+   "total_length_m": 1033.19,
+   "job_no": "004-23-000002",
+   "work_name": "Improvements to roads, drains and other developmental works at 407,707,208 SFS, Major Akshay Girish Kumar Road, Yelahanka 4th & 5th phase and surrounding areas in ward No 01,03 & 04 of Yelahanka Division under Amruth Nagarothan Grants.(PACKAGE No-04)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-36/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": 340,
+   "dlp_from": "2024-04-02",
+   "dlp_to": "2027-04-01",
+   "contractor_name": "MOHANKUMARSR",
+   "contractor_reg_no": "BBSC1CIVIL3522022",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 77.01,
+     "start": [
+      13.102230575475353,
+      77.5720837712288
+     ],
+     "end": [
+      13.101538292887534,
+      77.57210522890092
+     ],
+     "from_landmark": "SFS 3rd A Main Road",
+     "to_landmark": "SFS 3rd A Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 102.01,
+     "start": [
+      13.103898576657317,
+      77.56855532526971
+     ],
+     "end": [
+      13.103727466641304,
+      77.56948068737985
+     ],
+     "from_landmark": "Santosh nagara 4th main",
+     "to_landmark": "Santosh nagara 4th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 63.35,
+     "start": [
+      13.103730079008848,
+      77.56922855973245
+     ],
+     "end": [
+      13.103168419347618,
+      77.56913065910341
+     ],
+     "from_landmark": "Santosh nagara 3rd cross 4th main",
+     "to_landmark": "Santosh nagara 3rd cross 4th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 219.8,
+     "start": [
+      13.103041719200371,
+      77.5672920048237
+     ],
+     "end": [
+      13.102753051611009,
+      77.56929963827135
+     ],
+     "from_landmark": "Escort Engineers Layout 5th Cross",
+     "to_landmark": "Escort Engineers Layout 5th Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 173.9,
+     "start": [
+      13.102443484634504,
+      77.56739392876625
+     ],
+     "end": [
+      13.10221098259869,
+      77.56898179650308
+     ],
+     "from_landmark": "Escort Engineers Layout 1st A Main road",
+     "to_landmark": "Escort Engineers Layout 1st A Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 23.3,
+     "start": [
+      13.102933958714528,
+      77.56778351962566
+     ],
+     "end": [
+      13.102724968546921,
+      77.56776742637159
+     ],
+     "from_landmark": "Escort Engineers Layout 1st cross",
+     "to_landmark": "Escort Engineers Layout 1st cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 11,
+     "length_m": 63.41,
+     "start": [
+      13.102267148840946,
+      77.57176190614702
+     ],
+     "end": [
+      13.102295885052953,
+      77.57234662771226
+     ],
+     "from_landmark": "SFS 3rd Main Road",
+     "to_landmark": "SFS 3rd Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 12,
+     "length_m": 29.93,
+     "start": [
+      13.102614595543068,
+      77.5723519921303
+     ],
+     "end": [
+      13.102345520320346,
+      77.57236003875734
+     ],
+     "from_landmark": "SFS 3rd A Cross",
+     "to_landmark": "SFS 3rd A Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 14,
+     "length_m": 195.88,
+     "start": [
+      13.100080574507215,
+      77.57300913333894
+     ],
+     "end": [
+      13.099673038792618,
+      77.5745326280594
+     ],
+     "from_landmark": "SFS 208 1st main road",
+     "to_landmark": "SFS 208 1st main road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 15,
+     "length_m": 29.77,
+     "start": [
+      13.087088735506857,
+      77.55094528198244
+     ],
+     "end": [
+      13.086832706057368,
+      77.55086481571199
+     ],
+     "from_landmark": "Adithyanagar a 9th cross",
+     "to_landmark": "Adithyanagar a 9th cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 54.83,
+     "start": [
+      13.08586344930368,
+      77.55095869302751
+     ],
+     "end": [
+      13.085387963465001,
+      77.55082458257675
+     ],
+     "from_landmark": "Adithyanagar a 7th cross",
+     "to_landmark": "Adithyanagar a 7th cross",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1345",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W1345",
+     "series": "S12994"
+    },
+    "section3_street_id": "W1345",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0162",
+    "W0342",
+    "W0371",
+    "W0367",
+    "W0367",
+    "W0371",
+    "W0364",
+    "W0350",
+    "W0375",
+    "W0326",
+    "W0324",
+    "W0322",
+    "W0360",
+    "W0435",
+    "W0433",
+    "W0304",
+    "W0310",
+    "W0300",
+    "W0339"
+   ],
+   "street_id": "W0080",
+   "segment_no": "4/S-W0080/S12995",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "Yelahanka",
+   "street_name": "14th B Crs",
+   "significant_landmark": "Yelahanka New Town, Jundicial Layout, Allalasandra and Someshwaranagara",
+   "total_length_m": 1019.44,
+   "job_no": "004-23-000002",
+   "work_name": "Improvements to roads, drains and other developmental works at 407,707,208 SFS, Major Akshay Girish Kumar Road, Yelahanka 4th & 5th phase and surrounding areas in ward No 01,03 & 04 of Yelahanka Division under Amruth Nagarothan Grants.(PACKAGE No-04)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-36/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": 11,
+   "dlp_from": "2024-04-02",
+   "dlp_to": "2027-04-01",
+   "contractor_name": "MOHANKUMARSR",
+   "contractor_reg_no": "BBMPC1CIVIL3522022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 133.98,
+     "start": [
+      13.092019863057399,
+      77.58047640323365
+     ],
+     "end": [
+      13.092487498639729,
+      77.5793418288231
+     ],
+     "from_landmark": "Someshwaragara 3rd Cross road",
+     "to_landmark": "Someshwara nagara 3rd Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 5,
+     "length_m": 97.14,
+     "start": [
+      13.087188665296356,
+      77.58515819907188
+     ],
+     "end": [
+      13.087051506751385,
+      77.5860439989907
+     ],
+     "from_landmark": "Judicial Layout 12 main",
+     "to_landmark": "Judicial Layout 12 main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 75.18,
+     "start": [
+      13.08707567278628,
+      77.58546665310861
+     ],
+     "end": [
+      13.086414698221336,
+      77.585320471729
+     ],
+     "from_landmark": "Judicial Layout 13th main",
+     "to_landmark": "Judicial Layout 13th Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 102.3,
+     "start": [
+      13.087045628526326,
+      77.58574694395065
+     ],
+     "end": [
+      13.086139073916613,
+      77.58558601140977
+     ],
+     "from_landmark": "Judicial Layout 25th Cross",
+     "to_landmark": "Judicial Layout 25th Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 103.6,
+     "start": [
+      13.086990765085666,
+      77.58607551455498
+     ],
+     "end": [
+      13.086077678887333,
+      77.58588507771493
+     ],
+     "from_landmark": "Judicial Layout 11th Main",
+     "to_landmark": "Judicial Layout 11th Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 89.09,
+     "start": [
+      13.08510580659963,
+      77.58377820253374
+     ],
+     "end": [
+      13.084933377245122,
+      77.5845815241337
+     ],
+     "from_landmark": "Judicial Layout 18th cross",
+     "to_landmark": "Judicial Layout 18th cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 10,
+     "length_m": 85.3,
+     "start": [
+      13.085398413713063,
+      77.5838828086853
+     ],
+     "end": [
+      13.08523643481819,
+      77.58465260267259
+     ],
+     "from_landmark": "Judicial Layout 19th cross",
+     "to_landmark": "Judicial Layout 19th cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 11,
+     "length_m": 86.07,
+     "start": [
+      13.085681876522992,
+      77.58396595716478
+     ],
+     "end": [
+      13.085517285253692,
+      77.58474245667458
+     ],
+     "from_landmark": "Judicial Layout 20th cross",
+     "to_landmark": "Judicial Layout 20th cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 12,
+     "length_m": 121.71,
+     "start": [
+      13.08555516738097,
+      77.58409667458
+     ],
+     "end": [
+      13.08526563016989,
+      77.58474245667458
+     ],
+     "from_landmark": "Allalasandra Raksha Enclave Road",
+     "to_landmark": "Allalasandra Raksha Enclave Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 13,
+     "length_m": 125.07,
+     "start": [
+      13.086762167284755,
+      77.58217424154283
+     ],
+     "end": [
+      13.08785682225951,
+      77.5824397802353
+     ],
+     "from_landmark": "Judicial Layout 20th main road",
+     "to_landmark": "Judicial Layout 20th main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0080",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0080",
+     "series": "S12995"
+    },
+    "section3_street_id": "W0080",
+    "note": ""
+   }
+  }
+ ]
+}

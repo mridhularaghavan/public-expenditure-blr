@@ -1,0 +1,311 @@
+{
+ "file": "078-23-000003__1",
+ "job_from_filename": "078-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0201",
+    "W0201",
+    "W0205",
+    "W0205",
+    "W0213",
+    "W0213",
+    "W0213",
+    "W0213",
+    "W0213",
+    "W0213",
+    "W0213",
+    "W0104",
+    "W0031",
+    "W0104",
+    "W0104",
+    "W0104",
+    "W0104",
+    "W0104",
+    "W0092",
+    "W0115",
+    "W0121",
+    "W0116",
+    "W0126",
+    "W0119",
+    "W0021"
+   ],
+   "street_id": "W0104",
+   "segment_no": "78/S-W0104/S8663",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": "Jere Main Rd",
+   "significant_landmark": "Promenade Road",
+   "total_length_m": 1231.68,
+   "job_no": "078-23-000003",
+   "work_name": "Flood Preventation & Improvements Of Works At Prominade Road & Surrounding Area In Ward No 78 Pulikeshinagar",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000064/2022-23",
+   "work_order_date": "2022-11-14",
+   "extension_days": 0,
+   "dlp_from": "2023-02-14",
+   "dlp_to": "2024-02-13",
+   "contractor_name": "MsLKNEnterprisesPropSmtChaitraC",
+   "contractor_reg_no": "32261",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 200.28,
+     "start": [
+      12.989946929434574,
+      77.61793752655352
+     ],
+     "end": [
+      12.991377183119335,
+      77.6190609419548
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 200.19,
+     "start": [
+      12.989917021774863,
+      77.61798996739192
+     ],
+     "end": [
+      12.991342819980641,
+      77.61911770239777
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 192.41,
+     "start": [
+      12.989658570638825,
+      77.61833508372906
+     ],
+     "end": [
+      12.991149951951792,
+      77.61921003990878
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 45.07,
+     "start": [
+      12.991134324984152,
+      77.61926045815667
+     ],
+     "end": [
+      12.990751039564623,
+      77.61912525506251
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 72.96,
+     "start": [
+      12.98769603626011,
+      77.6185941999992
+     ],
+     "end": [
+      12.988292799809374,
+      77.61887399391902
+     ],
+     "from_landmark": "St Johns Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 53.45,
+     "start": [
+      12.987714930597006,
+      77.61857080150334
+     ],
+     "end": [
+      12.988152812081335,
+      77.61877426692816
+     ],
+     "from_landmark": "St Johns Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 27.69,
+     "start": [
+      12.987874711382297,
+      77.61831066018148
+     ],
+     "end": [
+      12.98809716570737,
+      77.61842547557052
+     ],
+     "from_landmark": "St Johns Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 12.29,
+     "start": [
+      12.98863445617655,
+      77.61865826354466
+     ],
+     "end": [
+      12.988535239675612,
+      77.61860836718321
+     ],
+     "from_landmark": "St Johns Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 27.14,
+     "start": [
+      12.988632990357852,
+      77.6186619837192
+     ],
+     "end": [
+      12.9885379513996,
+      77.61889268741905
+     ],
+     "from_landmark": "St Johns Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 45.23,
+     "start": [
+      12.996908301373706,
+      77.61578409886502
+     ],
+     "end": [
+      12.997051377128559,
+      77.61539351208494
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 52.99,
+     "start": [
+      12.996860169892871,
+      77.61578946516649
+     ],
+     "end": [
+      12.997021288728739,
+      77.61532921378789
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 38.57,
+     "start": [
+      12.996910119188374,
+      77.61581223129676
+     ],
+     "end": [
+      12.9972411777045,
+      77.61591846232854
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 47.63,
+     "start": [
+      12.996965812909437,
+      77.61580336269299
+     ],
+     "end": [
+      12.99737206432221,
+      77.61594285796572
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 14,
+     "length_m": 17.89,
+     "start": [
+      12.99740575001011,
+      77.61595787520676
+     ],
+     "end": [
+      12.997474676887688,
+      77.61580872255257
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 197.89,
+     "start": [
+      12.997120630806297,
+      77.61429246016121
+     ],
+     "end": [
+      12.99829940650669,
+      77.61292558550731
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0104",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0104",
+     "series": "S8663"
+    },
+    "section3_street_id": "W0104",
+    "note": ""
+   }
+  }
+ ]
+}

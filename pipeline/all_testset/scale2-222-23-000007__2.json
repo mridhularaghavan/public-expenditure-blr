@@ -1,0 +1,104 @@
+{
+ "file": "222-23-000007__2",
+ "job_from_filename": "222-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0336",
+    "W0336",
+    "W0334",
+    "W0365",
+    "W0335",
+    "W0575",
+    "W0538",
+    "W0540"
+   ],
+   "street_id": "W0334",
+   "segment_no": "195/S-W0334/S12434",
+   "ward_no": 195,
+   "ward_name": "Konanakunte",
+   "zone": "Bommanahalli",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Nrupathnunga nagara",
+   "total_length_m": 348.87,
+   "job_no": "222-23-000007",
+   "work_name": "Improvements to roads and drains at Nrupathunga Nagara in ward no 222",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BSD/WO/205/2022-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-24",
+   "dlp_to": "2024-05-23",
+   "contractor_name": "KrishnamurthyN",
+   "contractor_reg_no": "CBSC1CIVIL114192018",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 55.14,
+     "start": [
+      12.883507760201296,
+      77.57936780707648
+     ],
+     "end": [
+      12.883037331242848,
+      77.57952872252378
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 211.84,
+     "start": [
+      12.883484796069032,
+      77.58076568863311
+     ],
+     "end": [
+      12.883489547858119,
+      77.57918579062142
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 81.89,
+     "start": [
+      12.882605165748712,
+      77.58505892910884
+     ],
+     "end": [
+      12.881901895426672,
+      77.58528323573795
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0334",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "195",
+     "kind": "S",
+     "street_id": "W0334",
+     "series": "S12434"
+    },
+    "section3_street_id": "W0334",
+    "note": ""
+   },
+   "job_no_as_read": "22-23-000007"
+  }
+ ]
+}

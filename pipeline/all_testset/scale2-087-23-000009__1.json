@@ -1,0 +1,123 @@
+{
+ "file": "087-23-000009__1",
+ "job_from_filename": "087-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0030",
+    "W0033",
+    "W0029",
+    "W0027",
+    "W0015",
+    "W0036",
+    "W0031",
+    "W0029",
+    "W0027",
+    "W0015",
+    "W0015",
+    "W0027"
+   ],
+   "street_id": "W0027",
+   "segment_no": "52/S-W0027/S5446",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Sunshine Layout",
+   "total_length_m": 535.67,
+   "job_no": "087-22-000009",
+   "work_name": "Improvements to Drains and Roads In SBI Colony Surrounding Area In Ward No-87 Medahalli",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/09/65/247/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2023-06-23",
+   "contractor_name": "RaghavendraNS",
+   "contractor_reg_no": "24866",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 224.79,
+     "start": [
+      13.023472930085019,
+      77.69633442163469
+     ],
+     "end": [
+      13.023109692688292,
+      77.69837558269502
+     ],
+     "from_landmark": "Indira Canteen Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 180.64,
+     "start": [
+      13.024063516369974,
+      77.69636392593385
+     ],
+     "end": [
+      13.023987733252868,
+      77.6980295777321
+     ],
+     "from_landmark": "Indira canteen Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 62.25,
+     "start": [
+      13.024019091786895,
+      77.69669383764267
+     ],
+     "end": [
+      13.02345986400084,
+      77.69666670155253
+     ],
+     "from_landmark": "1st Cross Sunshine Layout",
+     "to_landmark": "2nd Cross Sunshine Layout",
+     "work_type": "Others",
+     "other_work": "Desilting Slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 67.99,
+     "start": [
+      13.023990346464188,
+      77.69710958003999
+     ],
+     "end": [
+      13.023378854263594,
+      77.69710958003999
+     ],
+     "from_landmark": "1st Cross Sun Shine Layout",
+     "to_landmark": "2nd Cross Sun shine Layout",
+     "work_type": "Others",
+     "other_work": "Desilting slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0027",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0027",
+     "series": "S5446"
+    },
+    "section3_street_id": "W0027",
+    "note": ""
+   }
+  }
+ ]
+}

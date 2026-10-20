@@ -1,0 +1,71 @@
+{
+ "file": "078-23-000014__2",
+ "job_from_filename": "078-23-000014__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0350",
+    "W0017",
+    "W0023",
+    "W0011",
+    "W0025",
+    "W0015",
+    "W0003",
+    "W0341"
+   ],
+   "street_id": "W0003",
+   "segment_no": "48/S-W0003/S13712",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Nagamma Layout Main Road",
+   "total_length_m": 214.88,
+   "job_no": "078-23-000014",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Thangamalainagar Slum, D J Halli main road, Munimarappa Garden Slum, From Varalakshmi Nagar Slum to Subramanya Temple, Hussania Masjid, Modi Main Road, Urdu School Compound wall, from Mardhana Hotel to 9th Cross of Goa Garden & Noor Masjid, Sonnappa Garden Slum, Byadrahalli & surrounding area in ward no 47, D.J. Halli & 61, S.K. Garden Package No 06, (Govt Sl No: 46,47,48,49,51,52,55,56,59,60)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000119/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2024-04-24",
+   "dlp_to": "2025-04-23",
+   "contractor_name": "StarInfratechPropVenkatramaneGowda",
+   "contractor_reg_no": "12940",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 214.88,
+     "start": [
+      13.01861576017291,
+      77.61013749970084
+     ],
+     "end": [
+      13.019321409724084,
+      77.60829124706068
+     ],
+     "from_landmark": "Nagamma Layout Main Road",
+     "to_landmark": "Nagamma Layout Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0003",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0003",
+     "series": "S13712"
+    },
+    "section3_street_id": "W0003",
+    "note": ""
+   }
+  }
+ ]
+}

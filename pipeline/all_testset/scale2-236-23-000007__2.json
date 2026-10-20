@@ -1,0 +1,118 @@
+{
+ "file": "236-23-000007__2",
+ "job_from_filename": "236-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0339",
+    "W0350",
+    "W0335",
+    "W0337",
+    "W0350",
+    "W0305",
+    "W0324"
+   ],
+   "street_id": "W0323",
+   "segment_no": "175/S-W0323/S4188",
+   "ward_no": 175,
+   "ward_name": "Bommanahalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Raghavendra Layout",
+   "total_length_m": 505.83,
+   "job_no": "236-23-000007",
+   "work_name": "Improvements of roads and drains at Devarachikkanahalli and Raghavendra layout surrounding areas in Ward No. 236 Devarachikkanahalli",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/BD/Online W.O/124/2022-23",
+   "work_order_date": "2023-02-01",
+   "extension_days": 0,
+   "dlp_from": "2023-04-16",
+   "dlp_to": "2024-04-16",
+   "contractor_name": "DVKumar",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 232.28,
+     "start": [
+      12.890081742358563,
+      77.61329650626661
+     ],
+     "end": [
+      12.889822632844922,
+      77.6138115657353
+     ],
+     "from_landmark": "Raghavendra Layout",
+     "to_landmark": "Yelumandamma Temple",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 62.53,
+     "start": [
+      12.889980200326635,
+      77.61354887488221
+     ],
+     "end": [
+      12.889438994828692,
+      77.61339221105874
+     ],
+     "from_landmark": "Convention Hall",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 95.17,
+     "start": [
+      12.889275539789729,
+      77.61372053280617
+     ],
+     "end": [
+      12.889068669335206,
+      77.6145725271088
+     ],
+     "from_landmark": "1st Cross Entrance",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 115.85,
+     "start": [
+      12.889988945062363,
+      77.61383688423957
+     ],
+     "end": [
+      12.890757914577051,
+      77.6145579674629
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0323",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "175",
+     "kind": "S",
+     "street_id": "W0323",
+     "series": "S4188"
+    },
+    "section3_street_id": "W0323",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "file": "228-23-000012__1",
+ "job_from_filename": "228-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1024",
+    "W1213",
+    "W1028",
+    "W1209",
+    "W1032",
+    "W1209",
+    "W1034"
+   ],
+   "street_id": "W1036",
+   "segment_no": "191/S-W1036/S12694",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Naganathapura Surrounding area",
+   "total_length_m": 204.47,
+   "job_no": "228-23-000012",
+   "work_name": "Improvements of roads and drains in Naganathapura Village In Ward No 228 Naganathapura",
+   "sanctioned_amount": 2056997,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/260/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-06-13",
+   "dlp_to": "2024-06-12",
+   "contractor_name": "KJRaju",
+   "contractor_reg_no": "BBMPC1CIVIL116322019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 45.63,
+     "start": [
+      12.868818950209143,
+      77.6679128408364
+     ],
+     "end": [
+      12.868888620706969,
+      77.66832768938231
+     ],
+     "from_landmark": "W1211",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting\nSSM\nCulverts\nDesilting"
+    },
+    {
+     "n": 2,
+     "length_m": 50.93,
+     "start": [
+      12.868537155117146,
+      77.6679220050565
+     ],
+     "end": [
+      12.868586359978991,
+      77.66838915647357
+     ],
+     "from_landmark": "W1211",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphaling\nSSM\nCulverts\nDesilting"
+    },
+    {
+     "n": 3,
+     "length_m": 51.34,
+     "start": [
+      12.86826705520296,
+      77.66793150455015
+     ],
+     "end": [
+      12.868298407010304,
+      77.6684040203955
+     ],
+     "from_landmark": "W1211",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting\nSSM\nCulverts\nDesilting"
+    },
+    {
+     "n": 4,
+     "length_m": 56.57,
+     "start": [
+      12.86810415933762,
+      77.66794323923763
+     ],
+     "end": [
+      12.86812854407958,
+      77.66846448188348
+     ],
+     "from_landmark": "W1209",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting\nSSM\nCulverts\nDesilting"
+    }
+   ],
+   "road": {
+    "road_key": "W1036",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W1036",
+     "series": "S12694"
+    },
+    "section3_street_id": "W1036",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "file": "227-23-000001__1",
+ "job_from_filename": "227-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0974",
+   "segment_no": "192/S-W0974/S11711",
+   "ward_no": 192,
+   "ward_name": "Begur",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Patel Layout & Subhash Nagara",
+   "total_length_m": 104.78,
+   "job_no": "227-23-000001",
+   "work_name": "Modified Estimate of Improvements to Roads and Drains at Subhashnagara in Ward No 227 Begur",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/177/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-05-23",
+   "dlp_to": "2024-05-22",
+   "contractor_name": "VBConstructions",
+   "contractor_reg_no": "CBSC1CIVIL148642020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 60.21,
+     "start": [
+      12.875290759322777,
+      77.63996344059707
+     ],
+     "end": [
+      12.87531527280214,
+      77.63940855860713
+     ],
+     "from_landmark": "Begur Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "CC Drain Culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 44.57,
+     "start": [
+      12.885633927267815,
+      77.62713678181173
+     ],
+     "end": [
+      12.885568560676239,
+      77.62754246592525
+     ],
+     "from_landmark": "W1113",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC Drain CC Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0974",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "192",
+     "kind": "S",
+     "street_id": "W0974",
+     "series": "S11711"
+    },
+    "section3_street_id": "W0974",
+    "note": ""
+   }
+  }
+ ]
+}

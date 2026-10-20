@@ -1,0 +1,123 @@
+{
+ "file": "317-23-000082__1",
+ "job_from_filename": "317-23-000082__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0106",
+    "W0110",
+    "I0029",
+    "W0249",
+    "W0241",
+    "W0089",
+    "W0051",
+    "W0087",
+    "W0129",
+    "W0133",
+    "W0108",
+    "W0109",
+    "W0075",
+    "W0106",
+    "W0067",
+    "W0068",
+    "W0073"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-1/12744",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Kumara Krupa Road,Old Airport Road Richmond Road Commisionarate Road",
+   "total_length_m": 1556.71,
+   "job_no": "317-23-000082",
+   "work_name": "Asphalting of Bad reaches in Arterial and Sub Arterial roads in RI EAST zone by Using BBMP Batch Mix Plant",
+   "sanctioned_amount": 20000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EERI/EAST/WO/18/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-04-17",
+   "dlp_to": "2026-04-16",
+   "contractor_name": "JMCCOSTRUCTIONPRIVATELIMITED",
+   "contractor_reg_no": "BBMPC1CIVIL3152021",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 363.28,
+     "start": [
+      12.967350365531887,
+      77.61114478111267
+     ],
+     "end": [
+      12.970497369945035,
+      77.6102650165558
+     ],
+     "from_landmark": "D Souza Jn",
+     "to_landmark": "Garuda Mall Jn Ch 385 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 3,
+     "length_m": 223.11,
+     "start": [
+      12.965876173694733,
+      77.6046645641327
+     ],
+     "end": [
+      12.965593880644523,
+      77.60262608528139
+     ],
+     "from_landmark": "Hayes Road",
+     "to_landmark": "Richmond Flyover",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 2,
+     "length_m": 270.93,
+     "start": [
+      12.960460273395856,
+      77.64273047447206
+     ],
+     "end": [
+      12.960230251855672,
+      77.64521956443788
+     ],
+     "from_landmark": "Domlur Flyover",
+     "to_landmark": "Indian Oil Petrol Bunk",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 1,
+     "length_m": 336.11,
+     "start": [
+      12.986409520011689,
+      77.57954835891725
+     ],
+     "end": [
+      12.983795899049491,
+      77.57811069488527
+     ],
+     "from_landmark": "Shivananda Circle",
+     "to_landmark": "Race Course road",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

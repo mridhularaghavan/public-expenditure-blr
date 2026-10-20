@@ -1,0 +1,277 @@
+{
+ "file": "052-23-000002__4",
+ "job_from_filename": "052-23-000002",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0526",
+   "segment_no": "52/S-W0526/S033754",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "6th Cross Muniyappa Layout",
+   "total_length_m": 140.44,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Sri. Nagesh G K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 140.44,
+     "start": [
+      13.012278,
+      77.693708
+     ],
+     "end": [
+      13.012015,
+      77.694975
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "Ayyappa temple road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0526",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0526",
+     "series": "S033754"
+    },
+    "section3_street_id": "W0526",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0439",
+   "segment_no": "52/S-W0439/S012645",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Muniyappa Layout Main road",
+   "total_length_m": 486.07,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 486.07,
+     "start": [
+      13.012391,
+      77.693726
+     ],
+     "end": [
+      13.008234,
+      77.692935
+     ],
+     "from_landmark": "Kote Temple",
+     "to_landmark": "Muniyappa Garden",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0439",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0439",
+     "series": "S012645"
+    },
+    "section3_street_id": "W0439",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0459",
+   "segment_no": "52/S-W0459/S033621",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "Shetty Lyt, 2nd Main Rd",
+   "significant_landmark": "3rd Main Muniyappa Layout",
+   "total_length_m": 191.74,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Sri. Nagesh G K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 191.74,
+     "start": [
+      13.011525,
+      77.693564
+     ],
+     "end": [
+      13.012085,
+      77.694678
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "6th Cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0459",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0459",
+     "series": "S033621"
+    },
+    "section3_street_id": "W0459",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0500",
+   "segment_no": "52/S-W0500/S013006",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "1st Cross Muniyappa Layout",
+   "total_length_m": 83.9,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Sri. Nagesh G K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 83.9,
+     "start": [
+      13.010869,
+      77.694058
+     ],
+     "end": [
+      13.011035,
+      77.693304
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0500",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0500",
+     "series": "S013006"
+    },
+    "section3_street_id": "W0500",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0502",
+   "segment_no": "52/S-W0502/S033013",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "2nd Crs",
+   "significant_landmark": "2nd Cross Muniyappa Layout",
+   "total_length_m": 63.82,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 63.82,
+     "start": [
+      13.01114,
+      77.694094
+     ],
+     "end": [
+      13.011262,
+      77.693519
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "Connecting road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0502",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0502",
+     "series": "S033013"
+    },
+    "section3_street_id": "W0502",
+    "note": ""
+   }
+  }
+ ]
+}

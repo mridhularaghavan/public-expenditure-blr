@@ -1,0 +1,197 @@
+{
+ "file": "060-23-000005__2",
+ "job_from_filename": "060-23-000005__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0072",
+    "W0062",
+    "W0070",
+    "W0030",
+    "W0028",
+    "W0163",
+    "I0161",
+    "W0028",
+    "W0163",
+    "W0321",
+    "W0317",
+    "W0311",
+    "W0309",
+    "I0161",
+    "I0024",
+    "I0011",
+    "W0163",
+    "W0072",
+    "W0062",
+    "W0070",
+    "W0030",
+    "W0028",
+    "W0163",
+    "I0161",
+    "W0028",
+    "W0163",
+    "W0321",
+    "W0317",
+    "W0311",
+    "W0309",
+    "I0161",
+    "I0024",
+    "I0011",
+    "W0163",
+    "W0074",
+    "W0173",
+    "W0072",
+    "W0062",
+    "W0070",
+    "W0030",
+    "W0175",
+    "W0068",
+    "W0088",
+    "W0183",
+    "W0185",
+    "W0074",
+    "W0173",
+    "I0076",
+    "W0072",
+    "W0062",
+    "W0070",
+    "W0030",
+    "W0175",
+    "W0068",
+    "W0078"
+   ],
+   "street_id": "W0185",
+   "segment_no": "60/S-W0185/S11976",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Pillanna Garden",
+   "total_length_m": 734.81,
+   "job_no": "060-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Pillanna Garden Slum, Old Bagalur Layout Slum, Giddappa Lane, 8th Main New Bagalur Layout, New Bagalur Layout, Charles Ground & Pillanna Garden Football Ground, Cleaveland Road, Boudilane Road, Standage Road & Wheeler Road 1st & 2nd Cross & surrounding area in ward no 60, Sagayapuram & 78, Pulikeshinagar Package No 04, (Govt SI No: 34,35,36,37,38,39,64,65,66,67)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/(PN)/AE/TEND/W.O/000069/2022-23",
+   "work_order_date": "2022-11-28",
+   "extension_days": 0,
+   "dlp_from": "2023-05-24",
+   "dlp_to": "2024-05-23",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 132.24,
+     "start": [
+      13.00911576859056,
+      77.61541742681597
+     ],
+     "end": [
+      13.008097424093252,
+      77.61478713359482
+     ],
+     "from_landmark": "Pillanna Garden",
+     "to_landmark": "Pillanna Garden",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 79.69,
+     "start": [
+      13.00929683411275,
+      77.61466796686918
+     ],
+     "end": [
+      13.00893550711548,
+      77.61530320701146
+     ],
+     "from_landmark": "2nd Cross Pillanna Garden",
+     "to_landmark": "2nd Cross Pillanna Garden",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 188.87,
+     "start": [
+      13.009501877940956,
+      77.6147765517194
+     ],
+     "end": [
+      13.009587397286571,
+      77.61597989330575
+     ],
+     "from_landmark": "1st Cross Pillanna Garden",
+     "to_landmark": "1st Cross Pillanna Garden",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 92.68,
+     "start": [
+      13.008363332597392,
+      77.61580825169823
+     ],
+     "end": [
+      13.007635372694349,
+      77.61539216712862
+     ],
+     "from_landmark": "Pillanna Garden",
+     "to_landmark": "Pillanna Garden",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 81.46,
+     "start": [
+      13.006133195287859,
+      77.6143464629124
+     ],
+     "end": [
+      13.006803641633102,
+      77.61464906039934
+     ],
+     "from_landmark": "Pillanna Garden",
+     "to_landmark": "Pillanna Garden",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 159.87,
+     "start": [
+      13.008375412833852,
+      77.61578681457166
+     ],
+     "end": [
+      13.007146031539275,
+      77.61525199537645
+     ],
+     "from_landmark": "Pillanna Garden",
+     "to_landmark": "Pillanna Garden",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0185",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0185",
+     "series": "S11976"
+    },
+    "section3_street_id": "W0185",
+    "note": ""
+   }
+  }
+ ]
+}

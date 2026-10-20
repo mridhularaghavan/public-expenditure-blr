@@ -1,0 +1,195 @@
+{
+ "file": "160-23-000007__1",
+ "job_from_filename": "160-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "10153",
+    "10172",
+    "W0168",
+    "W0094",
+    "W0158",
+    "W0156",
+    "W0152",
+    "W0154",
+    "W0098",
+    "W0096",
+    "W0160",
+    "W0162",
+    "W0164",
+    "W0152",
+    "W0152",
+    "W0154",
+    "W0141",
+    "W0137",
+    "W0135",
+    "W0143",
+    "W0139",
+    "W0145",
+    "W0198",
+    "W0161",
+    "W0165",
+    "W0166",
+    "W0170",
+    "W0158",
+    "W0168",
+    "W0103",
+    "W0094",
+    "W0103",
+    "W0151",
+    "W0099",
+    "W0101",
+    "W0153"
+   ],
+   "street_id": "W0194",
+   "segment_no": "134/S-W0194/S12035",
+   "ward_no": 134,
+   "ward_name": "Bapuji Nagara",
+   "zone": "South",
+   "street_name": "1st Main A Street Kuvempunagar",
+   "significant_landmark": "fourth main road & Third main road",
+   "total_length_m": 1188.4,
+   "job_no": "160-23-000007",
+   "work_name": "Improvements to roads at 4th Main road & 3rd Main road in Ward No.160 Bapujinagara.",
+   "sanctioned_amount": 5200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/136/22-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-23",
+   "dlp_to": "2025-03-24",
+   "contractor_name": "GnanendramurthyMD",
+   "contractor_reg_no": "CBSC1CIVIL130452020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 392.02,
+     "start": [
+      12.954197338318224,
+      77.53888070583345
+     ],
+     "end": [
+      12.957701961319652,
+      77.53925889730455
+     ],
+     "from_landmark": "W0174",
+     "to_landmark": "11th cross",
+     "work_type": "Asphalting",
+     "other_work": "Re surfacing"
+    },
+    {
+     "n": 4,
+     "length_m": 105.04,
+     "start": [
+      12.95442997937434,
+      77.53891959786417
+     ],
+     "end": [
+      12.954363323813057,
+      77.53988653421403
+     ],
+     "from_landmark": "W0141",
+     "to_landmark": "6th Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 69.07,
+     "start": [
+      12.954356788953147,
+      77.53996700048448
+     ],
+     "end": [
+      12.95431104492898,
+      77.54060268402101
+     ],
+     "from_landmark": "W0141",
+     "to_landmark": "6th Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 199.34,
+     "start": [
+      12.954725354784198,
+      77.53895580768587
+     ],
+     "end": [
+      12.954594657743396,
+      77.54079043865204
+     ],
+     "from_landmark": "I0153",
+     "to_landmark": "W0147",
+     "work_type": "Asphalting",
+     "other_work": "Re surfacing"
+    },
+    {
+     "n": 9,
+     "length_m": 137.26,
+     "start": [
+      12.955516070418435,
+      77.5418981909752
+     ],
+     "end": [
+      12.955048176181071,
+      77.5430703163147
+     ],
+     "from_landmark": "W0165",
+     "to_landmark": "SWD",
+     "work_type": "Asphalting",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 7,
+     "length_m": 165.56,
+     "start": [
+      12.955289965212362,
+      77.54058122634889
+     ],
+     "end": [
+      12.956772061496462,
+      77.5407260656357
+     ],
+     "from_landmark": "6h cross",
+     "to_landmark": "11th cross",
+     "work_type": "Resurfacing",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 120.11,
+     "start": [
+      12.956860934714664,
+      77.54019498825075
+     ],
+     "end": [
+      12.956748536227499,
+      77.54129737615587
+     ],
+     "from_landmark": "1st Main road",
+     "to_landmark": "SWD",
+     "work_type": "Resurfacing",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0194",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "134",
+     "kind": "S",
+     "street_id": "W0194",
+     "series": "S12035"
+    },
+    "section3_street_id": "W0194",
+    "note": ""
+   }
+  }
+ ]
+}

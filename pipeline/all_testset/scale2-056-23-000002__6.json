@@ -1,0 +1,192 @@
+{
+ "file": "056-23-000002__6",
+ "job_from_filename": "056-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0378",
+    "W0350",
+    "W0458",
+    "W0382",
+    "W0356",
+    "W0348",
+    "W0399",
+    "W0417",
+    "W0480",
+    "W0476",
+    "W0472",
+    "W0470",
+    "W0464",
+    "W0390",
+    "W0386",
+    "W0384",
+    "W0374",
+    "W0342",
+    "W0362",
+    "W0368",
+    "W0484",
+    "W0277",
+    "W0257",
+    "W0263",
+    "W0267",
+    "W0271",
+    "W0255",
+    "W0253",
+    "W0251",
+    "W0249",
+    "W0247",
+    "W0079",
+    "W0077",
+    "10412",
+    "W0073",
+    "W0390",
+    "W0417",
+    "W0476",
+    "W0386",
+    "W0415",
+    "W0417",
+    "W0384",
+    "W0417",
+    "W0464",
+    "W0375",
+    "W0370",
+    "W0368",
+    "W0373",
+    "W0342"
+   ],
+   "street_id": "W0375",
+   "segment_no": "56/S-W0375/S8658",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Modona school road",
+   "total_length_m": 1159.48,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of compound wall around Hanuman Park and Improvement of roads and Drains in ward no 56. A narayanapura",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(16)/92/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2026-06-16",
+   "dlp_to": "2026-06-15",
+   "contractor_name": "SriKALLURIDASARADHARAMMIREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL1452021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 445.63,
+     "start": [
+      12.987096897758478,
+      77.67404258251192
+     ],
+     "end": [
+      12.990742842980044,
+      77.67430812120439
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 295.14,
+     "start": [
+      12.99474548034653,
+      77.67933726310731
+     ],
+     "end": [
+      12.994867989042612,
+      77.68205836415292
+     ],
+     "from_landmark": "PWD Road",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 36.64,
+     "start": [
+      12.987496778234242,
+      77.67367243766786
+     ],
+     "end": [
+      12.987507232617139,
+      77.67401039600374
+     ],
+     "from_landmark": "madona school road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 36.62,
+     "start": [
+      12.987781660010615,
+      77.67367243766786
+     ],
+     "end": [
+      12.987784273603385,
+      77.67401039600374
+     ],
+     "from_landmark": "Modana school road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 51.59,
+     "start": [
+      12.988050859921104,
+      77.67351821064952
+     ],
+     "end": [
+      12.98806000748576,
+      77.67399430274965
+     ],
+     "from_landmark": "Modan school road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road and RCC drain"
+    },
+    {
+     "n": 7,
+     "length_m": 50.57,
+     "start": [
+      12.988957773977452,
+      77.67400771379472
+     ],
+     "end": [
+      12.98965614718536,
+      77.67447441816331
+     ],
+     "from_landmark": "Modan school road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0375",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0375",
+     "series": "S8658"
+    },
+    "section3_street_id": "W0375",
+    "note": ""
+   }
+  }
+ ]
+}

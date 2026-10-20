@@ -1,0 +1,99 @@
+{
+ "file": "221-23-000014__1",
+ "job_from_filename": "221-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0404",
+    "W0403",
+    "W0400",
+    "W0407"
+   ],
+   "street_id": "W0404",
+   "segment_no": "196/C-W0404/S115042",
+   "ward_no": 196,
+   "ward_name": "Anjanapura",
+   "zone": "BOMMANAHALLI",
+   "street_name": "NA, Mani Lyt 2nd Main Rd",
+   "significant_landmark": "Anjanapura",
+   "total_length_m": 138.96,
+   "job_no": "196-22-000004",
+   "work_name": "Repairs and Maintenance of road and Footpath in ward no 196",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BSD/OnlineWO/65/2022-23",
+   "work_order_date": "2022-07-06",
+   "extension_days": null,
+   "dlp_from": "2022-11-30",
+   "dlp_to": "2023-11-29",
+   "contractor_name": "Ranjith.J",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 26.77,
+     "start": [
+      12.871994,
+      77.566312
+     ],
+     "end": [
+      12.871944,
+      77.566553
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 93.86,
+     "start": [
+      12.871316,
+      77.565885
+     ],
+     "end": [
+      12.872148,
+      77.566057
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 18.33,
+     "start": [
+      12.870901,
+      77.56581
+     ],
+     "end": [
+      12.871063,
+      77.565845
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0404",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "196",
+     "kind": "C",
+     "street_id": "W0404",
+     "series": "S115042"
+    },
+    "section3_street_id": "W0404",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "file": "014-23-000012__1",
+ "job_from_filename": "014-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0128",
+    "W0134",
+    "W0122",
+    "W0187",
+    "W0134",
+    "W0162",
+    "W0191",
+    "W0187",
+    "W0177",
+    "W0195",
+    "W0122",
+    "W0191",
+    "W0187",
+    "W0162",
+    "W0122",
+    "W0191",
+    "W0134",
+    "W0162",
+    "W0193",
+    "WA195",
+    "W0162",
+    "W0203",
+    "W0199",
+    "W0201",
+    "W0195",
+    "WA172",
+    "W0162",
+    "W0195",
+    "WA172",
+    "WA195"
+   ],
+   "street_id": "W0162",
+   "segment_no": "10/S-W0162/S11993",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "SWD",
+   "total_length_m": 904.78,
+   "job_no": "014-23-000012",
+   "work_name": "Improvements to Roads and Drains at Chikkachannappa Layout, Sree Archid Layout, KNV 2nd Stage Roads and Surrounding areas in Ward No. 14 (Vidyaranyapura).",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/184/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 53,
+   "dlp_from": "2023-08-11",
+   "dlp_to": "2026-08-10",
+   "contractor_name": "Mswisdomconstructions",
+   "contractor_reg_no": "CBSC1CIVIL184022022",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 140.81,
+     "start": [
+      13.062950259813748,
+      77.55203425884248
+     ],
+     "end": [
+      13.062621046834263,
+      77.55328953266145
+     ],
+     "from_landmark": "RC Pura Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Covering Slab"
+    },
+    {
+     "n": 2,
+     "length_m": 87.52,
+     "start": [
+      13.062268318154919,
+      77.55337268114091
+     ],
+     "end": [
+      13.06303125659064,
+      77.55357116460802
+     ],
+     "from_landmark": "RR School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Resurfacing",
+     "other_work": "ReAsphalting to Road"
+    },
+    {
+     "n": 1,
+     "length_m": 197.37,
+     "start": [
+      13.062600144408037,
+      77.55206108093263
+     ],
+     "end": [
+      13.062179482704392,
+      77.55383133888246
+     ],
+     "from_landmark": "RC Pura Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to Road"
+    },
+    {
+     "n": 3,
+     "length_m": 34.76,
+     "start": [
+      13.063036482188219,
+      77.55357921123506
+     ],
+     "end": [
+      13.062971162210319,
+      77.5538930296898
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "2nd Cross",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to Roads"
+    },
+    {
+     "n": 4,
+     "length_m": 110.35,
+     "start": [
+      13.062202997973818,
+      77.55371600389482
+     ],
+     "end": [
+      13.0631671220922,
+      77.55395740270615
+     ],
+     "from_landmark": "RR School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to Road"
+    },
+    {
+     "n": 5,
+     "length_m": 72.02,
+     "start": [
+      13.062184708320009,
+      77.55359798669816
+     ],
+     "end": [
+      13.061549795212631,
+      77.55346655845644
+     ],
+     "from_landmark": "RR School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to Road"
+    },
+    {
+     "n": 7,
+     "length_m": 63.24,
+     "start": [
+      13.062179482704392,
+      77.55383938
+     ],
+     "end": [
+      13.062108936882689,
+      77.55441874
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "CrossRoad",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to Road"
+    },
+    {
+     "n": 8,
+     "length_m": 99.06,
+     "start": [
+      13.06215074181651,
+      77.55383670330049
+     ],
+     "end": [
+      13.061272836720306,
+      77.55368113517763
+     ],
+     "from_landmark": "RR School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to road"
+    },
+    {
+     "n": 9,
+     "length_m": 99.65,
+     "start": [
+      13.062108936882689,
+      77.55408346652985
+     ],
+     "end": [
+      13.061236257273583,
+      77.55387425422668
+     ],
+     "from_landmark": "RR School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Resurfacing",
+     "other_work": "Re Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0162",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0162",
+     "series": "S11993"
+    },
+    "section3_street_id": "W0162",
+    "note": ""
+   }
+  }
+ ]
+}

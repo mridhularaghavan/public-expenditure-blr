@@ -1,0 +1,92 @@
+{
+ "file": "009-23-000014__1",
+ "job_from_filename": "009-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0346",
+    "W0509",
+    "W0531",
+    "W0563",
+    "W0545",
+    "W0523",
+    "W0543",
+    "W0525",
+    "W0507",
+    "W0551",
+    "W0565",
+    "W0495",
+    "W0493",
+    "W0487",
+    "W0517",
+    "W0521",
+    "W0933",
+    "W0557",
+    "W0549",
+    "W0567",
+    "W0555",
+    "W0491",
+    "W0503",
+    "W0511",
+    "W0547",
+    "W0541",
+    "W0561",
+    "W0515",
+    "W0497"
+   ],
+   "street_id": "W0929",
+   "segment_no": "6/S-W0929/S5359",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": "14th A Crs Bhuvaneshwar Nagar",
+   "significant_landmark": "Maruthi layout and Bhuvanesharinagara",
+   "total_length_m": 532.37,
+   "job_no": "009-23-000014",
+   "work_name": "Improvements to Roads and drains and Construction of Culverts at maruthi Layout Bhuvaneshwarinagara and Surrounding in ward No 09",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/55/2022-23",
+   "work_order_date": "2023-03-10",
+   "extension_days": 0,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2024-03-09",
+   "contractor_name": "ASmani",
+   "contractor_reg_no": "BBMPC1CIVIL2922021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 532.37,
+     "start": [
+      13.057980664817432,
+      77.60496497154237
+     ],
+     "end": [
+      13.057494673819864,
+      77.60975539684297
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs and Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0929",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0929",
+     "series": "S5359"
+    },
+    "section3_street_id": "W0929",
+    "note": ""
+   }
+  }
+ ]
+}

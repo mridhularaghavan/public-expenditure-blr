@@ -1,0 +1,103 @@
+{
+ "file": "147-23-000006__1",
+ "job_from_filename": "147-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0049",
+    "W0033",
+    "W0005",
+    "W0008",
+    "W0001",
+    "W0145",
+    "W0161",
+    "W"
+   ],
+   "street_id": "W0049",
+   "segment_no": "105/C-W0049/S053236",
+   "ward_no": 105,
+   "ward_name": "Agrahara Dasarahalli",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "AD halli surroundingag area",
+   "total_length_m": 600.71,
+   "job_no": "147-23-000006",
+   "work_name": "Improvements of fotpath in ward jurisdiction road in ward no 147 Agaraharadasarahalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/GRN/WO/143/2022-23",
+   "work_order_date": "2022-12-20",
+   "extension_days": null,
+   "dlp_from": "2023-02-16",
+   "dlp_to": "2025-02-16",
+   "contractor_name": "B T Hanumatharaju",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 226.11,
+     "start": [
+      12.981593,
+      77.54072
+     ],
+     "end": [
+      12.981577,
+      77.542805
+     ],
+     "from_landmark": "6th main road",
+     "to_landmark": "9th cross Both side",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 207.98,
+     "start": [
+      12.982016,
+      77.538757
+     ],
+     "end": [
+      12.980317,
+      77.537936
+     ],
+     "from_landmark": "4th B main road",
+     "to_landmark": "Magadi main road 17th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 166.62,
+     "start": [
+      12.985349,
+      77.537716
+     ],
+     "end": [
+      12.984748,
+      77.539124
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "4th main road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0049",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "105",
+     "kind": "C",
+     "street_id": "W0049",
+     "series": "S053236"
+    },
+    "section3_street_id": "W0049",
+    "note": ""
+   }
+  }
+ ]
+}

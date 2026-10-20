@@ -1,0 +1,110 @@
+{
+ "file": "197-23-000003__1",
+ "job_from_filename": "197-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "WD088",
+    "WB088",
+    "WA088",
+    "WC088"
+   ],
+   "street_id": "WD088, WB088, WB088, WA088, WC088",
+   "segment_no": "179/S-WD088/S051815",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "SOUTH",
+   "street_name": "NA,",
+   "significant_landmark": "Pipeline road",
+   "total_length_m": 238.88,
+   "job_no": "197-23-000003",
+   "work_name": "Improvements drain and footpath in Shakambarinagar surrounding pipeline in ward no 197(Old Ward No 179)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/JN/TEND/WO/PR/76 /2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": null,
+   "dlp_from": "2023-04-05",
+   "dlp_to": "2024-04-04",
+   "contractor_name": "CHETHAN.M",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 47.09,
+     "start": [
+      12.914697,
+      77.576054
+     ],
+     "end": [
+      12.914593,
+      77.576475
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "5th cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 33.29,
+     "start": [
+      12.914936,
+      77.576291
+     ],
+     "end": [
+      12.914883,
+      77.576593
+     ],
+     "from_landmark": "Navoday a Layout",
+     "to_landmark": "Pipeline road",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 68.13,
+     "start": [
+      12.914477,
+      77.575863
+     ],
+     "end": [
+      12.914324,
+      77.576471
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "5th cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 90.36,
+     "start": [
+      12.914212,
+      77.575637
+     ],
+     "end": [
+      12.914011,
+      77.576444
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "5th cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "file": "068-23-000001__14",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0143",
+    "W0202",
+    "W0157",
+    "W0153",
+    "W0155",
+    "W0163",
+    "W0173",
+    "W"
+   ],
+   "street_id": "W0143",
+   "segment_no": "74/C-W0143/S011252",
+   "ward_no": 74,
+   "ward_name": "Shakthi Ganapathi Nagar",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "8th main 10th main 1st F Cross 1st E Cross 1st D C",
+   "total_length_m": 1109.91,
+   "job_no": "068-23-000001",
+   "work_name": "Package-4 Comprehensive Development of Roads Drains and Other works in ward no.68, 74, 75 & 102",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2023-02-27",
+   "dlp_to": "2026-02-27",
+   "contractor_name": "SRI.T.N.NIJAGUNA GOWDA M/S NIJAGUNA LAND DEVELOPERS AND BUILDERS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 85.14,
+     "start": [
+      12.93389,
+      77.53735
+     ],
+     "end": [
+      12.993593,
+      77.538104
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 87.63,
+     "start": [
+      12.934091,
+      77.537287
+     ],
+     "end": [
+      12.993802,
+      77.538074
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 133.68,
+     "start": [
+      12.932423,
+      77.536698
+     ],
+     "end": [
+      12.992093,
+      77.537903
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 130.16,
+     "start": [
+      12.99219,
+      77.537666
+     ],
+     "end": [
+      12.993282,
+      77.538112
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 109.8,
+     "start": [
+      12.992258,
+      77.537339
+     ],
+     "end": [
+      12.993175,
+      77.537725
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 92.86,
+     "start": [
+      12.992315,
+      77.536999
+     ],
+     "end": [
+      12.993076,
+      77.537361
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 115.18,
+     "start": [
+      12.991983,
+      77.536559
+     ],
+     "end": [
+      12.992958,
+      77.536932
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 97.43,
+     "start": [
+      12.992017,
+      77.536206
+     ],
+     "end": [
+      12.992835,
+      77.536537
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 250.06,
+     "start": [
+      12.992752,
+      77.53621
+     ],
+     "end": [
+      12.993366,
+      77.538428
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0143",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "74",
+     "kind": "C",
+     "street_id": "W0143",
+     "series": "S011252"
+    },
+    "section3_street_id": "W0143",
+    "note": ""
+   }
+  }
+ ]
+}

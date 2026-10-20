@@ -1,0 +1,69 @@
+{
+ "file": "172-23-000003__2",
+ "job_from_filename": "172-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0531",
+    "W0529",
+    "W0527",
+    "W0286",
+    "W0280",
+    "W0288"
+   ],
+   "street_id": "W0529",
+   "segment_no": "119/S-W0529/S13052",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Kalasipalya Mothi nagara and kumbargundi",
+   "total_length_m": 192.49,
+   "job_no": "172-23-000003",
+   "work_name": "Annual Maintenance and Improvements of footpath and drains in ward no. 172",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CKP/Online/WO/156/22-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-09-16",
+   "dlp_to": "2024-09-15",
+   "contractor_name": "SSCONSTRUCTIONSPROPJAYANTHID",
+   "contractor_reg_no": "CBSC2CIVIL89012022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 93.91,
+     "start": [
+      12.958938990628265,
+      77.5781536102295
+     ],
+     "end": [
+      12.959665652628734,
+      77.5785478949547
+     ],
+     "from_landmark": "Albert Victor Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0529",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0529",
+     "series": "S13052"
+    },
+    "section3_street_id": "W0529",
+    "note": ""
+   }
+  }
+ ]
+}

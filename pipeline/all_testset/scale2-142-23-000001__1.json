@@ -1,0 +1,212 @@
+{
+ "file": "142-23-000001__1",
+ "job_from_filename": "142-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0176",
+    "W0190",
+    "W0189",
+    "W0176",
+    "W0187",
+    "W0190",
+    "W0184",
+    "W0185",
+    "W0176",
+    "W0184",
+    "W0183",
+    "W0182",
+    "W0176",
+    "W0187",
+    "W0185",
+    "W0189",
+    "W0187",
+    "W0190",
+    "W0188",
+    "W0181",
+    "W0190",
+    "W0188",
+    "W0179",
+    "W0177",
+    "W0124",
+    "W0090",
+    "W0094",
+    "W0110",
+    "W0126",
+    "W0075",
+    "W0112",
+    "W0094",
+    "W0187",
+    "W0190",
+    "W0188",
+    "W0181",
+    "W0190",
+    "W0188",
+    "W0179",
+    "W0177",
+    "W0124",
+    "W0090",
+    "W0094",
+    "W0110",
+    "W0126",
+    "W0075",
+    "W0112",
+    "W0094",
+    "W0101",
+    "W0075",
+    "W0061",
+    "W0073",
+    "W0126",
+    "W0075",
+    "W0067",
+    "W0061",
+    "W0065",
+    "W0073",
+    "W0090",
+    "W0094",
+    "W0110",
+    "W0126",
+    "W0073",
+    "I0208",
+    "W0231",
+    "W0090",
+    "W0093",
+    "W0190",
+    "W0191"
+   ],
+   "street_id": null,
+   "segment_no": "108/S-W0073/S5495",
+   "ward_no": 108,
+   "ward_name": "Srirammandir",
+   "zone": "West",
+   "street_name": "18th A Main Rd",
+   "significant_landmark": "East West School Surrounding",
+   "total_length_m": 2051.59,
+   "job_no": "142-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 165.37,
+     "start": [
+      12.979912007524979,
+      77.55690515041353
+     ],
+     "end": [
+      12.978427435378428,
+      77.55681395530702
+     ],
+     "from_landmark": "10th Cross road",
+     "to_landmark": "SWD Raod",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt work"
+    },
+    {
+     "n": 4,
+     "length_m": 202.58,
+     "start": [
+      12.979864961360594,
+      77.55658328533174
+     ],
+     "end": [
+      12.978087655295305,
+      77.5556272149086
+     ],
+     "from_landmark": "10th Cross road",
+     "to_landmark": "8th cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt work"
+    },
+    {
+     "n": 5,
+     "length_m": 214.89,
+     "start": [
+      12.979864961360594,
+      77.5558215379715
+     ],
+     "end": [
+      12.978045836176056,
+      77.55578935146332
+     ],
+     "from_landmark": "10th Cross road",
+     "to_landmark": "Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphlt work"
+    },
+    {
+     "n": 6,
+     "length_m": 125.81,
+     "start": [
+      12.979878029740485,
+      77.55630970001222
+     ],
+     "end": [
+      12.980369400325747,
+      77.55705803632738
+     ],
+     "from_landmark": "Dr Rajkumar road",
+     "to_landmark": "9th Cross",
+     "work_type": "Asphalting",
+     "other_work": "Aspalt work"
+    },
+    {
+     "n": 7,
+     "length_m": 150.73,
+     "start": [
+      12.978092882684704,
+      77.55627214908601
+     ],
+     "end": [
+      12.97730354563883,
+      77.55516171455385
+     ],
+     "from_landmark": "8th Cross road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt work"
+    },
+    {
+     "n": 9,
+     "length_m": 118.32,
+     "start": [
+      12.978077200516147,
+      77.55468159914018
+     ],
+     "end": [
+      12.977767477484315,
+      77.55572631955148
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "8th Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0073",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "108",
+     "kind": "S",
+     "street_id": "W0073",
+     "series": "S5495"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

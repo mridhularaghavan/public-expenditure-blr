@@ -1,0 +1,775 @@
+{
+ "file": "002-23-000003__5",
+ "job_from_filename": "002-23-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0244",
+    "W0331",
+    "W0317",
+    "W0321",
+    "W0293",
+    "W0283",
+    "W0325",
+    "W"
+   ],
+   "street_id": "W0244, W0331, W0317, W0321,",
+   "segment_no": "2/C-W0244/S115442",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Lakshmi Sagar Lyt 6th Crs, Maheshwari Nagar Opp Police Station Rd, Maheshwari Nagar 4th Main Rd",
+   "significant_landmark": "Vinayaka Layout, Kondappa Layout, Kerekodi Road, H",
+   "total_length_m": 968.82,
+   "job_no": "002-23-000003",
+   "work_name": "Improvements to roads, drains and other developmental works at 5th phase, puttenahalli, ISAAC layout kondappa layout, kamakshamma layout, hanumappa la",
+   "sanctioned_amount": 125000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-37/2022-23",
+   "work_order_date": "2022-09-05",
+   "extension_days": null,
+   "dlp_from": "2023-01-27",
+   "dlp_to": "2026-01-26",
+   "contractor_name": "YOGESHA (NANDI CONSTRUCTION)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 4.67,
+     "start": [
+      13.108999,
+      77.575111
+     ],
+     "end": [
+      13.108957,
+      77.575111
+     ],
+     "from_landmark": "WO283",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 3.79,
+     "start": [
+      13.109176,
+      77.575117
+     ],
+     "end": [
+      13.109142,
+      77.575115
+     ],
+     "from_landmark": "WO283",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 2.22,
+     "start": [
+      13.108207,
+      77.575076
+     ],
+     "end": [
+      13.108187,
+      77.575076
+     ],
+     "from_landmark": "WO283",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 101.75,
+     "start": [
+      13.10916,
+      77.575134
+     ],
+     "end": [
+      13.108241,
+      77.575082
+     ],
+     "from_landmark": "WO283",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 2.49,
+     "start": [
+      13.116348,
+      77.577844
+     ],
+     "end": [
+      13.116326,
+      77.577848
+     ],
+     "from_landmark": "WO325",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 29.82,
+     "start": [
+      13.116338,
+      77.57784
+     ],
+     "end": [
+      13.116069,
+      77.577852
+     ],
+     "from_landmark": "WO325",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 3.34,
+     "start": [
+      13.116312,
+      77.577514
+     ],
+     "end": [
+      13.116282,
+      77.577514
+     ],
+     "from_landmark": "WO321",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 29.83,
+     "start": [
+      13.116308,
+      77.577503
+     ],
+     "end": [
+      13.116039,
+      77.577518
+     ],
+     "from_landmark": "WO321",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 2.44,
+     "start": [
+      13.1163,
+      77.577283
+     ],
+     "end": [
+      13.116278,
+      77.577283
+     ],
+     "from_landmark": "WO317",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 26.96,
+     "start": [
+      13.116292,
+      77.577276
+     ],
+     "end": [
+      13.116049,
+      77.577293
+     ],
+     "from_landmark": "WO317",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 4.1,
+     "start": [
+      13.116183,
+      77.575825
+     ],
+     "end": [
+      13.116147,
+      77.575834
+     ],
+     "from_landmark": "WO293",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 28.25,
+     "start": [
+      13.116155,
+      77.575823
+     ],
+     "end": [
+      13.1159,
+      77.575832
+     ],
+     "from_landmark": "WO293",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 5.11,
+     "start": [
+      13.116157,
+      77.575559
+     ],
+     "end": [
+      13.116111,
+      77.575559
+     ],
+     "from_landmark": "WO287",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 32.23,
+     "start": [
+      13.116139,
+      77.575553
+     ],
+     "end": [
+      13.115848,
+      77.575553
+     ],
+     "from_landmark": "WO287",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 3.34,
+     "start": [
+      13.116127,
+      77.575289
+     ],
+     "end": [
+      13.116097,
+      77.575291
+     ],
+     "from_landmark": "WO285",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 31.12,
+     "start": [
+      13.116113,
+      77.575275
+     ],
+     "end": [
+      13.115832,
+      77.575275
+     ],
+     "from_landmark": "WO285",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 3.56,
+     "start": [
+      13.116115,
+      77.575002
+     ],
+     "end": [
+      13.116083,
+      77.575002
+     ],
+     "from_landmark": "WO277",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 30.69,
+     "start": [
+      13.116101,
+      77.574988
+     ],
+     "end": [
+      13.115824,
+      77.574996
+     ],
+     "from_landmark": "WO277",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 5.14,
+     "start": [
+      13.130318,
+      77.581399
+     ],
+     "end": [
+      13.130318,
+      77.581446
+     ],
+     "from_landmark": "WO118",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 66.9,
+     "start": [
+      13.130334,
+      77.580788
+     ],
+     "end": [
+      13.130324,
+      77.581405
+     ],
+     "from_landmark": "WO118",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 205.79,
+     "start": [
+      13.104116,
+      77.596616
+     ],
+     "end": [
+      13.10439,
+      77.594765
+     ],
+     "from_landmark": "10396",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 22,
+     "length_m": 270.29,
+     "start": [
+      13.112754,
+      77.5886
+     ],
+     "end": [
+      13.111288,
+      77.590578
+     ],
+     "from_landmark": "WO244",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 23,
+     "length_m": 14.4,
+     "start": [
+      13.112892,
+      77.577328
+     ],
+     "end": [
+      13.112906,
+      77.57746
+     ],
+     "from_landmark": "WO385",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 24,
+     "length_m": 2.97,
+     "start": [
+      13.112709,
+      77.577689
+     ],
+     "end": [
+      13.112683,
+      77.577695
+     ],
+     "from_landmark": "WO333",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 25,
+     "length_m": 28.56,
+     "start": [
+      13.112863,
+      77.577445
+     ],
+     "end": [
+      13.11261,
+      77.577497
+     ],
+     "from_landmark": "WO331",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 26,
+     "length_m": 25.26,
+     "start": [
+      13.112902,
+      77.577648
+     ],
+     "end": [
+      13.112677,
+      77.577687
+     ],
+     "from_landmark": "WO333",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 27,
+     "length_m": 3.8,
+     "start": [
+      13.113265,
+      77.578141
+     ],
+     "end": [
+      13.113265,
+      77.578176
+     ],
+     "from_landmark": "WO242",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0244",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "C",
+     "street_id": "W0244",
+     "series": "S115442"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0362",
+    "W0427",
+    "W0143",
+    "W0417",
+    "W0370",
+    "W0129",
+    "W0088",
+    "W"
+   ],
+   "street_id": "W0362, W0427, W0143, W0417,",
+   "segment_no": "4/C-W0362/S035007",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "YELAHANKA",
+   "street_name": "NA",
+   "significant_landmark": "A sector, Hanumappa Layout and Allalasandra",
+   "total_length_m": 693.18,
+   "job_no": "002-23-000003",
+   "work_name": "Improvements to roads, drains and other developmental works at 5th phase, puttenahalli, ISAAC layout kondappa layout, kamakshamma layout, hanumappa la",
+   "sanctioned_amount": 125000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-37/2022-23",
+   "work_order_date": "2022-09-05",
+   "extension_days": null,
+   "dlp_from": "2023-01-27",
+   "dlp_to": "2026-01-26",
+   "contractor_name": "YOGESHA (NANDI CONSTRUCTION)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 4.59,
+     "start": [
+      13.086009,
+      77.588558
+     ],
+     "end": [
+      13.085971,
+      77.588542
+     ],
+     "from_landmark": "WO427",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 44.53,
+     "start": [
+      13.08612,
+      77.588564
+     ],
+     "end": [
+      13.085724,
+      77.58849
+     ],
+     "from_landmark": "WO427",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 6.2,
+     "start": [
+      13.086724,
+      77.588159
+     ],
+     "end": [
+      13.086672,
+      77.588138
+     ],
+     "from_landmark": "WO419",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 5.36,
+     "start": [
+      13.086969,
+      77.588188
+     ],
+     "end": [
+      13.086921,
+      77.588183
+     ],
+     "from_landmark": "WO419",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 4.47,
+     "start": [
+      13.087323,
+      77.588179
+     ],
+     "end": [
+      13.087283,
+      77.588175
+     ],
+     "from_landmark": "WO419",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 111.41,
+     "start": [
+      13.087234,
+      77.588171
+     ],
+     "end": [
+      13.086266,
+      77.587961
+     ],
+     "from_landmark": "WO419",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 63.25,
+     "start": [
+      13.086247,
+      77.587716
+     ],
+     "end": [
+      13.085688,
+      77.587593
+     ],
+     "from_landmark": "WO417",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 8.43,
+     "start": [
+      13.085644,
+      77.587407
+     ],
+     "end": [
+      13.085604,
+      77.587473
+     ],
+     "from_landmark": "WO370",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 34.53,
+     "start": [
+      13.08574,
+      77.587023
+     ],
+     "end": [
+      13.085652,
+      77.587329
+     ],
+     "from_landmark": "WO370",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 8.05,
+     "start": [
+      13.099943,
+      77.58533
+     ],
+     "end": [
+      13.099903,
+      77.585392
+     ],
+     "from_landmark": "WO088",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 6.77,
+     "start": [
+      13.099919,
+      77.586906
+     ],
+     "end": [
+      13.099927,
+      77.586968
+     ],
+     "from_landmark": "WO088",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 83.06,
+     "start": [
+      13.099891,
+      77.587075
+     ],
+     "end": [
+      13.099196,
+      77.587364
+     ],
+     "from_landmark": "WO1413",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 75.11,
+     "start": [
+      13.099899,
+      77.585218
+     ],
+     "end": [
+      13.09928,
+      77.584934
+     ],
+     "from_landmark": "WO129",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 87.72,
+     "start": [
+      13.100816,
+      77.585635
+     ],
+     "end": [
+      13.100088,
+      77.585313
+     ],
+     "from_landmark": "WO129",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 149.7,
+     "start": [
+      13.099907,
+      77.585439
+     ],
+     "end": [
+      13.099899,
+      77.586801
+     ],
+     "from_landmark": "WO088",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0362",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "C",
+     "street_id": "W0362",
+     "series": "S035007"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

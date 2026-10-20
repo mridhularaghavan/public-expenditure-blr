@@ -1,0 +1,87 @@
+{
+ "file": "148-23-000003__1",
+ "job_from_filename": "148-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0237",
+    "W0216",
+    "W0212",
+    "W0232",
+    "W0255",
+    "W0228",
+    "W0244",
+    "W"
+   ],
+   "street_id": "W0237",
+   "segment_no": "151/C-W0237/S064357",
+   "ward_no": 151,
+   "ward_name": "Koramangala",
+   "zone": "SOUTH",
+   "street_name": "NA, Mahadevapura Village Rd",
+   "significant_landmark": "3rd block and 4th mestripalya",
+   "total_length_m": 540.16,
+   "job_no": "148-23-000003",
+   "work_name": "Comprehensive Development and Improvements to footpath, Construction of RCC Drains, Culvert, Providing Cobble stone pavers at 2nd, 2nd A main road, 8",
+   "sanctioned_amount": 198500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BTM/AE/WO/64/2022-23",
+   "work_order_date": "2022-11-10",
+   "extension_days": null,
+   "dlp_from": "2023-02-08",
+   "dlp_to": "2025-02-07",
+   "contractor_name": "K RAMACHANDRA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 92.2,
+     "start": [
+      12.933243,
+      77.625467
+     ],
+     "end": [
+      12.934013,
+      77.625792
+     ],
+     "from_landmark": "culvert",
+     "to_landmark": "gully road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 447.96,
+     "start": [
+      12.926676,
+      77.623495
+     ],
+     "end": [
+      12.930511,
+      77.624817
+     ],
+     "from_landmark": "sarjapur service road",
+     "to_landmark": "7th cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0237",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "151",
+     "kind": "C",
+     "street_id": "W0237",
+     "series": "S064357"
+    },
+    "section3_street_id": "W0237",
+    "note": ""
+   }
+  }
+ ]
+}

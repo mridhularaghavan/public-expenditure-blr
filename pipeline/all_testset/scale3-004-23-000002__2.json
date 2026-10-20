@@ -1,0 +1,167 @@
+{
+ "file": "004-23-000002__2",
+ "job_from_filename": "004-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0408",
+    "W0727",
+    "W0321",
+    "W0132",
+    "W0182",
+    "W0301",
+    "W0270",
+    "W"
+   ],
+   "street_id": "W0408",
+   "segment_no": "3/C-W0408/S11803",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Bimel Behind Rd, 2nd A Crs, Maheshwari Nagar, R H B Colcny 1st Main Rd, Chikka Muniswammappa Lyt",
+   "significant_landmark": "Swami Vivekananda Park, Near New Age pree school,",
+   "total_length_m": 1357.72,
+   "job_no": "004-23-000002",
+   "work_name": "Improvements to roads, drains and other developmental works at 407,707,208 SFS, Major Akshay Girish Kumar Road, Yelahanka 4th & 5th phase and surround",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-36/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2023-02-07",
+   "dlp_to": "2026-02-06",
+   "contractor_name": "MOHAN KUMAR S R",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 500.59,
+     "start": [
+      13.107619,
+      77.565903
+     ],
+     "end": [
+      13.106674,
+      77.570417
+     ],
+     "from_landmark": "WO132",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 311.13,
+     "start": [
+      13.099706,
+      77.575969
+     ],
+     "end": [
+      13.10059,
+      77.573535
+     ],
+     "from_landmark": "WO743",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 22.08,
+     "start": [
+      13.100373,
+      77.570475
+     ],
+     "end": [
+      13.100512,
+      77.570622
+     ],
+     "from_landmark": "WO727",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 15.62,
+     "start": [
+      13.100504,
+      77.570624
+     ],
+     "end": [
+      13.100432,
+      77.570749
+     ],
+     "from_landmark": "WO408",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 195.0,
+     "start": [
+      13.10272,
+      77.573172
+     ],
+     "end": [
+      13.102652,
+      77.574962
+     ],
+     "from_landmark": "WO276",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 143.24,
+     "start": [
+      13.104021,
+      77.571667
+     ],
+     "end": [
+      13.102726,
+      77.57167
+     ],
+     "from_landmark": "WO369",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 169.86,
+     "start": [
+      13.104202,
+      77.570096
+     ],
+     "end": [
+      13.104103,
+      77.571659
+     ],
+     "from_landmark": "WO270",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0408",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "C",
+     "street_id": "W0408",
+     "series": "S11803"
+    },
+    "section3_street_id": "W0408",
+    "note": ""
+   }
+  }
+ ]
+}

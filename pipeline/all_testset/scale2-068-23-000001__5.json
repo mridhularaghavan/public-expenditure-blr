@@ -1,0 +1,134 @@
+{
+ "file": "068-23-000001__5",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0103",
+    "W0064",
+    "W0095",
+    "W0091",
+    "W0070",
+    "W0050",
+    "W0088"
+   ],
+   "street_id": "W0103",
+   "segment_no": "102/C-W0103/S040948",
+   "ward_no": 102,
+   "ward_name": "Vrisabhavathi Nagar",
+   "zone": "WEST",
+   "street_name": "NA, Om Shakthi Lyt 2nd Crs, Om Shakthi Lyt 3rd Crs, Om Shakthi Lyt 8th Crs, Om Shakthi Lyt 7th Crs,",
+   "significant_landmark": "14th cross 14th main 14th D Cross 5th Cross Vrusha",
+   "total_length_m": 962.22,
+   "job_no": "068-23-000001",
+   "work_name": "Package-4 Comprehensive development of roads drains and other works in ward no.68, 74, 75 & 102 Sub Est : 19 Improvements to roads and drains at Moury",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2023-01-05",
+   "dlp_to": "2026-01-05",
+   "contractor_name": "SRI.T.N.NIJAGUNA GOWDA M/S NIJAGUNA LAND DEVELOPERS AND BUILDERS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 102.85,
+     "start": [
+      12.990669,
+      77.526109
+     ],
+     "end": [
+      12.991544,
+      77.526425
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 215.17,
+     "start": [
+      12.991829,
+      77.526353
+     ],
+     "end": [
+      12.991452,
+      77.528292
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 367.98,
+     "start": [
+      12.990887,
+      77.529083
+     ],
+     "end": [
+      12.991732,
+      77.525816
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 134.78,
+     "start": [
+      12.990814,
+      77.529153
+     ],
+     "end": [
+      12.99049,
+      77.530347
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 141.44,
+     "start": [
+      12.991293,
+      77.530027
+     ],
+     "end": [
+      12.990056,
+      77.529695
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0103",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "102",
+     "kind": "C",
+     "street_id": "W0103",
+     "series": "S040948"
+    },
+    "section3_street_id": "W0103",
+    "note": ""
+   }
+  }
+ ]
+}

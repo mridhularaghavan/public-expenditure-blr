@@ -1,0 +1,285 @@
+{
+ "file": "137-23-000008__2",
+ "job_from_filename": "137-23-000008__2",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0198",
+    "W0327",
+    "W0212",
+    "W0214",
+    "W0343",
+    "W0341",
+    "W0329",
+    "W0353",
+    "W0347",
+    "W0088",
+    "W0082",
+    "W0080",
+    "W0137",
+    "W0074",
+    "W0127",
+    "W0088",
+    "W0165",
+    "W0076",
+    "W0153",
+    "W0084",
+    "W0078",
+    "W0157",
+    "W0169",
+    "W0086"
+   ],
+   "street_id": "W0327",
+   "segment_no": "109/S-W0327/S12727",
+   "ward_no": 109,
+   "ward_name": "Chickpete",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Chickpete Surroundings",
+   "total_length_m": 994.34,
+   "job_no": "137-23-000008",
+   "work_name": "Comprehensive Developments Works and Allied works in chickpete, K P Agrahara slum Nagamma Nagar Ashwath Nagar Slum and Surroundings Connecting Raods in Ward no-120and 121 pkg -3",
+   "sanctioned_amount": 356617117,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/Online WO/114/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-01",
+   "dlp_to": "2025-02-01",
+   "contractor_name": "RChandru",
+   "contractor_reg_no": "CBSC1CIVIL159032020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 279.04,
+     "start": [
+      12.970464682751286,
+      77.57348160324925
+     ],
+     "end": [
+      12.969709169226961,
+      77.57482884916413
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 4,
+     "length_m": 412.48,
+     "start": [
+      12.970657636861645,
+      77.57439124161368
+     ],
+     "end": [
+      12.970802927499143,
+      77.5753718695555
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 5,
+     "length_m": 61.48,
+     "start": [
+      12.970893007709247,
+      77.57409913967184
+     ],
+     "end": [
+      12.971381183585354,
+      77.57436143528308
+     ],
+     "from_landmark": "Cros road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 6,
+     "length_m": 241.34,
+     "start": [
+      12.970474570492874,
+      77.57542850165734
+     ],
+     "end": [
+      12.970381584384672,
+      77.57583088699796
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    }
+   ],
+   "road": {
+    "road_key": "W0327",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "109",
+     "kind": "S",
+     "street_id": "W0327",
+     "series": "S12727"
+    },
+    "section3_street_id": "W0327",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0064",
+    "W0124",
+    "W0094",
+    "W0081",
+    "W0122",
+    "W0073",
+    "W0088",
+    "W0115",
+    "W0109",
+    "W0086",
+    "W0116",
+    "W0146",
+    "W0092",
+    "W0091",
+    "W0107",
+    "W0106",
+    "W0101",
+    "W0049",
+    "W0082",
+    "W0112",
+    "W0113",
+    "W0156",
+    "W0089",
+    "W0079",
+    "W0110",
+    "W0102",
+    "W0118",
+    "W0104",
+    "W0098",
+    "W0051",
+    "W0114",
+    "W0111",
+    "W0154",
+    "W0097",
+    "W0093",
+    "W0095",
+    "W0083",
+    "W0132",
+    "W0064",
+    "W0043",
+    "W0035",
+    "I0127",
+    "W0107",
+    "W0072",
+    "W0053",
+    "W0041",
+    "W0039",
+    "W0070",
+    "W0025",
+    "W0071",
+    "W0158",
+    "W0146",
+    "W0091",
+    "W0148",
+    "W0156",
+    "W0089",
+    "W0079",
+    "W0085",
+    "W0075",
+    "W0154",
+    "W0083",
+    "W0077"
+   ],
+   "street_id": "W0158",
+   "segment_no": "120/S-W0158/S12729",
+   "ward_no": 120,
+   "ward_name": "Cottonpete",
+   "zone": "West",
+   "street_name": "1st Main Rd, Mariyappanapalya",
+   "significant_landmark": "Cottonpete Surroundings",
+   "total_length_m": 2970.51,
+   "job_no": "137-23-000008",
+   "work_name": "Comprehensive Developments Works and Allied works in chickpet, K P Agrahara slum Nagamma Nagar Ashwath Nagar Slum and Surroundings Connecting Raods in Ward no-120and 121 pkg -3",
+   "sanctioned_amount": 356617117,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/Online WO/114/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-01",
+   "dlp_to": "2025-02-01",
+   "contractor_name": "RChandru",
+   "contractor_reg_no": "CBSC1CIVIL159032020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 2035.04,
+     "start": [
+      12.968969905598764,
+      77.56168701274527
+     ],
+     "end": [
+      12.967400750278735,
+      77.56198507588776
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 2,
+     "length_m": 325.0,
+     "start": [
+      12.970608790801634,
+      77.56087628029039
+     ],
+     "end": [
+      12.97066690711017,
+      77.56363038461768
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 3,
+     "length_m": 610.47,
+     "start": [
+      12.968725815634029,
+      77.56050668175796
+     ],
+     "end": [
+      12.968388738257511,
+      77.56249774454524
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    }
+   ],
+   "road": {
+    "road_key": "W0158",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "120",
+     "kind": "S",
+     "street_id": "W0158",
+     "series": "S12729"
+    },
+    "section3_street_id": "W0158",
+    "note": ""
+   }
+  }
+ ]
+}

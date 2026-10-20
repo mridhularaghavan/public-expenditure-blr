@@ -1,0 +1,132 @@
+{
+ "file": "232-23-000008__1",
+ "job_from_filename": "232-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0569",
+    "W0565",
+    "W0561",
+    "W0567",
+    "W0555"
+   ],
+   "street_id": "W0563",
+   "segment_no": "191/S-W0563/S12598",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": "5th Crs",
+   "significant_landmark": "Parappana Agrahara and Channakeshavanagara Surrounding area",
+   "total_length_m": 569.68,
+   "job_no": "232-23-000008",
+   "work_name": "Construction and Improvements of selected roads and RCC drains in Parappana Agrahara and Channakeshavanagara surrounding area at Ward No 232 HSR- Singasandra",
+   "sanctioned_amount": 6500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/Online WO/156/2022-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": 0,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2024-06-11",
+   "contractor_name": "PratishKumar",
+   "contractor_reg_no": "BBMPC1CIVIL32401",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.56,
+     "start": [
+      12.8723505546425,
+      77.6538929431555
+     ],
+     "end": [
+      12.871841966381265,
+      77.65388578186732
+     ],
+     "from_landmark": "W0462",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 90.38,
+     "start": [
+      12.872380502019817,
+      77.65364617114757
+     ],
+     "end": [
+      12.871568168949695,
+      77.65361756086351
+     ],
+     "from_landmark": "W0462",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 3,
+     "length_m": 63.17,
+     "start": [
+      12.872409791322028,
+      77.65340834866267
+     ],
+     "end": [
+      12.871841983930853,
+      77.65339046721465
+     ],
+     "from_landmark": "W0462",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 5,
+     "length_m": 207.93,
+     "start": [
+      12.87247724950122,
+      77.65389382839203
+     ],
+     "end": [
+      12.87433898061842,
+      77.65403687997606
+     ],
+     "from_landmark": "W0462",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 8,
+     "length_m": 151.64,
+     "start": [
+      12.872531288761067,
+      77.65314459806177
+     ],
+     "end": [
+      12.873894467582303,
+      77.65318393718191
+     ],
+     "from_landmark": "W0462",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0563",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W0563",
+     "series": "S12598"
+    },
+    "section3_street_id": "W0563",
+    "note": ""
+   }
+  }
+ ]
+}

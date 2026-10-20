@@ -1,0 +1,148 @@
+{
+ "file": "144-23-000002__1",
+ "job_from_filename": "144-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0072",
+    "W0071",
+    "W0081",
+    "W0101",
+    "W0103",
+    "W0105",
+    "W0107",
+    "W0069",
+    "W0129",
+    "W0044",
+    "W0088",
+    "W0092",
+    "W0090",
+    "W0117",
+    "W0088",
+    "W0090",
+    "W0113",
+    "W0117",
+    "W0072",
+    "W0044",
+    "W0081"
+   ],
+   "street_id": "W0117",
+   "segment_no": "107/S-W0117/S5298",
+   "ward_no": 107,
+   "ward_name": "Shivanagara",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Shivanagara",
+   "total_length_m": 648.75,
+   "job_no": "143-23-000002",
+   "work_name": "Flood control work and desilting of drain at flood affected areas in ward jurisdiction shivanagara in ward no 143",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RNR/WO/42/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 0,
+   "dlp_from": "2023-03-16",
+   "dlp_to": "2023-04-30",
+   "contractor_name": "MCHANDRAKANTH",
+   "contractor_reg_no": "CBSC2CIVIL8062202021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 119.49,
+     "start": [
+      12.989404695824748,
+      77.54726529121399
+     ],
+     "end": [
+      12.989080612226136,
+      77.54831671714783
+     ],
+     "from_landmark": "1st E main road to end",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 161.32,
+     "start": [
+      12.986205658565233,
+      77.54538238048555
+     ],
+     "end": [
+      12.985050440542382,
+      77.54552185535432
+     ],
+     "from_landmark": "10th cross maaganapathinagara",
+     "to_landmark": "road end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Rcc drain and desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 137.65,
+     "start": [
+      12.990329899900464,
+      77.54936814308167
+     ],
+     "end": [
+      12.989106748015885,
+      77.5491750240326
+     ],
+     "from_landmark": "8th A cross end to",
+     "to_landmark": "8th c cross end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 142.45,
+     "start": [
+      12.989603327498765,
+      77.5492286682129
+     ],
+     "end": [
+      12.989995363231316,
+      77.54930377006532
+     ],
+     "from_landmark": "8th B cross road to",
+     "to_landmark": "8th C cross road end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 87.84,
+     "start": [
+      12.99001104464776,
+      77.54797875881196
+     ],
+     "end": [
+      12.98924788123306,
+      77.5477695465088
+     ],
+     "from_landmark": "4th cros end to",
+     "to_landmark": "1st e main dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Rcc drain work and desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0117",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "107",
+     "kind": "S",
+     "street_id": "W0117",
+     "series": "S5298"
+    },
+    "section3_street_id": "W0117",
+    "note": ""
+   }
+  }
+ ]
+}

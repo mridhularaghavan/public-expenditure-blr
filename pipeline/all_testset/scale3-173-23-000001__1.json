@@ -1,0 +1,86 @@
+{
+ "file": "173-23-000001__1",
+ "job_from_filename": "173-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0137",
+    "W0143",
+    "W0140",
+    "W0162",
+    "W0156",
+    "W0178",
+    "W0158",
+    "W0140"
+   ],
+   "street_id": "W0143",
+   "segment_no": "173/S-W0143/S12093",
+   "ward_no": 173,
+   "ward_name": "Jakkasandra",
+   "zone": "South",
+   "street_name": "11th Main Rd Hsr Layout",
+   "significant_landmark": "JAKKASANDRA",
+   "total_length_m": 217.69,
+   "job_no": "173-23-000001",
+   "work_name": "Improvements to drains culverts and providing new shoulder drain and construction of rain water harvesting pits in 11th main road HSR 5th sector in ward no.173 Jakkasandra",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BTM/AE/WO/51/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-08-31",
+   "dlp_to": "2024-08-30",
+   "contractor_name": "smmahesha",
+   "contractor_reg_no": "CBSC1CIVIL180492022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 141.81,
+     "start": [
+      12.919277806709212,
+      77.6370817422867
+     ],
+     "end": [
+      12.92032875777762,
+      77.63781666755678
+     ],
+     "from_landmark": "from W0178",
+     "to_landmark": "W0156",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting and rcc drain"
+    },
+    {
+     "n": 2,
+     "length_m": 75.88,
+     "start": [
+      12.919824197244429,
+      77.63658553361894
+     ],
+     "end": [
+      12.919532701964084,
+      77.63721853494644
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "wo143",
+     "work_type": "Drainage Maintenance",
+     "other_work": "rcc drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0143",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "173",
+     "kind": "S",
+     "street_id": "W0143",
+     "series": "S12093"
+    },
+    "section3_street_id": "W0143",
+    "note": ""
+   }
+  }
+ ]
+}

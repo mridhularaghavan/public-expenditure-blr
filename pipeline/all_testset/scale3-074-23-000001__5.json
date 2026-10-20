@@ -1,0 +1,207 @@
+{
+ "file": "074-23-000001__5",
+ "job_from_filename": "074-23-000001__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0286",
+    "W0257",
+    "W0282",
+    "W0294",
+    "W0283",
+    "W0259",
+    "W0257",
+    "W0298",
+    "W0295",
+    "W0283",
+    "W0309",
+    "W0301",
+    "W0302",
+    "W0297",
+    "W0305",
+    "W0303",
+    "W0295",
+    "W0283",
+    "W0309",
+    "W0302",
+    "W0305",
+    "W0303",
+    "W0295",
+    "W0283",
+    "W0309",
+    "W0301",
+    "W0302",
+    "W0297",
+    "W0305",
+    "W0303",
+    "W0283",
+    "W0298",
+    "W0298"
+   ],
+   "street_id": "W0302",
+   "segment_no": "32/S-W0302/S13391",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Chinnanna Layout",
+   "total_length_m": 2215.73,
+   "job_no": "074-23-000001",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Saukar Lane Slum main road & 7th Cross, Karimariyamma Nagar Slum roads, M.M. Layout, Chinnanna Layout, Hanumanthappa Layout, Kavalbyrasandra Govt School, Rama Temple, Muneshwaranagar Slum & Dubai Layout, Doddannanagar Slum, Modi Road, Siddhartha Layout, (Gundu Thopu) & surrounding area in ward no 31, Kushalanagar, 32 Kavalbyrasandra & 48 Muneshwaranagar Package No 02, (Govt SI No: 4,8,15,17,18,24,27,41,42,70)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000080/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": 0,
+   "dlp_from": "2023-12-22",
+   "dlp_to": "2024-12-21",
+   "contractor_name": "SathishKumarG",
+   "contractor_reg_no": "BBMP/PWD: 177",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 179.66,
+     "start": [
+      13.025529510931744,
+      77.61036888967818
+     ],
+     "end": [
+      13.027022956209487,
+      77.61099963912193
+     ],
+     "from_landmark": "3rd Cross Bheemanna Layout",
+     "to_landmark": "3rd Cross Bheemanna Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 319.39,
+     "start": [
+      13.025847396053146,
+      77.60901739639618
+     ],
+     "end": [
+      13.025077868949857,
+      77.61185758124287
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 11,
+     "length_m": 440.58,
+     "start": [
+      13.025459961110128,
+      77.60886788833996
+     ],
+     "end": [
+      13.024314234772353,
+      77.61275715933499
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 12,
+     "length_m": 439.7,
+     "start": [
+      13.025492824770081,
+      77.60889446031334
+     ],
+     "end": [
+      13.024342297207465,
+      77.61277518740762
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 437.78,
+     "start": [
+      13.025415187713708,
+      77.6088861682073
+     ],
+     "end": [
+      13.02428606393292,
+      77.612752926145
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 203.64,
+     "start": [
+      13.02582212057265,
+      77.60901801778944
+     ],
+     "end": [
+      13.025325067879045,
+      77.6108271640748
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 9,
+     "length_m": 144.72,
+     "start": [
+      13.025883294650997,
+      77.60903018144337
+     ],
+     "end": [
+      13.025529301343672,
+      77.61031568410752
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Others",
+     "other_work": "D"
+    },
+    {
+     "n": 10,
+     "length_m": 50.26,
+     "start": [
+      13.0255040510177,
+      77.61040080853167
+     ],
+     "end": [
+      13.025385008944076,
+      77.61084826649419
+     ],
+     "from_landmark": "Chinnanna Layout",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Others",
+     "other_work": "D"
+    }
+   ],
+   "road": {
+    "road_key": "W0302",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0302",
+     "series": "S13391"
+    },
+    "section3_street_id": "W0302",
+    "note": ""
+   }
+  }
+ ]
+}

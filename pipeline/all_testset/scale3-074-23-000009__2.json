@@ -1,0 +1,112 @@
+{
+ "file": "074-23-000009__2",
+ "job_from_filename": "074-23-000009__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0242",
+    "W0219",
+    "W0211",
+    "W0213",
+    "W0240",
+    "W0236",
+    "W0219",
+    "W0222",
+    "W0230",
+    "W0232",
+    "W0217",
+    "W0219",
+    "W0211",
+    "W0222",
+    "W0213",
+    "W0217",
+    "W0215"
+   ],
+   "street_id": "W0242",
+   "segment_no": "32/S-W0242/S5529",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "1st Main Rd K M Sandra New Extn.",
+   "significant_landmark": "Rankanagar",
+   "total_length_m": 505.49,
+   "job_no": "074-23-000009",
+   "work_name": "Improvements To Roads And Drain In Rankanagar And Surrounding Area In Ward No 74 Kavalbyrasandra",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000098/2022-23",
+   "work_order_date": "2023-01-31",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2024-03-30",
+   "contractor_name": "SriVeereshB",
+   "contractor_reg_no": "6341",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 213.67,
+     "start": [
+      13.025281780168214,
+      77.60567638798409
+     ],
+     "end": [
+      13.024603472542081,
+      77.60752102874567
+     ],
+     "from_landmark": "KHB Main Road",
+     "to_landmark": "Dead Ensd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 195.95,
+     "start": [
+      13.024667287511377,
+      77.60749991912334
+     ],
+     "end": [
+      13.026317039339538,
+      77.60813007772524
+     ],
+     "from_landmark": "1st Main Rankanagar",
+     "to_landmark": "5th Main Rankanagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 95.87,
+     "start": [
+      13.026076520570566,
+      77.60803328002005
+     ],
+     "end": [
+      13.026325566484703,
+      77.60718650922766
+     ],
+     "from_landmark": "3rd Cross Rankanagar",
+     "to_landmark": "1st Cross Rankanagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0242",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0242",
+     "series": "S5529"
+    },
+    "section3_street_id": "W0242",
+    "note": ""
+   }
+  }
+ ]
+}

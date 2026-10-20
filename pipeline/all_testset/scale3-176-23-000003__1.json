@@ -1,0 +1,103 @@
+{
+ "file": "176-23-000003__1",
+ "job_from_filename": "176-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0149",
+    "W0179",
+    "W0155",
+    "W0065",
+    "W0151",
+    "W0149",
+    "W0170",
+    "W0174"
+   ],
+   "street_id": "W0174",
+   "segment_no": "146/S-W0174/S8623",
+   "ward_no": 146,
+   "ward_name": "Lakkasandra",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Dairy Quaerters",
+   "total_length_m": 370.71,
+   "job_no": "176-23-000003",
+   "work_name": "Comprehensive Developmental works to Roads, Drains, Footpath and Asphalting to Bad roads in ward No. 146, 152, 172 and 176 (Comprising of 20 works) (Package No. 01)",
+   "sanctioned_amount": 19180000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(BTM)AE/WO/70/22-23",
+   "work_order_date": "2022-11-16",
+   "extension_days": 0,
+   "dlp_from": "2024-04-24",
+   "dlp_to": "2024-04-23",
+   "contractor_name": "MRAMESH",
+   "contractor_reg_no": "CBSC1CIVIL152672020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 75.73,
+     "start": [
+      12.939354912763113,
+      77.60773032903671
+     ],
+     "end": [
+      12.939203294839073,
+      77.60841161012651
+     ],
+     "from_landmark": "4th crs Mahalingeshwara lyt from Adugodi",
+     "to_landmark": "4th crss Lakkasandra",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 74.36,
+     "start": [
+      12.938710535949339,
+      77.60772362351419
+     ],
+     "end": [
+      12.938577869928071,
+      77.60839618742466
+     ],
+     "from_landmark": "1st crs Dairy Circle from MD Home Road",
+     "to_landmark": "4th Crs Lakkasandra",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 220.62,
+     "start": [
+      12.938709228895304,
+      77.60544508695604
+     ],
+     "end": [
+      12.938304041808781,
+      77.60743796825409
+     ],
+     "from_landmark": "Dairy School Rd from Bannerughatta Road",
+     "to_landmark": "1st Main Laljinagara",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0174",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "146",
+     "kind": "S",
+     "street_id": "W0174",
+     "series": "S8623"
+    },
+    "section3_street_id": "W0174",
+    "note": ""
+   }
+  }
+ ]
+}

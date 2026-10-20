@@ -1,0 +1,149 @@
+{
+ "file": "195-23-000001__3",
+ "job_from_filename": "195-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0232",
+    "W0228",
+    "W0161",
+    "W0222",
+    "W0177",
+    "W0151",
+    "W0147",
+    "W0149",
+    "W0173",
+    "W0230",
+    "W0179",
+    "W0171",
+    "W0159",
+    "W0157",
+    "W0175",
+    "W0147",
+    "W0149",
+    "W0230",
+    "W0300",
+    "W0228",
+    "W0229",
+    "W0230"
+   ],
+   "street_id": "W0200",
+   "segment_no": "195/S-W0200/S12521",
+   "ward_no": 195,
+   "ward_name": "Konanakunte",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Konanakunte",
+   "total_length_m": 1030.66,
+   "job_no": "195-23-000001",
+   "work_name": "Comprehensive Development of roads, drains and other allied works at ward no 195 Konanakunte.",
+   "sanctioned_amount": 200000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/85/2022-23",
+   "work_order_date": "2022-09-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-17",
+   "dlp_to": "2026-05-16",
+   "contractor_name": "CTRaju",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 74.29,
+     "start": [
+      12.885484375749616,
+      77.57052559671999
+     ],
+     "end": [
+      12.885424978693058,
+      77.57120826862455
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 575.63,
+     "start": [
+      12.885432141571314,
+      77.5754792032613
+     ],
+     "end": [
+      12.8858337653664,
+      77.57066103521164
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and Removing and Refixing"
+    },
+    {
+     "n": 6,
+     "length_m": 246.25,
+     "start": [
+      12.88555262260267,
+      77.57122825169762
+     ],
+     "end": [
+      12.88538631950402,
+      77.57348853928472
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 94.89,
+     "start": [
+      12.886214592943281,
+      77.5758474827024
+     ],
+     "end": [
+      12.885425800948921,
+      77.57551346102912
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Roads"
+    },
+    {
+     "n": 5,
+     "length_m": 39.6,
+     "start": [
+      12.885757884852657,
+      77.57349840161048
+     ],
+     "end": [
+      12.885402690529691,
+      77.57347158235562
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0200",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "195",
+     "kind": "S",
+     "street_id": "W0200",
+     "series": "S12521"
+    },
+    "section3_street_id": "W0200",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "file": "192-23-000002__1",
+ "job_from_filename": "192-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0230",
+    "W0315",
+    "W0343",
+    "W0325",
+    "W0331",
+    "W0339",
+    "W0337",
+    "W0335",
+    "W0327",
+    "W0321",
+    "W0319",
+    "W0317",
+    "W0313",
+    "W0309",
+    "W0307",
+    "W0305",
+    "W0228",
+    "W0343",
+    "W0341",
+    "W0347",
+    "W0345",
+    "W0339",
+    "W0245"
+   ],
+   "street_id": "W0245",
+   "segment_no": "176/S-W0245/S4256",
+   "ward_no": 176,
+   "ward_name": "B T M Layout",
+   "zone": "South",
+   "street_name": "1st A Main Ns Palya",
+   "significant_landmark": "EWS Colony BTM",
+   "total_length_m": 648.0,
+   "job_no": "192-23-000002",
+   "work_name": "Maintenance of Footpath amd other Improvements works in Ward No 192 BTM Layout",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Ae/WO/126/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-04-21",
+   "dlp_to": "2024-04-20",
+   "contractor_name": "KCSREEDHAR",
+   "contractor_reg_no": "CBSC1CIVIL114432018",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 412.55,
+     "start": [
+      12.909434729494183,
+      77.61016845703126
+     ],
+     "end": [
+      12.90898766419376,
+      77.61394500732423
+     ],
+     "from_landmark": "35th Main Road",
+     "to_landmark": "42nd Main Road Roopenagara",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath and Kerb Resetting"
+    },
+    {
+     "n": 2,
+     "length_m": 162.74,
+     "start": [
+      12.909866107534901,
+      77.61315643787385
+     ],
+     "end": [
+      12.909194203233085,
+      77.61405497789384
+     ],
+     "from_landmark": "10th crs EWS",
+     "to_landmark": "12th Crs EWS Colony",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath and Kerb Resetting"
+    },
+    {
+     "n": 3,
+     "length_m": 72.71,
+     "start": [
+      12.911602069821136,
+      77.60368555784227
+     ],
+     "end": [
+      12.910948470977905,
+      77.60370433330537
+     ],
+     "from_landmark": "1st Main Road N S Palya",
+     "to_landmark": "Dead End",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath and Kerb Settings"
+    }
+   ],
+   "road": {
+    "road_key": "W0245",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "176",
+     "kind": "S",
+     "street_id": "W0245",
+     "series": "S4256"
+    },
+    "section3_street_id": "W0245",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "file": "040-23-000012__2",
+ "job_from_filename": "040-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2081",
+    "W2089",
+    "W1446",
+    "W2087",
+    "W2081",
+    "W1444",
+    "W1446",
+    "W2059",
+    "W1462",
+    "W2105",
+    "W2099",
+    "W2077",
+    "W2079",
+    "W2093",
+    "W2103",
+    "W2083",
+    "W2063",
+    "W2085",
+    "W2101",
+    "W2091",
+    "W1468"
+   ],
+   "street_id": "W2099",
+   "segment_no": "40/S-W2099/S12081",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Doddabidarakallu Surrounding",
+   "total_length_m": 635.19,
+   "job_no": "040-23-000012",
+   "work_name": "Improvements of Roads and Drains at Chennanayakanapalya, Bhavani Nagara and Doddabidarakallu Surrounding area in Ward No-40 Doddabidarakallu",
+   "sanctioned_amount": 200000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "43/2022-2023",
+   "work_order_date": "2022-09-20",
+   "extension_days": 180,
+   "dlp_from": "2023-03-15",
+   "dlp_to": "2026-03-14",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202223",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 120.41,
+     "start": [
+      12.99639329891931,
+      77.47575759887697
+     ],
+     "end": [
+      12.995839235845727,
+      77.47671246528627
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 133.09,
+     "start": [
+      12.995922868087007,
+      77.47554838657379
+     ],
+     "end": [
+      12.997051900586843,
+      77.47595608234407
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 110.14,
+     "start": [
+      12.995337441806337,
+      77.47420191764833
+     ],
+     "end": [
+      12.994997684849661,
+      77.47515678405763
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    },
+    {
+     "n": 4,
+     "length_m": 271.55,
+     "start": [
+      12.994062044058099,
+      77.47644960880281
+     ],
+     "end": [
+      12.994699743751173,
+      77.47403025627138
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    }
+   ],
+   "road": {
+    "road_key": "W2099",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W2099",
+     "series": "S12081"
+    },
+    "section3_street_id": "W2099",
+    "note": ""
+   }
+  }
+ ]
+}

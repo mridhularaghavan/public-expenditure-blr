@@ -1,0 +1,136 @@
+{
+ "file": "160-23-000002__2",
+ "job_from_filename": "160-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0112",
+    "W0114",
+    "W0109",
+    "W0014",
+    "W0029",
+    "W0025",
+    "W0029",
+    "W0023",
+    "W0021",
+    "W0029",
+    "W0023",
+    "W0025",
+    "W0021",
+    "WA048"
+   ],
+   "street_id": "WA048",
+   "segment_no": "134/S-WA048/S11995",
+   "ward_no": 134,
+   "ward_name": "Bapuji Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "seventeen cross to Fifteenth cross road",
+   "total_length_m": 151.21,
+   "job_no": "160-23-000002",
+   "work_name": "Construction of CC Roads at Bapujinagara Pipeline road Between 15th & 17th cross and 15th cross road near Alfad school in ward no 160 Bapujinagara.",
+   "sanctioned_amount": 2300000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/96/22-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 0,
+   "dlp_from": "2023-02-27",
+   "dlp_to": "2024-02-27",
+   "contractor_name": "KeshavaA",
+   "contractor_reg_no": "CBSC2CIVIL89742022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.1,
+     "start": [
+      12.958254493232188,
+      77.54292147597926
+     ],
+     "end": [
+      12.957753327480333,
+      77.54280684728373
+     ],
+     "from_landmark": "W0108",
+     "to_landmark": "W0114",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 14.77,
+     "start": [
+      12.962056190698497,
+      77.54456197125782
+     ],
+     "end": [
+      12.961928526129924,
+      77.54452416818955
+     ],
+     "from_landmark": "W0021",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 40.02,
+     "start": [
+      12.961574669499557,
+      77.54431959483382
+     ],
+     "end": [
+      12.96191830639442,
+      77.54442939467796
+     ],
+     "from_landmark": "W0025",
+     "to_landmark": "Shamanna Garden",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 22.34,
+     "start": [
+      12.961931963537346,
+      77.54444219896283
+     ],
+     "end": [
+      12.961874366025091,
+      77.54446397504121
+     ],
+     "from_landmark": "Pipeline road",
+     "to_landmark": "W0025",
+     "work_type": "Concrete Road",
+     "other_work": "cc road"
+    },
+    {
+     "n": 6,
+     "length_m": 16.98,
+     "start": [
+      12.959987473209663,
+      77.54382388189285
+     ],
+     "end": [
+      12.96003052323459,
+      77.5436735842379
+     ],
+     "from_landmark": "17th cross road",
+     "to_landmark": "Pipeline road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "WA048",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "WA048",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

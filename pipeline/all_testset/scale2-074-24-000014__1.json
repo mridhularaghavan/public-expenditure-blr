@@ -1,0 +1,87 @@
+{
+ "file": "074-24-000014__1",
+ "job_from_filename": "074-24-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0026",
+    "W0052",
+    "W0145",
+    "W0143",
+    "W0139",
+    "W0026",
+    "W0052"
+   ],
+   "street_id": "W0139",
+   "segment_no": "60/S-W0139/S13671",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": "2nd Main Rd Nbl",
+   "significant_landmark": "old Bagalur layout",
+   "total_length_m": 65.19,
+   "job_no": "074-24-000014",
+   "work_name": "Improvements to CC road in 11th main Old bagalur layout and surrounding area in ward no 74(ol ward no 60) sagayapuram(block no 24_2)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2024",
+   "work_order_no": "EE/PN/TEND/WO/000014/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": null,
+   "dlp_from": "2024-06-03",
+   "dlp_to": "2025-06-03",
+   "contractor_name": "Veeresh",
+   "contractor_reg_no": "6341",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 35.75,
+     "start": [
+      13.006786979313924,
+      77.62066394090654
+     ],
+     "end": [
+      13.007070532257808,
+      77.6208195090294
+     ],
+     "from_landmark": "1st cross Road",
+     "to_landmark": "old bagalur",
+     "work_type": "Concrete Road",
+     "other_work": "cc Road"
+    },
+    {
+     "n": 2,
+     "length_m": 29.44,
+     "start": [
+      13.006895435086502,
+      77.62051641941072
+     ],
+     "end": [
+      13.007133906949777,
+      77.62063443660738
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "Old Bagalur Layout",
+     "work_type": "Concrete Road",
+     "other_work": "cc Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0139",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0139",
+     "series": "S13671"
+    },
+    "section3_street_id": "W0139",
+    "note": ""
+   },
+   "job_no_as_read": "074-24-000"
+  }
+ ]
+}

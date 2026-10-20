@@ -1,0 +1,107 @@
+{
+ "file": "233-23-000001__2",
+ "job_from_filename": "233-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0179",
+    "W0139",
+    "W0183",
+    "W0143",
+    "W0137",
+    "W0176",
+    "W0179",
+    "W0181",
+    "W0184",
+    "W0179",
+    "W0190",
+    "W0181",
+    "W0184"
+   ],
+   "street_id": "W0176",
+   "segment_no": "175/S-W0176/S5544",
+   "ward_no": 175,
+   "ward_name": "Bommanahalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Maheshwarama Temple, Ambedkar Road",
+   "total_length_m": 526.72,
+   "job_no": "233-23-000001",
+   "work_name": "Improvements of roads and drains at Bommanahalli in Ward No. 233 Rupena Agrahara",
+   "sanctioned_amount": 3500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "95",
+   "work_order_date": "2023-01-13",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2024-03-30",
+   "contractor_name": "NijagunamurthyNSP",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 146.28,
+     "start": [
+      12.905892172579799,
+      77.62809097766878
+     ],
+     "end": [
+      12.905824196827176,
+      77.62941598892213
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 186.34,
+     "start": [
+      12.903994073464354,
+      77.62880980968477
+     ],
+     "end": [
+      12.90542157083655,
+      77.62878298759462
+     ],
+     "from_landmark": "Backside Road",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 194.1,
+     "start": [
+      12.905735305430465,
+      77.6288151741028
+     ],
+     "end": [
+      12.904130025946106,
+      77.62839674949647
+     ],
+     "from_landmark": "Maheshwaramma Temple",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Culvert and desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0176",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "175",
+     "kind": "S",
+     "street_id": "W0176",
+     "series": "S5544"
+    },
+    "section3_street_id": "W0176",
+    "note": ""
+   }
+  }
+ ]
+}

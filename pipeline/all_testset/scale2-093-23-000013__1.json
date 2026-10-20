@@ -1,0 +1,271 @@
+{
+ "file": "093-23-000013__1",
+ "job_from_filename": "093-23-000013",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Verification Letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 93,
+   "ward_name": "HAL Airport",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "093-23-000013",
+   "work_name": "Development of roads and drains in ramesh nagara in ward no 93 hal airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/KPD/TND/LOA/09/139/268/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": "Road History Data Sheet",
+   "header_street_ids": [
+    "W0331",
+    "W0327",
+    "W0323",
+    "W0311",
+    "W0168",
+    "W0166",
+    "W0164",
+    "W0158",
+    "W0213",
+    "W0162"
+   ],
+   "street_id": "W0323",
+   "segment_no": "87/S-W0323/S11880",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "9th Crs",
+   "significant_landmark": "Ramesh nagar",
+   "total_length_m": 360.73,
+   "job_no": "093-23-000013",
+   "work_name": "Development of roads and drains in ramesh nagara in ward no 93 Hal Airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/LOA/09/139/268/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2024-06-15",
+   "contractor_name": "MURULIDHARARRajanna",
+   "contractor_reg_no": "CBSCICIVIL105382016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 77.09,
+     "start": [
+      12.962867645172205,
+      77.68065422773361
+     ],
+     "end": [
+      12.963505424890466,
+      77.68093317747118
+     ],
+     "from_landmark": "Ramesh nagar 5th cross",
+     "to_landmark": "end",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 84.42,
+     "start": [
+      12.962965664702395,
+      77.68041282892229
+     ],
+     "end": [
+      12.96366617648781,
+      77.68071323633195
+     ],
+     "from_landmark": "7th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 60.16,
+     "start": [
+      12.963037545666667,
+      77.68023312091829
+     ],
+     "end": [
+      12.963550513763611,
+      77.68040947616102
+     ],
+     "from_landmark": "9th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 4,
+     "length_m": 41.98,
+     "start": [
+      12.964224232040273,
+      77.67975166440011
+     ],
+     "end": [
+      12.96387005641316,
+      77.67961755394937
+     ],
+     "from_landmark": "15th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 5,
+     "length_m": 97.08,
+     "start": [
+      12.965769006926353,
+      77.67267465591432
+     ],
+     "end": [
+      12.966642022671808,
+      77.67267733812334
+     ],
+     "from_landmark": "Annasandrapalya main road",
+     "to_landmark": "cross",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0323",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0323",
+     "series": "S11880"
+    },
+    "section3_street_id": "W0323",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": "Road History Data Sheet",
+   "header_street_ids": [
+    "W0633",
+    "W0600",
+    "W0631",
+    "W0635",
+    "W0629",
+    "W0600",
+    "W0631",
+    "W0633",
+    "W0600",
+    "W0627",
+    "W0631",
+    "W0635",
+    "W0629"
+   ],
+   "street_id": "W0598",
+   "segment_no": "81/S-W0598/S11820",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "Rajanna Colony 3rd Main Rd 1st Crs",
+   "significant_landmark": "kallappa layout",
+   "total_length_m": 119.96,
+   "job_no": "093-23-000013",
+   "work_name": "Development of Roads and Drains in Ramesh nagar in Ward No.93 HAL Airport.",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/139/268/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2024-06-14",
+   "contractor_name": "MURULIDHARARRajanna",
+   "contractor_reg_no": "CBSCICIVIL105382016",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 54.88,
+     "start": [
+      12.967220982023465,
+      77.68689706921577
+     ],
+     "end": [
+      12.96746537303845,
+      77.68719345331193
+     ],
+     "from_landmark": "Kallappa layout 3rd main",
+     "to_landmark": "main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 3.23,
+     "start": [
+      12.967227026456538,
+      77.68710108473898
+     ],
+     "end": [
+      12.967232090711153,
+      77.68713042140008
+     ],
+     "from_landmark": "Kallappa layout 7th A cross",
+     "to_landmark": "Kallappa layout main road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 1,
+     "length_m": 61.85,
+     "start": [
+      12.967183081791081,
+      77.6868461072445
+     ],
+     "end": [
+      12.96725234772865,
+      77.68741071224214
+     ],
+     "from_landmark": "Kallappa layout main road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0598",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0598",
+     "series": "S11820"
+    },
+    "section3_street_id": "W0598",
+    "note": ""
+   }
+  }
+ ]
+}

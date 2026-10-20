@@ -1,0 +1,103 @@
+{
+ "file": "122-23-000004__1",
+ "job_from_filename": "122-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0401",
+    "W0401",
+    "W0350",
+    "W0352",
+    "W0354",
+    "W0358",
+    "W0348",
+    "W0401"
+   ],
+   "street_id": "W0401",
+   "segment_no": "58/S-W0401/S11785",
+   "ward_no": 58,
+   "ward_name": "New Tippasandra",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Thippasandra main Road",
+   "total_length_m": 178.64,
+   "job_no": "122-23-000004",
+   "work_name": "Improvements To Roads and drains at Thippasandra Surrounding in Ward No.122 New Thippasandra",
+   "sanctioned_amount": 1700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/163/2022-23",
+   "work_order_date": "2022-03-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2024-05-17",
+   "contractor_name": "MSSRINIVASAENTERPRISES",
+   "contractor_reg_no": "27400",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 19.48,
+     "start": [
+      12.972104836074209,
+      77.653529047966
+     ],
+     "end": [
+      12.971929714252154,
+      77.65353441238405
+     ],
+     "from_landmark": "Thippasandra Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 44.91,
+     "start": [
+      12.97140696181118,
+      77.6535464823246
+     ],
+     "end": [
+      12.971003134798387,
+      77.65355452895164
+     ],
+     "from_landmark": "Thippasandra Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 114.25,
+     "start": [
+      12.972100915437736,
+      77.65355452895164
+     ],
+     "end": [
+      12.971073706556636,
+      77.6535800099373
+     ],
+     "from_landmark": "Thippasandra Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0401",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "58",
+     "kind": "S",
+     "street_id": "W0401",
+     "series": "S11785"
+    },
+    "section3_street_id": "W0401",
+    "note": ""
+   }
+  }
+ ]
+}

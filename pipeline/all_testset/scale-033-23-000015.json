@@ -1,0 +1,127 @@
+{
+ "file": "S056",
+ "job_from_filename": "033-23-000015",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0385",
+    "W0165",
+    "W0369",
+    "W0167",
+    "W0169",
+    "W0165",
+    "W0171",
+    "W0167",
+    "W0169",
+    "W0143",
+    "W0157",
+    "W0145",
+    "W0162",
+    "W0168",
+    "W0166",
+    "W0135"
+   ],
+   "street_id": "W0135",
+   "segment_no": "159/S-W0135/S12879",
+   "ward_no": 159,
+   "ward_name": "Kengeri",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Kengeri Upanagara and Surrounding area",
+   "total_length_m": 769.22,
+   "job_no": "033-23-000015",
+   "work_name": "Comprehensive Development of ROads, Drains In Kengeri Upanagara and Surrounding areas of Ward No.33, Kengeri At RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(P)/RRN/WO/95/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2024-03-04",
+   "dlp_to": "2025-03-03",
+   "contractor_name": "YHAVINASHMASTI",
+   "contractor_reg_no": "11510",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 307.38,
+     "start": [
+      12.917308093800692,
+      77.48013049952847
+     ],
+     "end": [
+      12.916360593770738,
+      77.48279481425882
+     ],
+     "from_landmark": "W0229",
+     "to_landmark": "I0161",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at W0294"
+    },
+    {
+     "n": 2,
+     "length_m": 231.93,
+     "start": [
+      12.919703537037059,
+      77.48104215288488
+     ],
+     "end": [
+      12.919000185149706,
+      77.4830567801391
+     ],
+     "from_landmark": "W0161",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at W0170"
+    },
+    {
+     "n": 3,
+     "length_m": 147.87,
+     "start": [
+      12.920214617491999,
+      77.47961789676779
+     ],
+     "end": [
+      12.919758311898876,
+      77.48089939048214
+     ],
+     "from_landmark": "I0161",
+     "to_landmark": "Road dead edn",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at W0168"
+    },
+    {
+     "n": 4,
+     "length_m": 82.04,
+     "start": [
+      12.920215944605284,
+      77.47962027802159
+     ],
+     "end": [
+      12.920904761053121,
+      77.47989147792299
+     ],
+     "from_landmark": "W0168",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work at W0135"
+    }
+   ],
+   "road": {
+    "road_key": "W0135",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "159",
+     "kind": "S",
+     "street_id": "W0135",
+     "series": "S12879"
+    },
+    "section3_street_id": "W0135",
+    "note": ""
+   }
+  }
+ ]
+}

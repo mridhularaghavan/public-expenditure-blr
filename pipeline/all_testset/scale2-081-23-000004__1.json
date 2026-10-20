@@ -1,0 +1,213 @@
+{
+ "file": "081-23-000004__1",
+ "job_from_filename": "081-23-000004",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W2350",
+    "W2348",
+    "W2346",
+    "W2344",
+    "W2342",
+    "W0021",
+    "W0130",
+    "W0132",
+    "W0126",
+    "W0128",
+    "W0178",
+    "W0168"
+   ],
+   "street_id": null,
+   "segment_no": "25/S-W0021/S11830",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": "Naganahalli Main Rd",
+   "significant_landmark": "NAGENAHALLI",
+   "total_length_m": 206.01,
+   "job_no": "081-23-000004",
+   "work_name": "IMPROVMENTS TO FOOTPATH AND MAINTAINANCE WORKS IN HORAMAVU WARD NO-081.",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND/NPW /09/10/223/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 3,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 206.01,
+     "start": [
+      13.069483590867565,
+      77.64200171726743
+     ],
+     "end": [
+      13.067779830954857,
+      77.64127439603362
+     ],
+     "from_landmark": "NAGENAHALLI MAIN ROAD",
+     "to_landmark": "NAGENAHALLI LAKE",
+     "work_type": "Others",
+     "other_work": "DESILTING 2SIDE"
+    }
+   ],
+   "road": {
+    "road_key": "W0021",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W0021",
+     "series": "S11830"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0295",
+    "W0200",
+    "W0295"
+   ],
+   "street_id": "W0319",
+   "segment_no": "25/S-W0295/S11757",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "B D S Nagara",
+   "total_length_m": 72.52,
+   "job_no": "081-23-000004",
+   "work_name": "Improvements to Footpath & Maintenance works in Horamavu Ward No.81",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / TND /LOA/09/(10)223/2022-2023",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-07-18",
+   "dlp_to": "2024-07-18",
+   "contractor_name": "Srinivaskempanna",
+   "contractor_reg_no": "1281",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 52.85,
+     "start": [
+      13.066103888891753,
+      77.64199286699296
+     ],
+     "end": [
+      13.066563735334203,
+      77.64211624860765
+     ],
+     "from_landmark": "Kothanuru Main Road",
+     "to_landmark": "1st Main B D S Nagara",
+     "work_type": "Others",
+     "other_work": "Both Side Rcc Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 19.67,
+     "start": [
+      13.06657549276042,
+      77.64210015535355
+     ],
+     "end": [
+      13.066636892643798,
+      77.6419298350811
+     ],
+     "from_landmark": "1st main B D S Nagara",
+     "to_landmark": "8th cross",
+     "work_type": "Others",
+     "other_work": "Rcc Drain And Culvert"
+    },
+    {
+     "n": 2,
+     "length_m": 48.42,
+     "start": [
+      13.065783824811177,
+      77.64312073588373
+     ],
+     "end": [
+      13.066187497399543,
+      77.64328837394716
+     ],
+     "from_landmark": "Kothanuru Main Road",
+     "to_landmark": "B D S Nagara main Road",
+     "work_type": "Others",
+     "other_work": "Others"
+    },
+    {
+     "n": 3,
+     "length_m": 62.47,
+     "start": [
+      13.065803420583151,
+      77.64487892389297
+     ],
+     "end": [
+      13.066325973928285,
+      77.64509081840517
+     ],
+     "from_landmark": "B D S Nagara 1st Main",
+     "to_landmark": "S W D",
+     "work_type": "Others",
+     "other_work": "Others"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W0295",
+     "series": "S11757"
+    },
+    "section3_street_id": "W0319",
+    "note": "conflict W0295 vs W0319"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Handwritten table of Road IDs and names",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "081-23-000004",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

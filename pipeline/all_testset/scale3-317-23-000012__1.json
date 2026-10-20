@@ -1,0 +1,163 @@
+{
+ "file": "317-23-000012__1",
+ "job_from_filename": "317-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0073",
+    "W0033",
+    "W0019",
+    "W0017",
+    "W0011",
+    "W0013",
+    "W0479",
+    "W0755",
+    "10173",
+    "W0143",
+    "W0163",
+    "W0171",
+    "W0147",
+    "W0157",
+    "W0261",
+    "10259",
+    "W0279",
+    "W0297",
+    "I0396",
+    "W0256",
+    "W0233",
+    "W0231",
+    "W0229",
+    "W0225",
+    "W0219",
+    "W0215",
+    "W0211",
+    "W0209",
+    "W0207",
+    "W0203",
+    "W0201",
+    "W0199",
+    "W0193",
+    "W0280",
+    "W0376",
+    "W0390",
+    "W0384",
+    "W0400",
+    "W0460",
+    "W0374",
+    "W0488",
+    "W0494",
+    "W0416",
+    "W0486",
+    "W0492",
+    "W0278",
+    "W0428",
+    "W0410",
+    "W0426",
+    "W0442",
+    "W0466",
+    "W0490",
+    "W0472",
+    "W0430",
+    "W0282",
+    "W0408",
+    "W0361",
+    "10359"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-7/13719",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Veer savakar Flyover service road,Ananthapura Main road,Down Bazar road,BB Road police station",
+   "total_length_m": 3650.71,
+   "job_no": "317-23-000012",
+   "work_name": "Development, Improvements to Drains, Footpath and Asphalting of 11 selected Arterial, Sub Arterial and other connecting roads of Yelahanka Assembly constituency, Amrutha Nagarottana-RI-YNK-2022-23-Package No.04",
+   "sanctioned_amount": 247000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RI/YKN/W.O/10/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": 0,
+   "dlp_from": "2024-01-20",
+   "dlp_to": "2027-01-19",
+   "contractor_name": "NANDICONSTRUCTION",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 583.37,
+     "start": [
+      13.099942987845132,
+      77.57878303541474
+     ],
+     "end": [
+      13.098668129575124,
+      77.57356882125352
+     ],
+     "from_landmark": "Veer savakar Flyover service road",
+     "to_landmark": "Ch 583 Mtrs Mother Dairy",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 1,
+     "length_m": 769.9,
+     "start": [
+      13.11478101659346,
+      77.57891535791715
+     ],
+     "end": [
+      13.11464866249447,
+      77.57182002068932
+     ],
+     "from_landmark": "Doddabalapura Main road",
+     "to_landmark": "Ch 770 Mtrs Ananthapura Main road",
+     "work_type": "Asphalting",
+     "other_work": "nol"
+    },
+    {
+     "n": 3,
+     "length_m": 595.93,
+     "start": [
+      13.10374662394954,
+      77.59996712213253
+     ],
+     "end": [
+      13.102367290118158,
+      77.59467959414908
+     ],
+     "from_landmark": "Down Bazar road",
+     "to_landmark": "Ch 596 Guru Clinic Ballary road",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 1118.14,
+     "start": [
+      13.095202293578781,
+      77.59442567879888
+     ],
+     "end": [
+      13.103610782244294,
+      77.60006189411799
+     ],
+     "from_landmark": "BB Road police station",
+     "to_landmark": "ch 1145 Mtrs kogilu Cross",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

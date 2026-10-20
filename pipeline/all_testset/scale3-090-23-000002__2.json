@@ -1,0 +1,258 @@
+{
+ "file": "090-23-000002__2",
+ "job_from_filename": "090-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0079",
+    "W0072",
+    "W0068",
+    "W0068",
+    "W0099",
+    "W0093",
+    "W0081",
+    "W0079",
+    "W0072",
+    "W0068",
+    "W0155",
+    "W0174",
+    "W0151",
+    "W0284",
+    "W0299",
+    "W0208",
+    "W0178",
+    "W0218",
+    "W0319",
+    "W0170",
+    "W0248",
+    "W0193",
+    "W0210",
+    "W0212",
+    "W0236",
+    "W0240",
+    "W0177",
+    "W0170",
+    "W0256",
+    "W0289",
+    "W0193",
+    "W0189",
+    "W0293",
+    "W0291",
+    "W0281",
+    "W0287"
+   ],
+   "street_id": "W0079",
+   "segment_no": "81/S-W0079/S8685",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Anugraha layout",
+   "total_length_m": 1176.62,
+   "job_no": "090-23-000002",
+   "work_name": "Asphalting of roads in ward no 90 mahadevapura ward area",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/09/100/275/22-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-16",
+   "dlp_to": "2024-06-16",
+   "contractor_name": "BBHARATH",
+   "contractor_reg_no": "CBSC1CIVIL125132020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 112.88,
+     "start": [
+      12.99278663975854,
+      77.68087148666383
+     ],
+     "end": [
+      12.99378501007457,
+      77.680993527174
+     ],
+     "from_landmark": "1st cross anugraha layout w0079",
+     "to_landmark": "cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 33.57,
+     "start": [
+      12.993591608808515,
+      77.68095195293428
+     ],
+     "end": [
+      12.99364779973422,
+      77.68064752221109
+     ],
+     "from_landmark": "cross road 2 w0068",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 12,
+     "length_m": 66.2,
+     "start": [
+      12.993332869041327,
+      77.68209725618364
+     ],
+     "end": [
+      12.99275266373475,
+      77.68196046352388
+     ],
+     "from_landmark": "4th cross Anugraha layout w0099",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 13,
+     "length_m": 69.99,
+     "start": [
+      12.99275266373475,
+      77.68155008554459
+     ],
+     "end": [
+      12.993369458519723,
+      77.68167883157732
+     ],
+     "from_landmark": "3rd cross Anugraha layout w0093",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalting"
+    },
+    {
+     "n": 17,
+     "length_m": 57.32,
+     "start": [
+      12.992710847083702,
+      77.68082588911058
+     ],
+     "end": [
+      12.9921985925369,
+      77.68076688051225
+     ],
+     "from_landmark": "1st A cross Anugraha layout w0081",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalting"
+    },
+    {
+     "n": 22,
+     "length_m": 82.8,
+     "start": [
+      12.993202192288749,
+      77.68092781305315
+     ],
+     "end": [
+      12.993325028438102,
+      77.68017411231996
+     ],
+     "from_landmark": "cross 1 w0072",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 23,
+     "length_m": 42.02,
+     "start": [
+      12.99190326162917,
+      77.68448710441591
+     ],
+     "end": [
+      12.99152691022896,
+      77.68445223569871
+     ],
+     "from_landmark": "Pragathi club w0155",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 24,
+     "length_m": 36.91,
+     "start": [
+      12.988712097297826,
+      77.68967449665071
+     ],
+     "end": [
+      12.989044022115865,
+      77.68967986106874
+     ],
+     "from_landmark": "just bake road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 29,
+     "length_m": 177.9,
+     "start": [
+      12.985434642607645,
+      77.68729001283647
+     ],
+     "end": [
+      12.987025023748513,
+      77.68746905028821
+     ],
+     "from_landmark": "3rd cross venkateshwara layout w0299",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 30,
+     "length_m": 276.02,
+     "start": [
+      12.990920565106737,
+      77.6873141527176
+     ],
+     "end": [
+      12.988505624155751,
+      77.68700301647186
+     ],
+     "from_landmark": "Mahadevapura choice bakery w0195, w0193",
+     "to_landmark": "anjaneaya temple",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 31,
+     "length_m": 221.01,
+     "start": [
+      12.98872647200385,
+      77.68698826432228
+     ],
+     "end": [
+      12.988487329058945,
+      77.6852783560753
+     ],
+     "from_landmark": "Mahadevapura village w0170",
+     "to_landmark": "indira canteen",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0079",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0079",
+     "series": "S8685"
+    },
+    "section3_street_id": "W0079",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "file": "034-23-000013__1",
+ "job_from_filename": "034-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0031",
+    "W0025",
+    "W0010",
+    "W0011",
+    "W0027",
+    "W0023",
+    "W0004",
+    "W0006",
+    "W0011",
+    "W0009",
+    "W0025",
+    "W0029",
+    "W0031",
+    "W0023"
+   ],
+   "street_id": "W0011",
+   "segment_no": "198/S-W0011/S12277",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Kenchenahalli",
+   "total_length_m": 443.74,
+   "job_no": "034-23-000013",
+   "work_name": "Comprehensive Development of Road, Drains in Brundavana and Mylasandra and Surrounding areas of ward No.34, Bandemata at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO. No/101/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2026-10-29",
+   "contractor_name": null,
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 35.89,
+     "start": [
+      12.930717015563237,
+      77.51054912486921
+     ],
+     "end": [
+      12.93039441823003,
+      77.51056104577637
+     ],
+     "from_landmark": "W006",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0031 8th cross road 35 mtrs"
+    },
+    {
+     "n": 5,
+     "length_m": 37.19,
+     "start": [
+      12.930696671619007,
+      77.50996500221876
+     ],
+     "end": [
+      12.930362449087136,
+      77.50995308131158
+     ],
+     "from_landmark": "W0006",
+     "to_landmark": "road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0025 Coss road 37 Mtrs"
+    },
+    {
+     "n": 2,
+     "length_m": 150.52,
+     "start": [
+      12.929982587241208,
+      77.50972747701861
+     ],
+     "end": [
+      12.930316810201994,
+      77.50861883600803
+     ],
+     "from_landmark": "W0014",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "New asphalt road W0027 Sri Venkateshwara Nilaya Cross road Bt 6th cross and 7th cross road 157Mtrs"
+    },
+    {
+     "n": 6,
+     "length_m": 30.7,
+     "start": [
+      12.9307867662508,
+      77.50993818025947
+     ],
+     "end": [
+      12.931062862680712,
+      77.50993519995083
+     ],
+     "from_landmark": "W0006",
+     "to_landmark": "Radha nilaya house road",
+     "work_type": "Asphalting",
+     "other_work": "Cross road 4 Radha nilaya Road 31 Mtrs"
+    },
+    {
+     "n": 7,
+     "length_m": 189.44,
+     "start": [
+      12.930761145253303,
+      77.51086264025483
+     ],
+     "end": [
+      12.931199993156511,
+      77.50950366109406
+     ],
+     "from_landmark": "I0033",
+     "to_landmark": "W0011",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0006 and W0011 total length of Asphalting 190 Mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W0011",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0011",
+     "series": "S12277"
+    },
+    "section3_street_id": "W0011",
+    "note": ""
+   }
+  }
+ ]
+}

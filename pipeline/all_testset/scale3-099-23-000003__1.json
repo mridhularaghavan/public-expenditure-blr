@@ -1,0 +1,187 @@
+{
+ "file": "099-23-000003__1",
+ "job_from_filename": "099-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0121",
+    "W0123",
+    "W0123",
+    "W0121",
+    "W0125",
+    "W0126",
+    "W0123",
+    "W0125",
+    "W0126",
+    "W0125",
+    "W0124",
+    "W0124",
+    "W0123"
+   ],
+   "street_id": "W0126",
+   "segment_no": "27/S-W0126/S12688",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "3rd A Crs",
+   "significant_landmark": "NEAR MILK BAR HOTEL BANASAWADI",
+   "total_length_m": 785.8,
+   "job_no": "099-23-000003",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 2ND BLOCK, HRBR LAYOUT IN WARD NO.99, HRBR LAYOUT (STAGE II)",
+   "sanctioned_amount": 8300000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/109/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 5,
+   "dlp_from": "2023-12-04",
+   "dlp_to": "2024-12-03",
+   "contractor_name": "GMNANDAKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL362021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 44.56,
+     "start": [
+      13.018080498604535,
+      77.64375373721124
+     ],
+     "end": [
+      13.018480982466395,
+      77.64376915991308
+     ],
+     "from_landmark": "W0126",
+     "to_landmark": "W0124",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 7,
+     "length_m": 35.11,
+     "start": [
+      13.018150403664567,
+      77.64420032501222
+     ],
+     "end": [
+      13.018465956166798,
+      77.64421172440052
+     ],
+     "from_landmark": "W0126",
+     "to_landmark": "W0124",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 1,
+     "length_m": 170.27,
+     "start": [
+      13.017932848599846,
+      77.64322936534883
+     ],
+     "end": [
+      13.018168043256052,
+      77.64478236436845
+     ],
+     "from_landmark": "W0113",
+     "to_landmark": "W0133",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 3,
+     "length_m": 147.71,
+     "start": [
+      13.017914555672787,
+      77.64332324266435
+     ],
+     "end": [
+      13.01812361761587,
+      77.64466971158983
+     ],
+     "from_landmark": "W0133",
+     "to_landmark": "W0133 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 26.77,
+     "start": [
+      13.018199402526669,
+      77.64453560113907
+     ],
+     "end": [
+      13.018439823469642,
+      77.64454901218416
+     ],
+     "from_landmark": "W0126",
+     "to_landmark": "W0124 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 9,
+     "length_m": 160.69,
+     "start": [
+      13.019532167860069,
+      77.643800675869
+     ],
+     "end": [
+      13.018089645062117,
+      77.64371216297151
+     ],
+     "from_landmark": "W0126",
+     "to_landmark": "W0118",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 10,
+     "length_m": 157.43,
+     "start": [
+      13.019521714826528,
+      77.6438730955124
+     ],
+     "end": [
+      13.018107937976248,
+      77.64379531145097
+     ],
+     "from_landmark": "W0126",
+     "to_landmark": "W0118 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 11,
+     "length_m": 43.26,
+     "start": [
+      13.018060899051456,
+      77.64381676912308
+     ],
+     "end": [
+      13.01816020343776,
+      77.64416545629503
+     ],
+     "from_landmark": "W0121",
+     "to_landmark": "W0123",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0126",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0126",
+     "series": "S12688"
+    },
+    "section3_street_id": "W0126",
+    "note": ""
+   }
+  }
+ ]
+}

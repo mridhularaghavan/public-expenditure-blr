@@ -1,0 +1,165 @@
+{
+ "file": "077-23-000004__1",
+ "job_from_filename": "077-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0101",
+    "W0118",
+    "W0150",
+    "W0144",
+    "W0122",
+    "W0124",
+    "W0116",
+    "W0063",
+    "W0234",
+    "W0232",
+    "W0253",
+    "W0102",
+    "W0114",
+    "W0104",
+    "W0106",
+    "W0063",
+    "W0253",
+    "W0102",
+    "W0104",
+    "W0063",
+    "W0106",
+    "W0106",
+    "W0106"
+   ],
+   "street_id": null,
+   "segment_no": "48/S-W0106/S5452",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "2nd Crs, Mailk Sab Rd",
+   "significant_landmark": "Amar School Road",
+   "total_length_m": 622.1,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.71,
+     "start": [
+      13.013014696088934,
+      77.60997344633184
+     ],
+     "end": [
+      13.013513861963553,
+      77.60982751275021
+     ],
+     "from_landmark": "Amar School Road",
+     "to_landmark": "Labain Masjid",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 157.55,
+     "start": [
+      13.012675874105593,
+      77.61005589378274
+     ],
+     "end": [
+      13.011413789670108,
+      77.60972250429732
+     ],
+     "from_landmark": "Amar School Road",
+     "to_landmark": "DJ Halli Market",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 137.45,
+     "start": [
+      13.012687933676425,
+      77.61005872861728
+     ],
+     "end": [
+      13.013815318421589,
+      77.61057470715387
+     ],
+     "from_landmark": "DJ Halli Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 59.7,
+     "start": [
+      13.013729844783876,
+      77.61047738565246
+     ],
+     "end": [
+      13.01323561225732,
+      null
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "DJ Halli Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 104.63,
+     "start": [
+      13.013036870746802,
+      77.61027094928183
+     ],
+     "end": [
+      13.012730171995642,
+      77.61118398475021
+     ],
+     "from_landmark": "Amar School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 105.06,
+     "start": [
+      13.013018737600495,
+      77.61025999648223
+     ],
+     "end": [
+      13.012709630102135,
+      77.61117637321841
+     ],
+     "from_landmark": "Amar School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0106",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0106",
+     "series": "S5452"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

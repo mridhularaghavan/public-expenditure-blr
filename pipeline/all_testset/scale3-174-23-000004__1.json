@@ -1,0 +1,88 @@
+{
+ "file": "174-23-000004__1",
+ "job_from_filename": "174-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0010",
+    "W0002",
+    "W0020",
+    "10003",
+    "W0018",
+    "W0005",
+    "W0010",
+    "W0002",
+    "W0005"
+   ],
+   "street_id": "W0005",
+   "segment_no": "143/S-W0005/S13028",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "VVPURAM SURROUNDING AREA",
+   "total_length_m": 648.4,
+   "job_no": "174-23-000004",
+   "work_name": "Improvements to cement Concrete roads and Asphalt roads at Shankarapuram Area and muniswamappa garden and surrounding areas in ward 174",
+   "sanctioned_amount": 5200000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CKP/ONLINE WO/111/2022-23",
+   "work_order_date": "2023-02-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-11",
+   "dlp_to": "2025-03-10",
+   "contractor_name": "HEMANTHKUMARR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 181.16,
+     "start": [
+      12.956978560984115,
+      77.56559014320375
+     ],
+     "end": [
+      12.955418047955456,
+      77.56513953208925
+     ],
+     "from_landmark": "5th cross Chamrajpet",
+     "to_landmark": "Behind Chamarajpet post office",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 2,
+     "length_m": 105.54,
+     "start": [
+      12.95698444229613,
+      77.56557404994965
+     ],
+     "end": [
+      12.956089174313124,
+      77.56525352597238
+     ],
+     "from_landmark": "5th cross Chamrajpet",
+     "to_landmark": "Behind Chamarajpet post office",
+     "work_type": "Others",
+     "other_work": "New RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0005",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0005",
+     "series": "S13028"
+    },
+    "section3_street_id": "W0005",
+    "note": ""
+   }
+  }
+ ]
+}

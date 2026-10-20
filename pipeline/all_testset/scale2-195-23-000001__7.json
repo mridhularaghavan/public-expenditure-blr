@@ -1,0 +1,111 @@
+{
+ "file": "195-23-000001__7",
+ "job_from_filename": "195-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0020",
+    "W0023",
+    "W0027",
+    "W0013",
+    "W0018",
+    "W0020",
+    "W0022",
+    "W0016",
+    "W0017",
+    "W0005",
+    "I0087",
+    "I0108",
+    "W0106",
+    "W0024",
+    "W0026",
+    "W0039"
+   ],
+   "street_id": "W0066",
+   "segment_no": "171/S-W0066/S12307",
+   "ward_no": 171,
+   "ward_name": "Gurappanapalya",
+   "zone": "South",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Bismilla Nagara and tank bund road",
+   "total_length_m": 608.81,
+   "job_no": "195-23-000001",
+   "work_name": "Comprehensive development of roads and Improvements to road side drains footpaths asphalting and concreting roads in ward No. 170 and 171 Jayanagara constituency of sooth (Package 02)",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/JN/TEND/WO/PR/56/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": 180,
+   "dlp_from": "2022-04-18",
+   "dlp_to": "2025-04-17",
+   "contractor_name": "MRAMESH",
+   "contractor_reg_no": "CBSC1CIVIL152672020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 147.27,
+     "start": [
+      12.92694265664291,
+      77.60234959080776
+     ],
+     "end": [
+      12.926560474700683,
+      77.60365063674233
+     ],
+     "from_landmark": "Masjid",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Sanitary line work"
+    },
+    {
+     "n": 2,
+     "length_m": 343.09,
+     "start": [
+      12.926417132886108,
+      77.60207131293916
+     ],
+     "end": [
+      12.926629294911706,
+      77.6045601410958
+     ],
+     "from_landmark": "Masjid",
+     "to_landmark": "Dead End road",
+     "work_type": "Others",
+     "other_work": "sanitary road work"
+    },
+    {
+     "n": 3,
+     "length_m": 118.45,
+     "start": [
+      12.927017476838996,
+      77.60423843855739
+     ],
+     "end": [
+      12.928023062690633,
+      77.60459909508424
+     ],
+     "from_landmark": "Tank bund road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Sanitary line work"
+    }
+   ],
+   "road": {
+    "road_key": "W0066",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "171",
+     "kind": "S",
+     "street_id": "W0066",
+     "series": "S12307"
+    },
+    "section3_street_id": "W0066",
+    "note": ""
+   }
+  }
+ ]
+}

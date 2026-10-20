@@ -1,0 +1,214 @@
+{
+ "file": "167-23-000001__1",
+ "job_from_filename": "167-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0026",
+    "W0023",
+    "W0029",
+    "W0027",
+    "W0021",
+    "W0014",
+    "W0183",
+    "W"
+   ],
+   "street_id": "W0026",
+   "segment_no": "167/C-W0026/S123810",
+   "ward_no": 167,
+   "ward_name": "Yediyur",
+   "zone": "SOUTH",
+   "street_name": "NA, 8th Crs, Vinayaka Lyt 3rd Crs",
+   "significant_landmark": "KANAKAPURA ROAD & THYAGARAJANAGAR",
+   "total_length_m": 1586.92,
+   "job_no": "167-23-000001",
+   "work_name": "Comprehensive development of roads, drains and improvemental works to hospital in Ward No. 167 and 180 under Chief Minister Amrutha Nagarothana Yojana",
+   "sanctioned_amount": 115000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/49/2022-23",
+   "work_order_date": "2022-11-25",
+   "extension_days": null,
+   "dlp_from": "2023-02-02",
+   "dlp_to": "2026-02-01",
+   "contractor_name": "SATISH. S",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 149.62,
+     "start": [
+      12.937601,
+      77.57549
+     ],
+     "end": [
+      12.93758,
+      77.576869
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Swamy Vivekananda Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 207.62,
+     "start": [
+      12.931651,
+      77.568731
+     ],
+     "end": [
+      12.933471,
+      77.569198
+     ],
+     "from_landmark": "Ganesha Mandira Road",
+     "to_landmark": "3rd cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 61.34,
+     "start": [
+      12.934663,
+      77.583467
+     ],
+     "end": [
+      12.935217,
+      77.583483
+     ],
+     "from_landmark": "17th cross",
+     "to_landmark": "18th cross, 3rd block JNR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 159.2,
+     "start": [
+      12.935207,
+      77.582813
+     ],
+     "end": [
+      12.934192,
+      77.583853
+     ],
+     "from_landmark": "8th main",
+     "to_landmark": "9th main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 115.43,
+     "start": [
+      12.935311,
+      77.582823
+     ],
+     "end": [
+      12.935254,
+      77.583886
+     ],
+     "from_landmark": "8th main",
+     "to_landmark": "9th main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 298.64,
+     "start": [
+      12.935865,
+      77.581139
+     ],
+     "end": [
+      12.935834,
+      77.583891
+     ],
+     "from_landmark": "Elephant Rock Road",
+     "to_landmark": "8th main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 149.6,
+     "start": [
+      12.939677,
+      77.575458
+     ],
+     "end": [
+      12.939677,
+      77.576837
+     ],
+     "from_landmark": "S. Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 147.28,
+     "start": [
+      12.939013,
+      77.575469
+     ],
+     "end": [
+      12.939002,
+      77.576826
+     ],
+     "from_landmark": "S. Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 148.57,
+     "start": [
+      12.938312,
+      77.57549
+     ],
+     "end": [
+      12.938254,
+      77.576858
+     ],
+     "from_landmark": "S. Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 149.62,
+     "start": [
+      12.937601,
+      77.57549
+     ],
+     "end": [
+      12.93758,
+      77.576869
+     ],
+     "from_landmark": "S. Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0026",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "167",
+     "kind": "C",
+     "street_id": "W0026",
+     "series": "S123810"
+    },
+    "section3_street_id": "W0026",
+    "note": ""
+   }
+  }
+ ]
+}

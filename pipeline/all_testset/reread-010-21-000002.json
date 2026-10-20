@@ -1,0 +1,63 @@
+{
+ "file": "WB-RH--95742027-Road History.pdf",
+ "job_from_filename": "010-21-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0092",
+   "segment_no": "10/S-W0092/S12009",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Chamundeshwari Layout",
+   "total_length_m": 249.84,
+   "job_no": "010-21-000002",
+   "work_name": "Improvements to Roads and Drains at Chamundeshwari Layout Cross Roads in Ward No 10, Doddabommasandra",
+   "sanctioned_amount": 7500000,
+   "sanctioned_year": "2020-21",
+   "work_order_no": "BBMP/EE/BTP/WO/180/2020-21",
+   "work_order_date": "2021-01-29",
+   "extension_days": 0,
+   "dlp_from": "2022-12-28",
+   "dlp_to": "2024-12-27",
+   "contractor_name": "MSPropellInfraPropSheelaKS",
+   "contractor_reg_no": "CBSC1CIVIL114422018",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 249.84,
+     "start": [
+      13.065625752193846,
+      77.55743086338045
+     ],
+     "end": [
+      13.064983009599905,
+      77.5596410036087
+     ],
+     "from_landmark": "2nd Main Chamundeshwari Layout",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0092",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0092",
+     "series": "S12009"
+    },
+    "section3_street_id": "W0092",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

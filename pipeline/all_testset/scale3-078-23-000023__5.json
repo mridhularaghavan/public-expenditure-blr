@@ -1,0 +1,303 @@
+{
+ "file": "078-23-000023__5",
+ "job_from_filename": "078-23-000023__5",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0118",
+    "W0120",
+    "W0126"
+   ],
+   "street_id": "W0118",
+   "segment_no": "32/S-W0118/S13398",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "2nd Main",
+   "significant_landmark": "Ananda Gokula Layout",
+   "total_length_m": 365.77,
+   "job_no": "078-23-000092",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Compound Wall To Nelson Mandela Park, Modi Road Cement Gully And Cross Roads, Kenchappa Road , Stephens road Reach-1, ITI Layout, A.K. Colony, Bangaragiri Nagar, Periyarnagar Slum, Jhani Bhai Compound, Lababin Masjid, Ayodi Das Nagar & surrounding area in ward no 48, Muneshwaranagar, 47, D.J. Halli & 61, S.K. Garden & 78 Pulikeshinagar Package No 07, (Govt SI No: 50,62,68,69,53,54,63,29,32,33)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000218/2022-23",
+   "work_order_date": "2023-03-31",
+   "extension_days": 0,
+   "dlp_from": "2023-12-30",
+   "dlp_to": "2024-12-29",
+   "contractor_name": "SriKLakshminarayanaReddy",
+   "contractor_reg_no": "124",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 88.37,
+     "start": [
+      13.03248832318501,
+      77.61232152466803
+     ],
+     "end": [
+      13.032749372852363,
+      77.61155108167718
+     ],
+     "from_landmark": "Ananda Gokula Layout",
+     "to_landmark": "Ananda Gokula Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 100.72,
+     "start": [
+      13.032292013621955,
+      77.61234943132187
+     ],
+     "end": [
+      13.032565593931164,
+      77.61146309975408
+     ],
+     "from_landmark": "Ananda Gokula Layout",
+     "to_landmark": "Ananda Gokula Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 176.68,
+     "start": [
+      13.031947137643076,
+      77.61217988648598
+     ],
+     "end": [
+      13.032424213886827,
+      77.61062420511912
+     ],
+     "from_landmark": "Ananda Gokula Layout",
+     "to_landmark": "Ananda Gokula Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0118",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0118",
+     "series": "S13398"
+    },
+    "section3_street_id": "W0118",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0009",
+    "W0013",
+    "W0008",
+    "W0017",
+    "W0011",
+    "W0015",
+    "W0070",
+    "W0054",
+    "W0068",
+    "W0088",
+    "W0066",
+    "W0058",
+    "W0050",
+    "W0046",
+    "W0048",
+    "W0020",
+    "W0052",
+    "W0056",
+    "W0039",
+    "W0070",
+    "W0054",
+    "W0010",
+    "W0068",
+    "W0088",
+    "W0066",
+    "W0058",
+    "W0050",
+    "W0046",
+    "W0048",
+    "W0020",
+    "W0052",
+    "W0056",
+    "W0018",
+    "W0039",
+    "W0048",
+    "W0046",
+    "W0017"
+   ],
+   "street_id": "W0017",
+   "segment_no": "48/S-W0017/S13399",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "NP Factory Road",
+   "total_length_m": 988.4,
+   "job_no": "078-23-000023",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Compound Wall To Nelson Mandela Park, Modi Road Cement Gully And Cross Roads, Kenchappa Road , Stephens road Reach-1, ITI Layout, A.K. Colony, Bangaragiri Nagar, Periyarnagar Slum, Jhani Bhai Compound, Lababin Masjid, Ayodi Das Nagar & surrounding area in ward no 48, Muneshwaranagar, 47, D.J. Halli & 61, S.K. Garden & 78 Pulikeshinagar Package No 07, (Govt SI No: 50,62,68,69,53,54,63,29,32,33)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000218/2022-23",
+   "work_order_date": "2023-03-31",
+   "extension_days": 0,
+   "dlp_from": "2023-12-30",
+   "dlp_to": "2024-12-29",
+   "contractor_name": "SriKLakshminarayanaReddy",
+   "contractor_reg_no": "124",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 53.93,
+     "start": [
+      13.01833673602828,
+      77.60813179035706
+     ],
+     "end": [
+      13.017856376515411,
+      77.60806311582672
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "NP Factory Road",
+     "work_type": "Concrete Road",
+     "other_work": "ROad"
+    },
+    {
+     "n": 7,
+     "length_m": 64.77,
+     "start": [
+      13.018288700210528,
+      77.60833781427552
+     ],
+     "end": [
+      13.01771226851585,
+      77.60825197103073
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "NP Factory Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 8,
+     "length_m": 57.33,
+     "start": [
+      13.01837997154818,
+      77.60832552389344
+     ],
+     "end": [
+      13.018889569223427,
+      77.60840492882936
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "NP Factory Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 292.97,
+     "start": [
+      13.015101479634335,
+      77.60927619325007
+     ],
+     "end": [
+      13.017433371126655,
+      77.61052837669853
+     ],
+     "from_landmark": "Shadabnagar",
+     "to_landmark": "Shadabnagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 356.2,
+     "start": [
+      13.014983460007912,
+      77.60924129443192
+     ],
+     "end": [
+      13.01782806439976,
+      77.61074821863623
+     ],
+     "from_landmark": "Shadabnagar",
+     "to_landmark": "Shadabnagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 61.27,
+     "start": [
+      13.01672217469458,
+      77.60950173988485
+     ],
+     "end": [
+      13.016456931051913,
+      77.6099974846725
+     ],
+     "from_landmark": "Shadabnagar",
+     "to_landmark": "Shadabnagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 64.5,
+     "start": [
+      13.016931258673322,
+      77.60958541212558
+     ],
+     "end": [
+      13.016651395554906,
+      77.61010690982121
+     ],
+     "from_landmark": "Shadabnagar",
+     "to_landmark": "Shadabnagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 15,
+     "length_m": 37.43,
+     "start": [
+      13.018657999539547,
+      77.60842296139823
+     ],
+     "end": [
+      13.018593255556183,
+      77.60876204223963
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "NP Factory Road",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0017",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0017",
+     "series": "S13399"
+    },
+    "section3_street_id": "W0017",
+    "note": ""
+   }
+  }
+ ]
+}

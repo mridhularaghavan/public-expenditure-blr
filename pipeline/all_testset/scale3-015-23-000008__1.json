@@ -1,0 +1,61 @@
+{
+ "file": "015-23-000008__1",
+ "job_from_filename": "015-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0484",
+   "segment_no": "11/S-W0484/S10684",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "Yelahanka",
+   "street_name": "7th Crs",
+   "significant_landmark": "More Shopping Store",
+   "total_length_m": 174.37,
+   "job_no": "015-23-000008",
+   "work_name": "Improvements to Roads and Drains at Singapura Layout and Surrounding areas in Ward No. 15 (Kuvempunagara).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/143/2022-23",
+   "work_order_date": "2023-03-04",
+   "extension_days": 1,
+   "dlp_from": "2023-07-15",
+   "dlp_to": "2026-07-16",
+   "contractor_name": "SMVaradarajappa",
+   "contractor_reg_no": "CBSC1CIVIL179092022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 174.37,
+     "start": [
+      13.076361396271453,
+      77.5388753414154
+     ],
+     "end": [
+      13.076154996225993,
+      77.54047125577928
+     ],
+     "from_landmark": "More",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing Covering Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0484",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "S",
+     "street_id": "W0484",
+     "series": "S10684"
+    },
+    "section3_street_id": "W0484",
+    "note": ""
+   }
+  }
+ ]
+}

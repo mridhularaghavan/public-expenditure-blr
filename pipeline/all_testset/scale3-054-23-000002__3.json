@@ -1,0 +1,128 @@
+{
+ "file": "054-23-000002__3",
+ "job_from_filename": "054-23-000002__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1191",
+    "W1189",
+    "W1026",
+    "W1193",
+    "W0992",
+    "W1149",
+    "W1004",
+    "W1123",
+    "W0992",
+    "W1097",
+    "W1103",
+    "W1149",
+    "W1147",
+    "W0992",
+    "W1161",
+    "W1153",
+    "W1151",
+    "W1163"
+   ],
+   "street_id": "W1026",
+   "segment_no": "54/S-W1026/S13070",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Belathur",
+   "total_length_m": 1022.8,
+   "job_no": "054-23-000002",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Hoodi Ward no.54 in Mahadevapura Assembly Constituency (Package.07) GO SI no.31, 32, 33 (3 works)",
+   "sanctioned_amount": 14000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-pmt/10-07/WO/29/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": 0,
+   "dlp_from": "2022-11-30",
+   "dlp_to": "2025-11-29",
+   "contractor_name": "BBUmeshaSMLPAsphalt",
+   "contractor_reg_no": "CBSC1CIVIL147522020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 401.57,
+     "start": [
+      13.004076342429181,
+      77.75693621692591
+     ],
+     "end": [
+      13.003185317154637,
+      77.76051099398695
+     ],
+     "from_landmark": "Belathur gate Opp road",
+     "to_landmark": "CH 00 to CH 402",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 128.52,
+     "start": [
+      13.0067054191028,
+      77.75564592358963
+     ],
+     "end": [
+      13.005618421608393,
+      77.75524364068939
+     ],
+     "from_landmark": "June berries international school road",
+     "to_landmark": "CH 00 to CH 128",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 338.97,
+     "start": [
+      13.006637624484027,
+      77.75579850137032
+     ],
+     "end": [
+      13.00756267044488,
+      77.75282678690256
+     ],
+     "from_landmark": "HDFC Bank Beside Road",
+     "to_landmark": "CH 00 to CH 338",
+     "work_type": "Others",
+     "other_work": "Asphalt road and Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 153.74,
+     "start": [
+      13.005636750894178,
+      77.7567560363785
+     ],
+     "end": [
+      13.006621824633738,
+      77.7558147296368
+     ],
+     "from_landmark": "HDFC Bank Beside road",
+     "to_landmark": "CH 00 to CH 155",
+     "work_type": "Others",
+     "other_work": "CC Road and Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W1026",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W1026",
+     "series": "S13070"
+    },
+    "section3_street_id": "W1026",
+    "note": ""
+   }
+  }
+ ]
+}

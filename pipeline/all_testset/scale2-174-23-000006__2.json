@@ -1,0 +1,85 @@
+{
+ "file": "174-23-000006__2",
+ "job_from_filename": "174-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0170",
+    "W0104",
+    "W0156",
+    "W0162",
+    "W0154",
+    "W0177"
+   ],
+   "street_id": "W0180",
+   "segment_no": "143/S-W0180/S12356",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": "27th National High School Rd",
+   "significant_landmark": "Sajjana rao park and surrounding area",
+   "total_length_m": 419.18,
+   "job_no": "174-23-000006",
+   "work_name": "Improvements to Drains,footpath and culerts at Sajjan rao park circle and surrounding areas in ward 174",
+   "sanctioned_amount": 5600000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CKP/ONLINE WO/139/22-23",
+   "work_order_date": "2023-03-10",
+   "extension_days": 0,
+   "dlp_from": "2023-09-27",
+   "dlp_to": "2024-09-26",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 353.49,
+     "start": [
+      12.952906045809515,
+      77.57681787014009
+     ],
+     "end": [
+      12.952911273727905,
+      77.57677495479584
+     ],
+     "from_landmark": "Sajjanrao park circle",
+     "to_landmark": "Sajjanrao park circle surrounding",
+     "work_type": "Others",
+     "other_work": "Desilting Kerb and SS Railing and cobble stone"
+    },
+    {
+     "n": 3,
+     "length_m": 65.69,
+     "start": [
+      12.948917112103448,
+      77.57529437541963
+     ],
+     "end": [
+      12.948326347160819,
+      77.57529973983766
+     ],
+     "from_landmark": "National high cross road",
+     "to_landmark": "National high cross road",
+     "work_type": "Others",
+     "other_work": "RCC Culvert Wall"
+    }
+   ],
+   "road": {
+    "road_key": "W0180",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0180",
+     "series": "S12356"
+    },
+    "section3_street_id": "W0180",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "file": "117-23-000012__1",
+ "job_from_filename": "117-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0039",
+    "W0032",
+    "W0024",
+    "W0020",
+    "W0016",
+    "W0038",
+    "W0043"
+   ],
+   "street_id": "W0039",
+   "segment_no": "57/S-W0039/S12972",
+   "ward_no": 57,
+   "ward_name": "CV Raman Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Nagavaraplaya Main road",
+   "total_length_m": 349.08,
+   "job_no": "117-23-000012",
+   "work_name": "Maintennace of Drains Missing Covering salbs and Culvert Slabs and Road in Hosaplaya Bairappa Layout in Ward No 117",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/169/22-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-10-31",
+   "dlp_to": "2024-10-31",
+   "contractor_name": "ManjeshP",
+   "contractor_reg_no": "BBMP00000",
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 46.04,
+     "start": [
+      12.990454770943193,
+      77.66225483816449
+     ],
+     "end": [
+      12.990867133006228,
+      77.66229357516342
+     ],
+     "from_landmark": "Vartur rd",
+     "to_landmark": "Nagavaraplaya Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 8,
+     "length_m": 23.61,
+     "start": [
+      12.992616034045694,
+      77.66392974223189
+     ],
+     "end": [
+      12.992588446692809,
+      77.66414577525588
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "8th Cr",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 3,
+     "length_m": 62.64,
+     "start": [
+      12.993081903544608,
+      77.66379136549413
+     ],
+     "end": [
+      12.993087714666538,
+      77.66321330073816
+     ],
+     "from_landmark": "3rd cr",
+     "to_landmark": "Nagavaraplaya Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 46.01,
+     "start": [
+      12.993363941568605,
+      77.66373028375429
+     ],
+     "end": [
+      12.993363941568605,
+      77.66330566702209
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "Nagavaraplaya Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 1,
+     "length_m": 52.23,
+     "start": [
+      12.993638434831876,
+      77.66369118020906
+     ],
+     "end": [
+      12.993644968659659,
+      77.66320920298378
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Nagavaraplaya Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 9,
+     "length_m": 31.22,
+     "start": [
+      12.992285249320572,
+      77.66389979714822
+     ],
+     "end": [
+      12.992251835359317,
+      77.66418584972071
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "8th Cr",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 12,
+     "length_m": 34.58,
+     "start": [
+      12.989624236645108,
+      77.66200453768194
+     ],
+     "end": [
+      12.989638756620932,
+      77.66232337275416
+     ],
+     "from_landmark": "10th A Cr",
+     "to_landmark": "Varthur Rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0039",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "57",
+     "kind": "S",
+     "street_id": "W0039",
+     "series": "S12972"
+    },
+    "section3_street_id": "W0039",
+    "note": ""
+   }
+  }
+ ]
+}

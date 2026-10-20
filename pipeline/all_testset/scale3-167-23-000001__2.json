@@ -1,0 +1,495 @@
+{
+ "file": "167-23-000001__2",
+ "job_from_filename": "167-23-000001__2",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0006",
+    "W0027",
+    "W0031",
+    "W0025",
+    "W0019",
+    "W0014",
+    "W0021",
+    "W0027",
+    "W0029",
+    "W0020",
+    "W0023",
+    "W0021",
+    "W0026",
+    "W0026",
+    "W0026",
+    "W0020",
+    "W0026",
+    "W0043",
+    "W0059",
+    "W0051",
+    "W0053",
+    "W0045",
+    "W0039",
+    "W00306",
+    "W0298",
+    "W0317",
+    "W0319",
+    "W0308",
+    "W0302",
+    "W0300",
+    "W0325",
+    "W0286",
+    "W0290",
+    "W0292",
+    "W0327",
+    "W0280",
+    "W0294",
+    "W0286",
+    "W0290",
+    "W0094",
+    "W0302",
+    "W0292",
+    "W0110",
+    "W0102",
+    "W0151"
+   ],
+   "street_id": "W0327",
+   "segment_no": "167/S-W0327/S11901",
+   "ward_no": 167,
+   "ward_name": "Yediyur",
+   "zone": "South",
+   "street_name": "3rd Main Rd, 6th Block, Jayanagara",
+   "significant_landmark": "Yediyur Lake and Armugam circle",
+   "total_length_m": 1615.44,
+   "job_no": "167-23-000001",
+   "work_name": "Comprehensive development of roads, drains and improvemental works to hospital in Ward No. 167 and 180 under Chief Minister Amrutha Nagarothana Yojane. (Comprising of 8 Works in G.O. Sl. No. 83, 84, 85, 86, 87, 88, 89 and 90) PACKAGE No. CMANY-PN-04.",
+   "sanctioned_amount": 115000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/49/2022-23",
+   "work_order_date": "2022-11-25",
+   "extension_days": 0,
+   "dlp_from": "2023-07-14",
+   "dlp_to": "2026-07-13",
+   "contractor_name": "SATISHS",
+   "contractor_reg_no": "BBMPC1CIVIL2562021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 145.34,
+     "start": [
+      12.939689517510649,
+      77.57546067237855
+     ],
+     "end": [
+      12.939689517510649,
+      77.576801776886
+     ],
+     "from_landmark": "Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 145.92,
+     "start": [
+      12.939002008831988,
+      77.57546067237855
+     ],
+     "end": [
+      12.939007237042022,
+      77.57680714130403
+     ],
+     "from_landmark": "Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 150.04,
+     "start": [
+      12.938304041808781,
+      77.57546603679658
+     ],
+     "end": [
+      12.93826744423306,
+      77.57685005664827
+     ],
+     "from_landmark": "Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 12,
+     "length_m": 99.99,
+     "start": [
+      12.937590388113696,
+      77.57594347000123
+     ],
+     "end": [
+      12.937590388113696,
+      77.57686614990236
+     ],
+     "from_landmark": "Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 13,
+     "length_m": 39.27,
+     "start": [
+      12.937603458712557,
+      77.57547676563264
+     ],
+     "end": [
+      12.937590388113696,
+      77.57583886384965
+     ],
+     "from_landmark": "Kariyappa Road",
+     "to_landmark": "Old Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 19,
+     "length_m": 167.23,
+     "start": [
+      12.93761652931072,
+      77.57697075605394
+     ],
+     "end": [
+      12.937906696413666,
+      77.5783494114876
+     ],
+     "from_landmark": "Old Kanakapura Road",
+     "to_landmark": "Conservancy Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 20,
+     "length_m": 207.15,
+     "start": [
+      12.93826744423306,
+      77.57696002721788
+     ],
+     "end": [
+      12.938173336156575,
+      77.5787463784218
+     ],
+     "from_landmark": "Old Kanakapura Road",
+     "to_landmark": "Patalamma Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 21,
+     "length_m": 71.37,
+     "start": [
+      12.930903379939819,
+      77.57766276597978
+     ],
+     "end": [
+      12.93154516273696,
+      77.57766947150232
+     ],
+     "from_landmark": "27th Cross",
+     "to_landmark": "25th Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 22,
+     "length_m": 71.22,
+     "start": [
+      12.930874623849165,
+      77.57823139429092
+     ],
+     "end": [
+      12.93151509962853,
+      77.57823470765
+     ],
+     "from_landmark": "27th Cross",
+     "to_landmark": "25th Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 23,
+     "length_m": 147.09,
+     "start": [
+      12.931669336407351,
+      77.57857203483583
+     ],
+     "end": [
+      12.932992108934464,
+      77.57858008146287
+     ],
+     "from_landmark": "25th Cross",
+     "to_landmark": "22nd Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 24,
+     "length_m": 370.82,
+     "start": [
+      12.930885080609794,
+      77.57967710494997
+     ],
+     "end": [
+      12.93419985163906,
+      77.57964491844179
+     ],
+     "from_landmark": "27th Cross",
+     "to_landmark": "19th Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0327",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "167",
+     "kind": "S",
+     "street_id": "W0327",
+     "series": "S11901"
+    },
+    "section3_street_id": "W0327",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0228",
+    "W0226",
+    "W0224",
+    "W0297",
+    "W0357",
+    "W0371",
+    "W0353",
+    "W0365",
+    "W0363",
+    "W0349",
+    "W0246",
+    "W0244",
+    "W0377",
+    "W0232",
+    "W0385",
+    "W0355",
+    "W0076",
+    "W0145",
+    "W0147",
+    "W0127",
+    "W0127",
+    "W0121",
+    "W0115",
+    "W0070",
+    "W0127",
+    "W0117",
+    "W0121",
+    "W0119",
+    "W0141"
+   ],
+   "street_id": "W0363",
+   "segment_no": "180/S-W0363/S11898",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Outer Ring Road & Subramanyapura main road",
+   "total_length_m": 1311.12,
+   "job_no": "167-23-000001",
+   "work_name": "Comprehensive development of roads, drains and improvemental works to hospital in Ward No. 167 and 180 under Chief Minister Amrutha Nagarothana Yojane. (Comprising of 8 Works in G.O. Sl. No. 83, 84, 85, 86, 87, 88, 89 and 90) PACKAGE No. CMANY-PN-04.",
+   "sanctioned_amount": 115000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/49/2022-23",
+   "work_order_date": "2022-11-25",
+   "extension_days": 0,
+   "dlp_from": "2023-07-14",
+   "dlp_to": "2026-07-13",
+   "contractor_name": "SATISHS",
+   "contractor_reg_no": "BBMPC1CIVIL2562021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 326.1,
+     "start": [
+      12.908836027828405,
+      77.57028400897981
+     ],
+     "end": [
+      12.91074977659079,
+      77.57256388664247
+     ],
+     "from_landmark": "Outer Ring Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 15,
+     "length_m": 74.01,
+     "start": [
+      12.907351032355193,
+      77.57153660058977
+     ],
+     "end": [
+      12.907790257287028,
+      77.57181018590929
+     ],
+     "from_landmark": "Outer Ring Road",
+     "to_landmark": "2nd Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 16,
+     "length_m": 143.39,
+     "start": [
+      12.90901119396635,
+      77.57146418094636
+     ],
+     "end": [
+      12.908919689282737,
+      77.57278382778169
+     ],
+     "from_landmark": "Jamia Masjid Road",
+     "to_landmark": "Kanakapura Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 72.52,
+     "start": [
+      12.915413824221092,
+      77.5687685608864
+     ],
+     "end": [
+      12.915988981015934,
+      77.56905823946
+     ],
+     "from_landmark": "Subramanyapura Main Road",
+     "to_landmark": "1st cross",
+     "work_type": "Others",
+     "other_work": "Drain and Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 137.64,
+     "start": [
+      12.915988981015934,
+      77.56835818290712
+     ],
+     "end": [
+      12.914807293803177,
+      77.56797999143602
+     ],
+     "from_landmark": "Lakshmi Narasimha Temple Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "Asphalt and Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 50.32,
+     "start": [
+      12.91428180720766,
+      77.56782174110414
+     ],
+     "end": [
+      12.91471579124163,
+      77.56795316934587
+     ],
+     "from_landmark": "Lakshmi Narasimha Temple Road",
+     "to_landmark": "Subramanyapura Main Road",
+     "work_type": "Others",
+     "other_work": "Drain and Asphalt"
+    },
+    {
+     "n": 10,
+     "length_m": 130.54,
+     "start": [
+      12.914906639403492,
+      77.56769835948944
+     ],
+     "end": [
+      12.916020353166665,
+      77.56807923316957
+     ],
+     "from_landmark": "Lakshmi Narasimha Temple Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "Asphalt and Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 89.73,
+     "start": [
+      12.915165460650385,
+      77.56688028573991
+     ],
+     "end": [
+      12.915934079742678,
+      77.5671324133373
+     ],
+     "from_landmark": "Lakshmi Narasimha Temple Road",
+     "to_landmark": "7th cross",
+     "work_type": "Others",
+     "other_work": "Asphalt and drain"
+    },
+    {
+     "n": 12,
+     "length_m": 151.69,
+     "start": [
+      12.915102716130303,
+      77.56689637899399
+     ],
+     "end": [
+      12.91468703328679,
+      77.5682294368744
+     ],
+     "from_landmark": "Subramanyapura Main Road",
+     "to_landmark": "7th Cross",
+     "work_type": "Others",
+     "other_work": "Asphalt and Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 135.18,
+     "start": [
+      12.914719712780656,
+      77.56829246878625
+     ],
+     "end": [
+      12.915875256936502,
+      77.56867602467538
+     ],
+     "from_landmark": "Lakshmi Narasimha Temple Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Asphalt and Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0363",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0363",
+     "series": "S11898"
+    },
+    "section3_street_id": "W0363",
+    "note": ""
+   }
+  }
+ ]
+}

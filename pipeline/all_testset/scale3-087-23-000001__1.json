@@ -1,0 +1,933 @@
+{
+ "file": "087-23-000001__1",
+ "job_from_filename": "087-23-000001__1",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0021",
+    "W0026",
+    "W0028",
+    "W0018",
+    "W00191",
+    "W00179",
+    "W00181",
+    "W00197",
+    "W00199",
+    "W00183",
+    "W00152",
+    "W00176",
+    "W00213",
+    "W00170",
+    "W00168",
+    "W00307",
+    "W0033",
+    "W0039",
+    "W0021",
+    "W0026",
+    "W0029",
+    "W0033",
+    "W0037",
+    "W0038",
+    "W0040",
+    "W0023",
+    "W0013",
+    "W0005",
+    "W0041",
+    "W0019",
+    "W0014",
+    "W0016",
+    "W0017"
+   ],
+   "street_id": "W0009",
+   "segment_no": "87/S-W0009/S11954",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs Jagadeeshnagar",
+   "significant_landmark": "Ambedkae nagara, Jagadhish nagara Ramesh nagara, Vinayaka nagara, Vibhuthipura",
+   "total_length_m": 1195.99,
+   "job_no": "087-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-87 HAL Airport",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(19)/104/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-04-10",
+   "dlp_to": "2026-04-09",
+   "contractor_name": "KarigowdaCMSCKGconstructionPvt",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 138.61,
+     "start": [
+      12.968727838309025,
+      77.66463071107866
+     ],
+     "end": [
+      12.96993932846145,
+      77.66493178904058
+     ],
+     "from_landmark": "4th cross Jagadeesh nagara",
+     "to_landmark": "8th cross",
+     "work_type": "Others",
+     "other_work": "desliting"
+    },
+    {
+     "n": 8,
+     "length_m": 198.32,
+     "start": [
+      12.967347751724303,
+      77.67002731561661
+     ],
+     "end": [
+      12.96697136314538,
+      77.67181634902956
+     ],
+     "from_landmark": "New oxford English school",
+     "to_landmark": "LBS Nagara main road",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 9,
+     "length_m": 86.76,
+     "start": [
+      12.965136460670381,
+      77.6726719737053
+     ],
+     "end": [
+      12.9652148755828,
+      77.67346858978273
+     ],
+     "from_landmark": "1st cross Annasandra playa",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 11,
+     "length_m": 79.36,
+     "start": [
+      12.965525921158681,
+      77.67274439334871
+     ],
+     "end": [
+      12.965588652992421,
+      77.67347395420076
+     ],
+     "from_landmark": "5th cross Annsandrapalya",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 12,
+     "length_m": 65.03,
+     "start": [
+      12.965776848398773,
+      77.67206847667696
+     ],
+     "end": [
+      12.9658500354628,
+      77.67266392707826
+     ],
+     "from_landmark": "6th cross Annasandra playa",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 13,
+     "length_m": 43.7,
+     "start": [
+      12.963528949520951,
+      77.67872571945192
+     ],
+     "end": [
+      12.963873977179325,
+      77.67891883850099
+     ],
+     "from_landmark": "17th cross Ramesh nagara",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 18,
+     "length_m": 56.89,
+     "start": [
+      12.967839147067652,
+      77.66451805830003
+     ],
+     "end": [
+      12.967771188195009,
+      77.66503784068489
+     ],
+     "from_landmark": "7th cross Jagadeeshnagara",
+     "to_landmark": "Nellurpuram road",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 19,
+     "length_m": 90.54,
+     "start": [
+      12.968037795973547,
+      77.66348004341125
+     ],
+     "end": [
+      12.967792098619336,
+      77.66427665948869
+     ],
+     "from_landmark": "12th cross Jagadeeshnagara",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 20,
+     "length_m": 96.45,
+     "start": [
+      12.967449690199777,
+      77.66329765319826
+     ],
+     "end": [
+      12.967068074154051,
+      77.6640969514847
+     ],
+     "from_landmark": "Nellurpuram",
+     "to_landmark": "3rd cross",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 1,
+     "length_m": 63.79,
+     "start": [
+      12.970583624488881,
+      77.66549438238145
+     ],
+     "end": [
+      12.971124675036243,
+      77.66569018363954
+     ],
+     "from_landmark": "Ambedkar nagara",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "desliting"
+    },
+    {
+     "n": 2,
+     "length_m": 18.93,
+     "start": [
+      12.970473845973356,
+      77.66501560807228
+     ],
+     "end": [
+      12.970305257444444,
+      77.66499146819116
+     ],
+     "from_landmark": "3rd cross Jagadeeshnagara",
+     "to_landmark": "1st main",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    },
+    {
+     "n": 3,
+     "length_m": 31.55,
+     "start": [
+      12.970523507688753,
+      77.66475945711136
+     ],
+     "end": [
+      12.97024514057704,
+      77.66470313072206
+     ],
+     "from_landmark": "1st cross Jagadeeshnagara",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desliting"
+    }
+   ],
+   "road": {
+    "road_key": "W0009",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0009",
+     "series": "S11954"
+    },
+    "section3_street_id": "W0009",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0245",
+    "W0243",
+    "W0253",
+    "W0275",
+    "W0257",
+    "W0304",
+    "W0267",
+    "W0261",
+    "W0290",
+    "W0306",
+    "W0247",
+    "W0249",
+    "W0009",
+    "W0028",
+    "W0018",
+    "W0015",
+    "W0009",
+    "W0021",
+    "W0007",
+    "W0018",
+    "W0325",
+    "W0319",
+    "W0329",
+    "W0354",
+    "W0583",
+    "W0341",
+    "W0337",
+    "W0325",
+    "W0319",
+    "W0329",
+    "W0311",
+    "W0339",
+    "W0333",
+    "W0340",
+    "W0317",
+    "W0309",
+    "W0313",
+    "W0352",
+    "W0346",
+    "W0348",
+    "W0344",
+    "W0342",
+    "W0311",
+    "W0340",
+    "W0354",
+    "W0313",
+    "W0311",
+    "W0338",
+    "W0040",
+    "W0172",
+    "W0168",
+    "W0166",
+    "W0164",
+    "W0158",
+    "W0184",
+    "W0178",
+    "W0170",
+    "W0174",
+    "W0176",
+    "W0180",
+    "W0182",
+    "W0213",
+    "W0162",
+    "10150",
+    "W0689",
+    "W0695",
+    "W0205",
+    "W0183",
+    "W0207",
+    "W0014",
+    "W0019",
+    "W0017",
+    "W0014",
+    "W0016",
+    "W0017",
+    "W0208",
+    "W0202",
+    "W0230",
+    "W0222",
+    "W0185",
+    "W0214",
+    "W0192",
+    "W0188"
+   ],
+   "street_id": "W0304",
+   "segment_no": "87/S-W0304/S11848",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "4th Main Rd Vinayaka Nagar",
+   "significant_landmark": "Vinayaka nagara Ramesh nagara Annsandrapalya",
+   "total_length_m": 2486.2,
+   "job_no": "087-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-87 HAL Airport",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(19)/104/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "10/04/2023",
+   "dlp_to": "09/04/2026",
+   "contractor_name": "KariGowdaCMSCKGConstructionPvt",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 326.19,
+     "start": [
+      12.963032317960865,
+      77.67331302165987
+     ],
+     "end": [
+      12.96237231922259,
+      77.66493178904058
+     ],
+     "from_landmark": "3rd cross Annasandra palya",
+     "to_landmark": "Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 139.51,
+     "start": [
+      12.968823895186933,
+      77.66410902142525
+     ],
+     "end": [
+      12.970045186544004,
+      77.66440406441689
+     ],
+     "from_landmark": "1st stage Annasandrapalya - W0304",
+     "to_landmark": "4th cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 172.13,
+     "start": [
+      12.970100075902419,
+      77.66413718461992
+     ],
+     "end": [
+      12.969820401426084,
+      77.66569957137109
+     ],
+     "from_landmark": "2nd main Jagadush Nagar - W0009",
+     "to_landmark": "main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 330.21,
+     "start": [
+      12.962378853872139,
+      77.67858088016511
+     ],
+     "end": [
+      12.96157901492633,
+      77.6815152168274
+     ],
+     "from_landmark": "4th cross Jagadush Nagar - W0018",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 306.7,
+     "start": [
+      12.963403484799308,
+      77.67899662256242
+     ],
+     "end": [
+      12.962441586499097,
+      77.68164649327815
+     ],
+     "from_landmark": "1st Main Ramesh Nagar - W0354",
+     "to_landmark": "3rd main Ramesh Nagar - W0340",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": null,
+     "length_m": 118.94,
+     "start": [
+      12.96330154466434,
+      77.67940968275072
+     ],
+     "end": [
+      12.962269071736925,
+      77.67912268368612
+     ],
+     "from_landmark": "15th cross",
+     "to_landmark": "1st main - W0313",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": null,
+     "length_m": 142.84,
+     "start": [
+      12.96451175431893,
+      77.67985224723816
+     ],
+     "end": [
+      12.963288475415606,
+      77.67944991588594
+     ],
+     "from_landmark": "14th cross Ramesh Nagar - W0311",
+     "to_landmark": "3rd Main Rd Ramesh nagara",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": null,
+     "length_m": 288.07,
+     "start": [
+      12.964509140481512,
+      77.67253518104553
+     ],
+     "end": [
+      12.967031480803838,
+      77.67265722155571
+     ],
+     "from_landmark": "2nd main L B Basavanagara",
+     "to_landmark": "Rama temple down - W0213",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 288.24,
+     "start": [
+      12.967018411748894,
+      77.67265789210798
+     ],
+     "end": [
+      12.967610765974928,
+      77.67006821930408
+     ],
+     "from_landmark": "LBS NAgara main road",
+     "to_landmark": "2nd main - IO150",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 11,
+     "length_m": 145.35,
+     "start": [
+      12.970596693356567,
+      77.66433566808702
+     ],
+     "end": [
+      12.970450321999438,
+      77.66566604375839
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "Yellamma temple road - W0188",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 12,
+     "length_m": 31.68,
+     "start": [
+      12.970518280140237,
+      77.66475141048433
+     ],
+     "end": [
+      12.97023337789554,
+      77.6647460460663
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "Yellamma temple cross Road - W0192",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 13,
+     "length_m": 196.34,
+     "start": [
+      12.962598417997327,
+      77.67085611820222
+     ],
+     "end": [
+      12.9643601517043,
+      77.67073810100557
+     ],
+     "from_landmark": "Annasandra palya main road",
+     "to_landmark": "yallamma temple - W0214",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0304",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0304",
+     "series": "S11848"
+    },
+    "section3_street_id": "W0304",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "10477",
+    "W0732",
+    "W0060",
+    "W0033",
+    "W0039",
+    "W0021",
+    "W0163",
+    "W0041",
+    "W0021",
+    "W0026",
+    "W0028",
+    "W0018",
+    "W0163",
+    "W0189",
+    "W0304",
+    "W0223",
+    "W0290",
+    "W0276",
+    "W0284",
+    "W0297",
+    "W0268",
+    "W0264",
+    "W0254",
+    "W0252",
+    "W0278",
+    "W0288",
+    "W0280",
+    "W0282",
+    "W0286",
+    "W0296",
+    "W0298",
+    "W0294",
+    "W0031",
+    "W0052",
+    "W0023",
+    "W0027",
+    "W0031",
+    "W0050",
+    "W0025",
+    "W0023",
+    "W0027",
+    "W0050",
+    "W0050",
+    "W0048",
+    "W0023",
+    "W0013",
+    "W0037",
+    "W0031",
+    "W0058",
+    "W0012",
+    "W0172",
+    "W0168",
+    "W0166",
+    "W0164",
+    "W0158",
+    "W0184",
+    "W0178",
+    "W0170",
+    "W0174",
+    "W0176",
+    "W0180",
+    "W0182",
+    "W0213",
+    "W0162",
+    "10150",
+    "W0689",
+    "W0695",
+    "W0205",
+    "W0183",
+    "W0207",
+    "W0014",
+    "W0019",
+    "W0017",
+    "W0014",
+    "W0016",
+    "W0017",
+    "W0208",
+    "W0202",
+    "W0230",
+    "W0222",
+    "W0185",
+    "W0058"
+   ],
+   "street_id": "W0127",
+   "segment_no": "87/S-W0127/S11851",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Vinayaka nagara Jagadhish nagara Annsandrapalya Nellurpuram",
+   "total_length_m": 1293.36,
+   "job_no": "087-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-87 HAL Airport",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(19)/104/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "10/04/2023",
+   "dlp_to": "09/04/2026",
+   "contractor_name": "KariGowdaCMSCKGConstructionPvt",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 166.51,
+     "start": [
+      12.96811359617214,
+      77.66552925109865
+     ],
+     "end": [
+      12.966618498335585,
+      77.66544342041017
+     ],
+     "from_landmark": "7th A cross",
+     "to_landmark": "Nellurpuram main road - W0066 IO477",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 87.32,
+     "start": [
+      12.96890818999676,
+      77.66471654176713
+     ],
+     "end": [
+      12.968759203824256,
+      77.66550779342653
+     ],
+     "from_landmark": "Jagadhish nagara main road",
+     "to_landmark": "4th main - W0021",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 8,
+     "length_m": 87.76,
+     "start": [
+      12.96377465108427,
+      77.66871303319932
+     ],
+     "end": [
+      12.9637119187427,
+      77.66952037811281
+     ],
+     "from_landmark": "3rd main Islampura",
+     "to_landmark": "dead end - W0206",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 92.66,
+     "start": [
+      12.970583624488881,
+      77.6655024290085
+     ],
+     "end": [
+      12.971048875755088,
+      77.66594767570497
+     ],
+     "from_landmark": "Jagadhish nagara main road",
+     "to_landmark": "dead end - W0041",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 137.76,
+     "start": [
+      12.969947169802449,
+      77.6648922264576
+     ],
+     "end": [
+      12.968734046067576,
+      77.6646340664576
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "8th cross Jagadhish nagara - W0026",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 9,
+     "length_m": 87.66,
+     "start": [
+      12.963513266434195,
+      77.66686888933181
+     ],
+     "end": [
+      12.963432237136944,
+      77.6649355602266
+     ],
+     "from_landmark": "3rd main islampura",
+     "to_landmark": "dead end - W098",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": null,
+     "length_m": 41.29,
+     "start": [
+      12.96457971408171,
+      77.67101973295213
+     ],
+     "end": [
+      12.96420854899733,
+      77.67100900411607
+     ],
+     "from_landmark": "yallamma temple",
+     "to_landmark": "dead end - W0202",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": null,
+     "length_m": 172.13,
+     "start": [
+      12.96458036754088,
+      77.67334185540678
+     ],
+     "end": [
+      12.963032644692492,
+      77.67331268638372
+     ],
+     "from_landmark": "Annasandra palya main road",
+     "to_landmark": "1st stage annsandrapalya - W0223",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 12,
+     "length_m": 246.41,
+     "start": [
+      12.964569258734798,
+      77.67739534378053
+     ],
+     "end": [
+      12.96363170712926,
+      77.67718076705934
+     ],
+     "from_landmark": "annasandrapalya main road",
+     "to_landmark": "dead end - W0297",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 13,
+     "length_m": 41.96,
+     "start": [
+      12.967177854172377,
+      77.66415596008301
+     ],
+     "end": [
+      12.967109895119115,
+      77.66453683376314
+     ],
+     "from_landmark": "Nellurpuram",
+     "to_landmark": "dead end - W0028",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 14,
+     "length_m": 41.6,
+     "start": [
+      12.96730854460723,
+      77.66418814659119
+     ],
+     "end": [
+      12.967261490585857,
+      77.66456902027132
+     ],
+     "from_landmark": "Nellurpuram main road",
+     "to_landmark": "dead end - W0005",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 15,
+     "length_m": 26.94,
+     "start": [
+      12.96730854460723,
+      77.66447782516481
+     ],
+     "end": [
+      12.967528104383252,
+      77.66457438516481
+     ],
+     "from_landmark": "2nd cross nellurpuram",
+     "to_landmark": "dead end - W0048",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 16,
+     "length_m": 26.56,
+     "start": [
+      12.967405255484824,
+      77.66392797231674
+     ],
+     "end": [
+      12.967332067746414,
+      77.66416132450105
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "B Cross Nellurpuram - W0025",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 17,
+     "length_m": 36.8,
+     "start": [
+      12.967185695600396,
+      77.66457974910738
+     ],
+     "end": [
+      12.967107281309012,
+      77.6649096608162
+     ],
+     "from_landmark": "Nellurpuram main road",
+     "to_landmark": "dead end - W0027",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0127",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0127",
+     "series": "S11851"
+    },
+    "section3_street_id": "W0127",
+    "note": ""
+   }
+  }
+ ]
+}

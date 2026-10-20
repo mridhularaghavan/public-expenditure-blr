@@ -1,0 +1,62 @@
+{
+ "file": "063-23-000001__1",
+ "job_from_filename": "063-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0018",
+   "segment_no": "76/S-W0018/S1056",
+   "ward_no": 76,
+   "ward_name": "Gayithri Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "B Block",
+   "total_length_m": 32.28,
+   "job_no": "063-23-000001",
+   "work_name": "Emergency Flood Relief works to 5th cross LN Puram 1st main road D Block and 5th main road B Block of ward 63(old ward 76)",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "80/22-23",
+   "work_order_date": "2022-12-23",
+   "extension_days": 2,
+   "dlp_from": "2023-06-07",
+   "dlp_to": "2024-06-06",
+   "contractor_name": "CDevaraj",
+   "contractor_reg_no": "40",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 32.28,
+     "start": [
+      12.999636633895493,
+      77.5527671724558
+     ],
+     "end": [
+      12.999610499214153,
+      77.55306389182807
+     ],
+     "from_landmark": "3rd Main",
+     "to_landmark": "6th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0018",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "76",
+     "kind": "S",
+     "street_id": "W0018",
+     "series": "S1056"
+    },
+    "section3_street_id": "W0018",
+    "note": ""
+   }
+  }
+ ]
+}

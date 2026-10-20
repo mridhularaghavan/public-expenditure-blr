@@ -1,0 +1,83 @@
+{
+ "file": "163-23-000008__1",
+ "job_from_filename": "163-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0158",
+    "W0187",
+    "W0183",
+    "W0179"
+   ],
+   "street_id": "W0179",
+   "segment_no": "158/S-W0179/S4200",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": "13th Crs",
+   "significant_landmark": "Veerabadranagar",
+   "total_length_m": 285.4,
+   "job_no": "163-23-000008",
+   "work_name": "Impt to footpath in Veerabadranagar In ward no.163",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/112/22-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2023-04-29",
+   "dlp_to": "2024-04-29",
+   "contractor_name": "ManjunathD",
+   "contractor_reg_no": "CBSC1CIVIL182072022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 107.88,
+     "start": [
+      12.944508560302502,
+      77.539519071579
+     ],
+     "end": [
+      12.944566069336688,
+      77.54051283001901
+     ],
+     "from_landmark": "Veerabadranagara",
+     "to_landmark": "11th main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 177.52,
+     "start": [
+      12.94522611525647,
+      77.53904163837433
+     ],
+     "end": [
+      12.943631545887076,
+      77.53912210464479
+     ],
+     "from_landmark": "Near 50 feet road",
+     "to_landmark": "13th cross",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains and culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0179",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0179",
+     "series": "S4200"
+    },
+    "section3_street_id": "W0179",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "file": "015-23-000007__1",
+ "job_from_filename": "015-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0376",
+    "I0471",
+    "W0473",
+    "W0477",
+    "I0086",
+    "I0084"
+   ],
+   "street_id": "I0471",
+   "segment_no": "11/S-I0471/S11840",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "Yelahanka",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Manish Enterprises",
+   "total_length_m": 187.75,
+   "job_no": "015-23-000007",
+   "work_name": "Improvements to Roads and Drains at Singapura Garden and Surrounding areas in Ward No. 15 (Kuvempunagara)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/137/2022-23",
+   "work_order_date": "2023-03-03",
+   "extension_days": 90,
+   "dlp_from": "2023-09-02",
+   "dlp_to": "2025-09-01",
+   "contractor_name": "Akumarreddy",
+   "contractor_reg_no": "CBSC1CIVIL118202019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 187.75,
+     "start": [
+      13.075684716996356,
+      77.53183722496034
+     ],
+     "end": [
+      13.074326127519234,
+      77.53206253051759
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "1st Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Providing Precast slabs"
+    }
+   ],
+   "road": {
+    "road_key": "I0471",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "S",
+     "street_id": "I0471",
+     "series": "S11840"
+    },
+    "section3_street_id": "I0471",
+    "note": ""
+   }
+  }
+ ]
+}

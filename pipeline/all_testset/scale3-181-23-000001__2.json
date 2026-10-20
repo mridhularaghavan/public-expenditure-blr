@@ -1,0 +1,396 @@
+{
+ "file": "181-23-000001__2",
+ "job_from_filename": "181-23-000001__2",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0210"
+   ],
+   "street_id": "W0210",
+   "segment_no": "117/S-W0210/S12603",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "Eagle St",
+   "significant_landmark": "Eagle st",
+   "total_length_m": 236.54,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 78.41,
+     "start": [
+      12.956549878312174,
+      77.60496765375139
+     ],
+     "end": [
+      12.956417875267645,
+      77.60567843914033
+     ],
+     "from_landmark": "Hosur road",
+     "to_landmark": "Eagle st",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 78.81,
+     "start": [
+      12.956574710560265,
+      77.6049703359604
+     ],
+     "end": [
+      12.95644401448994,
+      77.60568514466286
+     ],
+     "from_landmark": "Hosur road",
+     "to_landmark": "Eagle st",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 79.32,
+     "start": [
+      12.956523739100986,
+      77.60495692491533
+     ],
+     "end": [
+      12.956389122119958,
+      77.60567575693132
+     ],
+     "from_landmark": "Hosurd rd",
+     "to_landmark": "Eagle st",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0210",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0210",
+     "series": "S12603"
+    },
+    "section3_street_id": "W0210",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0161"
+   ],
+   "street_id": "W0161",
+   "segment_no": "117/S-W0161/S12601",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "Berile St",
+   "significant_landmark": "Gas Godown",
+   "total_length_m": 176.7,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 176.7,
+     "start": [
+      12.95492270718583,
+      77.60533109307289
+     ],
+     "end": [
+      12.955249449228898,
+      77.60373853147031
+     ],
+     "from_landmark": "Hosur Road",
+     "to_landmark": "Gas godown road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0161",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0161",
+     "series": "S12601"
+    },
+    "section3_street_id": "W0161",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0208",
+    "W0224",
+    "W0220",
+    "W0194",
+    "W0226",
+    "W0224",
+    "W0220",
+    "W0226",
+    "W0208",
+    "W0224",
+    "W0220",
+    "W0226",
+    "W0208"
+   ],
+   "street_id": "W0208",
+   "segment_no": "117/S-W0208/S12600",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "Berile St Crs",
+   "significant_landmark": "Gas Godown",
+   "total_length_m": 523.49,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 280.23,
+     "start": [
+      12.957205318135642,
+      77.6018576323986
+     ],
+     "end": [
+      12.95561017194659,
+      77.60265156626703
+     ],
+     "from_landmark": "Berlie st crs",
+     "to_landmark": "Berlie st crs",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 104.64,
+     "start": [
+      12.955613439360121,
+      77.60262541472913
+     ],
+     "end": [
+      12.956497599887063,
+      77.60295599699022
+     ],
+     "from_landmark": "Berlie St crs rd",
+     "to_landmark": "Crs rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 101.51,
+     "start": [
+      12.955601676671195,
+      77.60268241167068
+     ],
+     "end": [
+      12.956462311943906,
+      77.60299488902093
+     ],
+     "from_landmark": "berlie st crs",
+     "to_landmark": "Crs rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 37.11,
+     "start": [
+      12.956478648955263,
+      77.60300092399122
+     ],
+     "end": [
+      12.95679166588555,
+      77.60311961174011
+     ],
+     "from_landmark": "berlie st crs",
+     "to_landmark": "Crs rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0208",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0208",
+     "series": "S12600"
+    },
+    "section3_street_id": "W0208",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0179"
+   ],
+   "street_id": "W0179",
+   "segment_no": "117/S-W0179/S12599",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "St Michael Church rd",
+   "total_length_m": 55.29,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 55.29,
+     "start": [
+      12.956315932274485,
+      77.59966090321541
+     ],
+     "end": [
+      12.955844118647246,
+      77.59949997067453
+     ],
+     "from_landmark": "st Michael church",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0179",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0179",
+     "series": "S12599"
+    },
+    "section3_street_id": "W0179",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0233",
+    "W0233"
+   ],
+   "street_id": "W0233",
+   "segment_no": "117/S-W0233/S12598",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "4th Crs",
+   "significant_landmark": "Vinayak Nagar",
+   "total_length_m": 232.85,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 159.82,
+     "start": [
+      12.950119222946944,
+      77.60160449892282
+     ],
+     "end": [
+      12.951550867639382,
+      77.60173374786973
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "Crs rd",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 4,
+     "length_m": 73.03,
+     "start": [
+      12.950120121505483,
+      77.60161564685406
+     ],
+     "end": [
+      12.950775006439244,
+      77.60166384279728
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "Crs rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0233",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0233",
+     "series": "S12598"
+    },
+    "section3_street_id": "W0233",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "file": "151-23-000002__WB-RH--05723826-Road History.pdf",
+ "job_from_filename": "151-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0144",
+    "W0125",
+    "W0111",
+    "W0121",
+    "W0129",
+    "W0123",
+    "W0119",
+    "W0131",
+    "W0105",
+    "W0109",
+    "I0068",
+    "W0144",
+    "W0123",
+    "W0045",
+    "W0118",
+    "W0122",
+    "W0106",
+    "W0129"
+   ],
+   "street_id": "W0129",
+   "segment_no": "126/S-W0129/S13494",
+   "ward_no": 126,
+   "ward_name": "Maruthi Mandira Ward",
+   "zone": "West",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Subbanna garden and Nanjarasappa layout",
+   "total_length_m": 413.33,
+   "job_no": "151-23-000002",
+   "work_name": "Improvements of Footpath in ward Jurisdiction road in ward NO 151 Maruthimandira",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/166/23-24",
+   "work_order_date": "2023-01-24",
+   "extension_days": 0,
+   "dlp_from": "2023-02-01",
+   "dlp_to": "2025-12-31",
+   "contractor_name": "Hemanthkumark",
+   "contractor_reg_no": "CBSC1CIVIL181192022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 138.32,
+     "start": [
+      12.965234479307037,
+      77.53120154142381
+     ],
+     "end": [
+      12.96518220270562,
+      77.5324769318104
+     ],
+     "from_landmark": "6th cross road LHS and RHS",
+     "to_landmark": "Subbanna garden",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 52.35,
+     "start": [
+      12.96515475748549,
+      77.53208398818971
+     ],
+     "end": [
+      12.964684267526675,
+      77.53206789493561
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "subbanna garden",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 174.41,
+     "start": [
+      12.965196578772106,
+      77.52591490745546
+     ],
+     "end": [
+      12.963628275714044,
+      77.52594172954561
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "Nanjarasappa layout",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 48.25,
+     "start": [
+      12.96513123300866,
+      77.53234148025514
+     ],
+     "end": [
+      12.96469733670421,
+      77.53233611583711
+     ],
+     "from_landmark": "2nd cross road",
+     "to_landmark": "Subbanna garden",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0129",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "126",
+     "kind": "S",
+     "street_id": "W0129",
+     "series": "S13494"
+    },
+    "section3_street_id": "W0129",
+    "note": ""
+   }
+  }
+ ]
+}

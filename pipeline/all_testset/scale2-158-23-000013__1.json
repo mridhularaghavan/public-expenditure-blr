@@ -1,0 +1,134 @@
+{
+ "file": "158-23-000013__1",
+ "job_from_filename": "158-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0231",
+    "W0227",
+    "W0227",
+    "W0268",
+    "W0187",
+    "W0234",
+    "W0238",
+    "W0236"
+   ],
+   "street_id": "W0231",
+   "segment_no": "124/S-W0231/S13671",
+   "ward_no": 124,
+   "ward_name": "Hosahalli",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Indira Canteen opp road",
+   "total_length_m": 427.51,
+   "job_no": "158-23-000013",
+   "work_name": "Improvements to drains, culverts near Indira Canteen Opposite Road Under pass bridge & surrounding area in Ward No. 124 Hosahalli.",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE(VJN)/AE/TND/WO/13/2023-24",
+   "work_order_date": "2023-11-03",
+   "extension_days": 0,
+   "dlp_from": "2023-11-03",
+   "dlp_to": "2025-11-03",
+   "contractor_name": "HarishBN",
+   "contractor_reg_no": "SEBCC5202223",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 68.33,
+     "start": [
+      12.964475160592814,
+      77.54439532756807
+     ],
+     "end": [
+      12.965044976574662,
+      77.54463136196136
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 69.61,
+     "start": [
+      12.964562724142755,
+      77.54418343305589
+     ],
+     "end": [
+      12.965131886466393,
+      77.54445098340513
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "W0254",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 3,
+     "length_m": 96.89,
+     "start": [
+      12.965196578772106,
+      77.54449054598808
+     ],
+     "end": [
+      12.965991835338116,
+      77.54485599696638
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "W0254",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 4,
+     "length_m": 72.4,
+     "start": [
+      12.965274993665583,
+      77.54416465759279
+     ],
+     "end": [
+      12.964676426019828,
+      77.54390180110933
+     ],
+     "from_landmark": "W0268",
+     "to_landmark": "W0254",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 5,
+     "length_m": 120.28,
+     "start": [
+      12.965897084278305,
+      77.54826307296754
+     ],
+     "end": [
+      12.966707368038524,
+      77.54899799823762
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "7th Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0231",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "124",
+     "kind": "S",
+     "street_id": "W0231",
+     "series": "S13671"
+    },
+    "section3_street_id": "W0231",
+    "note": ""
+   }
+  }
+ ]
+}

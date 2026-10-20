@@ -1,0 +1,153 @@
+{
+ "file": "201-23-000010__1",
+ "job_from_filename": "201-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0105",
+    "I0095",
+    "W0107",
+    "W0036",
+    "W0038",
+    "W0047",
+    "W0045",
+    "W0038",
+    "W0047",
+    "W0058",
+    "W0058"
+   ],
+   "street_id": "W0047",
+   "segment_no": "166/S-W0047/S7556",
+   "ward_no": 166,
+   "ward_name": "Karisandra",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "K R Road",
+   "total_length_m": 520.79,
+   "job_no": "201-23-000010",
+   "work_name": "Improvements to roads and drains at 8th main from 17th E cross to 22nd cross of 7th block Jayanagar and surrounding area in Ward No 201 Umamaheshwara Ward (Old Ward No. 166)",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/121/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-07-11",
+   "dlp_to": "2024-07-10",
+   "contractor_name": "MANJUNATH",
+   "contractor_reg_no": "CBSC1CIVIL122762020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 152.22,
+     "start": [
+      12.926383404659562,
+      77.57069170475008
+     ],
+     "end": [
+      12.925076282612682,
+      77.57108330726625
+     ],
+     "from_landmark": "17th E Cross",
+     "to_landmark": "22nd Cross",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 4,
+     "length_m": 29.9,
+     "start": [
+      12.9264147755046,
+      77.57071852684022
+     ],
+     "end": [
+      12.926378176185022,
+      77.57098138332368
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "7th Main",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 5,
+     "length_m": 34.12,
+     "start": [
+      12.928649938065304,
+      77.5740283727646
+     ],
+     "end": [
+      12.928932272964959,
+      77.57397741437927
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 6,
+     "length_m": 4.51,
+     "start": [
+      12.928644709638228,
+      77.57401764392854
+     ],
+     "end": [
+      12.928655166492277,
+      77.57397741079332
+     ],
+     "from_landmark": "cross",
+     "to_landmark": "K R Road",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 1,
+     "length_m": 245.38,
+     "start": [
+      12.926430460925632,
+      77.57367432117464
+     ],
+     "end": [
+      12.926393861608354,
+      77.5759381055832
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "1st A Mainroad",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvement s to drain"
+    },
+    {
+     "n": 2,
+     "length_m": 54.66,
+     "start": [
+      12.926388633134016,
+      77.57626533508302
+     ],
+     "end": [
+      12.926378176185022,
+      77.57676959037782
+     ],
+     "from_landmark": "1st A Main",
+     "to_landmark": "S Kariyappa Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvement s to drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0047",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "166",
+     "kind": "S",
+     "street_id": "W0047",
+     "series": "S7556"
+    },
+    "section3_street_id": "W0047",
+    "note": ""
+   }
+  }
+ ]
+}

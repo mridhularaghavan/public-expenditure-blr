@@ -1,0 +1,67 @@
+{
+ "file": "170-23-000001__1",
+ "job_from_filename": "170-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0110",
+    "W0093",
+    "W0124",
+    "W0095"
+   ],
+   "street_id": "W0110",
+   "segment_no": "170/C-W0110/S021920",
+   "ward_no": 170,
+   "ward_name": "Jayanagara East",
+   "zone": "SOUTH",
+   "street_name": "NA, 15th Crs, Om Shakthi Lyt 2nd Crs",
+   "significant_landmark": "Gurappanaplaya",
+   "total_length_m": 202.83,
+   "job_no": "170-23-000001",
+   "work_name": "Improvements to drains and culverts at 8th and 8th A main road New Gurappanapalaya in ward No. 170.",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/JN/TEND/W.O/PR/48/22-23",
+   "work_order_date": "2022-10-18",
+   "extension_days": null,
+   "dlp_from": "2023-01-23",
+   "dlp_to": "2024-01-22",
+   "contractor_name": "T.S. MAHADEVA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.83,
+     "start": [
+      77.603365,
+      12.919336
+     ],
+     "end": [
+      77.603416,
+      12.917503
+     ],
+     "from_landmark": "1st B Cross road",
+     "to_landmark": "5th cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0110",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "170",
+     "kind": "C",
+     "street_id": "W0110",
+     "series": "S021920"
+    },
+    "section3_street_id": "W0110",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "file": "101-23-000006__1",
+ "job_from_filename": "101-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0307",
+    "W0130",
+    "W0313",
+    "W0305",
+    "W0303",
+    "W0285",
+    "W0385",
+    "W0293",
+    "W0273",
+    "W0323",
+    "I0319",
+    "W0158",
+    "W0381",
+    "W0339",
+    "W0283",
+    "W0369",
+    "W0371",
+    "W0367",
+    "W0363",
+    "W0355",
+    "W0347",
+    "W0337",
+    "W0335",
+    "W0327",
+    "W0160",
+    "W0279",
+    "W0291",
+    "W0317",
+    "W0317",
+    "W0295",
+    "W0297",
+    "W0317",
+    "W0317",
+    "W0317",
+    "W0317"
+   ],
+   "street_id": "W0297",
+   "segment_no": "28/S-W0297/S12793",
+   "ward_no": 28,
+   "ward_name": "Kammanahalli",
+   "zone": "East",
+   "street_name": "2nd Crs",
+   "significant_landmark": "seethamma road and RS Palya",
+   "total_length_m": 925.81,
+   "job_no": "101-23-000006",
+   "work_name": "IMPROVEMENTS TO ROAD AND DRAINS AT RAMASWAMY PALYA AND SEETHAMMA CROSS ROADS AND SURROUNDING AREA IN WARD NO.101, KAMMANAHALLI",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/136/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 3,
+   "dlp_from": "2023-10-12",
+   "dlp_to": "2024-10-11",
+   "contractor_name": "MANJUNATHABSRIMARUTHICONSTRUCTIONANDCO",
+   "contractor_reg_no": "BBMPC1CIVIL2962021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 86.14,
+     "start": [
+      13.013461494403868,
+      77.63931870460512
+     ],
+     "end": [
+      13.013503307557794,
+      77.63852477073671
+     ],
+     "from_landmark": "SAMPIGE RD",
+     "to_landmark": "W0303",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 4,
+     "length_m": 541.96,
+     "start": [
+      13.011741922340546,
+      77.63529539108278
+     ],
+     "end": [
+      13.010832478190569,
+      77.64020115137102
+     ],
+     "from_landmark": "KAMMANAHALLI MAIN RD",
+     "to_landmark": "SAMPIGE RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 38.36,
+     "start": [
+      13.01303421583303,
+      77.6391886174679
+     ],
+     "end": [
+      13.012689256449589,
+      77.63919532299042
+     ],
+     "from_landmark": "OIL MILL RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 38.65,
+     "start": [
+      13.012626536510117,
+      77.63919800519945
+     ],
+     "end": [
+      13.012278963224642,
+      77.63920336961748
+     ],
+     "from_landmark": "OIL MILL RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 12,
+     "length_m": 32.15,
+     "start": [
+      13.013496447587716,
+      77.63802034780383
+     ],
+     "end": [
+      13.013209635335398,
+      77.63798313215375
+     ],
+     "from_landmark": "SAMPIGE RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 13,
+     "length_m": 35.52,
+     "start": [
+      13.013482400981722,
+      77.63825051486494
+     ],
+     "end": [
+      13.013164882140806,
+      77.63821430504322
+     ],
+     "from_landmark": "SAMPIGE RD",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 38.09,
+     "start": [
+      13.013031602506167,
+      77.63919666409494
+     ],
+     "end": [
+      13.012689256449589,
+      77.63921007514001
+     ],
+     "from_landmark": "OIL MILL RD",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRA"
+    },
+    {
+     "n": 8,
+     "length_m": 38.22,
+     "start": [
+      13.012625229844543,
+      77.63921409845354
+     ],
+     "end": [
+      13.012281576559444,
+      77.63922080397607
+     ],
+     "from_landmark": "OIL MILL RD",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 9,
+     "length_m": 38.36,
+     "start": [
+      13.013032909169606,
+      77.63918057084084
+     ],
+     "end": [
+      13.012687949784345,
+      77.63918191194536
+     ],
+     "from_landmark": "OIL MILL RD",
+     "to_landmark": "DEAD END LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 10,
+     "length_m": 38.36,
+     "start": [
+      13.012625229844543,
+      77.63918593525888
+     ],
+     "end": [
+      13.012280269892049,
+      77.6391886174679
+     ],
+     "from_landmark": "OIL MILL RD",
+     "to_landmark": "DEAD END LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0297",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "28",
+     "kind": "S",
+     "street_id": "W0297",
+     "series": "S12793"
+    },
+    "section3_street_id": "W0297",
+    "note": ""
+   }
+  }
+ ]
+}

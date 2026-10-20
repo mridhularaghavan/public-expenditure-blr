@@ -1,0 +1,134 @@
+{
+ "file": "060-23-000002__1",
+ "job_from_filename": "060-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0217",
+    "W0219",
+    "W0146",
+    "W0227",
+    "W0008",
+    "W0127",
+    "W0119",
+    "W"
+   ],
+   "street_id": "W0217",
+   "segment_no": "60/C-W0217/S034233",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "EAST",
+   "street_name": "NA, Chowdeshwari Temple Rd",
+   "significant_landmark": "Pottery Road",
+   "total_length_m": 742.94,
+   "job_no": "060-23-000002",
+   "work_name": "Flood Prevention & Improvements Of Works Pottery Road Near Slaughter House & Surrounding Area In Ward no 60 Sagayapuram",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000087/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": null,
+   "dlp_from": "2023-02-22",
+   "dlp_to": "2025-02-21",
+   "contractor_name": "Sri. Hanumantha Reddy.K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 170.42,
+     "start": [
+      13.007394,
+      77.620929
+     ],
+     "end": [
+      13.007718,
+      77.619716
+     ],
+     "from_landmark": "Gosphal Street",
+     "to_landmark": "Gosphal Street",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 103.62,
+     "start": [
+      13.008993,
+      77.620205
+     ],
+     "end": [
+      13.008671,
+      77.621102
+     ],
+     "from_landmark": "Old Bagalur Layout Main Road",
+     "to_landmark": "Old Bagalur Layout Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 207.16,
+     "start": [
+      13.008034,
+      77.622235
+     ],
+     "end": [
+      13.008675,
+      77.620441
+     ],
+     "from_landmark": "Old Bagalur Layout Main Road",
+     "to_landmark": "Old Bagalur Layout Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 142.56,
+     "start": [
+      13.003715,
+      77.613623
+     ],
+     "end": [
+      13.003853,
+      77.612318
+     ],
+     "from_landmark": "Khandaswamy Modaliar Road",
+     "to_landmark": "Khandaswamy Modaliar Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 119.18,
+     "start": [
+      13.002298,
+      77.613172
+     ],
+     "end": [
+      13.002883,
+      77.612786
+     ],
+     "from_landmark": "Dhoddy",
+     "to_landmark": "Dhoddy",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0217",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "C",
+     "street_id": "W0217",
+     "series": "S034233"
+    },
+    "section3_street_id": "W0217",
+    "note": ""
+   }
+  }
+ ]
+}

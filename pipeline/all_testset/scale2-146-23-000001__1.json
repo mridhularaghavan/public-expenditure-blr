@@ -1,0 +1,118 @@
+{
+ "file": "146-23-000001__1",
+ "job_from_filename": "146-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0078",
+    "W0059",
+    "W0145",
+    "W0148",
+    "W0161",
+    "W0159",
+    "W0150 W"
+   ],
+   "street_id": "W0078",
+   "segment_no": "106/C-W0078/S032518",
+   "ward_no": 106,
+   "ward_name": "Dr.Rajkumar Ward",
+   "zone": "WEST",
+   "street_name": "NA Kaveri Nagar near Society Mahadevpura Post, White Field Rd",
+   "significant_landmark": "Rajkumar Ward surroundings Area",
+   "total_length_m": 332.6,
+   "job_no": "146-23-000001",
+   "work_name": "Flood Control works & desilting of drains at flood affected areas in jurisdiction Dr Rajkumar ward . In ward no 146 (old ward 106)",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/GRN/WO/143/2022-23",
+   "work_order_date": "2022-12-20",
+   "extension_days": null,
+   "dlp_from": "2023-01-18",
+   "dlp_to": "2025-01-18",
+   "contractor_name": "B T Hanumatharaju",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 147.44,
+     "start": [
+      12.976193,
+      77.550243
+     ],
+     "end": [
+      12.976197,
+      77.551602
+     ],
+     "from_landmark": "12TH Main",
+     "to_landmark": "Dead End Road",
+     "work_type": "Others",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 42.34,
+     "start": [
+      12.976158,
+      77.550976
+     ],
+     "end": [
+      12.975798,
+      77.550342
+     ],
+     "from_landmark": "76th B Cross",
+     "to_landmark": "75TH A Cross",
+     "work_type": "Others",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 62.04,
+     "start": [
+      12.976169,
+      77.551273
+     ],
+     "end": [
+      12.971522,
+      77.551146
+     ],
+     "from_landmark": "76TH B Cross",
+     "to_landmark": "76TH A Cross",
+     "work_type": "Others",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 80.75,
+     "start": [
+      12.980623,
+      77.548684
+     ],
+     "end": [
+      12.980647,
+      77.547939
+     ],
+     "from_landmark": "Service Road",
+     "to_landmark": "4TH Main Road",
+     "work_type": "Others",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0078",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "106",
+     "kind": "C",
+     "street_id": "W0078",
+     "series": "S032518"
+    },
+    "section3_street_id": "W0078",
+    "note": ""
+   }
+  }
+ ]
+}

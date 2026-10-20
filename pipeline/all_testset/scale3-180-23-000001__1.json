@@ -1,0 +1,103 @@
+{
+ "file": "180-23-000001__1",
+ "job_from_filename": "180-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0339",
+    "W0216",
+    "W0341",
+    "W0102",
+    "W0106",
+    "W0110",
+    "W0195",
+    "W"
+   ],
+   "street_id": "W0339, W0216, W0341, W0102, W0106, W",
+   "segment_no": "180/S-W0339/S113328",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "ORR Road",
+   "total_length_m": 243.4,
+   "job_no": "180-23-000001",
+   "work_name": "Improvements to flood affected low laying areas by providing drains, culverts grating slabs, shoulder drains, RCC hume pipes in ORR and other areas in",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/38/2022-23",
+   "work_order_date": "2022-10-11",
+   "extension_days": null,
+   "dlp_from": "2022-12-26",
+   "dlp_to": "2025-12-25",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 90.03,
+     "start": [
+      12.909972,
+      77.569386
+     ],
+     "end": [
+      12.910783,
+      77.569461
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "Krishna Reddy Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 69.72,
+     "start": [
+      12.910864,
+      77.56915
+     ],
+     "end": [
+      12.910793,
+      77.569788
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Umarbhag Layout Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 83.65,
+     "start": [
+      12.914401,
+      77.571234
+     ],
+     "end": [
+      12.915115,
+      77.571464
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "Dead End Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0339",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0339",
+     "series": "S113328"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

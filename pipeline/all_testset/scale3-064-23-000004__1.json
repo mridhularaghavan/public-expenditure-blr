@@ -1,0 +1,68 @@
+{
+ "file": "064-23-000004__1",
+ "job_from_filename": "064-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0073",
+    "W0054",
+    "W0058",
+    "W0064",
+    "W0062"
+   ],
+   "street_id": "W0073",
+   "segment_no": "65/S-W0073/S3086",
+   "ward_no": 65,
+   "ward_name": "Kadu Malleshwara Ward",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Malleshwaram Railway station",
+   "total_length_m": 426.51,
+   "job_no": "064-23-000004",
+   "work_name": "Improvements to Roads Drains in Gandhigrama and surrounding area in ward 64 (old 65) kadu Malleshwaram",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "96/22-23",
+   "work_order_date": "2023-01-18",
+   "extension_days": 3,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2024-06-11",
+   "contractor_name": "NischalKLakshman",
+   "contractor_reg_no": "CBSC1CIVIL119692020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 426.51,
+     "start": [
+      13.000219436574762,
+      77.56358385086061
+     ],
+     "end": [
+      13.000198528878993,
+      77.56354093551637
+     ],
+     "from_landmark": "Malleshwaram Railway Station",
+     "to_landmark": "Rammohanpura",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0073",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "65",
+     "kind": "S",
+     "street_id": "W0073",
+     "series": "S3086"
+    },
+    "section3_street_id": "W0073",
+    "note": ""
+   }
+  }
+ ]
+}

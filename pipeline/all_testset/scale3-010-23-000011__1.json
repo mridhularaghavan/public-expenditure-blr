@@ -1,0 +1,141 @@
+{
+ "file": "010-23-000011__1",
+ "job_from_filename": "010-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0450",
+    "W0456",
+    "W0458",
+    "W0454",
+    "W0583",
+    "W0450",
+    "W0583",
+    "W0456",
+    "W0583",
+    "W0575",
+    "W0573",
+    "W0577",
+    "W0577",
+    "W0573"
+   ],
+   "street_id": "W0040",
+   "segment_no": "7/S-W0040/S4218",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Behind Swathi Hotel Surrounding Sahakarnagar",
+   "total_length_m": 822.1,
+   "job_no": "010-23-000011",
+   "work_name": "Improvements to Roads and Drains behind Swathi Hotel at Sahakara nagar in Ward No 10 Kempapura",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/183/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2026-06-19",
+   "contractor_name": "PradeepS",
+   "contractor_reg_no": "CBSC1CIVIL177882021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 124.45,
+     "start": [
+      13.058837678870615,
+      77.59251415729524
+     ],
+     "end": [
+      13.059919393582993,
+      77.59280920028688
+     ],
+     "from_landmark": "13th Main 1st Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and CC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 35.34,
+     "start": [
+      13.059903716592023,
+      77.59282529354095
+     ],
+     "end": [
+      13.059851459948204,
+      77.59314715862274
+     ],
+     "from_landmark": "Bellary Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 173.69,
+     "start": [
+      13.059213928003512,
+      77.59321689605714
+     ],
+     "end": [
+      13.058952643944254,
+      77.59203135967256
+     ],
+     "from_landmark": "Bellary Road",
+     "to_landmark": "Hema Sudeep Arcade Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and CC drain"
+    },
+    {
+     "n": 5,
+     "length_m": 49.8,
+     "start": [
+      13.058879484358119,
+      77.59228348731995
+     ],
+     "end": [
+      13.059318441549845,
+      77.59237468242647
+     ],
+     "from_landmark": "Multi Car Clinic Road",
+     "to_landmark": "13th Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 70.34,
+     "start": [
+      13.059391601005958,
+      77.59232103824617
+     ],
+     "end": [
+      13.060008229846469,
+      77.59246587753297
+     ],
+     "from_landmark": "Swathi Hotel Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0040",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0040",
+     "series": "S4218"
+    },
+    "section3_street_id": "W0040",
+    "note": ""
+   }
+  }
+ ]
+}

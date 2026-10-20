@@ -1,0 +1,95 @@
+{
+ "file": "138-23-000004__1",
+ "job_from_filename": "138-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0383",
+    "W0236",
+    "W0369",
+    "W0365",
+    "W0375",
+    "W0371",
+    "W0381",
+    "W0234",
+    "W0385",
+    "W0232",
+    "W0369",
+    "W0373",
+    "W0375",
+    "W0377",
+    "W0379",
+    "W0228"
+   ],
+   "street_id": "W0234",
+   "segment_no": "109/S-W0234/S4268",
+   "ward_no": 109,
+   "ward_name": "Chickpete",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Mamulpet Surroundings",
+   "total_length_m": 372.67,
+   "job_no": "138-23-000004",
+   "work_name": "Improvements to Drains and Concreting of roads in Mamulpete,AM Lane,DK Lane and Surrounding Areas in Chickpete WArd no-138",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/AE/WO/99/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-11",
+   "dlp_to": "2024-07-10",
+   "contractor_name": "BasavarajendraBP",
+   "contractor_reg_no": "43565151",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 213.63,
+     "start": [
+      12.96850448494824,
+      77.57603090371306
+     ],
+     "end": [
+      12.96759730328801,
+      77.57775872612045
+     ],
+     "from_landmark": "V S Lane",
+     "to_landmark": "D K Lane",
+     "work_type": "Concrete Road",
+     "other_work": "concrete work"
+    },
+    {
+     "n": 3,
+     "length_m": 159.04,
+     "start": [
+      12.96796732059412,
+      77.57764945454433
+     ],
+     "end": [
+      12.96871989457915,
+      77.57664210794493
+     ],
+     "from_landmark": "OTC Road",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Works"
+    }
+   ],
+   "road": {
+    "road_key": "W0234",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "109",
+     "kind": "S",
+     "street_id": "W0234",
+     "series": "S4268"
+    },
+    "section3_street_id": "W0234",
+    "note": ""
+   }
+  }
+ ]
+}

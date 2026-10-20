@@ -1,0 +1,187 @@
+{
+ "file": "142-23-000002__2",
+ "job_from_filename": "142-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0198",
+    "W0199",
+    "W0191",
+    "W0185",
+    "W0189",
+    "W0187",
+    "W0195",
+    "W0197",
+    "W0191",
+    "W0193",
+    "W0181",
+    "W0177",
+    "I0206",
+    "W0117",
+    "W0138",
+    "W0142",
+    "W0172",
+    "W0170",
+    "W0145",
+    "W0156",
+    "W0168",
+    "I0172",
+    "W0142",
+    "W0172",
+    "W0170",
+    "W0145",
+    "W0156",
+    "W0168"
+   ],
+   "street_id": "W0117",
+   "segment_no": "143/S-W0117/S12134",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": "New High School Rd",
+   "significant_landmark": "V.V.PURAM SURROUNDING AREA",
+   "total_length_m": 2153.12,
+   "job_no": "142-23-000002",
+   "work_name": "Comprehensive Development and improvements to Roads, Drains, Footpaths and Parks in Basavanagudi and surrounding area in Chickpet Assembly Constituency, Ward No. 142 and 143 - Package 3",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "ee/ckp/online WO/72/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2022-10-19",
+   "dlp_to": "2025-10-18",
+   "contractor_name": "SHAMBUCONSTRUCTION",
+   "contractor_reg_no": "CBSCC1CIVIL180722022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 342.42,
+     "start": [
+      12.945905764674148,
+      77.5769305229187
+     ],
+     "end": [
+      12.945403216389025,
+      77.57994934916498
+     ],
+     "from_landmark": "H B Samaja Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting roads"
+    },
+    {
+     "n": 2,
+     "length_m": 202.38,
+     "start": [
+      12.945369887403208,
+      77.5787115097046
+     ],
+     "end": [
+      12.943620109389604,
+      77.57853079587223
+     ],
+     "from_landmark": "Ranoji Rao Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting roads"
+    },
+    {
+     "n": 3,
+     "length_m": 314.07,
+     "start": [
+      12.944512481373428,
+      77.57676959037782
+     ],
+     "end": [
+      12.944531759971301,
+      77.57387146353723
+     ],
+     "from_landmark": "North Public Square Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting roads"
+    },
+    {
+     "n": 6,
+     "length_m": 248.21,
+     "start": [
+      12.95309049323883,
+      77.57408034056425
+     ],
+     "end": [
+      12.950858327088222,
+      77.57409844547512
+     ],
+     "from_landmark": "New High School Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 479.98,
+     "start": [
+      12.949091269864024,
+      77.57802184671164
+     ],
+     "end": [
+      12.953407271986057,
+      77.57796049118042
+     ],
+     "from_landmark": "Sharaddandana Bhavan Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 92.87,
+     "start": [
+      12.953247820743316,
+      77.57126502692701
+     ],
+     "end": [
+      12.953244553298756,
+      77.57212199270725
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 473.19,
+     "start": [
+      12.953347804526318,
+      77.5779014825821
+     ],
+     "end": [
+      12.949092576863647,
+      77.57795395329596
+     ],
+     "from_landmark": "Sharaddandana Bhavan Road",
+     "to_landmark": "V V Puram",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0117",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0117",
+     "series": "S12134"
+    },
+    "section3_street_id": "W0117",
+    "note": ""
+   }
+  }
+ ]
+}

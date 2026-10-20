@@ -1,0 +1,69 @@
+{
+ "file": "110-23-000001__1",
+ "job_from_filename": "110-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0203",
+    "W0209",
+    "W0253",
+    "W0168",
+    "W0197",
+    "W"
+   ],
+   "street_id": "W0168",
+   "segment_no": "110/C-W0203/S041158",
+   "ward_no": 110,
+   "ward_name": "Sampangiram Nagara",
+   "zone": "EAST",
+   "street_name": "NA, Vinayaka Lyt 1st Crs",
+   "significant_landmark": "T.NANJUNDAPPA ROAD",
+   "total_length_m": 477.45,
+   "job_no": "110-23-000001",
+   "work_name": "UPKEEPING OF ROAD SIDE DRAIN AND CULVERTS FOR MANSOON PREPAREDNESS AT T NANJUNDAPPA ROAD FROM 6TH CROSS TO 4TH MAIN ROAD & SURROUNDINGS IN SAMPANGIRA",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/SJN/AE/WO/000065/2022-23",
+   "work_order_date": "2022-10-01",
+   "extension_days": null,
+   "dlp_from": "2022-11-30",
+   "dlp_to": "2023-11-30",
+   "contractor_name": "GANGADHARA.V",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 477.45,
+     "start": [
+      12.966586,
+      77.592499
+     ],
+     "end": [
+      12.966578,
+      77.592011
+     ],
+     "from_landmark": "6TH CROSS T.NANJUNDAPPA ROAD",
+     "to_landmark": "6TH CROSS T.NANJUNDAPPA ROAD",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "110",
+     "kind": "C",
+     "street_id": "W0203",
+     "series": "S041158"
+    },
+    "section3_street_id": "W0168",
+    "note": "conflict W0203 vs W0168"
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "file": "224-23-000017__1",
+ "job_from_filename": "224-23-000017",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0957",
+    "W1128",
+    "W0955",
+    "W1321",
+    "W1317"
+   ],
+   "street_id": "W1315",
+   "segment_no": "196/S-W1315/S10669",
+   "ward_no": 196,
+   "ward_name": "Anjanapura",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Anjanapura",
+   "total_length_m": 235.6,
+   "job_no": "224-23-000017",
+   "work_name": "Construction of CC Roads in ward no 224 Anjanapura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BSD/WO/255/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-23",
+   "dlp_to": "2024-05-22",
+   "contractor_name": "RamamurthyL",
+   "contractor_reg_no": "BBMPC2CIVIL81532021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 91.69,
+     "start": [
+      12.856309416469335,
+      77.57670789957048
+     ],
+     "end": [
+      12.857105673302529,
+      77.57692515850069
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 92 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Roads"
+    },
+    {
+     "n": 2,
+     "length_m": 143.91,
+     "start": [
+      12.860961403420434,
+      77.5643026828766
+     ],
+     "end": [
+      12.859729772771367,
+      77.56389498710634
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1315",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "196",
+     "kind": "S",
+     "street_id": "W1315",
+     "series": "S10669"
+    },
+    "section3_street_id": "W1315",
+    "note": ""
+   }
+  }
+ ]
+}

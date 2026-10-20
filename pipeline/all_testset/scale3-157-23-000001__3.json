@@ -1,0 +1,125 @@
+{
+ "file": "157-23-000001__3",
+ "job_from_filename": "157-23-000001__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0194",
+    "W0192",
+    "W0207",
+    "W0200",
+    "W0202",
+    "W0192",
+    "W0207",
+    "W0205",
+    "W0207",
+    "W0205",
+    "W0200",
+    "W0208",
+    "W0207",
+    "W0205",
+    "W0209"
+   ],
+   "street_id": "W0214",
+   "segment_no": "124/S-W0214/S12920",
+   "ward_no": 124,
+   "ward_name": "Hosahalli",
+   "zone": "South",
+   "street_name": "8th Main Rd",
+   "significant_landmark": "third cross cheluvappa garden",
+   "total_length_m": 192.5,
+   "job_no": "157-23-000001",
+   "work_name": "Comprehensive development and Improvements to roads, drains, footpaths & Drilling of borewells for water supply in Ward No 123 & 124 in Vijayanagar assembly constituency (Comprising of 10 Works) Package-02",
+   "sanctioned_amount": 112000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/55/2022-23",
+   "work_order_date": "2022-12-12",
+   "extension_days": 0,
+   "dlp_from": "2022-12-12",
+   "dlp_to": "2022-12-24",
+   "contractor_name": "RajendrahB",
+   "contractor_reg_no": "022685RAJENDRAHB",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 73.02,
+     "start": [
+      12.969310713487689,
+      77.55287379026414
+     ],
+     "end": [
+      12.968654652091447,
+      77.55284428596497
+     ],
+     "from_landmark": "w0208",
+     "to_landmark": "1st Main road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 5,
+     "length_m": 25.21,
+     "start": [
+      12.969179043933885,
+      77.55261261016132
+     ],
+     "end": [
+      12.969149638813086,
+      77.5528432801366
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "2nd cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 6,
+     "length_m": 25.28,
+     "start": [
+      12.968871596888027,
+      77.55259752273561
+     ],
+     "end": [
+      12.968859834825594,
+      77.55283053964376
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "2nd cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 7,
+     "length_m": 68.99,
+     "start": [
+      12.968537031339517,
+      77.55260020494462
+     ],
+     "end": [
+      12.968700393479963,
+      77.55321443080904
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0214",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "124",
+     "kind": "S",
+     "street_id": "W0214",
+     "series": "S12920"
+    },
+    "section3_street_id": "W0214",
+    "note": ""
+   }
+  }
+ ]
+}

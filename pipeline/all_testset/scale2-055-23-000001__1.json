@@ -1,0 +1,708 @@
+{
+ "file": "055-23-000001__1",
+ "job_from_filename": "055-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0171",
+    "W0185",
+    "W0164",
+    "W0065",
+    "W0060",
+    "W0063",
+    "W0219",
+    "W0263",
+    "W0336",
+    "W0322",
+    "W0314",
+    "W0265",
+    "W0342",
+    "W0320",
+    "W0328",
+    "W0316",
+    "W0332",
+    "W0334",
+    "W0267",
+    "W0314",
+    "W0320",
+    "W0231",
+    "W0277",
+    "W0249",
+    "W0380",
+    "W0352",
+    "W0273",
+    "W0251",
+    "W0245",
+    "W0293",
+    "W0301",
+    "W0291",
+    "W0243",
+    "W0275",
+    "W0364",
+    "W0406",
+    "W0170",
+    "W0179",
+    "W0047",
+    "W0038",
+    "W0044",
+    "W0055",
+    "W0034"
+   ],
+   "street_id": "W0055",
+   "segment_no": "55/S-W0055/S11784",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "J C Layout Cross road and Ram rameddy layout and other Cross roads",
+   "total_length_m": 1630.18,
+   "job_no": "055-23-000001",
+   "work_name": "Improvements to roads and drains at Different layouts & Surrounding area roads of ward 55 Devasandra (consisting of 2 works) (package 14 (go sl.NO 27&28)1)V R Mall road, M D Pura police station, B N Pura and singaiahpalya surrounding areas.2)RR Temple road, Geetha Clinic road, Tent road, Disel shed road, Sanjay Nagar, Mahadevapura Bande Surrounding areas.",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(14)107/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-04-27",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "SRICGCHANDRAPPACGCINFRAPROJECTSPRIVEATELIMITED",
+   "contractor_reg_no": "CBSC1CIVIL124102020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 81.79,
+     "start": [
+      13.003910923995239,
+      77.69681856036188
+     ],
+     "end": [
+      13.00376065212835,
+      77.69755750894547
+     ],
+     "from_landmark": "3rdd Cros J C Layout",
+     "to_landmark": "Ch 87 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliitng of Drian and Missing slab"
+    },
+    {
+     "n": 11,
+     "length_m": 57.47,
+     "start": [
+      13.004133064849157,
+      77.69579127430917
+     ],
+     "end": [
+      13.00433821828462,
+      77.69530445337297
+     ],
+     "from_landmark": "7th Cros Ram reddy Compound",
+     "to_landmark": "Ch 58 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 13,
+     "length_m": 101.37,
+     "start": [
+      13.000188075030454,
+      77.68402576446535
+     ],
+     "end": [
+      12.999278588521506,
+      77.6840901374817
+     ],
+     "from_landmark": "Srikanth ex Coprator house 2nd Cross",
+     "to_landmark": "Ch 105 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 14,
+     "length_m": 82.7,
+     "start": [
+      13.000078309594159,
+      77.68594890832902
+     ],
+     "end": [
+      12.999343925307098,
+      77.68582820892334
+     ],
+     "from_landmark": "Yamaha showroom road",
+     "to_landmark": "Ch 84 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 15,
+     "length_m": 194.15,
+     "start": [
+      12.998285467262596,
+      77.68578797578813
+     ],
+     "end": [
+      12.99952425474614,
+      77.68640756607057
+     ],
+     "from_landmark": "Hightention ROAD",
+     "to_landmark": "cH 193 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 17,
+     "length_m": 105.55,
+     "start": [
+      12.999377900428819,
+      77.68604815006258
+     ],
+     "end": [
+      12.99912700711265,
+      77.68698692321779
+     ],
+     "from_landmark": "5th Cros",
+     "to_landmark": "Ch 105 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 19,
+     "length_m": 108.18,
+     "start": [
+      12.999194957410824,
+      77.68600523471834
+     ],
+     "end": [
+      12.99892838305746,
+      77.68696546554567
+     ],
+     "from_landmark": "6th Cross road",
+     "to_landmark": "ch 108 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 21,
+     "length_m": 39.69,
+     "start": [
+      12.998414834599055,
+      77.68462523818016
+     ],
+     "end": [
+      12.998059400947124,
+      77.68459171056749
+     ],
+     "from_landmark": "Opp Prem Chiken Junction",
+     "to_landmark": "Ch 40 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 23,
+     "length_m": 64.76,
+     "start": [
+      12.997412562664335,
+      77.68495313823225
+     ],
+     "end": [
+      12.99733285116333,
+      77.68554523587228
+     ],
+     "from_landmark": "Narayanappa compound",
+     "to_landmark": "ch 66 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 22,
+     "length_m": 281.27,
+     "start": [
+      12.99805025375084,
+      77.68658727407455
+     ],
+     "end": [
+      12.997966622226267,
+      77.68441200256348
+     ],
+     "from_landmark": "9th Cros B N Pura",
+     "to_landmark": "Ch 298 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 27,
+     "length_m": 25.22,
+     "start": [
+      12.994116928112494,
+      77.68729537725449
+     ],
+     "end": [
+      12.994012387046055,
+      77.68750190734865
+     ],
+     "from_landmark": "Kamadenu layout road dead end",
+     "to_landmark": "Ch 25 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 74.98,
+     "start": [
+      13.003690089655082,
+      77.69679576158525
+     ],
+     "end": [
+      13.003548964648383,
+      77.697471678257
+     ],
+     "from_landmark": "Ahsalam rice Traders",
+     "to_landmark": "Ch 78 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliitng of drain and Missing slab"
+    },
+    {
+     "n": 6,
+     "length_m": 76.41,
+     "start": [
+      13.00333727698781,
+      77.69711494445802
+     ],
+     "end": [
+      13.002668238255065,
+      77.69695401191711
+     ],
+     "from_landmark": "3rd Cross Ramaiah Layout",
+     "to_landmark": "ch 76 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desilting of Drian and Missng slab"
+    },
+    {
+     "n": 28,
+     "length_m": 168.32,
+     "start": [
+      13.00724432261156,
+      77.69618690013887
+     ],
+     "end": [
+      13.006026480877786,
+      77.69526422023775
+     ],
+     "from_landmark": "Netravathi Layout 4th Cross Near Lake",
+     "to_landmark": "Ch both sides drain160 190",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0055",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0055",
+     "series": "S11784"
+    },
+    "section3_street_id": "W0055",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0138",
+    "W0128",
+    "W0116",
+    "W0136",
+    "W0114",
+    "W0104",
+    "W0094",
+    "W0091",
+    "W0093",
+    "W0076",
+    "W0074",
+    "W0082",
+    "W0110",
+    "W0100",
+    "W0098",
+    "W0084",
+    "W0120",
+    "W0132",
+    "W0070",
+    "W0146",
+    "W0087",
+    "W0089",
+    "W0146",
+    "W0098",
+    "W0084",
+    "W0074",
+    "W0036",
+    "W0039",
+    "W0044",
+    "W0059",
+    "W0216",
+    "W0212",
+    "W0152",
+    "W0150",
+    "W0134",
+    "W00124"
+   ],
+   "street_id": "W0078",
+   "segment_no": "55/S-W0078/S11783",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "1st G Main Rd",
+   "significant_landmark": "RR Temple Cross road and Gettha clinic Main road and Cross roads, Netravathi Layout Cross roads",
+   "total_length_m": 1494.15,
+   "job_no": "055-23-000001",
+   "work_name": "Improvements to roads and drains at Different layouts & Surrounding area roads of ward 55 Devasandra (consisting of 2 works) (package 14 (go sl.NO 27&28)1)V R Mall road, M D Pura police station, B N Pura and singaiahpalya surrounding areas.2)RR Temple road, Geetha Clinic road, Tent road, Disel shed road, Sanjay Nagar, Mahadevapura Bande Surrounding areas.",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(14)107/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-04-27",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "SRICGCHANDRAPPACGCINFRAPROJECTSPRIVEATELIMITED",
+   "contractor_reg_no": "CBSC1CIVIL124102020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 44.69,
+     "start": [
+      13.004661628610668,
+      77.69705459475517
+     ],
+     "end": [
+      13.004824966998934,
+      77.6966777443886
+     ],
+     "from_landmark": "12th Cross R R Temple",
+     "to_landmark": "Ch 45 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 45.9,
+     "start": [
+      13.004915783096289,
+      77.69717395305635
+     ],
+     "end": [
+      13.005069974379692,
+      77.69678100943567
+     ],
+     "from_landmark": "11th Cross RR Temple",
+     "to_landmark": "Ch 46 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of drain and Missing slab"
+    },
+    {
+     "n": 5,
+     "length_m": 46.06,
+     "start": [
+      13.005159483682457,
+      77.69729733467102
+     ],
+     "end": [
+      13.005332622023134,
+      77.69691109657289
+     ],
+     "from_landmark": "10th Cross RR Temple",
+     "to_landmark": "ch 46 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desilting of drain missing slab"
+    },
+    {
+     "n": 6,
+     "length_m": 45.59,
+     "start": [
+      13.004751138060755,
+      77.69716858863832
+     ],
+     "end": [
+      13.004582572792117,
+      77.69755214452745
+     ],
+     "from_landmark": "8th Cross",
+     "to_landmark": "Ch 46 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and missing slab"
+    },
+    {
+     "n": 7,
+     "length_m": 47.62,
+     "start": [
+      13.00520064488383,
+      77.697381824255
+     ],
+     "end": [
+      13.005028159803842,
+      77.69778415560722
+     ],
+     "from_landmark": "5th Cross JC Layout",
+     "to_landmark": "Ch 48 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 42.7,
+     "start": [
+      13.005444998541853,
+      77.69750386476518
+     ],
+     "end": [
+      13.005293420899969,
+      77.69786596298219
+     ],
+     "from_landmark": "4thCross J c Layout",
+     "to_landmark": "Ch 43 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 39.53,
+     "start": [
+      13.005690658661283,
+      77.6976178586483
+     ],
+     "end": [
+      13.00554169457534,
+      77.69794911146165
+     ],
+     "from_landmark": "3rd Cross J C Layout",
+     "to_landmark": "Ch 40 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 295.25,
+     "start": [
+      13.00649689255666,
+      77.69896030426027
+     ],
+     "end": [
+      13.003940978357702,
+      77.6983165740967
+     ],
+     "from_landmark": "Geetha Clinic Road",
+     "to_landmark": "Ch 295 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 19,
+     "length_m": 31.87,
+     "start": [
+      13.004100397088992,
+      77.69832462072374
+     ],
+     "end": [
+      13.004131758138824,
+      77.69803225994112
+     ],
+     "from_landmark": "10th Cross Geetha Clinic road",
+     "to_landmark": "Ch 30 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 24,
+     "length_m": 43.06,
+     "start": [
+      13.005393383751779,
+      77.69857473671438
+     ],
+     "end": [
+      13.005320208334803,
+      77.69896499812604
+     ],
+     "from_landmark": "5th Cross Geetha Clinic",
+     "to_landmark": "Ch 42 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 26,
+     "length_m": 36.57,
+     "start": [
+      13.00560637636049,
+      77.69864581525327
+     ],
+     "end": [
+      13.005558681712468,
+      77.69897975027563
+     ],
+     "from_landmark": "4th Cros",
+     "to_landmark": "Ch 37 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 27,
+     "length_m": 27.58,
+     "start": [
+      13.00614147048167,
+      77.69878529012205
+     ],
+     "end": [
+      13.006225752600661,
+      77.69854590296747
+     ],
+     "from_landmark": "2nd Cross Geetha Clinic",
+     "to_landmark": "Ch 28 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 30,
+     "length_m": 95.24,
+     "start": [
+      13.006002960270434,
+      77.69674748182298
+     ],
+     "end": [
+      13.006530866698911,
+      77.69605547189714
+     ],
+     "from_landmark": "2nd Cross Netravathi Layout",
+     "to_landmark": "ch 99 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slabs"
+    },
+    {
+     "n": 31,
+     "length_m": 98.98,
+     "start": [
+      13.005759913863768,
+      77.69575774669647
+     ],
+     "end": [
+      13.006138857082176,
+      77.69493430852891
+     ],
+     "from_landmark": "4th Cross Netravathi Layout",
+     "to_landmark": "CH 99 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slabs"
+    },
+    {
+     "n": 33,
+     "length_m": 123.45,
+     "start": [
+      13.002601595627079,
+      77.69840508699419
+     ],
+     "end": [
+      13.002663011383627,
+      77.6995423436165
+     ],
+     "from_landmark": "11th Cross Mazjid Road",
+     "to_landmark": "Ch 103 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 35,
+     "length_m": 53.91,
+     "start": [
+      13.002864245883677,
+      77.69839972257616
+     ],
+     "end": [
+      13.002872086185565,
+      77.6988972723484
+     ],
+     "from_landmark": "4th Cross Mazjid",
+     "to_landmark": "Ch 53 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 36,
+     "length_m": 102.76,
+     "start": [
+      13.003590779473564,
+      77.6996348798275
+     ],
+     "end": [
+      13.003525443806128,
+      77.69869074225426
+     ],
+     "from_landmark": "8th Cross road",
+     "to_landmark": "Ch 103 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 37,
+     "length_m": 106.57,
+     "start": [
+      13.003828601157698,
+      77.69970998167992
+     ],
+     "end": [
+      13.003785479660454,
+      77.69873633980752
+     ],
+     "from_landmark": "7th Cross Tippu circle",
+     "to_landmark": "Ch 108 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "desilting fo Drain and Missing slab"
+    },
+    {
+     "n": 38,
+     "length_m": 82.78,
+     "start": [
+      13.004117384324818,
+      77.69974753260614
+     ],
+     "end": [
+      13.00417487957588,
+      77.69898578524591
+     ],
+     "from_landmark": "6th Cross Mazjid Road",
+     "to_landmark": "Ch 83 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    },
+    {
+     "n": 39,
+     "length_m": 84.04,
+     "start": [
+      13.004359125631568,
+      77.69977971911433
+     ],
+     "end": [
+      13.004411393991253,
+      77.69900590181352
+     ],
+     "from_landmark": "5th Cross Mazjid Road",
+     "to_landmark": "Ch 84 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desiliting of Drain and Missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0078",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0078",
+     "series": "S11783"
+    },
+    "section3_street_id": "W0078",
+    "note": ""
+   }
+  }
+ ]
+}

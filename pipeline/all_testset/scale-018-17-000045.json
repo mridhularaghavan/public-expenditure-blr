@@ -1,0 +1,151 @@
+{
+ "file": "S001",
+ "job_from_filename": "018-17-000045",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0221",
+    "W0223",
+    "W0250",
+    "W0225",
+    "W0219",
+    "W0227",
+    "W0262",
+    "W"
+   ],
+   "street_id": "W0221",
+   "segment_no": "18/S-W0221/S092938",
+   "ward_no": 18,
+   "ward_name": "Radhakrishna Temple",
+   "zone": "EAST",
+   "street_name": "NA, Chowdeshwari Temple Rd, Ambedkar Nagar Slum",
+   "significant_landmark": "In Jaladarshini Layout",
+   "total_length_m": 811.84,
+   "job_no": "018-17-000045",
+   "work_name": "Improvement to Road and Drain and Asphalting Jaladarshini Layout in Ward No.18",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2016-17",
+   "work_order_no": "146/2017-18",
+   "work_order_date": "2017-11-21",
+   "extension_days": null,
+   "dlp_from": "2018-03-03",
+   "dlp_to": "2020-03-03",
+   "contractor_name": "KRIDL",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 60.19,
+     "start": [
+      13.033537,
+      77.570279
+     ],
+     "end": [
+      13.032999,
+      77.570359
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 44.27,
+     "start": [
+      13.032476,
+      77.57081
+     ],
+     "end": [
+      13.032319,
+      77.571185
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 182.3,
+     "start": [
+      13.031483,
+      77.570268
+     ],
+     "end": [
+      13.032988,
+      77.570901
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 65.69,
+     "start": [
+      13.033464,
+      77.569957
+     ],
+     "end": [
+      13.032879,
+      77.570059
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 277.71,
+     "start": [
+      13.0343,
+      77.570279
+     ],
+     "end": [
+      13.031922,
+      77.570091
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 181.68,
+     "start": [
+      13.033715,
+      77.569318
+     ],
+     "end": [
+      13.032424,
+      77.570354
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0221",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "18",
+     "kind": "S",
+     "street_id": "W0221",
+     "series": "S092938"
+    },
+    "section3_street_id": "W0221",
+    "note": ""
+   }
+  }
+ ]
+}

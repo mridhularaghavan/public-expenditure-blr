@@ -1,0 +1,125 @@
+{
+ "file": "054-23-000003__1",
+ "job_from_filename": "054-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0238",
+    "W0195",
+    "W0284",
+    "W0247",
+    "W0268",
+    "W0255",
+    "W0253",
+    "W0251",
+    "W0261",
+    "W0259",
+    "W0243",
+    "W0292",
+    "W0241",
+    "W0239"
+   ],
+   "street_id": "W0284",
+   "segment_no": "43/S-W0284/S8691",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Jai Maruthi nagara and Surrounding",
+   "total_length_m": 393.1,
+   "job_no": "054-23-000003",
+   "work_name": "MAINTENANCE OF ROAD AND FOOTPATH IN WARD NO.54 JAI MARUTHINAGARA",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/99/2022-23",
+   "work_order_date": "2023-02-10",
+   "extension_days": 0,
+   "dlp_from": "2023-05-08",
+   "dlp_to": "2026-05-07",
+   "contractor_name": "SRINIVASMURTHY",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 50.89,
+     "start": [
+      13.010561593883128,
+      77.53278236912152
+     ],
+     "end": [
+      13.010262315486239,
+      77.53313775931579
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance works"
+    },
+    {
+     "n": 6,
+     "length_m": 38.27,
+     "start": [
+      13.010639657516272,
+      77.52867490071347
+     ],
+     "end": [
+      13.01035019162271,
+      77.52886600676135
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance work"
+    },
+    {
+     "n": 3,
+     "length_m": 173.07,
+     "start": [
+      13.009675513886995,
+      77.5329275378161
+     ],
+     "end": [
+      13.00917180834816,
+      77.53372213664667
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance work"
+    },
+    {
+     "n": 5,
+     "length_m": 130.87,
+     "start": [
+      13.00844600197536,
+      77.53224626054741
+     ],
+     "end": [
+      13.009358561331132,
+      77.53206521271262
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance work"
+    }
+   ],
+   "road": {
+    "road_key": "W0284",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0284",
+     "series": "S8691"
+    },
+    "section3_street_id": "W0284",
+    "note": ""
+   }
+  }
+ ]
+}

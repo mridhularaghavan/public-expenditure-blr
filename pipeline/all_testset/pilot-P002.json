@@ -1,0 +1,135 @@
+{
+ "file": "P002.pdf",
+ "job_from_filename": "097-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 30,
+   "ward_name": "Kadugondanahalli",
+   "zone": "East",
+   "street_id": [
+    "W0244",
+    "W0242",
+    "W0238",
+    "W0237",
+    "W0244",
+    "W0237",
+    "W0229",
+    "W0238",
+    "W0223",
+    "W0237",
+    "W0210",
+    "W0246",
+    "W0225",
+    "W0223",
+    "W0279",
+    "W0237",
+    "W0283",
+    "W0287",
+    "W0291",
+    "W0250",
+    "W0255",
+    "W0261",
+    "W0263"
+   ],
+   "segment_no": "30/S-W0242/S13587",
+   "total_length_m": 639.22,
+   "job_no": "097-23-000007",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT EWS QUARTERS OLD STATION ROAD KG HALLI UNDING AREA IN WARD NO.97, VENKATESHAPURA",
+   "sanctioned_amount": 5600000,
+   "sanctioned_year": "2024",
+   "work_order_no": "NO.EE/SGN/WO/07/2023-24",
+   "work_order_date": "2024-02-03",
+   "extension_days": 0,
+   "dlp_from": "2024-05-02",
+   "dlp_to": "2025-05-01",
+   "contractor_name": "GMNANDAKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL168652021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 71.47,
+     "start": [
+      13.01398742496697,
+      77.62038767337799
+     ],
+     "end": [
+      13.014534914231175,
+      77.62073300778866
+     ],
+     "from_landmark": "W0249",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 95.61,
+     "start": [
+      13.01418407697788,
+      77.62048825621605
+     ],
+     "end": [
+      13.014572153910468,
+      77.61970102787019
+     ],
+     "from_landmark": "W0237",
+     "to_landmark": "W0223",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 99.19,
+     "start": [
+      13.014455861560076,
+      77.62065991759302
+     ],
+     "end": [
+      13.014871051133781,
+      77.61984955519439
+     ],
+     "from_landmark": "W0237",
+     "to_landmark": "W0223",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 11,
+     "length_m": 139.76,
+     "start": [
+      13.013805799383107,
+      77.62067399919034
+     ],
+     "end": [
+      13.014406208629817,
+      77.61954680085184
+     ],
+     "from_landmark": "W0223",
+     "to_landmark": "CROSS ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 10,
+     "length_m": 32.47,
+     "start": [
+      13.014109597497074,
+      77.61843636631966
+     ],
+     "end": [
+      13.014218050066948,
+      77.61815808713438
+     ],
+     "from_landmark": "W0255",
+     "to_landmark": "W0263 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P002.json"
+}

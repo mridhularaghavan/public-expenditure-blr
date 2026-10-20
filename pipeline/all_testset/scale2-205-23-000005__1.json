@@ -1,0 +1,85 @@
+{
+ "file": "205-23-000005__1",
+ "job_from_filename": "205-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0241",
+    "W0389",
+    "W0391",
+    "W0393",
+    "W0395",
+    "W0274"
+   ],
+   "street_id": "W0274",
+   "segment_no": "182/S-W0274/S12690",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": "6th Crs Gowdana Palya",
+   "significant_landmark": "Kumaraswamy Layout",
+   "total_length_m": 130.28,
+   "job_no": "205-23-000005",
+   "work_name": "Filling of Patches and Road Cutting in Concrete Road formed due to BWSSB and other agency Road Cutting in Ward No-205 Vikram Nagar (Old Ward No-181 and 182).",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/84/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2024-01-10",
+   "dlp_to": "2025-01-09",
+   "contractor_name": "Shivakumaraswamy",
+   "contractor_reg_no": "CBSC2CIVIL80522021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 101.8,
+     "start": [
+      12.907706672921785,
+      77.55806117558068
+     ],
+     "end": [
+      12.907159916972272,
+      77.55881443620818
+     ],
+     "from_landmark": "7th Main",
+     "to_landmark": "3rd Main",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 28.48,
+     "start": [
+      12.909322246778324,
+      77.55849271093184
+     ],
+     "end": [
+      12.909353150125142,
+      77.55823187313801
+     ],
+     "from_landmark": "Gowadnapalaya Main Road",
+     "to_landmark": "W0311",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0274",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0274",
+     "series": "S12690"
+    },
+    "section3_street_id": "W0274",
+    "note": ""
+   }
+  }
+ ]
+}

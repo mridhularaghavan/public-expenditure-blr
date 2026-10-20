@@ -1,0 +1,86 @@
+{
+ "file": "013-23-000006__2",
+ "job_from_filename": "013-23-000006__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0224",
+    "W0226",
+    "W0289",
+    "W0336",
+    "W0289",
+    "I0295",
+    "W0556"
+   ],
+   "street_id": "W0332",
+   "segment_no": "10/S-W0332/S8596",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kateramma Temple",
+   "total_length_m": 93.09,
+   "job_no": "013-23-000007",
+   "work_name": "Improvements to Roads and Drains at Doddabommasandra old Village, Kateramma Temple roads and Surrounding areas in Ward No. 13 (Doddabommasandra",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/140/2022-23",
+   "work_order_date": "2023-03-03",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2026-05-30",
+   "contractor_name": "DARavindra",
+   "contractor_reg_no": "CBSC2CIVIL56072019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 43.25,
+     "start": [
+      13.061272836720306,
+      77.55955517292024
+     ],
+     "end": [
+      13.06123103163789,
+      77.55995213985445
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "New Cement Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 49.84,
+     "start": [
+      13.060052647966216,
+      77.55982875823975
+     ],
+     "end": [
+      13.059992552861122,
+      77.56028473377229
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "New Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0332",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0332",
+     "series": "S8596"
+    },
+    "section3_street_id": "W0332",
+    "note": ""
+   }
+  }
+ ]
+}

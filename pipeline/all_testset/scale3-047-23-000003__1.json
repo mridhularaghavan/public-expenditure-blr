@@ -1,0 +1,119 @@
+{
+ "file": "047-23-000003__1",
+ "job_from_filename": "047-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0197",
+    "W0195",
+    "W0193",
+    "W0166",
+    "W0206",
+    "W0187",
+    "W0143",
+    "W"
+   ],
+   "street_id": "W0197",
+   "segment_no": "47/C-W0197/S015123",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "EAST",
+   "street_name": "Vinayaka Lyt 1st Crs, NA, Vinayaka Lyt 2nd Crs",
+   "significant_landmark": "Modi Road",
+   "total_length_m": 404.82,
+   "job_no": "047-23-000003",
+   "work_name": "Flood Prevention And Improvements Of Works Modi Masjid Road And Surrounding Area In Ward No 47 D.J Halli",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/000061/2022-23",
+   "work_order_date": "2022-11-14",
+   "extension_days": null,
+   "dlp_from": "2023-01-19",
+   "dlp_to": "2024-01-18",
+   "contractor_name": "Sri. Kishore, M",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 185.8,
+     "start": [
+      13.013358,
+      77.607525
+     ],
+     "end": [
+      13.014987,
+      77.607935
+     ],
+     "from_landmark": "Indira Memorial School Road",
+     "to_landmark": "Indira Memorial School Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 85.76,
+     "start": [
+      13.012343,
+      77.604812
+     ],
+     "end": [
+      13.013102,
+      77.604968
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 59.42,
+     "start": [
+      13.012483,
+      77.604784
+     ],
+     "end": [
+      13.012964,
+      77.604541
+     ],
+     "from_landmark": "Tippu Mohalla",
+     "to_landmark": "Tippu Mohalla",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 73.84,
+     "start": [
+      13.0125,
+      77.60443
+     ],
+     "end": [
+      13.013131,
+      77.604245
+     ],
+     "from_landmark": "Tippu Mohalla",
+     "to_landmark": "Tippu Mohalla",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0197",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "C",
+     "street_id": "W0197",
+     "series": "S015123"
+    },
+    "section3_street_id": "W0197",
+    "note": ""
+   }
+  }
+ ]
+}

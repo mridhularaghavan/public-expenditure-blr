@@ -1,0 +1,131 @@
+{
+ "file": "203-23-000007__1",
+ "job_from_filename": "203-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0090",
+    "W0122",
+    "W0080",
+    "W0078",
+    "W0203",
+    "W0163",
+    "W0080",
+    "W0175",
+    "W0189",
+    "W0183",
+    "W0193",
+    "W0187",
+    "W0191",
+    "W0167",
+    "W0173",
+    "W0163",
+    "W0086",
+    "W0080",
+    "W0167",
+    "W0165"
+   ],
+   "street_id": "W0203",
+   "segment_no": "180/S-W0203/S12865",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": "Sarabhande Palya",
+   "significant_landmark": "Masjid E Ilahi",
+   "total_length_m": 327.33,
+   "job_no": "203-23-000007",
+   "work_name": "Improvements to roads and drains at Sarabandepalya area in Ward No 203 Banashankari Temple Ward (Old Ward No 180)",
+   "sanctioned_amount": 3200000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/114/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-01-29",
+   "dlp_to": "2025-01-28",
+   "contractor_name": "DSHIVAKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL182612022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 103.87,
+     "start": [
+      12.91647783250515,
+      77.57201403379442
+     ],
+     "end": [
+      12.915544541790734,
+      77.5719764828682
+     ],
+     "from_landmark": "Dr Vishnuvardhan Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 20.07,
+     "start": [
+      12.916358910709315,
+      77.57067561149599
+     ],
+     "end": [
+      12.916178521033265,
+      77.57066890597343
+     ],
+     "from_landmark": "Dr vishnuvardhan Road",
+     "to_landmark": "1st cross",
+     "work_type": "Others",
+     "other_work": "CC Road Improvements to Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 139.79,
+     "start": [
+      12.916135384352293,
+      77.5706769526005
+     ],
+     "end": [
+      12.916016431648032,
+      77.5719577074051
+     ],
+     "from_landmark": "3rd Main",
+     "to_landmark": "1st Main",
+     "work_type": "Others",
+     "other_work": "CC Road Improvements to Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 63.6,
+     "start": [
+      12.916109240905664,
+      77.57068634033205
+     ],
+     "end": [
+      12.915549770492088,
+      77.57065683603288
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "CC Road Improvements to Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0203",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0203",
+     "series": "S12865"
+    },
+    "section3_street_id": "W0203",
+    "note": ""
+   }
+  }
+ ]
+}

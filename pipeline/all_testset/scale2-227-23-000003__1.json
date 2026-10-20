@@ -1,0 +1,87 @@
+{
+ "file": "227-23-000003__1",
+ "job_from_filename": "227-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0970",
+    "W0972",
+    "W0968",
+    "W1113",
+    "W0978",
+    "W0976",
+    "W0974",
+    "W0970"
+   ],
+   "street_id": "W1113",
+   "segment_no": "192/S-W1113/S11713",
+   "ward_no": 192,
+   "ward_name": "Begur",
+   "zone": "Bommanahalli",
+   "street_name": "Mahaganapathi Temple Rd 6th Crs",
+   "significant_landmark": "Patel Layout",
+   "total_length_m": 193.3,
+   "job_no": "227-23-000003",
+   "work_name": "Modified Estimate of Improvements to Roads and Drains at Patel Layout in Ward No 227 Begur",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/170/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-05-23",
+   "dlp_to": "2023-05-22",
+   "contractor_name": "VBConstructions",
+   "contractor_reg_no": "CBSC1CIVIL148642020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 67.6,
+     "start": [
+      12.88617248277739,
+      77.62706349457297
+     ],
+     "end": [
+      12.886127341101414,
+      77.62768537783673
+     ],
+     "from_landmark": "W1113",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 125.7,
+     "start": [
+      12.88536277752745,
+      77.62699178369505
+     ],
+     "end": [
+      12.88647863899956,
+      77.62697891083663
+     ],
+     "from_landmark": "W0978",
+     "to_landmark": "1st Cross",
+     "work_type": "Others",
+     "other_work": "CC Drain CC Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W1113",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "192",
+     "kind": "S",
+     "street_id": "W1113",
+     "series": "S11713"
+    },
+    "section3_street_id": "W1113",
+    "note": ""
+   }
+  }
+ ]
+}

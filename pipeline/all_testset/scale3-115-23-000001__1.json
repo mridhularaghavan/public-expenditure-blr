@@ -1,0 +1,311 @@
+{
+ "file": "115-23-000001__1",
+ "job_from_filename": "115-23-000001__1",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0783",
+    "W0516"
+   ],
+   "street_id": "W0783",
+   "segment_no": "150/S-W0783/S11861",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "Existing Rd",
+   "significant_landmark": "Devarabisanahalli lake road",
+   "total_length_m": 56.28,
+   "job_no": "115-23-000001",
+   "work_name": "Maintenance to drains and roads to Flood Affected areas and supply of dewatering pumps and other miscellance items in ward no 150 Bellandur",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/218/2022-23",
+   "work_order_date": "2023-01-04",
+   "extension_days": null,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2023-07-02",
+   "contractor_name": "BSUMASHANKAR",
+   "contractor_reg_no": "CBSC1CIVIL126032020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.28,
+     "start": [
+      12.924710287213168,
+      77.6893150806427
+     ],
+     "end": [
+      12.92435474831134,
+      77.68900394439699
+     ],
+     "from_landmark": "Devarabisanahalli lake road",
+     "to_landmark": "Ch 55 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0783",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W0783",
+     "series": "S11861"
+    },
+    "section3_street_id": "W0783",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1223",
+    "W0790",
+    "W1531",
+    "W1529",
+    "W0231",
+    "W0233",
+    "W0136",
+    "W0128",
+    "W0130",
+    "W0505"
+   ],
+   "street_id": "W0136",
+   "segment_no": "150/S-W0136/S9679",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Devarabisanahalli and Cross roads",
+   "total_length_m": 265.22,
+   "job_no": "115-23-000001",
+   "work_name": "Maintenance to drains and roads to Flood Affected areas and supply of dewatering pumps and er miscellance items in ward no 150 Bellandur",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/218/2022-23",
+   "work_order_date": "2023-01-04",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2023-05-02",
+   "contractor_name": "BSUMASHANKAR",
+   "contractor_reg_no": "CBSC1CIVIL126032020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 108.3,
+     "start": [
+      12.912723641453024,
+      77.6984278857708
+     ],
+     "end": [
+      12.912650438796097,
+      77.69942432164198
+     ],
+     "from_landmark": "MK Bar beside road",
+     "to_landmark": "ch 108",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of road"
+    },
+    {
+     "n": 3,
+     "length_m": 80.32,
+     "start": [
+      12.907503976832656,
+      77.69452258944513
+     ],
+     "end": [
+      12.907872611375842,
+      77.69494771957399
+     ],
+     "from_landmark": "doddaharina halli school beside road",
+     "to_landmark": "ch 80 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": null,
+     "length_m": 45.35,
+     "start": [
+      12.940706399495634,
+      77.69683063030244
+     ],
+     "end": [
+      12.940298601562674,
+      77.69682279480935
+     ],
+     "from_landmark": "SLS Apprt Kadubisanahalli",
+     "to_landmark": "ch 45 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": null,
+     "length_m": 31.25,
+     "start": [
+      12.92550763364474,
+      77.69160300493242
+     ],
+     "end": [
+      12.925554690075877,
+      77.69131869077684
+     ],
+     "from_landmark": "2nd Cross Devarabisanahalli",
+     "to_landmark": "ch 30 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0136",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W0136",
+     "series": "S9679"
+    },
+    "section3_street_id": "W0136",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0783",
+    "W0793",
+    "W0516",
+    "W1399",
+    "W0920",
+    "W1117",
+    "W0942",
+    "W0958",
+    "W1034",
+    "W0950",
+    "W0948",
+    "W0446"
+   ],
+   "street_id": null,
+   "segment_no": "150/S-W1117/S5547",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "adandara Rd",
+   "significant_landmark": "Raghavendra house road BWSSB Treatment devarabisanahalli Mr Babu House road Cross asi layout",
+   "total_length_m": 704.13,
+   "job_no": "115-23-000001",
+   "work_name": "Maintenance to drains and road to flood affected areas and supply of dewatering pumps and miscellaneous items in ward no 10 Bellandur",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/218/2022-23",
+   "work_order_date": "2023-01-04",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-02-05",
+   "contractor_name": "BSUMASHANKAR",
+   "contractor_reg_no": "CBSC1CIVIL126032020",
+   "segments": [
+    {
+     "n": null,
+     "length_m": 133.74,
+     "start": [
+      12.92009869921532,
+      77.6877808570862
+     ],
+     "end": [
+      12.921301275722287,
+      77.68780231475831
+     ],
+     "from_landmark": "Mr Babu House road",
+     "to_landmark": "ch 135 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain and slab"
+    },
+    {
+     "n": null,
+     "length_m": 117.97,
+     "start": [
+      12.924676301898849,
+      77.68930435216664
+     ],
+     "end": [
+      12.924545589108348,
+      77.69037723541261
+     ],
+     "from_landmark": "BWSSB Treatment devarabisanahalli",
+     "to_landmark": "ch 118 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": null,
+     "length_m": 170.25,
+     "start": [
+      12.903981001106441,
+      77.67589330673219
+     ],
+     "end": [
+      12.903769228813102,
+      77.67744898796082
+     ],
+     "from_landmark": "1st Cross Tulasi layout",
+     "to_landmark": "ch 170 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": null,
+     "length_m": 230.03,
+     "start": [
+      12.909296165480724,
+      77.68383264541627
+     ],
+     "end": [
+      12.907277828124872,
+      77.6833713054657
+     ],
+     "from_landmark": "Junnasandra Main road",
+     "to_landmark": "ch 230 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": null,
+     "length_m": 52.14,
+     "start": [
+      12.9223365325987,
+      77.67212077975275
+     ],
+     "end": [
+      12.9221992828808,
+      77.67258077859888
+     ],
+     "from_landmark": "Raghavendra house road",
+     "to_landmark": "ch 52 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1117",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W1117",
+     "series": "S5547"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

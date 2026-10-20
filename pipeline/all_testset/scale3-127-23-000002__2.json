@@ -1,0 +1,358 @@
+{
+ "file": "127-23-000002__2",
+ "job_from_filename": "127-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0166",
+    "W0243",
+    "W0190",
+    "W0173",
+    "W0148",
+    "W0045",
+    "W0158",
+    "W"
+   ],
+   "street_id": "W0166",
+   "segment_no": "127/C-W0166/S044726",
+   "ward_no": 127,
+   "ward_name": "Mudalapalya",
+   "zone": "WEST",
+   "street_name": "NA, Chowdeshwari Temple Behind Rd, 4th Crs, Maheshwaramma Temple Behind Rd, 3rd Crs, 4th Crs Lakshmi",
+   "significant_landmark": "KALYANANAGARA AND SHAKTHIGARDEN BDA SURROUNDING",
+   "total_length_m": 1533.99,
+   "job_no": "127-23-000002",
+   "work_name": "Comprehensive Developments of roads , drain and Footpath in Adharshanagar surroundings, Byraveshwaranagara surrounidngs, BDA layout, surrounding and Kalyana surrounding in Mudalapalya ward in ward No 127 (Package - GRN-5)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/96/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": null,
+   "dlp_from": "2023-03-15",
+   "dlp_to": "2024-03-31",
+   "contractor_name": "YOGESH MARIYAPPA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 92.89,
+     "start": [
+      12.974564,
+      77.520254
+     ],
+     "end": [
+      12.973772,
+      77.519969
+     ],
+     "from_landmark": "4TH A MAIN ROAD",
+     "to_landmark": "1ST A MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 53.01,
+     "start": [
+      12.970566,
+      77.518867
+     ],
+     "end": [
+      12.970117,
+      77.518698
+     ],
+     "from_landmark": "3RD MAIN ROAD",
+     "to_landmark": "10TH CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 55.15,
+     "start": [
+      12.971058,
+      77.518953
+     ],
+     "end": [
+      12.970566,
+      77.518867
+     ],
+     "from_landmark": "9TH CROSS ROAD",
+     "to_landmark": "9TH B MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 40.8,
+     "start": [
+      12.971002,
+      77.519207
+     ],
+     "end": [
+      12.970639,
+      77.519142
+     ],
+     "from_landmark": "4TH A MAIN ROAD",
+     "to_landmark": "1ST MAIN ROAD BYRAVESHW ARANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 69.82,
+     "start": [
+      12.970636,
+      77.51914
+     ],
+     "end": [
+      12.970027,
+      77.518971
+     ],
+     "from_landmark": "4TH B MAIN ROAD",
+     "to_landmark": "4TH MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 111.81,
+     "start": [
+      12.970967,
+      77.519447
+     ],
+     "end": [
+      12.969974,
+      77.519256
+     ],
+     "from_landmark": "3RD MAIN ROAD",
+     "to_landmark": "10TH CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 54.84,
+     "start": [
+      12.96923,
+      77.518914
+     ],
+     "end": [
+      12.969136,
+      77.51941
+     ],
+     "from_landmark": "2ND MAIN ROAD CC ROAD",
+     "to_landmark": "9TH MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 105.42,
+     "start": [
+      12.965904,
+      77.521273
+     ],
+     "end": [
+      12.964958,
+      77.521158
+     ],
+     "from_landmark": "4TH CROSS ROAD",
+     "to_landmark": "5TH CROSS ROAD SHAKTHIGAR DEN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 116.06,
+     "start": [
+      12.965869,
+      77.522177
+     ],
+     "end": [
+      12.965769,
+      77.523242
+     ],
+     "from_landmark": "5TH CROSS ROAD",
+     "to_landmark": "6TH CROSS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 123.13,
+     "start": [
+      12.969589,
+      77.520429
+     ],
+     "end": [
+      12.968481,
+      77.520324
+     ],
+     "from_landmark": "7TH MAIN ROAD",
+     "to_landmark": "3RD MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 69.81,
+     "start": [
+      12.967597,
+      77.523116
+     ],
+     "end": [
+      12.966986,
+      77.522958
+     ],
+     "from_landmark": "8TH CROSS ROAD",
+     "to_landmark": "3RD CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 81.75,
+     "start": [
+      12.966964,
+      77.522799
+     ],
+     "end": [
+      12.966878,
+      77.523547
+     ],
+     "from_landmark": "3RD CROSS ROAD",
+     "to_landmark": "6TH CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 56.89,
+     "start": [
+      12.966423,
+      77.522185
+     ],
+     "end": [
+      12.96591,
+      77.522139
+     ],
+     "from_landmark": "7TH MAIN ROAD",
+     "to_landmark": "7TH CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 115.66,
+     "start": [
+      12.967528,
+      77.522031
+     ],
+     "end": [
+      12.966493,
+      77.521881
+     ],
+     "from_landmark": "10TH F CROSS",
+     "to_landmark": "VISHWABHARATHI HIGH SCHOOL",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 117.05,
+     "start": [
+      12.967593,
+      77.521712
+     ],
+     "end": [
+      12.966542,
+      77.521585
+     ],
+     "from_landmark": "4TH CROSS ROAD",
+     "to_landmark": "6TH CROSS ROAD SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 40.22,
+     "start": [
+      12.967853,
+      77.520267
+     ],
+     "end": [
+      12.967764,
+      77.520626
+     ],
+     "from_landmark": "3RD CROSS ROAD DEAD END",
+     "to_landmark": "1ST CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 45.09,
+     "start": [
+      12.96777,
+      77.520637
+     ],
+     "end": [
+      12.967678,
+      77.521042
+     ],
+     "from_landmark": "3RD MAIN ROAD",
+     "to_landmark": "10TH CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 82.55,
+     "start": [
+      12.969132,
+      77.520803
+     ],
+     "end": [
+      12.968391,
+      77.520712
+     ],
+     "from_landmark": "1ST CROSS ROAD",
+     "to_landmark": "16TH CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 102.04,
+     "start": [
+      12.967374,
+      77.522629
+     ],
+     "end": [
+      12.966465,
+      77.522473
+     ],
+     "from_landmark": "5TH A CROSS ROAD",
+     "to_landmark": "ARCH DEAD END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0166",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "127",
+     "kind": "C",
+     "street_id": "W0166",
+     "series": "S044726"
+    },
+    "section3_street_id": "W0166",
+    "note": ""
+   }
+  }
+ ]
+}

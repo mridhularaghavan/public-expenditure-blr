@@ -1,0 +1,183 @@
+{
+ "file": "054-23-000001__3",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0200",
+    "W0081",
+    "W0080",
+    "W0079",
+    "W0090",
+    "W0208",
+    "W0147",
+    "W"
+   ],
+   "street_id": "W0200",
+   "segment_no": "54/S-W0200/S010033",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "Kaveri Nagar Near Society Mahadevapura Post Whitefield Rd, 14th Crs, NA, Om Shakthi Lyt 4th Crs, Om S",
+   "significant_landmark": "Byrathi",
+   "total_length_m": 1211.69,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Hoodi ward no.54 and Dodd",
+   "sanctioned_amount": 106700000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/103/2/22-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": null,
+   "dlp_from": "2022-08-26",
+   "dlp_to": "2025-08-26",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 160.57,
+     "start": [
+      13.053963,
+      77.649001
+     ],
+     "end": [
+      13.054716,
+      77.648384
+     ],
+     "from_landmark": "Shema School",
+     "to_landmark": "Chruch",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 166.42,
+     "start": [
+      13.053205,
+      77.650338
+     ],
+     "end": [
+      13.053928,
+      77.648992
+     ],
+     "from_landmark": "Blessing Main road",
+     "to_landmark": "Shema school",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 153.26,
+     "start": [
+      13.052938,
+      77.650138
+     ],
+     "end": [
+      13.053597,
+      77.648896
+     ],
+     "from_landmark": "Blessing MR",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 88.12,
+     "start": [
+      13.052883,
+      77.650217
+     ],
+     "end": [
+      13.05253,
+      77.650945
+     ],
+     "from_landmark": "Blessing MR",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 59.47,
+     "start": [
+      13.067919,
+      77.656043
+     ],
+     "end": [
+      13.067884,
+      77.65659
+     ],
+     "from_landmark": "CH:0",
+     "to_landmark": "CH:47",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 197.48,
+     "start": [
+      13.068041,
+      77.65493
+     ],
+     "end": [
+      13.069814,
+      77.654869
+     ],
+     "from_landmark": "w0080",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 244.64,
+     "start": [
+      13.065351,
+      77.655482
+     ],
+     "end": [
+      13.066634,
+      77.654572
+     ],
+     "from_landmark": "w0090",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 141.73,
+     "start": [
+      13.065318,
+      77.655858
+     ],
+     "end": [
+      13.066599,
+      77.65586
+     ],
+     "from_landmark": "w0090",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0200",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0200",
+     "series": "S010033"
+    },
+    "section3_street_id": "W0200",
+    "note": ""
+   }
+  }
+ ]
+}

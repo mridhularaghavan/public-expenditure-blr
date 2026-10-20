@@ -1,0 +1,400 @@
+{
+ "file": "089-23-000003__1",
+ "job_from_filename": "089-23-000003__1",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Certificate / Cover Letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 89,
+   "ward_name": "Devasandra",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0402",
+   "segment_no": "55/S-W0402/S11722",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Main Kamadenu Layout",
+   "total_length_m": 98.54,
+   "job_no": "089-23-000003",
+   "work_name": "Repairs and Improvements of Footpaths and Surrounding Area in Ward No-89 Devasandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/09/98/203/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Saravana",
+   "contractor_reg_no": "BBMPC2CIVIL252021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 98.54,
+     "start": [
+      12.99529301207689,
+      77.6862680912018
+     ],
+     "end": [
+      12.994778149338066,
+      77.6870083808899
+     ],
+     "from_landmark": "W0309",
+     "to_landmark": "W0319",
+     "work_type": "Others",
+     "other_work": "1side RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0402",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0402",
+     "series": "S11722"
+    },
+    "section3_street_id": "W0402",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0299",
+   "segment_no": "55/S-W0299/S11723",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "4th Crs",
+   "significant_landmark": "cross Kamadenu layout",
+   "total_length_m": 119.61,
+   "job_no": "089-23-000003",
+   "work_name": "Repairs and Improvements of Footpaths and Surrounding Area in Ward No-89 Devasandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/09/98/203/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-22",
+   "dlp_to": "2023-07-21",
+   "contractor_name": "Saravana",
+   "contractor_reg_no": "BBMPC2CIVIL252021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 119.61,
+     "start": [
+      12.997574599079273,
+      77.6863217353821
+     ],
+     "end": [
+      12.996503065985232,
+      77.68641829490663
+     ],
+     "from_landmark": "W0394",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0299",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0299",
+     "series": "S11723"
+    },
+    "section3_street_id": "W0299",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0309",
+    "W0400",
+    "W0317",
+    "W0398",
+    "W0402",
+    "W0344",
+    "W0400",
+    "W0394",
+    "W0303",
+    "W0305",
+    "W0307",
+    "W0398",
+    "W0404",
+    "W0396",
+    "W0289",
+    "W0394",
+    "W0297",
+    "W0299",
+    "W0289",
+    "W0394",
+    "W0297",
+    "W0299",
+    "W0028",
+    "W0039",
+    "W0037",
+    "W0064",
+    "W0065",
+    "W0060",
+    "W0166",
+    "W0185",
+    "W0164",
+    "W0181",
+    "W0170",
+    "W0062"
+   ],
+   "street_id": "W0026",
+   "segment_no": "55/S-W0026/S11748",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs",
+   "significant_landmark": "DEVASANDRA SURROUNDING",
+   "total_length_m": 1126.37,
+   "job_no": "089-23-000003",
+   "work_name": "REPAIRS AND IMPROVEMENTS OF FOOTPATHS AND SURROUNDING AREA IN WARD NO.89, DEVASANDRA",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/KPD/TND/NPW/09/98/203/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2024-05-29",
+   "contractor_name": "SARAVANA",
+   "contractor_reg_no": "BBMPC2CIVIL252021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 436.47,
+     "start": [
+      12.994676222070263,
+      77.68564581871034
+     ],
+     "end": [
+      12.997862082780932,
+      77.68782645463943
+     ],
+     "from_landmark": "W0344",
+     "to_landmark": "ORR",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 4,
+     "length_m": 435.68,
+     "start": [
+      12.99474940062574,
+      77.68565118312836
+     ],
+     "end": [
+      12.997945714340734,
+      77.6878345012665
+     ],
+     "from_landmark": "W0344",
+     "to_landmark": "ORR LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 5,
+     "length_m": 117.59,
+     "start": [
+      12.996510906488092,
+      77.68677771091463
+     ],
+     "end": [
+      12.996390685417147,
+      77.68569946289064
+     ],
+     "from_landmark": "W0309",
+     "to_landmark": "W0289 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 7,
+     "length_m": 118.07,
+     "start": [
+      12.996456022962917,
+      77.68677771091463
+     ],
+     "end": [
+      12.996343642373535,
+      77.68569449847261
+     ],
+     "from_landmark": "W0309",
+     "to_landmark": "W0289 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILT"
+    },
+    {
+     "n": 14,
+     "length_m": 2.12,
+     "start": [
+      13.005886990576526,
+      77.69474957138301
+     ],
+     "end": [
+      13.005868370085414,
+      77.69474554806949
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 20,
+     "length_m": 2.54,
+     "start": [
+      13.003504536388911,
+      77.69550427794456
+     ],
+     "end": [
+      13.003484935683693,
+      77.6954922004001
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0064",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 22,
+     "length_m": 3.09,
+     "start": [
+      13.00412587794228,
+      77.69578959792854
+     ],
+     "end": [
+      13.00410072376612,
+      77.69577752948497
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0060",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 26,
+     "length_m": 2.87,
+     "start": [
+      13.003776986031326,
+      77.69756555557252
+     ],
+     "end": [
+      13.003752158498369,
+      77.69755817949772
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0164",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 32,
+     "length_m": 3.42,
+     "start": [
+      13.003313102768162,
+      77.6972121745348
+     ],
+     "end": [
+      13.003303955765524,
+      77.69724234938622
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0181",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 38,
+     "length_m": 2.05,
+     "start": [
+      13.003556151571962,
+      77.69749514758588
+     ],
+     "end": [
+      13.003538510940997,
+      77.69748978316784
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0170",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 39,
+     "length_m": 2.47,
+     "start": [
+      13.003744971580463,
+      77.6956068724394
+     ],
+     "end": [
+      13.00372471753994,
+      77.69559748470785
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0062",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    }
+   ],
+   "road": {
+    "road_key": "W0026",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0026",
+     "series": "S11748"
+    },
+    "section3_street_id": "W0026",
+    "note": ""
+   }
+  }
+ ]
+}

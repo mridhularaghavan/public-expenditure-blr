@@ -1,0 +1,390 @@
+{
+ "file": "051-23-000001__1",
+ "job_from_filename": "051-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0026",
+    "W0011",
+    "W0024",
+    "W0014",
+    "W0018",
+    "W0022",
+    "W"
+   ],
+   "street_id": "W0026",
+   "segment_no": "51/S-W0026/S110006",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Om Shakthi Lyt 3rd Crs, 1st Main Rd, 2nd Crs, 1st Crs, Om Shakthi Lyt 4th Crs, 4th Crs Lakshmi",
+   "significant_landmark": "VIJINAPURA SURROUNDINGS",
+   "total_length_m": 1789.51,
+   "job_no": "051-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layouts & surrounding area roads of Ward No-51 Vijinapura (Consisting of 2 Works) (Package-7) (GO Sl.No",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/KPD/TND/04/7/93/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2023-02-21",
+   "dlp_to": "2024-02-20",
+   "contractor_name": "V H RANGASWAMY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 37.6,
+     "start": [
+      13.011695,
+      77.666876
+     ],
+     "end": [
+      13.011632,
+      77.667217
+     ],
+     "from_landmark": "W0007",
+     "to_landmark": "HALF ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 38.41,
+     "start": [
+      13.011656,
+      77.666873
+     ],
+     "end": [
+      13.011596,
+      77.667222
+     ],
+     "from_landmark": "W0007",
+     "to_landmark": "HALF ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 23.74,
+     "start": [
+      13.010963,
+      77.66682
+     ],
+     "end": [
+      13.011178,
+      77.666809
+     ],
+     "from_landmark": "W0012",
+     "to_landmark": "W0008",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 49.61,
+     "start": [
+      13.009071,
+      77.671828
+     ],
+     "end": [
+      13.008623,
+      77.671804
+     ],
+     "from_landmark": "W0112",
+     "to_landmark": "HALF ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 78.09,
+     "start": [
+      13.009071,
+      77.671813
+     ],
+     "end": [
+      13.008367,
+      77.671769
+     ],
+     "from_landmark": "W0091",
+     "to_landmark": "W0079",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 114.96,
+     "start": [
+      13.007294,
+      77.670771
+     ],
+     "end": [
+      13.006267,
+      77.670718
+     ],
+     "from_landmark": "W0091",
+     "to_landmark": "W0079",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 89.46,
+     "start": [
+      13.008655,
+      77.670932
+     ],
+     "end": [
+      13.008598,
+      77.671754
+     ],
+     "from_landmark": "W0091",
+     "to_landmark": "W0079",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 91.05,
+     "start": [
+      13.008669,
+      77.670929
+     ],
+     "end": [
+      13.008612,
+      77.671766
+     ],
+     "from_landmark": "W0091",
+     "to_landmark": "W0079",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 88.77,
+     "start": [
+      13.009034,
+      77.670949
+     ],
+     "end": [
+      13.008986,
+      77.671766
+     ],
+     "from_landmark": "W0464",
+     "to_landmark": "W0476",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 90.08,
+     "start": [
+      13.009054,
+      77.670949
+     ],
+     "end": [
+      13.009,
+      77.671778
+     ],
+     "from_landmark": "M0043",
+     "to_landmark": "W0012",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 119.51,
+     "start": [
+      13.003393,
+      77.67589
+     ],
+     "end": [
+      13.002313,
+      77.675935
+     ],
+     "from_landmark": "W0007",
+     "to_landmark": "W0013",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 122.4,
+     "start": [
+      13.012081,
+      77.666874
+     ],
+     "end": [
+      13.010983,
+      77.666847
+     ],
+     "from_landmark": "W0007",
+     "to_landmark": "W0009",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 108.09,
+     "start": [
+      13.011676,
+      77.666868
+     ],
+     "end": [
+      13.011509,
+      77.66785
+     ],
+     "from_landmark": "W0004",
+     "to_landmark": "W0012",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 69.65,
+     "start": [
+      13.011506,
+      77.667531
+     ],
+     "end": [
+      13.010889,
+      77.667402
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 132.31,
+     "start": [
+      13.010952,
+      77.666474
+     ],
+     "end": [
+      13.010821,
+      77.666686
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 120.82,
+     "start": [
+      13.010565,
+      77.666517
+     ],
+     "end": [
+      13.010482,
+      77.667627
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "W0023",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 113.61,
+     "start": [
+      13.010189,
+      77.666517
+     ],
+     "end": [
+      13.010074,
+      77.667558
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 78.92,
+     "start": [
+      13.00987,
+      77.666528
+     ],
+     "end": [
+      13.009802,
+      77.667252
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 70.76,
+     "start": [
+      13.009572,
+      77.666544
+     ],
+     "end": [
+      13.00951,
+      77.667193
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 83.94,
+     "start": [
+      13.009133,
+      77.666592
+     ],
+     "end": [
+      13.009034,
+      77.667359
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 67.73,
+     "start": [
+      13.008684,
+      77.666608
+     ],
+     "end": [
+      13.00859,
+      77.667225
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0005",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0026",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0026",
+     "series": "S110006"
+    },
+    "section3_street_id": "W0026",
+    "note": ""
+   }
+  }
+ ]
+}

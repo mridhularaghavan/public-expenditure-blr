@@ -1,0 +1,102 @@
+{
+ "file": "088-23-000003__1",
+ "job_from_filename": "088-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0801",
+    "W0793",
+    "W0799",
+    "W0664",
+    "W0793",
+    "W0801",
+    "W0799"
+   ],
+   "street_id": "W0799",
+   "segment_no": "53/S-W0799/S12339",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "old Devasandra Manjunath Layout cross road one,crossroad two,Cross road three",
+   "total_length_m": 241.62,
+   "job_no": "088-23-000003",
+   "work_name": "Improvements to Roads & Drains at old devasandra surrounding areas in ward no. 88 Basavanapura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/09/82/180/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Hanuantalah",
+   "contractor_reg_no": "CBSC1CIVIL12772019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 44.7,
+     "start": [
+      13.005643335254563,
+      77.70422407052136
+     ],
+     "end": [
+      13.006029862078458,
+      77.70433741667027
+     ],
+     "from_landmark": "W0799",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 79.48,
+     "start": [
+      13.005415122147184,
+      77.70388200770998
+     ],
+     "end": [
+      13.006101409380587,
+      77.70408710439382
+     ],
+     "from_landmark": "W0799",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC road"
+    },
+    {
+     "n": 1,
+     "length_m": 117.44,
+     "start": [
+      13.004850625563808,
+      77.70405961921644
+     ],
+     "end": [
+      13.005680074939946,
+      77.70399043800136
+     ],
+     "from_landmark": "Devasandra Main road",
+     "to_landmark": "W0793",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0799",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0799",
+     "series": "S12339"
+    },
+    "section3_street_id": "W0799",
+    "note": ""
+   }
+  }
+ ]
+}

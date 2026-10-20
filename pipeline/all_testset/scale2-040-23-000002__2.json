@@ -1,0 +1,167 @@
+{
+ "file": "040-23-000002__2",
+ "job_from_filename": "040-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1989",
+    "W0175",
+    "W2005",
+    "W1424",
+    "W1991",
+    "W2007",
+    "W1406",
+    "W"
+   ],
+   "street_id": "W1989",
+   "segment_no": "40/S-W1989/S045803",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "1st Main Rd 6th Crs Bank Avenue Horamavu, NA, 7th Crs Ajanappa Lyl, 2nd Main Rd 6th Crs Bank Avenue",
+   "significant_landmark": "Soundaraya Layout",
+   "total_length_m": 661.62,
+   "job_no": "040-23-000002",
+   "work_name": "Improvements roads and Drains and other Allied Works at Soundaraya Layout & Surrounding Area in Ward No:40",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": null,
+   "work_order_no": "23/2022-23",
+   "work_order_date": "2022-06-02",
+   "extension_days": null,
+   "dlp_from": "2022-09-01",
+   "dlp_to": "2024-08-31",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 127.47,
+     "start": [
+      13.001192,
+      77.489731
+     ],
+     "end": [
+      13.000083,
+      77.48941
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 54.18,
+     "start": [
+      13.000274,
+      77.488626
+     ],
+     "end": [
+      13.000149,
+      77.489109
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 132.84,
+     "start": [
+      13.00132,
+      77.489447
+     ],
+     "end": [
+      13.000162,
+      77.489123
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 52.73,
+     "start": [
+      13.001455,
+      77.489106
+     ],
+     "end": [
+      13.000998,
+      77.48897
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 52.24,
+     "start": [
+      13.00161,
+      77.488736
+     ],
+     "end": [
+      13.001147,
+      77.48864
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 143.42,
+     "start": [
+      13.003382,
+      77.490386
+     ],
+     "end": [
+      13.00214,
+      77.490131
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 98.74,
+     "start": [
+      13.002051,
+      77.490104
+     ],
+     "end": [
+      13.001171,
+      77.489957
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1989",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1989",
+     "series": "S045803"
+    },
+    "section3_street_id": "W1989",
+    "note": ""
+   },
+   "job_no_as_read": "02.06.2022"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "file": "095-23-000010__1",
+ "job_from_filename": "095-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0113",
+    "W0120",
+    "W0115",
+    "W0158",
+    "W0115",
+    "W0153",
+    "W0149",
+    "W0158",
+    "W0164",
+    "W0133",
+    "W0168",
+    "W0160",
+    "W0156",
+    "W0113",
+    "W0111",
+    "W0112",
+    "W0114",
+    "W0116",
+    "W0118"
+   ],
+   "street_id": "W0158",
+   "segment_no": "23/S-W0158/S11733",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "YALLAMMA TEMPLE AND GOVINDAPURA SURROUNDINGS",
+   "total_length_m": 863.73,
+   "job_no": "095-23-000010",
+   "work_name": "Improvements to Road and Drains at Yallamma Temple Road, Govindapura and Surrounding area in Ward No.95, Govindapura",
+   "sanctioned_amount": 5200000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/136/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2022-06-23",
+   "dlp_to": "2024-06-21",
+   "contractor_name": "VASANTHR",
+   "contractor_reg_no": "CBSC1CIVIL167242021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 87.43,
+     "start": [
+      13.035040063941803,
+      77.61523917317393
+     ],
+     "end": [
+      13.035156346628003,
+      77.61444121599199
+     ],
+     "from_landmark": "W0115",
+     "to_landmark": "W0224",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 2,
+     "length_m": 79.13,
+     "start": [
+      13.034914635365103,
+      77.61359363794328
+     ],
+     "end": [
+      13.034844081762758,
+      77.61432051658632
+     ],
+     "from_landmark": "W0215",
+     "to_landmark": "KEB RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 3,
+     "length_m": 117.43,
+     "start": [
+      13.035072727623213,
+      77.61525124311449
+     ],
+     "end": [
+      13.03610228465197,
+      77.61549264192583
+     ],
+     "from_landmark": "W0108",
+     "to_landmark": "W0120",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 4,
+     "length_m": 118.74,
+     "start": [
+      13.034505685501623,
+      77.61801123619081
+     ],
+     "end": [
+      13.033478734942186,
+      77.61771082878114
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "W0224",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 122.17,
+     "start": [
+      13.03347612183099,
+      77.61743456125261
+     ],
+     "end": [
+      13.03453965580357,
+      77.61771753430367
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "W0224",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 50.31,
+     "start": [
+      13.034829709730193,
+      77.61439561843873
+     ],
+     "end": [
+      13.03477744778654,
+      77.6148569583893
+     ],
+     "from_landmark": "KEB RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 7,
+     "length_m": 131.91,
+     "start": [
+      13.034962977636562,
+      77.61642605066301
+     ],
+     "end": [
+      13.033827585037573,
+      77.61607468128206
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "W0224",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 7,
+     "length_m": 156.61,
+     "start": [
+      13.03509885856525,
+      77.61501252651216
+     ],
+     "end": [
+      13.036475955306019,
+      77.615315613084
+     ],
+     "from_landmark": "W0108",
+     "to_landmark": "W0120",
+     "work_type": "Asphalting",
+     "other_work": "ASP"
+    }
+   ],
+   "road": {
+    "road_key": "W0158",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0158",
+     "series": "S11733"
+    },
+    "section3_street_id": "W0158",
+    "note": ""
+   }
+  }
+ ]
+}

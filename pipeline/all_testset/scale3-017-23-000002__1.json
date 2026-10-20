@@ -1,0 +1,187 @@
+{
+ "file": "017-23-000002__1",
+ "job_from_filename": "017-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0757",
+    "W0660",
+    "W0765",
+    "W0646",
+    "W0662",
+    "W0664",
+    "W0668",
+    "W0656",
+    "W0662",
+    "W0765",
+    "W0636",
+    "W0755"
+   ],
+   "street_id": "W0636",
+   "segment_no": "12/S-W0636/S11727",
+   "ward_no": 12,
+   "ward_name": "Shettihalli",
+   "zone": "Dasarahalli",
+   "street_name": "1st",
+   "significant_landmark": "Behind Union Bank, AGB Layout",
+   "total_length_m": 832.89,
+   "job_no": "017-23-000002",
+   "work_name": "Construction of Roads and Drains in Chikkasandra and AGB Layout in ward no.17 Shettyhalli Sub Division",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/DD/WO/151/2022-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 12,
+   "dlp_from": "2023-07-14",
+   "dlp_to": "2024-07-14",
+   "contractor_name": "ByadigereHonneshShivakumar",
+   "contractor_reg_no": "CBSC1CIVIL125172020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 109.27,
+     "start": [
+      13.069883266400813,
+      77.50569162466367
+     ],
+     "end": [
+      13.068971204354256,
+      77.5060670687008
+     ],
+     "from_landmark": "W0757",
+     "to_landmark": "W0757",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 144.84,
+     "start": [
+      13.070294223811631,
+      77.50594435575836
+     ],
+     "end": [
+      13.069080470849087,
+      77.50642981818118
+     ],
+     "from_landmark": "W0765",
+     "to_landmark": "W0765",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 108.61,
+     "start": [
+      13.068426701170033,
+      77.50555531998852
+     ],
+     "end": [
+      13.06874621446118,
+      77.50650286925242
+     ],
+     "from_landmark": "W0664",
+     "to_landmark": "W0664",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 110.04,
+     "start": [
+      13.068162376231438,
+      77.50566258971342
+     ],
+     "end": [
+      13.068487699137341,
+      77.50662205787204
+     ],
+     "from_landmark": "W0668",
+     "to_landmark": "W0668",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 37.87,
+     "start": [
+      13.068859256404735,
+      77.50491451169366
+     ],
+     "end": [
+      13.068969633588422,
+      77.50524525995755
+     ],
+     "from_landmark": "W0656",
+     "to_landmark": "W0656",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 52.46,
+     "start": [
+      13.068571694608945,
+      77.50489663343348
+     ],
+     "end": [
+      13.068722737192372,
+      77.50535550948798
+     ],
+     "from_landmark": "W0662",
+     "to_landmark": "W0662",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 163.13,
+     "start": [
+      13.070755447474792,
+      77.50617817080544
+     ],
+     "end": [
+      13.070395218282165,
+      77.5047181987083
+     ],
+     "from_landmark": "W0636",
+     "to_landmark": "W0636",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 106.67,
+     "start": [
+      13.069772889705469,
+      77.50535789659425
+     ],
+     "end": [
+      13.06887244585801,
+      77.50569758427467
+     ],
+     "from_landmark": "W0755",
+     "to_landmark": "W0755",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0636",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "12",
+     "kind": "S",
+     "street_id": "W0636",
+     "series": "S11727"
+    },
+    "section3_street_id": "W0636",
+    "note": ""
+   }
+  }
+ ]
+}

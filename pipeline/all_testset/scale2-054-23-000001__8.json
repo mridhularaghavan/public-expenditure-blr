@@ -1,0 +1,134 @@
+{
+ "file": "054-23-000001__8",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0070",
+    "W0173",
+    "W0171",
+    "W0170",
+    "W0170",
+    "W0178",
+    "W0180"
+   ],
+   "street_id": "W0178",
+   "segment_no": "54/S-W0178/S13069",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "MC Donalad beside road from Kothanur Main road, Rameshwara Nilaya Front road and Cross roads",
+   "total_length_m": 480.44,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re-construction of Deteriorated Road due to BWSSB water supply UGD coming under 110 villages in Hoodi ward no.54 and Doddanekundul Ward no.85 in Mahadevapura Assembly Constituency (Package.08) GO Sl no.34, 35, 40 (3 works)",
+   "sanctioned_amount": 10670000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/103/2022-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": null,
+   "dlp_from": "2023-01-30",
+   "dlp_to": "2026-01-29",
+   "contractor_name": "BRANGANATHA",
+   "contractor_reg_no": "CBSC1CIVIL156322020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 212.99,
+     "start": [
+      13.06941535683464,
+      77.65175493652441
+     ],
+     "end": [
+      13.069408383672819,
+      77.65372129970746
+     ],
+     "from_landmark": "MC Donalad beside road from Kothanur Main road",
+     "to_landmark": "CH 267 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 80.59,
+     "start": [
+      13.054721504114081,
+      77.65227959171055
+     ],
+     "end": [
+      13.055333770904722,
+      77.65258353259601
+     ],
+     "from_landmark": "Rameshwara Nilaya Front road",
+     "to_landmark": "CH 149 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 5,
+     "length_m": 77.63,
+     "start": [
+      13.054947995473524,
+      77.65154600148891
+     ],
+     "end": [
+      13.05469715845073,
+      77.65221476554872
+     ],
+     "from_landmark": "The Brand world Beside road",
+     "to_landmark": "Ch 79 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 7,
+     "length_m": 56.88,
+     "start": [
+      13.0545835734274,
+      77.64905705870859
+     ],
+     "end": [
+      13.054466766764333,
+      77.64854580421229
+     ],
+     "from_landmark": "Amasing grace house beside road",
+     "to_landmark": "Ch 57 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 8,
+     "length_m": 52.35,
+     "start": [
+      13.054323234826965,
+      77.64904186805201
+     ],
+     "end": [
+      13.05423868067831,
+      77.64856725947057
+     ],
+     "from_landmark": "Rediant shema opp road",
+     "to_landmark": "Ch 53 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    }
+   ],
+   "road": {
+    "road_key": "W0178",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0178",
+     "series": "S13069"
+    },
+    "section3_street_id": "W0178",
+    "note": ""
+   },
+   "job_no_as_read": "054-23-0000"
+  }
+ ]
+}

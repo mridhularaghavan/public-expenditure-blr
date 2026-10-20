@@ -1,0 +1,142 @@
+{
+ "file": "WB-RH--28153722-54-23-03 qc.pdf + WB-RH--01441894-54-23-03 road history.pdf",
+ "job_from_filename": "054-22-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "QUALITY CONTROL TEST REPORT",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 54,
+   "ward_name": "Hoody",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": "Varanasi, Bilishivale, and Byrathi area",
+   "total_length_m": null,
+   "job_no": "CQCE/BBMP/SRV/054/2022-23",
+   "work_name": "Repairs and Maintenance of Footpath and damaged roads in Varanasi, Bilishivale, and Byrathi area in Ward No.54 Hoody, BBMP, Bangalore",
+   "sanctioned_amount": null,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "Sri. S R Venugopal, Contractor, Bangalore",
+   "contractor_reg_no": null,
+   "segments": []
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0188",
+    "W0116",
+    "W0141",
+    "W0112",
+    "W0106"
+   ],
+   "street_id": "W0116",
+   "segment_no": "54/S-W0116/S12359",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Byrathi",
+   "total_length_m": 456.8,
+   "job_no": "054-22-000003",
+   "work_name": "Repairs and Maintenance of Footpath and damaged roads in Varanasi, Bilishivale, and Byrathi area in ward no.54 Hoodi",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/18-26/WO/23/ 2022-23",
+   "work_order_date": "2022-05-16",
+   "extension_days": 11,
+   "dlp_from": "2023-07-27",
+   "dlp_to": "2024-07-26",
+   "contractor_name": "SriSRVenuqopalContractor",
+   "contractor_reg_no": "Cbsctcivil127552020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 162.96,
+     "start": [
+      13.05364465158947,
+      77.6508462399087
+     ],
+     "end": [
+      13.05308552355739,
+      77.65223682870527
+     ],
+     "from_landmark": "Byrathi near chikken house road",
+     "to_landmark": "CH 00 to CH 162",
+     "work_type": "Others",
+     "other_work": "Desilt of drains Flagging course and Drain slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 99.52,
+     "start": [
+      13.058975041285528,
+      77.65313073826164
+     ],
+     "end": [
+      13.059214351300367,
+      77.65224541192508
+     ],
+     "from_landmark": "Byrathi Mla office beside road",
+     "to_landmark": "CH 00 to CH 99 LHS and 32 RHS",
+     "work_type": "Others",
+     "other_work": "Desilt of drains Flagging course and Drain slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 140.15,
+     "start": [
+      13.059127874038102,
+      77.65391409902546
+     ],
+     "end": [
+      13.058968425148947,
+      77.6551975550847
+     ],
+     "from_landmark": "7th cross Byrathi Mla office Opp road",
+     "to_landmark": "CH 00 to CH 138 RHS and LHS 8 mtr",
+     "work_type": "Others",
+     "other_work": "Desilt of drains Flagging course and Drain slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 54.17,
+     "start": [
+      13.059704836261272,
+      77.6539483640774
+     ],
+     "end": [
+      13.059835368610752,
+      77.6534665764746
+     ],
+     "from_landmark": "Ayyappa swamy temple back side road Byrathi Mla house road",
+     "to_landmark": "CH 00 to Ch 53",
+     "work_type": "Others",
+     "other_work": "Flagging course and Drain slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0116",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0116",
+     "series": "S12359"
+    },
+    "section3_street_id": "W0116",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

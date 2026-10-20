@@ -1,0 +1,893 @@
+{
+ "file": "WB-RH--33793910-job 003 ward-83 Road history.pdf + WB-RH--27875363-083-23-0000003 job code.pdf + WB-RH-L4-ifms356-69369107-4-PKG 2 road history.pdf + WB-RH--51195742-083-23-03 road history.pdf + WB-RH--85245788-83-23-03 road history.pdf",
+ "job_from_filename": "083-23-000003",
+ "n_sheets": 6,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0026",
+    "W0209"
+   ],
+   "street_id": "W0209",
+   "segment_no": "26/S-W0209/S12384",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs Rajaram Lyt",
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 77.92,
+   "job_no": "083-23-000003",
+   "work_name": "Ward Mainatainance In NRI Layout Horamavu Extenstion area and surrounding Area in Kalkere a Ward no-83(Part-2)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/19/178/2022-23",
+   "work_order_date": "2022-03-21",
+   "extension_days": 9,
+   "dlp_from": "2023-03-21",
+   "dlp_to": "2024-03-21",
+   "contractor_name": "NAGESH",
+   "contractor_reg_no": "13298",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 44.8,
+     "start": [
+      13.04361261827315,
+      77.67372109230982
+     ],
+     "end": [
+      13.043657516848695,
+      77.67413207484685
+     ],
+     "from_landmark": "9TH A CROSS VINAYAKA LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 33.12,
+     "start": [
+      13.037224063817021,
+      77.67857354244136
+     ],
+     "end": [
+      13.036926472574814,
+      77.6785853461819
+     ],
+     "from_landmark": "RAJARAO LAYOUT 5TH CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    }
+   ],
+   "road": {
+    "road_key": "W0209",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0209",
+     "series": "S12384"
+    },
+    "section3_street_id": "W0209",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Job Number Certificate",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "083-23-000003",
+   "work_name": "Comprehensive development of Roads drains and Other Civil Improvement Works in Ward No.83 under Manya Mukhya Manthrigala Amurth Nagarothana Yojane in Mahadevapura Constituency Package No. Amruth MDP-02 GO Sl no: 1 to 20, 20 Works",
+   "sanctioned_amount": 144500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": []
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0134",
+    "W0130",
+    "W0107",
+    "W0085",
+    "W0087",
+    "W0121",
+    "W0125",
+    "W0076",
+    "W0069",
+    "W0297",
+    "W0276",
+    "W0117",
+    "W0122",
+    "W0153",
+    "W0157",
+    "W0133",
+    "W0096",
+    "W0127",
+    "W0299",
+    "W0301",
+    "W0276",
+    "W0274"
+   ],
+   "street_id": "W0121",
+   "segment_no": "83/S-W0121/S9660",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "VSR Layout Kidder Joy school, Pattalamma Temple Cross kadugodi Cross roads",
+   "total_length_m": 1074.66,
+   "job_no": "083-23-000003",
+   "work_name": "Comprehensive development of roads and drains and other Civil Improvements works in ward no 83 under Manya Mukhya Manthrigala Nava-Nagarothana Yojane in Mahadevapura Constituency",
+   "sanctioned_amount": 144500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/07-02/186/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": 0,
+   "dlp_from": "2023-03-25",
+   "dlp_to": "2024-03-24",
+   "contractor_name": "KVENKATARAJIU",
+   "contractor_reg_no": "CBSC1CIVIL157122020",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 43.11,
+     "start": [
+      12.999034228790864,
+      77.75972709059715
+     ],
+     "end": [
+      12.998653967982872,
+      77.75964930653574
+     ],
+     "from_landmark": "Patalamma temple Opp road",
+     "to_landmark": "ch 43 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 14,
+     "length_m": 166.68,
+     "start": [
+      12.999968544109315,
+      77.76184737682344
+     ],
+     "end": [
+      13.001411172321777,
+      77.76209414005281
+     ],
+     "from_landmark": "Hanumanthappa Gardedn",
+     "to_landmark": "ch 167 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 15,
+     "length_m": 172.6,
+     "start": [
+      12.99993718253329,
+      77.76206731796266
+     ],
+     "end": [
+      13.001452987507214,
+      77.76235699653627
+     ],
+     "from_landmark": "Hanumanthappa Garden 1st Cross",
+     "to_landmark": "ch 186 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 18,
+     "length_m": 40.13,
+     "start": [
+      12.998741519492008,
+      77.76182994246483
+     ],
+     "end": [
+      12.998384779567314,
+      77.76177361607553
+     ],
+     "from_landmark": "5th Main new extension",
+     "to_landmark": "ch 39 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 19,
+     "length_m": 39.92,
+     "start": [
+      12.998689249938025,
+      77.76210486888887
+     ],
+     "end": [
+      12.998335123419922,
+      77.76204451918603
+     ],
+     "from_landmark": "SYN Enterprises provision store road",
+     "to_landmark": "Ch 38 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 113.37,
+     "start": [
+      12.998275013333474,
+      77.75559246540071
+     ],
+     "end": [
+      12.99921063824622
+     ],
+     "from_landmark": "Shree sairama Fruits Veg store beside",
+     "to_landmark": "ch 113 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 3,
+     "length_m": 42.01,
+     "start": [
+      12.990714093800529,
+      77.76440888643266
+     ],
+     "end": [
+      12.990342967729953,
+      77.76433646678926
+     ],
+     "from_landmark": "Main 2nd Cross",
+     "to_landmark": "ch 42 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": null,
+     "length_m": 41.94,
+     "start": [
+      12.990802954890066,
+      77.7641460299492
+     ],
+     "end": [
+      12.99045535103521
+     ],
+     "from_landmark": "Main 3rd Cross",
+     "to_landmark": "ch 43 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": null,
+     "length_m": 99.63,
+     "start": [
+      12.99893883695905
+     ],
+     "end": [
+      12.99982741098603
+     ],
+     "from_landmark": "IED GAH ground",
+     "to_landmark": "ch 100 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": null,
+     "length_m": 67.31,
+     "start": [
+      12.998578177099283
+     ],
+     "end": [
+      12.99845795702955
+     ],
+     "from_landmark": "Sharada school road",
+     "to_landmark": "ch 67 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 105.85,
+     "start": [
+      12.999777761127271
+     ],
+     "end": [
+      12.999699357119523
+     ],
+     "from_landmark": "Subramanya House road",
+     "to_landmark": "Ch 10t Mrts",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 142.11,
+     "start": [
+      12.990052861753385
+     ],
+     "end": [
+      12.991098287106276
+     ],
+     "from_landmark": "Muneshwara Layout 3rd B Cross",
+     "to_landmark": "ch 142 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0121",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "S",
+     "street_id": "W0121",
+     "series": "S9660"
+    },
+    "section3_street_id": "W0121",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0417",
+    "W0414",
+    "W0402",
+    "W0414",
+    "W0235",
+    "W0266",
+    "W0264",
+    "W0262",
+    "W0235",
+    "W0266",
+    "W0233",
+    "W0036",
+    "W0077",
+    "W0062",
+    "W0064",
+    "W0072",
+    "W0056",
+    "W0077",
+    "W0070",
+    "W0072",
+    "W0077",
+    "W0062",
+    "W0064",
+    "W0077",
+    "W0062",
+    "W0064",
+    "W0056",
+    "W0136",
+    "W0132",
+    "W0132",
+    "W0132",
+    "W0140",
+    "W0128",
+    "W0136",
+    "W0132",
+    "W0115"
+   ],
+   "street_id": "W0449",
+   "segment_no": null,
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Kindeer Joy International school road vsr layout Sri sathya sai bab and cross roads",
+   "total_length_m": 1696.03,
+   "job_no": "083-23-000003",
+   "work_name": "Comprehensive development of roads and drains and other Civil Improvements works in ward no 83 under Manya Mukhya Manthrigala Nava-Nagarothana Yojane in Mahadevapura Constituency",
+   "sanctioned_amount": 144500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/07-02/186/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": 0,
+   "dlp_from": "2025-03-25",
+   "dlp_to": "2026-03-24",
+   "contractor_name": "KVENKATARAJIU",
+   "contractor_reg_no": "CBSC1CIVIL157122020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 277.03,
+     "start": [
+      12.975547131034777,
+      77.7431577440767
+     ],
+     "end": [
+      12.9779203787761
+     ],
+     "from_landmark": "4th Cross road",
+     "to_landmark": "ch 277 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 2,
+     "length_m": 39.62,
+     "start": [
+      12.977575370599794,
+      77.7444612979889
+     ],
+     "end": [
+      12.977439458156454
+     ],
+     "from_landmark": "Vanishree House road",
+     "to_landmark": "ch 39 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 3,
+     "length_m": 280.91,
+     "start": [
+      12.990214902971267,
+      77.7602005004883
+     ],
+     "end": [
+      12.992655962718517
+     ],
+     "from_landmark": "vsr Layout 1st Main road",
+     "to_landmark": "ch 280Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 65.41,
+     "start": [
+      12.991030334592057,
+      77.7600932121277
+     ],
+     "end": [
+      12.990883975267513
+     ],
+     "from_landmark": "vst layout Cross road",
+     "to_landmark": "ch 66 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 160.32,
+     "start": [
+      12.991081298974962,
+      77.74838000535966
+     ],
+     "end": [
+      12.990723241267098
+     ],
+     "from_landmark": "7th Cross and 8th Cross",
+     "to_landmark": "ch 203 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": null,
+     "length_m": 117.11,
+     "start": [
+      12.997815040016192
+     ],
+     "end": [
+      12.99886565963859
+     ],
+     "from_landmark": "Sri sathya sai bab Ashram 2nd Main road",
+     "to_landmark": "ch 115 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": null,
+     "length_m": 42.57,
+     "start": [
+      12.998086842533969
+     ],
+     "end": [
+      12.998118204343788
+     ],
+     "from_landmark": "Venugopal swamy templo road",
+     "to_landmark": "ch 43 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": null,
+     "length_m": 43.01,
+     "start": [
+      12.998081615565292
+     ],
+     "end": [
+      12.99807638896475
+     ],
+     "from_landmark": "Now KB hosue road",
+     "to_landmark": "Ch 43 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 25,
+     "length_m": null,
+     "start": [
+      12.998403073934895
+     ],
+     "end": [
+      12.998408300896804
+     ],
+     "from_landmark": "Srl Gayathri road",
+     "to_landmark": "Ch 25 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 10,
+     "length_m": 31.97,
+     "start": [
+      12.998392620010723
+     ],
+     "end": [
+      12.99838739304871
+     ],
+     "from_landmark": "Srl Ranga Apprt",
+     "to_landmark": "ch 32 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 12,
+     "length_m": 23.83,
+     "start": [
+      12.998703624066472
+     ],
+     "end": [
+      12.998703624066472
+     ],
+     "from_landmark": "Cuvery Hospltal road",
+     "to_landmark": "Ch 24 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 14,
+     "length_m": 64.62,
+     "start": [
+      12.998534401319766
+     ],
+     "end": [
+      12.998445542997299
+     ],
+     "from_landmark": "Kindeer Joy International school road",
+     "to_landmark": "Ch 64 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 15,
+     "length_m": 73.53,
+     "start": [
+      12.9985259075109
+     ],
+     "end": [
+      12.998408300896804
+     ],
+     "from_landmark": "BESCOM",
+     "to_landmark": "CH 74 MTRS",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 17,
+     "length_m": 66.92,
+     "start": [
+      12.980306672220024
+     ],
+     "end": [
+      12.979718595458879
+     ],
+     "from_landmark": "Naidu Layout city tasty Tea Point",
+     "to_landmark": "ch 70 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 103.27,
+     "start": [
+      12.997971849197386
+     ],
+     "end": [
+      12.998883953970727
+     ],
+     "from_landmark": "Kindeer Joy International school road OPP",
+     "to_landmark": "CH 102 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0449",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0449",
+    "note": "segment_no not read"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Letter / Certificate",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 83,
+   "ward_name": null,
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": "Comprehensive Development of Roads Drains and Other Civil Improvement Works in Ward No.83 Under Manya Mukya Mantrigala Amruth Nagarothan Yojane in Mahadevapura Constituency Package No.02",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MD/TND/07-02/186//2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": []
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 83,
+   "ward_name": null,
+   "zone": "\u0cb5\u0cc8\u0c9f\u0ccd\u200c\u0cab\u0cc0\u0cb2\u0ccd\u0ca1\u0ccd",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "083-23-000003",
+   "work_name": "Comprehensive development of Roads drains and Other Civil Improvement Works in Ward No.83 under Manya Mukhya Manthrigala Amurth Nagarothana Yojane in Mahadevapura Constituency Package No. Amruth MDP-02 GO Sl no: 1 to 20. 20 Works",
+   "sanctioned_amount": 144500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E- PMT/WO/186/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "OPH Road From Govt School to Patalamma Temple",
+     "to_landmark": null,
+     "work_type": "Desilting Of Draim, New Rcc Drain And Slabs New Rcc Culvert And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Smt.Pushparaja illam House Road",
+     "to_landmark": null,
+     "work_type": "New Rcc Drain And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Abhiruddi Nilaya Front Road",
+     "to_landmark": null,
+     "work_type": "New Rcc Drain And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Lakshmivenkateswara Nilaya Road",
+     "to_landmark": null,
+     "work_type": "New Rcc Drain And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Somsing Layout RHS",
+     "to_landmark": null,
+     "work_type": "New Rcc Drain And Slabs New Culvert Drain And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Subramani Temple Opp Road",
+     "to_landmark": null,
+     "work_type": "New Rcc Drain And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Connecting Road From ECC Road to Prutnvi Layout",
+     "to_landmark": null,
+     "work_type": "New Rcc Drain And Slabs New Rcc Drain And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Ravi Road",
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Mythri Layout Main Road",
+     "to_landmark": null,
+     "work_type": "New Rcc Culvert And Slabs",
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Balamuri Ganapathi Temple Right Side Road Muneswara Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Balamuri Mahaganapathi Front Road Muneswara Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "From Rajkaluve to Anuka Residency Muneswara Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "3rd B Cross upto Sahi Manzil House Muneswara Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Smt Puspharaja illam House Road Muneswara Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Rajakaluve Beside Road Patalamma Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Connecting Road From ECC Road to Preuthvi Layout",
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Somsing Layout Lourd Castle#7, House Road",
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Abhiruddi Nilaya Front Road Somsing Layout",
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Lakshi Venkateswa Nilaya Road Somsing Layout",
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": "Subramaniswamy Temple Opp Road Railway Station Road Kadugodi",
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

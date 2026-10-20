@@ -1,0 +1,167 @@
+{
+ "file": "113-24-000009__1",
+ "job_from_filename": "113-24-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0025",
+    "W0021",
+    "W0172",
+    "I0025",
+    "I0025",
+    "W0026",
+    "W0026",
+    "W0026"
+   ],
+   "street_id": "I0025",
+   "segment_no": "80/S-I0025/S13366",
+   "ward_no": 80,
+   "ward_name": "Hoysala Nagara",
+   "zone": "East",
+   "street_name": "Anaihnayer Rd",
+   "significant_landmark": "Jairajanagra",
+   "total_length_m": 309.02,
+   "job_no": "113-24-000009",
+   "work_name": "MAINTENANCE OF CULVERTS AND DRAIN AT JAIRAJANAGRA CROSS ROADS IN WARD NO 113 JAIRAJANAGARA",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/36/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-18",
+   "dlp_to": "2025-05-17",
+   "contractor_name": "CHARANKUMAR",
+   "contractor_reg_no": "BBMP/PWD): CIVIL27717",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 25.66,
+     "start": [
+      12.978812954525747,
+      77.62631535530092
+     ],
+     "end": [
+      12.979036424673016,
+      77.62637436389925
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "026m",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road work"
+    },
+    {
+     "n": 10,
+     "length_m": 22.35,
+     "start": [
+      12.981957200230266,
+      77.62677066028118
+     ],
+     "end": [
+      12.981763136341607,
+      77.6267170161009
+     ],
+     "from_landmark": "Old Madaras Road Main road",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road work"
+    },
+    {
+     "n": 2,
+     "length_m": 77.77,
+     "start": [
+      12.978751532871115,
+      77.62635022401811
+     ],
+     "end": [
+      12.978661360627274,
+      77.62705765664579
+     ],
+     "from_landmark": "Cross road Left Side drain",
+     "to_landmark": "78m",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain and missing slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 48.12,
+     "start": [
+      12.97947290964442,
+      77.62641459703445
+     ],
+     "end": [
+      12.97985450665618,
+      77.62635290622713
+     ],
+     "from_landmark": "Jairajanabra Main Road Right side drain",
+     "to_landmark": "78m",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting drain and missing slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 85.63,
+     "start": [
+      12.97945461388256,
+      77.62635827064516
+     ],
+     "end": [
+      12.980178602288317,
+      77.62638777494432
+     ],
+     "from_landmark": "Jairajnagara main road Right side drain",
+     "to_landmark": "90m",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting of drain missing slab and kerbs"
+    },
+    {
+     "n": 5,
+     "length_m": 16.01,
+     "start": [
+      12.980447810435669,
+      77.6265272498131
+     ],
+     "end": [
+      12.980408605383806,
+      77.62666940689088
+     ],
+     "from_landmark": "3rd squire Left Side drain",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting of drain missing slabs and kerb"
+    },
+    {
+     "n": 7,
+     "length_m": 21.78,
+     "start": [
+      12.980394230196563,
+      77.6267270743847
+     ],
+     "end": [
+      12.980344570452448,
+      77.62692153453828
+     ],
+     "from_landmark": "3rd squire Left Side drain",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting of drain missing slabs and kerb"
+    }
+   ],
+   "road": {
+    "road_key": "I0025",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "80",
+     "kind": "S",
+     "street_id": "I0025",
+     "series": "S13366"
+    },
+    "section3_street_id": "I0025",
+    "note": ""
+   }
+  }
+ ]
+}

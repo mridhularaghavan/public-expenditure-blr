@@ -1,0 +1,77 @@
+{
+ "file": "190-23-000010__1",
+ "job_from_filename": "190-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0045",
+    "W0023",
+    "W0024"
+   ],
+   "street_id": "I0045, W0023,\nW0024",
+   "segment_no": "172/I-0045/S053415",
+   "ward_no": 172,
+   "ward_name": "Madiwala",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "Chennamma Layout",
+   "total_length_m": 608.0,
+   "job_no": "190-23-000010",
+   "work_name": "Improvements to roads, drains and footpath at Tavarekere 2nd cross, 3rd cross, chennamma layout and Surrounding area in ward no 190 Madiwala",
+   "sanctioned_amount": 9900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BTM/AEE/WO/85 /2022-23",
+   "work_order_date": "2023-02-10",
+   "extension_days": null,
+   "dlp_from": "2023-04-15",
+   "dlp_to": "2024-04-14",
+   "contractor_name": "T S Mahadeva",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 0.08,
+     "start": [
+      12.914697,
+      77.576054
+     ],
+     "end": [
+      12.914593,
+      77.576475
+     ],
+     "from_landmark": "1st cross choclate factory from 1st crss Tavarekere",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 600.0,
+     "start": [
+      12.914936,
+      77.576291
+     ],
+     "end": [
+      12.914883,
+      77.576593
+     ],
+     "from_landmark": "Tavarekere Main road",
+     "to_landmark": "20th Main road from 8th",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

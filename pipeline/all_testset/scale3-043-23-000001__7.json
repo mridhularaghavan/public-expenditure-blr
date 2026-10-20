@@ -1,0 +1,183 @@
+{
+ "file": "043-23-000001__7",
+ "job_from_filename": "043-23-000001__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0225",
+    "W0223",
+    "W0290",
+    "W0197",
+    "W0298",
+    "W0294",
+    "W0227",
+    "W"
+   ],
+   "street_id": "W0225",
+   "segment_no": "43/C-W0225/S103523",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "NA, Vinayaka Lyt 1st Crs, Manjunath Floor Mill Rd, 2nd Crs, Lakshmi Sagar Lyt, Vidyai Nursary School",
+   "significant_landmark": "3rd Cross 2nd A Cross 2nd Cross 2nd Main 3rd Cross",
+   "total_length_m": 756.2,
+   "job_no": "043-23-000001",
+   "work_name": "PACKAGE-1 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-09-03",
+   "dlp_to": "2026-03-09",
+   "contractor_name": "GOPAL KRISHNNA M/S KARTHIK ENTERPRISES",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.32,
+     "start": [
+      13.00868,
+      77.530682
+     ],
+     "end": [
+      13.00857,
+      77.531188
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 40.41,
+     "start": [
+      13.008911,
+      77.531031
+     ],
+     "end": [
+      13.009217,
+      77.530827
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 51.74,
+     "start": [
+      13.009473,
+      77.530462
+     ],
+     "end": [
+      13.009198,
+      77.530848
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 31.47,
+     "start": [
+      13.008854,
+      77.53099
+     ],
+     "end": [
+      13.008718,
+      77.531245
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 165.8,
+     "start": [
+      13.010373,
+      77.528373
+     ],
+     "end": [
+      13.009406,
+      77.529055
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 131.73,
+     "start": [
+      13.009061,
+      77.530189
+     ],
+     "end": [
+      13.009417,
+      77.52903
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 138.4,
+     "start": [
+      13.01125,
+      77.529817
+     ],
+     "end": [
+      13.010035,
+      77.529661
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 140.33,
+     "start": [
+      13.011174,
+      77.530155
+     ],
+     "end": [
+      13.00993,
+      77.52997
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0225",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0225",
+     "series": "S103523"
+    },
+    "section3_street_id": "W0225",
+    "note": ""
+   }
+  }
+ ]
+}

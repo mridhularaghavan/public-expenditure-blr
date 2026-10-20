@@ -1,0 +1,353 @@
+{
+ "file": "080-23-000002__1",
+ "job_from_filename": "080-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0072",
+    "W0072",
+    "W0076",
+    "W0076",
+    "W0076",
+    "W0173",
+    "W0173",
+    "W0173",
+    "W0163",
+    "W0163",
+    "W0163",
+    "W0163",
+    "W0064",
+    "W0064",
+    "W0161",
+    "W0161",
+    "W0058",
+    "W0058"
+   ],
+   "street_id": "W0006",
+   "segment_no": "80/S-W0006/S12545",
+   "ward_no": 80,
+   "ward_name": "Hoysala Nagara",
+   "zone": "East",
+   "street_name": "5th Crs",
+   "significant_landmark": "Near Wood Park",
+   "total_length_m": 1027.58,
+   "job_no": "080-23-000002",
+   "work_name": "MAINTENANCE OF ROAD SIDE DRAIN AND CULVERTS AT 17TH F CROSS, 6TH A AND B MAIN ROAD INDIRANAGARA 1ST STAGE AND 2ND STAGE IN WARD NO 80",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-22",
+   "work_order_no": "EE/CVR/WO/54/2022-23",
+   "work_order_date": "2022-10-12",
+   "extension_days": null,
+   "dlp_from": "2023-09-01",
+   "dlp_to": "2023-10-18",
+   "contractor_name": "UMESHAHC",
+   "contractor_reg_no": "CBSC1CIVIL120322020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 68.02,
+     "start": [
+      12.980036157082694,
+      77.63400658965111
+     ],
+     "end": [
+      12.980024395548309,
+      77.63463422656059
+     ],
+     "from_landmark": "17th B main road Left Side",
+     "to_landmark": "17th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 68.01,
+     "start": [
+      12.979990417777918,
+      77.63400658965111
+     ],
+     "end": [
+      12.979998258803223,
+      77.63463422656059
+     ],
+     "from_landmark": "17th B main road Side",
+     "to_landmark": "17th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 3,
+     "length_m": 66.33,
+     "start": [
+      12.9795251832423,
+      77.63394355773927
+     ],
+     "end": [
+      12.979551320037132,
+      77.63455510139467
+     ],
+     "from_landmark": "17Th B Cross Left Side",
+     "to_landmark": "17th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Disilting work"
+    },
+    {
+     "n": 5,
+     "length_m": 28.29,
+     "start": [
+      12.979470295964235,
+      77.63393551111223
+     ],
+     "end": [
+      12.979491205404933,
+      77.63419568538667
+     ],
+     "from_landmark": "17Th B Cross Left Side",
+     "to_landmark": "17th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 6,
+     "length_m": 24.72,
+     "start": [
+      12.97950427380448,
+      77.6343083381653
+     ],
+     "end": [
+      12.97951211484386,
+      77.63453632593156
+     ],
+     "from_landmark": "17Th B Cross right Side",
+     "to_landmark": "17th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 7,
+     "length_m": 37.7,
+     "start": [
+      12.980432128415655,
+      77.63475358486177
+     ],
+     "end": [
+      12.980097578419906,
+      77.63469725847246
+     ],
+     "from_landmark": "Main road Right",
+     "to_landmark": "6th a cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 8,
+     "length_m": 39.85,
+     "start": [
+      12.979590525224207,
+      77.63460338115694
+     ],
+     "end": [
+      12.979943371629632,
+      77.63466775417328
+     ],
+     "from_landmark": "6th a cross left side",
+     "to_landmark": "6th b cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting of work"
+    },
+    {
+     "n": 9,
+     "length_m": 96.04,
+     "start": [
+      12.980421673735108,
+      77.6348085714817
+     ],
+     "end": [
+      12.979596961005155,
+      77.63466507105555
+     ],
+     "from_landmark": "17th cross",
+     "to_landmark": "6th b cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 10,
+     "length_m": 55.24,
+     "start": [
+      12.98057326656007,
+      77.63408571481705
+     ],
+     "end": [
+      12.980084510051555,
+      77.63399455105555
+     ],
+     "from_landmark": "5th main road left side",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 11,
+     "length_m": 46.06,
+     "start": [
+      12.979948598980014,
+      77.63396501541139
+     ],
+     "end": [
+      12.97954086531925,
+      77.63388991355897
+     ],
+     "from_landmark": "6th cross left side",
+     "to_landmark": "6th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 12,
+     "length_m": 92.93,
+     "start": [
+      12.979448079681584,
+      77.63389393687248
+     ],
+     "end": [
+      12.976208443716502,
+      77.63374239206314
+     ],
+     "from_landmark": "6th B cross road",
+     "to_landmark": "7th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 15,
+     "length_m": 88.04,
+     "start": [
+      12.979428477077576,
+      77.63385504484178
+     ],
+     "end": [
+      12.978644371653344,
+      77.63402938357896
+     ],
+     "from_landmark": "6th b main right side",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desiltinf drain"
+    },
+    {
+     "n": 16,
+     "length_m": 83.62,
+     "start": [
+      12.980928725235344,
+      77.63478845357896
+     ],
+     "end": [
+      12.981064635770963,
+      77.63402938357896
+     ],
+     "from_landmark": "4th b main side",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work drains"
+    },
+    {
+     "n": 17,
+     "length_m": 15,
+     "start": [
+      12.981111681708269,
+      77.63379335403442
+     ],
+     "end": [
+      12.981090777779183,
+      77.6339301466942
+     ],
+     "from_landmark": "4th main side",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 18,
+     "length_m": 19.5,
+     "start": [
+      12.981106454382353,
+      77.63396635651588
+     ],
+     "end": [
+      12.981280262910557,
+      77.63399049639703
+     ],
+     "from_landmark": "4th main left side",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting maintenance drain"
+    },
+    {
+     "n": 19,
+     "length_m": 20.28,
+     "start": [
+      12.981097306561713,
+      77.63399317860605
+     ],
+     "end": [
+      12.981277649249368,
+      77.63402134639703
+     ],
+     "from_landmark": "5th main road Left side",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 21,
+     "length_m": 87.72,
+     "start": [
+      12.981290717554986,
+      77.63405486941339
+     ],
+     "end": [
+      12.981157420805465,
+      77.63482828659532
+     ],
+     "from_landmark": "4th a main left side",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 22,
+     "length_m": 90.23,
+     "start": [
+      12.981341683940325,
+      77.63404011726381
+     ],
+     "end": [
+      12.981204466725226,
+      77.63486087322237
+     ],
+     "from_landmark": "4th a main road",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    }
+   ],
+   "road": {
+    "road_key": "W0006",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "80",
+     "kind": "S",
+     "street_id": "W0006",
+     "series": "S12545"
+    },
+    "section3_street_id": "W0006",
+    "note": ""
+   }
+  }
+ ]
+}

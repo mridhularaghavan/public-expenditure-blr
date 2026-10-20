@@ -1,0 +1,104 @@
+{
+ "file": "183-23-000001__2",
+ "job_from_filename": "183-23-000001__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0224",
+    "W0226",
+    "W0161",
+    "W0208",
+    "W0224",
+    "W0220",
+    "W0184",
+    "W0194",
+    "W0226"
+   ],
+   "street_id": "W0220",
+   "segment_no": "117/S-W0220/S12245",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "1st Crs Bettale Lyt",
+   "significant_landmark": "Berlie Street",
+   "total_length_m": 1088.34,
+   "job_no": "183-23-000001",
+   "work_name": "Improvements of Roads and Drains at Bethel Layout, Richmond Town and surrounding area in Ward No. 183, Neelasandra",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN/AE/WO/93/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-07-21",
+   "dlp_to": "2025-03-21",
+   "contractor_name": "CPushpa",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 135.85,
+     "start": [
+      12.956632659017162,
+      77.60165814809069
+     ],
+     "end": [
+      12.956251409568022,
+      77.60284922319376
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 135.2,
+     "start": [
+      12.956428568330065,
+      77.6015854090815
+     ],
+     "end": [
+      12.956050193828561,
+      77.6027710357622
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 817.29,
+     "start": [
+      12.957380377948065,
+      77.60502070209118
+     ],
+     "end": [
+      12.956230867608447,
+      77.60285476749783
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0220",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0220",
+     "series": "S12245"
+    },
+    "section3_street_id": "W0220",
+    "note": ""
+   }
+  }
+ ]
+}

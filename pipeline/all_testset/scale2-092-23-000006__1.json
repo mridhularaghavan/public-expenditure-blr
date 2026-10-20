@@ -1,0 +1,104 @@
+{
+ "file": "092-23-000006__1",
+ "job_from_filename": "092-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0528",
+    "W0571",
+    "W0451",
+    "W0457",
+    "W0459",
+    "W0455",
+    "W0453",
+    "W0478",
+    "W0492"
+   ],
+   "street_id": "W0478",
+   "segment_no": "81/S-W0478/S12184",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Main Rd, L N Reddy Colony",
+   "significant_landmark": "L N reddy",
+   "total_length_m": 557.16,
+   "job_no": "092-23-000006",
+   "work_name": "Construction of roads and drains in ward No.92 Vignan Nagara Ward area",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/122/217/2022-23",
+   "work_order_date": "2022-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-20",
+   "contractor_name": "NAGESHGK",
+   "contractor_reg_no": "BBMP/PWD): BBMPC1CIVIL3482022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 27.15,
+     "start": [
+      12.970156272137762,
+      77.68091171979906
+     ],
+     "end": [
+      12.969914497546673,
+      77.68087685108186
+     ],
+     "from_landmark": "5th cross Ramaiah reddy B sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 255.16,
+     "start": [
+      12.972711227102382,
+      77.68195241689683
+     ],
+     "end": [
+      12.972494285654378,
+      77.68429666757584
+     ],
+     "from_landmark": "3rd main L N reddy",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 1,
+     "length_m": 274.85,
+     "start": [
+      12.972175407519874,
+      77.6818370819092
+     ],
+     "end": [
+      12.971987216953588,
+      77.68431678414346
+     ],
+     "from_landmark": "1st main L N reddy colony",
+     "to_landmark": "end",
+     "work_type": "Periodic Mainintenance",
+     "other_work": "desilt and missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0478",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0478",
+     "series": "S12184"
+    },
+    "section3_street_id": "W0478",
+    "note": ""
+   }
+  }
+ ]
+}

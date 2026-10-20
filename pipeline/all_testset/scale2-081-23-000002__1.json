@@ -1,0 +1,1722 @@
+{
+ "file": "081-23-000002__1",
+ "job_from_filename": "081-23-000002",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0492",
+    "W0451",
+    "W0457",
+    "W0459",
+    "W0455",
+    "W0453",
+    "W0478",
+    "W0798",
+    "W0424",
+    "W0433",
+    "W0424",
+    "W0420",
+    "W0386",
+    "W0362",
+    "W0366",
+    "W0353",
+    "W0375",
+    "W0389",
+    "W0387",
+    "W0356",
+    "W0429",
+    "W0424",
+    "W0431",
+    "W0444"
+   ],
+   "street_id": "W0433",
+   "segment_no": "81/S-W0433/S12228",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Vignana nagar",
+   "total_length_m": 1077.29,
+   "job_no": "081-23-000002",
+   "work_name": "Improvements of roads and drains in Ramaiah reddy colony, A Sector B Sector and C Sector Kalappa Layout Veerabhadranagar Talacavery layout, Vibuthipura, Shivashakthi colony Shivanandanagar, Jagadishnagar Brindavan Estate , Vignan nagar, Kempanna Road, Jyothi nagar, Syed block, L.BS Nagar, Karim sab layout, Gaffoor layout, Vishwajeeth layout and surrounding areas in ward No 81 Vignan Nagara (Package-17) (G O no 32)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(17)/101/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-04-03",
+   "dlp_to": "2025-04-03",
+   "contractor_name": "PUTTASWAMYGOWDA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 270.73,
+     "start": [
+      12.972172793762986,
+      77.68182769417763
+     ],
+     "end": [
+      12.972013354540746,
+      77.68432080745698
+     ],
+     "from_landmark": "1st main L N reddy layout",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 2,
+     "length_m": 240.57,
+     "start": [
+      12.972717761480412,
+      77.68195241689683
+     ],
+     "end": [
+      12.972512581928385,
+      77.68416255712509
+     ],
+     "from_landmark": "3rd main L N reddy layout",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 3,
+     "length_m": 41.46,
+     "start": [
+      12.96910161044165,
+      77.6741123199463
+     ],
+     "end": [
+      12.968861141721453,
+      77.67440468072893
+     ],
+     "from_landmark": "7th A cross lbs nagar",
+     "to_landmark": "8th A cross",
+     "work_type": "Others",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 4,
+     "length_m": 71.52,
+     "start": [
+      12.973913549769152,
+      77.68541514873506
+     ],
+     "end": [
+      12.974284700374781,
+      77.68487602472307
+     ],
+     "from_landmark": "3rd main A cross brundhavan layout",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 5,
+     "length_m": 27.68,
+     "start": [
+      12.974267711098603,
+      77.68536552786827
+     ],
+     "end": [
+      12.974074948075932,
+      77.68520392477512
+     ],
+     "from_landmark": "3rd main A cross brundhavan layout",
+     "to_landmark": "3rd main B cross",
+     "work_type": "Others",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 6,
+     "length_m": 32.64,
+     "start": [
+      12.978013164984239,
+      77.68194302916527
+     ],
+     "end": [
+      12.977990948571362,
+      77.68224343657494
+     ],
+     "from_landmark": "5th D cross Abbaiah reddy layout",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 9,
+     "length_m": 68.1,
+     "start": [
+      12.979679390292008,
+      77.68112361431123
+     ],
+     "end": [
+      12.97964802615406,
+      77.68175125122072
+     ],
+     "from_landmark": "4th cross from 1st main Abbaiah reddy layout",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    },
+    {
+     "n": 14,
+     "length_m": 76.4,
+     "start": [
+      12.981414866424073,
+      77.6830816268921
+     ],
+     "end": [
+      12.980737927627253,
+      77.68296092748643
+     ],
+     "from_landmark": "Nagappa reddy layout 2nd A cross",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    },
+    {
+     "n": 15,
+     "length_m": 127.01,
+     "start": [
+      12.979878029740485,
+      77.68356978893281
+     ],
+     "end": [
+      12.980198204833155,
+      77.68469497561456
+     ],
+     "from_landmark": "kushal layout A cross",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    },
+    {
+     "n": 16,
+     "length_m": 92.42,
+     "start": [
+      12.974229811939848,
+      77.68418937921525
+     ],
+     "end": [
+      12.974355271201917,
+      77.68482238054277
+     ],
+     "from_landmark": "3rd main brundhavan layout",
+     "to_landmark": "Ravishankar guiruji school",
+     "work_type": "Others",
+     "other_work": "desilt"
+    }
+   ],
+   "road": {
+    "road_key": "W0433",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0433",
+     "series": "S12228"
+    },
+    "section3_street_id": "W0433",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0518",
+    "W0563",
+    "W0557",
+    "W0565",
+    "W0474",
+    "W0454",
+    "W0476",
+    "W0460",
+    "W0466",
+    "W0490",
+    "W0470",
+    "W0462",
+    "W0482",
+    "W0452",
+    "W0446",
+    "W0494",
+    "W0429",
+    "W0421",
+    "W0583",
+    "W0431",
+    "W0492",
+    "W0480",
+    "W0478",
+    "W0444",
+    "W0433",
+    "W0431",
+    "W0420",
+    "W0429",
+    "W0416",
+    "W0418",
+    "W0427",
+    "W0426",
+    "W0422",
+    "W0427",
+    "W0444",
+    "W0328",
+    "W0373",
+    "W0340",
+    "W0355",
+    "W0426",
+    "W0427",
+    "W0422",
+    "W0427",
+    "W0416",
+    "W0418",
+    "W0427",
+    "W0415",
+    "W0419",
+    "W0417",
+    "W0413",
+    "W0398",
+    "W0419",
+    "W0398",
+    "W0415",
+    "W0398",
+    "W0417",
+    "W0398",
+    "W0413",
+    "W0398",
+    "W0409",
+    "W0411",
+    "W0367",
+    "W0328",
+    "W0334",
+    "W0340",
+    "W0344",
+    "W0355",
+    "W0411",
+    "W0363",
+    "W0367",
+    "W0409",
+    "W0411",
+    "W0400",
+    "W0404",
+    "W0430",
+    "W0334",
+    "W0340",
+    "W0355",
+    "W0402",
+    "W0394",
+    "W0432",
+    "W0361",
+    "W0365",
+    "W0411",
+    "W0363",
+    "W0363",
+    "W0432",
+    "W0361",
+    "W0411",
+    "W0363",
+    "W0438",
+    "W0436",
+    "W0442",
+    "W0442",
+    "W0448",
+    "W0347",
+    "W0456",
+    "W0450",
+    "W0438",
+    "W0432",
+    "W0450",
+    "W0454",
+    "W0328",
+    "W0334",
+    "W0340",
+    "W0454",
+    "W0442",
+    "W0347",
+    "W0456",
+    "W0458",
+    "W0460",
+    "W0347",
+    "W0363",
+    "W0460",
+    "W0411",
+    "W0462",
+    "W0464",
+    "W0466",
+    "W0466",
+    "W0411",
+    "W0363",
+    "W0470",
+    "W0476",
+    "W0476",
+    "W0443",
+    "W0439",
+    "W0435",
+    "W0385",
+    "W0381",
+    "W0377",
+    "W0373",
+    "W0348",
+    "W0346",
+    "W0383",
+    "W0375",
+    "W0472",
+    "W0474",
+    "W0411",
+    "W0363",
+    "W0484",
+    "W0488",
+    "W0442",
+    "W0472",
+    "W0474",
+    "W0458",
+    "W0454",
+    "W0476",
+    "W0460",
+    "W0466",
+    "W0484",
+    "W0363",
+    "W0402",
+    "W0394",
+    "W0470",
+    "W0462",
+    "W0450",
+    "W0438",
+    "W0488",
+    "W0432",
+    "W0434",
+    "W0454",
+    "W0460",
+    "W0411",
+    "W0406",
+    "W0462",
+    "W0432",
+    "W0398",
+    "W0414",
+    "W0436",
+    "W0400",
+    "W0404",
+    "W0408",
+    "W0430",
+    "W0379",
+    "W0353",
+    "W0373",
+    "W0339",
+    "W0337",
+    "W0368",
+    "W0371",
+    "W0345",
+    "W0341",
+    "W0357",
+    "W0359",
+    "W0349",
+    "W0369",
+    "W0411",
+    "W0415",
+    "W0406",
+    "W0411",
+    "W0408",
+    "W0434",
+    "W0411",
+    "W0414",
+    "W0385",
+    "W0381",
+    "W0377",
+    "W0373",
+    "W0389",
+    "W0387",
+    "W0356",
+    "W0377",
+    "W0348",
+    "W0356",
+    "W0381",
+    "W0348",
+    "W0383",
+    "W0389",
+    "W0810",
+    "W0802",
+    "W0812",
+    "W0537",
+    "W0820",
+    "W0826",
+    "W0824",
+    "W0814",
+    "W0707",
+    "W0798",
+    "W0537",
+    "W0776",
+    "W0707",
+    "W0378",
+    "W0384",
+    "W0386",
+    "W0369",
+    "W0535",
+    "W0798",
+    "W0698",
+    "W0688",
+    "W0513",
+    "W0698",
+    "W0511",
+    "W0698",
+    "W0501",
+    "W0515",
+    "W0513",
+    "W0511",
+    "W0507",
+    "W0501",
+    "W0702",
+    "W0560",
+    "W0615",
+    "W0558",
+    "W0625",
+    "W0611",
+    "W0542",
+    "W0544",
+    "W0546",
+    "W0595",
+    "W0544",
+    "W0591",
+    "W0589",
+    "W0585",
+    "W0546",
+    "W0528",
+    "W0567",
+    "W0571",
+    "W0581",
+    "W0579",
+    "W0577",
+    "W0575",
+    "W0565",
+    "W0372",
+    "W0371",
+    "W0514",
+    "W0424",
+    "W0431",
+    "W0420"
+   ],
+   "street_id": "W0363",
+   "segment_no": "81/S-W0363/S8616",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Main Rd Kuvempu Rd",
+   "significant_landmark": "Vignana nagar",
+   "total_length_m": 11496.16,
+   "job_no": "081-23-000002",
+   "work_name": "Improvements of roads and drains in Ramaiah reddy colony, A Sector B Sector and C Sector Kalappa Layout Veerabhadranagar Talacavery layout, Vibuthipura, Shivashakthi colony Shivanandanagar, Jagadishnagar Brindavan Estate , Vignan nagar, Kempanna Road, Jyothi nagar, Syed block, L.BS Nagar, Karim sab layout, Gaffoor layout, Vishwajeeth layout and surrounding areas in ward No 81 Vignan Nagara (Package-17) (G O no 32)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(17)/101/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-04-03",
+   "dlp_to": "2025-04-03",
+   "contractor_name": "PUTTASWAMYGOWDA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 29,
+     "length_m": 183.1,
+     "start": [
+      12.970638513728495,
+      77.68177807331085
+     ],
+     "end": [
+      12.970899890893772,
+      77.6801097393036
+     ],
+     "from_landmark": "1st cross Ramaiah C sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 34,
+     "length_m": 624.86,
+     "start": [
+      12.971715385884227,
+      77.68171370029451
+     ],
+     "end": [
+      12.974033781716145,
+      77.68461585044862
+     ],
+     "from_landmark": "Adarsha vista apt",
+     "to_landmark": "Ravi shankar school",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 37,
+     "length_m": 74.99,
+     "start": [
+      12.97415139986891,
+      77.6855492591858
+     ],
+     "end": [
+      12.974564369831388,
+      77.68500208854677
+     ],
+     "from_landmark": "3rd main B cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 38,
+     "length_m": 105.04,
+     "start": [
+      12.974208902056684,
+      77.68433958292007
+     ],
+     "end": [
+      12.974990407444864,
+      77.68488407135011
+     ],
+     "from_landmark": "2nd main brundhavan layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 39,
+     "length_m": 103.86,
+     "start": [
+      12.974359191802833,
+      77.68398687243463
+     ],
+     "end": [
+      12.975169447999892,
+      77.68446363508701
+     ],
+     "from_landmark": "1st main brundhavan layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 4,
+     "length_m": 355.76,
+     "start": [
+      12.983108512170604,
+      77.68026262521745
+     ],
+     "end": [
+      12.98148412839769,
+      77.68309101462366
+     ],
+     "from_landmark": "nagappa reddy layout main road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 40,
+     "length_m": 66.9,
+     "start": [
+      12.974472889202627,
+      77.68435433506966
+     ],
+     "end": [
+      12.974756479042242,
+      77.68380984663965
+     ],
+     "from_landmark": "A cross 1st main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 41,
+     "length_m": 70.52,
+     "start": [
+      12.975002169517397,
+      77.68393456935884
+     ],
+     "end": [
+      12.974708125037157,
+      77.68451124429704
+     ],
+     "from_landmark": "B cross 1st main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 42,
+     "length_m": 74.39,
+     "start": [
+      12.974931598873855,
+      77.68466278910638
+     ],
+     "end": [
+      12.975250473474395,
+      77.68405929207803
+     ],
+     "from_landmark": "C cross 1st main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 43,
+     "length_m": 150.12,
+     "start": [
+      12.976681483552222,
+      77.68206775188447
+     ],
+     "end": [
+      12.976077715920994,
+      77.68330693244936
+     ],
+     "from_landmark": "21st cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 44,
+     "length_m": 47.07,
+     "start": [
+      12.976156127384508,
+      77.6831164956093
+     ],
+     "end": [
+      12.97577191097018,
+      77.68293410539627
+     ],
+     "from_landmark": "21st D cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 45,
+     "length_m": 41.29,
+     "start": [
+      12.976336473656762,
+      77.6827383041382
+     ],
+     "end": [
+      12.975994076999314,
+      77.68259078264236
+     ],
+     "from_landmark": "21st B cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 46,
+     "length_m": 76.75,
+     "start": [
+      12.976339087369885,
+      77.68280535936357
+     ],
+     "end": [
+      12.976958536606546,
+      77.68311783671379
+     ],
+     "from_landmark": "21st C cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 47,
+     "length_m": 34.61,
+     "start": [
+      12.976477614126402,
+      77.68241912126543
+     ],
+     "end": [
+      12.976192719393236,
+      77.68229037523271
+     ],
+     "from_landmark": "21st A cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 48,
+     "length_m": 59.26,
+     "start": [
+      12.977429003350046,
+      77.68213212490082
+     ],
+     "end": [
+      12.976932399539143,
+      77.68193364143373
+     ],
+     "from_landmark": "22nd A cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 49,
+     "length_m": 57.22,
+     "start": [
+      12.977536165094918,
+      77.68184781074525
+     ],
+     "end": [
+      12.97706831225966,
+      77.68162786960603
+     ],
+     "from_landmark": "22nd B cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 5,
+     "length_m": 163.96,
+     "start": [
+      12.982628255000531,
+      77.68108069896698
+     ],
+     "end": [
+      12.981156113974233,
+      77.68116652965547
+     ],
+     "from_landmark": "1st main nagappa reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 50,
+     "length_m": 105.41,
+     "start": [
+      12.976827851242032,
+      77.68211066722871
+     ],
+     "end": [
+      12.977209452313858,
+      77.68122017383577
+     ],
+     "from_landmark": "22nd cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 51,
+     "length_m": 48.25,
+     "start": [
+      12.977136268592046,
+      77.68144011497499
+     ],
+     "end": [
+      12.977538778795433,
+      77.68160641193391
+     ],
+     "from_landmark": "22nd C cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 52,
+     "length_m": 35.02,
+     "start": [
+      12.976623981936221,
+      77.68197923898698
+     ],
+     "end": [
+      12.976725916610016,
+      77.68167346715929
+     ],
+     "from_landmark": "20th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 54,
+     "length_m": 40.13,
+     "start": [
+      12.976360650502148,
+      77.6818746328354
+     ],
+     "end": [
+      12.97649591010734,
+      77.6815313100815
+     ],
+     "from_landmark": "19th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain and desilt"
+    },
+    {
+     "n": 59,
+     "length_m": 32.26,
+     "start": [
+      12.975781058993618,
+      77.6817110180855
+     ],
+     "end": [
+      12.975690885672421,
+      77.68199399113655
+     ],
+     "from_landmark": "15th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 6,
+     "length_m": 145.1,
+     "start": [
+      12.98196896167319,
+      77.68113970756532
+     ],
+     "end": [
+      12.981754641959183,
+      77.68246069550514
+     ],
+     "from_landmark": "1st cross nagappa reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 61,
+     "length_m": 158.63,
+     "start": [
+      12.975824185353066,
+      77.68052816390993
+     ],
+     "end": [
+      12.9772303619447,
+      77.6807749271393
+     ],
+     "from_landmark": "14th B cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalt"
+    },
+    {
+     "n": 62,
+     "length_m": 183.51,
+     "start": [
+      12.975950950669331,
+      77.67993807792665
+     ],
+     "end": [
+      12.975543210452587,
+      77.68157556653023
+     ],
+     "from_landmark": "14th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 63,
+     "length_m": 200.36,
+     "start": [
+      12.975689578812451,
+      77.67986163496971
+     ],
+     "end": [
+      12.975288372477596,
+      77.68166273832323
+     ],
+     "from_landmark": "13th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain and desilt"
+    },
+    {
+     "n": 66,
+     "length_m": 50,
+     "start": [
+      12.975136776430125,
+      77.68117994070055
+     ],
+     "end": [
+      12.975233484264194,
+      77.68072932958604
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 67,
+     "length_m": 163.64,
+     "start": [
+      12.9759653261135,
+      77.67987906932832
+     ],
+     "end": [
+      12.974522550119552,
+      77.67958134412767
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "14th cross",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 68,
+     "length_m": 94.09,
+     "start": [
+      12.974932905737822,
+      77.68061131238939
+     ],
+     "end": [
+      12.975060978371726,
+      77.67975300550462
+     ],
+     "from_landmark": "11th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 69,
+     "length_m": 69.4,
+     "start": [
+      12.974615337595676,
+      77.68061533570291
+     ],
+     "end": [
+      12.974406239009065,
+      77.68121883273126
+     ],
+     "from_landmark": "10th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain and desilt"
+    },
+    {
+     "n": 7,
+     "length_m": 175.41,
+     "start": [
+      12.981637027403448,
+      77.68116384744644
+     ],
+     "end": [
+      12.981817042992553,
+      77.68248952925207
+     ],
+     "from_landmark": "2nd cross nagappa reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 71,
+     "length_m": 107.09,
+     "start": [
+      12.974387942874355,
+      77.68127515912056
+     ],
+     "end": [
+      12.974109580087637,
+      77.68222130835058
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 72,
+     "length_m": 88.07,
+     "start": [
+      12.975408603759877,
+      77.67983615398408
+     ],
+     "end": [
+      12.975264848959045,
+      77.68063545227052
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 73,
+     "length_m": 169.58,
+     "start": [
+      12.97489369981628,
+      77.67880752682686
+     ],
+     "end": [
+      12.974666958782187,
+      77.68035516142847
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "kaggadasapura",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 74,
+     "length_m": 267.82,
+     "start": [
+      12.974616644461282,
+      77.67872035503389
+     ],
+     "end": [
+      12.974186685303883,
+      77.68114641308786
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "kaggadasapura",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 75,
+     "length_m": 107.99,
+     "start": [
+      12.973903094814492,
+      77.68216699361803
+     ],
+     "end": [
+      12.974163161681124,
+      77.6812067627907
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "jain heights apt rd",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 76,
+     "length_m": 190.03,
+     "start": [
+      12.974114154126553,
+      77.68042221665382
+     ],
+     "end": [
+      12.9736430276759,
+      77.6821079850197
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "jain heights apt rd",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 77,
+     "length_m": 156.01,
+     "start": [
+      12.974310837720498,
+      77.67862647771837
+     ],
+     "end": [
+      12.974044236665309,
+      77.6800400018692
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "kaggadasapura",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain and desilt"
+    },
+    {
+     "n": 78,
+     "length_m": 71.5,
+     "start": [
+      12.973709678074021,
+      77.68098145723344
+     ],
+     "end": [
+      12.973882184903863,
+      77.68034577369691
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "2nd A main",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 79,
+     "length_m": 111.8,
+     "start": [
+      12.973437848887217,
+      77.6820543408394
+     ],
+     "end": [
+      12.973693995629011,
+      77.68105655908586
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "jain heights apt rd",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 80,
+     "length_m": 385.4,
+     "start": [
+      12.973223521818904,
+      77.68197923898698
+     ],
+     "end": [
+      12.97405665191687,
+      77.67852857708931
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain and desilt"
+    },
+    {
+     "n": 83,
+     "length_m": 185.81,
+     "start": [
+      12.973273182985324,
+      77.68008291721345
+     ],
+     "end": [
+      12.973670471959649,
+      77.6784172654152
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "kaggadasapura",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 84,
+     "length_m": 193.54,
+     "start": [
+      12.973248352403347,
+      77.68017679452898
+     ],
+     "end": [
+      12.972756314307276,
+      77.68189005553724
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "jain heights rd",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 128.07,
+     "start": [
+      12.980758836961312,
+      77.68260754644872
+     ],
+     "end": [
+      12.980473947133467,
+      77.68375184386969
+     ],
+     "from_landmark": "2nd cross 2nd main",
+     "to_landmark": "nagappa reddy layout",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 81,
+     "length_m": 388.74,
+     "start": [
+      12.97302226330611,
+      77.68193364143373
+     ],
+     "end": [
+      12.973911262747862,
+      77.67847795039417
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 85,
+     "length_m": 186.24,
+     "start": [
+      12.973401256473997,
+      77.67834752798082
+     ],
+     "end": [
+      12.973009194565888,
+      77.6800185441971
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "kaggadasapura",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 86,
+     "length_m": 64.98,
+     "start": [
+      12.97268770334006,
+      77.67995148897172
+     ],
+     "end": [
+      12.97280532212942,
+      77.67936408519745
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "kuvempu rd",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 87,
+     "length_m": 610.08,
+     "start": [
+      12.972298254062718,
+      77.6799112558365
+     ],
+     "end": [
+      12.977579291149937,
+      77.68136635422708
+     ],
+     "from_landmark": "kuvempu rd",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 88,
+     "length_m": 339.14,
+     "start": [
+      12.973939687153875,
+      77.68109411001207
+     ],
+     "end": [
+      12.976827197815036,
+      77.68209658563138
+     ],
+     "from_landmark": "2nd A main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 1,
+     "length_m": 341.55,
+     "start": [
+      12.979425863396933,
+      77.67961621284486
+     ],
+     "end": [
+      12.979088698362675,
+      77.68274903297426
+     ],
+     "from_landmark": "Abbaiah reddy layout main road",
+     "to_landmark": "7th cross",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 55,
+     "length_m": 77.13,
+     "start": [
+      12.976161354814531,
+      77.68185451626779
+     ],
+     "end": [
+      12.97591435862592,
+      77.68251970410348
+     ],
+     "from_landmark": "18th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 56,
+     "length_m": 46.04,
+     "start": [
+      12.97605419247712,
+      77.68176332116127
+     ],
+     "end": [
+      12.976208401679783,
+      77.68136903643608
+     ],
+     "from_landmark": "17th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 57,
+     "length_m": 82.78,
+     "start": [
+      12.975945723234894,
+      77.68177404999733
+     ],
+     "end": [
+      12.97568304451251,
+      77.68248885869981
+     ],
+     "from_landmark": "16th cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain and desilt"
+    },
+    {
+     "n": 10,
+     "length_m": 152.82,
+     "start": [
+      12.980234796246066,
+      77.6824875175953
+     ],
+     "end": [
+      12.979840784855973,
+      77.68383836803865
+     ],
+     "from_landmark": "4th cross nagappa reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 14,
+     "length_m": 56.6,
+     "start": [
+      12.980097578419906,
+      77.6831352710724
+     ],
+     "end": [
+      12.98059156223592,
+      77.6832613348961
+     ],
+     "from_landmark": "2nd A cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 15,
+     "length_m": 55.9,
+     "start": [
+      12.980042691268224,
+      77.68331766128541
+     ],
+     "end": [
+      12.980513152175025,
+      77.68349938094616
+     ],
+     "from_landmark": "2nd B cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 16,
+     "length_m": 137.76,
+     "start": [
+      12.979872802388615,
+      77.68388897180559
+     ],
+     "end": [
+      12.980343263616955,
+      77.68481969833375
+     ],
+     "from_landmark": "kushal layout B cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 18,
+     "length_m": 206.33,
+     "start": [
+      12.967130805599014,
+      77.67267465591432
+     ],
+     "end": [
+      12.968934327878296,
+      77.67310112714769
+     ],
+     "from_landmark": "3rd main LBS nagar",
+     "to_landmark": "7th cross",
+     "work_type": "Asphalting",
+     "other_work": "desiltng"
+    },
+    {
+     "n": 19,
+     "length_m": 342.45,
+     "start": [
+      12.968719996929604,
+      77.67306357622148
+     ],
+     "end": [
+      12.969960238703544,
+      77.67497465014459
+     ],
+     "from_landmark": "7th A cross lbs nagar",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 2,
+     "length_m": 152.72,
+     "start": [
+      12.977753102144343,
+      77.68189072608949
+     ],
+     "end": [
+      12.979120062571205,
+      77.68202751874925
+     ],
+     "from_landmark": "5th cross abbaiah reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 20,
+     "length_m": 159.35,
+     "start": [
+      12.968855914137988,
+      77.67441540956499
+     ],
+     "end": [
+      12.97004780323258,
+      77.67447710037233
+     ],
+     "from_landmark": "8th A cross lbs nagar",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 21,
+     "length_m": 92.25,
+     "start": [
+      12.97089204958281,
+      77.66862988471986
+     ],
+     "end": [
+      12.970068710556243,
+      77.66852527856828
+     ],
+     "from_landmark": "8th cross shivananda nagar",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 22,
+     "length_m": 87.68,
+     "start": [
+      12.9708502292535,
+      77.66837239265442
+     ],
+     "end": [
+      12.970072631224726,
+      77.66823828220369
+     ],
+     "from_landmark": "7th cross shivananda nagar",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 23,
+     "length_m": 122.05,
+     "start": [
+      12.970053027881672,
+      77.66870632767679
+     ],
+     "end": [
+      12.97009158112155,
+      77.66759186983109
+     ],
+     "from_landmark": "6th cross shivananda nagar",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 24,
+     "length_m": 120.88,
+     "start": [
+      12.969830856552354,
+      77.66871839761735
+     ],
+     "end": [
+      12.969859608147319,
+      77.6676032692194
+     ],
+     "from_landmark": "5th cross shivananda nagar",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilting"
+    },
+    {
+     "n": 25,
+     "length_m": 465.43,
+     "start": [
+      12.969279348041987,
+      77.682523727417
+     ],
+     "end": [
+      12.96829394827598,
+      77.68661409616472
+     ],
+     "from_landmark": "tata sharewood road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalting"
+    },
+    {
+     "n": 26,
+     "length_m": 288.41,
+     "start": [
+      12.96969232609363,
+      77.68484517931938
+     ],
+     "end": [
+      12.969334237569363,
+      77.68372267484666
+     ],
+     "from_landmark": "2nd main Ramaiah reddy A sector",
+     "to_landmark": "3rd main A sector",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 27,
+     "length_m": 315.75,
+     "start": [
+      12.969666357447935,
+      77.6823948138429
+     ],
+     "end": [
+      12.96909768975786,
+      77.68519118428232
+     ],
+     "from_landmark": "1st main A sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 28,
+     "length_m": 205.86,
+     "start": [
+      12.969755056876949,
+      77.6822340488434
+     ],
+     "end": [
+      12.969958931813473,
+      77.68034577369691
+     ],
+     "from_landmark": "Ramaiah reddy B sector main road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 3,
+     "length_m": 45.1,
+     "start": [
+      12.979093925731044,
+      77.68224477767946
+     ],
+     "end": [
+      12.978691418045514,
+      77.68219381570817
+     ],
+     "from_landmark": "6th cross reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "asphalting"
+    },
+    {
+     "n": 33,
+     "length_m": 115.86,
+     "start": [
+      12.970912959744831,
+      77.68176868557931
+     ],
+     "end": [
+      12.971102458007953,
+      77.68071725964548
+     ],
+     "from_landmark": "2nd cross C sector",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    },
+    {
+     "n": 35,
+     "length_m": 99.56,
+     "start": [
+      12.974065146562314,
+      77.68465340137483
+     ],
+     "end": [
+      12.974815287954687,
+      77.68515497446062
+     ],
+     "from_landmark": "3rd main bhrundhava layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt"
+    }
+   ],
+   "road": {
+    "road_key": "W0363",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0363",
+     "series": "S8616"
+    },
+    "section3_street_id": "W0363",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Approval table and image page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "081-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

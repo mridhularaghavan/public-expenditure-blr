@@ -1,0 +1,210 @@
+{
+ "file": "220-23-000010__1",
+ "job_from_filename": "220-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0253",
+    "W0247",
+    "W0214",
+    "W0247",
+    "W0210",
+    "W0214",
+    "W0206",
+    "W0267",
+    "W0334",
+    "W0324",
+    "W0387",
+    "W0324",
+    "W0387",
+    "W0322",
+    "W0137",
+    "W0135",
+    "W0253",
+    "W0247",
+    "W0210",
+    "W0214"
+   ],
+   "street_id": "W0214",
+   "segment_no": "185/S-W0214/S12687",
+   "ward_no": 185,
+   "ward_name": "Yelchenahalli",
+   "zone": "Bommanahalli",
+   "street_name": "8th Main Rd",
+   "significant_landmark": "BBMP HELP POINT AND SIDDI VINAYAKA TEMPLE",
+   "total_length_m": 896.64,
+   "job_no": "220-23-000010",
+   "work_name": "CONSTRUCTION OF CC DRAINS AND REASPHALTING OF DAMAGED ROAD IN WARD NO 220 YELECHENAHALLI",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BSD/ONLINEWO/09/2023-24",
+   "work_order_date": "2023-10-30",
+   "extension_days": 3,
+   "dlp_from": "2024-01-12",
+   "dlp_to": "2025-01-13",
+   "contractor_name": "SRIPRAKASH",
+   "contractor_reg_no": "CBSC1CIVIL120002020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 196.42,
+     "start": [
+      12.900610924444383,
+      77.56133884191514
+     ],
+     "end": [
+      12.899706303429161,
+      77.562752366066
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "13th A main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 Side Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 111.49,
+     "start": [
+      12.90043836693095,
+      77.56155610084534
+     ],
+     "end": [
+      12.901099836752685,
+      77.56232857704164
+     ],
+     "from_landmark": "6th main",
+     "to_landmark": "12th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 side drain"
+    },
+    {
+     "n": 4,
+     "length_m": 42.88,
+     "start": [
+      12.899840950984007,
+      77.56376489996912
+     ],
+     "end": [
+      12.899561197730664,
+      77.56403714418413
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "W0273",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 side RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 43.06,
+     "start": [
+      12.895447220074345,
+      77.56266117095949
+     ],
+     "end": [
+      12.89543283998933,
+      77.56305813789369
+     ],
+     "from_landmark": "BIKASIPURA MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN"
+    },
+    {
+     "n": 6,
+     "length_m": 41.29,
+     "start": [
+      12.895849862119126,
+      77.56275504827501
+     ],
+     "end": [
+      12.895844633005803,
+      77.56313592195512
+     ],
+     "from_landmark": "W0387",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 33.84,
+     "start": [
+      12.89615837961117,
+      77.56278187036516
+     ],
+     "end": [
+      12.895857705788892,
+      77.56273359060289
+     ],
+     "from_landmark": "W0324",
+     "to_landmark": "CROSS DRAIN",
+     "work_type": "Drainage Maintenance",
+     "other_work": "1 SIDE DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 88.42,
+     "start": [
+      12.903931326140153,
+      77.56544530391695
+     ],
+     "end": [
+      12.90341104563722,
+      77.56482839584352
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "RAJYOTHSAVANAGAR MAIN ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN R AND R"
+    },
+    {
+     "n": 9,
+     "length_m": 140.54,
+     "start": [
+      12.903335225775063,
+      77.56426244974136
+     ],
+     "end": [
+      12.904164014054999,
+      77.5652414660318
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "RAJYOTHSAVANAGAR MAIN ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN R AND R"
+    },
+    {
+     "n": 1,
+     "length_m": 198.7,
+     "start": [
+      12.90060569543057,
+      77.56132811307907
+     ],
+     "end": [
+      12.899698459880028,
+      77.56276309490205
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "13th A main",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0214",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "185",
+     "kind": "S",
+     "street_id": "W0214",
+     "series": "S12687"
+    },
+    "section3_street_id": "W0214",
+    "note": ""
+   }
+  }
+ ]
+}

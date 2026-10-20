@@ -1,0 +1,127 @@
+{
+ "file": "063-23-000003__1",
+ "job_from_filename": "063-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0011",
+    "W0009",
+    "W0020",
+    "W0080",
+    "W0117"
+   ],
+   "street_id": "W0011, W0009, W0022, W0080, W0117",
+   "segment_no": "76/C/W0011/S105916",
+   "ward_no": 76,
+   "ward_name": "Gayathrinagar",
+   "zone": "WEST",
+   "street_name": "3rd main road",
+   "significant_landmark": "D block",
+   "total_length_m": 478.81,
+   "job_no": "063-23-000003",
+   "work_name": "Improvements to roads and drain in D block & surrounding area in ward no 63 gayathrinagar",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "92/22-23.",
+   "work_order_date": "2023-01-17",
+   "extension_days": null,
+   "dlp_from": "2023-03-21",
+   "dlp_to": "2024-03-20",
+   "contractor_name": "Nischal K Lakshman",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 126.0,
+     "start": [
+      12.996938,
+      77.562833
+     ],
+     "end": [
+      12.996939,
+      77.562836
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "Maruthi Extension",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 111.12,
+     "start": [
+      12.9984,
+      77.5575
+     ],
+     "end": [
+      12.9984,
+      77.5575
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "D block",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 140.7,
+     "start": [
+      12.9991,
+      77.5542
+     ],
+     "end": [
+      12.9991,
+      77.5542
+     ],
+     "from_landmark": "3rd main",
+     "to_landmark": "1st cros",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 136.8,
+     "start": [
+      12.9991,
+      77.5542
+     ],
+     "end": [
+      12.9991,
+      77.5542
+     ],
+     "from_landmark": "4th main",
+     "to_landmark": "2nd cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 164.19,
+     "start": [
+      12.9991,
+      77.5542
+     ],
+     "end": [
+      12.9991,
+      77.5542
+     ],
+     "from_landmark": "5th main",
+     "to_landmark": "2nd cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

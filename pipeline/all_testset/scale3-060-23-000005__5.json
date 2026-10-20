@@ -1,0 +1,859 @@
+{
+ "file": "060-23-000005__5",
+ "job_from_filename": "060-23-000005__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0001",
+    "W0024",
+    "W0026",
+    "W0036",
+    "W0036",
+    "W0036",
+    "W0036",
+    "W0036",
+    "W0036",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0013",
+    "W0002",
+    "W0011",
+    "W0017",
+    "W0015",
+    "W0006",
+    "W0005",
+    "W0046",
+    "W0002",
+    "W0208",
+    "W0231",
+    "W0239",
+    "W0233",
+    "W0232",
+    "W0232",
+    "W0208",
+    "W0013",
+    "W0007",
+    "W0036",
+    "W0208",
+    "W0239",
+    "W0233",
+    "W0013",
+    "W0002",
+    "W0011",
+    "W0017",
+    "W0015",
+    "W0013",
+    "W0002",
+    "W0011",
+    "W0017",
+    "W0015",
+    "W0012",
+    "W0012",
+    "W0036",
+    "W0036",
+    "W0024",
+    "W0013",
+    "W0007",
+    "W0001",
+    "W0036",
+    "W0036",
+    "W0036",
+    "W0012",
+    "W0002",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0046",
+    "W0010",
+    "W0006",
+    "W0018",
+    "W0016",
+    "W0002",
+    "W0008",
+    "W0001",
+    "W0026",
+    "W0036"
+   ],
+   "street_id": "W0208",
+   "segment_no": "78/S-W0208/S12316",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "MM Road",
+   "total_length_m": 5561.56,
+   "job_no": "060-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Pillanna Garden Slum, Old Bagalur Layout Slum, Giddappa Lane, 8th Main New Bagalur Layout, New Bagalur Layout, Charles Ground & Pillanna Garden Football Ground, Cleaveland Road, Boudilane Road, Standage Road & Wheeler Road 1st & 2nd Cross & surrounding area in ward no 60, Sagayapuram & 78, Pulkeshinagar Package No 04, (Govt Sl No: 34,35,36,37,38,39,64,65,66,67)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000069/2022-23",
+   "work_order_date": "2022-11-28",
+   "extension_days": 0,
+   "dlp_from": "2029-09-29",
+   "dlp_to": "2024-09-28",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 59.62,
+     "start": [
+      13.0007237856988,
+      77.61269709547474
+     ],
+     "end": [
+      13.00019083415996,
+      77.6126367402785
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 15,
+     "length_m": 107.53,
+     "start": [
+      12.999740816407494,
+      77.61819066605744
+     ],
+     "end": [
+      12.999849427467549,
+      77.61720561487283
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 16,
+     "length_m": 113.39,
+     "start": [
+      12.999871471915327,
+      77.6170984384953
+     ],
+     "end": [
+      12.999977994237874,
+      77.61605758911149
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Mosque Road",
+     "work_type": "Asphalting",
+     "other_work": "ROad"
+    },
+    {
+     "n": 18,
+     "length_m": 107.15,
+     "start": [
+      12.999984591640134,
+      77.61590677072644
+     ],
+     "end": [
+      13.00009111387426,
+      77.61492386534455
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Bourdillon Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 19,
+     "length_m": 109.64,
+     "start": [
+      13.000105734589816,
+      77.6147972466895
+     ],
+     "end": [
+      13.000201813379837,
+      77.61379073461178
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Moore Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 20,
+     "length_m": 104.81,
+     "start": [
+      13.000227118213216,
+      77.61367136033734
+     ],
+     "end": [
+      13.000298132984934,
+      77.61270669689875
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "CM Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 25,
+     "length_m": 86.83,
+     "start": [
+      12.999855231761439,
+      77.61280861888955
+     ],
+     "end": [
+      12.999775862134886,
+      77.61360588805812
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "CM Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 29,
+     "length_m": 108.58,
+     "start": [
+      12.999765222594535,
+      77.61374415465649
+     ],
+     "end": [
+      12.999664966249638,
+      77.61474100929136
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Moore Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 33,
+     "length_m": 107.68,
+     "start": [
+      12.999644073201162,
+      77.61486936403512
+     ],
+     "end": [
+      12.999541728103388,
+      77.61585763433328
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Mosque Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 43,
+     "length_m": 95.06,
+     "start": [
+      12.999394995897102,
+      77.61716723168605
+     ],
+     "end": [
+      12.999326069512955,
+      77.6180417597012
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 51,
+     "length_m": 228.31,
+     "start": [
+      13.00173174456194,
+      77.61395481411513
+     ],
+     "end": [
+      13.001527055966452,
+      77.61605153546695
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 56,
+     "length_m": 43.15,
+     "start": [
+      13.00138748127457,
+      77.61333330818395
+     ],
+     "end": [
+      13.001773883150642,
+      77.61336956515308
+     ],
+     "from_landmark": "AM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 39,
+     "length_m": 113.22,
+     "start": [
+      12.999517751347932,
+      77.61601573580472
+     ],
+     "end": [
+      12.999406007115,
+      77.61705443905828
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Stephens Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 63,
+     "length_m": 111.63,
+     "start": [
+      13.001513806065182,
+      77.61622334060858
+     ],
+     "end": [
+      13.001399974002878,
+      77.6172470213189
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 65,
+     "length_m": 157.72,
+     "start": [
+      12.995390158625694,
+      77.60666420499689
+     ],
+     "end": [
+      12.994512898419535,
+      77.60778591127101
+     ],
+     "from_landmark": "Nethaji Road",
+     "to_landmark": "Haines Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 78,
+     "length_m": 107.29,
+     "start": [
+      12.995043147301471,
+      77.61268454084576
+     ],
+     "end": [
+      12.994573186186907,
+      77.61354941152048
+     ],
+     "from_landmark": "Cleveland Town",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 79,
+     "length_m": 109.5,
+     "start": [
+      12.995074705792112,
+      77.61268791433857
+     ],
+     "end": [
+      12.99459221252298,
+      77.61356888066261
+     ],
+     "from_landmark": "Cleveland Town",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 80,
+     "length_m": 104.4,
+     "start": [
+      12.99501198353852,
+      77.61269971996572
+     ],
+     "end": [
+      12.994550377289084,
+      77.61353883769155
+     ],
+     "from_landmark": "Cleveland Town",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 66,
+     "length_m": 121.41,
+     "start": [
+      12.994417369453032,
+      77.60793977265897
+     ],
+     "end": [
+      12.993692582944885,
+      77.60877674429548
+     ],
+     "from_landmark": "Haines Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 348.7,
+     "start": [
+      12.999963704915938,
+      77.6159046245143
+     ],
+     "end": [
+      13.000277005594183,
+      77.61270267142699
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "CM Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 64,
+     "length_m": 158.62,
+     "start": [
+      12.995415277750835,
+      77.60666543796712
+     ],
+     "end": [
+      12.99452577001782,
+      77.6077988604884
+     ],
+     "from_landmark": "Nethaji Road",
+     "to_landmark": "Haines Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 44,
+     "length_m": 229.18,
+     "start": [
+      13.001755678782173,
+      77.6139542516411
+     ],
+     "end": [
+      13.001555167660126,
+      77.61605955743201
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": null,
+     "length_m": 229.67,
+     "start": [
+      13.001707599908947,
+      77.61395420526468
+     ],
+     "end": [
+      13.001505000000002,
+      77.61606380307045
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 46,
+     "length_m": 106.16,
+     "start": [
+      13.001215181235958,
+      77.61503779935845
+     ],
+     "end": [
+      13.001113881101587,
+      77.6160121202603
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 47,
+     "length_m": 106.1,
+     "start": [
+      13.001161915098116,
+      77.61503567465577
+     ],
+     "end": [
+      13.001065836620043,
+      77.61600999547578
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 106.81,
+     "start": [
+      12.999827248772728,
+      77.61720341651117
+     ],
+     "end": [
+      12.99971446029801,
+      77.61818202950977
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 14,
+     "length_m": 113.92,
+     "start": [
+      12.999838806782694,
+      77.61710057528344
+     ],
+     "end": [
+      12.999950550780941,
+      77.61605543368006
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Mosque ROad",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 62.04,
+     "start": [
+      13.000199048192265,
+      77.61261877509571
+     ],
+     "end": [
+      13.000754139593207,
+      77.61267619734934
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 350.65,
+     "start": [
+      13.000327202205291,
+      77.61268588897912
+     ],
+     "end": [
+      13.000005546870055,
+      77.61590501033065
+     ],
+     "from_landmark": "AM Road",
+     "to_landmark": "Mosque Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 110.6,
+     "start": [
+      12.999999436182378,
+      77.61606644018126
+     ],
+     "end": [
+      12.9998939582494,
+      77.61708149822698
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Steohens Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 108.17,
+     "start": [
+      12.999878421287947,
+      77.61721200086839
+     ],
+     "end": [
+      12.999763544234009,
+      77.61820241737865
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 49,
+     "length_m": 72.8,
+     "start": [
+      13.000616862679465,
+      77.61598855478695
+     ],
+     "end": [
+      13.001268525906925,
+      77.61605293722054
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 50,
+     "length_m": 56.09,
+     "start": [
+      13.001333740419412,
+      77.61606577742498
+     ],
+     "end": [
+      13.001835018587121,
+      77.61612372171345
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 27,
+     "length_m": 108.24,
+     "start": [
+      12.999790345395429,
+      77.61374739965363
+     ],
+     "end": [
+      12.999689044699373,
+      77.6147410353183
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Moore Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 28,
+     "length_m": 109.11,
+     "start": [
+      12.999740185696234,
+      77.61373774509737
+     ],
+     "end": [
+      12.999633663333139,
+      77.61473889193137
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Moore Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 22,
+     "length_m": 87.7,
+     "start": [
+      12.99987820717597,
+      77.61281183800301
+     ],
+     "end": [
+      12.99980405924145,
+      77.6136176914879
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "CM Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 24,
+     "length_m": 82.18,
+     "start": [
+      12.999821812976503,
+      77.61282149538442
+     ],
+     "end": [
+      12.99975497543298,
+      77.61357691591387
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "CM Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 37,
+     "length_m": 112.49,
+     "start": [
+      12.999543602635248,
+      77.61601544969517
+     ],
+     "end": [
+      12.999434991461277,
+      77.61704771470129
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Stephens Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 38,
+     "length_m": 111.91,
+     "start": [
+      12.999493731557829,
+      77.61601680882887
+     ],
+     "end": [
+      12.999385120342104,
+      77.61704370865269
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Stephens Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 31,
+     "length_m": 107.29,
+     "start": [
+      12.999674359005608,
+      77.61487258314862
+     ],
+     "end": [
+      12.99956574786914,
+      77.61585656139094
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Mosque Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 32,
+     "length_m": 107.57,
+     "start": [
+      12.999619009121425,
+      77.61486399883232
+     ],
+     "end": [
+      12.999515616196511,
+      77.61585119618815
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "Mosque Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 41,
+     "length_m": 97.58,
+     "start": [
+      12.999421104361893,
+      77.61716508559672
+     ],
+     "end": [
+      12.99934277895929,
+      77.61806214757009
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 42,
+     "length_m": 93.66,
+     "start": [
+      12.999373064760668,
+      77.61716615866186
+     ],
+     "end": [
+      12.999305182733355,
+      77.61802781030494
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 61,
+     "length_m": 111.1,
+     "start": [
+      13.000867578554663,
+      77.61375900341423
+     ],
+     "end": [
+      13.001862038185436,
+      77.61385791899461
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 62,
+     "length_m": 110.56,
+     "start": [
+      13.00185075625109,
+      77.61393827873594
+     ],
+     "end": [
+      13.000861287306579,
+      77.61383755333809
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 65.74,
+     "start": [
+      13.000144720330093,
+      77.61267411605373
+     ],
+     "end": [
+      13.000733226301074,
+      77.61273247136471
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0208",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0208",
+     "series": "S12316"
+    },
+    "section3_street_id": "W0208",
+    "note": ""
+   }
+  }
+ ]
+}

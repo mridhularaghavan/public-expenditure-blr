@@ -1,0 +1,99 @@
+{
+ "file": "193-23-000011__1",
+ "job_from_filename": "193-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0008",
+    "W0025",
+    "W0019",
+    "W0011",
+    "W0005",
+    "W0003",
+    "W0009",
+    "W0007",
+    "W0017",
+    "W0015",
+    "W0001",
+    "W0034",
+    "W0039",
+    "W0035",
+    "W0047",
+    "W0031",
+    "W0037",
+    "W0043",
+    "W0033",
+    "W0029"
+   ],
+   "street_id": "W0034",
+   "segment_no": "176/S-W0034/S4190",
+   "ward_no": 176,
+   "ward_name": "B T M Layout",
+   "zone": "South",
+   "street_name": "5th Crs Mico Lyt B T M",
+   "significant_landmark": "Bannerughatta road to Nandanavana Park",
+   "total_length_m": 576.98,
+   "job_no": "193-23-000011",
+   "work_name": "Improvements to drains and footptah in 5th cross road from Bannerughatta service road to Nandanavana Park in ward No 193 N S Palya",
+   "sanctioned_amount": 3500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(BTM)/Ae/WO/169/372/2022-23",
+   "work_order_date": "2023-03-08",
+   "extension_days": 0,
+   "dlp_from": "2023-04-26",
+   "dlp_to": "2024-04-25",
+   "contractor_name": "RGovindaraju",
+   "contractor_reg_no": "CBSCIVIL130942020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 266.61,
+     "start": [
+      12.914229519923776,
+      77.60020673274995
+     ],
+     "end": [
+      12.914247820474381,
+      77.60266631841661
+     ],
+     "from_landmark": "Bannerughatta Main road",
+     "to_landmark": "1st Main MICO Layt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Resetting slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 310.37,
+     "start": [
+      12.91427919284372,
+      77.60277628898622
+     ],
+     "end": [
+      12.91442298281949,
+      77.6056355237961
+     ],
+     "from_landmark": "5th cross from 1st Main Mico Lyt",
+     "to_landmark": "1st A Main Mico Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "176",
+     "kind": "S",
+     "street_id": "W0034",
+     "series": "S4190"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

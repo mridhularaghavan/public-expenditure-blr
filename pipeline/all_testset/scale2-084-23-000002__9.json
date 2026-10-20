@@ -1,0 +1,151 @@
+{
+ "file": "084-23-000002__9",
+ "job_from_filename": "084-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0222",
+    "W0405",
+    "W0226",
+    "W0409",
+    "W0224",
+    "W0407",
+    "W0411",
+    "W"
+   ],
+   "street_id": "W0222",
+   "segment_no": "84/C-W0222/S052146",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 8th A Crs, Mani Lyt 2nd Main Rd",
+   "significant_landmark": "Akshara Aspire road, shree samruddi appt, and Pres",
+   "total_length_m": 1020.3,
+   "job_no": "084-23-000002",
+   "work_name": "Comprehensive development of roads and drains and Footpaths works in ward No 84 Hagaduru and ward NO 149 Varthuru of BBMP Mahadevapura Constituency, M",
+   "sanctioned_amount": 130000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/20-03/WO/161/2022-23",
+   "work_order_date": "2022-08-26",
+   "extension_days": null,
+   "dlp_from": "2022-11-09",
+   "dlp_to": "2023-11-08",
+   "contractor_name": "G Humesh Kumar (Sri sai construction)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 203.05,
+     "start": [
+      12.975682,
+      77.759077
+     ],
+     "end": [
+      12.97414,
+      77.759705
+     ],
+     "from_landmark": "W0411",
+     "to_landmark": "W0226",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 216.4,
+     "start": [
+      12.976288,
+      77.759024
+     ],
+     "end": [
+      12.974333,
+      77.759088
+     ],
+     "from_landmark": "W0226",
+     "to_landmark": "10220",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 131.38,
+     "start": [
+      12.974516,
+      77.758563
+     ],
+     "end": [
+      12.974108,
+      77.7597
+     ],
+     "from_landmark": "W0409",
+     "to_landmark": "W0413",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 220.19,
+     "start": [
+      12.974513,
+      77.758557
+     ],
+     "end": [
+      12.976503,
+      77.758487
+     ],
+     "from_landmark": "10220",
+     "to_landmark": "W0220",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 189.37,
+     "start": [
+      12.975988,
+      77.757302
+     ],
+     "end": [
+      12.974997,
+      77.758517
+     ],
+     "from_landmark": "W0405",
+     "to_landmark": "W0409",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 59.91,
+     "start": [
+      12.976542,
+      77.757278
+     ],
+     "end": [
+      12.976001,
+      77.757302
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "CH:59 Mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0222",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "C",
+     "street_id": "W0222",
+     "series": "S052146"
+    },
+    "section3_street_id": "W0222",
+    "note": ""
+   }
+  }
+ ]
+}

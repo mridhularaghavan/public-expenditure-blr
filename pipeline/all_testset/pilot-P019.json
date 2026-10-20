@@ -1,0 +1,86 @@
+{
+ "file": "P019.pdf",
+ "job_from_filename": "005-24-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_id": [
+    "W0407",
+    "W0196",
+    "W0413",
+    "W0196",
+    "W0419",
+    "W0417"
+   ],
+   "segment_no": "5/S-W0407/S13420",
+   "total_length_m": 474.47,
+   "job_no": "005-24-000004",
+   "work_name": "Improvements to Roads and drains and Construction of Culvets at Ambabhavani Lyaout and Sangoli Rayanna Layout and Surrounding area in ward No. 05 Kogilu",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-2024",
+   "work_order_no": "BBMP/EE/BTP/WO/31/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-03-14",
+   "dlp_to": "2025-03-13",
+   "contractor_name": "Siddesha",
+   "contractor_reg_no": "BBMP18484",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 62.59,
+     "start": [
+      13.11168251976292,
+      77.6121908427922
+     ],
+     "end": [
+      13.111120355803207,
+      77.61216080210033
+     ],
+     "from_landmark": "Ambabhavani Layout",
+     "to_landmark": "End Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Providing Wet Mix"
+    },
+    {
+     "n": 3,
+     "length_m": 82.4,
+     "start": [
+      13.111702987858719,
+      77.61301831182402
+     ],
+     "end": [
+      13.110963930919835,
+      77.61296253003773
+     ],
+     "from_landmark": "Ambabhavani Layout",
+     "to_landmark": "End Cross Road 3",
+     "work_type": "Asphalting",
+     "other_work": "Providing Wet Mix"
+    },
+    {
+     "n": 4,
+     "length_m": 184.49,
+     "start": [
+      13.11133554742595,
+      77.61471751194702
+     ],
+     "end": [
+      13.111352249259422,
+      77.61301402098032
+     ],
+     "from_landmark": "Sangoli Rayanna Main Road",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slab and Flaging cource drain"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P019.json"
+}

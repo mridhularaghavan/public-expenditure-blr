@@ -1,0 +1,62 @@
+{
+ "file": "011-23-000002__3",
+ "job_from_filename": "011-23-000002__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0330",
+   "segment_no": "9/S-W0330/S10660",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "1st Crs",
+   "significant_landmark": "Thindlu",
+   "total_length_m": 154.58,
+   "job_no": "011-23-000002",
+   "work_name": "Improvements to footpaths in Ward No 11, Byatarayanapura",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/186/2022-2023",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-08-01",
+   "dlp_to": "2024-07-31",
+   "contractor_name": "Venkateshappas",
+   "contractor_reg_no": "BBMPC1CIVIL272021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 154.58,
+     "start": [
+      13.073544935182165,
+      77.56872028112413
+     ],
+     "end": [
+      13.073456103789898,
+      77.57014453411102
+     ],
+     "from_landmark": "Thindlu Kunte Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0330",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0330",
+     "series": "S10660"
+    },
+    "section3_street_id": "W0330",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "file": "189-23-000008__1",
+ "job_from_filename": "189-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0051",
+    "W0091",
+    "I0108",
+    "W0106",
+    "W0053",
+    "W0093",
+    "W0095",
+    "I0108",
+    "W0106",
+    "W0095",
+    "W0084",
+    "W0056",
+    "W0014",
+    "W0107",
+    "W0134",
+    "W0138",
+    "W0122",
+    "W0116",
+    "W0132",
+    "W0130",
+    "W0126",
+    "W0112"
+   ],
+   "street_id": "W0107",
+   "segment_no": "152/S-W0107/S7564",
+   "ward_no": 152,
+   "ward_name": "Suddagunte Palya",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Balajinagara",
+   "total_length_m": 462.29,
+   "job_no": "189-23-000008",
+   "work_name": "Providing and Improvements of Cobble Stone, Asphalting, CC Roads and Drains and Footpath with other Improvements in Balajinagara, Bharathi Layout, Bhavani nagara, Venkateshwara layout, Bhovi colony, Tavarekere, Maddurammanagara, Krishnamurthy layout, Chikkalashmaiah layout, Mahalingeshwara layout and Surrounding area in Ward No.189 S G Palya",
+   "sanctioned_amount": 9900000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE(BTM)/AE/WO/82/2023",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-07-14",
+   "dlp_to": "2024-07-13",
+   "contractor_name": "KSSRINIVASAN",
+   "contractor_reg_no": "CBSC1CIVIL157372020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 31.2,
+     "start": [
+      12.926112830957587,
+      77.60484561324121
+     ],
+     "end": [
+      12.926384711778201,
+      77.6049166917801
+     ],
+     "from_landmark": "6th B Crss Balajinagara Tank Bund rd",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Cobble Stone Road"
+    },
+    {
+     "n": 2,
+     "length_m": 34.12,
+     "start": [
+      12.926005647091166,
+      77.60506421327592
+     ],
+     "end": [
+      12.926290599219959,
+      77.60518088936807
+     ],
+     "from_landmark": "6th B Crss Balajinagara Tank Bund rd",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Cobble Stone"
+    },
+    {
+     "n": 4,
+     "length_m": 66.8,
+     "start": [
+      12.92633634838464,
+      77.60520637035371
+     ],
+     "end": [
+      12.926921936952146,
+      77.60534316301347
+     ],
+     "from_landmark": "6th B Crss Balajinagara Tank bund",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Cobble Stone"
+    },
+    {
+     "n": 5,
+     "length_m": 63.66,
+     "start": [
+      12.930723000770973,
+      77.61229746043684
+     ],
+     "end": [
+      12.930494258883835,
+      77.61283591389656
+     ],
+     "from_landmark": "Jogi Colony Crss Road 1st Main",
+     "to_landmark": "Dead",
+     "work_type": "Road",
+     "other_work": "Cobble Stone"
+    },
+    {
+     "n": 7,
+     "length_m": 72.46,
+     "start": [
+      12.931177869729199,
+      77.60666146874429
+     ],
+     "end": [
+      12.931187672930381,
+      77.60733000934125
+     ],
+     "from_landmark": "10th crs Venkateshwara lyt from Taverekere Main rod",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Cobble Stone"
+    },
+    {
+     "n": 8,
+     "length_m": 194.05,
+     "start": [
+      12.925604360743556,
+      77.60659575462341
+     ],
+     "end": [
+      12.92729838602017,
+      77.60702490806581
+     ],
+     "from_landmark": "Balajinagara 2nd Main rd from 6th Main to",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0107",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "152",
+     "kind": "S",
+     "street_id": "W0107",
+     "series": "S7564"
+    },
+    "section3_street_id": "W0107",
+    "note": ""
+   }
+  }
+ ]
+}

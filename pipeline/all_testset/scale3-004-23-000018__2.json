@@ -1,0 +1,150 @@
+{
+ "file": "004-23-000018__2",
+ "job_from_filename": "004-23-000018__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0221",
+    "W0140",
+    "W0195",
+    "W0263",
+    "W0150",
+    "W0221",
+    "W0195"
+   ],
+   "street_id": "W0195",
+   "segment_no": "3/S-W0195/S5300",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Muneshwara Layout, Attur Village attached road, Near Akayamma Temple",
+   "total_length_m": 125.48,
+   "job_no": "004-23-000018",
+   "work_name": "Improvements and regarding road side drains in Muneshwara Layout in Attur ward No:04 Yelahanka Satellite Town Sub Division",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-16/WO-129/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2024-06-25",
+   "contractor_name": "AkshayKumarHBAkshayconstructions",
+   "contractor_reg_no": "CBSC2CIVIL86942022",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 36.8,
+     "start": [
+      13.107395203372876,
+      77.56360799074174
+     ],
+     "end": [
+      13.107371692414068,
+      77.56332501769067
+     ],
+     "from_landmark": "Attur Village attached road",
+     "to_landmark": "Attur Village attached road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 13.58,
+     "start": [
+      13.106910615934408,
+      77.56149575114252
+     ],
+     "end": [
+      13.106854450751786,
+      77.56160706281663
+     ],
+     "from_landmark": "Near Akkayamma Temple",
+     "to_landmark": "Near Akkayamma Temple",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 5.75,
+     "start": [
+      13.106883186428215,
+      77.56164327263834
+     ],
+     "end": [
+      13.106931514603737,
+      77.56166204810144
+     ],
+     "from_landmark": "Near Akkayamma Temple",
+     "to_landmark": "Near Akkayamma Temple",
+     "work_type": "Others",
+     "other_work": "RCC Culvert"
+    },
+    {
+     "n": 1,
+     "length_m": 26.86,
+     "start": [
+      13.105691959209997,
+      77.56521865725517
+     ],
+     "end": [
+      13.105648855485462,
+      77.56546273827554
+     ],
+     "from_landmark": "Muneshwara Layout",
+     "to_landmark": "Muneshwara Layout",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 4.64,
+     "start": [
+      13.10692498376976,
+      77.563207000494
+     ],
+     "end": [
+      13.106964168770999,
+      77.56322175264359
+     ],
+     "from_landmark": "Attur Village attached road",
+     "to_landmark": "Attur Village attached road",
+     "work_type": "Others",
+     "other_work": "RCC Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 37.85,
+     "start": [
+      13.107231932779188,
+      77.56178677082063
+     ],
+     "end": [
+      13.106909309767518,
+      77.56167545914653
+     ],
+     "from_landmark": "Near Akkayamma Temple",
+     "to_landmark": "Near Akkayamma Temple",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0195",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0195",
+     "series": "S5300"
+    },
+    "section3_street_id": "W0195",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "file": "145-23-000001__1",
+ "job_from_filename": "145-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0120",
+    "W0185",
+    "W0042",
+    "W0045",
+    "W0059",
+    "W0055",
+    "W0143",
+    "W0108",
+    "W0143",
+    "W0123",
+    "W0042",
+    "W0072",
+    "W0108",
+    "W0110",
+    "W0143",
+    "W0118",
+    "W0125",
+    "W0135",
+    "W0139",
+    "W0141",
+    "W0143",
+    "W0114",
+    "W0143",
+    "W0165",
+    "W0148",
+    "W0175",
+    "W0185",
+    "W0201"
+   ],
+   "street_id": "W0010",
+   "segment_no": "107/S-W0010/S12185",
+   "ward_no": 107,
+   "ward_name": "Shivanagara",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "shivanagara",
+   "total_length_m": 1053.81,
+   "job_no": "145-23-000001",
+   "work_name": "Package-2 Comprehensive development of roads and drains and buildings in ward no. 97, 99, 101, & 107 in Rajajinagara Constituency package RNR 2022-23 [2]",
+   "sanctioned_amount": 4750000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RNR/WO/29/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2023-07-24",
+   "contractor_name": "SriNaveenRamasshetyRNSINFRASTRUCTURELTD",
+   "contractor_reg_no": "CBSC1CIVIL129412020",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 53.13,
+     "start": [
+      12.987507232617139,
+      77.54772663116456
+     ],
+     "end": [
+      12.987590867664407,
+      77.54724383354187
+     ],
+     "from_landmark": "near Ganapathi temple",
+     "to_landmark": "Culvert",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 9,
+     "length_m": 47.21,
+     "start": [
+      12.987632685177488,
+      77.54852056503297
+     ],
+     "end": [
+      12.987214509729938,
+      77.54844546318056
+     ],
+     "from_landmark": "11th cross",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "concrete drain"
+    },
+    {
+     "n": 10,
+     "length_m": 166.94,
+     "start": [
+      12.990141723079505,
+      77.54587054252625
+     ],
+     "end": [
+      12.989807186156918,
+      77.5473725795746
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "cc drain"
+    },
+    {
+     "n": 11,
+     "length_m": 162.41,
+     "start": [
+      12.98984900329688,
+      77.54577398300172
+     ],
+     "end": [
+      12.989514465980019,
+      77.54723310470582
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "cc drain"
+    },
+    {
+     "n": 2,
+     "length_m": 151.87,
+     "start": [
+      12.988960387557842,
+      77.54709362983705
+     ],
+     "end": [
+      12.990267174309325,
+      77.54750132560731
+     ],
+     "from_landmark": "60ft road",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    },
+    {
+     "n": 3,
+     "length_m": 244.69,
+     "start": [
+      12.988406307899703,
+      77.54564523696901
+     ],
+     "end": [
+      12.987789500788834,
+      77.54781246185304
+     ],
+     "from_landmark": "3rd main",
+     "to_landmark": "dead end road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    },
+    {
+     "n": 7,
+     "length_m": 134.91,
+     "start": [
+      12.988489942644295,
+      null
+     ],
+     "end": [
+      12.988103131714555,
+      null
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "cocrete drain"
+    },
+    {
+     "n": 5,
+     "length_m": 92.65,
+     "start": [
+      12.987852227005664,
+      77.54812359809877
+     ],
+     "end": [
+      12.987601322043336,
+      77.5489389896393
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "dead end road",
+     "work_type": "Footpath Layering",
+     "other_work": "drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0010",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "107",
+     "kind": "S",
+     "street_id": "W0010",
+     "series": "S12185"
+    },
+    "section3_street_id": "W0010",
+    "note": ""
+   }
+  }
+ ]
+}

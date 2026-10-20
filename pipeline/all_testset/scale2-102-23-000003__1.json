@@ -1,0 +1,138 @@
+{
+ "file": "102-23-000003__1",
+ "job_from_filename": "102-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0022",
+    "W0097",
+    "W0089",
+    "W0020",
+    "W0089",
+    "W0093",
+    "W0014",
+    "W0012",
+    "W0093",
+    "W0012",
+    "W0083"
+   ],
+   "street_id": "W0022",
+   "segment_no": "59/S-W0022/S1060",
+   "ward_no": 59,
+   "ward_name": "Maruthi Seva Nagar",
+   "zone": "East",
+   "street_name": "Hatchins Rd",
+   "significant_landmark": "HUTCHINS ROAD SURROUNDINGS",
+   "total_length_m": 462.17,
+   "job_no": "102-23-000003",
+   "work_name": "IMPROVEMENTS TO FOOTPATH AT HUTCHINS ROAD IN WARD NO.102, LINGARAJAPURA",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/88/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-14",
+   "contractor_name": "VETTAIKNARPONNASWAMY",
+   "contractor_reg_no": "BBMPC1CIVIL72021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 188.16,
+     "start": [
+      13.004559674497209,
+      77.62497902033925
+     ],
+     "end": [
+      13.004112239826933,
+      77.62665390272142
+     ],
+     "from_landmark": "WHEELER ROAD",
+     "to_landmark": "W0089",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 108.5,
+     "start": [
+      13.00443183617072,
+      77.62647508976873
+     ],
+     "end": [
+      13.0047108178759,
+      77.6255154622004
+     ],
+     "from_landmark": "W0089",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 39.85,
+     "start": [
+      13.004143659855725,
+      77.62672632843784
+     ],
+     "end": [
+      13.004480688645263,
+      77.62685149747196
+     ],
+     "from_landmark": "W0022",
+     "to_landmark": "W0018",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 81.8,
+     "start": [
+      13.005224067617855,
+      77.62733429466215
+     ],
+     "end": [
+      13.004814404456821,
+      77.62715846169071
+     ],
+     "from_landmark": "W0012",
+     "to_landmark": "W0014",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 5,
+     "length_m": 43.86,
+     "start": [
+      13.005345827182119,
+      77.62594253093265
+     ],
+     "end": [
+      13.005714813804955,
+      77.62608558132753
+     ],
+     "from_landmark": "W0014",
+     "to_landmark": "W0012",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0022",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "59",
+     "kind": "S",
+     "street_id": "W0022",
+     "series": "S1060"
+    },
+    "section3_street_id": "W0022",
+    "note": ""
+   }
+  }
+ ]
+}

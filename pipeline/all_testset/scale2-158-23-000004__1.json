@@ -1,0 +1,140 @@
+{
+ "file": "158-23-000004__1",
+ "job_from_filename": "158-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0206",
+    "W0201",
+    "W0201",
+    "W0210",
+    "W0206",
+    "W0201",
+    "W0199",
+    "W0201",
+    "W0199",
+    "W0196",
+    "W0201",
+    "W0203",
+    "W0204"
+   ],
+   "street_id": "W0201",
+   "segment_no": "124/S-W0201/S3111",
+   "ward_no": 124,
+   "ward_name": "Hosahalli",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Handi Gudisalu road",
+   "total_length_m": 235.95,
+   "job_no": "158-23-000004",
+   "work_name": "Improvements to roads & drains at Cross roads of Handi Gudisalu road in ward no 158 Hosahalli.",
+   "sanctioned_amount": 3500000.0,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/105/2022-23",
+   "work_order_date": "2023-03-08",
+   "extension_days": 0,
+   "dlp_from": "2023-03-08",
+   "dlp_to": "2025-03-04",
+   "contractor_name": "MahadevaCM",
+   "contractor_reg_no": "bbmpc1civil942021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 27.9,
+     "start": [
+      12.968929100296371,
+      77.55188271403313
+     ],
+     "end": [
+      12.968729145205572,
+      77.55172714591026
+     ],
+     "from_landmark": "6th Main road",
+     "to_landmark": "1st Main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 79.34,
+     "start": [
+      12.968963079576872,
+      77.5514253973961
+     ],
+     "end": [
+      12.968466622223907,
+      77.55195111036302
+     ],
+     "from_landmark": "Railway Parallel road",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 44.19,
+     "start": [
+      12.969190479257694,
+      77.55154073238374
+     ],
+     "end": [
+      12.968960465786234,
+      77.55187332630159
+     ],
+     "from_landmark": "W0201",
+     "to_landmark": "3rd cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 4,
+     "length_m": 41.38,
+     "start": [
+      12.96937972358037,
+      77.5517137348652
+     ],
+     "end": [
+      12.969185649875465,
+      77.55203962326051
+     ],
+     "from_landmark": "W0201",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 43.14,
+     "start": [
+      12.969029731228996,
+      77.5519846379757
+     ],
+     "end": [
+      12.96882846932306,
+      77.55232393741608
+     ],
+     "from_landmark": "W0201",
+     "to_landmark": "3rd cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0201",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "124",
+     "kind": "S",
+     "street_id": "W0201",
+     "series": "S3111"
+    },
+    "section3_street_id": "W0201",
+    "note": ""
+   }
+  }
+ ]
+}

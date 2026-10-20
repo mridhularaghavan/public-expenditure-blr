@@ -1,0 +1,107 @@
+{
+ "file": "168-23-000005__1",
+ "job_from_filename": "168-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0111",
+    "W0115",
+    "W0094",
+    "W0102",
+    "W0087",
+    "W0111",
+    "W0115",
+    "W0099",
+    "W0089",
+    "W0109",
+    "W0093",
+    "W0091",
+    "W0078"
+   ],
+   "street_id": "W0078",
+   "segment_no": "135/S-W0078/S11881",
+   "ward_no": 135,
+   "ward_name": "Padarayanapura",
+   "zone": "West",
+   "street_name": "4th Crs",
+   "significant_landmark": "Padarayanapura",
+   "total_length_m": 371.96,
+   "job_no": "168-23-000005",
+   "work_name": "Providing CC Roads and improvement to Drains Sanitary connections in 11th Main road and surrounding areas in Ward No.",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/74/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-09-08",
+   "dlp_to": "2025-09-07",
+   "contractor_name": "SRISOMASHEKARG",
+   "contractor_reg_no": "CBSC1CIVIL105842016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 74.63,
+     "start": [
+      12.963320887140432,
+      77.54879683272522
+     ],
+     "end": [
+      12.96317242037435,
+      77.54946845792801
+     ],
+     "from_landmark": "W0094",
+     "to_landmark": "DEAD END",
+     "work_type": "Road",
+     "other_work": "CC Road and Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 167.47,
+     "start": [
+      12.962671017872271,
+      77.54749555886407
+     ],
+     "end": [
+      12.9623817291139,
+      77.54901221395359
+     ],
+     "from_landmark": "W0109",
+     "to_landmark": "W0121",
+     "work_type": "Road",
+     "other_work": "CC Road and Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 129.86,
+     "start": [
+      12.962428504081535,
+      77.54570383219564
+     ],
+     "end": [
+      12.962083820789934,
+      77.54684340131914
+     ],
+     "from_landmark": "W0078",
+     "to_landmark": "W0147",
+     "work_type": "Road",
+     "other_work": "CC Road and Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0078",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "135",
+     "kind": "S",
+     "street_id": "W0078",
+     "series": "S11881"
+    },
+    "section3_street_id": "W0078",
+    "note": ""
+   }
+  }
+ ]
+}

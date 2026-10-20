@@ -1,0 +1,118 @@
+{
+ "file": "013-23-000013__1",
+ "job_from_filename": "013-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0220",
+    "W0210",
+    "W0206",
+    "W0287",
+    "W0291",
+    "W0293",
+    "W0299"
+   ],
+   "street_id": "I0305",
+   "segment_no": "10/S-I0305/S1035",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Vemanna Layout",
+   "total_length_m": 419.45,
+   "job_no": "013-23-000000",
+   "work_name": "Improvements to Roads and Drains at Vemanna Layout and Surrounding areas in Ward No 13 (Doddabommasandra))",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/190/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2026-05-05",
+   "contractor_name": "CharanNS",
+   "contractor_reg_no": "CBSC2CIVIL139792020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 107.12,
+     "start": [
+      13.061560246470405,
+      77.5590066611767
+     ],
+     "end": [
+      13.061433524939996,
+      77.55998700857164
+     ],
+     "from_landmark": "Vidyarayapura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 183.36,
+     "start": [
+      13.06160727712493,
+      77.56026327610017
+     ],
+     "end": [
+      13.063221990831256,
+      77.56060659885408
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 66.45,
+     "start": [
+      13.061539343954413,
+      77.56061196327211
+     ],
+     "end": [
+      13.062127226542108,
+      77.56072193384172
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 62.52,
+     "start": [
+      13.061476636395785,
+      77.5609338283539
+     ],
+     "end": [
+      13.062025326993838,
+      77.5610598921776
+     ],
+     "from_landmark": "2nd B Cross",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "I0305",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "I0305",
+     "series": "S1035"
+    },
+    "section3_street_id": "I0305",
+    "note": ""
+   }
+  }
+ ]
+}

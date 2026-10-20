@@ -1,0 +1,101 @@
+{
+ "file": "076-23-000008__2",
+ "job_from_filename": "076-23-000008__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0083",
+    "W0052",
+    "W0054",
+    "W0050",
+    "W0039",
+    "W0029"
+   ],
+   "street_id": "W0083",
+   "segment_no": "48/C-W0083/S023419",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "EAST",
+   "street_name": "NA",
+   "significant_landmark": "Sandyavoonagar",
+   "total_length_m": 229.58,
+   "job_no": "076-23-000008",
+   "work_name": "Improvements to roads and drains in Milath nagara and Surrounding area in Ward No 76 Munneshwaranagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/0000136/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": null,
+   "dlp_from": "2023-03-20",
+   "dlp_to": "2024-03-20",
+   "contractor_name": "Sri. P Vishwanath",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 103.19,
+     "start": [
+      13.016228,
+      77.609903
+     ],
+     "end": [
+      13.016636,
+      77.609047
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 79.21,
+     "start": [
+      13.015855,
+      77.609227
+     ],
+     "end": [
+      13.016356,
+      77.609423
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "4th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 47.18,
+     "start": [
+      13.015685,
+      77.609627
+     ],
+     "end": [
+      13.015847,
+      77.609224
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "1st cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0083",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "C",
+     "street_id": "W0083",
+     "series": "S023419"
+    },
+    "section3_street_id": "W0083",
+    "note": ""
+   }
+  }
+ ]
+}

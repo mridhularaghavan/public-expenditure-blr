@@ -1,0 +1,71 @@
+{
+ "file": "061-23-000003__2",
+ "job_from_filename": "061-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0129",
+    "I0094",
+    "W0112",
+    "W0117",
+    "W0104",
+    "W0102",
+    "W0090",
+    "I0236"
+   ],
+   "street_id": "W0117",
+   "segment_no": "45/S-W0117/S3105",
+   "ward_no": 45,
+   "ward_name": "Malleshwaram",
+   "zone": "West",
+   "street_name": "8th Main Rd",
+   "significant_landmark": "K.N EXTENSION",
+   "total_length_m": 246.93,
+   "job_no": "061-23-000003",
+   "work_name": "Annual maintenance of Reasphalting of roads in Upper Malleshwaram & surrounding area in Ward no.61, Malleshwaram",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "104/22-23",
+   "work_order_date": "2023-01-18",
+   "extension_days": 3,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2024-06-11",
+   "contractor_name": "NISCHALKLAKSHMAN",
+   "contractor_reg_no": "CBSC1CIVIL119692020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 246.93,
+     "start": [
+      13.022673284464142,
+      77.56013989448549
+     ],
+     "end": [
+      13.020546110018326,
+      77.55948543548584
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "7th cross Gokul",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0117",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "45",
+     "kind": "S",
+     "street_id": "W0117",
+     "series": "S3105"
+    },
+    "section3_street_id": "W0117",
+    "note": ""
+   }
+  }
+ ]
+}

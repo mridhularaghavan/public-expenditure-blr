@@ -1,0 +1,272 @@
+{
+ "file": "085-23-000004__5",
+ "job_from_filename": "085-23-000004__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0480",
+    "W0488",
+    "W0473",
+    "W0484",
+    "W0462",
+    "W0464",
+    "W0470",
+    "W0466",
+    "W0478",
+    "W0476",
+    "W0490",
+    "W0463",
+    "W0048",
+    "W0501",
+    "W0511",
+    "W0484",
+    "W0300",
+    "W0302",
+    "W0257",
+    "W0249",
+    "W0360",
+    "W0368",
+    "W0306",
+    "W0302",
+    "W0369",
+    "W0307",
+    "W0298",
+    "W0261",
+    "W0298",
+    "W0300",
+    "W0257",
+    "W0370",
+    "W0384"
+   ],
+   "street_id": "W0048",
+   "segment_no": "83/S-W0048/S11989",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Dinnur Road-whitefield Main Road to Ambedkar statue circle,Ambedkara Nagara,Prashant Layout,FCI Market Main Road Kadugodi Rudrashrama Road",
+   "total_length_m": 1531.96,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom at ward no.54 Hoodi, 82 Garudacharpalya, 83 Kadugodi. 84 Hagaduru, 85 Doddanekundhi and 149 Varthur under Manya Mukya Mantgrigala Amruth Nagarothana Yojane additional Grants in Mahadevapura Constituency Package No Amrtuth MDP-07 G.o SI no.01 to 23. 23 Works",
+   "sanctioned_amount": 17850000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/08-P-7/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2026-03-23",
+   "contractor_name": "AsphraInfraEngineersPvtLtdAshokAbhijit",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 11,
+     "length_m": 302.53,
+     "start": [
+      12.979768269897473,
+      77.75332510468616
+     ],
+     "end": [
+      12.977073735653505,
+      77.75296479462214
+     ],
+     "from_landmark": "Ambedkar Nagara Hill top bakery opp road",
+     "to_landmark": "CH 00 to CH 303",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 12,
+     "length_m": 144.19,
+     "start": [
+      12.979760916207768,
+      77.75258123873301
+     ],
+     "end": [
+      12.978466401864557,
+      77.75250881908961
+     ],
+     "from_landmark": "Ambedkar Nagara1st B cross road",
+     "to_landmark": "CH 00 to CH143",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 14,
+     "length_m": 148.57,
+     "start": [
+      12.988017096704997,
+      77.75397062300273
+     ],
+     "end": [
+      12.98801186515403,
+      77.75260806082316
+     ],
+     "from_landmark": "Dinnur Roadwhitefie Id Main Road to Ambedkar statue circle",
+     "to_landmark": "CH 00 to CH 148",
+     "work_type": "Asphalting",
+     "other_work": "Road cutportion"
+    },
+    {
+     "n": 13,
+     "length_m": 151.42,
+     "start": [
+      12.978328400670833,
+      77.75426030157634
+     ],
+     "end": [
+      12.978354559443755,
+      77.75564968584605
+     ],
+     "from_landmark": "Ambedkar Nagara 2nd Main road",
+     "to_landmark": "CH 00 to CH 151",
+     "work_type": "Others",
+     "other_work": "Desilting and New Slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 80.07,
+     "start": [
+      12.990055907268218,
+      77.76276782154356
+     ],
+     "end": [
+      12.990248165125717,
+      77.76205569505011
+     ],
+     "from_landmark": "Rudrashrama Road",
+     "to_landmark": "CH 00 to CH 80",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 49.77,
+     "start": [
+      12.983605930405396,
+      77.74978905914851
+     ],
+     "end": [
+      12.983433286087642,
+      77.75021284817286
+     ],
+     "from_landmark": "Prashant Layout 2nd Cross",
+     "to_landmark": "CH 00 to CH 49",
+     "work_type": "Others",
+     "other_work": "CC Road and Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 49.54,
+     "start": [
+      12.983224666961103,
+      77.74967640636989
+     ],
+     "end": [
+      12.983078180656271,
+      77.75010824202128
+     ],
+     "from_landmark": "Prashant Layout 3rd Cross",
+     "to_landmark": "CH 00 to CH 49",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 323.95,
+     "start": [
+      12.989058124364405,
+      77.76639997957774
+     ],
+     "end": [
+      12.989559011837368,
+      77.76348531243457
+     ],
+     "from_landmark": "FCI Market Main Road Kadugodi Rudrashrama Road",
+     "to_landmark": "CH 00 to CH 323",
+     "work_type": "Others",
+     "other_work": "Asphalt Desilting and CC Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 38.87,
+     "start": [
+      12.990228871848602,
+      77.7627360820634
+     ],
+     "end": [
+      12.990568919421847,
+      77.76281923054286
+     ],
+     "from_landmark": "Rudrashrama road 2nd Cross Road",
+     "to_landmark": "CH 00 to 36",
+     "work_type": "Others",
+     "other_work": "CC Drain CC Road and Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 38.11,
+     "start": [
+      12.990176556796008,
+      77.76238739489145
+     ],
+     "end": [
+      12.99050614144336,
+      77.762483954416
+     ],
+     "from_landmark": "Rudrashrama road 3rd Cross Road",
+     "to_landmark": "CH 00 to CH 38",
+     "work_type": "Others",
+     "other_work": "CC Road CC Drain Culvert"
+    },
+    {
+     "n": 9,
+     "length_m": 50.36,
+     "start": [
+      12.983062485689938,
+      77.74962007998057
+     ],
+     "end": [
+      12.982895072653822,
+      77.75005191563197
+     ],
+     "from_landmark": "Prashant Layout 4th Cross",
+     "to_landmark": "CH 00 to CH 50",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 154.58,
+     "start": [
+      12.980615929510169,
+      77.75157809256145
+     ],
+     "end": [
+      12.980882746429897,
+      77.75017797945566
+     ],
+     "from_landmark": "Hope Form SignalCristell a Apt Backside Road",
+     "to_landmark": "CH 00 to CH 154",
+     "work_type": "Others",
+     "other_work": "Asphalt road and CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0048",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "S",
+     "street_id": "W0048",
+     "series": "S11989"
+    },
+    "section3_street_id": "W0048",
+    "note": ""
+   }
+  }
+ ]
+}

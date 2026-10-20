@@ -1,0 +1,244 @@
+{
+ "file": "090-23-000005__2",
+ "job_from_filename": "090-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0379",
+    "W0369",
+    "W0386",
+    "W0384",
+    "W0369",
+    "W0055",
+    "W0138",
+    "W0055",
+    "W0057",
+    "W0055",
+    "W0128",
+    "W0055",
+    "W0122",
+    "W0118",
+    "W0057",
+    "W0055",
+    "W0114",
+    "W0055",
+    "W0100",
+    "W0055",
+    "W0053"
+   ],
+   "street_id": "W0369",
+   "segment_no": "81/S-W0369/S11703",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "Abbiam Reddy Lyt Rd 5th Crs",
+   "significant_landmark": "Abbaiah reddy layout",
+   "total_length_m": 601.73,
+   "job_no": "090-23-000005",
+   "work_name": "Construction of CC Roads in Ward No.90 Mahadevapura Ward Area.",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/LOA/09/101/230/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-22",
+   "contractor_name": "JCRamachandra",
+   "contractor_reg_no": "cbsc1civil152192020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 113.03,
+     "start": [
+      12.977363660800018,
+      77.6828643679619
+     ],
+     "end": [
+      12.97774003365275,
+      77.68190413713455
+     ],
+     "from_landmark": "5th D cross Abbaiah reddy layout",
+     "to_landmark": "end W0 369",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 34.05,
+     "start": [
+      12.978001403354144,
+      77.68225818872453
+     ],
+     "end": [
+      12.978017085527485,
+      77.68194437026978
+     ],
+     "from_landmark": "5th C cross Abbaiah reddy layout",
+     "to_landmark": "end W0 386",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 41.31,
+     "start": [
+      12.978309819248356,
+      77.68196851015092
+     ],
+     "end": [
+      12.978294137093476,
+      77.68234938383104
+     ],
+     "from_landmark": "5th B cross abbaiah reddy layout",
+     "to_landmark": "end W0 384",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 53.28,
+     "start": [
+      12.990465151902452,
+      77.67801225185396
+     ],
+     "end": [
+      12.990388705127765,
+      77.67849773168565
+     ],
+     "from_landmark": "8th cross Sai baba layout",
+     "to_landmark": "end w0138",
+     "work_type": "Pothole filling",
+     "other_work": "concrete"
+    },
+    {
+     "n": 8,
+     "length_m": 52.42,
+     "start": [
+      12.990601710612342,
+      77.6785433292389
+     ],
+     "end": [
+      12.990685344617697,
+      77.67806723713875
+     ],
+     "from_landmark": "7th cross Sai baba layout",
+     "to_landmark": "end W0134",
+     "work_type": "Pothole filling",
+     "other_work": "road cutting"
+    },
+    {
+     "n": 15,
+     "length_m": 46.45,
+     "start": [
+      12.990899656627853,
+      77.67833009362221
+     ],
+     "end": [
+      12.99082124981632,
+      77.67875120043756
+     ],
+     "from_landmark": "6th cross sai baba layout",
+     "to_landmark": "end W0 128",
+     "work_type": "Pothole filling",
+     "other_work": "cutting"
+    },
+    {
+     "n": 16,
+     "length_m": 53.49,
+     "start": [
+      12.99119760228591,
+      77.67816647887231
+     ],
+     "end": [
+      12.991125729462508,
+      77.67865464091302
+     ],
+     "from_landmark": "5th cross sai baba layout",
+     "to_landmark": "end W0122",
+     "work_type": "Pothole filling",
+     "other_work": "cutting"
+    },
+    {
+     "n": 17,
+     "length_m": 50.36,
+     "start": [
+      12.991456344277934,
+      77.67824962735178
+     ],
+     "end": [
+      12.99138316475196,
+      77.67870828509332
+     ],
+     "from_landmark": "4th cross sai baba layout",
+     "to_landmark": "end W0118",
+     "work_type": "Pothole filling",
+     "other_work": "cutting"
+    },
+    {
+     "n": 19,
+     "length_m": 51.14,
+     "start": [
+      12.991613157475214,
+      77.67888262867928
+     ],
+     "end": [
+      12.991721619878751,
+      77.67842397093773
+     ],
+     "from_landmark": "3rd cross Sai baba layout",
+     "to_landmark": "end W0114",
+     "work_type": "Pothole filling",
+     "other_work": "cutting"
+    },
+    {
+     "n": 24,
+     "length_m": 59.63,
+     "start": [
+      12.99200519003525,
+      77.67839580774307
+     ],
+     "end": [
+      12.99191110227728,
+      77.67893761396408
+     ],
+     "from_landmark": "2nd cross sai baba layout",
+     "to_landmark": "end W0106",
+     "work_type": "Pothole filling",
+     "other_work": "cutting"
+    },
+    {
+     "n": 26,
+     "length_m": 46.57,
+     "start": [
+      12.992133253870747,
+      77.67898321151735
+     ],
+     "end": [
+      12.992244329592967,
+      77.67856881022453
+     ],
+     "from_landmark": "1st cross Sai baba layout",
+     "to_landmark": "end W0100",
+     "work_type": "Pothole filling",
+     "other_work": "cutting"
+    }
+   ],
+   "road": {
+    "road_key": "W0369",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0369",
+     "series": "S11703"
+    },
+    "section3_street_id": "W0369",
+    "note": ""
+   }
+  }
+ ]
+}

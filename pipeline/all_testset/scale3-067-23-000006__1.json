@@ -1,0 +1,376 @@
+{
+ "file": "067-23-000006__1",
+ "job_from_filename": "067-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0307",
+    "W0304",
+    "W0321",
+    "W0323",
+    "W0317",
+    "W0321",
+    "W0196",
+    "W0153",
+    "W0196",
+    "W0196",
+    "W0233",
+    "W0200",
+    "W0190",
+    "W0204",
+    "W0157",
+    "W0157",
+    "W0190",
+    "W0204",
+    "W0157",
+    "W0200",
+    "W0233",
+    "W0196",
+    "W0153",
+    "W0196",
+    "W0196",
+    "W0198",
+    "W0153",
+    "W0196",
+    "W0153",
+    "W0304",
+    "W0321",
+    "W0307",
+    "W0304",
+    "W0321",
+    "W0323",
+    "W0317",
+    "W0307",
+    "W0304",
+    "W0321",
+    "W0323",
+    "W0317"
+   ],
+   "street_id": "W0157",
+   "segment_no": "19/S-W0157/S5517",
+   "ward_no": 19,
+   "ward_name": "Sanjay Nagara",
+   "zone": "East",
+   "street_name": "6th Crs",
+   "significant_landmark": "UAS Layout Surrounding",
+   "total_length_m": 1730.24,
+   "job_no": "067-23-000006",
+   "work_name": "Comprehensive Development and Improvements to Roads and Drains at UAS Layout in Ward No.67, Sanjaynagar",
+   "sanctioned_amount": 6700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/H/AE/WO/97/2022-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2025-05-03",
+   "contractor_name": "TNUMashankar",
+   "contractor_reg_no": "BBMP/PWD: 130",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 117.72,
+     "start": [
+      13.031655975341147,
+      77.57911969735584
+     ],
+     "end": [
+      13.031617339829111,
+      77.57803378030124
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 5,
+     "length_m": 60.15,
+     "start": [
+      13.031610263717239,
+      77.57853584625066
+     ],
+     "end": [
+      13.031069365979882,
+      77.57852940794182
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 8,
+     "length_m": 98.08,
+     "start": [
+      13.041056362695334,
+      77.57682564787474
+     ],
+     "end": [
+      13.041858278621396,
+      77.57710678446863
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 11,
+     "length_m": 44.21,
+     "start": [
+      13.041239557852018,
+      77.5772514854127
+     ],
+     "end": [
+      13.041556983000955,
+      77.57700575910815
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 15,
+     "length_m": 164.98,
+     "start": [
+      13.04028533257195,
+      77.57612820298355
+     ],
+     "end": [
+      13.04085948552675,
+      77.57753251210913
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 21,
+     "length_m": 94.19,
+     "start": [
+      13.040087717931268,
+      77.57785804828751
+     ],
+     "end": [
+      13.040927226993876,
+      77.57797393653698
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 22,
+     "length_m": 87.73,
+     "start": [
+      13.040922793746462,
+      77.57802892820912
+     ],
+     "end": [
+      13.040145934731056,
+      77.57788728688796
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 24,
+     "length_m": 98.4,
+     "start": [
+      13.040078156017179,
+      77.5778396581133
+     ],
+     "end": [
+      13.040956190945177,
+      77.57794906772361
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 16,
+     "length_m": 154.6,
+     "start": [
+      13.0403055482416,
+      77.57613261231795
+     ],
+     "end": [
+      13.040859606248622,
+      77.5774402898797
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 17,
+     "length_m": 167.06,
+     "start": [
+      13.04024970059388,
+      77.57613039061789
+     ],
+     "end": [
+      13.040816749796186,
+      77.57755840563217
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 12,
+     "length_m": 46.23,
+     "start": [
+      13.041579954548784,
+      77.57701005128678
+     ],
+     "end": [
+      13.041246866995905,
+      77.57726543497273
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 14,
+     "length_m": 42.3,
+     "start": [
+      13.041532967305853,
+      77.57699395567835
+     ],
+     "end": [
+      13.04122911622887,
+      77.5772289515773
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 102.41,
+     "start": [
+      13.041044743361972,
+      77.57681236735202
+     ],
+     "end": [
+      13.041880632161458,
+      77.57709205816094
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 10,
+     "length_m": 95.23,
+     "start": [
+      13.041845130736975,
+      77.57712746849124
+     ],
+     "end": [
+      13.041065633769874,
+      77.57684761952116
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 60.15,
+     "start": [
+      13.031071454438075,
+      77.57855945311024
+     ],
+     "end": [
+      13.031612352131031,
+      77.57855945311024
+     ],
+     "from_landmark": "St",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 59.45,
+     "start": [
+      13.031073542816602,
+      77.5785036550339
+     ],
+     "end": [
+      13.031608175223743,
+      77.57850580108226
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 118.41,
+     "start": [
+      13.031636135512377,
+      77.57802841509844
+     ],
+     "end": [
+      13.031674770981628,
+      77.57912077046188
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 118.94,
+     "start": [
+      13.031638223886105,
+      77.57912291651026
+     ],
+     "end": [
+      13.031591234755377,
+      77.57802626905011
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0157",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "19",
+     "kind": "S",
+     "street_id": "W0157",
+     "series": "S5517"
+    },
+    "section3_street_id": "W0157",
+    "note": ""
+   }
+  }
+ ]
+}

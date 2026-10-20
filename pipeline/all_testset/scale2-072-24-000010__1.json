@@ -1,0 +1,112 @@
+{
+ "file": "072-24-000010__1",
+ "job_from_filename": "072-24-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0162",
+    "W0117",
+    "W0201",
+    "W0211",
+    "W0203",
+    "W0054",
+    "W0052",
+    "W0051",
+    "W0047",
+    "W0025",
+    "W0055",
+    "W0053",
+    "W0048",
+    "W0051",
+    "W0025",
+    "W0053",
+    "W0045"
+   ],
+   "street_id": "W0047",
+   "segment_no": "47/S-W0047/S13473",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Varalakshmi Nagar",
+   "total_length_m": 353.23,
+   "job_no": "072-24-000013",
+   "work_name": "Improvements To CC Road And Drains In Subramanya Temple And Surrounding Area In Ward No 72 (Old Ward No 47) DJ Halli (Block No 25)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000014/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": null,
+   "dlp_from": "2024-06-14",
+   "dlp_to": "2025-06-13",
+   "contractor_name": "NMRaffi",
+   "contractor_reg_no": "52",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 102.6,
+     "start": [
+      13.013815982156622,
+      77.6062094528652
+     ],
+     "end": [
+      13.014296155380956,
+      77.60545941868637
+     ],
+     "from_landmark": "Doddanna Nagar",
+     "to_landmark": "Doddanna Nagar",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 132.95,
+     "start": [
+      13.016403483495791,
+      77.60355973516599
+     ],
+     "end": [
+      13.016729820067626,
+      77.6024322253179
+     ],
+     "from_landmark": "Varalakshmi Nagar",
+     "to_landmark": "Varalakshmi Nagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 117.68,
+     "start": [
+      13.016470645185366,
+      77.60361653108566
+     ],
+     "end": [
+      13.016946372909848,
+      77.60264625854253
+     ],
+     "from_landmark": "Varalakshmi Nagar",
+     "to_landmark": "Varalakshmi Nagar",
+     "work_type": "Periodic Manintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0047",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0047",
+     "series": "S13473"
+    },
+    "section3_street_id": "W0047",
+    "note": ""
+   }
+  }
+ ]
+}

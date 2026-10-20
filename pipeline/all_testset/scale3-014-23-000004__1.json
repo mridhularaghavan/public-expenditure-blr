@@ -1,0 +1,100 @@
+{
+ "file": "014-23-000004__1",
+ "job_from_filename": "014-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0102",
+    "W10253",
+    "W0004",
+    "W0007",
+    "W0030",
+    "W0077"
+   ],
+   "street_id": "W0030",
+   "segment_no": "9/S-W0030/S12409",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "3rd Crs",
+   "significant_landmark": "BMTC Bus Stand",
+   "total_length_m": 504.22,
+   "job_no": "009-23-000004",
+   "work_name": "Asphalting to Existing Roads, Flagging Course Drain and RCC Drain",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/77/2022-23",
+   "work_order_date": "2022-11-24",
+   "extension_days": 1,
+   "dlp_from": "2023-06-08",
+   "dlp_to": "2026-07-07",
+   "contractor_name": "klakshminarayanareddy",
+   "contractor_reg_no": "BBMPC1CIVIL1242021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.65,
+     "start": [
+      13.084609418737777,
+      77.55782783031465
+     ],
+     "end": [
+      13.083961500445879,
+      77.55957663059236
+     ],
+     "from_landmark": "Ganesh Temple",
+     "to_landmark": "Defence Layout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 203.04,
+     "start": [
+      13.084024202290488,
+      77.56041884422304
+     ],
+     "end": [
+      13.083005295339646,
+      77.56197452545167
+     ],
+     "from_landmark": "BMTP Bus Stop",
+     "to_landmark": "GKVK Double Road Connection Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 5,
+     "length_m": 98.53,
+     "start": [
+      13.085387963465001,
+      77.56216764450075
+     ],
+     "end": [
+      13.084583293033134,
+      77.56254851818086
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "7th Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0030",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0030",
+     "series": "S12409"
+    },
+    "section3_street_id": "W0030",
+    "note": ""
+   }
+  }
+ ]
+}

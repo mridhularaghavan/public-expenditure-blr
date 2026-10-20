@@ -1,0 +1,87 @@
+{
+ "file": "118-23-000006__1",
+ "job_from_filename": "118-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0157",
+    "W0146",
+    "W0150",
+    "W0149",
+    "W0147",
+    "W0150",
+    "W0149",
+    "W0147"
+   ],
+   "street_id": "W0150",
+   "segment_no": "50/S-W0150/S5349",
+   "ward_no": 50,
+   "ward_name": "Benniganahalli",
+   "zone": "East",
+   "street_name": "9th Crs",
+   "significant_landmark": "Ramaiah Redyy layout",
+   "total_length_m": 291.28,
+   "job_no": "118-23-000006",
+   "work_name": "Improvements to roads and drains in 9th main Ramaiah Reddy Layout in ward no 118",
+   "sanctioned_amount": 2700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/113/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-04-24",
+   "dlp_to": "2025-04-23",
+   "contractor_name": "MADHUSUDANMR",
+   "contractor_reg_no": "CBSC2CIVIL57952019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 191.26,
+     "start": [
+      13.007897668716746,
+      77.66106337308885
+     ],
+     "end": [
+      13.00822695450147,
+      77.65933066606523
+     ],
+     "from_landmark": "Ramaiah Reddy Layout 9th Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Concrete drain wok Left Side"
+    },
+    {
+     "n": 3,
+     "length_m": 100.02,
+     "start": [
+      13.008270075226616,
+      77.65931457281114
+     ],
+     "end": [
+      13.008100205659893,
+      77.66022115945816
+     ],
+     "from_landmark": "Dead End",
+     "to_landmark": "Ramaiah reddy layout towards 9th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Right side drain wok"
+    }
+   ],
+   "road": {
+    "road_key": "W0150",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "50",
+     "kind": "S",
+     "street_id": "W0150",
+     "series": "S5349"
+    },
+    "section3_street_id": "W0150",
+    "note": ""
+   }
+  }
+ ]
+}

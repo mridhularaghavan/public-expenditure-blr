@@ -1,0 +1,84 @@
+{
+ "file": "009-23-000013__2",
+ "job_from_filename": "009-23-000013__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1049",
+    "W1302",
+    "W1073",
+    "W1079",
+    "W1077"
+   ],
+   "street_id": "W1079",
+   "segment_no": "6/S-W1079/S13243",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": "7th Crs Akash Vani Layout",
+   "significant_landmark": "Akashvani Layout",
+   "total_length_m": 207.86,
+   "job_no": "009-23-000013",
+   "work_name": "Improvements to Roads Drains and Construction of Culverts at Amruthahalli and Surrounding area in ward no. 09",
+   "sanctioned_amount": 7500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/178/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-03-18",
+   "dlp_to": "2025-03-17",
+   "contractor_name": "MPrakash",
+   "contractor_reg_no": "000000",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 68.36,
+     "start": [
+      13.054859241790236,
+      77.61239486615484
+     ],
+     "end": [
+      13.055471261050203,
+      77.61245463328729
+     ],
+     "from_landmark": "Dasrahalli",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 139.5,
+     "start": [
+      13.053955469749358,
+      77.61527245329262
+     ],
+     "end": [
+      13.053419576531079,
+      77.61452000009075
+     ],
+     "from_landmark": "Akashvani Layout",
+     "to_landmark": "7th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1079",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W1079",
+     "series": "S13243"
+    },
+    "section3_street_id": "W1079",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "file": "083-23-000001__3",
+ "job_from_filename": "083-23-000001__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0695",
+    "W0608",
+    "W0613",
+    "W0612",
+    "W0618",
+    "W0615",
+    "W0578",
+    "W"
+   ],
+   "street_id": "W0695",
+   "segment_no": "83/C-W0695/S052304",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 2nd Crs, 3rd Crs",
+   "significant_landmark": "Nagondanahalli Main road",
+   "total_length_m": 772.51,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re-construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Kadugodi ward No 83 and Restoration of roads for BWSSB SANITARY line cut portion at Channasandra and Surrounding in Kadugodi ward No 83 ( CC Roads and RCC Drains with Covering slabs)",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-11-16",
+   "dlp_to": "2023-11-15",
+   "contractor_name": "Surya Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 216.74,
+     "start": [
+      12.980968,
+      77.769111
+     ],
+     "end": [
+      12.982923,
+      77.769197
+     ],
+     "from_landmark": "W0600 Rudarappa Layout 1st Cross",
+     "to_landmark": "W0168",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 219.73,
+     "start": [
+      12.982949,
+      77.769001
+     ],
+     "end": [
+      12.98097,
+      77.768824
+     ],
+     "from_landmark": "W0600 Rudarappa Layout 2ND Cross",
+     "to_landmark": "W0168",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 108.93,
+     "start": [
+      12.979282,
+      77.767614
+     ],
+     "end": [
+      12.980176,
+      77.767786
+     ],
+     "from_landmark": "W0596 Venkatesh house",
+     "to_landmark": "CH: 102 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 122.67,
+     "start": [
+      12.980314,
+      77.768252
+     ],
+     "end": [
+      12.98034,
+      77.767839
+     ],
+     "from_landmark": "W0592 Basaveshwara Temple Behind",
+     "to_landmark": "W0582",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 37.34,
+     "start": [
+      12.982533,
+      77.768751
+     ],
+     "end": [
+      12.982199,
+      77.768706
+     ],
+     "from_landmark": "W0612 Nagarajappa House",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 21.59,
+     "start": [
+      12.982395,
+      77.768623
+     ],
+     "end": [
+      12.982201,
+      77.768596
+     ],
+     "from_landmark": "W0612 1st Cross",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 45.51,
+     "start": [
+      12.982222,
+      77.768282
+     ],
+     "end": [
+      12.982193,
+      77.7687
+     ],
+     "from_landmark": "W06122nd Cross",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0695",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "C",
+     "street_id": "W0695",
+     "series": "S052304"
+    },
+    "section3_street_id": "W0695",
+    "note": ""
+   }
+  }
+ ]
+}

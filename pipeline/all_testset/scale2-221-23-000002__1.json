@@ -1,0 +1,62 @@
+{
+ "file": "221-23-000002__1",
+ "job_from_filename": "221-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0029",
+   "segment_no": "196/S-W0029/S12905",
+   "ward_no": 196,
+   "ward_name": "Anjanapura",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Naidu Layout",
+   "total_length_m": 155.72,
+   "job_no": "221-23-000002",
+   "work_name": "Improvements to roads and drains at naidu Layout in ward no 221 Konanakunte",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/163/2022-23",
+   "work_order_date": "2022-02-06",
+   "extension_days": 8,
+   "dlp_from": "2024-01-17",
+   "dlp_to": "2027-01-16",
+   "contractor_name": "Nagarajhosur",
+   "contractor_reg_no": "cbsc1civil13612020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 155.72,
+     "start": [
+      12.883241325743432,
+      77.5629161323562
+     ],
+     "end": [
+      12.882932458002053,
+      77.56431317163346
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 148 mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0029",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "196",
+     "kind": "S",
+     "street_id": "W0029",
+     "series": "S12905"
+    },
+    "section3_street_id": "W0029",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "file": "078-23-000014__1",
+ "job_from_filename": "078-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0094",
+    "W0048",
+    "W0046",
+    "W0047",
+    "W0025",
+    "W0053",
+    "W0046",
+    "W0051",
+    "W0047",
+    "W0049",
+    "W0043",
+    "W0053",
+    "W0041",
+    "I0206",
+    "W0208",
+    "W0179",
+    "W0143",
+    "W0283",
+    "W0177",
+    "W0269",
+    "W0175",
+    "W0219",
+    "W0273",
+    "W0055",
+    "W0293",
+    "I0173",
+    "W0197",
+    "W0265",
+    "W0169",
+    "W0261",
+    "W0263",
+    "W0267",
+    "W0167",
+    "W0171",
+    "W0083",
+    "W0041",
+    "W0043",
+    "W0049",
+    "W0051",
+    "W0057",
+    "W0061",
+    "W0065",
+    "W0021",
+    "W0003",
+    "W0075",
+    "W0071",
+    "W0091",
+    "W0216",
+    "W0214",
+    "W0212",
+    "W0210",
+    "I0206",
+    "W0220",
+    "W0269",
+    "W0219",
+    "W0216",
+    "W0214",
+    "W0212",
+    "W0220",
+    "W0219"
+   ],
+   "street_id": "I0206",
+   "segment_no": "47/S-I0206/S13714",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": "Modi Rd",
+   "significant_landmark": "MoDi Main Road",
+   "total_length_m": 1505.8,
+   "job_no": "078-23-000016",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Thangamalainagar Slum, D J Halli main road, Munimarappa Garden Slum, From Varalakshmi Nagar Slum to Subramanya Temple, Hussania Masjid, Modi Main Road, Urdu School Compound wall, from Mardhana Hotel to 9th Cross of Goa Garden & Noor Masjid, Sonnappa Garden Slum, Byadrahalli & surrounding area in ward no 47, D. J. Halli & 61, S.K. Garden Package No 06, (Govt SI No: 46,47,48,49,51,52,55,56,59,60)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000119/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-29",
+   "contractor_name": "StarInfratechPropVenkatramaneGowda",
+   "contractor_reg_no": "12940",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 302.87,
+     "start": [
+      13.017026051860459,
+      77.60327389721607
+     ],
+     "end": [
+      13.014552127304501,
+      77.60210476297385
+     ],
+     "from_landmark": "5th CRoss Modi Road",
+     "to_landmark": "5th CRoss Modi Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 205.66,
+     "start": [
+      13.015744713981112,
+      77.602969843099
+     ],
+     "end": [
+      13.016411838934182,
+      77.60119959173014
+     ],
+     "from_landmark": "Modi Garden Main Road",
+     "to_landmark": "Modi Garden Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 760.52,
+     "start": [
+      13.013417599739963,
+      77.6021798834927
+     ],
+     "end": [
+      13.011131678617483,
+      77.60852341545498
+     ],
+     "from_landmark": "Modi Main Road",
+     "to_landmark": "Modi Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 128.17,
+     "start": [
+      13.01177175569899,
+      77.60606311841106
+     ],
+     "end": [
+      13.012841462236887,
+      77.60650307367294
+     ],
+     "from_landmark": "12th Cross Modi Road",
+     "to_landmark": "12th Cross Modi Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 108.58,
+     "start": [
+      13.011788355682716,
+      77.60604686576238
+     ],
+     "end": [
+      13.012695454553006,
+      77.60641752031783
+     ],
+     "from_landmark": "12th Cross Modi Road",
+     "to_landmark": "12th Cross Modi Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "I0206",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "I0206",
+     "series": "S13714"
+    },
+    "section3_street_id": "I0206",
+    "note": ""
+   }
+  }
+ ]
+}

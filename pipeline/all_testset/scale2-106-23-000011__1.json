@@ -1,0 +1,117 @@
+{
+ "file": "106-23-000011__1",
+ "job_from_filename": "106-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1013",
+    "W0946",
+    "W1007",
+    "W0954",
+    "W1019",
+    "W0958"
+   ],
+   "street_id": "W1013",
+   "segment_no": "54/S-W1013/S12894",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Sadaramangala",
+   "total_length_m": 270.73,
+   "job_no": "106-23-000011",
+   "work_name": "Construction of CC Drains and Roads in Sadaramangala and Surrounding area in Hudi ward No.106, Construction of CC Drains and Covering slabs in Seetharamapalya and Surrounding area in Hudi ward No.106",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/16-22/WO/322/ 2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": null,
+   "dlp_from": "2023-09-27",
+   "dlp_to": "2024-09-26",
+   "contractor_name": "SriChandruEnterprisesMChandrashekar",
+   "contractor_reg_no": "CBSC1CIVIL82532022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 240.81,
+     "start": [
+      13.005026428748701,
+      77.73956395079956
+     ],
+     "end": [
+      13.003089715743355,
+      77.73883695338833
+     ],
+     "from_landmark": "Krishna farm Road Sadaramangala",
+     "to_landmark": "CH 00 to CH 241",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culverts"
+    },
+    {
+     "n": 4,
+     "length_m": 8.02,
+     "start": [
+      13.001130235437936,
+      77.73871077469285
+     ],
+     "end": [
+      13.001058281331808,
+      77.73870541143353
+     ],
+     "from_landmark": "Krishna farm Road Sadaramangala",
+     "to_landmark": "CH 00 to CH 7",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 3.93,
+     "start": [
+      13.000457143615778,
+      77.73804757395651
+     ],
+     "end": [
+      13.000421820597742,
+      77.73804891477133
+     ],
+     "from_landmark": "Krishna farm Road Near Nagaraj shop",
+     "to_landmark": "CH 00 to CH 7",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 6,
+     "length_m": 6.02,
+     "start": [
+      13.000215188823555,
+      77.73946041271623
+     ],
+     "end": [
+      13.000207339256775,
+      77.73940543930823
+     ],
+     "from_landmark": "Om shree Nilaya",
+     "to_landmark": "CH 00 to CH 7",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W1013",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W1013",
+     "series": "S12894"
+    },
+    "section3_street_id": "W1013",
+    "note": ""
+   }
+  }
+ ]
+}

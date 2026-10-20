@@ -1,0 +1,177 @@
+{
+ "file": "101-23-000005__1",
+ "job_from_filename": "101-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0107",
+    "W0103",
+    "W0097",
+    "W0054",
+    "W0085",
+    "W0105",
+    "W0056",
+    "W0107",
+    "W0103",
+    "W0054",
+    "W0056",
+    "W0467",
+    "W0475",
+    "W0334",
+    "W0451",
+    "W0457",
+    "W0463",
+    "W0346",
+    "W0441",
+    "W0274",
+    "W0443",
+    "W0461",
+    "W0266",
+    "W0274",
+    "W0451",
+    "W0443",
+    "W0459",
+    "W0445",
+    "W0461",
+    "W0266",
+    "W0274",
+    "W0451",
+    "W0443",
+    "W0459",
+    "W0445"
+   ],
+   "street_id": "W0056",
+   "segment_no": "28/S-W0056/S12899",
+   "ward_no": 28,
+   "ward_name": "Kammanahalli",
+   "zone": "East",
+   "street_name": "Hanumanthappa Rd",
+   "significant_landmark": "OPP CORPORATION BANK",
+   "total_length_m": 879.39,
+   "job_no": "101-23-000005",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT NARAYANAPPA ROAD AND SURROUNDING AREA IN WARD NO.101, KAMMANAHALLI",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/130/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 6,
+   "dlp_from": "2023-12-15",
+   "dlp_to": "2024-12-14",
+   "contractor_name": "KRSANTHOSHKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL2882021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 262.59,
+     "start": [
+      13.00648643897348,
+      77.63586133718492
+     ],
+     "end": [
+      13.006810499846953,
+      77.6334634423256
+     ],
+     "from_landmark": "M0041",
+     "to_landmark": "W0085 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 230.02,
+     "start": [
+      13.006444624636389,
+      77.63586670160295
+     ],
+     "end": [
+      13.006732098061548,
+      77.63376653194429
+     ],
+     "from_landmark": "M0041",
+     "to_landmark": "W0097",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 151.81,
+     "start": [
+      13.006123176684614,
+      77.63700395822526
+     ],
+     "end": [
+      13.006266913625119,
+      77.6383973658085
+     ],
+     "from_landmark": "W0441",
+     "to_landmark": "W0475 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 6,
+     "length_m": 40.27,
+     "start": [
+      13.007749359301865,
+      77.63698384165764
+     ],
+     "end": [
+      13.007906815550003,
+      77.63718232512474
+     ],
+     "from_landmark": "W0443",
+     "to_landmark": "W0041",
+     "work_type": "Drainage Maintenance",
+     "other_work": "SSM DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 97.57,
+     "start": [
+      13.00766115762542,
+      77.63799905776978
+     ],
+     "end": [
+      13.007744132536718,
+      77.6371031999588
+     ],
+     "from_landmark": "W0467",
+     "to_landmark": "W0443 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 97.13,
+     "start": [
+      13.007640903902686,
+      77.63799704611301
+     ],
+     "end": [
+      13.00772583885788,
+      77.63710521161558
+     ],
+     "from_landmark": "W0467",
+     "to_landmark": "W0443 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING AND RESETTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0056",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "28",
+     "kind": "S",
+     "street_id": "W0056",
+     "series": "S12899"
+    },
+    "section3_street_id": "W0056",
+    "note": ""
+   }
+  }
+ ]
+}

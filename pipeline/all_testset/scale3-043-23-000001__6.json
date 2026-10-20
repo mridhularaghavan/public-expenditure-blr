@@ -1,0 +1,102 @@
+{
+ "file": "043-23-000001__6",
+ "job_from_filename": "043-23-000001__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0013",
+    "W0013",
+    "W0004",
+    "W0015",
+    "W0013",
+    "W0020",
+    "W0015"
+   ],
+   "street_id": "W0013",
+   "segment_no": "43/S-W0013/S5349",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": "6th Main Rd",
+   "significant_landmark": "KANTEERAVA STUDIO AND SURROUNDINGS",
+   "total_length_m": 602.97,
+   "job_no": "043-23-000001",
+   "work_name": "IMPROVEMENTS TO ROADS AND OTHER DEVELOPMENT WORKS AT KANTEERAVA STUDIOS IN WARD NO.43 NANDINI LAYOUT",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": 0,
+   "dlp_from": "2023-02-01",
+   "dlp_to": "2026-02-01",
+   "contractor_name": "GOPALKRISHNA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 87.76,
+     "start": [
+      13.019882344229114,
+      77.53290474414827
+     ],
+     "end": [
+      13.019725548901182,
+      77.53369867801668
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND OTHER DEVELOPMENT WORKS"
+    },
+    {
+     "n": 1,
+     "length_m": 236.37,
+     "start": [
+      13.021648898067419,
+      77.5343155860901
+     ],
+     "end": [
+      13.019621018627422,
+      77.53366112709045
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND OTHER DEVELOPMENT WORKS"
+    },
+    {
+     "n": 2,
+     "length_m": 278.84,
+     "start": [
+      13.02161753923335,
+      77.53458380699159
+     ],
+     "end": [
+      13.020425900597804,
+      77.53303885459901
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND OTHER DEVELOPMENT WORKS"
+    }
+   ],
+   "road": {
+    "road_key": "W0013",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0013",
+     "series": "S5349"
+    },
+    "section3_street_id": "W0013",
+    "note": ""
+   }
+  }
+ ]
+}

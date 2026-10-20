@@ -1,0 +1,261 @@
+{
+ "file": "089-23-000004__1",
+ "job_from_filename": "089-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0043",
+    "W0058",
+    "W0039",
+    "W0046",
+    "W0045",
+    "W0039",
+    "W0046",
+    "W0045",
+    "W0039",
+    "W0046",
+    "W0045",
+    "W0046",
+    "W0045",
+    "W0059",
+    "W0046",
+    "W0045",
+    "W0059",
+    "W0046",
+    "W0045",
+    "W0048",
+    "W0046",
+    "W0045",
+    "W0048",
+    "W0058",
+    "W0058",
+    "W0043",
+    "W0043"
+   ],
+   "street_id": "W0046",
+   "segment_no": "55/S-W0046/S13028",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "NETHRAVATHI LAYOUT SURROUNDINGS",
+   "total_length_m": 504.88,
+   "job_no": "089-23-000004",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT NETHRAVATHI LAYOUT SURROUNDING AREAS IN WARD NO.89, DEVASANDRA",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/KPD/TND/NPW/09/89/208/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "KNSRINIVASA",
+   "contractor_reg_no": "BBMPC1CIVIL1822021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 61.55,
+     "start": [
+      13.00670204403724,
+      77.69542247056962
+     ],
+     "end": [
+      13.006247313138127,
+      77.69509859383106
+     ],
+     "from_landmark": "W0038",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 30.96,
+     "start": [
+      13.004933423629332,
+      77.69493028521538
+     ],
+     "end": [
+      13.004824313645587,
+      77.69519314169884
+     ],
+     "from_landmark": "W0045",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 37.84,
+     "start": [
+      13.005912797921551,
+      77.6948967576027
+     ],
+     "end": [
+      13.00577167417925
+     ],
+     "from_landmark": "W0039",
+     "to_landmark": "W0045",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 37.71,
+     "start": [
+      13.005921944828
+     ],
+     "end": [
+      13.0057808210909
+     ],
+     "from_landmark": "W0045",
+     "to_landmark": "W0059 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 11,
+     "length_m": 36.56,
+     "start": [
+      13.005899973091175
+     ],
+     "end": [
+      13.005766447372439
+     ],
+     "from_landmark": "W0045",
+     "to_landmark": "W0059 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 12,
+     "length_m": 37.12,
+     "start": [
+      13.005772980880943
+     ],
+     "end": [
+      13.005631857059115
+     ],
+     "from_landmark": "W0059",
+     "to_landmark": "W0045 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 13,
+     "length_m": 36.74,
+     "start": [
+      13.005746193495002
+     ],
+     "end": [
+      13.00561029646814
+     ],
+     "from_landmark": "W0059",
+     "to_landmark": "W0045 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 14,
+     "length_m": 21.27,
+     "start": [
+      13.00575207365315
+     ],
+     "end": [
+      13.005573055442978
+     ],
+     "from_landmark": "W0046",
+     "to_landmark": "W0048 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 15,
+     "length_m": 20.92,
+     "start": [
+      13.005742273389513
+     ],
+     "end": [
+      13.00556586857783
+     ],
+     "from_landmark": "W0046",
+     "to_landmark": "W0048 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 30.31,
+     "start": [
+      13.0049386504537
+     ],
+     "end": [
+      13.004832153888543
+     ],
+     "from_landmark": "W0045",
+     "to_landmark": "DEAD END ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 30.86,
+     "start": [
+      13.004925583392582
+     ],
+     "end": [
+      13.004817126758748
+     ],
+     "from_landmark": "W0045",
+     "to_landmark": "DEAD END ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 61.65,
+     "start": [
+      13.006694857204803
+     ],
+     "end": [
+      13.006240779642114
+     ],
+     "from_landmark": "W0038",
+     "to_landmark": "DEAD END ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 61.39,
+     "start": [
+      13.006704004082408
+     ],
+     "end": [
+      13.00625057988607
+     ],
+     "from_landmark": "W0038",
+     "to_landmark": "DEAD END ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0046",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0046",
+     "series": "S13028"
+    },
+    "section3_street_id": "W0046",
+    "note": ""
+   }
+  }
+ ]
+}

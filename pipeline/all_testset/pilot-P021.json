@@ -1,0 +1,142 @@
+{
+ "file": "P021.pdf",
+ "job_from_filename": "158-19-000023",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_id": [
+    "W0038",
+    "W0040",
+    "W0039",
+    "W0035",
+    "W0037",
+    "W0038",
+    "W0039",
+    "W0037",
+    "W0040",
+    "W0039",
+    "W0038",
+    "W0050",
+    "W0040",
+    "W0039"
+   ],
+   "segment_no": "158/S-W0035/S13068",
+   "total_length_m": 434.94,
+   "job_no": "158-19-000023",
+   "work_name": "Providing Asphalting to 1st main 3rd 4th cross FCI Layout and surrounding areaand Improvements to roads drains and culvert in Roshanagar Deepanjalinagar in Ward No 158",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2020-21",
+   "work_order_no": "EE(VJN)/AE/TND/WO/76/20-21",
+   "work_order_date": "2021-03-05",
+   "extension_days": 0,
+   "dlp_from": "2024-03-30",
+   "dlp_to": "2025-03-30",
+   "contractor_name": "RavikumarG",
+   "contractor_reg_no": "CBSCICIVIL97602016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 116.51,
+     "start": [
+      12.950192741361588,
+      77.5308930873871
+     ],
+     "end": [
+      12.951238334243772,
+      77.53096282482149
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 67.82,
+     "start": [
+      12.951039671933811,
+      77.53131687641145
+     ],
+     "end": [
+      12.951421312547007,
+      77.53180503845216
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 54.95,
+     "start": [
+      12.950961252557331,
+      77.53160655498506
+     ],
+     "end": [
+      12.951013532144387,
+      77.53110229969026
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 50.63,
+     "start": [
+      12.950694626492652,
+      77.53097355365755
+     ],
+     "end": [
+      12.950673714632366,
+      77.53144025802614
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 50.63,
+     "start": [
+      12.95041231623082,
+      77.53096282482149
+     ],
+     "end": [
+      12.950391404346846,
+      77.53142952919008
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 94.4,
+     "start": [
+      12.95015091755503,
+      77.53141880035402
+     ],
+     "end": [
+      12.950982164393467,
+      77.531595826149
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P021.json"
+}

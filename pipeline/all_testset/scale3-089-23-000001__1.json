@@ -1,0 +1,127 @@
+{
+ "file": "089-23-000001__1",
+ "job_from_filename": "089-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0097",
+    "W0108",
+    "W0099",
+    "W0097",
+    "W0108",
+    "W0099",
+    "W0074",
+    "W0133",
+    "W0068",
+    "W0070",
+    "W0078",
+    "W0074",
+    "W0133",
+    "W0068",
+    "W0070",
+    "W0078"
+   ],
+   "street_id": "W0097",
+   "segment_no": "89/S-W0097/S6563",
+   "ward_no": 89,
+   "ward_name": "Jogapalya",
+   "zone": "East",
+   "street_name": "2nd Crs Shamanna Gowda Lyt",
+   "significant_landmark": "JOGUPALYA AND SURROUNDINGS",
+   "total_length_m": 427.23,
+   "job_no": "089-23-0000",
+   "work_name": "FLOOD PREVENTIVE AND PROTECTIVE WORKS AT LOW LAYING AREAS AND TO ERACULATE VULNERABLE POINTS IN WARD NO.89, JOGUPALYA",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SN/AE/WO/61/2022-23",
+   "work_order_date": "2022-11-07",
+   "extension_days": 1,
+   "dlp_from": "2023-04-15",
+   "dlp_to": "2024-04-14",
+   "contractor_name": "SRIKANTHAKR",
+   "contractor_reg_no": "CBSC1CIVIL124952020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 82.44,
+     "start": [
+      12.974278166037934,
+      77.6313364505768
+     ],
+     "end": [
+      12.973545012352108,
+      77.6312291622162
+     ],
+     "from_landmark": "W0099",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 5,
+     "length_m": 22.65,
+     "start": [
+      12.973616890260008,
+      77.631234526643
+     ],
+     "end": [
+      12.973648255158757,
+      77.63102799654008
+     ],
+     "from_landmark": "W0097",
+     "to_landmark": "CROSS ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 160.97,
+     "start": [
+      12.972502126914833,
+      77.62704491615297
+     ],
+     "end": [
+      12.97328886545686,
+      77.62828677892685
+     ],
+     "from_landmark": "CAMBRIDGE ROAD",
+     "to_landmark": "G STREET",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 3,
+     "length_m": 161.17,
+     "start": [
+      12.972483830640064,
+      77.62706369161607
+     ],
+     "end": [
+      12.973275796730645,
+      77.62830555438997
+     ],
+     "from_landmark": "CAMBRIDGE ROAD",
+     "to_landmark": "G STREET",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0097",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "89",
+     "kind": "S",
+     "street_id": "W0097",
+     "series": "S6563"
+    },
+    "section3_street_id": "W0097",
+    "note": ""
+   }
+  }
+ ]
+}

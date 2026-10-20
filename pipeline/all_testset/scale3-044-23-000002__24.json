@@ -1,0 +1,142 @@
+{
+ "file": "044-23-000002__24",
+ "job_from_filename": "044-23-000002__24",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0199",
+    "W0152",
+    "W0173",
+    "W0179",
+    "W0183",
+    "W0154",
+    "W0156",
+    "W0162",
+    "W0199",
+    "W0207",
+    "W0201",
+    "W0160",
+    "W0166",
+    "W0164",
+    "W0164"
+   ],
+   "street_id": "W0160",
+   "segment_no": "68/S-W0160/S3153",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "11th Main Rd",
+   "significant_landmark": "J.C.Nagara and Surroundings",
+   "total_length_m": 586.22,
+   "job_no": "044-23-000002",
+   "work_name": "CONSTRUCTION OF RCC DRAIN AND CONCRETE ROADS AND OTHER IMPROVEMENTS WORKS IN 9TH 10TH MAIN ROAD AND SURROUNDINGS ROADS AND DRAIN AT J.C.NAGARA IN WARD NO.68",
+   "sanctioned_amount": 36070000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-03-18",
+   "dlp_to": "2025-03-17",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3607",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 208.5,
+     "start": [
+      13.003677022528215,
+      77.53589004278184
+     ],
+     "end": [
+      13.002851178713312,
+      77.53760933876039
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain and Culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 103.09,
+     "start": [
+      13.003222286084135,
+      77.53604695200922
+     ],
+     "end": [
+      13.002788456285936,
+      77.53688782453537
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain and Culverts"
+    },
+    {
+     "n": 3,
+     "length_m": 63.31,
+     "start": [
+      13.002832884673634,
+      77.53618374466897
+     ],
+     "end": [
+      13.00256631422814,
+      77.53670006990433
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain and Culverts"
+    },
+    {
+     "n": 4,
+     "length_m": 170.06,
+     "start": [
+      13.001432079915373,
+      77.53731966018678
+     ],
+     "end": [
+      13.002534952980438,
+      77.53628969192506
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain and culverts"
+    },
+    {
+     "n": 5,
+     "length_m": 41.26,
+     "start": [
+      13.001897273417338,
+      77.53665447235109
+     ],
+     "end": [
+      13.00181887007925,
+      77.53702461719514
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain and Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0160",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0160",
+     "series": "S3153"
+    },
+    "section3_street_id": "W0160",
+    "note": ""
+   }
+  }
+ ]
+}

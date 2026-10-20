@@ -1,0 +1,119 @@
+{
+ "file": "192-23-000006__1",
+ "job_from_filename": "192-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0054",
+    "W0083",
+    "W0081",
+    "W0079",
+    "W0097",
+    "W0095",
+    "W0091",
+    "W0087",
+    "W0085",
+    "W0083",
+    "W0056",
+    "W0111",
+    "W0109",
+    "W0103",
+    "W0089",
+    "W0107",
+    "W0099",
+    "W0093",
+    "W0105",
+    "W0097",
+    "W0095",
+    "W0091",
+    "W0087",
+    "W0085"
+   ],
+   "street_id": "W0056",
+   "segment_no": "176/S-W0056/S12342",
+   "ward_no": 176,
+   "ward_name": "B T M Layout",
+   "zone": "South",
+   "street_name": "3rd Crs B T M 2nd Stage(roopanagar)",
+   "significant_landmark": "BTM SECOND Stage",
+   "total_length_m": 863.54,
+   "job_no": "192-23-000006",
+   "work_name": "Improvements to roads, Drains and Footpaths at Bank colony, Manjunatha Layout, Jaibheemanagara and Surrounding Area in ward No 192 BTM Layout",
+   "sanctioned_amount": 9000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Ae/WO/103/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-11-17",
+   "dlp_to": "2024-11-16",
+   "contractor_name": "RAVIRM",
+   "contractor_reg_no": "CBSC1CIVIL15062015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 357.86,
+     "start": [
+      12.91591577931558,
+      77.61022478342058
+     ],
+     "end": [
+      12.91590009323414,
+      77.61352658271791
+     ],
+     "from_landmark": "2nd cross BTM",
+     "to_landmark": "N S Palya Road",
+     "work_type": "Others",
+     "other_work": "Improvements to Drains and Footpath"
+    },
+    {
+     "n": 3,
+     "length_m": 97.82,
+     "start": [
+      12.914932782975958,
+      77.6111823320389
+     ],
+     "end": [
+      12.915811205420715,
+      77.61123061180116
+     ],
+     "from_landmark": "19th Main road from 4th crs",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Improvements to Drains and Footpath"
+    },
+    {
+     "n": 4,
+     "length_m": 407.86,
+     "start": [
+      12.914650432248578,
+      77.61124670505525
+     ],
+     "end": [
+      12.913751090768166,
+      77.61488378047945
+     ],
+     "from_landmark": "3rd cross BTM 2nd Stage",
+     "to_landmark": "10th Cross EWS Colony",
+     "work_type": "Others",
+     "other_work": "Improvements to Drains and Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0056",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "176",
+     "kind": "S",
+     "street_id": "W0056",
+     "series": "S12342"
+    },
+    "section3_street_id": "W0056",
+    "note": ""
+   }
+  }
+ ]
+}

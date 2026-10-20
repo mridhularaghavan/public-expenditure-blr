@@ -1,0 +1,144 @@
+{
+ "file": "077-23-000013__1",
+ "job_from_filename": "077-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0208",
+    "W0197",
+    "W0208",
+    "W0166",
+    "W0187",
+    "W0208",
+    "W0166",
+    "W0187",
+    "W0174",
+    "W0219",
+    "W0129",
+    "W0211",
+    "W0215",
+    "W0217",
+    "W0208",
+    "W0166",
+    "W0187"
+   ],
+   "street_id": "W0197",
+   "segment_no": "47/S-W0197/S5515",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Tippu Mohalla",
+   "total_length_m": 431.23,
+   "job_no": "077-23-000013",
+   "work_name": "Improvements Drain & Providing CC Road To Edga Mohalla And Surrounding Area In Ward No. D.J Halli",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000215/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-08",
+   "dlp_to": "2024-05-07",
+   "contractor_name": "SriRajkumarN",
+   "contractor_reg_no": "BBMP/PWD): 6164",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 88.56,
+     "start": [
+      13.013117242219163,
+      77.60497957880493
+     ],
+     "end": [
+      13.012337537135773,
+      77.6048198936207
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 76.24,
+     "start": [
+      13.012489945688037,
+      77.60443724097497
+     ],
+     "end": [
+      13.013140596247483,
+      77.60424528081312
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 76.03,
+     "start": [
+      13.013139551972696,
+      77.60423240435914
+     ],
+     "end": [
+      13.01249029761224,
+      77.60442020505373
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 113.85,
+     "start": [
+      13.013753907545615,
+      77.6059054000661
+     ],
+     "end": [
+      13.013583711453672,
+      77.60693326115363
+     ],
+     "from_landmark": "Church Road",
+     "to_landmark": "Indira Memorial School Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 76.55,
+     "start": [
+      13.01314328786604,
+      77.60423795049988
+     ],
+     "end": [
+      13.012490119318793,
+      77.60442898386572
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0197",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0197",
+     "series": "S5515"
+    },
+    "section3_street_id": "W0197",
+    "note": ""
+   }
+  }
+ ]
+}

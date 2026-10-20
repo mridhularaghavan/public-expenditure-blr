@@ -1,0 +1,137 @@
+{
+ "file": "075-23-000005__1",
+ "job_from_filename": "075-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0143",
+    "W0205",
+    "W0211",
+    "W0161",
+    "W0149",
+    "W0213",
+    "W0180",
+    "W0161",
+    "W0174",
+    "W0215"
+   ],
+   "street_id": "W0174",
+   "segment_no": "31/S-W0174/S8625",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "H B R Lyt",
+   "significant_landmark": "BDA LAYOUT",
+   "total_length_m": 292.2,
+   "job_no": "075-23-000005",
+   "work_name": "Improvements to roads and drains in Doddanna Layout and surrounding area in Ward No.75 Kushalnagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/0000149 /2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-03-19",
+   "contractor_name": "HanumanthaReddy",
+   "contractor_reg_no": "12111",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 35.69,
+     "start": [
+      13.017274673058449,
+      77.615981299608
+     ],
+     "end": [
+      13.016975992563525,
+      77.61586073463485
+     ],
+     "from_landmark": "Rama tent Main Toad",
+     "to_landmark": "park road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 121.37,
+     "start": [
+      13.016828660690434,
+      77.61585421501117
+     ],
+     "end": [
+      13.016480909639661,
+      77.6169161242884
+     ],
+     "from_landmark": "Park Road",
+     "to_landmark": "1st Main Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 5,
+     "length_m": 36.27,
+     "start": [
+      13.01642777789725,
+      77.61692940987248
+     ],
+     "end": [
+      13.01611363177335,
+      77.616839288203
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "1st main road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 6,
+     "length_m": 48.65,
+     "start": [
+      13.0159693684341,
+      77.61630778488156
+     ],
+     "end": [
+      13.015835701981977,
+      77.61673539156915
+     ],
+     "from_landmark": "3rd main road",
+     "to_landmark": "3rd main road",
+     "work_type": "Drain Maintenance",
+     "other_work": "drain maintainance"
+    },
+    {
+     "n": 7,
+     "length_m": 50.22,
+     "start": [
+      13.015742325902112,
+      77.61623618138711
+     ],
+     "end": [
+      13.015578904528239,
+      77.61666828880938
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "4th main road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain Maintainance"
+    }
+   ],
+   "road": {
+    "road_key": "W0174",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0174",
+     "series": "S8625"
+    },
+    "section3_street_id": "W0174",
+    "note": ""
+   }
+  }
+ ]
+}

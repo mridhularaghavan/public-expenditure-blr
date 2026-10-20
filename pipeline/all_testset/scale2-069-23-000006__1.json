@@ -1,0 +1,255 @@
+{
+ "file": "069-23-000006__1",
+ "job_from_filename": "069-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0364",
+    "W0075",
+    "W0122",
+    "W0075",
+    "W0122",
+    "W0364",
+    "W0364",
+    "W0321",
+    "W0321",
+    "W0321",
+    "W0321",
+    "W0075",
+    "W0122",
+    "W0294",
+    "W0075",
+    "W0122"
+   ],
+   "street_id": "W0364",
+   "segment_no": "22/S-W0364/S12302",
+   "ward_no": 22,
+   "ward_name": "Vishwanatha Nagenahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Bhuvaneshwari Nagar & Atmananda Colony",
+   "total_length_m": 834.02,
+   "job_no": "069-23-000006",
+   "work_name": "Comprehensive Development to Roads and Drains to Kempaiah Layout and Surrounding areas in Ward No. 69, Manorayanapalya",
+   "sanctioned_amount": 9800000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/H/AE/WO/110/2022-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2025-05-30",
+   "contractor_name": "KMNagesh",
+   "contractor_reg_no": "BBMP/PWD: 236",
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 91.31,
+     "start": [
+      13.028464693115826,
+      77.59943175053986
+     ],
+     "end": [
+      13.028361070379427,
+      77.60026771465695
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 3,
+     "length_m": 42.71,
+     "start": [
+      13.037093820510181,
+      77.59719471145343
+     ],
+     "end": [
+      13.037462221567356,
+      77.59729502505448
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 64.13,
+     "start": [
+      13.03752106904428,
+      77.59680693900131
+     ],
+     "end": [
+      13.037468816324132,
+      77.5973963635655
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 93.55,
+     "start": [
+      13.028488776108349,
+      77.59942476345925
+     ],
+     "end": [
+      13.028375555717345,
+      77.60028043422139
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 12,
+     "length_m": 90.31,
+     "start": [
+      13.028440735176696,
+      77.59944036552656
+     ],
+     "end": [
+      13.028344874792056,
+      77.60026811043957
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 16,
+     "length_m": 80.83,
+     "start": [
+      13.032756193354263,
+      77.6059886718885
+     ],
+     "end": [
+      13.032045704506384,
+      77.60583142663948
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 18,
+     "length_m": 82.29,
+     "start": [
+      13.032762653316906,
+      77.60603751586697
+     ],
+     "end": [
+      13.032039865874257,
+      77.60587479953116
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 21,
+     "length_m": 57.11,
+     "start": [
+      13.031977795935001,
+      77.60583985588083
+     ],
+     "end": [
+      13.031475510958485,
+      77.60573041789947
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting."
+    },
+    {
+     "n": 23,
+     "length_m": 59.47,
+     "start": [
+      13.03198621100275,
+      77.60581285233555
+     ],
+     "end": [
+      13.031463631760612,
+      77.60569603445282
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 42.37,
+     "start": [
+      13.037100523873818,
+      77.59717694918999
+     ],
+     "end": [
+      13.03746460758626,
+      77.597275664436
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 14,
+     "length_m": 86.82,
+     "start": [
+      13.03176438101687,
+      77.6047448590771
+     ],
+     "end": [
+      13.031813533521518,
+      77.60394498329319
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 43.12,
+     "start": [
+      13.03708494893307,
+      77.59721467809956
+     ],
+     "end": [
+      13.037459878983492,
+      77.5973112394683
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0364",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "22",
+     "kind": "S",
+     "street_id": "W0364",
+     "series": "S12302"
+    },
+    "section3_street_id": "W0364",
+    "note": ""
+   }
+  }
+ ]
+}

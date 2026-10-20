@@ -1,0 +1,166 @@
+{
+ "file": "172-23-000011__1",
+ "job_from_filename": "172-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0248",
+    "W0248",
+    "W0248",
+    "W0244",
+    "W0244",
+    "W0242",
+    "W0242"
+   ],
+   "street_id": "W0242",
+   "segment_no": "119/S-W0242/S13305",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": "N K P Layout, 2nd Crs",
+   "significant_landmark": "Dharmarayaswamy temple",
+   "total_length_m": 339.85,
+   "job_no": "172-23-000011",
+   "work_name": "Construction and improvements of roads and drains in kalasipalya cross roads, Ragipet, Thigalarapet and surroundings in Ward No 172 Dharmaraya Temple",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/(CKP)/ONLINE WO/158/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-03-27",
+   "dlp_to": "2024-03-27",
+   "contractor_name": "SRIGOPIREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL2142021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 26.0,
+     "start": [
+      12.96017274643742,
+      77.58048713207246
+     ],
+     "end": [
+      12.960277301733456,
+      77.58027255535127
+     ],
+     "from_landmark": "NKP Layout Road",
+     "to_landmark": "2nd main road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 54.44,
+     "start": [
+      12.960125696539878,
+      77.58046030998231
+     ],
+     "end": [
+      12.960371401462346,
+      77.5800257921219
+     ],
+     "from_landmark": "NKP Layout",
+     "to_landmark": "2nd main",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 3,
+     "length_m": 53.03,
+     "start": [
+      12.960185815851817,
+      77.58050188422204
+     ],
+     "end": [
+      12.960402768030747,
+      77.58006602525712
+     ],
+     "from_landmark": "NKP Layout 4th cross",
+     "to_landmark": "2nd main",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 4,
+     "length_m": 51.95,
+     "start": [
+      12.96088894933548,
+      77.58034765720369
+     ],
+     "end": [
+      12.960656314313502,
+      77.580763399601
+     ],
+     "from_landmark": "NKP LAYOUT 3RD CROSS",
+     "to_landmark": "2ND MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 5,
+     "length_m": 52.52,
+     "start": [
+      12.9606118783857,
+      77.5807486474514
+     ],
+     "end": [
+      12.960828830193332,
+      77.58031815290452
+     ],
+     "from_landmark": "NKP LAYOUT 3RD CROSS",
+     "to_landmark": "2ND MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "DESILTING DRAIN"
+    },
+    {
+     "n": 6,
+     "length_m": 52.12,
+     "start": [
+      12.961132039631803,
+      77.58103966712953
+     ],
+     "end": [
+      12.96134376324487,
+      77.58061051368715
+     ],
+     "from_landmark": "NKP LAYOUT 2ND CROSS",
+     "to_landmark": "2ND MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "DESILTING DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 49.79,
+     "start": [
+      12.96109283153554,
+      77.58101284503938
+     ],
+     "end": [
+      12.961299327439763,
+      77.5806051492691
+     ],
+     "from_landmark": "NKP LAYOUT 2ND CROSS",
+     "to_landmark": "2ND MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "DESILTING DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0242",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0242",
+     "series": "S13305"
+    },
+    "section3_street_id": "W0242",
+    "note": ""
+   }
+  }
+ ]
+}

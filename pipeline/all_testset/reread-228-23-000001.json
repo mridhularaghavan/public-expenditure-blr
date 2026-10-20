@@ -1,0 +1,128 @@
+{
+ "file": "WB-RH--34281518-road history.pdf + WB-RH-L3-ifms437-79902099-3-RH.pdf",
+ "job_from_filename": "228-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0717",
+    "W0703",
+    "W0578",
+    "W0572"
+   ],
+   "street_id": "W0570",
+   "segment_no": "191/S-W0570/S12650",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Parappana Agrahara",
+   "total_length_m": 34.87,
+   "job_no": "228-23-000001",
+   "work_name": "Removing & Refixing of Drains and Culverts in ward no 228 Naganathapura",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/187/2022-23",
+   "work_order_date": "2022-02-22",
+   "extension_days": 96,
+   "dlp_from": "2023-08-29",
+   "dlp_to": "2024-08-29",
+   "contractor_name": "Damodhara",
+   "contractor_reg_no": "CIVIL21932",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 34.87,
+     "start": [
+      12.88137910565956,
+      77.65757158401017
+     ],
+     "end": [
+      12.881305955253552,
+      77.65787020330777
+     ],
+     "from_landmark": "west",
+     "to_landmark": "east",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0570",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W0570",
+     "series": "S12650"
+    },
+    "section3_street_id": "W0570",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0717",
+    "W0703",
+    "W0578",
+    "W0572"
+   ],
+   "street_id": "W0570",
+   "segment_no": "191/S-W0570/S12650",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Parappana Agrahara",
+   "total_length_m": 34.87,
+   "job_no": "228-23-000001",
+   "work_name": "Removing & Refixing of Drains and Culverts in ward no 228 Naganathapura",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/187/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 96,
+   "dlp_from": "2023-08-29",
+   "dlp_to": "2024-08-29",
+   "contractor_name": "Damodhara",
+   "contractor_reg_no": "CIVIL21932",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 34.87,
+     "start": [
+      12.88137910565956,
+      77.65757158401017
+     ],
+     "end": [
+      12.881305955253552,
+      77.65787020330777
+     ],
+     "from_landmark": "west",
+     "to_landmark": "east",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0570",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W0570",
+     "series": "S12650"
+    },
+    "section3_street_id": "W0570",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

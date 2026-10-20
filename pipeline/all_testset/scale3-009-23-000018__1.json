@@ -1,0 +1,154 @@
+{
+ "file": "009-23-000018__1",
+ "job_from_filename": "009-23-000018__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0364",
+    "W0366",
+    "W0623",
+    "W0366",
+    "W0625",
+    "W0623",
+    "W0600",
+    "W0358",
+    "W1001",
+    "W0368",
+    "W0623"
+   ],
+   "street_id": "W0600",
+   "segment_no": "6/S-W0600/S6583",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Dasarahalli and maruthi Layout",
+   "total_length_m": 397.47,
+   "job_no": "009-23-000018",
+   "work_name": "Construction of Drains Culverts and Cement Concrete Road at Dasarahalli Karagadamma Temple Road in ward No. 06 Thanisandra",
+   "sanctioned_amount": 6500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/204/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-03-23",
+   "dlp_to": "2024-03-22",
+   "contractor_name": "Mprakash",
+   "contractor_reg_no": "BBMP",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 60.61,
+     "start": [
+      13.056172610570705,
+      77.61306323344779
+     ],
+     "end": [
+      13.056717629770969,
+      77.61307181501229
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road 2",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road and RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 79.41,
+     "start": [
+      13.056723894336452,
+      77.61308897814128
+     ],
+     "end": [
+      13.056794892906908,
+      77.61381840834026
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 6,
+     "length_m": 40.89,
+     "start": [
+      13.056348969822013,
+      77.60848910726848
+     ],
+     "end": [
+      13.056246648198004,
+      77.60885167685409
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 48.02,
+     "start": [
+      13.056724845027247,
+      77.60854059632807
+     ],
+     "end": [
+      13.05661625891115,
+      77.60896967291568
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 19.99,
+     "start": [
+      13.056530642945791,
+      77.60902116213899
+     ],
+     "end": [
+      13.056530642945791,
+      77.6092056650389
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 148.55,
+     "start": [
+      13.056277020470763,
+      77.61168804301714
+     ],
+     "end": [
+      13.056149640338953,
+      77.6130460704825
+     ],
+     "from_landmark": "Dasarahalli main Road",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0600",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0600",
+     "series": "S6583"
+    },
+    "section3_street_id": "W0600",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "file": "003-23-000002__2",
+ "job_from_filename": "003-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0272",
+    "W0272",
+    "W0272",
+    "W0272",
+    "W0278",
+    "W0278",
+    "W0278",
+    "W0278",
+    "W0022"
+   ],
+   "street_id": "W0022",
+   "segment_no": "4/S-W0022/S4139",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "Yelahanka",
+   "street_name": "4th Crs",
+   "significant_landmark": "Near Balamuri Vinayaka Temple , Near Government School and Someshwaranagara th Cross",
+   "total_length_m": 43.0,
+   "job_no": "003-23-000002",
+   "work_name": "Construction culverts in Someshwara Ward No:03 Yelahanka New Town Sub Division.",
+   "sanctioned_amount": 1400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-91/2022-23",
+   "work_order_date": "2023-02-02",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2024-06-14",
+   "contractor_name": "HEMANTHR",
+   "contractor_reg_no": "BBMP/PWD): 29952",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 5.21,
+     "start": [
+      13.089925942009124,
+      77.58088812232019
+     ],
+     "end": [
+      13.089915491953027,
+      77.58093506097795
+     ],
+     "from_landmark": "Near Balamuri Vinayaka Temple",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 2,
+     "length_m": 5.96,
+     "start": [
+      13.08991026692482,
+      77.58095517754555
+     ],
+     "end": [
+      13.089898510610935,
+      77.58100882172585
+     ],
+     "from_landmark": "Near Balamuri Vinayaka Temple",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 5.14,
+     "start": [
+      13.089889366810846,
+      77.58103698492052
+     ],
+     "end": [
+      13.089882835524888,
+      77.58108392357828
+     ],
+     "from_landmark": "Near Balamuri Vinayaka Temple",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 6.38,
+     "start": [
+      13.089871079209678,
+      77.58114024996758
+     ],
+     "end": [
+      13.08985932289392,
+      77.5811979174614
+     ],
+     "from_landmark": "Near Balamuri Vinayaka Temple",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 5.12,
+     "start": [
+      13.089621257379214,
+      77.5806836038828
+     ],
+     "end": [
+      13.08961374639215,
+      77.58073020726444
+     ],
+     "from_landmark": "Government School 4th phase",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 6,
+     "length_m": 4.58,
+     "start": [
+      13.089611460439514,
+      77.58073724806309
+     ],
+     "end": [
+      13.08960231662879,
+      77.5807784870267
+     ],
+     "from_landmark": "Government School 4th phase",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 7,
+     "length_m": 5.93,
+     "start": [
+      13.089601336934757,
+      77.58078921586277
+     ],
+     "end": [
+      13.089594479076466,
+      77.5808435305953
+     ],
+     "from_landmark": "Government School 4th phase",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": null,
+     "length_m": 4.68,
+     "start": [
+      13.096927379956185,
+      77.57461309432985
+     ],
+     "end": [
+      13.096922155076689,
+      77.57465600967409
+     ],
+     "from_landmark": "Someshwaranagara 4th cross",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0022",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0022",
+     "series": "S4139"
+    },
+    "section3_street_id": "W0022",
+    "note": ""
+   }
+  }
+ ]
+}

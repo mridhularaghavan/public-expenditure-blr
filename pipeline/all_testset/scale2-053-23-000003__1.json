@@ -1,0 +1,117 @@
+{
+ "file": "053-23-000003__1",
+ "job_from_filename": "053-23-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0299",
+   "segment_no": "53/S-W0299/S030618",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "Maheshwari Nagar Main Rd",
+   "significant_landmark": "1st Main Lake V1 Layout Main road",
+   "total_length_m": 251.79,
+   "job_no": "053-23-000003",
+   "work_name": "Restoration of BWSSB Road Cut Portions and Improvements to Roads and Drains @ Origin Hormony Layout,Samruddi Layout,Bhoo Samartha Layout Surrounding A",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(12)/97/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Sri.Nagesh G K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 251.79,
+     "start": [
+      13.016422,
+      77.724528
+     ],
+     "end": [
+      13.018118,
+      77.725316
+     ],
+     "from_landmark": "Sonnenahalli Main Road",
+     "to_landmark": "Samruddi Layout Main Road",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0299",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0299",
+     "series": "S030618"
+    },
+    "section3_street_id": "W0299",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0303",
+   "segment_no": "53/S-W0303/S025415",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Origin Hormony & Happy Garden Layout Main Road",
+   "total_length_m": 427.42,
+   "job_no": "053-23-000003",
+   "work_name": "Restoration of BWSSB Road Cut Portions and Improvements to Roads and Drains @ Origin Hormony Layout,Samruddi Layout,Bhoo Samartha Layout Surrounding A",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(12)/97/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "Sri.Nagesh G K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 427.42,
+     "start": [
+      13.017398,
+      77.726559
+     ],
+     "end": [
+      13.013818,
+      77.725077
+     ],
+     "from_landmark": "Sonnenahalli",
+     "to_landmark": "7th Cross Happy Garden",
+     "work_type": "Others",
+     "other_work": "RCC Drain and Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0303",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0303",
+     "series": "S025415"
+    },
+    "section3_street_id": "W0303",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "file": "S051",
+ "job_from_filename": "052-21-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0458",
+    "W0455",
+    "W0453",
+    "W0449",
+    "W0447",
+    "W0454",
+    "W0447"
+   ],
+   "street_id": "W0454",
+   "segment_no": "52/S-W0454/S12198",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": "4th Crs",
+   "significant_landmark": "Muniyappa garden",
+   "total_length_m": 368.65,
+   "job_no": "052-21-000011",
+   "work_name": "Providing CC drains and asphalt roads at miniyappa garden in K R Pura ward No. 52",
+   "sanctioned_amount": 2400000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/KPD/TND/NPW/21/08/278/2020-21",
+   "work_order_date": "2021-12-01",
+   "extension_days": null,
+   "dlp_from": "2022-06-23",
+   "dlp_to": "2024-06-23",
+   "contractor_name": "Hanumanthiah",
+   "contractor_reg_no": "bbmp",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 147.61,
+     "start": [
+      13.014390455754425,
+      77.69397914412309
+     ],
+     "end": [
+      13.014725466985766,
+      77.69528359171943
+     ],
+     "from_landmark": "Muniyappa Garden 3rd Cross",
+     "to_landmark": "Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 151.84,
+     "start": [
+      13.01468322521645,
+      77.69399434331605
+     ],
+     "end": [
+      13.015126659117001,
+      77.69531995063404
+     ],
+     "from_landmark": "5th Cross Miniyappa Garden",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 69.2,
+     "start": [
+      13.01579681640453,
+      77.69372075804257
+     ],
+     "end": [
+      13.015200797117924,
+      77.69390463833533
+     ],
+     "from_landmark": "Towards kalway",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAin"
+    }
+   ],
+   "road": {
+    "road_key": "W0454",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0454",
+     "series": "S12198"
+    },
+    "section3_street_id": "W0454",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "file": "108-23-000007__1",
+ "job_from_filename": "108-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0297",
+    "W0396",
+    "W0404",
+    "W0297"
+   ],
+   "street_id": "W0297",
+   "segment_no": "85/S-W0297/S12018",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Karthik Nagara",
+   "total_length_m": 186.23,
+   "job_no": "108-23-000007",
+   "work_name": "Improvements of roads and drains in Karthik Nagar and Surrounding area at ward no-108 Doddanekundhi",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-43/WO/315/ 2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2024-06-20",
+   "contractor_name": "SriChalapathiKrishnappaContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 38.33,
+     "start": [
+      12.970962164315896,
+      77.69806676800637
+     ],
+     "end": [
+      12.970967979896775,
+      77.69842049429786
+     ],
+     "from_landmark": "2nd cross road Karthik Nagar",
+     "to_landmark": "CH 00 to CH 38",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 43.82,
+     "start": [
+      12.970726047924346,
+      77.69806278418105
+     ],
+     "end": [
+      12.970698908545959,
+      77.69846619105878
+     ],
+     "from_landmark": "2nd A cross road Karthik Nagar",
+     "to_landmark": "CH 00 to CH 43",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 43.27,
+     "start": [
+      12.970474039741793,
+      77.69802900134313
+     ],
+     "end": [
+      12.970419761086822,
+      77.69842445951042
+     ],
+     "from_landmark": "3rd cross road Karthik Nagar",
+     "to_landmark": "CH 00 to Ch 43",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 60.81,
+     "start": [
+      12.97155533190532,
+      77.69846222275206
+     ],
+     "end": [
+      12.971008669676028,
+      77.69844463247837
+     ],
+     "from_landmark": "4th cross road Karthik Nagar",
+     "to_landmark": "CH 00 to 60",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0297",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0297",
+     "series": "S12018"
+    },
+    "section3_street_id": "W0297",
+    "note": ""
+   }
+  }
+ ]
+}

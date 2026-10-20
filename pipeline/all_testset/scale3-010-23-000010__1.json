@@ -1,0 +1,153 @@
+{
+ "file": "010-23-000010__1",
+ "job_from_filename": "010-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0688",
+    "W0947",
+    "W0945",
+    "W0726",
+    "W0724",
+    "W0965",
+    "W0967",
+    "W0726",
+    "W0971",
+    "W0965",
+    "W0726"
+   ],
+   "street_id": "I0494",
+   "segment_no": "7/S-I0494/S4137",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kuvempu Layout and Papmpa Extension",
+   "total_length_m": 443.14,
+   "job_no": "010-23-000010",
+   "work_name": "Improvements to Roads, Drains and Construction of Culvert in Kuvempu Layout and Surrounding Area in Ward No 10 Kempapura",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/162/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-06-14",
+   "dlp_to": "2026-06-13",
+   "contractor_name": "SantoshKumarN",
+   "contractor_reg_no": "CBSC1CIVIL17392021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 42.18,
+     "start": [
+      13.050497342636596,
+      77.5971704721451
+     ],
+     "end": [
+      13.050432019343388,
+      77.59755402803422
+     ],
+     "from_landmark": "1st Cross Pampa Extension",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 92.3,
+     "start": [
+      13.04965336435898,
+      77.60094434022905
+     ],
+     "end": [
+      13.048827673843748,
+      77.60086655616762
+     ],
+     "from_landmark": "4th Cross Road Kuvempu Layout",
+     "to_landmark": "Kempapura Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 91.43,
+     "start": [
+      13.049695171400312,
+      77.60068148374559
+     ],
+     "end": [
+      13.048879932818862,
+      77.60057151317598
+     ],
+     "from_landmark": "3rd Cross Road Kuvempu Layout",
+     "to_landmark": "Kempapura Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 5,
+     "length_m": 162.74,
+     "start": [
+      13.049070677984302,
+      77.60162293910982
+     ],
+     "end": [
+      13.050518246086783,
+      77.60184288024904
+     ],
+     "from_landmark": "Karnataka Gramina Bank Road",
+     "to_landmark": "Daily Fresh Bakers Road Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 30.6,
+     "start": [
+      13.05016811306305,
+      77.60181605815889
+     ],
+     "end": [
+      13.05014720958326,
+      77.60209769010545
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Daily Fresh Bakers Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 23.89,
+     "start": [
+      13.050139370777874,
+      77.60214596986772
+     ],
+     "end": [
+      13.050123693166379,
+      77.60236591100694
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "I0494",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "I0494",
+     "series": "S4137"
+    },
+    "section3_street_id": "I0494",
+    "note": ""
+   }
+  }
+ ]
+}

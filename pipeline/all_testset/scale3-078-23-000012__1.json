@@ -1,0 +1,133 @@
+{
+ "file": "078-23-000012__1",
+ "job_from_filename": "078-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0048",
+    "W0056",
+    "W0060",
+    "W0085",
+    "W0046",
+    "W0095",
+    "W0089",
+    "W0081",
+    "W0077",
+    "W0099",
+    "W0097",
+    "W0093",
+    "W0034",
+    "W0048",
+    "W0085",
+    "W0046",
+    "W0056",
+    "W0085",
+    "W0073",
+    "W0060",
+    "W0085",
+    "W0073"
+   ],
+   "street_id": "W0048",
+   "segment_no": "61/S-W0048/S5542",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "Sonappa Garden Rd, 1 St Crs",
+   "significant_landmark": "Joseph Garden",
+   "total_length_m": 386.04,
+   "job_no": "078-23-000012",
+   "work_name": "Improvements Roads And Drains Joseph Garden And Surrounding Area In ward No 78 S K Garden",
+   "sanctioned_amount": 1800000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000157/2022-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "MsSSRoadDevelopers",
+   "contractor_reg_no": "292",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 47.14,
+     "start": [
+      13.00996063326476,
+      77.60748460233381
+     ],
+     "end": [
+      13.00954721838791,
+      77.60738804555596
+     ],
+     "from_landmark": "Sonappa Garden Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 173.48,
+     "start": [
+      13.010110595993577,
+      77.60683449336899
+     ],
+     "end": [
+      13.00977599198935,
+      77.60839141025188
+     ],
+     "from_landmark": "Sonappa Garden Road",
+     "to_landmark": "Sonappa Garden Road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 83.79,
+     "start": [
+      13.00977638092451,
+      77.60742465883224
+     ],
+     "end": [
+      13.00990082515974,
+      77.60666618841299
+     ],
+     "from_landmark": "Joseph Garden",
+     "to_landmark": "Dead End",
+     "work_type": "Routine Maintenance",
+     "other_work": "Maintenance"
+    },
+    {
+     "n": 3,
+     "length_m": 81.63,
+     "start": [
+      13.009577447358476,
+      77.60738190362005
+     ],
+     "end": [
+      13.009706650272763,
+      77.60666402265291
+     ],
+     "from_landmark": "Joseph Garden",
+     "to_landmark": "Dead End",
+     "work_type": "Routine Maintenance",
+     "other_work": "Maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0048",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0048",
+     "series": "S5542"
+    },
+    "section3_street_id": "W0048",
+    "note": ""
+   }
+  }
+ ]
+}

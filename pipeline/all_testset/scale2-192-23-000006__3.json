@@ -1,0 +1,240 @@
+{
+ "file": "192-23-000006__3",
+ "job_from_filename": "192-23-000006",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0054",
+    "W0083",
+    "W0081",
+    "W0079",
+    "W0097",
+    "W0095",
+    "W0091",
+    "W0087",
+    "W0085",
+    "W0083",
+    "W0056",
+    "W0111",
+    "W0109",
+    "W0103",
+    "W0089",
+    "W0107",
+    "W0099",
+    "W0093",
+    "W0105",
+    "W0097",
+    "W0095",
+    "W0091",
+    "W0087",
+    "W0085"
+   ],
+   "street_id": null,
+   "segment_no": "176/S-W0056/S12342",
+   "ward_no": 176,
+   "ward_name": "B T M Layout",
+   "zone": "South",
+   "street_name": "3rd Crs B T M 2nd Stage(roopanagar)",
+   "significant_landmark": "BTM SECOND Stage",
+   "total_length_m": 863.54,
+   "job_no": "192-23-000006",
+   "work_name": "Improvements to roads, Drains and Footpaths at Bank colony, Manjunatha Layout, Jaibheemanagara and Surrounding Area in ward No 192 BTM Layout",
+   "sanctioned_amount": 9000000,
+   "sanctioned_year": "2023",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 357.86,
+     "start": [
+      12.91591577931558,
+      77.61022478342058
+     ],
+     "end": [
+      12.91590009323414,
+      77.61352658271791
+     ],
+     "from_landmark": "2nd cross BTM",
+     "to_landmark": "N S Palyan Road",
+     "work_type": "Others",
+     "other_work": "Improvements to Drains and Footpath"
+    },
+    {
+     "n": 3,
+     "length_m": 97.82,
+     "start": [
+      12.914932782975958,
+      77.6111823320389
+     ],
+     "end": [
+      12.915811205420715,
+      77.61123061180116
+     ],
+     "from_landmark": "19th Main road from 4th crs",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Improvements to Drains and Footpath"
+    },
+    {
+     "n": 4,
+     "length_m": 407.86,
+     "start": [
+      12.914650432248578,
+      77.61124670505525
+     ],
+     "end": [
+      12.913751090768166,
+      77.61488378047945
+     ],
+     "from_landmark": "3rd cross BTM 2nd Stage",
+     "to_landmark": "10th Cross EWS Colony",
+     "work_type": "Others",
+     "other_work": "Improvements to Drains and Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0056",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "176",
+     "kind": "S",
+     "street_id": "W0056",
+     "series": "S12342"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0377",
+    "W0288",
+    "W0286"
+   ],
+   "street_id": "W0286",
+   "segment_no": "172/S-W0286/S12340",
+   "ward_no": 172,
+   "ward_name": "Madivala",
+   "zone": "South",
+   "street_name": "2nd Crs",
+   "significant_landmark": "BTM st Stage",
+   "total_length_m": 313.9,
+   "job_no": "192-23-000006",
+   "work_name": "Improvements to road, Drain and Footpathat Bank colony, Manjunatha Layout Jaibheemanagara and surrounding area in ward No 192 BTM Layout",
+   "sanctioned_amount": 9000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(BTM)Ae/WO/103/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-11-17",
+   "dlp_to": "2024-11-16",
+   "contractor_name": "RMRAVI",
+   "contractor_reg_no": "CBSC1CIVIL150262015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 49.54,
+     "start": [
+      12.917463467841737,
+      77.61534512043
+     ],
+     "end": [
+      12.917907903653273,
+      77.61537730693819
+     ],
+     "from_landmark": "17th Main road from 2nd cross",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 194.94,
+     "start": [
+      12.917050403260912,
+      77.61063516139986
+     ],
+     "end": [
+      12.916977201871552,
+      77.61243224143983
+     ],
+     "from_landmark": "1st cross from 20th Main",
+     "to_landmark": "4th cross",
+     "work_type": "Others",
+     "other_work": "Imrovements to drains and Footpath"
+    },
+    {
+     "n": 6,
+     "length_m": 69.42,
+     "start": [
+      12.91737719491609,
+      77.61160612106325
+     ],
+     "end": [
+      12.917345822935747,
+      77.61224582791328
+     ],
+     "from_landmark": "2nd cross from 17th Main",
+     "to_landmark": "20th Main",
+     "work_type": "Others",
+     "other_work": "Improvement s to drains and Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0286",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "172",
+     "kind": "S",
+     "street_id": "W0286",
+     "series": "S12340"
+    },
+    "section3_street_id": "W0286",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0056",
+   "segment_no": null,
+   "ward_no": 176,
+   "ward_name": "B T M Layout",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "192-23-000006",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE(BTM)/Ae/WO/103/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-11-17",
+   "dlp_to": "2024-11-16",
+   "contractor_name": "RAVIRM",
+   "contractor_reg_no": "CBSC1CIVIL15062015",
+   "segments": [],
+   "road": {
+    "road_key": "W0056",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0056",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "file": "149-23-000001__1",
+ "job_from_filename": "149-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1393",
+    "W0938",
+    "W0940",
+    "W0998",
+    "W1437",
+    "W1435",
+    "W"
+   ],
+   "street_id": "W1393",
+   "segment_no": "150/C-W1393/S021323",
+   "ward_no": 150,
+   "ward_name": "Bollanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Junnasandra Village 15th Crs, 18th Crs, Green Villa Lyt, 2nd Crs",
+   "significant_landmark": "18 AVE ROAD, OWNSER COUR CROSS, KPCL18TH CROSS, YAL",
+   "total_length_m": 1238.88,
+   "job_no": "149-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Varthur Ward no.149 & in Bel",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/12-P-06/57/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-08-09",
+   "dlp_to": "2025-08-08",
+   "contractor_name": "K PAKASH KPJ CONSTRUCTIONS PVT LTD",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 60.16,
+     "start": [
+      12.904236,
+      77.682497
+     ],
+     "end": [
+      12.903692,
+      77.682491
+     ],
+     "from_landmark": "W0998",
+     "to_landmark": "W1437",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 149.64,
+     "start": [
+      12.904458,
+      77.683071
+     ],
+     "end": [
+      12.904479,
+      77.684449
+     ],
+     "from_landmark": "W1117",
+     "to_landmark": "W1441",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 156.64,
+     "start": [
+      12.899923,
+      77.678069
+     ],
+     "end": [
+      12.901293,
+      77.67841
+     ],
+     "from_landmark": "W1811",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 172.73,
+     "start": [
+      12.899907,
+      77.677407
+     ],
+     "end": [
+      12.90141,
+      77.677836
+     ],
+     "from_landmark": "W1811",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 94.9,
+     "start": [
+      12.901592,
+      77.676578
+     ],
+     "end": [
+      12.901996,
+      77.677061
+     ],
+     "from_landmark": "W1172",
+     "to_landmark": "CH:97 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 138.34,
+     "start": [
+      12.910002,
+      77.675046
+     ],
+     "end": [
+      12.911084,
+      77.675685
+     ],
+     "from_landmark": "W0640",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 66.62,
+     "start": [
+      12.90883,
+      77.680743
+     ],
+     "end": [
+      12.908841,
+      77.68135
+     ],
+     "from_landmark": "W1107",
+     "to_landmark": "CH:60 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 113.06,
+     "start": [
+      12.908234,
+      77.680298
+     ],
+     "end": [
+      12.908187,
+      77.681339
+     ],
+     "from_landmark": "W1393",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 95.92,
+     "start": [
+      12.908846,
+      77.681688
+     ],
+     "end": [
+      12.908762,
+      77.682567
+     ],
+     "from_landmark": "W1394",
+     "to_landmark": "CH:92 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 89.2,
+     "start": [
+      12.908425,
+      77.679432
+     ],
+     "end": [
+      12.908347,
+      77.68025
+     ],
+     "from_landmark": "W1393",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 101.67,
+     "start": [
+      12.908022,
+      77.679271
+     ],
+     "end": [
+      12.907944,
+      77.680204
+     ],
+     "from_landmark": "W1393",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1393",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W1393",
+     "series": "S021323"
+    },
+    "section3_street_id": "W1393",
+    "note": ""
+   }
+  }
+ ]
+}

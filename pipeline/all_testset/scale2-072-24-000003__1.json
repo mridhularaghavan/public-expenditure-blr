@@ -1,0 +1,86 @@
+{
+ "file": "072-24-000003__1",
+ "job_from_filename": "072-24-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0078",
+    "W0076",
+    "W0078",
+    "W0074",
+    "W0068",
+    "W0058",
+    "W0027"
+   ],
+   "street_id": "W0078",
+   "segment_no": "47/S-W0078/S13262",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": "1st Crs",
+   "significant_landmark": "Khayum Garden",
+   "total_length_m": 169.83,
+   "job_no": "072-24-000003",
+   "work_name": "Improvements To CC Road And Drains In 2nd And 4th Cross Khayum Garden And Surrounding Area In Ward No 72 (Old Ward No 47) D.J Halli (Block No 20)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/TEND/WO/000028/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-06-14",
+   "dlp_to": "2025-06-13",
+   "contractor_name": "T.Nataraj",
+   "contractor_reg_no": "12340",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 49.03,
+     "start": [
+      13.015594955184856,
+      77.60516919265147
+     ],
+     "end": [
+      13.015525764751098,
+      77.60561576201805
+     ],
+     "from_landmark": "1st Cross Khayum Garden",
+     "to_landmark": "1st Cross Khayum Garden",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 120.8,
+     "start": [
+      13.01562076469313,
+      77.60516523006365
+     ],
+     "end": [
+      13.016691278375987,
+      77.60535421454209
+     ],
+     "from_landmark": "Old KEB Road",
+     "to_landmark": "Old KEB Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0078",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0078",
+     "series": "S13262"
+    },
+    "section3_street_id": "W0078",
+    "note": ""
+   }
+  }
+ ]
+}

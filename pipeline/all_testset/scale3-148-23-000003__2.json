@@ -1,0 +1,86 @@
+{
+ "file": "148-23-000003__2",
+ "job_from_filename": "148-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0214",
+    "W0157",
+    "W0161",
+    "W0226",
+    "W0165",
+    "W0186",
+    "W0169"
+   ],
+   "street_id": "W0214",
+   "segment_no": "173/C-W0214/S063402",
+   "ward_no": 173,
+   "ward_name": "Jakkasandra",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "teachers colony",
+   "total_length_m": 348.31,
+   "job_no": "148-23-000003",
+   "work_name": "Comprehensive development and improvements to footpath roads drains etc.... jakkasandra and other development works works in ward No.147,148,151,and 1",
+   "sanctioned_amount": 19850000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE\\BTM\\Ae\\w.o\\64\\2022-23",
+   "work_order_date": "2022-11-10",
+   "extension_days": 730,
+   "dlp_from": "2023-01-27",
+   "dlp_to": "2025-01-26",
+   "contractor_name": "K Ramachandra Raju",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 144.29,
+     "start": [
+      12.917553,
+      77.630494
+     ],
+     "end": [
+      12.917171,
+      77.631765
+     ],
+     "from_landmark": "5th main",
+     "to_landmark": "6th main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 204.02,
+     "start": [
+      12.917574,
+      77.633852
+     ],
+     "end": [
+      12.91806,
+      77.632038
+     ],
+     "from_landmark": "5th main",
+     "to_landmark": "4th main",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0214",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "173",
+     "kind": "C",
+     "street_id": "W0214",
+     "series": "S063402"
+    },
+    "section3_street_id": "W0214",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,578 @@
+{
+ "file": "087-23-000001__2",
+ "job_from_filename": "087-23-000001__2",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road List / Schedule of Works",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": "Improvements of roads and drains, at Different layout & surrounding area roads of ward no87 HAL Airport( Consisting of 2 works)( Package-19)1) Ramesh nagara , Vibhuthipura, Annasandra palya, Vinayaka nagara& surrounding area. 2)Nellurpuram, reddy palya, Jyothinagara, Ambedkar Nagar, Jagadhish Nagara & Surrounding area.",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0477",
+    "W0304",
+    "W0288",
+    "W0249",
+    "W0259",
+    "W0251",
+    "W0276",
+    "W0253",
+    "W0304",
+    "W0288",
+    "W0292",
+    "W0179",
+    "W0181",
+    "W0152",
+    "W0411",
+    "W0086",
+    "W0137",
+    "W0267",
+    "W0304",
+    "W0261",
+    "W0288",
+    "W0292",
+    "W0170",
+    "W0174",
+    "W0176",
+    "I0477"
+   ],
+   "street_id": "I0477",
+   "segment_no": "87/S-I0477/S12653",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "Nellurpura Rd",
+   "significant_landmark": "Hal Airport",
+   "total_length_m": 1218.19,
+   "job_no": "087-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-87 HAL Airport (Consisting of 2 Works) (Package-19)1) Ramesh Nagara, Vibhuthipura, Annasandra Palya, Vinayaka Nagara, & Surrounding area.2) Nellurpuram, Reddy palya, Jyothinagara, Ambedkar nagara, Jagadhishnagara & Surrounding area",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(19)/104/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2026-05-15",
+   "contractor_name": "KARIGOWDAC",
+   "contractor_reg_no": "CBSC1CIVIL170642021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 376.04,
+     "start": [
+      12.964255598123168,
+      77.66551852226259
+     ],
+     "end": [
+      12.962509546827123,
+      77.66849040985109
+     ],
+     "from_landmark": "Reddypalya connecting",
+     "to_landmark": "Islampura",
+     "work_type": "Concrete Road",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 11,
+     "length_m": 60.26,
+     "start": [
+      12.963186535235609,
+      77.67524957656862
+     ],
+     "end": [
+      12.962653308998357,
+      77.67515033483507
+     ],
+     "from_landmark": "6th cross vinayaka nagara",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 12,
+     "length_m": 71.69,
+     "start": [
+      12.96362304802066,
+      77.6753005385399
+     ],
+     "end": [
+      12.963528949520951,
+      77.67595499753953
+     ],
+     "from_landmark": "1st main vinayaka nagara",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 10,
+     "length_m": 59.11,
+     "start": [
+      12.963129030500262,
+      77.67549365758897
+     ],
+     "end": [
+      12.96260887342702,
+      77.67538100481035
+     ],
+     "from_landmark": "10th cross vinayaka nagara",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 4,
+     "length_m": 110.02,
+     "start": [
+      12.967355593146968,
+      77.67003670334817
+     ],
+     "end": [
+      12.96714648845779,
+      77.67102912068368
+     ],
+     "from_landmark": "Oxford school road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "New Rcc drain"
+    },
+    {
+     "n": 5,
+     "length_m": 64.38,
+     "start": [
+      12.9648763843673,
+      77.6664760708809
+     ],
+     "end": [
+      12.964713019716353,
+      77.66704604029655
+     ],
+     "from_landmark": "Reddy palya 1st cross",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 7,
+     "length_m": 62.82,
+     "start": [
+      12.963042773372342,
+      77.67607301473619
+     ],
+     "end": [
+      12.962480794382913,
+      77.67601400613786
+     ],
+     "from_landmark": "12th cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": null,
+     "length_m": 65.8,
+     "start": [
+      12.963110733536228,
+      77.67581015825273
+     ],
+     "end": [
+      12.962522616118854,
+      77.67574310302736
+     ],
+     "from_landmark": "11th cross vinayaka nagara",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 211.06,
+     "start": [
+      12.964903829618141,
+      77.67342567443849
+     ],
+     "end": [
+      12.966801465336465,
+      77.67342299222948
+     ],
+     "from_landmark": "Annasandra palya",
+     "to_landmark": "borewell road back side",
+     "work_type": "Drainage Maintenance",
+     "other_work": "new RCC drain"
+    },
+    {
+     "n": 2,
+     "length_m": 77.9,
+     "start": [
+      12.963879204867442,
+      77.66523420810701
+     ],
+     "end": [
+      12.96433339184966,
+      77.66567409038545
+     ],
+     "from_landmark": "Reddy palya entrance",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "I0477",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "I0477",
+     "series": "S12653"
+    },
+    "section3_street_id": "I0477",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0275",
+    "W0249",
+    "W0304",
+    "W0267",
+    "W0261",
+    "W0223",
+    "W0276",
+    "W0241",
+    "W0243",
+    "W0316",
+    "W0310",
+    "W0312",
+    "W0314",
+    "W0297",
+    "W0275",
+    "W0300",
+    "W0294",
+    "W0275",
+    "W0267",
+    "W0288",
+    "W0314",
+    "W0319",
+    "W0354",
+    "W0313",
+    "W0352",
+    "W0325",
+    "W0323",
+    "W0340",
+    "W0352",
+    "W0319",
+    "W0321",
+    "W0340",
+    "W0307",
+    "W0336"
+   ],
+   "street_id": "W0307",
+   "segment_no": "87/S-W0307/S12656",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "17th Crs",
+   "significant_landmark": "Hal Airport",
+   "total_length_m": 1348.3,
+   "job_no": "087-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-87 HAL Airport (Consisting of 2 Works) (Package-19)1) Ramesh Nagara, Vibhuthipura, Annasandra Palya, Vinayaka Nagara, & Surrounding area.2) Nellurpuram, Reddy palya, Jyothinagara, Ambedkar nagara, Jagadhishnagara & Surrounding area",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(19)/104/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-15",
+   "contractor_name": "KARIGOWDAC",
+   "contractor_reg_no": "CBSC1CIVIL170642021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 38.14,
+     "start": [
+      12.962357942992979,
+      77.67625808715822
+     ],
+     "end": [
+      12.962018140960323,
+      77.67620980739594
+     ],
+     "from_landmark": "4th A cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 10,
+     "length_m": 87.27,
+     "start": [
+      12.96175675446573,
+      77.67483651638031
+     ],
+     "end": [
+      12.960993504330725,
+      77.67464876174927
+     ],
+     "from_landmark": "11th cross Hanumanthayya road",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 2,
+     "length_m": 41.58,
+     "start": [
+      12.962427210273479,
+      77.67599388957025
+     ],
+     "end": [
+      12.962054735047674,
+      77.67596036195755
+     ],
+     "from_landmark": "5th cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 42.4,
+     "start": [
+      12.962486022100292,
+      77.67574310302736
+     ],
+     "end": [
+      12.962107012305967,
+      77.6757001876831
+     ],
+     "from_landmark": "2nd cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 76.48,
+     "start": [
+      12.964590169428176,
+      77.67333179712297
+     ],
+     "end": [
+      12.9639027294626,
+      77.6733559370041
+     ],
+     "from_landmark": "3rd cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 44.06,
+     "start": [
+      12.963719760330534,
+      77.67430275678636
+     ],
+     "end": [
+      12.96332768316603,
+      77.67424374818803
+     ],
+     "from_landmark": "7th cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": null,
+     "length_m": 119.15,
+     "start": [
+      12.962739566261247,
+      77.6743644475937
+     ],
+     "end": [
+      12.961714932601142,
+      77.67404258251192
+     ],
+     "from_landmark": "8th cross vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 13,
+     "length_m": 93.26,
+     "start": [
+      12.962612794213046,
+      77.67629697918893
+     ],
+     "end": [
+      12.962510853756328,
+      77.67715126276018
+     ],
+     "from_landmark": "5th main vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 14,
+     "length_m": 76.0,
+     "start": [
+      12.962808833433543,
+      77.67646461725236
+     ],
+     "end": [
+      12.96270558613094,
+      77.67715796828271
+     ],
+     "from_landmark": "4th main vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 15,
+     "length_m": 135.56,
+     "start": [
+      12.962922536113862,
+      77.67718344926836
+     ],
+     "end": [
+      12.96308982271854,
+      77.67594426870347
+     ],
+     "from_landmark": "2nd main vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 16,
+     "length_m": 42.1,
+     "start": [
+      12.962148834104717,
+      77.6737341284752
+     ],
+     "end": [
+      12.96203382414129,
+      77.67410427331926
+     ],
+     "from_landmark": "4th cross Jalamma lane",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 17,
+     "length_m": 131.19,
+     "start": [
+      12.962394537030356,
+      77.67854869365694
+     ],
+     "end": [
+      12.962070418226313,
+      77.6797127723694
+     ],
+     "from_landmark": "1st main Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 19,
+     "length_m": 93.86,
+     "start": [
+      12.96220372520488,
+      77.67993807792665
+     ],
+     "end": [
+      12.96299049631057,
+      77.68025189638139
+     ],
+     "from_landmark": "8th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 20,
+     "length_m": 92.91,
+     "start": [
+      12.96230305192681,
+      77.67967253923418
+     ],
+     "end": [
+      12.96308851579239,
+      77.6799649000168
+     ],
+     "from_landmark": "10th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    },
+    {
+     "n": 22,
+     "length_m": 147.07,
+     "start": [
+      12.964753534159781,
+      77.67938420176507
+     ],
+     "end": [
+      12.963573384928019,
+      77.67877131700517
+     ],
+     "from_landmark": "17th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Manintenance",
+     "other_work": "desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0307",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0307",
+     "series": "S12656"
+    },
+    "section3_street_id": "W0307",
+    "note": ""
+   }
+  }
+ ]
+}

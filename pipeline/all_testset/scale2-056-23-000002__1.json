@@ -1,0 +1,83 @@
+{
+ "file": "056-23-000002__1",
+ "job_from_filename": "056-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0170",
+    "W0129",
+    "W0397",
+    "W0342"
+   ],
+   "street_id": "W0397",
+   "segment_no": "56/S-W0397/S4263",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Plegamma Temple road Maharaja Street",
+   "total_length_m": 71.94,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of Compound wall around Hanuman Park and Improvements of roads and Drains in ward no 56 A Narayanapura",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04/(16)/92/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-17",
+   "dlp_to": "2024-03-17",
+   "contractor_name": "kalluridasaradharamireddyk",
+   "contractor_reg_no": "cbsc1civil175572021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 27.79,
+     "start": [
+      12.99275266373475,
+      77.66909055411817
+     ],
+     "end": [
+      12.992608918967269,
+      77.66920119524003
+     ],
+     "from_landmark": "Plegamma Temple road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 4,
+     "length_m": 44.15,
+     "start": [
+      12.990925792226186,
+      77.67384946346284
+     ],
+     "end": [
+      12.99055466647196,
+      77.67370462417604
+     ],
+     "from_landmark": "Maharaja Street W0342",
+     "to_landmark": "W0346",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": "W0397",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0397",
+     "series": "S4263"
+    },
+    "section3_street_id": "W0397",
+    "note": ""
+   }
+  }
+ ]
+}

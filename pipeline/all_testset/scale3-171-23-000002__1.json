@@ -1,0 +1,141 @@
+{
+ "file": "171-23-000002__1",
+ "job_from_filename": "171-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0174",
+    "W0206",
+    "W0204",
+    "W0210",
+    "W0212",
+    "W0271",
+    "W0269",
+    "W0273",
+    "W0277",
+    "W0218",
+    "W0132",
+    "W0162",
+    "W0170",
+    "W0158",
+    "W0154",
+    "W0229",
+    "W0235",
+    "W0275",
+    "W0233",
+    "W0273",
+    "W0271",
+    "W0239",
+    "W0277",
+    "W0281",
+    "W0227",
+    "W0235",
+    "W0279",
+    "W0255",
+    "W0259",
+    "W0265"
+   ],
+   "street_id": "W0235",
+   "segment_no": "118/S-W0235/S12566",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": "M T B Rd",
+   "significant_landmark": "sudhamnagar ward",
+   "total_length_m": 1382.76,
+   "job_no": "171-23-000002",
+   "work_name": "Annual maintenance and improvements of footpath and drains in Ward No 171",
+   "sanctioned_amount": 300000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CKP/ONLINE/WO/118/22-23",
+   "work_order_date": "2023-03-01",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2024-03-30",
+   "contractor_name": "MSBALAJICONSTRUCTIONPROPSRIANNAVARIPRAKASH",
+   "contractor_reg_no": "CIVIL31713",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 198.4,
+     "start": [
+      12.956615226328125,
+      77.5826033949852
+     ],
+     "end": [
+      12.954840368123365,
+      77.58241698145868
+     ],
+     "from_landmark": "4th Cross Lalbhag Fort Road",
+     "to_landmark": "Lalbhag",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 87.6,
+     "start": [
+      12.956638751609672,
+      77.58263558149339
+     ],
+     "end": [
+      12.956382587313202,
+      77.58340001106264
+     ],
+     "from_landmark": "Lion Eye Hospital road",
+     "to_landmark": "Sudhamana gar",
+     "work_type": "Others",
+     "other_work": "desilting drain"
+    },
+    {
+     "n": 4,
+     "length_m": 371.38,
+     "start": [
+      12.958782156824718,
+      77.58015990257265
+     ],
+     "end": [
+      12.955493851996884,
+      77.57974684238435
+     ],
+     "from_landmark": "MTB Road Kalasipalya",
+     "to_landmark": "Kalasipalya",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 725.38,
+     "start": [
+      12.956233593672629,
+      77.5775393843651
+     ],
+     "end": [
+      12.954580281064716,
+      77.58390996605158
+     ],
+     "from_landmark": "Lalbagh Fort Road",
+     "to_landmark": "Lalbagh Fort Road",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0235",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0235",
+     "series": "S12566"
+    },
+    "section3_street_id": "W0235",
+    "note": ""
+   }
+  }
+ ]
+}

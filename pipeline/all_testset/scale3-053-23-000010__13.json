@@ -1,0 +1,108 @@
+{
+ "file": "053-23-000010__13",
+ "job_from_filename": "053-23-000010__13",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0127",
+    "W0123",
+    "W0120",
+    "W0128",
+    "W0099",
+    "W0109",
+    "W0107",
+    "W0101",
+    "W0097",
+    "W0169",
+    "W0165",
+    "W0198",
+    "W0196"
+   ],
+   "street_id": "W0169",
+   "segment_no": "43/S-W0169/S12351",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Nandini Layout and Surroundings",
+   "total_length_m": 294.93,
+   "job_no": "053-23-000010",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER DEVELOPMENT WORKS IN MAHALAKSHMI LAYOUT CONSTITUENCY BBMP BANGALORE",
+   "sanctioned_amount": 225000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-09-20",
+   "dlp_to": "2026-09-20",
+   "contractor_name": "ESHWARARAJU",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 89.35,
+     "start": [
+      13.015962530396338,
+      77.53739275506221
+     ],
+     "end": [
+      13.015988696226339,
+      77.53793589856666
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 54.56,
+     "start": [
+      13.01634933051339,
+      77.53656327341648
+     ],
+     "end": [
+      13.016575010354115,
+      77.53612238841134
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 151.02,
+     "start": [
+      13.013885954498159,
+      77.53638490885469
+     ],
+     "end": [
+      13.012531857682573,
+      77.53649219646051
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0169",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0169",
+     "series": "S12351"
+    },
+    "section3_street_id": "W0169",
+    "note": ""
+   }
+  }
+ ]
+}

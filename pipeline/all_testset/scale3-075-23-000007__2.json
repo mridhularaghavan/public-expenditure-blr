@@ -1,0 +1,219 @@
+{
+ "file": "075-23-000007__2",
+ "job_from_filename": "075-23-000007__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0073",
+    "W0087",
+    "W0091",
+    "W0083",
+    "W0077",
+    "W0068",
+    "W0073",
+    "W0087",
+    "W0091",
+    "W0083",
+    "W0077",
+    "W0068",
+    "W0087",
+    "W0091",
+    "W0062",
+    "W0087",
+    "W0091",
+    "W0062",
+    "W0061",
+    "W0057",
+    "W0062",
+    "W0057",
+    "W0077",
+    "W0072",
+    "W0083",
+    "W0072",
+    "W0087",
+    "W0072"
+   ],
+   "street_id": "W0068",
+   "segment_no": "31/S-W0068/S5424",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Kushalnagar",
+   "total_length_m": 593.88,
+   "job_no": "075-23-000007",
+   "work_name": "Improvements To Roads And Drains In Kushal Nagar Cross Road And Surrounding Area In Ward No 75 Kushalnagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000132/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2023-03-23",
+   "contractor_name": "Ms Niharika Enterprises Prop Anthony Raj R",
+   "contractor_reg_no": "11469",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 135.33,
+     "start": [
+      13.019672608263722,
+      77.61886308591356
+     ],
+     "end": [
+      13.019913830632404,
+      77.61763874661044
+     ],
+     "from_landmark": "Nagwara Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 140.45,
+     "start": [
+      13.019633970802618,
+      77.61885772071076
+     ],
+     "end": [
+      13.019880414550546,
+      77.61758616760663
+     ],
+     "from_landmark": "Nagwara Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 84.99,
+     "start": [
+      13.019105031302463,
+      77.61874236147716
+     ],
+     "end": [
+      13.019338944552702,
+      77.617995525264
+     ],
+     "from_landmark": "Nagwara Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 63.49,
+     "start": [
+      13.01930343987572,
+      77.6179847948584
+     ],
+     "end": [
+      13.019132182011536,
+      77.61854384897366
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Nagwara Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 75.7,
+     "start": [
+      13.020351601338549,
+      77.6166671610612
+     ],
+     "end": [
+      13.0196853685401,
+      77.61652337373664
+     ],
+     "from_landmark": "AMC Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 37.91,
+     "start": [
+      13.020347424360828,
+      77.61660921698143
+     ],
+     "end": [
+      13.020011175452332,
+      77.61655127285671
+     ],
+     "from_landmark": "AMC Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 16.63,
+     "start": [
+      13.020680224489029,
+      77.61800438593824
+     ],
+     "end": [
+      13.02053298531113,
+      77.61797755992423
+     ],
+     "from_landmark": "1st Main Kushalnagar",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 18.72,
+     "start": [
+      13.020660383741141,
+      77.61820182533357
+     ],
+     "end": [
+      13.020495392257875,
+      77.61816748807055
+     ],
+     "from_landmark": "1st Main Kushalnagar",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 20.66,
+     "start": [
+      13.020636366018818,
+      77.61842394478066
+     ],
+     "end": [
+      13.020453622262828,
+      77.61838960743366
+     ],
+     "from_landmark": "1st Main Kushalnagar",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0068",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0068",
+     "series": "S5424"
+    },
+    "section3_street_id": "W0068",
+    "note": ""
+   }
+  }
+ ]
+}

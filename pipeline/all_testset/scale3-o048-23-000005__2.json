@@ -1,0 +1,131 @@
+{
+ "file": "o048-23-000005__2",
+ "job_from_filename": "o048-23-000005__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0122",
+    "W0175",
+    "W0143",
+    "W0173",
+    "W0187",
+    "W0159",
+    "W0149",
+    "W0165",
+    "W0193",
+    "W0191",
+    "W0155",
+    "W0145",
+    "W0179",
+    "W0189",
+    "W0143",
+    "W0132",
+    "W0122",
+    "W0130",
+    "W0145",
+    "W0149"
+   ],
+   "street_id": "W0149",
+   "segment_no": "48/S-W0149/S12097",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "Shivraj D Crs",
+   "significant_landmark": "Shivraj Road",
+   "total_length_m": 499.75,
+   "job_no": null,
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at D.J. Halli, S.R Block Slum, Vishweshwaraiah Layout & Muneshwara Temple Back side, SR Block Amudha Gully Slum, Velangana Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams town, Srinivasnagar Slum, Thippu Mohalla Zanda Galli & surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 05, (Govt SI No: 25,26,20,57,43,44,58,61,40,45)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000073 /2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": null,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 271.05,
+     "start": [
+      13.0108424706079,
+      77.61342564020167
+     ],
+     "end": [
+      13.011591604255937,
+      77.61112541444977
+     ],
+     "from_landmark": "Shampura Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 56.38,
+     "start": [
+      13.01171630725547,
+      77.61136760092681
+     ],
+     "end": [
+      13.012219970447207,
+      77.6114273267711
+     ],
+     "from_landmark": "Shivaraj Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 104.6,
+     "start": [
+      13.011659373650902,
+      77.61150735274039
+     ],
+     "end": [
+      13.012571918626573,
+      77.61174181180736
+     ],
+     "from_landmark": "Shivaraj Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 67.72,
+     "start": [
+      13.01158810427381,
+      77.61170629902723
+     ],
+     "end": [
+      13.01217605047559,
+      77.61186922219868
+     ],
+     "from_landmark": "Shivaraj Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0149",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0149",
+     "series": "S12097"
+    },
+    "section3_street_id": "W0149",
+    "note": ""
+   }
+  }
+ ]
+}

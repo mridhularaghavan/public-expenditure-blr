@@ -1,0 +1,172 @@
+{
+ "file": "S012",
+ "job_from_filename": "150-21-000021",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1797",
+    "W1180",
+    "W1797",
+    "W1807",
+    "W1811",
+    "W1807",
+    "W1795",
+    "W1797",
+    "W1807",
+    "W1801",
+    "W1178",
+    "W1795",
+    "W1795"
+   ],
+   "street_id": "W1178",
+   "segment_no": "150/S-W1178/S12055",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "W1797,W1180,W1797,W1807,W1811,W1807,W1795,W1797,W1807,W1801,W1178,W1795,W1795",
+   "significant_landmark": "Owners Court",
+   "total_length_m": 915.49,
+   "job_no": "150-21-000021",
+   "work_name": "Improvements to Roads and Drains at East Gate of Kasavanahally Owners Court in Bellandur Ward No:150",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2021",
+   "work_order_no": "EE/MD/E-PMT/21-01/WO/124/ 2021-22",
+   "work_order_date": "2021-11-24",
+   "extension_days": 0,
+   "dlp_from": "2022-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "AjayRADRconstructionContractor",
+   "contractor_reg_no": "Cbsc1civil113032018",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 85.41,
+     "start": [
+      12.898810172679973,
+      77.6759136008506
+     ],
+     "end": [
+      12.898042294957012,
+      77.67593347311785
+     ],
+     "from_landmark": "Owners Court 2nd cross RHS",
+     "to_landmark": "CH 00 to CH 85",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 58.56,
+     "start": [
+      12.898884753045442,
+      77.6759246880873
+     ],
+     "end": [
+      12.899411017102617,
+      77.67594536245612
+     ],
+     "from_landmark": "Owners Court 2nd cross LHS",
+     "to_landmark": "CH 00 to CH 57",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road and culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 151.36,
+     "start": [
+      12.898903450279027,
+      77.67708464470103
+     ],
+     "end": [
+      12.890007077447287,
+      77.67736683079767
+     ],
+     "from_landmark": "Owners Court 4th cross Indian bridge construction building",
+     "to_landmark": "CH 00 to CH 150",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 4,
+     "length_m": 177.75,
+     "start": [
+      12.898827353905972,
+      77.67706508105455
+     ],
+     "end": [
+      12.89757484711191,
+      77.67661575838113
+     ],
+     "from_landmark": "Owners Court 4th cross friends paradise road",
+     "to_landmark": "Ch 00 to CH 175",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 5,
+     "length_m": 179.74,
+     "start": [
+      12.898841643158736,
+      77.67544454713207
+     ],
+     "end": [
+      12.89886924758811,
+      77.6771025605589
+     ],
+     "from_landmark": "Main road from hosa road to dead end",
+     "to_landmark": "CH 00 to CH 180",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road and Desilting of Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 90.99,
+     "start": [
+      12.898812478354568,
+      77.67564731250229
+     ],
+     "end": [
+      12.897994184444647,
+      77.67563936362812
+     ],
+     "from_landmark": "Owners Court 1st cross RHS",
+     "to_landmark": "CH 00 to CH 90",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 7,
+     "length_m": 86.27,
+     "start": [
+      12.898882217743248,
+      77.67563969241542
+     ],
+     "end": [
+      12.899657848960135,
+      77.67565956484638
+     ],
+     "from_landmark": "Owners Court 2nd cross RHS",
+     "to_landmark": "CH 00 to CH 86",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W1178",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W1178",
+     "series": "S12055"
+    },
+    "section3_street_id": "W1178",
+    "note": ""
+   }
+  }
+ ]
+}

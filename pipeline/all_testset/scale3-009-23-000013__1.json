@@ -1,0 +1,216 @@
+{
+ "file": "009-23-000013__1",
+ "job_from_filename": "009-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0318",
+    "W0322",
+    "W0310",
+    "W0312",
+    "W0292",
+    "W0330",
+    "W0326",
+    "W0322",
+    "W0318",
+    "W0361",
+    "W0326",
+    "W0330",
+    "W0290",
+    "W0292",
+    "W0361",
+    "W0359",
+    "W0264",
+    "W0303",
+    "W0323",
+    "W0315",
+    "W0311",
+    "W0301",
+    "W0264",
+    "W0335",
+    "W0323"
+   ],
+   "street_id": "W0264",
+   "segment_no": "7/S-W0264/S5419",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Hoodi Layout, TalaKaveri Layout",
+   "total_length_m": 1109.81,
+   "job_no": "009-23-000013",
+   "work_name": "Improvements to Roads, Drains and Construction of Culverts at Amruthahalli and Surrounding in ward no. 09",
+   "sanctioned_amount": 7500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/178/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-28",
+   "dlp_to": "2026-06-27",
+   "contractor_name": "MPrakash",
+   "contractor_reg_no": "CBSC1CIVIL141152020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 70.31,
+     "start": [
+      13.067099350849182,
+      77.59998679161073
+     ],
+     "end": [
+      13.06697132578299,
+      77.60062247514726
+     ],
+     "from_landmark": "Hoodi Layout 1st Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 71.11,
+     "start": [
+      13.066819785822933,
+      77.59992510080339
+     ],
+     "end": [
+      13.066694373371835,
+      77.60056883096695
+     ],
+     "from_landmark": "Hoodi Layout 2nd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 1,
+     "length_m": 357.7,
+     "start": [
+      13.066028118657101,
+      77.59974539279939
+     ],
+     "end": [
+      13.069179095684888,
+      77.60041058063509
+     ],
+     "from_landmark": "Hoodi Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 69.78,
+     "start": [
+      13.066506254575733,
+      77.59986877441408
+     ],
+     "end": [
+      13.066404356834655,
+      77.6005044579506
+     ],
+     "from_landmark": "Hoodi Layout 3rd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 69.64,
+     "start": [
+      13.066242365467387,
+      77.59982049465181
+     ],
+     "end": [
+      13.066132629319497,
+      77.60045349597932
+     ],
+     "from_landmark": "Hoodi Layout 4th Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 116.13,
+     "start": [
+      13.069846648258101,
+      77.59879052639009
+     ],
+     "end": [
+      13.069606277285155,
+      77.59983390569688
+     ],
+     "from_landmark": "Talakaveri Layout Cross Road",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 10,
+     "length_m": 191.22,
+     "start": [
+      13.06954357177544,
+      77.59868592023851
+     ],
+     "end": [
+      13.069188240252876,
+      77.60041326284409
+     ],
+     "from_landmark": "Talakaveri Layout Cross Road",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 13,
+     "length_m": 130.93,
+     "start": [
+      13.065513402999313,
+      77.59549409151079
+     ],
+     "end": [
+      13.065215546747794,
+      77.59666353464128
+     ],
+     "from_landmark": "Sneha Nagara Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 14,
+     "length_m": 32.99,
+     "start": [
+      13.065220772299165,
+      77.59667962789537
+     ],
+     "end": [
+      13.065158065675442,
+      77.59697735309601
+     ],
+     "from_landmark": "Sneha nagara Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0264",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0264",
+     "series": "S5419"
+    },
+    "section3_street_id": "W0264",
+    "note": ""
+   }
+  }
+ ]
+}

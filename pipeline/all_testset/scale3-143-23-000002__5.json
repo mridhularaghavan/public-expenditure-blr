@@ -1,0 +1,711 @@
+{
+ "file": "143-23-000002__5",
+ "job_from_filename": "143-23-000002__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0025",
+    "W0027",
+    "W0023",
+    "W0024",
+    "W0028",
+    "W0031",
+    "W0038",
+    "W"
+   ],
+   "street_id": "W0025",
+   "segment_no": "143/S-W0025/S055301",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "SOUTH",
+   "street_name": "NA, Om Shakthi Lyt, 9th Crs, 13th Crs, Kaveri Nagar Near Society Mahadevputra Post Whitefield Rd, Om",
+   "significant_landmark": "V V Puram Surrounding",
+   "total_length_m": 4240.01,
+   "job_no": "143-23-000002",
+   "work_name": "Comprehensive development and improvements to roads, drains, footpaths, parks in Parvathipura, VV Puram Mavalli and surrounding area in chickpete Asse",
+   "sanctioned_amount": 240000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CKP/Online WO/000075/22-23",
+   "work_order_date": "2022-10-31",
+   "extension_days": null,
+   "dlp_from": "2023-02-01",
+   "dlp_to": "2026-02-01",
+   "contractor_name": "B B Umesha",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 266.09,
+     "start": [
+      12.946088,
+      77.579243
+     ],
+     "end": [
+      12.943683,
+      77.579247
+     ],
+     "from_landmark": "Techer Colony Main Road",
+     "to_landmark": "Srirama Mandir Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 108.67,
+     "start": [
+      12.950549,
+      77.576907
+     ],
+     "end": [
+      12.95054,
+      77.577908
+     ],
+     "from_landmark": "Vasavi Temple Road",
+     "to_landmark": "Shraddananda Bavan Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 204.87,
+     "start": [
+      12.94905,
+      77.575539
+     ],
+     "end": [
+      12.950523,
+      77.576683
+     ],
+     "from_landmark": "NHSR",
+     "to_landmark": "Vasavi Temple Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 264.2,
+     "start": [
+      12.953311,
+      77.577935
+     ],
+     "end": [
+      12.950924,
+      77.57798
+     ],
+     "from_landmark": "NMH Road",
+     "to_landmark": "NHSR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 172.58,
+     "start": [
+      12.950688,
+      77.57798
+     ],
+     "end": [
+      12.949128,
+      77.577989
+     ],
+     "from_landmark": "KRS Road",
+     "to_landmark": "Shraddananda Bavan Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 312.45,
+     "start": [
+      12.949015,
+      77.576925
+     ],
+     "end": [
+      12.94905,
+      77.579804
+     ],
+     "from_landmark": "R V Road",
+     "to_landmark": "Vasavi Temple Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 227.04,
+     "start": [
+      12.949006,
+      77.574573
+     ],
+     "end": [
+      12.949006,
+      77.576665
+     ],
+     "from_landmark": "Vasavi Temple Road",
+     "to_landmark": "KR Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 146.54,
+     "start": [
+      12.950488,
+      77.579348
+     ],
+     "end": [
+      12.949163,
+      77.579357
+     ],
+     "from_landmark": "Middle School Cross Road",
+     "to_landmark": "Shraddananda Bavan Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 102.85,
+     "start": [
+      12.954279,
+      77.578928
+     ],
+     "end": [
+      12.954287,
+      77.579875
+     ],
+     "from_landmark": "NMH",
+     "to_landmark": "RV Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 14.1,
+     "start": [
+      12.956158,
+      77.576148
+     ],
+     "end": [
+      12.956167,
+      77.576018
+     ],
+     "from_landmark": "Parvathi Pura",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 26.86,
+     "start": [
+      12.956359,
+      77.576291
+     ],
+     "end": [
+      12.956156,
+      77.576154
+     ],
+     "from_landmark": "Parvathi Pura",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 16.52,
+     "start": [
+      12.95413,
+      77.577318
+     ],
+     "end": [
+      12.954073,
+      77.577459
+     ],
+     "from_landmark": "Roshan Bagh Road",
+     "to_landmark": "B M Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 74.93,
+     "start": [
+      12.955604,
+      77.577587
+     ],
+     "end": [
+      12.954955,
+      77.57739
+     ],
+     "from_landmark": "Lalbagh Fort Road",
+     "to_landmark": "B M Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 46.06,
+     "start": [
+      12.956014,
+      77.577663
+     ],
+     "end": [
+      12.955604,
+      77.577587
+     ],
+     "from_landmark": "Lalbagh Fort Road",
+     "to_landmark": "B M Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 79.31,
+     "start": [
+      12.954511,
+      77.577323
+     ],
+     "end": [
+      12.953796,
+      77.577265
+     ],
+     "from_landmark": "Roshan Bagh Road",
+     "to_landmark": "B M Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 56.52,
+     "start": [
+      12.954604,
+      77.577194
+     ],
+     "end": [
+      12.954371,
+      77.577658
+     ],
+     "from_landmark": "Roshan Bagh Road",
+     "to_landmark": "B M Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 13.75,
+     "start": [
+      12.95471,
+      77.577129
+     ],
+     "end": [
+      12.954604,
+      77.577194
+     ],
+     "from_landmark": "B M Road",
+     "to_landmark": "Parvathipura Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 28.21,
+     "start": [
+      12.954891,
+      77.576946
+     ],
+     "end": [
+      12.95471,
+      77.577129
+     ],
+     "from_landmark": "Parvathipura Main Road",
+     "to_landmark": "B M Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 55.73,
+     "start": [
+      12.954876,
+      77.577409
+     ],
+     "end": [
+      12.954632,
+      77.577858
+     ],
+     "from_landmark": "BM Road",
+     "to_landmark": "Lalbagh Fort Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 46.47,
+     "start": [
+      12.95502,
+      77.577007
+     ],
+     "end": [
+      12.954876,
+      77.577409
+     ],
+     "from_landmark": "BM Road",
+     "to_landmark": "Lalbagh Fort Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 55.09,
+     "start": [
+      12.953856,
+      77.57743
+     ],
+     "end": [
+      12.953612,
+      77.577872
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 22,
+     "length_m": 67.21,
+     "start": [
+      12.954331,
+      77.577758
+     ],
+     "end": [
+      12.953989,
+      77.578268
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 23,
+     "length_m": 80.84,
+     "start": [
+      12.954767,
+      77.57804
+     ],
+     "end": [
+      12.954357,
+      77.578657
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 24,
+     "length_m": 60.51,
+     "start": [
+      12.954996,
+      77.578699
+     ],
+     "end": [
+      12.954752,
+      77.579093
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 25,
+     "length_m": 46.06,
+     "start": [
+      12.955194,
+      77.578326
+     ],
+     "end": [
+      12.954996,
+      77.578699
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 26,
+     "length_m": 81.83,
+     "start": [
+      12.955582,
+      77.57762
+     ],
+     "end": [
+      12.955218,
+      77.578275
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 27,
+     "length_m": 47.54,
+     "start": [
+      12.953462,
+      77.577081
+     ],
+     "end": [
+      12.953196,
+      77.577425
+     ],
+     "from_landmark": "Roshn Bagh Road",
+     "to_landmark": "BM Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 28,
+     "length_m": 276.48,
+     "start": [
+      12.95554,
+      77.578498
+     ],
+     "end": [
+      12.953458,
+      77.57709
+     ],
+     "from_landmark": "Maternity Hospital",
+     "to_landmark": "Lalbagh Fort Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 29,
+     "length_m": 45.39,
+     "start": [
+      12.953005,
+      77.576087
+     ],
+     "end": [
+      12.952865,
+      77.576481
+     ],
+     "from_landmark": "RV Road",
+     "to_landmark": "NMH Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 30,
+     "length_m": 247.64,
+     "start": [
+      12.95317,
+      77.573811
+     ],
+     "end": [
+      12.953,
+      77.576087
+     ],
+     "from_landmark": "National High School Road",
+     "to_landmark": "Shraddananda Bavana Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 31,
+     "length_m": 57.85,
+     "start": [
+      12.956465,
+      77.571678
+     ],
+     "end": [
+      12.955943,
+      77.571669
+     ],
+     "from_landmark": "Parvathipura 1st Main",
+     "to_landmark": "Dead End Gangamma Gudi",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 32,
+     "length_m": 78.61,
+     "start": [
+      12.957176,
+      77.571655
+     ],
+     "end": [
+      12.956465,
+      77.571678
+     ],
+     "from_landmark": "Lalbagh Fort Road",
+     "to_landmark": "Parvathipura 1st Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 33,
+     "length_m": 40.63,
+     "start": [
+      12.956391,
+      77.570752
+     ],
+     "end": [
+      12.956465,
+      77.570779
+     ],
+     "from_landmark": "Roshan Bagh Road",
+     "to_landmark": "Burugal Mutt",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 34,
+     "length_m": 126.55,
+     "start": [
+      12.956008,
+      77.571003
+     ],
+     "end": [
+      12.955812,
+      77.572152
+     ],
+     "from_landmark": "Roshan Bagh Road",
+     "to_landmark": "Parvathipura Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 35,
+     "length_m": 136.39,
+     "start": [
+      12.95596,
+      77.569746
+     ],
+     "end": [
+      12.956,
+      77.571003
+     ],
+     "from_landmark": "Roshan Bagh Road",
+     "to_landmark": "Lalbagh Fort Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 36,
+     "length_m": 116.25,
+     "start": [
+      12.955141,
+      77.569199
+     ],
+     "end": [
+      12.95409,
+      77.569239
+     ],
+     "from_landmark": "NMH Hotel Road",
+     "to_landmark": "NMH Hotel Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 37,
+     "length_m": 114.47,
+     "start": [
+      12.956278,
+      77.569132
+     ],
+     "end": [
+      12.955245,
+      77.569199
+     ],
+     "from_landmark": "NMH Hotel Road",
+     "to_landmark": "Roshn Bag Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 38,
+     "length_m": 78.53,
+     "start": [
+      12.957084,
+      77.568555
+     ],
+     "end": [
+      12.956568,
+      77.568568
+     ],
+     "from_landmark": "Abhinava Vidya Theertha Road",
+     "to_landmark": "1st Cross Chikkanna Garden",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 39,
+     "length_m": 114.06,
+     "start": [
+      12.95626,
+      77.568576
+     ],
+     "end": [
+      12.955231,
+      77.568652
+     ],
+     "from_landmark": "Pampa Maha Kavi Road",
+     "to_landmark": "Abhinava Vidya Theertha Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 40,
+     "length_m": 41.26,
+     "start": [
+      12.955885,
+      77.568182
+     ],
+     "end": [
+      12.955898,
+      77.568562
+     ],
+     "from_landmark": "Chikkanna Garden",
+     "to_landmark": "Ranga Rao Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 41,
+     "length_m": 73.2,
+     "start": [
+      12.955881,
+      77.568173
+     ],
+     "end": [
+      12.955223,
+      77.568245
+     ],
+     "from_landmark": "Chikkanna Garden",
+     "to_landmark": "Shankara Park Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0025",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0025",
+     "series": "S055301"
+    },
+    "section3_street_id": "W0025",
+    "note": ""
+   }
+  }
+ ]
+}

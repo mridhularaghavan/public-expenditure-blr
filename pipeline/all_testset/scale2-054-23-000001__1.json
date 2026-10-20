@@ -1,0 +1,167 @@
+{
+ "file": "054-23-000001__1",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0193",
+    "W0198",
+    "W0167",
+    "W0172",
+    "W0165",
+    "W0182",
+    "W0183",
+    "W"
+   ],
+   "street_id": "W0193",
+   "segment_no": "54/S-W0193/S055446",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "Vinayaka Lyt 2nd Crs, NA",
+   "significant_landmark": "SLV Bakery sweets, shanthi nilaya, S J mdedical, B",
+   "total_length_m": 823.95,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Hoodi Ward no.54 Doddanekun",
+   "sanctioned_amount": 106700000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/103/2022-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": null,
+   "dlp_from": "2022-08-02",
+   "dlp_to": "2023-08-01",
+   "contractor_name": "Ranganth",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 41.84,
+     "start": [
+      13.054853,
+      77.650847
+     ],
+     "end": [
+      13.055219,
+      77.650917
+     ],
+     "from_landmark": "W0172",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 109.63,
+     "start": [
+      13.055018,
+      77.650402
+     ],
+     "end": [
+      13.054657,
+      77.651344
+     ],
+     "from_landmark": "M0195",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 158.29,
+     "start": [
+      13.05363,
+      77.65067
+     ],
+     "end": [
+      13.054129,
+      77.649321
+     ],
+     "from_landmark": "M0195",
+     "to_landmark": "W0165",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 116.44,
+     "start": [
+      13.05306,
+      77.650385
+     ],
+     "end": [
+      13.052605,
+      77.651354
+     ],
+     "from_landmark": "M0195",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 137.45,
+     "start": [
+      13.055817,
+      77.654016
+     ],
+     "end": [
+      13.054582,
+      77.653878
+     ],
+     "from_landmark": "M0018",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 112.32,
+     "start": [
+      13.055988,
+      77.654575
+     ],
+     "end": [
+      13.056993,
+      77.654717
+     ],
+     "from_landmark": "M0018",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 147.98,
+     "start": [
+      13.055857,
+      77.654571
+     ],
+     "end": [
+      13.054524,
+      77.654463
+     ],
+     "from_landmark": "M0018",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0193",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0193",
+     "series": "S055446"
+    },
+    "section3_street_id": "W0193",
+    "note": ""
+   }
+  }
+ ]
+}

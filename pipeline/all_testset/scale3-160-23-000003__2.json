@@ -1,0 +1,103 @@
+{
+ "file": "160-23-000003__2",
+ "job_from_filename": "160-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0005",
+    "W0009",
+    "W0011",
+    "W0001",
+    "W0003",
+    "W0013",
+    "W0006",
+    "W"
+   ],
+   "street_id": "W0005",
+   "segment_no": "134/C-W0005/S113608",
+   "ward_no": 134,
+   "ward_name": "Bapuji Nagara",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "7th Main Road Shamanna Garden",
+   "total_length_m": 205.97,
+   "job_no": "160-23-000003",
+   "work_name": "Construction of CC Roads in 7th main road Shamanna Garden in Ward No 160 Bapujinagara.",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/95/22-23",
+   "work_order_date": "2023-02-24",
+   "extension_days": null,
+   "dlp_from": "2023-02-24",
+   "dlp_to": "2025-02-25",
+   "contractor_name": "Pradeep Biradar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 26.56,
+     "start": [
+      12.961454,
+      77.54336
+     ],
+     "end": [
+      12.961637,
+      77.543518
+     ],
+     "from_landmark": "W0004",
+     "to_landmark": "W0006",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 89.25,
+     "start": [
+      12.962209,
+      77.542874
+     ],
+     "end": [
+      12.961687,
+      77.543499
+     ],
+     "from_landmark": "W0001",
+     "to_landmark": "W0017",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 90.16,
+     "start": [
+      12.961815,
+      77.542587
+     ],
+     "end": [
+      12.961442,
+      77.543325
+     ],
+     "from_landmark": "Service road",
+     "to_landmark": "W0017",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0005",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "134",
+     "kind": "C",
+     "street_id": "W0005",
+     "series": "S113608"
+    },
+    "section3_street_id": "W0005",
+    "note": ""
+   }
+  }
+ ]
+}

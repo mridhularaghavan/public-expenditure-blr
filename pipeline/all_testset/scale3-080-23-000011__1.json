@@ -1,0 +1,115 @@
+{
+ "file": "080-23-000011__1",
+ "job_from_filename": "080-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0036",
+    "W0036",
+    "W0036",
+    "W0036"
+   ],
+   "street_id": "W0036",
+   "segment_no": "78/S-W0036/S8659",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": "Maigowda Deva Mudaliyar Rd",
+   "significant_landmark": "MDM Road",
+   "total_length_m": 430.1,
+   "job_no": "080",
+   "work_name": "Improvements To Footpath At Kenchappa Road In Ward No 80 Pulikeshinagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000163/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": null,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "SriGKMaruthiKumar",
+   "contractor_reg_no": "11520",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 109.25,
+     "start": [
+      12.999880932400535,
+      77.61720849739233
+     ],
+     "end": [
+      12.999766055347742,
+      77.61820857124303
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 95.31,
+     "start": [
+      12.999821346463124,
+      77.61720098131649
+     ],
+     "end": [
+      12.999727356128611,
+      77.61807443630751
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 112.38,
+     "start": [
+      12.99994912640562,
+      77.61606344609888
+     ],
+     "end": [
+      12.999844498571996,
+      77.61709508554215
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Stephens Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 113.16,
+     "start": [
+      13.000000020346675,
+      77.61606052558892
+     ],
+     "end": [
+      12.999893498033595,
+      77.61709922884249
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Stephens Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0036",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0036",
+     "series": "S8659"
+    },
+    "section3_street_id": "W0036",
+    "note": ""
+   }
+  }
+ ]
+}

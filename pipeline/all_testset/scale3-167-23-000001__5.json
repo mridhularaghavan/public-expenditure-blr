@@ -1,0 +1,147 @@
+{
+ "file": "167-23-000001__5",
+ "job_from_filename": "167-23-000001__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0236",
+    "W0236",
+    "W0188",
+    "W0190",
+    "W0285",
+    "W0325",
+    "W0293",
+    "W0186",
+    "W0285",
+    "W0293",
+    "W0184",
+    "W0214",
+    "W0208",
+    "W0202",
+    "W0212",
+    "W0222",
+    "W0218",
+    "W0297",
+    "W0325",
+    "W0295",
+    "W0329"
+   ],
+   "street_id": "W0186",
+   "segment_no": "180/S-W0186/S12933",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Pragathipura",
+   "total_length_m": 703.81,
+   "job_no": "167-23-000001",
+   "work_name": "Comprehensive development of roads, drains and improvemental works to hospital in Ward No. 167 and 180 under Chief Minister Amrutha Nagarothana Yojane. (Comprising of 8 Works in G.O. Sl. No. 83, 84, 85, 87, 88, 89 and 90) PACKAGE No. CMANY-PN-04.",
+   "sanctioned_amount": 115000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/49/2022-23",
+   "work_order_date": "2022-11-25",
+   "extension_days": 0,
+   "dlp_from": "2024-02-15",
+   "dlp_to": "2027-02-14",
+   "contractor_name": "SATISHS",
+   "contractor_reg_no": "BBMPC1CIVIL2562021",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 25.34,
+     "start": [
+      12.908575239209085,
+      77.57043085992338
+     ],
+     "end": [
+      12.908530794003722,
+      77.57066018879415
+     ],
+     "from_landmark": "Outer Ring Road",
+     "to_landmark": "Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 31.8,
+     "start": [
+      12.908514453852698,
+      77.57074333727361
+     ],
+     "end": [
+      12.908461511756064,
+      77.5710316747427
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Jamia Masjid Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 147.11,
+     "start": [
+      12.912616451840945,
+      77.571217417717
+     ],
+     "end": [
+      12.912820373502527,
+      77.56991654634477
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "Deadend",
+     "work_type": "Routine Maintenance",
+     "other_work": "CC Road and Drain Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 164.19,
+     "start": [
+      12.912817759123309,
+      77.571217417717
+     ],
+     "end": [
+      12.913063510650787,
+      77.5697287917373
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "CC Road and Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 335.37,
+     "start": [
+      12.913005994357494,
+      77.57149368524553
+     ],
+     "end": [
+      12.910158921295944,
+      77.57167339324951
+     ],
+     "from_landmark": "5th cross road",
+     "to_landmark": "Pipeline road",
+     "work_type": "Others",
+     "other_work": "CC Road and Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0186",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0186",
+     "series": "S12933"
+    },
+    "section3_street_id": "W0186",
+    "note": ""
+   }
+  }
+ ]
+}

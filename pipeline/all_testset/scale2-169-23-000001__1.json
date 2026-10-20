@@ -1,0 +1,68 @@
+{
+ "file": "169-23-000001__1",
+ "job_from_filename": "169-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0018",
+    "W0012",
+    "W0015",
+    "W0014",
+    "W0016"
+   ],
+   "street_id": "W0018",
+   "segment_no": "169/C-W0018/S063322",
+   "ward_no": 169,
+   "ward_name": "Byrasandra",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "Vasavi temple road",
+   "total_length_m": 133.7,
+   "job_no": "169-23-000001",
+   "work_name": "Improvements to drains and culverts at Vasavi temple road and surrounding area in ward No.169",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/WO/PR/47/2022-23",
+   "work_order_date": "2022-10-13",
+   "extension_days": null,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2023-12-29",
+   "contractor_name": "M Jayanth",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 133.7,
+     "start": [
+      77.588665,
+      12.932709
+     ],
+     "end": [
+      77.588914,
+      12.933892
+     ],
+     "from_landmark": "22nd cross",
+     "to_landmark": "18th cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0018",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "169",
+     "kind": "C",
+     "street_id": "W0018",
+     "series": "S063322"
+    },
+    "section3_street_id": "W0018",
+    "note": ""
+   }
+  }
+ ]
+}

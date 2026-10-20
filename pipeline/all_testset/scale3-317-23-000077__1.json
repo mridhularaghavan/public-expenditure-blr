@@ -1,0 +1,179 @@
+{
+ "file": "317-23-000077__1",
+ "job_from_filename": "317-23-000077__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0052",
+    "W0038",
+    "W0129",
+    "W0135",
+    "W0092",
+    "W0076",
+    "W0097",
+    "W0096",
+    "W0098",
+    "W0080",
+    "W0084",
+    "W0038",
+    "W0021",
+    "W0026",
+    "W0008",
+    "W0016",
+    "W0014",
+    "W0004",
+    "W0094",
+    "W0206",
+    "W0303",
+    "W0160",
+    "W0159",
+    "W0108",
+    "W0232",
+    "W0230",
+    "W0226",
+    "I0164",
+    "W0134",
+    "W0102",
+    "I0010",
+    "W0122",
+    "W0130",
+    "W0228",
+    "W0088",
+    "W0162",
+    "W0106",
+    "W0090",
+    "W0082",
+    "W0078",
+    "W0362",
+    "W0200",
+    "W0182",
+    "W0188"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-3/13663",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "TK Thimmarayan gowd Shanimatha Tempel, Fith th Main road Chamrajpet",
+   "total_length_m": 1444.31,
+   "job_no": "317-23-000077",
+   "work_name": "Improvements and Asphalting to Arterial and Sub-arterial and other connecting road in Chickpete Assembly Constituency vide the G.O. SI. No. 96, 98 & 99 (Package No. 2022-23-S7)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/RI/SOUTH/W.O/17/2022-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2024-07-10",
+   "dlp_to": "2027-07-09",
+   "contractor_name": "NANDICONSTRUCTION",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 341.86,
+     "start": [
+      12.954903541193216,
+      77.56561062482075
+     ],
+     "end": [
+      12.952084965576127,
+      77.5643589584102
+     ],
+     "from_landmark": "TK Thimmarayan gowd Shanimatha Tempel",
+     "to_landmark": "Ch 342 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 2,
+     "length_m": 1102.45,
+     "start": [
+      12.956999864791367,
+      77.56740246083315
+     ],
+     "end": [
+      12.94709132156322,
+      77.56774024182965
+     ],
+     "from_landmark": "5th Main road Chamrajpet",
+     "to_landmark": "Ch1110 Ramakrishna Mata circle",
+     "work_type": "Asphalting",
+     "other_work": "other civil works"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0031",
+    "W0027",
+    "W0053",
+    "W0051",
+    "W0047",
+    "W0045",
+    "W0043",
+    "W0039",
+    "W0271",
+    "W0269"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-3/13662",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Makkala Koota",
+   "total_length_m": 498.98,
+   "job_no": "317-23-000077",
+   "work_name": "Improvements and Asphalting to Arterial and Sub-arterial and other connecting road in Chickpete Assembly Constituency vide the G.O. SI. No. 96, 98 & 99 (Package No. 2022-23-S7)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/RI/SOUTH/W.O/17/2022-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2024-07-10",
+   "dlp_to": "2025-07-09",
+   "contractor_name": "NANDICONSTRUCTION",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 498.98,
+     "start": [
+      12.95720036320477,
+      77.57204222847085
+     ],
+     "end": [
+      12.957064358362157,
+      77.56743991397083
+     ],
+     "from_landmark": "Makkala Koota",
+     "to_landmark": "Ch 501 Mtrs Vishal Mart",
+     "work_type": "Others",
+     "other_work": "RCC drain kerb works and Footpath and other civil works"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

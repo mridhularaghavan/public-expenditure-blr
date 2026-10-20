@@ -1,0 +1,80 @@
+{
+ "file": "002-23-000002__1",
+ "job_from_filename": "002-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0024",
+    "W0028"
+   ],
+   "street_id": "W0028",
+   "segment_no": "3/S-W0028/S5377",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Balaji Layout",
+   "total_length_m": 28.83,
+   "job_no": "002-23-000002",
+   "work_name": "Improvements to balance roads and drians at Ananthapura village in Chowdeshwari ward no-02 of Yelahanka Sub division",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-75/2022-23",
+   "work_order_date": "2023-01-12",
+   "extension_days": 38,
+   "dlp_from": "2023-07-01",
+   "dlp_to": "2024-07-01",
+   "contractor_name": "NageshM",
+   "contractor_reg_no": "CBSC1CIVIL181602022",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 14.26,
+     "start": [
+      13.118348453475642,
+      77.566719353199
+     ],
+     "end": [
+      13.118340616838607,
+      77.56685078144075
+     ],
+     "from_landmark": "3rd cross Balaji Layout",
+     "to_landmark": "3rd cross Balaji Layout",
+     "work_type": "Others",
+     "other_work": "Missing slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 14.57,
+     "start": [
+      13.117943560235288,
+      77.56666570901872
+     ],
+     "end": [
+      13.117933111368654,
+      77.56679981946947
+     ],
+     "from_landmark": "2nd cross Balaji Layout",
+     "to_landmark": "2nd cross Balaji Layout",
+     "work_type": "Others",
+     "other_work": "Missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0028",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0028",
+     "series": "S5377"
+    },
+    "section3_street_id": "W0028",
+    "note": ""
+   }
+  }
+ ]
+}

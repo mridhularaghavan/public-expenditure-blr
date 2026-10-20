@@ -1,0 +1,61 @@
+{
+ "file": "062-23-000005__1",
+ "job_from_filename": "062-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0045",
+   "segment_no": "66/S-W0045/S12707",
+   "ward_no": 66,
+   "ward_name": "Subramanya Nagara",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Subramanayanagar Milk coloy",
+   "total_length_m": 98.36,
+   "job_no": "062-23-000005",
+   "work_name": "Emergency works in ward no 62 Subramanayanagar",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "21-22",
+   "work_order_no": "148/22-23",
+   "work_order_date": "2024-01-19",
+   "extension_days": 12,
+   "dlp_from": "2024-01-19",
+   "dlp_to": "2025-01-18",
+   "contractor_name": "SRDINESH",
+   "contractor_reg_no": "CBSC1CIVIL121222020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 98.36,
+     "start": [
+      13.005812118207386,
+      77.55796938413219
+     ],
+     "end": [
+      13.005596017143974,
+      77.55884977560531
+     ],
+     "from_landmark": "13th main",
+     "to_landmark": "Milk colony",
+     "work_type": "Asphalting",
+     "other_work": "Emergency works"
+    }
+   ],
+   "road": {
+    "road_key": "W0045",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "66",
+     "kind": "S",
+     "street_id": "W0045",
+     "series": "S12707"
+    },
+    "section3_street_id": "W0045",
+    "note": ""
+   }
+  }
+ ]
+}

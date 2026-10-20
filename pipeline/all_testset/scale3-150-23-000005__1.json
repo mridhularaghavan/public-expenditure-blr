@@ -1,0 +1,566 @@
+{
+ "file": "150-23-000005__1",
+ "job_from_filename": "150-23-000005__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0515",
+    "W0535",
+    "W0815",
+    "W0522",
+    "W0529",
+    "W0569",
+    "W"
+   ],
+   "street_id": "W0515, W0535, W0815, W0522, W0569, W",
+   "segment_no": "150/C-W0515/S020734",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Muniswamy Shetty Lyt Rd, 2nd Crs, 5th Crs, 8th Crs Lakshmi Sagar Lyt, 3rd Crs, Narayanaswamy Rd",
+   "significant_landmark": "Devarabisanahalli, Kadubisanahalli and other cros",
+   "total_length_m": 2648.17,
+   "job_no": "150-23-000005",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Bellanduru Ward no.150, in Ma",
+   "sanctioned_amount": 128000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-19/133/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": null,
+   "dlp_from": "2023-01-31",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "Asphra Infra Engineers Pvt Ltd (Ashok Abhijit)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 50.21,
+     "start": [
+      12.917247,
+      77.675204
+     ],
+     "end": [
+      12.917113,
+      77.675646
+     ],
+     "from_landmark": "W011",
+     "to_landmark": "CH:51 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 139.4,
+     "start": [
+      12.917192,
+      77.675354
+     ],
+     "end": [
+      12.916058,
+      77.674794
+     ],
+     "from_landmark": "w1007",
+     "to_landmark": "Ch:158 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 184.66,
+     "start": [
+      12.915678,
+      77.674133
+     ],
+     "end": [
+      12.91569,
+      77.675552
+     ],
+     "from_landmark": "Sarpjura Main road",
+     "to_landmark": "ch:196 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 147.2,
+     "start": [
+      12.934332,
+      77.690569
+     ],
+     "end": [
+      12.934512,
+      77.691913
+     ],
+     "from_landmark": "W0591",
+     "to_landmark": "CH:148 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 68.51,
+     "start": [
+      12.938718,
+      77.696923
+     ],
+     "end": [
+      12.939299,
+      77.697141
+     ],
+     "from_landmark": "M0100",
+     "to_landmark": "CH:69 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 70.22,
+     "start": [
+      12.93864,
+      77.697141
+     ],
+     "end": [
+      12.939243,
+      77.697345
+     ],
+     "from_landmark": "M0100",
+     "to_landmark": "CH:69 MTRS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 237.43,
+     "start": [
+      12.940589,
+      77.697883
+     ],
+     "end": [
+      12.93852,
+      77.697338
+     ],
+     "from_landmark": "M0100",
+     "to_landmark": "CH:230 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 70.78,
+     "start": [
+      12.940742,
+      77.696189
+     ],
+     "end": [
+      12.940699,
+      77.69684
+     ],
+     "from_landmark": "W0231",
+     "to_landmark": "ORR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 207.5,
+     "start": [
+      12.938995,
+      77.696225
+     ],
+     "end": [
+      12.940696,
+      77.696843
+     ],
+     "from_landmark": "M0100",
+     "to_landmark": "W0136",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 403.11,
+     "start": [
+      12.917588,
+      77.67215
+     ],
+     "end": [
+      12.91834,
+      77.67503
+     ],
+     "from_landmark": "Sarpjura Main road",
+     "to_landmark": "w0745",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 68.48,
+     "start": [
+      12.936111,
+      77.686309
+     ],
+     "end": [
+      12.936142,
+      77.686939
+     ],
+     "from_landmark": "W0543",
+     "to_landmark": "CH:63 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 40.26,
+     "start": [
+      12.93483,
+      77.688308
+     ],
+     "end": [
+      12.934823,
+      77.688679
+     ],
+     "from_landmark": "W0543",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 41.75,
+     "start": [
+      12.935171,
+      77.688294
+     ],
+     "end": [
+      12.935168,
+      77.688679
+     ],
+     "from_landmark": "W0569",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 96.68,
+     "start": [
+      12.935556,
+      77.688686
+     ],
+     "end": [
+      12.934682,
+      77.6887
+     ],
+     "from_landmark": "W0571",
+     "to_landmark": "CH:83 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 661.57,
+     "start": [
+      12.938869,
+      77.687729
+     ],
+     "end": [
+      12.935157,
+      77.690218
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "CH:693 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 51.25,
+     "start": [
+      12.92387,
+      77.691643
+     ],
+     "end": [
+      12.924332,
+      77.691673
+     ],
+     "from_landmark": "W0516",
+     "to_landmark": "CH:45 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 38.34,
+     "start": [
+      12.928035,
+      77.687428
+     ],
+     "end": [
+      12.927689,
+      77.687409
+     ],
+     "from_landmark": "W0515",
+     "to_landmark": "CH:33 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 70.82,
+     "start": [
+      12.928104,
+      77.687486
+     ],
+     "end": [
+      12.928729,
+      77.687628
+     ],
+     "from_landmark": "W0515",
+     "to_landmark": "CH:63 mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0515",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W0515",
+     "series": "S020734"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0973",
+    "W0580",
+    "W0582",
+    "W0558",
+    "W0957",
+    "W1303",
+    "W0852",
+    "W"
+   ],
+   "street_id": "W0973, W0580, W0582, W0558, W1303",
+   "segment_no": "150/C-W0973/S013004",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Whitefield Rd, 16th Crs, 2nd Crs, 1st Main Rd",
+   "significant_landmark": "Haraluru Cross roads, H P petrol pump, Kasavanahal",
+   "total_length_m": 1320.14,
+   "job_no": "150-23-000005",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Bellanduru Ward no.150 in Mah",
+   "sanctioned_amount": 128000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-19/133/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": null,
+   "dlp_from": "2023-01-31",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "Asphra Infra Engineers Pvt Ltd (Ashok Abhijit)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.64,
+     "start": [
+      12.903949,
+      77.683026
+     ],
+     "end": [
+      12.903949,
+      77.683557
+     ],
+     "from_landmark": "W1441",
+     "to_landmark": "W1443",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 169.36,
+     "start": [
+      12.90392,
+      77.683554
+     ],
+     "end": [
+      12.90239,
+      77.683622
+     ],
+     "from_landmark": "W1008",
+     "to_landmark": "W1010",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 130.46,
+     "start": [
+      12.902427,
+      77.681862
+     ],
+     "end": [
+      12.902461,
+      77.683064
+     ],
+     "from_landmark": "W1441",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 223.19,
+     "start": [
+      12.902445,
+      77.685188
+     ],
+     "end": [
+      12.902356,
+      77.683133
+     ],
+     "from_landmark": "W1117",
+     "to_landmark": "W1441",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 99.88,
+     "start": [
+      12.907879,
+      77.66549
+     ],
+     "end": [
+      12.907806,
+      77.666407
+     ],
+     "from_landmark": "WW0957",
+     "to_landmark": "CH:84 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 172.77,
+     "start": [
+      12.909411,
+      77.665748
+     ],
+     "end": [
+      12.907871,
+      77.665487
+     ],
+     "from_landmark": "W0854",
+     "to_landmark": "W0852",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 65.36,
+     "start": [
+      12.909129,
+      77.665748
+     ],
+     "end": [
+      12.909024,
+      77.66634
+     ],
+     "from_landmark": "W0957",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 45.85,
+     "start": [
+      12.911108,
+      77.666356
+     ],
+     "end": [
+      12.910878,
+      77.666708
+     ],
+     "from_landmark": "W0570",
+     "to_landmark": "CH:41.5 MTRS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 117.82,
+     "start": [
+      12.914672,
+      77.665695
+     ],
+     "end": [
+      12.914369,
+      77.666735
+     ],
+     "from_landmark": "M0158",
+     "to_landmark": "CH:112.6 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 99.02,
+     "start": [
+      12.913394,
+      77.669449
+     ],
+     "end": [
+      12.912563,
+      77.669111
+     ],
+     "from_landmark": "W0582",
+     "to_landmark": "CH:97 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 138.79,
+     "start": [
+      12.912986,
+      77.669304
+     ],
+     "end": [
+      12.912515,
+      77.67049
+     ],
+     "from_landmark": "W0973",
+     "to_landmark": "CH:137",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0973",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W0973",
+     "series": "S013004"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

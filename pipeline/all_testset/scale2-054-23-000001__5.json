@@ -1,0 +1,82 @@
+{
+ "file": "054-23-000001__5",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0188",
+    "W0160",
+    "W0203"
+   ],
+   "street_id": "W0188",
+   "segment_no": "54/S-W0188/S013619",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Byrathi",
+   "total_length_m": 331.81,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re constructionof deteriorated road due to BWSSB water supply UGD work coming under 110 village in Hoodi ward no 54 and doddanakkundi",
+   "sanctioned_amount": 106700000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/EPMT/10-08/WO/103/05/2022-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": null,
+   "dlp_from": "2022-12-28",
+   "dlp_to": "2025-12-28",
+   "contractor_name": "B RANGANATH",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 149.13,
+     "start": [
+      13.055885,
+      77.654854
+     ],
+     "end": [
+      13.054542,
+      77.654739
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "End",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 182.68,
+     "start": [
+      13.053626,
+      77.650871
+     ],
+     "end": [
+      13.053022,
+      77.652439
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0188",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0188",
+     "series": "S013619"
+    },
+    "section3_street_id": "W0188",
+    "note": ""
+   }
+  }
+ ]
+}

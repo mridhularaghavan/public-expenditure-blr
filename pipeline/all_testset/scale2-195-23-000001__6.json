@@ -1,0 +1,125 @@
+{
+ "file": "195-23-000001__6",
+ "job_from_filename": "195-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0078",
+    "W0089",
+    "W0095",
+    "W0080",
+    "W0089",
+    "W0095",
+    "W0091",
+    "W0086",
+    "W0084",
+    "W0089",
+    "W0095",
+    "W0184",
+    "W0175",
+    "W0181"
+   ],
+   "street_id": "W0184",
+   "segment_no": "171/S-W0184/S12303",
+   "ward_no": 171,
+   "ward_name": "Gurappanapalya",
+   "zone": "South",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Gurappanapalya",
+   "total_length_m": 530.79,
+   "job_no": "195-23-000001",
+   "work_name": "Comprehensive development of roads and Improvements to road side drains footpaths asphalting and conreting roads in ward No. 170 and 171 Jayanagara constituency of sooth (Package 02)",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/WO/PR/56/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": 180,
+   "dlp_from": "2023-04-12",
+   "dlp_to": "2025-04-11",
+   "contractor_name": "MRAMESH",
+   "contractor_reg_no": "CBSC1CIVIL152672020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 136.5,
+     "start": [
+      12.924877047501031,
+      77.60512910718646
+     ],
+     "end": [
+      12.924741902261715,
+      77.6063809727451
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "Krishnappa garden",
+     "work_type": "Concrete Road",
+     "other_work": "CC road work"
+    },
+    {
+     "n": 2,
+     "length_m": 130.23,
+     "start": [
+      12.924574918499085,
+      77.60512612694511
+     ],
+     "end": [
+      12.924454304866472,
+      77.60632136056563
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "Krishnappa garden",
+     "work_type": "Concrete Road",
+     "other_work": "CC road work"
+    },
+    {
+     "n": 3,
+     "length_m": 124.9,
+     "start": [
+      12.924246532716529,
+      77.60510256762714
+     ],
+     "end": [
+      12.924115746684787,
+      77.60624713042832
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "Krishnappa garden",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road work"
+    },
+    {
+     "n": 4,
+     "length_m": 139.16,
+     "start": [
+      12.922094418228317,
+      77.60741197598328
+     ],
+     "end": [
+      12.921748558685753,
+      77.60864595769445
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road work at SWD"
+    }
+   ],
+   "road": {
+    "road_key": "W0184",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "171",
+     "kind": "S",
+     "street_id": "W0184",
+     "series": "S12303"
+    },
+    "section3_street_id": "W0184",
+    "note": ""
+   }
+  }
+ ]
+}

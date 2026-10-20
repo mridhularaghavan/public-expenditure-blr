@@ -1,0 +1,196 @@
+{
+ "file": "165-23-000002__1",
+ "job_from_filename": "165-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0118",
+    "W0024",
+    "W0068",
+    "W0086",
+    "W0169",
+    "W0167",
+    "W0062",
+    "W0079",
+    "W0081",
+    "W0077",
+    "W0093",
+    "W0083",
+    "W0084",
+    "W0169",
+    "W0082",
+    "W0084",
+    "W0169",
+    "W0070",
+    "W0081",
+    "W0075",
+    "W0155"
+   ],
+   "street_id": "W0169",
+   "segment_no": "165/S-W0169/S12076",
+   "ward_no": 165,
+   "ward_name": "Ganesh Mandiara Ward",
+   "zone": "South",
+   "street_name": "3rd Main Rd 4th Phase 7th Block Bsk 3rd Stage",
+   "significant_landmark": "SWD & th Main",
+   "total_length_m": 1047.52,
+   "job_no": "165-23-000002",
+   "work_name": "Comprehensive development of roads and drains in Ward No. 165 and 166 under Chief Minister Amrutha Nagarothana Yojane. (Comprising of 8 Works in G.O. Sl.No. 75, 76, 77, 78, 79, 80, 81 and 82) Package No. CMANY-PN-03",
+   "sanctioned_amount": 12000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/48/2022-23",
+   "work_order_date": "2022-11-25",
+   "extension_days": 0,
+   "dlp_from": "2023-08-17",
+   "dlp_to": "2026-08-16",
+   "contractor_name": "SATISHS",
+   "contractor_reg_no": "BBMPC1CIVIL2562021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 286.19,
+     "start": [
+      12.925677559604248,
+      77.56090968847276
+     ],
+     "end": [
+      12.925180852628287,
+      77.56350070238115
+     ],
+     "from_landmark": "30th Main",
+     "to_landmark": "23rd Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 94.05,
+     "start": [
+      12.929996254393021,
+      77.56269603967668
+     ],
+     "end": [
+      12.929855087584928,
+      77.56355166435243
+     ],
+     "from_landmark": "7th main",
+     "to_landmark": "8th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 51.16,
+     "start": [
+      12.928051282453026,
+      77.56797194480897
+     ],
+     "end": [
+      12.928046054013407,
+      77.5684440135956
+     ],
+     "from_landmark": "9th Main",
+     "to_landmark": "8th Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 60.4,
+     "start": [
+      12.92523575186894,
+      77.55580812692644
+     ],
+     "end": [
+      12.92541613500325,
+      77.55528241395952
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "3rd Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 259.57,
+     "start": [
+      12.929363617333843,
+      77.5686076283455
+     ],
+     "end": [
+      12.929285191140403,
+      77.57100015878679
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "5th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 50.07,
+     "start": [
+      12.925667102625471,
+      77.55547553300859
+     ],
+     "end": [
+      12.925546847337966,
+      77.55592077970506
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "3rd Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 81.09,
+     "start": [
+      12.925570375555093,
+      77.5559449195862
+     ],
+     "end": [
+      12.926257921240037,
+      77.55619436502458
+     ],
+     "from_landmark": "4th Cross",
+     "to_landmark": "1st Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 5,
+     "length_m": 164.99,
+     "start": [
+      12.927988541170354,
+      77.56847083568574
+     ],
+     "end": [
+      12.927078790799486,
+      77.56937205791475
+     ],
+     "from_landmark": "17th B Cross",
+     "to_landmark": "7th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0169",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "165",
+     "kind": "S",
+     "street_id": "W0169",
+     "series": "S12076"
+    },
+    "section3_street_id": "W0169",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "file": "058-23-000005__1",
+ "job_from_filename": "058-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0256",
+    "W0203",
+    "W0211",
+    "W0199",
+    "W0299",
+    "W0293",
+    "W0189",
+    "W0197",
+    "W0281",
+    "W0297",
+    "W0183",
+    "W0185",
+    "W0293",
+    "W0258",
+    "W0281",
+    "W0256",
+    "W0293",
+    "W0258",
+    "W0281",
+    "W0262",
+    "W0191",
+    "W0193",
+    "W0256",
+    "W0189",
+    "W0246",
+    "W0197",
+    "W0281",
+    "W0183",
+    "W0185"
+   ],
+   "street_id": "W0256",
+   "segment_no": "102/S-W0256/S6559",
+   "ward_no": 102,
+   "ward_name": "Vrisabhavathi Nagar",
+   "zone": "West",
+   "street_name": "6th Main Rd",
+   "significant_landmark": "Kamakshipalya main road",
+   "total_length_m": 818.24,
+   "job_no": "058-23-000005",
+   "work_name": "RESURFACING OF ASPHALT ROADS TO KAMAKSHIPALYA MAIN ROAD AND SURROUNDING AREA IN WARD NO.58 VRUSHABHAVATHINAGARA",
+   "sanctioned_amount": 8000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/147/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2026-05-18",
+   "contractor_name": "TRAJESH",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 265.49,
+     "start": [
+      12.987909726023826,
+      77.52756178379059
+     ],
+     "end": [
+      12.987603935638
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 171.29,
+     "start": [
+      12.987677116277421
+     ],
+     "end": [
+      12.987475869467149
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 193.05,
+     "start": [
+      12.987705865808435
+     ],
+     "end": [
+      12.987805182344452
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 188.41,
+     "start": [
+      12.988225970385882
+     ],
+     "end": [
+      12.987997281321396
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0256",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "102",
+     "kind": "S",
+     "street_id": "W0256",
+     "series": "S6559"
+    },
+    "section3_street_id": "W0256",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "file": "090-23-000006__1",
+ "job_from_filename": "090-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0047",
+    "W0254",
+    "W0178",
+    "W0167",
+    "W0172",
+    "W0172",
+    "W0172"
+   ],
+   "street_id": "W0167",
+   "segment_no": "81/S-W0167/S11706",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Mahadevapura",
+   "total_length_m": 297.92,
+   "job_no": "090-23-000006",
+   "work_name": "Development of riads and drains in mahadevapura village ward no 90 Mahadevapura ward area",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/106/193/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-16",
+   "dlp_to": "2024-06-16",
+   "contractor_name": "HARIPRASADH",
+   "contractor_reg_no": "CBSC2CIVIL82532021",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 43.2,
+     "start": [
+      12.992794480378752,
+      77.67826840281487
+     ],
+     "end": [
+      12.992410289697101,
+      77.67820939421655
+     ],
+     "from_landmark": "2nd cross Nagarajappa layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt W0047"
+    },
+    {
+     "n": 6,
+     "length_m": 48.39,
+     "start": [
+      12.988727778795274,
+      77.68631368875505
+     ],
+     "end": [
+      12.988649371298127,
+      77.68595963716508
+     ],
+     "from_landmark": "6th cross mahadevapura village",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete W0254"
+    },
+    {
+     "n": 2,
+     "length_m": 126.13,
+     "start": [
+      12.99118714805835,
+      77.6858550310135
+     ],
+     "end": [
+      12.992185524805041,
+      77.68640756607057
+     ],
+     "from_landmark": "Link road mahadevapura",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "desilt W0167"
+    },
+    {
+     "n": 4,
+     "length_m": 43.18,
+     "start": [
+      12.99143674262131,
+      77.6860199868679
+     ],
+     "end": [
+      12.99127731575662,
+      77.68638342618944
+     ],
+     "from_landmark": "2nd cross from link road",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "desilt W0172"
+    },
+    {
+     "n": 5,
+     "length_m": 37.02,
+     "start": [
+      12.991458957832027,
+      77.68596097826958
+     ],
+     "end": [
+      12.991577874514459,
+      77.68564179539682
+     ],
+     "from_landmark": "2nd A cross from link road",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "desilt W0172"
+    }
+   ],
+   "road": {
+    "road_key": "W0167",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0167",
+     "series": "S11706"
+    },
+    "section3_street_id": "W0167",
+    "note": ""
+   }
+  }
+ ]
+}

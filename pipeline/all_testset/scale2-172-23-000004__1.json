@@ -1,0 +1,83 @@
+{
+ "file": "172-23-000004__1",
+ "job_from_filename": "172-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0214",
+    "W0479",
+    "W0240",
+    "W0238"
+   ],
+   "street_id": "W0479",
+   "segment_no": "119/S-W0479/S11939",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Kalasipalyam road",
+   "total_length_m": 65.6,
+   "job_no": "172-23-000004",
+   "work_name": "Improvements of roads and drains in Kalsipalya and Kalsipalya new Extension and surrounding areas in ward 172",
+   "sanctioned_amount": 2100000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CKP/ONLINEWO/151/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-07-27",
+   "contractor_name": "KLPUNITH",
+   "contractor_reg_no": "CBSE1CIVIL124792020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 37.32,
+     "start": [
+      12.961790081259062,
+      77.57777944207191
+     ],
+     "end": [
+      12.961795308990945,
+      77.57812209427358
+     ],
+     "from_landmark": "Market road",
+     "to_landmark": "Kalasiplaya",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 28.28,
+     "start": [
+      12.961584892695988,
+      77.58189395070077
+     ],
+     "end": [
+      12.961344416712539,
+      77.5818094611168
+     ],
+     "from_landmark": "Bamboo bazaar road",
+     "to_landmark": "NR Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0479",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0479",
+     "series": "S11939"
+    },
+    "section3_street_id": "W0479",
+    "note": ""
+   }
+  }
+ ]
+}

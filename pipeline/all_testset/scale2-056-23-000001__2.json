@@ -1,0 +1,555 @@
+{
+ "file": "056-23-000001__2",
+ "job_from_filename": "056-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0124",
+    "W0100",
+    "W0104",
+    "W0357",
+    "W0375",
+    "W0387",
+    "W0383",
+    "W0417",
+    "W0362",
+    "W0130",
+    "W0128",
+    "W0119",
+    "W0353",
+    "W0190",
+    "W0355",
+    "W0359",
+    "W0194",
+    "W0192",
+    "W0361",
+    "W0370",
+    "W0365",
+    "W0363",
+    "W0369",
+    "W0092",
+    "W0098",
+    "W0102",
+    "W0189",
+    "W0190",
+    "W0361",
+    "W0359",
+    "W0357",
+    "W0353",
+    "W0355",
+    "W0106",
+    "W0110",
+    "W0108",
+    "W0112",
+    "W0113",
+    "W0116",
+    "W0113",
+    "W0115",
+    "W0128",
+    "W0117",
+    "W0119",
+    "W0111",
+    "W0113",
+    "W0126",
+    "W0116",
+    "W0126",
+    "W0110",
+    "W0104",
+    "W0094",
+    "W0116",
+    "W0111",
+    "W0114",
+    "W0107",
+    "W0109",
+    "W0118",
+    "W0090",
+    "W0120"
+   ],
+   "street_id": "W0115",
+   "segment_no": "56/S-W0115/S4283",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd 14th Crs",
+   "significant_landmark": "PAI LAYOUT",
+   "total_length_m": 3400.22,
+   "job_no": "056-23-000001",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-56 Narayanapura",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(15)/105/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-04-01",
+   "dlp_to": "2026-04-01",
+   "contractor_name": "CRGirishRamCampany",
+   "contractor_reg_no": "CBSCICIVIL132422020",
+   "segments": [
+    {
+     "n": 22,
+     "length_m": 48.16,
+     "start": [
+      12.991490320479071,
+      77.66710102558137
+     ],
+     "end": [
+      12.99166281496705,
+      77.66750872135162
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 7,
+     "length_m": 53.83,
+     "start": [
+      12.994258058482359,
+      77.66653910279275
+     ],
+     "end": [
+      12.994461913319443,
+      77.66698971390726
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Road work"
+    },
+    {
+     "n": 9,
+     "length_m": 73.76,
+     "start": [
+      12.993913726374235,
+      77.66649886965753
+     ],
+     "end": [
+      12.994191413595477,
+      77.66711711883546
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "2nd main",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 28,
+     "length_m": 119.17,
+     "start": [
+      12.990842158301806,
+      77.66959547996522
+     ],
+     "end": [
+      12.989770596153667,
+      77.66961157321931
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 32,
+     "length_m": 163.12,
+     "start": [
+      12.989540601724133,
+      77.6672438621521
+     ],
+     "end": [
+      12.989441285881902,
+      77.67394065856934
+     ],
+     "from_landmark": "Shiva mandir",
+     "to_landmark": "madona school road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 23,
+     "length_m": 39.58,
+     "start": [
+      12.991228964965966,
+      77.66732633113863
+     ],
+     "end": [
+      12.991406686744801,
+      77.66764283180237
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 24,
+     "length_m": 132.83,
+     "start": [
+      12.992697779378801,
+      77.66840994358064
+     ],
+     "end": [
+      12.991631452341787,
+      77.66869624783772
+     ],
+     "from_landmark": "14th cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 26,
+     "length_m": 77.36,
+     "start": [
+      12.990816022694672,
+      77.66899466514589
+     ],
+     "end": [
+      12.990120814535064,
+      77.66902148723604
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 27,
+     "length_m": 96.49,
+     "start": [
+      12.990842158301806,
+      77.6692843437195
+     ],
+     "end": [
+      12.989974454674545,
+      77.66928970813753
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "work road"
+    },
+    {
+     "n": 29,
+     "length_m": 126.84,
+     "start": [
+      12.990831704059286,
+      77.66986370086671
+     ],
+     "end": [
+      12.989692188985707,
+      77.66991734504701
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 31,
+     "length_m": 127.88,
+     "start": [
+      12.990847385422908,
+      77.67018020153047
+     ],
+     "end": [
+      12.989697416131005,
+      77.67019629478456
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "2nd cross",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 33,
+     "length_m": 105.02,
+     "start": [
+      12.98907015790947,
+      77.67193973064424
+     ],
+     "end": [
+      12.989232199768448,
+      77.67098486423492
+     ],
+     "from_landmark": "W0369",
+     "to_landmark": "W0369",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 57.85,
+     "start": [
+      12.994799057490383,
+      77.66693472862245
+     ],
+     "end": [
+      12.994997684849661,
+      77.66742825508119
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Road work"
+    },
+    {
+     "n": 5,
+     "length_m": 60.5,
+     "start": [
+      12.994524637851038,
+      77.6670446919206
+     ],
+     "end": [
+      12.99472849246925,
+      77.66756236553194
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "2nd main",
+     "work_type": "Others",
+     "other_work": "Road work"
+    },
+    {
+     "n": 8,
+     "length_m": 62.71,
+     "start": [
+      12.994250217908368,
+      77.66716539859773
+     ],
+     "end": [
+      12.994455379513163,
+      77.66770452260972
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Road work"
+    },
+    {
+     "n": 1,
+     "length_m": 352.85,
+     "start": [
+      12.990842158301806,
+      77.66873717308046
+     ],
+     "end": [
+      12.990894429507847,
+      77.67199337482454
+     ],
+     "from_landmark": "16th cross",
+     "to_landmark": "Vivekananda road",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 10,
+     "length_m": 64.66,
+     "start": [
+      12.99398886530004,
+      77.6672887802124
+     ],
+     "end": [
+      12.994195333883438,
+      77.66784667968751
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 11,
+     "length_m": 75.18,
+     "start": [
+      12.993429569793944,
+      77.66668528318405
+     ],
+     "end": [
+      12.993706604174061,
+      77.66731828451158
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "2nd main",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 12,
+     "length_m": 64.93,
+     "start": [
+      12.993743193597371,
+      77.66738936305046
+     ],
+     "end": [
+      12.993978411189982,
+      77.66793787479402
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 13,
+     "length_m": 35.85,
+     "start": [
+      12.993178670465992,
+      77.66753554344179
+     ],
+     "end": [
+      12.993272757743686,
+      77.66785204410553
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "14th cross",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 14,
+     "length_m": 59.05,
+     "start": [
+      12.992784026218416,
+      77.66701787710191
+     ],
+     "end": [
+      12.993040153020065,
+      77.66749531030656
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "2nd main",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 15,
+     "length_m": 160.43,
+     "start": [
+      12.991668042070838,
+      77.66757845878602
+     ],
+     "end": [
+      12.992279612459031,
+      77.66689195632935
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "14th c cross",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": null,
+     "length_m": 338.44,
+     "start": [
+      12.993392980324415,
+      77.66703665256502
+     ],
+     "end": [
+      12.990664436118992,
+      77.6684206724167
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end 13th cross",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 17,
+     "length_m": 547.1,
+     "start": [
+      12.99514404174954,
+      77.66599059104921
+     ],
+     "end": [
+      12.990685344617697,
+      77.66812562942506
+     ],
+     "from_landmark": "old madaras",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 18,
+     "length_m": 96.17,
+     "start": [
+      12.99244165222401,
+      77.66610860824586
+     ],
+     "end": [
+      12.992828456396829,
+      77.66690254211427
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 19,
+     "length_m": 93.06,
+     "start": [
+      12.992180297712107,
+      77.6662802696228
+     ],
+     "end": [
+      12.992546193951748,
+      77.6670527458191
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 2,
+     "length_m": 35.99,
+     "start": [
+      12.994961095611206,
+      77.66641438007355
+     ],
+     "end": [
+      12.995081317374444,
+      77.66672283411027
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    },
+    {
+     "n": 20,
+     "length_m": 74.98,
+     "start": [
+      12.991887580332213,
+      77.66661286354065
+     ],
+     "end": [
+      12.992222114452503,
+      77.66721367836
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "road work"
+    }
+   ],
+   "road": {
+    "road_key": "W0115",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0115",
+     "series": "S4283"
+    },
+    "section3_street_id": "W0115",
+    "note": ""
+   }
+  }
+ ]
+}

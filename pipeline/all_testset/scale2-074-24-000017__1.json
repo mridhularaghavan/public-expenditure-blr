@@ -1,0 +1,81 @@
+{
+ "file": "074-24-000017__1",
+ "job_from_filename": "074-24-000017",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0153",
+    "W0013"
+   ],
+   "street_id": "W0013",
+   "segment_no": "60/S-W0013/S13548",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": "28th Crs Old Bagaluru Lyt",
+   "significant_landmark": "Old Bagalur Layout",
+   "total_length_m": 72.43,
+   "job_no": "074-24-000017",
+   "work_name": "Improvements To CC Road In Between 7th Main & 5th Main Old Bagalur Layout And Surrounding Area In Ward No 74 (old Ward No 60) Sagayapuram (Block No 26)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000018/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-06-17",
+   "dlp_to": "2025-05-16",
+   "contractor_name": "SSRoadDevelopersPropASMani",
+   "contractor_reg_no": "232",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 28.59,
+     "start": [
+      13.007720197798145,
+      77.62163109580246
+     ],
+     "end": [
+      13.007494628113083,
+      77.62150447722928
+     ],
+     "from_landmark": "2nd Cross OBL",
+     "to_landmark": "2nd Cross OBL",
+     "work_type": "Concrete Road",
+     "other_work": "R"
+    },
+    {
+     "n": 3,
+     "length_m": 43.84,
+     "start": [
+      13.008944935144655,
+      77.61600616055101
+     ],
+     "end": [
+      13.008564479580219,
+      77.61590044680342
+     ],
+     "from_landmark": "Ramabai Colony",
+     "to_landmark": "Ramabai Colony",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0013",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0013",
+     "series": "S13548"
+    },
+    "section3_street_id": "W0013",
+    "note": ""
+   }
+  }
+ ]
+}

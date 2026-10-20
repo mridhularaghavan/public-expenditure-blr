@@ -1,0 +1,66 @@
+{
+ "file": "086-23-000006__1",
+ "job_from_filename": "086-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0310",
+    "W0308",
+    "W0323"
+   ],
+   "street_id": "W0308",
+   "segment_no": "52/S-W0308/S4245",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Bosco nagar",
+   "total_length_m": 33.23,
+   "job_no": "086-23-000006",
+   "work_name": "Improvements to Roads & Drains at Bosco Layout surrounding areas in ward no. 86 K.R.Pura",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/09/48/256/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-23",
+   "dlp_to": "2023-05-23",
+   "contractor_name": "PunithKumarJ",
+   "contractor_reg_no": "BBMPC3CIVIL65202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 33.23,
+     "start": [
+      13.020383761955605,
+      77.70239017903805
+     ],
+     "end": [
+      13.020288378335946,
+      77.70268086344005
+     ],
+     "from_landmark": "4th Cross End Mud road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "others"
+    }
+   ],
+   "road": {
+    "road_key": "W0308",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0308",
+     "series": "S4245"
+    },
+    "section3_street_id": "W0308",
+    "note": ""
+   }
+  }
+ ]
+}

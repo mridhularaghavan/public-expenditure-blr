@@ -1,0 +1,61 @@
+{
+ "file": "061-23-000005__1",
+ "job_from_filename": "061-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0019",
+   "segment_no": "45/S-W0019/S5295",
+   "ward_no": 45,
+   "ward_name": "Malleshwaram",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Pipeline Road",
+   "total_length_m": 31.94,
+   "job_no": "061-23-000005",
+   "work_name": "Improvementandmaintenanceoffoopathinwar",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "113",
+   "work_order_date": "2023-01-23",
+   "extension_days": 2,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2024-06-25",
+   "contractor_name": "SRDINESH",
+   "contractor_reg_no": "CBSC1CIVIL121222020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 31.94,
+     "start": [
+      13.02578430952975,
+      77.55826637148859
+     ],
+     "end": [
+      13.026070453930021,
+      77.55829185247423
+     ],
+     "from_landmark": "Pipeline road",
+     "to_landmark": "6th cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0019",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "45",
+     "kind": "S",
+     "street_id": "W0019",
+     "series": "S5295"
+    },
+    "section3_street_id": "W0019",
+    "note": ""
+   }
+  }
+ ]
+}

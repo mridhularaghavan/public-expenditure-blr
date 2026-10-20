@@ -1,0 +1,135 @@
+{
+ "file": "162-23-000005__2",
+ "job_from_filename": "162-23-000005__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0032",
+    "W0029",
+    "W0033",
+    "W0035",
+    "W0050",
+    "W0040",
+    "W0036",
+    "W0186"
+   ],
+   "street_id": "W0186",
+   "segment_no": "157/S-W0186/S5522",
+   "ward_no": 157,
+   "ward_name": "Gali Anjaneya Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "FCI Layout",
+   "total_length_m": 150.78,
+   "job_no": "162-23-000005",
+   "work_name": "CC Road to FCI Layout and surrounding area in ward no 162 Gali Anjaneya Temple",
+   "sanctioned_amount": 1700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/84/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2024-05-06",
+   "contractor_name": "NAVEENDY",
+   "contractor_reg_no": "CSCICIVIL182232022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 18.49,
+     "start": [
+      12.951260553044902,
+      77.5418432056904
+     ],
+     "end": [
+      12.951426540496566,
+      77.54185393452646
+     ],
+     "from_landmark": "Govt School",
+     "to_landmark": "Near lake",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 18,
+     "length_m": 46.13,
+     "start": [
+      12.95082271159854,
+      77.54415526986124
+     ],
+     "end": [
+      12.950676328614996,
+      77.54455357789995
+     ],
+     "from_landmark": "Govt",
+     "to_landmark": "Lake",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 19,
+     "length_m": 50.56,
+     "start": [
+      12.94996532432874,
+      77.54298582673074
+     ],
+     "end": [
+      12.949825475820424,
+      77.5434297323227
+     ],
+     "from_landmark": "Lake",
+     "to_landmark": "Govt school",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 22,
+     "length_m": 19.72,
+     "start": [
+      12.95047243788745,
+      77.54226565361024
+     ],
+     "end": [
+      12.950421465179499,
+      77.54243999719621
+     ],
+     "from_landmark": "Lake",
+     "to_landmark": "Govt School",
+     "work_type": "Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 23,
+     "length_m": 15.88,
+     "start": [
+      12.949052386622222,
+      77.54230253398418
+     ],
+     "end": [
+      12.949023632624375,
+      77.54244603216648
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "gangodanahalli main road",
+     "work_type": "Road",
+     "other_work": "CC Road and Patch works"
+    }
+   ],
+   "road": {
+    "road_key": "W0186",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "157",
+     "kind": "S",
+     "street_id": "W0186",
+     "series": "S5522"
+    },
+    "section3_street_id": "W0186",
+    "note": ""
+   }
+  }
+ ]
+}

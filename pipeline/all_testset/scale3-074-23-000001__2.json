@@ -1,0 +1,174 @@
+{
+ "file": "074-23-000001__2",
+ "job_from_filename": "074-23-000001__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0257",
+    "W0275",
+    "W0259",
+    "W0286",
+    "W0277",
+    "W0137",
+    "W0282",
+    "W0277",
+    "W0259",
+    "W0286",
+    "W0277",
+    "W0275",
+    "W0259",
+    "W0286",
+    "W0277"
+   ],
+   "street_id": "W0282",
+   "segment_no": "32/S-W0282/S13392",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "Ambedkar Lyt 1st Crs",
+   "significant_landmark": "Ambedkar Layout",
+   "total_length_m": 1628.18,
+   "job_no": "074-23-000001",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Saukar Lane Slum main road & 7th Cross, Karlmariyamma Nagar Slum roads, M.M. Layout, Chinnanna Layout, Hanumanthappa Layout, Kavalbyrasandra Govt School, Rama Temple, Muneshwaranagar Slum & Dubai Layout, Doddannanagar Slum, Modi Road, Siddartha Layout, (Gundu Thopu) & surrounding area in ward no 31, Kushalanagar, 32 Kavalbyrasandra & 48 Muneshwaranagar Package No 02, (Govt SI No: 4,8,15,17,18,24,27,41,42,70)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000080/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": 0,
+   "dlp_from": "2023-12-13",
+   "dlp_to": "2024-12-12",
+   "contractor_name": "SathishKumarG",
+   "contractor_reg_no": "177",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 132.74,
+     "start": [
+      13.028136462584898,
+      77.61154064040844
+     ],
+     "end": [
+      13.027056723540674,
+      77.61101815522838
+     ],
+     "from_landmark": "4th Cross Bheemanna Layout",
+     "to_landmark": "4th Cross Bheemanna Layout",
+     "work_type": "Asphalting",
+     "other_work": "R"
+    },
+    {
+     "n": 6,
+     "length_m": 292.11,
+     "start": [
+      13.026631730130463,
+      77.61088961595748
+     ],
+     "end": [
+      13.025613994100251,
+      77.61337523729951
+     ],
+     "from_landmark": "Ambedkar Layout",
+     "to_landmark": "Ambedkar Layout",
+     "work_type": "Asphalting",
+     "other_work": "R"
+    },
+    {
+     "n": 19,
+     "length_m": 68.15,
+     "start": [
+      13.030379603187667,
+      77.61410736168486
+     ],
+     "end": [
+      13.029844968047717,
+      77.6138004720193
+     ],
+     "from_landmark": "Shampura Road",
+     "to_landmark": "Shampura Road",
+     "work_type": "Concrete Road",
+     "other_work": "R"
+    },
+    {
+     "n": 16,
+     "length_m": 291.59,
+     "start": [
+      13.027017410454935,
+      77.61107791051602
+     ],
+     "end": [
+      13.02600881692759,
+      77.6135621960968
+     ],
+     "from_landmark": "Ambedkar Layout",
+     "to_landmark": "Ambedkar Layout",
+     "work_type": "Periodic Manintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 17,
+     "length_m": 287.45,
+     "start": [
+      13.02697281778164,
+      77.61106170422971
+     ],
+     "end": [
+      13.025959494872456,
+      77.61350252620477
+     ],
+     "from_landmark": "Ambedkar Layout",
+     "to_landmark": "Ambedkar Layout",
+     "work_type": "Periodic Manintenance",
+     "other_work": "D"
+    },
+    {
+     "n": 8,
+     "length_m": 279.87,
+     "start": [
+      13.026649501923943,
+      77.61093036688298
+     ],
+     "end": [
+      13.025672456860551,
+      77.6133111476383
+     ],
+     "from_landmark": "Ambedkar Layout",
+     "to_landmark": "Ambedkar Layout",
+     "work_type": "Others",
+     "other_work": "D"
+    },
+    {
+     "n": 10,
+     "length_m": 276.27,
+     "start": [
+      13.026580423559636,
+      77.61093672573232
+     ],
+     "end": [
+      13.0256260008839,
+      77.61329097669565
+     ],
+     "from_landmark": "Ambedkar Layout",
+     "to_landmark": "Ambedkar Layout",
+     "work_type": "Others",
+     "other_work": "D"
+    }
+   ],
+   "road": {
+    "road_key": "W0282",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0282",
+     "series": "S13392"
+    },
+    "section3_street_id": "W0282",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "file": "093-23-000003__1",
+ "job_from_filename": "093-23-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0633",
+    "W0637",
+    "W0556"
+   ],
+   "street_id": "W0556",
+   "segment_no": "81/S-W0556/S5383",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "7th A Crs",
+   "significant_landmark": "kallappa layout",
+   "total_length_m": 44.25,
+   "job_no": "093-23-000003",
+   "work_name": "Development of Roads and Drains in Vinayakanagara 11th cross in Ward No.93 HAL Airport.",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/KPD/TND/LOA/09/137/165/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-05-29",
+   "dlp_to": "2024-05-29",
+   "contractor_name": "MOHAMMEDNAWAZSHARIFF",
+   "contractor_reg_no": "CBSC2CIVIL86872022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 44.25,
+     "start": [
+      12.968043023574188,
+      77.68717736005785
+     ],
+     "end": [
+      12.968042370124113,
+      77.68758572638035
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "10th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "rcc drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0556",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0556",
+     "series": "S5383"
+    },
+    "section3_street_id": "W0556",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0249",
+    "W0242",
+    "W0238",
+    "W0226",
+    "W0210",
+    "W0206",
+    "W0163",
+    "W0245",
+    "W0243",
+    "W0304",
+    "W0290",
+    "W0306",
+    "W0247",
+    "W0249",
+    "W0248",
+    "W0217"
+   ],
+   "street_id": "W0249",
+   "segment_no": "87/S-W0249/S5382",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "11th Crs Hanumanthayya Rd",
+   "significant_landmark": "vinayaka temple",
+   "total_length_m": 584.51,
+   "job_no": "093-23-000003",
+   "work_name": "Development of Roads and Drains in Vinayakanagara 11th cross in Ward No.93 HAL Airport.",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/137/165/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-05-29",
+   "dlp_to": "2024-05-29",
+   "contractor_name": "MOHAMMEDNAWAZSHARIFF",
+   "contractor_reg_no": "CBSC2CIVIL86872022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 88.15,
+     "start": [
+      12.962624556570749,
+      77.67511546611787
+     ],
+     "end": [
+      12.961861309096507,
+      77.67489552497865
+     ],
+     "from_landmark": "vinayaka temple",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "rcc drain"
+    },
+    {
+     "n": 2,
+     "length_m": 161.87,
+     "start": [
+      12.962138378655684,
+      77.66935408115388
+     ],
+     "end": [
+      12.963581226469623,
+      77.66955256462099
+     ],
+     "from_landmark": "start",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    },
+    {
+     "n": 3,
+     "length_m": 194.97,
+     "start": [
+      12.963000951723803,
+      77.67336130142213
+     ],
+     "end": [
+      12.962687289135788,
+      77.67513155937196
+     ],
+     "from_landmark": "vinayaka temple",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    },
+    {
+     "n": 4,
+     "length_m": 139.52,
+     "start": [
+      12.964485615943682,
+      77.67280340194704
+     ],
+     "end": [
+      12.963230970703806,
+      77.6728141307831
+     ],
+     "from_landmark": "start",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    }
+   ],
+   "road": {
+    "road_key": "W0249",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0249",
+     "series": "S5382"
+    },
+    "section3_street_id": "W0249",
+    "note": ""
+   }
+  }
+ ]
+}

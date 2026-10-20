@@ -1,0 +1,459 @@
+{
+ "file": "048-23-000007__1",
+ "job_from_filename": "048-23-000007",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0848",
+    "W0846",
+    "W0852",
+    "W0848",
+    "W0856",
+    "W0850",
+    "W0846",
+    "W1079",
+    "W1077",
+    "W0856",
+    "W1077",
+    "W1079",
+    "W0852",
+    "W1077",
+    "W0850"
+   ],
+   "street_id": "W0850",
+   "segment_no": "129/S-W0850/S3129",
+   "ward_no": 129,
+   "ward_name": "Jnana Bharathi Ward",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Nagarabhavi Nammura thindi surroundings",
+   "total_length_m": 601.77,
+   "job_no": "048-23-000007",
+   "work_name": "Maintenance Resurfacing of Selected Asphalt Road in ward No.48, Jananabharathi",
+   "sanctioned_amount": 15000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RRND/Wo.No/000101/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-08",
+   "dlp_to": "2026-05-07",
+   "contractor_name": "KrishnaK",
+   "contractor_reg_no": "CBSC1CIVIL137202020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 109.25,
+     "start": [
+      12.960675918396772,
+      77.51153022050859
+     ],
+     "end": [
+      12.960406688851515,
+      77.51249983906747
+     ],
+     "from_landmark": "Nagarabhavi SBI Bank",
+     "to_landmark": "Nagarabhavi Micas",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 2,
+     "length_m": 72.51,
+     "start": [
+      12.960804651838583,
+      77.51081608235836
+     ],
+     "end": [
+      12.960704017580115,
+      77.51147724688053
+     ],
+     "from_landmark": "Nagarabhavi Hospital road",
+     "to_landmark": "Dead End",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 3,
+     "length_m": 138.07,
+     "start": [
+      12.959791119234259,
+      77.51132905483247
+     ],
+     "end": [
+      12.96101180145039,
+      77.51156240701675
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "Fortis Hospital Nagarabhavi",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 4,
+     "length_m": 30.28,
+     "start": [
+      12.960143340252497,
+      77.511087320745
+     ],
+     "end": [
+      12.960072111923516,
+      77.51134950667621
+     ],
+     "from_landmark": "Cooperative socity",
+     "to_landmark": "SWD",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 5,
+     "length_m": 89.32,
+     "start": [
+      12.960018527295615,
+      77.51141220331193
+     ],
+     "end": [
+      12.959827713648965,
+      77.51221150159837
+     ],
+     "from_landmark": "JMCN",
+     "to_landmark": "Park Road",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 6,
+     "length_m": 105.25,
+     "start": [
+      12.960331539775975,
+      77.51145310699941
+     ],
+     "end": [
+      12.960096290349394,
+      77.51239389181139
+     ],
+     "from_landmark": "Park road",
+     "to_landmark": "Fortis Hospital Road",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    },
+    {
+     "n": 7,
+     "length_m": 57.09,
+     "start": [
+      12.960449164405915,
+      77.51142762601377
+     ],
+     "end": [
+      12.960544571009368,
+      77.51090995967388
+     ],
+     "from_landmark": "Shanthi Shrunga Home",
+     "to_landmark": "SWD",
+     "work_type": "Resurfacing",
+     "other_work": "Resurfacing"
+    }
+   ],
+   "road": {
+    "road_key": "W0850",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "129",
+     "kind": "S",
+     "street_id": "W0850",
+     "series": "S3129"
+    },
+    "section3_street_id": "W0850",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0081",
+    "W0088",
+    "W0086",
+    "W0018",
+    "W0016",
+    "W0006",
+    "W0030",
+    "W0061",
+    "W0077",
+    "W0088",
+    "W0085",
+    "W0063",
+    "W0061",
+    "W0032",
+    "W0079",
+    "W0088",
+    "W0093",
+    "W0091",
+    "W0076",
+    "W0070",
+    "W0089"
+   ],
+   "street_id": "W0086",
+   "segment_no": "160/S-W0086/S3135",
+   "ward_no": 160,
+   "ward_name": "Rajarajeshwari Nagara",
+   "zone": "RR Nagara",
+   "street_name": "6th Crs",
+   "significant_landmark": "Pantharapalya and Pramodh layout",
+   "total_length_m": 975.21,
+   "job_no": "048-23-000007",
+   "work_name": "Maintenance Resurfacing of Selected Asphalt Road in ward No.48, Jananabharathi",
+   "sanctioned_amount": 15000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RRND/Wo.No/000101/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-08",
+   "dlp_to": "2026-05-07",
+   "contractor_name": "KrishnaK",
+   "contractor_reg_no": "CBSC1CIVIL137202020",
+   "segments": [
+    {
+     "n": 21,
+     "length_m": 87.33,
+     "start": [
+      12.936228427959069,
+      77.52798020839693
+     ],
+     "end": [
+      12.936544737986198,
+      77.52724260091783
+     ],
+     "from_landmark": "Ganesha Nilaya",
+     "to_landmark": "8th Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 22,
+     "length_m": 41.46,
+     "start": [
+      12.936445400996089,
+      77.52807676792146
+     ],
+     "end": [
+      12.936586564075466,
+      77.5277227163315
+     ],
+     "from_landmark": "8th Main",
+     "to_landmark": "Kalabairava Nilaya",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 65.82,
+     "start": [
+      12.943698857833052,
+      77.5266243517399
+     ],
+     "end": [
+      12.943538746863796,
+      77.52720907330514
+     ],
+     "from_landmark": "Mysore Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Laying of Cement Concrete Road"
+    },
+    {
+     "n": 4,
+     "length_m": 44.73,
+     "start": [
+      12.94345509701041,
+      77.52647146582605
+     ],
+     "end": [
+      12.943320472968653,
+      77.5268603861332
+     ],
+     "from_landmark": "Mysore Road",
+     "to_landmark": "Sri Maruthi Nilaya",
+     "work_type": "Concrete Road",
+     "other_work": "Laying of CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 152.54,
+     "start": [
+      12.9403809454298,
+      77.52609193325044
+     ],
+     "end": [
+      12.940873374258109,
+      77.5247783213854
+     ],
+     "from_landmark": "Mysore road Modern Chicken center",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 7,
+     "length_m": 87.07,
+     "start": [
+      12.939441178092526,
+      77.5264808535576
+     ],
+     "end": [
+      12.939739185364592,
+      77.52573788166048
+     ],
+     "from_landmark": "Tarun Home",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 9,
+     "length_m": 28.51,
+     "start": [
+      12.940021507714873,
+      77.52452015876771
+     ],
+     "end": [
+      12.939781010918141,
+      77.5244289636612
+     ],
+     "from_landmark": "W0032",
+     "to_landmark": "Sri Chamundeshwari Nilaya",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 12,
+     "length_m": 102.24,
+     "start": [
+      12.936688515138659,
+      77.52688586711885
+     ],
+     "end": [
+      12.93582323684243,
+      77.52656668424608
+     ],
+     "from_landmark": "W0090",
+     "to_landmark": "W0088",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 13,
+     "length_m": 49.77,
+     "start": [
+      12.935065135566244,
+      77.5276502966881
+     ],
+     "end": [
+      12.934696540665088,
+      77.52761811017992
+     ],
+     "from_landmark": "8th Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 8,
+     "length_m": 86.73,
+     "start": [
+      12.940174432187826,
+      77.52427607774736
+     ],
+     "end": [
+      12.939909101632226,
+      77.52502575516702
+     ],
+     "from_landmark": "Mysore Road Ashwini bar and Restorant",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 14,
+     "length_m": 35.94,
+     "start": [
+      12.93668067275067,
+      77.526915371418
+     ],
+     "end": [
+      12.936557808639854,
+      77.52721846103668
+     ],
+     "from_landmark": "Ganesha Nilaya",
+     "to_landmark": "W0077",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 16,
+     "length_m": 54.4,
+     "start": [
+      12.93752111392835,
+      77.52854079008104
+     ],
+     "end": [
+      12.937412627901294,
+      77.52903029322626
+     ],
+     "from_landmark": "W0087",
+     "to_landmark": "W0091",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 19,
+     "length_m": 49.12,
+     "start": [
+      12.937789061142354,
+      77.52862930297853
+     ],
+     "end": [
+      12.937693645825975,
+      77.52907186746599
+     ],
+     "from_landmark": "W0087",
+     "to_landmark": "No 179 Shamatha Nilaya",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 20,
+     "length_m": 74.38,
+     "start": [
+      12.938743212298439,
+      77.52907723188402
+     ],
+     "end": [
+      12.938079228044572,
+      77.52916038036348
+     ],
+     "from_landmark": "Sai Stich Fashion Shop",
+     "to_landmark": "Akashya Nilaya",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0086",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "160",
+     "kind": "S",
+     "street_id": "W0086",
+     "series": "S3135"
+    },
+    "section3_street_id": "W0086",
+    "note": ""
+   }
+  }
+ ]
+}

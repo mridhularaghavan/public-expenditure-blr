@@ -1,0 +1,152 @@
+{
+ "file": "014-24-000005__1",
+ "job_from_filename": "014-24-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0242",
+    "W0252",
+    "W0266",
+    "W0355",
+    "W0009",
+    "W0011",
+    "W0334",
+    "W0318",
+    "W0429"
+   ],
+   "street_id": "W0002",
+   "segment_no": "11/S-W0002/S13665",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Varadrajaswamy Temple",
+   "total_length_m": 715.37,
+   "job_no": "014-24-000005",
+   "work_name": "Package No. 04 (Package Consists of 04 Works Rs. 10000.00 Lakhs",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/BTP/WP/59/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-07-10",
+   "dlp_to": "2027-07-10",
+   "contractor_name": "ABBUSAMBASIVAREDDY",
+   "contractor_reg_no": "CBSC1CIVIL131332020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 102.79,
+     "start": [
+      13.078668362241375,
+      77.5374698638916
+     ],
+     "end": [
+      13.078751966491968,
+      77.53837645053864
+     ],
+     "from_landmark": "Singapura Main Road",
+     "to_landmark": "Gutte Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and providing covering slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 91.05,
+     "start": [
+      13.078501153655143,
+      77.53744304180147
+     ],
+     "end": [
+      13.078349620775967,
+      77.53826916217805
+     ],
+     "from_landmark": "Singapura main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Providing Precast Covering Slab"
+    },
+    {
+     "n": 3,
+     "length_m": 93.04,
+     "start": [
+      13.077978626092566,
+      77.53734648227693
+     ],
+     "end": [
+      13.077889796296837,
+      77.53817260265352
+     ],
+     "from_landmark": "Singapura main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Providing covering slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 121.26,
+     "start": [
+      13.082947818411807,
+      77.53184258937837
+     ],
+     "end": [
+      13.081913231419673,
+      77.5314885377884
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing covering slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 83.8,
+     "start": [
+      13.082864215583774,
+      77.53213226795198
+     ],
+     "end": [
+      13.082153590400935,
+      77.53187477588655
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of new Rcc Drain and Providing Covering slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 223.43,
+     "start": [
+      13.078213763632727,
+      77.54871368408205
+     ],
+     "end": [
+      13.080126207299385,
+      77.54934668540955
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing covering slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0002",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "S",
+     "street_id": "W0002",
+     "series": "S13665"
+    },
+    "section3_street_id": "W0002",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "file": "085-23-000004__11",
+ "job_from_filename": "085-23-000004__11",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0671",
+    "W0671",
+    "W0675",
+    "W0667",
+    "W0665",
+    "W0688",
+    "W0563",
+    "W0671",
+    "W0702",
+    "W0700",
+    "W0696",
+    "W0688",
+    "W0679",
+    "W0688",
+    "W0675",
+    "W0671",
+    "W0706",
+    "W0644",
+    "W0646",
+    "W0684",
+    "W0665",
+    "W0700"
+   ],
+   "street_id": "W0679",
+   "segment_no": "85/S-W0679/S8614",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "6th Crs D Block",
+   "significant_landmark": "AECS Layout D Block",
+   "total_length_m": 1532.13,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom atWard no.54 Hoodi, 82 Garudacharpalya, 83 Kadugudi, 84 Hagaduru, 85 Doddanekundhi and 149 Varthur under Manya Mukya Mantrigala Amruth Nagarothana Yojana additional Grants in Mahadevapura Constituency Package No Amrtuth MDP-07 G.o SI no.01 to 23. 23 Works",
+   "sanctioned_amount": 178500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/08-P-07/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2026-03-09",
+   "contractor_name": "AsphrainfraEngineerspvtltdashokabhijit",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 82.89,
+     "start": [
+      12.962499128148584,
+      77.71163951406895
+     ],
+     "end": [
+      12.961761329905286,
+      77.7117490621744
+     ],
+     "from_landmark": "W0644",
+     "to_landmark": "W0688",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 5,
+     "length_m": 368.2,
+     "start": [
+      12.961844907995841,
+      77.71248619897275
+     ],
+     "end": [
+      12.961261632569663,
+      77.70914163147961
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 368",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 3,
+     "length_m": 143.95,
+     "start": [
+      12.961689895428474,
+      77.71177584563334
+     ],
+     "end": [
+      12.960414521903887,
+      77.71200388431956
+     ],
+     "from_landmark": "W0706",
+     "to_landmark": "W0688",
+     "work_type": "Road",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 1,
+     "length_m": 239.45,
+     "start": [
+      12.9626316512157,
+      77.71237494597882
+     ],
+     "end": [
+      12.960510284022492,
+      77.71275507025248
+     ],
+     "from_landmark": "W0644",
+     "to_landmark": "W0706",
+     "work_type": "Others",
+     "other_work": "Asphalt road and Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 144.12,
+     "start": [
+      12.961746481871225,
+      77.71210672507735
+     ],
+     "end": [
+      12.960471108636527,
+      77.7123437065663
+     ],
+     "from_landmark": "W0706",
+     "to_landmark": "W0688",
+     "work_type": "Others",
+     "other_work": "Asphalt road and Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 228.2,
+     "start": [
+      12.960387413433356,
+      77.71229051235045
+     ],
+     "end": [
+      12.960059223473023,
+      77.71021185219521
+     ],
+     "from_landmark": "W0675",
+     "to_landmark": "CH 228",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 89.05,
+     "start": [
+      12.962419779478731,
+      77.71095048731533
+     ],
+     "end": [
+      12.961631923744024,
+      77.71109804208682
+     ],
+     "from_landmark": "W0688",
+     "to_landmark": "W0644",
+     "work_type": "Others",
+     "other_work": "Asphalt road and Drains"
+    },
+    {
+     "n": null,
+     "length_m": 236.27,
+     "start": [
+      12.960980942239924,
+      77.7118527644704
+     ],
+     "end": [
+      12.960663186860701,
+      77.70969757537301
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 236",
+     "work_type": "Others",
+     "other_work": "Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W0679",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0679",
+     "series": "S8614"
+    },
+    "section3_street_id": "W0679",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Correction / Certificate Letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 85,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": "AECS Layout D Block",
+   "total_length_m": null,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated road dug by Bescom at Ward No-54; 82-Garudachar Palya; 83-Kadugodi, 84-Hagadur, 85-Doddanekkundhi, and 149-Varthur, Under Manya Mukhya Mantrigala Amurth nagarothana Yojanae Additional Grants in Mahadevapura Constituency package No. MDP-07(GO SL No: 01 to 23) 23 Works",
+   "sanctioned_amount": 178500000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MD/TND/08-P-07/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

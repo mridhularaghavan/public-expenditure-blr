@@ -1,0 +1,458 @@
+{
+ "file": "089-24-000003__1",
+ "job_from_filename": "089-24-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0286",
+    "W0295",
+    "W0299",
+    "W0291",
+    "W0290",
+    "W0047",
+    "W0043",
+    "W0047",
+    "W0053",
+    "W0044",
+    "W0043",
+    "W0028",
+    "W0044",
+    "W0025",
+    "W0035",
+    "W0043",
+    "W0047",
+    "W0053",
+    "W0035",
+    "W0025",
+    "W0016",
+    "W0019",
+    "W0021",
+    "W0152",
+    "W0142",
+    "W0088",
+    "W0099",
+    "W0095",
+    "W0088",
+    "W0099",
+    "W0069",
+    "W0071",
+    "W0075",
+    "W0069",
+    "W0071",
+    "W0075",
+    "W0055",
+    "W0313",
+    "W0309",
+    "W0294",
+    "W0378",
+    "W0335",
+    "W0327",
+    "W0329",
+    "W0315",
+    "W0343",
+    "W0341",
+    "W0325",
+    "W0321",
+    "W0317",
+    "W0309",
+    "W0426",
+    "W0339",
+    "W0323",
+    "W0319",
+    "W0238",
+    "W0273",
+    "W0279",
+    "W0263",
+    "W0259"
+   ],
+   "street_id": "W0313",
+   "segment_no": "51/S-W0313/S13365",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "Mahadevapura",
+   "street_name": "6th Crs",
+   "significant_landmark": "Vijinapura",
+   "total_length_m": 2667.95,
+   "job_no": "089-24-000003",
+   "work_name": "FOOTPATH MAINTAINANCE WORKS IN WARD NO-89 VIJINAPURA WARD AREA",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023-2024",
+   "work_order_no": "EE / KPD/TND / NPW /08(4)/21/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-07-10",
+   "dlp_to": "2026-07-10",
+   "contractor_name": "SRIKPRASAD",
+   "contractor_reg_no": "11951",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 173.09,
+     "start": [
+      13.000241650999588,
+      77.66766160726549
+     ],
+     "end": [
+      13.000313521183918,
+      77.66925752162935
+     ],
+     "from_landmark": "NR Layout 2nd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 2,
+     "length_m": 172.02,
+     "start": [
+      12.999965930644798,
+      77.66768574714662
+     ],
+     "end": [
+      13.000053481691113,
+      77.66927093267442
+     ],
+     "from_landmark": "NR Layout 1st Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 3,
+     "length_m": 55.08,
+     "start": [
+      13.009715268526952,
+      77.66948685050012
+     ],
+     "end": [
+      13.009226569384106,
+      77.66940370202066
+     ],
+     "from_landmark": "4th Cross SP Naidu Layout",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 4,
+     "length_m": 102.62,
+     "start": [
+      13.009943937581244,
+      77.66925752162935
+     ],
+     "end": [
+      13.009031873468013,
+      77.66911268234254
+     ],
+     "from_landmark": "3rd Cross SP Naidu Layout",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain and Missing Covering slab"
+    },
+    {
+     "n": 5,
+     "length_m": 187.49,
+     "start": [
+      13.008780989914518,
+      77.66910731792451
+     ],
+     "end": [
+      13.008679068398411,
+      77.6708346605301
+     ],
+     "from_landmark": "2nd Main Subramani Layout kuvempu Nagara",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 6,
+     "length_m": 87.44,
+     "start": [
+      13.008436024614062,
+      77.66902416944505
+     ],
+     "end": [
+      13.009214809232434,
+      77.66913414001466
+     ],
+     "from_landmark": "4th Cross Subramani Layout",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering slab"
+    },
+    {
+     "n": 7,
+     "length_m": 97.42,
+     "start": [
+      13.008996592983637,
+      77.66844615340234
+     ],
+     "end": [
+      13.009861616745992,
+      77.66858831048012
+     ],
+     "from_landmark": "1st Cross Subramani Layout",
+     "to_landmark": "dead eNd",
+     "work_type": "Others",
+     "other_work": "Desilting of drain and Missing Covering slab"
+    },
+    {
+     "n": 8,
+     "length_m": 124.93,
+     "start": [
+      13.009983137969371,
+      77.66888201236725
+     ],
+     "end": [
+      13.008869844535406,
+      77.66872644424438
+     ],
+     "from_landmark": "2nd Main Subramani Layout",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain and Missing Covering slab"
+    },
+    {
+     "n": 9,
+     "length_m": 246.37,
+     "start": [
+      13.010210500098353,
+      77.66779303550722
+     ],
+     "end": [
+      13.009857696705527,
+      77.67003804445267
+     ],
+     "from_landmark": "Subramani Layout Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain and Missing Covering slab"
+    },
+    {
+     "n": 10,
+     "length_m": 107.42,
+     "start": [
+      13.011896109380086,
+      77.66836166381836
+     ],
+     "end": [
+      13.010939625519526,
+      77.6682221889496
+     ],
+     "from_landmark": "1st Cross Kodandaram Reddy Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain and Missing Covering Slab"
+    },
+    {
+     "n": 11,
+     "length_m": 105.54,
+     "start": [
+      13.011854295955098,
+      77.66862988471986
+     ],
+     "end": [
+      13.010913492028923,
+      77.66850113868715
+     ],
+     "from_landmark": "2nd Cross Kodandaram Reddy Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain and Missing Covering Slab"
+    },
+    {
+     "n": 12,
+     "length_m": 155.07,
+     "start": [
+      13.008814963743918,
+      77.67242521047594
+     ],
+     "end": [
+      13.010160846317856,
+      77.672798037529
+     ],
+     "from_landmark": "Kuvempu Layout Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 13,
+     "length_m": 108.52,
+     "start": [
+      13.009808042854395,
+      77.67163395881654
+     ],
+     "end": [
+      13.009627720890357,
+      77.672618329525
+     ],
+     "from_landmark": "Kuvempu Layout 6th Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 14,
+     "length_m": 34.49,
+     "start": [
+      13.00731488407382,
+      77.66984760761262
+     ],
+     "end": [
+      13.007584062801039,
+      77.67000585794449
+     ],
+     "from_landmark": "1st Cross Muthamma Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 15,
+     "length_m": 42.55,
+     "start": [
+      13.00754224864899,
+      77.67027676105499
+     ],
+     "end": [
+      13.007192054848801,
+      77.67011851072313
+     ],
+     "from_landmark": "2nd Cross Muthamma Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 16,
+     "length_m": 50.17,
+     "start": [
+      13.007531795109868,
+      77.67057716846467
+     ],
+     "end": [
+      13.007124106740745,
+      77.67037868499757
+     ],
+     "from_landmark": "3rd Cross Muthamma Layout",
+     "to_landmark": "Dead End,",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both side and Missing Covering Slab"
+    },
+    {
+     "n": 17,
+     "length_m": 105.27,
+     "start": [
+      13.007458620323735,
+      77.66947478055954
+     ],
+     "end": [
+      13.007035251494422,
+      77.67034381628038
+     ],
+     "from_landmark": "Muthamma Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drainand Missing Covering Slab"
+    },
+    {
+     "n": 18,
+     "length_m": 93.18,
+     "start": [
+      13.004450595253791,
+      77.67002999782564
+     ],
+     "end": [
+      13.003629980865753,
+      77.66985565423967
+     ],
+     "from_landmark": "6th Cross Brindavan Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both Side and Missing Covering Slab"
+    },
+    {
+     "n": 19,
+     "length_m": 110.7,
+     "start": [
+      13.004442755001776,
+      77.66972959041597
+     ],
+     "end": [
+      13.003462721549216,
+      77.66954988241197
+     ],
+     "from_landmark": "4th Cross Brindavan Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both Side and Missing Covering Slab"
+    },
+    {
+     "n": 20,
+     "length_m": 92.4,
+     "start": [
+      13.004578652668233,
+      77.67027139663698
+     ],
+     "end": [
+      13.004421847661872,
+      77.6711028814316
+     ],
+     "from_landmark": "Brindavan Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting Of drain Both side and Missing slab"
+    },
+    {
+     "n": 21,
+     "length_m": 254.46,
+     "start": [
+      13.003130816009065,
+      77.66912877559663
+     ],
+     "end": [
+      13.003109908558608,
+      77.6713201403618
+     ],
+     "from_landmark": "Kothur Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting Of drain Both side and Missing slab"
+    },
+    {
+     "n": 22,
+     "length_m": 161.72,
+     "start": [
+      13.003899163591553,
+      77.66636661003113
+     ],
+     "end": [
+      13.003836441429117,
+      77.66785740852357
+     ],
+     "from_landmark": "Ramaswamy Reddy Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting Of drain Both side and Missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0313",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0313",
+     "series": "S13365"
+    },
+    "section3_street_id": "W0313",
+    "note": ""
+   }
+  }
+ ]
+}

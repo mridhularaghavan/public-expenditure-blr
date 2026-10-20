@@ -1,0 +1,62 @@
+{
+ "file": "064-23-000007__1",
+ "job_from_filename": "064-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0199",
+   "segment_no": "65/S-W0199/S11744",
+   "ward_no": 65,
+   "ward_name": "Kadu Malleshwara Ward",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Polar Bear",
+   "total_length_m": 39.52,
+   "job_no": "064-23-000007",
+   "work_name": "Repairs and Maintenance to Footpath in ward No 64",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "114",
+   "work_order_date": "2023-01-27",
+   "extension_days": 4,
+   "dlp_from": "2023-08-18",
+   "dlp_to": "2024-08-16",
+   "contractor_name": "SURESHBABUP",
+   "contractor_reg_no": "BBMPC1CIVIL722021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 39.52,
+     "start": [
+      13.00365965322514,
+      77.57135248589543
+     ],
+     "end": [
+      13.00366591913333,
+      77.57171721317346
+     ],
+     "from_landmark": "14th A cross",
+     "to_landmark": "Malleshwaram Market road",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0199",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "65",
+     "kind": "S",
+     "street_id": "W0199",
+     "series": "S11744"
+    },
+    "section3_street_id": "W0199",
+    "note": ""
+   }
+  }
+ ]
+}

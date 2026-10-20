@@ -1,0 +1,199 @@
+{
+ "file": "003-23-000004__2",
+ "job_from_filename": "003-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0368",
+    "W0691",
+    "W0346",
+    "W0352",
+    "W0330",
+    "W0360",
+    "W0336",
+    "W"
+   ],
+   "street_id": null,
+   "segment_no": "3/C-W0368/S11545B",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "YELAHANKA",
+   "street_name": "S Krishnappa Lyt, NA, R H B Colony, 6th Crs, 4th Crs, R H B Colony, 7th Crs, 2nd Crs, Church Rd, Lak",
+   "significant_landmark": "Santosh nagara Nuneshwaranagara Thirumalanagara",
+   "total_length_m": 3987.23,
+   "job_no": "003-23-000004",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 86.19,
+     "start": [
+      13.102643,
+      77.560328
+     ],
+     "end": [
+      13.101899,
+      77.560094
+     ],
+     "from_landmark": "WO213",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 43.86,
+     "start": [
+      13.103369,
+      77.561967
+     ],
+     "end": [
+      13.102983,
+      77.561874
+     ],
+     "from_landmark": "WO225",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 78.08,
+     "start": [
+      13.103686,
+      77.562363
+     ],
+     "end": [
+      13.102991,
+      77.562239
+     ],
+     "from_landmark": "WO227",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 134.71,
+     "start": [
+      13.104258,
+      77.562733
+     ],
+     "end": [
+      13.103062,
+      77.562496
+     ],
+     "from_landmark": "WO170",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 36.28,
+     "start": [
+      13.103706,
+      77.562908
+     ],
+     "end": [
+      13.103642,
+      77.563236
+     ],
+     "from_landmark": "WO239",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 98.55,
+     "start": [
+      13.104014,
+      77.563639
+     ],
+     "end": [
+      13.103135,
+      77.563486
+     ],
+     "from_landmark": "WO247",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 51.38,
+     "start": [
+      13.103423,
+      77.5638
+     ],
+     "end": [
+      13.102963,
+      77.563736
+     ],
+     "from_landmark": "WO162",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 63.71,
+     "start": [
+      13.104116,
+      77.564382
+     ],
+     "end": [
+      13.103991,
+      77.564955
+     ],
+     "from_landmark": "WO168",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 79.28,
+     "start": [
+      13.103841,
+      77.564142
+     ],
+     "end": [
+      13.103724,
+      77.56485
+     ],
+     "from_landmark": "WO273",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0368",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "C",
+     "street_id": "W0368",
+     "series": "S11545B"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "file": "049-24-000001__1",
+ "job_from_filename": "049-24-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0156",
+    "W0153",
+    "W0152",
+    "W0114",
+    "W0213",
+    "W0118",
+    "W0136",
+    "W0134",
+    "W0123",
+    "W0106",
+    "W0131",
+    "W0125",
+    "W0115",
+    "W0127",
+    "W0119"
+   ],
+   "street_id": "W0106",
+   "segment_no": "67/S-W0106/S13246",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "West",
+   "street_name": "11th A Crs",
+   "significant_landmark": "Nagapura and surrounding",
+   "total_length_m": 555.52,
+   "job_no": "049-23-000001",
+   "work_name": "Maintenance of roads drains and footpath works in ward no.49 Nagapura for the year 2023-24",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/26/2023-24",
+   "work_order_date": "2024-03-12",
+   "extension_days": 0,
+   "dlp_from": "2024-06-06",
+   "dlp_to": "2027-06-06",
+   "contractor_name": "SURENDRAKUMAR",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 141.35,
+     "start": [
+      13.005039378775216,
+      77.54916429479115
+     ],
+     "end": [
+      13.006216890261802,
+      77.54953309593613
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance of roads drains"
+    },
+    {
+     "n": 2,
+     "length_m": 209.09,
+     "start": [
+      13.000783985814016,
+      77.54660546663614
+     ],
+     "end": [
+      12.998913007315181,
+      77.54678651447095
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance of roads drains"
+    },
+    {
+     "n": 3,
+     "length_m": 205.08,
+     "start": [
+      13.001107455476543,
+      77.5451185240988
+     ],
+     "end": [
+      13.00152449804297,
+      77.54694744250416
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Maintenance of roads drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0106",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "S",
+     "street_id": "W0106",
+     "series": "S13246"
+    },
+    "section3_street_id": "W0106",
+    "note": ""
+   }
+  }
+ ]
+}

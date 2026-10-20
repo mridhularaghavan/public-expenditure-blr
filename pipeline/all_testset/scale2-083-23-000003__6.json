@@ -1,0 +1,166 @@
+{
+ "file": "083-23-000003__6",
+ "job_from_filename": "083-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0235",
+    "W0266",
+    "W0237",
+    "W0478",
+    "W0511",
+    "W0484",
+    "W0507",
+    "W"
+   ],
+   "street_id": "W0235",
+   "segment_no": "83/C-W0235/S023056",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 3rd Crs, I T P L Main Rd, 60 Feet Main Rd",
+   "significant_landmark": "1st Main 1st Cross and 2nd Cross,and Ambedkar Gutt",
+   "total_length_m": 777.26,
+   "job_no": "083-23-000003",
+   "work_name": "Comprehensive development of roads drains and other Civil Improvements works in ward no 83 Under Manya Mukhya Manthrgala Amurth Nagarthana Yojane in Mah",
+   "sanctioned_amount": 144500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/07-02/186/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": null,
+   "dlp_from": "2023-01-20",
+   "dlp_to": "2026-01-19",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 21.92,
+     "start": [
+      12.978541,
+      77.754279
+     ],
+     "end": [
+      12.978345,
+      77.754249
+     ],
+     "from_landmark": "W0478",
+     "to_landmark": "W0484",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 76.74,
+     "start": [
+      12.977521,
+      77.755271
+     ],
+     "end": [
+      12.976829,
+      77.755287
+     ],
+     "from_landmark": "W0496",
+     "to_landmark": "10220",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 188.16,
+     "start": [
+      12.977961,
+      77.753203
+     ],
+     "end": [
+      12.977974,
+      77.754891
+     ],
+     "from_landmark": "W0473",
+     "to_landmark": "W0513",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 28.34,
+     "start": [
+      12.978329,
+      77.754177
+     ],
+     "end": [
+      12.978076,
+      77.75414
+     ],
+     "from_landmark": "W0484",
+     "to_landmark": "W0488",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 183.87,
+     "start": [
+      12.97829,
+      77.75492
+     ],
+     "end": [
+      12.978259,
+      77.753233
+     ],
+     "from_landmark": "W0473",
+     "to_landmark": "ch:186 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 193.43,
+     "start": [
+      12.990871,
+      77.760759
+     ],
+     "end": [
+      12.989188,
+      77.760277
+     ],
+     "from_landmark": "W0266",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 84.8,
+     "start": [
+      12.990939,
+      77.760411
+     ],
+     "end": [
+      12.990202,
+      77.760196
+     ],
+     "from_landmark": "W0266",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0235",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "C",
+     "street_id": "W0235",
+     "series": "S023056"
+    },
+    "section3_street_id": "W0235",
+    "note": ""
+   }
+  }
+ ]
+}

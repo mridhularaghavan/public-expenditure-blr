@@ -1,0 +1,168 @@
+{
+ "file": "WB-RH--41480456-Road.pdf",
+ "job_from_filename": "128-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0202",
+    "W0201",
+    "W0206",
+    "W0227",
+    "W0229",
+    "W0202",
+    "W0223",
+    "W0206"
+   ],
+   "street_id": "W0201",
+   "segment_no": "93/S-W0201/S13668",
+   "ward_no": 93,
+   "ward_name": "Vasanth Nagara",
+   "zone": "East",
+   "street_name": "13th Main",
+   "significant_landmark": "Vasanthangar",
+   "total_length_m": 487.37,
+   "job_no": "128-23-000007",
+   "work_name": "Improvements of Roads & drain At 12th main road, 11th cross Vasanthangar ward No.93",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/AE/WO/160/22-23",
+   "work_order_date": "2023-03-29",
+   "extension_days": 180,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2025-03-26",
+   "contractor_name": "Sridhar",
+   "contractor_reg_no": "12965",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 39.84,
+     "start": [
+      12.99209932,
+      77.5931189
+     ],
+     "end": [
+      12.99198533,
+      77.59346747
+     ],
+     "from_landmark": "12th main road",
+     "to_landmark": "12th main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 92.68,
+     "start": [
+      12.99281683,
+      77.59031529
+     ],
+     "end": [
+      12.99200087,
+      77.59346747
+     ],
+     "from_landmark": "13th main road",
+     "to_landmark": "13th main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 109,
+     "length_m": 25.43,
+     "start": [
+      12.9925009,
+      77.58873893
+     ],
+     "end": [
+      12.99175972,
+      77.58973859
+     ],
+     "from_landmark": "12th main road",
+     "to_landmark": "12th main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 74.59,
+     "start": [
+      12.99198177,
+      77.5934821
+     ],
+     "end": [
+      12.99199092,
+      77.59363379
+     ],
+     "from_landmark": "12th main road",
+     "to_landmark": "12th main road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 29.88,
+     "start": [
+      12.99224271,
+      77.59363379
+     ],
+     "end": [
+      12.99199092,
+      77.59363379
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 31.25,
+     "start": [
+      12.99193506,
+      77.59351822
+     ],
+     "end": [
+      12.99168683,
+      77.5933829
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 6,
+     "length_m": 109.88,
+     "start": [
+      12.99252941,
+      77.58874259
+     ],
+     "end": [
+      12.99239401,
+      77.58974712
+     ],
+     "from_landmark": "12th main road",
+     "to_landmark": "12th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0201",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "93",
+     "kind": "S",
+     "street_id": "W0201",
+     "series": "S13668"
+    },
+    "section3_street_id": "W0201",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

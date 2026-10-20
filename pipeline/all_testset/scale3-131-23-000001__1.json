@@ -1,0 +1,287 @@
+{
+ "file": "131-23-000001__1",
+ "job_from_filename": "131-23-000001__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0024",
+    "W0142",
+    "W0172",
+    "W0132",
+    "W0113",
+    "W0153",
+    "W0137",
+    "W0127",
+    "W0125",
+    "W0148",
+    "W0156",
+    "W0110",
+    "W0128",
+    "W0115",
+    "W0134",
+    "W0154",
+    "W0118",
+    "W0144",
+    "W0124",
+    "W0108",
+    "W0109",
+    "W0102",
+    "W0149",
+    "W0145",
+    "W0104",
+    "W0151",
+    "W0140",
+    "W0130",
+    "W0112",
+    "W0106",
+    "W0126",
+    "W0120",
+    "W0116",
+    "W0114",
+    "W0136",
+    "10131",
+    "W0016",
+    "W0308",
+    "W0306",
+    "W0316",
+    "W0326",
+    "W0318",
+    "W0323",
+    "W0330",
+    "W0332",
+    "W0102"
+   ],
+   "street_id": "W0113",
+   "segment_no": "90/S-W0113/S12817",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Nala Road to Bhaskaran Road",
+   "total_length_m": 3570.95,
+   "job_no": "131-23-000001",
+   "work_name": "Comprehensive Development of Cross Road & Footpath Kodandaram Layout, Cart Street, Thoppe Modaliar Street, Ashoor Khana and Surrounding Area in Ward No:90 & 91 (Package No:04)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000098/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2023-12-02",
+   "dlp_to": "2025-01-02",
+   "contractor_name": "CGCInfraProject",
+   "contractor_reg_no": "CBSC1CIVIL124102022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 3094.09,
+     "start": [
+      12.978349678054226,
+      77.62247644364835
+     ],
+     "end": [
+      12.978358172553007,
+      77.62249656021596
+     ],
+     "from_landmark": "Karumariamma Koil Street Sri Sathyanarayana Temple Street Annaiah Reddy Road 1st Cross 6th Cross and 4th Cross from D Bhaskaran Road to Nala Road",
+     "to_landmark": "Karumariamma Koil Street Sri Sathyanarayana Temple Street Annaiah Reddy Road 1st Cross 6th Cross and 4th Cross from D Bhaskaran Road to Nala Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drains 2 Sides"
+    },
+    {
+     "n": 2,
+     "length_m": 437.96,
+     "start": [
+      12.973460392424812,
+      77.62255925685169
+     ],
+     "end": [
+      12.973571476493342,
+      77.62254886329175
+     ],
+     "from_landmark": "Palani Mudaliar Street RK Mutt Road to Bazaar Street Road",
+     "to_landmark": "Palani Mudaliar Street RK Mutt Road to Bazaar Street Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drains 2 Sides"
+    }
+   ],
+   "road": {
+    "road_key": "W0113",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0113",
+     "series": "S12817"
+    },
+    "section3_street_id": "W0113",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0250",
+    "W0246",
+    "W0244",
+    "W0262",
+    "W0241",
+    "W0246",
+    "W0244",
+    "W0241",
+    "W0237",
+    "W0310",
+    "W0292",
+    "W0298",
+    "W0295",
+    "W0111",
+    "W0114",
+    "W0272",
+    "W0269",
+    "W0261",
+    "W0170",
+    "W0164",
+    "W0166",
+    "W0186",
+    "W0182",
+    "W0288",
+    "W0296",
+    "W0086",
+    "W0308",
+    "W0180",
+    "W0168",
+    "W0184",
+    "W0190",
+    "W0286",
+    "W0194",
+    "W0188",
+    "W0178",
+    "W0100",
+    "W0088",
+    "W0290",
+    "W0294",
+    "W0177",
+    "W0175",
+    "W0115"
+   ],
+   "street_id": "W0298",
+   "segment_no": "91/S-W0298/S12813",
+   "ward_no": 91,
+   "ward_name": "Bharathi Nagara",
+   "zone": "East",
+   "street_name": "P No 1st St",
+   "significant_landmark": "Old Market Road and Armstrong Road",
+   "total_length_m": 1577.33,
+   "job_no": "131-23-000001",
+   "work_name": "Comprehensive Development of Cross Road & Footpath Kodandaram Layout, Cart Street, Thoppe Modaliar Street, Ashoor Khana and Surrounding Area in Ward No:90 & 91 (Package No:04)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000098/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2023-12-02",
+   "dlp_to": "2025-01-02",
+   "contractor_name": "CGCInfraProject",
+   "contractor_reg_no": "CBSC1CIVIL124102022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 138.65,
+     "start": [
+      12.985070369405616,
+      77.60755011811854
+     ],
+     "end": [
+      12.98425687844352,
+      77.60765036568047
+     ],
+     "from_landmark": "Dharmaraj Temple Street and Cross Road",
+     "to_landmark": "Dharmaraj Temple Street and Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 77.29,
+     "start": [
+      12.984666237883044,
+      77.607305534184
+     ],
+     "end": [
+      12.984856215717848,
+      77.60727670043708
+     ],
+     "from_landmark": "Dharmaraj Temple Street Cross Road 1 and Cross Road 2",
+     "to_landmark": "Dharmaraj Temple Street Cross Road 1 and Cross Road 2",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 165.86,
+     "start": [
+      12.984441465983776,
+      77.61185556650163
+     ],
+     "end": [
+      12.984883168709294,
+      77.61050775647165
+     ],
+     "from_landmark": "Old Market Road From Armstrong Road",
+     "to_landmark": "Old Market Road From Armstrong Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 100.56,
+     "start": [
+      12.984813907682947,
+      77.61036291718484
+     ],
+     "end": [
+      12.98548691495156,
+      77.60982245206833
+     ],
+     "from_landmark": "Old Market Road From Armstrong Road",
+     "to_landmark": "Old Market Road From Armstrong Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 1094.97,
+     "start": [
+      12.984472829516807,
+      77.6117965579033
+     ],
+     "end": [
+      12.984470215889205,
+      77.61185757815839
+     ],
+     "from_landmark": "Armstrong Road from Nala Road to Thimmaiah Road",
+     "to_landmark": "Armstrong Road from Nala Road to Thimmaiah Road",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain in 2 Side"
+    }
+   ],
+   "road": {
+    "road_key": "W0298",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "91",
+     "kind": "S",
+     "street_id": "W0298",
+     "series": "S12813"
+    },
+    "section3_street_id": "W0298",
+    "note": ""
+   }
+  }
+ ]
+}

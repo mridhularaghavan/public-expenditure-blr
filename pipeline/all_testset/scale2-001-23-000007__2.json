@@ -1,0 +1,84 @@
+{
+ "file": "001-23-000007__2",
+ "job_from_filename": "001-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0446",
+    "W0493",
+    "W0446",
+    "W0491",
+    "W0493"
+   ],
+   "street_id": "W0493",
+   "segment_no": "2/S-W0493/S4221",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kote bheedi road near Sathyanarayana swamy temple and Near Ganapathi Temple opp to public toilet",
+   "total_length_m": 79.15,
+   "job_no": "001-23-000007",
+   "work_name": "Improvements to roads and drains at A K colony in Kempegowda ward no-01 of Yelahanka Sub division.",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-40/2022-23",
+   "work_order_date": "2022-12-29",
+   "extension_days": 42,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "ANJANKUMARYA",
+   "contractor_reg_no": "CBSC1CIVIL175982021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 60.98,
+     "start": [
+      13.102638760051107,
+      77.59408861398698
+     ],
+     "end": [
+      13.102571491279596,
+      77.59463176131248
+     ],
+     "from_landmark": "Kote bheedi road near Sathyanarayana swamy temple",
+     "to_landmark": "Kote bheedi road near Sathyanarayana swamy temple",
+     "work_type": "Others",
+     "other_work": "Kerb Stone"
+    },
+    {
+     "n": 2,
+     "length_m": 18.17,
+     "start": [
+      13.10280921772959,
+      77.5943534821272
+     ],
+     "end": [
+      13.102648556472607,
+      77.59438432753086
+     ],
+     "from_landmark": "Near Ganapathi Temple opp to public toilet",
+     "to_landmark": "Near Ganapathi Temple opp to public toilet",
+     "work_type": "Others",
+     "other_work": "Kerb stone"
+    }
+   ],
+   "road": {
+    "road_key": "W0493",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0493",
+     "series": "S4221"
+    },
+    "section3_street_id": "W0493",
+    "note": ""
+   }
+  }
+ ]
+}

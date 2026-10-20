@@ -1,0 +1,122 @@
+{
+ "file": "068-23-000001__24",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0060",
+    "W0135",
+    "W0137",
+    "W0133",
+    "W0129",
+    "W0125",
+    "W0062",
+    "W0133",
+    "W0060",
+    "W0062",
+    "W0129"
+   ],
+   "street_id": "W0125",
+   "segment_no": "75/S-W0125/S9648",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": "Pipeline C Crs",
+   "significant_landmark": "J C Nagara and Surrounding",
+   "total_length_m": 585.73,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 37170000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-03-03",
+   "dlp_to": "2026-03-03",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 156.57,
+     "start": [
+      13.00000568786804,
+      77.53138459967484
+     ],
+     "end": [
+      12.999943540012419,
+      77.53105938411973
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Comprehensive Development"
+    },
+    {
+     "n": 3,
+     "length_m": 170.13,
+     "start": [
+      13.001191643509932,
+      77.53006026532822
+     ],
+     "end": [
+      13.000184968975825,
+      77.53080725397213
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Comprehensive Development"
+    },
+    {
+     "n": 4,
+     "length_m": 143.35,
+     "start": [
+      13.000986282012569,
+      77.53078445459181
+     ],
+     "end": [
+      12.999776036280458,
+      77.53036200964392
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Comprehensive Development"
+    },
+    {
+     "n": 5,
+     "length_m": 115.68,
+     "start": [
+      12.999727620883695,
+      77.53006093174318
+     ],
+     "end": [
+      13.00073179836072,
+      77.53033585623308
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Comprehensive Development"
+    }
+   ],
+   "road": {
+    "road_key": "W0125",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0125",
+     "series": "S9648"
+    },
+    "section3_street_id": "W0125",
+    "note": ""
+   }
+  }
+ ]
+}

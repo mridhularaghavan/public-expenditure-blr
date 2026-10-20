@@ -1,0 +1,171 @@
+{
+ "file": "181-23-000001__1",
+ "job_from_filename": "181-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0266",
+    "W0266",
+    "W0266",
+    "W0457",
+    "W0266",
+    "W0467",
+    "W0465",
+    "W0266",
+    "W0461",
+    "W0463",
+    "W0266",
+    "W0266",
+    "W0409"
+   ],
+   "street_id": "W0256",
+   "segment_no": "181/S-W0256/S5550",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": "16th Crs, Kumaraswamy Lyt",
+   "significant_landmark": "Hanumathu slum",
+   "total_length_m": 190.76,
+   "job_no": "181-22-000001",
+   "work_name": "Improvements to flood affected low laying areas by providing drains, culverts grating slabs, shoulder drains, RCC hume pipes in Hanumanthu Slum, K.S. Layout 1st Stage, Bendrenagar and other areas in Ward No-181.",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/41/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-03-02",
+   "dlp_to": "2026-03-01",
+   "contractor_name": "kasiraladiwakar",
+   "contractor_reg_no": "CBSC2CIVIL81322021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 28.11,
+     "start": [
+      12.902171126557828,
+      77.56094522774221
+     ],
+     "end": [
+      12.902008374466893,
+      77.5607467442751
+     ],
+     "from_landmark": "W0266",
+     "to_landmark": "W0457",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 8,
+     "length_m": 18.28,
+     "start": [
+      12.902101188925316,
+      77.56125368177891
+     ],
+     "end": [
+      12.901992033889675,
+      77.56112761795521
+     ],
+     "from_landmark": "w0266",
+     "to_landmark": "w0261",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 11,
+     "length_m": 20.7,
+     "start": [
+      12.902182891765118,
+      77.5610974431038
+     ],
+     "end": [
+      12.902226030853756,
+      77.56091170012952
+     ],
+     "from_landmark": "w0443",
+     "to_landmark": "w0266",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 20,
+     "length_m": 49.89,
+     "start": [
+      12.902082887485529,
+      77.56132811307907
+     ],
+     "end": [
+      12.90197961505027,
+      77.56177604198457
+     ],
+     "from_landmark": "w0457",
+     "to_landmark": "w0409",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 24,
+     "length_m": 60.65,
+     "start": [
+      12.902129131299526,
+      77.56133322604002
+     ],
+     "end": [
+      12.902634054365967,
+      77.56154403090477
+     ],
+     "from_landmark": "w0266",
+     "to_landmark": "w0262",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 27,
+     "length_m": 4.97,
+     "start": [
+      12.902082887485529,
+      77.5613307952881
+     ],
+     "end": [
+      12.90123412100371,
+      77.56135024130344
+     ],
+     "from_landmark": "w0266",
+     "to_landmark": "w0266",
+     "work_type": "Drainage Maintenance",
+     "other_work": "culvert Desilting"
+    },
+    {
+     "n": 28,
+     "length_m": 8.16,
+     "start": [
+      12.901977654180829,
+      77.56177872419359
+     ],
+     "end": [
+      12.901936475919115,
+      77.56184108555318
+     ],
+     "from_landmark": "w0409",
+     "to_landmark": "w0409",
+     "work_type": "Drainage Maintenance",
+     "other_work": "culvert Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0256",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0256",
+     "series": "S5550"
+    },
+    "section3_street_id": "W0256",
+    "note": ""
+   }
+  }
+ ]
+}

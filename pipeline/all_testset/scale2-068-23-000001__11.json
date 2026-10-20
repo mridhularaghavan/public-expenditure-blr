@@ -1,0 +1,167 @@
+{
+ "file": "068-23-000001__11",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0229",
+    "W0200",
+    "W0204",
+    "W0224",
+    "W0210",
+    "W0235",
+    "W0192",
+    "W"
+   ],
+   "street_id": "W0229, W0200, W0204, W0224,",
+   "segment_no": "102/C-W0229/S105544",
+   "ward_no": 102,
+   "ward_name": "Vrisabhavathi Nagar",
+   "zone": "WEST",
+   "street_name": "NA, Kaveri Nagar Near Society Mahadevpura Post Whitefield Rd, Maheshwari Nagar Ambedkar Rd, Mahadey",
+   "significant_landmark": "Vrushabhavathinagara",
+   "total_length_m": 1294.19,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68, 74, 75 & 102",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2023-02-03",
+   "dlp_to": "2026-02-03",
+   "contractor_name": "SRI.T.N.NIJAGUNA GOWDA M/S NIJAGUNA LAND DEVELOPERS AND BUILDERS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 119.34,
+     "start": [
+      12.9874701,
+      77.526799
+     ],
+     "end": [
+      12.987779,
+      77.525745
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 145.77,
+     "start": [
+      12.988176,
+      77.524501
+     ],
+     "end": [
+      12.987766,
+      77.525777
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 151.0,
+     "start": [
+      12.986491,
+      77.524096
+     ],
+     "end": [
+      12.985168,
+      77.523753
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 150.36,
+     "start": [
+      12.985669,
+      77.523103
+     ],
+     "end": [
+      12.98701,
+      77.523323
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 63.47,
+     "start": [
+      12.98752,
+      77.523431
+     ],
+     "end": [
+      12.986958,
+      77.523313
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 336.43,
+     "start": [
+      12.987789,
+      77.526854
+     ],
+     "end": [
+      12.98855,
+      77.523866
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 267.82,
+     "start": [
+      12.987264,
+      77.523421
+     ],
+     "end": [
+      12.986506,
+      77.525763
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0229",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "102",
+     "kind": "C",
+     "street_id": "W0229",
+     "series": "S105544"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

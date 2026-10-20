@@ -1,0 +1,229 @@
+{
+ "file": "221-23-000003__1",
+ "job_from_filename": "221-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0880",
+    "W0868",
+    "W0874",
+    "W0878",
+    "W0884",
+    "W0872",
+    "W1009",
+    "W1011",
+    "W0872",
+    "W1011",
+    "W0880",
+    "W1011",
+    "W1013",
+    "W1013",
+    "W0872",
+    "W1013",
+    "W1013",
+    "W0872",
+    "W1011",
+    "W1013",
+    "W0880",
+    "W1011",
+    "W0884"
+   ],
+   "street_id": "W1009",
+   "segment_no": "197/S-W1009/S12492",
+   "ward_no": 197,
+   "ward_name": "Vasanthpura",
+   "zone": "Bommanahalli",
+   "street_name": "5th Crs",
+   "significant_landmark": "PNB LAYOUT",
+   "total_length_m": 619.04,
+   "job_no": "221-23-000003",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT PNB LAYOUT IN WARD NO 221 KONANAKUNTE",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BSD/ONLINEWO/227/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 3,
+   "dlp_from": "2023-12-20",
+   "dlp_to": "2024-12-20",
+   "contractor_name": "KJRAJU",
+   "contractor_reg_no": "CBSC1CIVIL116322019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 149.53,
+     "start": [
+      12.879510964602717,
+      77.56311178207399
+     ],
+     "end": [
+      12.878187909132569,
+      77.56286501884462
+     ],
+     "from_landmark": "4th cross PNB Layout North side",
+     "to_landmark": "south side",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 58.28,
+     "start": [
+      12.87945867005269,
+      77.56331117859918
+     ],
+     "end": [
+      12.87894618288498,
+      77.56333172321321
+     ],
+     "from_landmark": "1ST MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 51.21,
+     "start": [
+      12.87888865874971,
+      77.56332443879516
+     ],
+     "end": [
+      12.878438924146034,
+      77.56332244348526
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "2ND MAIN",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 5,
+     "length_m": 33.87,
+     "start": [
+      12.878370940938064,
+      77.56322443485261
+     ],
+     "end": [
+      12.878072860500708,
+      77.56316100618362
+     ],
+     "from_landmark": "2ND MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 62.48,
+     "start": [
+      12.879411604948357,
+      77.56377160549165
+     ],
+     "end": [
+      12.878867740879056,
+      77.56362676620485
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 51.09,
+     "start": [
+      12.878820675663732,
+      77.56361603736879
+     ],
+     "end": [
+      12.878370940938064,
+      77.56351947784425
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "2ND MAIN",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 34.44,
+     "start": [
+      12.87829777282319,
+      77.5635087490082
+     ],
+     "end": [
+      12.877994418221435,
+      77.56344437599184
+     ],
+     "from_landmark": "2ND MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 66.86,
+     "start": [
+      12.878977559680465,
+      77.56305277347566
+     ],
+     "end": [
+      12.878841593538306,
+      77.563653588295
+     ],
+     "from_landmark": "4TH CROSS",
+     "to_landmark": "2ND CROSS",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 66.71,
+     "start": [
+      12.878465071528817,
+      77.56294816732408
+     ],
+     "end": [
+      12.878323875629423,
+      77.5635462999344
+     ],
+     "from_landmark": "4TH CROSS",
+     "to_landmark": "2ND CROSS",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 11,
+     "length_m": 44.57,
+     "start": [
+      12.878300342971789,
+      77.56285429000856
+     ],
+     "end": [
+      12.878394473589056,
+      77.56245464086534
+     ],
+     "from_landmark": "4TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W1009",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "197",
+     "kind": "S",
+     "street_id": "W1009",
+     "series": "S12492"
+    },
+    "section3_street_id": "W1009",
+    "note": ""
+   }
+  }
+ ]
+}

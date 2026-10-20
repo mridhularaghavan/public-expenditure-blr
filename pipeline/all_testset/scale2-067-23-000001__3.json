@@ -1,0 +1,146 @@
+{
+ "file": "067-23-000001__3",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0012",
+    "W0005",
+    "W0007",
+    "W0014",
+    "W0009",
+    "W0013",
+    "10018",
+    "W"
+   ],
+   "street_id": "W0012",
+   "segment_no": null,
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "Kamalammana gundi ground surrounding roads",
+   "total_length_m": 1068.41,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.67 & 102",
+   "sanctioned_amount": null,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-01-19",
+   "dlp_to": "2026-01-19",
+   "contractor_name": "SRINIVASA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 317.23,
+     "start": [
+      13.009238,
+      77.54872
+     ],
+     "end": [
+      13.008626,
+      77.548106
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 71.43,
+     "start": [
+      13.009275,
+      77.547569
+     ],
+     "end": [
+      13.009139,
+      77.548213
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 69.84,
+     "start": [
+      13.008867,
+      77.547494
+     ],
+     "end": [
+      13.008752,
+      77.548127
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 67.55,
+     "start": [
+      13.008449,
+      77.547419
+     ],
+     "end": [
+      13.008334,
+      77.548031
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 268.91,
+     "start": [
+      13.010184,
+      77.548513
+     ],
+     "end": [
+      13.007822,
+      77.547956
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 273.45,
+     "start": [
+      13.010341,
+      77.547752
+     ],
+     "end": [
+      13.007905,
+      77.547323
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0012",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0012",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

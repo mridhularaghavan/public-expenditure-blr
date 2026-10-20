@@ -1,0 +1,115 @@
+{
+ "file": "052-23-000005__1",
+ "job_from_filename": "052-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0008",
+    "W0021",
+    "W0002",
+    "W0023",
+    "W0008",
+    "W0021",
+    "W0029",
+    "W0047",
+    "W0041",
+    "W0006",
+    "W0033",
+    "W0023",
+    "W0027",
+    "W0039",
+    "W0025",
+    "W0051",
+    "W0049",
+    "W0035",
+    "W0037",
+    "W0012"
+   ],
+   "street_id": "W0012",
+   "segment_no": "68/S-W0012/S12017",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "Ganesha Block 6th Crs",
+   "significant_landmark": "J.C.NGARA AND SURROUNDING",
+   "total_length_m": 699.24,
+   "job_no": "052-23-000005",
+   "work_name": "IMPROVEMENTS OF CC ROAD AT CROSS ROAD AT 7TH MAIN OF J.C.NAGARA AND SURROUNDING AREA IN WARD NO.52 MAHALAKSHMIPURAM",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/145/2023-24",
+   "work_order_date": "2023-05-22",
+   "extension_days": 0,
+   "dlp_from": "2023-10-13",
+   "dlp_to": "2025-10-13",
+   "contractor_name": "RANGARAJ K",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 201.67,
+     "start": [
+      13.012446127224727,
+      77.54047929954788
+     ],
+     "end": [
+      13.011006981907954,
+      77.53992945056811
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to cc road and drain"
+    },
+    {
+     "n": 3,
+     "length_m": 372.63,
+     "start": [
+      13.010848980612156,
+      77.54342904857137
+     ],
+     "end": [
+      13.011012520377585,
+      77.54021377313458
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to cc road and drain"
+    },
+    {
+     "n": 6,
+     "length_m": 124.94,
+     "start": [
+      13.010471646861909,
+      77.54220563968366
+     ],
+     "end": [
+      13.010363710393392,
+      77.54335227597082
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to cc road and drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0012",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0012",
+     "series": "S12017"
+    },
+    "section3_street_id": "W0012",
+    "note": ""
+   }
+  }
+ ]
+}

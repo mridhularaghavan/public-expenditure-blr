@@ -1,0 +1,342 @@
+{
+ "file": "031-23-000005__6",
+ "job_from_filename": "031-23-000005__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0127",
+    "W0110",
+    "W0112",
+    "W0114",
+    "W0122",
+    "W0120",
+    "W0118",
+    "W0116",
+    "W0307",
+    "W0291",
+    "W0230",
+    "W0230",
+    "W0301",
+    "W0247",
+    "W0287",
+    "W0294",
+    "W0143",
+    "W0205",
+    "W0211",
+    "W0161",
+    "W0149",
+    "W0213",
+    "W0100",
+    "W0143",
+    "W0205",
+    "W0211",
+    "W0161",
+    "W0149",
+    "W0217",
+    "W0213",
+    "W0174",
+    "W0180",
+    "W0176",
+    "W0161",
+    "W0217",
+    "W0174",
+    "W0211",
+    "W0215",
+    "W0178",
+    "W0174",
+    "W0172",
+    "W0180",
+    "W0176",
+    "W0205",
+    "W0211",
+    "W0207",
+    "W0178",
+    "W0205",
+    "W0178",
+    "W0172",
+    "W0180",
+    "W0191",
+    "W0195",
+    "W0251",
+    "W0170",
+    "W0174"
+   ],
+   "street_id": "W0204",
+   "segment_no": "31/S-W0204/S12226",
+   "ward_no": 31,
+   "ward_name": "Kushalnagar",
+   "zone": "East",
+   "street_name": "5th Crs, Karurmnama Nagar",
+   "significant_landmark": "BDA Layout",
+   "total_length_m": 1382.25,
+   "job_no": "031-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Ashoknagar Slum, Basavanagar Slum, Saukarlane Slum, Kushalnagar, BDA Layout, Anwar Layout P & T Colony, Sophia School & surrounding area in ward no 31, Kushalnagar Package No 01, (Govt Sl No: 1,2,3,5,6,7,9,10,11,12)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/WO/000075/2022-23",
+   "work_order_date": "2022-12-05",
+   "extension_days": 0,
+   "dlp_from": "2023-08-10",
+   "dlp_to": "2024-08-09",
+   "contractor_name": "SundeepConstructionsPropASandisepChowdtry",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 20,
+     "length_m": 171.33,
+     "start": [
+      13.016648129467946,
+      77.61375860714514
+     ],
+     "end": [
+      13.0180790131405,
+      77.6143451417862
+     ],
+     "from_landmark": "Ashoknagar",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 21,
+     "length_m": 104.75,
+     "start": [
+      13.010679643889178,
+      77.61520064430337
+     ],
+     "end": [
+      13.010420659518864,
+      77.61452248253872
+     ],
+     "from_landmark": "Muslim Colony",
+     "to_landmark": "BWSSB Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 22,
+     "length_m": 113.25,
+     "start": [
+      13.010765966584284,
+      77.61475333648247
+     ],
+     "end": [
+      13.011196214099357,
+      77.61380584167647
+     ],
+     "from_landmark": "Muslim Colony",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 23,
+     "length_m": 112.82,
+     "start": [
+      13.01311289879181,
+      77.61457008308902
+     ],
+     "end": [
+      13.01275784305373,
+      77.61554547689228
+     ],
+     "from_landmark": "Karumariyamma Nagara",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 120.53,
+     "start": [
+      13.016831846422118,
+      77.61584512012921
+     ],
+     "end": [
+      13.016487789654422,
+      77.61690008585683
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 195.44,
+     "start": [
+      13.01681147468438,
+      77.6158424727767
+     ],
+     "end": [
+      13.015833262921738,
+      77.6167530953012
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 23.73,
+     "start": [
+      13.015825985421026,
+      77.61678403051569
+     ],
+     "end": [
+      13.01602752931777,
+      77.61685592420041
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 119.39,
+     "start": [
+      13.01658057443505,
+      77.61649565679026
+     ],
+     "end": [
+      13.015556950108795,
+      77.61616321977579
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 46.4,
+     "start": [
+      13.016552885779616,
+      77.61598407116158
+     ],
+     "end": [
+      13.016412953996515,
+      77.61638753441609
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 151.12,
+     "start": [
+      13.016746294858283,
+      77.61601694915485
+     ],
+     "end": [
+      13.015444115623934,
+      77.61563074244748
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 52.5,
+     "start": [
+      13.014689430481736,
+      77.61438414856883
+     ],
+     "end": [
+      13.015140034447924,
+      77.61452887033656
+     ],
+     "from_landmark": "Anwar Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Road"
+    },
+    {
+     "n": 17,
+     "length_m": 39.03,
+     "start": [
+      13.014713650275526,
+      77.61461508156776
+     ],
+     "end": [
+      13.010504921365897,
+      77.61472078271703
+     ],
+     "from_landmark": "Anwar Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Road"
+    },
+    {
+     "n": 19,
+     "length_m": 36.44,
+     "start": [
+      13.014884711596011,
+      77.61525888855248
+     ],
+     "end": [
+      13.014569340871423,
+      77.61516768010493
+     ],
+     "from_landmark": "Anwar Layout Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 8,
+     "length_m": 46.37,
+     "start": [
+      13.016094254004063,
+      77.61679267922992
+     ],
+     "end": [
+      13.01622269897782,
+      77.61638546028838
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 49.15,
+     "start": [
+      13.015831904332732,
+      77.61674009649676
+     ],
+     "end": [
+      13.015968703565632,
+      77.61630873418359
+     ],
+     "from_landmark": "BDA Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0204",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0204",
+     "series": "S12226"
+    },
+    "section3_street_id": "W0204",
+    "note": ""
+   }
+  }
+ ]
+}

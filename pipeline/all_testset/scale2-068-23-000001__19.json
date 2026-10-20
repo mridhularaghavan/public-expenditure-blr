@@ -1,0 +1,207 @@
+{
+ "file": "068-23-000001__19",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0187",
+    "W0207",
+    "W0209",
+    "W0225",
+    "W0116",
+    "W0189",
+    "W0193",
+    "W0197",
+    "W0195",
+    "W0197",
+    "W0195",
+    "W0193",
+    "W0191",
+    "W0189",
+    "W0187",
+    "W0185",
+    "W0181"
+   ],
+   "street_id": "W0189",
+   "segment_no": "68/S-W0189/S12365",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "4th Crs, J C Nagar",
+   "significant_landmark": "Mahalakshmipuram and surroundings",
+   "total_length_m": 856.7,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68 CONSTRUCTION OF RCC DRAINS AND CONCRETE ROADS AND OTHER IMPROVEMENTS WORKS IN 4TH 5TH CROSS ROAD AT J.C.NAGARA IN WARD NO.68",
+   "sanctioned_amount": 36070000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-03-30",
+   "dlp_to": "2026-03-30",
+   "contractor_name": "GIRISH",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 277.48,
+     "start": [
+      13.004148408935716,
+      77.54082328661751
+     ],
+     "end": [
+      13.004913794786663,
+      77.53839590453599
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and drains"
+    },
+    {
+     "n": 2,
+     "length_m": 47.48,
+     "start": [
+      13.004821388194355,
+      77.539969018112
+     ],
+     "end": [
+      13.004422341016348,
+      77.5398131088178
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 57.95,
+     "start": [
+      13.004497392523298,
+      77.53950633760296
+     ],
+     "end": [
+      13.004984752523297,
+      77.53969576328197
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and drains"
+    },
+    {
+     "n": 4,
+     "length_m": 59.45,
+     "start": [
+      13.005064797124561,
+      77.53946107360296
+     ],
+     "end": [
+      13.004585613815864,
+      77.53921799328197
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 5,
+     "length_m": 80.12,
+     "start": [
+      13.00536458336404,
+      77.53925957725953
+     ],
+     "end": [
+      13.00470386700361,
+      77.53889645343763
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 58.52,
+     "start": [
+      13.00560830405495,
+      77.53909460775952
+     ],
+     "end": [
+      13.005143840718855,
+      77.53885656543763
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "roads and drains"
+    },
+    {
+     "n": 7,
+     "length_m": 92.18,
+     "start": [
+      13.0056966174777,
+      77.53882303275952
+     ],
+     "end": [
+      13.004977026209822,
+      77.53840059293763
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 8,
+     "length_m": 78.1,
+     "start": [
+      13.005716242593017,
+      77.53848441139522
+     ],
+     "end": [
+      13.005091506767302,
+      77.53815584310242
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 9,
+     "length_m": 105.42,
+     "start": [
+      13.006033105293731,
+      77.53834359605874
+     ],
+     "end": [
+      13.00519903461683,
+      77.53788427099637
+     ],
+     "from_landmark": "end",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Roads and Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0189",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0189",
+     "series": "S12365"
+    },
+    "section3_street_id": "W0189",
+    "note": ""
+   }
+  }
+ ]
+}

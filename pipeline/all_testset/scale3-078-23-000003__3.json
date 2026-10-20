@@ -1,0 +1,105 @@
+{
+ "file": "078-23-000003__3",
+ "job_from_filename": "078-23-000003__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0178",
+    "W0180",
+    "W0271",
+    "W0219",
+    "W0178",
+    "W0180",
+    "W0271",
+    "W0279",
+    "W0180",
+    "W0275"
+   ],
+   "street_id": "W0271",
+   "segment_no": "61/S-W0271/S5435",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Pottery Town",
+   "total_length_m": 305.78,
+   "job_no": "078-23-000003",
+   "work_name": "Improvements & Construction Of Road & Drain At Pottery Town 3rd And 2nd Cross Pottery Town & Surrounding Area In Ward No 61 S.K Garden (New Ward No 78)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000081/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": null,
+   "dlp_from": "2023-02-23",
+   "dlp_to": "2024-02-22",
+   "contractor_name": "SriCJayakumar",
+   "contractor_reg_no": "8608",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 138.71,
+     "start": [
+      13.000684479590435,
+      77.60812213101711
+     ],
+     "end": [
+      13.001827536691444,
+      77.60862792558585
+     ],
+     "from_landmark": "Willimas Town",
+     "to_landmark": "Pottery Town",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 137.54,
+     "start": [
+      13.000676198481784,
+      77.60815057837645
+     ],
+     "end": [
+      13.001811032125412,
+      77.60864751996169
+     ],
+     "from_landmark": "Williams Town",
+     "to_landmark": "Pottery Town",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 29.53,
+     "start": [
+      13.000094723332623,
+      77.60876547869739
+     ],
+     "end": [
+      13.001051666525665,
+      77.60851492374309
+     ],
+     "from_landmark": "Pottery Town",
+     "to_landmark": "Pottery Town",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0271",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0271",
+     "series": "S5435"
+    },
+    "section3_street_id": "W0271",
+    "note": ""
+   }
+  }
+ ]
+}

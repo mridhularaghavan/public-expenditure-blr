@@ -1,0 +1,692 @@
+{
+ "file": "100-23-000001__1",
+ "job_from_filename": "100-23-000001__1",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0344",
+    "W0393",
+    "W0397",
+    "W0391",
+    "W0391",
+    "W0190",
+    "W0198",
+    "W0461",
+    "W0457",
+    "W0388",
+    "W0465",
+    "W0390",
+    "W0471",
+    "W0469",
+    "W0400",
+    "W0404"
+   ],
+   "street_id": "W0471",
+   "segment_no": "27/S-W0471/S13172",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "BANASAWADI",
+   "total_length_m": 1153.45,
+   "job_no": "100-23-000001",
+   "work_name": "Comprehensive development of Roads and Drains In 1) OMBR Layout and surrounding area in ward no 27, banasawadi. 2) Sampige Road and Indira Street and Jal Jawan Nagar cross Roads 3) Raj Kumar park and surrounding area, 4) Erappa Reddy Layout and Lakshmamma Layout 5) Footpath in HRBR Layout, 8th Main Road 6) Ramaiah Layout 7) Janakiram Layout 8) Jal Bharath Nagar 9) Jeevanahalli and ITC Colony 10) Hutchins Cross Roads and D Costa Cross Road In ward no 27,28,49,59 (Package-2)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/74/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": 6,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "RLOKESH",
+   "contractor_reg_no": "CBSC1CIVIL170082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 145.11,
+     "start": [
+      13.013219761969541,
+      77.65769183635712
+     ],
+     "end": [
+      13.01336872144344,
+      77.65636280179025
+     ],
+     "from_landmark": "W0407",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 3,
+     "length_m": 103.28,
+     "start": [
+      13.014657086491466,
+      77.65698775649072
+     ],
+     "end": [
+      13.013743733055957,
+      77.65681475400926
+     ],
+     "from_landmark": "BM RD",
+     "to_landmark": "W0336",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 4,
+     "length_m": 24.16,
+     "start": [
+      13.013677093403187,
+      77.65680804848672
+     ],
+     "end": [
+      13.013464107726188,
+      77.65676379203798
+     ],
+     "from_landmark": "W0336",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 188.26,
+     "start": [
+      13.014187996949925,
+      77.64670819044115
+     ],
+     "end": [
+      13.01441535522298,
+      77.64498621225358
+     ],
+     "from_landmark": "W0213",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 155.67,
+     "start": [
+      13.013767252929123,
+      77.64661967754365
+     ],
+     "end": [
+      13.013931891978826,
+      77.64519274234773
+     ],
+     "from_landmark": "W0213",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 7,
+     "length_m": 109.71,
+     "start": [
+      13.011023252670915,
+      77.64819681644441
+     ],
+     "end": [
+      13.010879518487034,
+      77.64919862151147
+     ],
+     "from_landmark": "W0455",
+     "to_landmark": "W0467",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 8,
+     "length_m": 39.44,
+     "start": [
+      13.010836398215615,
+      77.64927104115488
+     ],
+     "end": [
+      13.010780211184032,
+      77.64963045716286
+     ],
+     "from_landmark": "W0467",
+     "to_landmark": "W0469",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 9,
+     "length_m": 387.82,
+     "start": [
+      13.009674761415353,
+      77.64897197484972
+     ],
+     "end": [
+      13.012721923078443,
+      77.65041768550874
+     ],
+     "from_landmark": "W0372",
+     "to_landmark": "W0406",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    }
+   ],
+   "road": {
+    "road_key": "W0471",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0471",
+     "series": "S13172"
+    },
+    "section3_street_id": "W0471",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0103",
+    "W0031",
+    "W0107",
+    "W0103",
+    "W0029",
+    "W0114"
+   ],
+   "street_id": "W0103",
+   "segment_no": "49/S-W0103/S13167",
+   "ward_no": 49,
+   "ward_name": "Lingarajapura",
+   "zone": "East",
+   "street_name": "7th A Crs Lingarajpura",
+   "significant_landmark": "SIDDARTHA SCHOOL ROAD",
+   "total_length_m": 326.27,
+   "job_no": "100-23-000001",
+   "work_name": "Comprehensive development of Roads and Drains In 1) OMBR Layout and surrounding area in ward no 27, banasawadi. 2) Sampige Road and Indira Street and Jal Jawan Nagar cross Roads 3) Raj Kumar park and surrounding area, 4) Erappa Reddy Layout and Lakshmamma Layout 5) Footpath in HRBR Layout, 8th Main Road 6) Ramaiah Layout 7) Janakiram Layout 8) Jal Bharath Nagar 9) Jeevanahalli and ITC Colony 10) Hutchins Cross Roads and D Costa Cross Road In ward no 27,28,49,59 (Package-2)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/74/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": 6,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "RLOKESH",
+   "contractor_reg_no": "CBSC1CIVIL170082021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 147.1,
+     "start": [
+      13.010014498275412,
+      77.62165367603303
+     ],
+     "end": [
+      13.01117482681093,
+      77.62230545282365
+     ],
+     "from_landmark": "W0114",
+     "to_landmark": "W0112",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 3,
+     "length_m": 179.17,
+     "start": [
+      13.011433547973807,
+      77.62098044157028
+     ],
+     "end": [
+      13.011185280196495,
+      77.62261390686037
+     ],
+     "from_landmark": "W0114",
+     "to_landmark": "CROSS ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    }
+   ],
+   "road": {
+    "road_key": "W0103",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "49",
+     "kind": "S",
+     "street_id": "W0103",
+     "series": "S13167"
+    },
+    "section3_street_id": "W0103",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0106",
+    "W0149",
+    "W0147",
+    "W0147",
+    "W0149",
+    "W0147",
+    "W0147",
+    "W0052",
+    "W0131",
+    "W0012",
+    "W0133",
+    "W0103",
+    "W0014",
+    "W0107",
+    "W0103",
+    "W0065",
+    "W0026",
+    "W0030",
+    "W0026",
+    "W0030",
+    "W0036",
+    "W0036",
+    "W0075",
+    "W0145",
+    "W0143",
+    "W0064"
+   ],
+   "street_id": "W0064",
+   "segment_no": "59/S-W0064/S13169",
+   "ward_no": 59,
+   "ward_name": "Maruthi Seva Nagar",
+   "zone": "East",
+   "street_name": "Carleston Rd",
+   "significant_landmark": "MS NAGARA",
+   "total_length_m": 2116.61,
+   "job_no": "100-23-000001",
+   "work_name": "Comprehensive development of Roads and Drains In 1) OMBR Layout and surrounding area in ward no 27, banasawadi. 2) Sampige Road and Indira Street and Jal Jawan Nagar cross Roads 3) Raj Kumar park and surrounding area, 4) Erappa Reddy Layout and Lakshmamma Layout 5) Footpath in HRBR Layout, 8th Main Road 6) Ramaiah Layout 7) Janakiram Layout 8) Jal Bharath Nagar 9) Jeevanahalli and ITC Colony 10) Hutchins Cross Roads and D Costa Cross Road In ward no 27,28,49,59 (Package-2)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/74/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": 6,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "RLOKESH",
+   "contractor_reg_no": "CBSC1CIVIL170082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 242.68,
+     "start": [
+      13.000815305163647,
+      77.62707442045213
+     ],
+     "end": [
+      12.999448464128305,
+      77.62878566980363
+     ],
+     "from_landmark": "W0153",
+     "to_landmark": "M0028",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 2,
+     "length_m": 137.06,
+     "start": [
+      13.00035795001473,
+      77.62753039598466
+     ],
+     "end": [
+      13.000710766918221,
+      77.62874007225038
+     ],
+     "from_landmark": "W0106",
+     "to_landmark": "W0149",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 3,
+     "length_m": 180.9,
+     "start": [
+      12.999798668858483,
+      77.62826800346376
+     ],
+     "end": [
+      13.001207323191855,
+      77.62910217046739
+     ],
+     "from_landmark": "M0028",
+     "to_landmark": "W0106",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 4,
+     "length_m": 292.4,
+     "start": [
+      13.001403331973721,
+      77.62376993894577
+     ],
+     "end": [
+      13.000553959467476,
+      77.62632340192796
+     ],
+     "from_landmark": "M0028",
+     "to_landmark": "W0077",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 181.02,
+     "start": [
+      13.000439832690237,
+      77.62982904911043
+     ],
+     "end": [
+      13.003802466917833,
+      77.63138204813005
+     ],
+     "from_landmark": "W0125",
+     "to_landmark": "10225",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 290.45,
+     "start": [
+      13.004837380712036,
+      77.62707173824312
+     ],
+     "end": [
+      13.00405858234971,
+      77.62963056564331
+     ],
+     "from_landmark": "W0093",
+     "to_landmark": "W0125",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 7,
+     "length_m": 30.33,
+     "start": [
+      13.004393100066608,
+      77.62840479612352
+     ],
+     "end": [
+      13.004134371559463,
+      77.62831628322603
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "W0014",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 8,
+     "length_m": 262.9,
+     "start": [
+      13.004040288399061,
+      77.62470602989198
+     ],
+     "end": [
+      13.003308529266889,
+      77.6234132051468
+     ],
+     "from_landmark": "W0077",
+     "to_landmark": "W0032",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 9,
+     "length_m": 108.83,
+     "start": [
+      13.003658728549423,
+      77.62451827526094
+     ],
+     "end": [
+      13.004045515242245,
+      77.62359559535982
+     ],
+     "from_landmark": "W0077",
+     "to_landmark": "W0065",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 10,
+     "length_m": 96.93,
+     "start": [
+      13.003292848690428,
+      77.62435734272005
+     ],
+     "end": [
+      13.003627367439798,
+      77.6235312234344
+     ],
+     "from_landmark": "W0077",
+     "to_landmark": "W0065",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 13,
+     "length_m": 37.96,
+     "start": [
+      13.00213248328302,
+      77.6239174604416
+     ],
+     "end": [
+      13.002278835975776,
+      77.62360095977785
+     ],
+     "from_landmark": "W0077",
+     "to_landmark": "W0036",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 14,
+     "length_m": 48.1,
+     "start": [
+      13.00230758381602,
+      77.62352854013444
+     ],
+     "end": [
+      13.002490524539398,
+      77.62312620878221
+     ],
+     "from_landmark": "W0075",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 15,
+     "length_m": 85.68,
+     "start": [
+      13.002864245883677,
+      77.6233032345772
+     ],
+     "end": [
+      13.002333718213324,
+      77.62357950210573
+     ],
+     "from_landmark": "W0036",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 16,
+     "length_m": 121.37,
+     "start": [
+      12.998962358236062,
+      77.6228365302086
+     ],
+     "end": [
+      12.998565109703215,
+      77.6238799095154
+     ],
+     "from_landmark": "M0028",
+     "to_landmark": "W0077",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    }
+   ],
+   "road": {
+    "road_key": "W0064",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "59",
+     "kind": "S",
+     "street_id": "W0064",
+     "series": "S13169"
+    },
+    "section3_street_id": "W0064",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0196",
+    "W0168",
+    "W0339",
+    "W0170",
+    "W0198",
+    "W0325",
+    "W0170",
+    "W0329",
+    "W0337",
+    "W0321",
+    "W0009",
+    "W0005",
+    "W0011",
+    "I0014",
+    "W0025",
+    "W0031",
+    "W0023",
+    "W0043",
+    "W0041",
+    "W0039",
+    "W0035",
+    "W0033",
+    "W0037",
+    "W0043",
+    "W0075",
+    "W0073",
+    "W0246",
+    "W0040",
+    "W00429"
+   ],
+   "street_id": "W0040",
+   "segment_no": "28/S-W0040/S13171",
+   "ward_no": 28,
+   "ward_name": "Kammanahalli",
+   "zone": "East",
+   "street_name": "Muniswarapa Rd",
+   "significant_landmark": "KAMMANAHALLI SURROUNDINGS",
+   "total_length_m": 839.33,
+   "job_no": "100-23-000001",
+   "work_name": "Comprehensive development of Roads and Drains In 1) OMBR Layout and surrounding area in ward no 27, banasawadi. 2) Sampige Road and Indira Street and Jal Jawan Nagar cross Roads 3) Raj Kumar park and surrounding area, 4) Erappa Reddy Layout and Lakshmamma Layout 5) Footpath in HRBR Layout, 8th Main Road 6) Ramaiah Layout 7) Janakiram Layout 8) Jal Bharath Nagar 9) Jeevanahalli and ITC Colony 10) Hutchins Cross Roads and D Costa Cross Road In ward no 27,28,49,59 (Package-2)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/74/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": 6,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "RLOKESH",
+   "contractor_reg_no": "CBSC1CIVIL170082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 132.73,
+     "start": [
+      13.011373441061043,
+      77.63744652271272
+     ],
+     "end": [
+      13.010231406950307,
+      77.63709515333177
+     ],
+     "from_landmark": "W0158",
+     "to_landmark": "W0198",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 2,
+     "length_m": 212.66,
+     "start": [
+      13.010806344688682,
+      77.6352283358574
+     ],
+     "end": [
+      13.010688743896095,
+      77.63718098402025
+     ],
+     "from_landmark": "W0339",
+     "to_landmark": "KM MN RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 3,
+     "length_m": 284.64,
+     "start": [
+      13.01059727657442,
+      77.63253808021547
+     ],
+     "end": [
+      13.011070292931185,
+      77.63511300086977
+     ],
+     "from_landmark": "M0041",
+     "to_landmark": "I0001",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 4,
+     "length_m": 209.3,
+     "start": [
+      13.008366770158778,
+      77.63463959097864
+     ],
+     "end": [
+      13.008549706413808,
+      77.63656139373781
+     ],
+     "from_landmark": "W0435",
+     "to_landmark": "W0071",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    }
+   ],
+   "road": {
+    "road_key": "W0040",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "28",
+     "kind": "S",
+     "street_id": "W0040",
+     "series": "S13171"
+    },
+    "section3_street_id": "W0040",
+    "note": ""
+   }
+  }
+ ]
+}

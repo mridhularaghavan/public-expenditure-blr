@@ -1,0 +1,67 @@
+{
+ "file": "159-23-000011__1",
+ "job_from_filename": "159-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0152",
+    "W0150",
+    "W0109",
+    "W0105"
+   ],
+   "street_id": "W0152",
+   "segment_no": "133/S-W0152/S12003",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": "9th Main Rd",
+   "significant_landmark": "Railway Parallel Road",
+   "total_length_m": 296.73,
+   "job_no": "159-23-000011",
+   "work_name": "Providing Re-Asphalting to RPC Lyt surrounding area in ward no 159 Hampinagar",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/98/22-23",
+   "work_order_date": "2023-03-02",
+   "extension_days": 0,
+   "dlp_from": "2023-08-30",
+   "dlp_to": "2024-08-30",
+   "contractor_name": "GnanendramurthyMD",
+   "contractor_reg_no": "CBSCICIVIL130452020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 296.73,
+     "start": [
+      12.958923307252345,
+      77.53608584403992
+     ],
+     "end": [
+      12.957292230764343,
+      77.53825306892396
+     ],
+     "from_landmark": "9th main road",
+     "to_landmark": "Railway Parallel Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0152",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "W0152",
+     "series": "S12003"
+    },
+    "section3_street_id": "W0152",
+    "note": ""
+   }
+  }
+ ]
+}

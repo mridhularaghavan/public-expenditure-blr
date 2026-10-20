@@ -1,0 +1,213 @@
+{
+ "file": "066-23-000004__1",
+ "job_from_filename": "066-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0350",
+    "W0349",
+    "W0344",
+    "W0347",
+    "W0350",
+    "W0344",
+    "W0162",
+    "W0162",
+    "I0009",
+    "I0011",
+    "W0150",
+    "W0142",
+    "W0091",
+    "W0089",
+    "W0142",
+    "W0091",
+    "W0089",
+    "W0168",
+    "W0071",
+    "W0099",
+    "W0103",
+    "W0166"
+   ],
+   "street_id": "W0162",
+   "segment_no": "18/S-W0162/S10680",
+   "ward_no": 18,
+   "ward_name": "Radhakrishna Temple",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Nirmala Jewellers",
+   "total_length_m": 1155.5,
+   "job_no": "066-23-000004",
+   "work_name": "Improvements to roads and drains at ashwathnagar, AECS Layout and Surrounding areas In Ward No.66 (Radha Krishna Temple )",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/HBL/87/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2025-05-30",
+   "contractor_name": "Nkumarreddy",
+   "contractor_reg_no": "BBMPCIVIL116",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 60.86,
+     "start": [
+      13.028183491171031,
+      77.5792227259172
+     ],
+     "end": [
+      13.028217428233434,
+      77.5786620622043
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 2,
+     "length_m": 39.02,
+     "start": [
+      13.028583739985383,
+      77.5790080212834
+     ],
+     "end": [
+      13.028554762992332,
+      77.57864908921826
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 3,
+     "length_m": 214.49,
+     "start": [
+      13.027156650794621,
+      77.57837211115906
+     ],
+     "end": [
+      13.029052099067009,
+      77.57857866809564
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 4,
+     "length_m": 145.05,
+     "start": [
+      13.042754724445196,
+      77.57337533495209
+     ],
+     "end": [
+      13.042570512234146,
+      77.57469823155976
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 5,
+     "length_m": 145.28,
+     "start": [
+      13.042795533940806,
+      77.57339237325678
+     ],
+     "end": [
+      13.042614768481535,
+      77.57471767609258
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 10,
+     "length_m": 138.48,
+     "start": [
+      13.043323979597611,
+      77.57362659121668
+     ],
+     "end": [
+      13.043050558652066,
+      77.57487181030376
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 11,
+     "length_m": 134.08,
+     "start": [
+      13.04353876875093,
+      77.57371539441392
+     ],
+     "end": [
+      13.043314667223761,
+      77.57492942646205
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 12,
+     "length_m": 135.81,
+     "start": [
+      13.043503231629874,
+      77.57370225875772
+     ],
+     "end": [
+      13.043286898884222,
+      77.57493292086549
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 15,
+     "length_m": 142.43,
+     "start": [
+      13.04258867398756,
+      77.57319708144061
+     ],
+     "end": [
+      13.042894494414218,
+      77.57192031502387
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    }
+   ],
+   "road": {
+    "road_key": "W0162",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "18",
+     "kind": "S",
+     "street_id": "W0162",
+     "series": "S10680"
+    },
+    "section3_street_id": "W0162",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "file": "185-23-000008__1",
+ "job_from_filename": "185-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0313",
+    "W0299",
+    "W0303"
+   ],
+   "street_id": "W0303",
+   "segment_no": "148/S-W0303/S11910",
+   "ward_no": 148,
+   "ward_name": "Ejipura",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Ashwini ayout",
+   "total_length_m": 184.14,
+   "job_no": "185-23-000008",
+   "work_name": "Improvements to Drains and Construction of Culverts in chandra Reddy Layout 1st Main Road in Ward No 185 Ejipura",
+   "sanctioned_amount": 3500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(BTM)/AE/WO/90/22-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-06-11",
+   "dlp_to": "2024-06-10",
+   "contractor_name": "RSHIVAKUMAR",
+   "contractor_reg_no": "CBSC2CIVIL91022022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 184.14,
+     "start": [
+      12.940065947314967,
+      77.62836188077928
+     ],
+     "end": [
+      12.939344456357523,
+      77.62884199619295
+     ],
+     "from_landmark": "Ashwini Layout from 1st Main Rd",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drains and RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0303",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "148",
+     "kind": "S",
+     "street_id": "W0303",
+     "series": "S11910"
+    },
+    "section3_street_id": "W0303",
+    "note": ""
+   }
+  }
+ ]
+}

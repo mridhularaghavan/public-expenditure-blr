@@ -1,0 +1,353 @@
+{
+ "file": "056-23-000003__1",
+ "job_from_filename": "056-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0094",
+    "W0111",
+    "W0108",
+    "W0199",
+    "W0196",
+    "W0204",
+    "W0196",
+    "W0196",
+    "W0074",
+    "W0070",
+    "W0064",
+    "W0018",
+    "W0031",
+    "W0016",
+    "W0025",
+    "W0027",
+    "W0018",
+    "W0022",
+    "W0020",
+    "W0026",
+    "W0022",
+    "W0024",
+    "W0023",
+    "W0024",
+    "W0182",
+    "W0137",
+    "W0172",
+    "W0180",
+    "W0170",
+    "W0137",
+    "W0172",
+    "W0141",
+    "W0164",
+    "W0172"
+   ],
+   "street_id": "W0172",
+   "segment_no": "56/S-W0172/S12283",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Pail Layout, Jothipura, gangappa Layout and shakthi Nagar Cross roads",
+   "total_length_m": 1165.58,
+   "job_no": "056-23-000003",
+   "work_name": "Emergency flood related works in ward no 56 A Narayana",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "ee/kpd/tnd/npw/06/11/29/2022-23",
+   "work_order_date": "2023-01-12",
+   "extension_days": 0,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2023-06-09",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 39.0,
+     "start": [
+      12.994735679648228,
+      77.6668616384268
+     ],
+     "end": [
+      12.994611537436327,
+      77.66652502119543
+     ],
+     "from_landmark": "pailayout 1st main 1st Cross",
+     "to_landmark": "Ch 39 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 67.86,
+     "start": [
+      12.994485435020652,
+      77.66626417636873
+     ],
+     "end": [
+      12.993900005350547,
+      77.66644120216371
+     ],
+     "from_landmark": "Pailayout 1st Main",
+     "to_landmark": "Ch 68 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 8,
+     "length_m": 87.7,
+     "start": [
+      12.993748420657406,
+      77.66740143299104
+     ],
+     "end": [
+      12.994067271111437,
+      77.66814172267915
+     ],
+     "from_landmark": "pailayout 2nd Main road",
+     "to_landmark": "Ch 89 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 10,
+     "length_m": 57.01,
+     "start": [
+      12.997804586067248,
+      77.67226696014406
+     ],
+     "end": [
+      12.997313249970636,
+      77.67241716384889
+     ],
+     "from_landmark": "Shakthi Nagar Main road",
+     "to_landmark": "Ch 79",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 11,
+     "length_m": 58.42,
+     "start": [
+      12.997970542454626,
+      77.67286106944086
+     ],
+     "end": [
+      12.998149566149664,
+      77.67333680069447
+     ],
+     "from_landmark": "Shakthi Nagar 1st Cross",
+     "to_landmark": "Ch 59 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 12,
+     "length_m": 35.38,
+     "start": [
+      12.997952248055148,
+      77.67279401421547
+     ],
+     "end": [
+      12.997855549064152,
+      77.67248287796976
+     ],
+     "from_landmark": "Shakthi Nagar 2nd Cross",
+     "to_landmark": "Ch 35 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 13,
+     "length_m": 86.06,
+     "start": [
+      12.999359606133092,
+      77.67201483249664
+     ],
+     "end": [
+      12.999516414338466,
+      77.67279267311098
+     ],
+     "from_landmark": "Dargmohal 1st Cross",
+     "to_landmark": "Ch 86 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 14,
+     "length_m": 81.54,
+     "start": [
+      12.999743786060293,
+      77.67195582389833
+     ],
+     "end": [
+      12.999772534194191,
+      77.67270416021348
+     ],
+     "from_landmark": "Dargmohal 4thCross road",
+     "to_landmark": "Ch 80 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 15,
+     "length_m": 101.13,
+     "start": [
+      13.000094956875296,
+      77.67192900180818
+     ],
+     "end": [
+      13.000049561495679,
+      77.67285972833635
+     ],
+     "from_landmark": "Dragmohall 5th Cross",
+     "to_landmark": "Ch 100 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 16,
+     "length_m": 61.04,
+     "start": [
+      12.997950941312286,
+      77.66835629940034
+     ],
+     "end": [
+      12.998499772712591,
+      77.66834557056428
+     ],
+     "from_landmark": "Jothipura 1st Cross",
+     "to_landmark": "Ch 60 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 17,
+     "length_m": 89.51,
+     "start": [
+      12.997950941312286,
+      77.66801834106445
+     ],
+     "end": [
+      12.998755893617428,
+      77.6680076122284
+     ],
+     "from_landmark": "Jothipura 2nd Cross",
+     "to_landmark": "Ch 89 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 18,
+     "length_m": 87.28,
+     "start": [
+      12.998034572842126,
+      77.6677179336548
+     ],
+     "end": [
+      12.998818617064034,
+      77.66768038272859
+     ],
+     "from_landmark": "Jothipura 3rd Cross",
+     "to_landmark": "Ch 87 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 19,
+     "length_m": 50.57,
+     "start": [
+      12.998191381884649,
+      77.66768038272859
+     ],
+     "end": [
+      12.99818615491816,
+      77.66721367836
+     ],
+     "from_landmark": "Jothipura 4th Cross",
+     "to_landmark": "Ch 50 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 20,
+     "length_m": 65.15,
+     "start": [
+      12.991951612288554,
+      77.66996026039125
+     ],
+     "end": [
+      12.99192809034733,
+      77.66935944557191
+     ],
+     "from_landmark": "Gangappa Layout 4th Cross",
+     "to_landmark": "Ch 85 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 23,
+     "length_m": 75.54,
+     "start": [
+      12.992107118399485,
+      77.66948819160463
+     ],
+     "end": [
+      12.992784026218416,
+      77.6694291830063
+     ],
+     "from_landmark": "Gangappa Layout 7th Cross",
+     "to_landmark": "Ch 75 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 24,
+     "length_m": 42.09,
+     "start": [
+      12.992741556187495,
+      77.66959078609943
+     ],
+     "end": [
+      12.992716074165466,
+      77.6692032068968
+     ],
+     "from_landmark": "Gangappa Layout 8th Cross",
+     "to_landmark": "Ch 45 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    },
+    {
+     "n": 22,
+     "length_m": 80.3,
+     "start": [
+      12.992972201037215,
+      77.66959279775621
+     ],
+     "end": [
+      12.992276998913562,
+      77.66972690820695
+     ],
+     "from_landmark": "Gangappa Layout 6th Cross",
+     "to_landmark": "Ch 80 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilt and missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0172",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0172",
+     "series": "S12283"
+    },
+    "section3_street_id": "W0172",
+    "note": ""
+   }
+  }
+ ]
+}

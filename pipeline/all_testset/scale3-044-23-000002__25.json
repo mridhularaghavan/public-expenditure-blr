@@ -1,0 +1,133 @@
+{
+ "file": "044-23-000002__25",
+ "job_from_filename": "044-23-000002__25",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0262",
+    "W0273",
+    "W0285",
+    "W0281",
+    "W0266",
+    "W"
+   ],
+   "street_id": "W0262",
+   "segment_no": "43/C-W0262/S114900",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "Ambedkar Nagar Slum, NA, 3rd Crs Lakshmi Sagar Lyt",
+   "significant_landmark": "Jai Maruthinagara Nandini Layout Surroundings",
+   "total_length_m": 409.0,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OR ROADS DRAINS AND OTHER WORKS IN WARD NO.43, 44 & 68 SUB WORK : CONSTRUCTION OF MISSINGDRAINAND RCC CULVERTS IN",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "SRI C R GIRISH M/S RAM AND COMPANY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.36,
+     "start": [
+      13.00819,
+      77.533829
+     ],
+     "end": [
+      13.007898,
+      77.534278
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 41.78,
+     "start": [
+      13.008275,
+      77.534005
+     ],
+     "end": [
+      13.008275,
+      77.534344
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 87.16,
+     "start": [
+      13.008356,
+      77.534165
+     ],
+     "end": [
+      13.008356,
+      77.534889
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 79.19,
+     "start": [
+      13.00896,
+      77.534385
+     ],
+     "end": [
+      13.008613,
+      77.534972
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 143.07,
+     "start": [
+      13.008947,
+      77.534313
+     ],
+     "end": [
+      13.007842,
+      77.533631
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0262",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0262",
+     "series": "S114900"
+    },
+    "section3_street_id": "W0262",
+    "note": ""
+   }
+  }
+ ]
+}

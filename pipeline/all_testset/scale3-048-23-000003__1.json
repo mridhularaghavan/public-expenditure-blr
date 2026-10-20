@@ -1,0 +1,62 @@
+{
+ "file": "048-23-000003__1",
+ "job_from_filename": "048-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0215",
+   "segment_no": "160/S-W0215/S3149",
+   "ward_no": 160,
+   "ward_name": "Rajarajeshwari Nagara",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Javaregowdana doddi",
+   "total_length_m": 77.3,
+   "job_no": "048-23-000003",
+   "work_name": "Maintenance and Improvements of Culverts drains at selected roads of suryavamshi layout, Mutturayanagara Forest layout and surrounding areas in ward No48 Jnanabharathi",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RRND/Wo.No/000101/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-04",
+   "dlp_to": "2028-05-03",
+   "contractor_name": "KrishnaK",
+   "contractor_reg_no": "CBSC1CIVIL137202020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 77.3,
+     "start": [
+      12.93005638097221,
+      77.52352237701416
+     ],
+     "end": [
+      12.930746528496037,
+      77.52360820770265
+     ],
+     "from_landmark": "Doddi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0215",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "160",
+     "kind": "S",
+     "street_id": "W0215",
+     "series": "S3149"
+    },
+    "section3_street_id": "W0215",
+    "note": ""
+   }
+  }
+ ]
+}

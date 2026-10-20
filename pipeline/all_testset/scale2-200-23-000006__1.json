@@ -1,0 +1,122 @@
+{
+ "file": "200-23-000006__1",
+ "job_from_filename": "200-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0172",
+    "W0227",
+    "W0223",
+    "W0213",
+    "W0209",
+    "W0217",
+    "W0215",
+    "W0162",
+    "W0223",
+    "W0221",
+    "W0292"
+   ],
+   "street_id": "W0292",
+   "segment_no": "167/S-W0292/S12434",
+   "ward_no": 167,
+   "ward_name": "Yediyur",
+   "zone": "South",
+   "street_name": "24th A Crs, Upparahalli",
+   "significant_landmark": "THYAGARAJANAGAR",
+   "total_length_m": 904.13,
+   "job_no": "200-23-000006",
+   "work_name": "Improvement to roads and drains at Byrappa block, Changaiah layout and surrounding area of Thyagarajanagara in Ward No. 200 Yediyur (Old Ward No. 167)",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/73/2022-23",
+   "work_order_date": "2023-03-06",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-02",
+   "contractor_name": "MANJUNATHAS",
+   "contractor_reg_no": "CBSC1CIVIL122762020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 310.42,
+     "start": [
+      12.93154385564537,
+      77.5673469901085
+     ],
+     "end": [
+      12.930984419813798,
+      77.57013112306596
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Sir M V Vishweshwarajah road",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 1,
+     "length_m": 82.65,
+     "start": [
+      12.932090219335711,
+      77.56765812635423
+     ],
+     "end": [
+      12.931882392139933,
+      77.5683903694153
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Swamy Vivekananda Road",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 3,
+     "length_m": 43.99,
+     "start": [
+      12.93107853060219,
+      77.56955444812776
+     ],
+     "end": [
+      12.931473272689036,
+      77.56952762603761
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "3rd main",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 4,
+     "length_m": 74.0,
+     "start": [
+      12.931949053712158,
+      77.57861495018007
+     ],
+     "end": [
+      12.931934675727492,
+      77.57929757237437
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "24th A cross",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0292",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "167",
+     "kind": "S",
+     "street_id": "W0292",
+     "series": "S12434"
+    },
+    "section3_street_id": "W0292",
+    "note": ""
+   }
+  }
+ ]
+}

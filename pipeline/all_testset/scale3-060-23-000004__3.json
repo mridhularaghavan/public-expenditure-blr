@@ -1,0 +1,67 @@
+{
+ "file": "060-23-000004__3",
+ "job_from_filename": "060-23-000004__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0209",
+    "W0211",
+    "W0221",
+    "W0200"
+   ],
+   "street_id": "W0200",
+   "segment_no": "35/S-W0200/S1043",
+   "ward_no": 35,
+   "ward_name": "Aramane Nagar",
+   "zone": "West",
+   "street_name": "17th Crs Siddashrama Rd",
+   "significant_landmark": "Siddashrama",
+   "total_length_m": 194.45,
+   "job_no": "060-23-000004",
+   "work_name": "Annual Maintenance of Reasphalting of Roads in Ashwathnagar & surrounding area in ward no 60 (35) Aramanenagar",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "103/22-23",
+   "work_order_date": "2023-01-18",
+   "extension_days": 0,
+   "dlp_from": "2023-07-07",
+   "dlp_to": "2024-06-06",
+   "contractor_name": "Nischalklakshman",
+   "contractor_reg_no": "CBSC1CIVIL11969202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 194.45,
+     "start": [
+      13.006867994473824,
+      77.5731083750725
+     ],
+     "end": [
+      13.006771298957341,
+      77.57131665945055
+     ],
+     "from_landmark": "Siddashrama Road",
+     "to_landmark": "17th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Road and Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0200",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "35",
+     "kind": "S",
+     "street_id": "W0200",
+     "series": "S1043"
+    },
+    "section3_street_id": "W0200",
+    "note": ""
+   }
+  }
+ ]
+}

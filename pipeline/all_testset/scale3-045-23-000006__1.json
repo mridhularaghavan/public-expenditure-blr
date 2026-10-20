@@ -1,0 +1,160 @@
+{
+ "file": "045-23-000006__1",
+ "job_from_filename": "045-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0584",
+    "W0621",
+    "W0580",
+    "W0584",
+    "W0621",
+    "W0580",
+    "W0595",
+    "W0506",
+    "W0495",
+    "W0501",
+    "W0503",
+    "W0497",
+    "W0607",
+    "W0613",
+    "W0607",
+    "W0613",
+    "W0603",
+    "W0599"
+   ],
+   "street_id": "W0621",
+   "segment_no": "73/S-W0621/S4143",
+   "ward_no": 73,
+   "ward_name": "Kottegepalya",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Ramakrishna Hegde Park",
+   "total_length_m": 687.91,
+   "job_no": "045-23-000006",
+   "work_name": "Maintenance and Improvements of Roads, Culverts drains at selected roads of (Near Ramakrishna Hegde Park) 7th Block surrounding areas in ward No 45 Vijayanagara Krishnadevaraya for the year 2022-23",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RRND/Wo.No/000146/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-04-28",
+   "dlp_to": "2024-04-27",
+   "contractor_name": "RaghunathaBP",
+   "contractor_reg_no": "CBSC1CIVIL159522020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 157.52,
+     "start": [
+      12.973181701881591,
+      77.51265138387681
+     ],
+     "end": [
+      12.974513402056655,
+      77.51313015818596
+     ],
+     "from_landmark": "Rupesh Ortho Care",
+     "to_landmark": "Vijaya Netralaya",
+     "work_type": "Concrete Road",
+     "other_work": "Construction of CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 157.04,
+     "start": [
+      12.973180395008441,
+      77.51266077160835
+     ],
+     "end": [
+      12.9745075211589
+     ],
+     "from_landmark": "Rupesh Ortho Care",
+     "to_landmark": "Vijaya Netralaya",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 48.14,
+     "start": [
+      12.97750480068656,
+      77.51169919967653
+     ],
+     "end": [
+      12.977907310293299,
+      77.51186281442644
+     ],
+     "from_landmark": "W0506",
+     "to_landmark": "W0613",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desiltation and other maintenance work"
+    },
+    {
+     "n": 4,
+     "length_m": 147.75,
+     "start": [
+      12.977904696596653,
+      77.51191914081575
+     ],
+     "end": [
+      12.976775577076982,
+      77.51263797283174
+     ],
+     "from_landmark": "W0595",
+     "to_landmark": "W0607",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desiltation and other maintenance work"
+    },
+    {
+     "n": 5,
+     "length_m": 42.98,
+     "start": [
+      12.976425339887717,
+      77.51241266727449
+     ],
+     "end": [
+      12.976752053699137,
+      77.51262456178665
+     ],
+     "from_landmark": "Nandini Milk Booth",
+     "to_landmark": "Police Station",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desiltation and other maintenance work"
+    },
+    {
+     "n": 6,
+     "length_m": 134.48,
+     "start": [
+      12.977434230753301,
+      77.51172065734865
+     ],
+     "end": [
+      12.976431874168156,
+      77.51236975193025
+     ],
+     "from_landmark": "Kidzee Schoo!",
+     "to_landmark": "Nandini Milk Booth",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desiltation and other maintenance work"
+    }
+   ],
+   "road": {
+    "road_key": "W0621",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "73",
+     "kind": "S",
+     "street_id": "W0621",
+     "series": "S4143"
+    },
+    "section3_street_id": "W0621",
+    "note": ""
+   }
+  }
+ ]
+}

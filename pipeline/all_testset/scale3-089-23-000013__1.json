@@ -1,0 +1,84 @@
+{
+ "file": "089-23-000013__1",
+ "job_from_filename": "089-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0373",
+    "W0290",
+    "W0276",
+    "W0375",
+    "W0236"
+   ],
+   "street_id": "W0236",
+   "segment_no": "55/S-W0236/S12414",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "VR MALL SURROUNDINGS",
+   "total_length_m": 539.27,
+   "job_no": "089-23-000013",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT VR MALL ROAD SURROUNDING AREA S IN WARD NO.89, DEVASANDRA",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/09/95/196/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-19",
+   "dlp_to": "2024-06-18",
+   "contractor_name": "RAMARA",
+   "contractor_reg_no": "29301",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 436.87,
+     "start": [
+      12.999654928170814,
+      77.69552975893022
+     ],
+     "end": [
+      12.999584446286162,
+      77.6945534348488
+     ],
+     "from_landmark": "W0236",
+     "to_landmark": "ITPL MAIN ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING & MISSING SLABS"
+    },
+    {
+     "n": 2,
+     "length_m": 102.4,
+     "start": [
+      12.99969674365217,
+      77.69550561904909
+     ],
+     "end": [
+      12.999738559126488,
+      77.69456148147584
+     ],
+     "from_landmark": "W0375",
+     "to_landmark": "UPTO 100",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING & MISSING SLABS"
+    }
+   ],
+   "road": {
+    "road_key": "W0236",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0236",
+     "series": "S12414"
+    },
+    "section3_street_id": "W0236",
+    "note": ""
+   }
+  }
+ ]
+}

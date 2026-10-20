@@ -1,0 +1,366 @@
+{
+ "file": "078-23-000023__3",
+ "job_from_filename": "078-23-000023__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0159",
+    "W0165",
+    "W0116",
+    "W0112",
+    "W0118",
+    "W0114",
+    "W0167",
+    "W0110",
+    "I0151",
+    "W0130",
+    "W0213",
+    "W0102",
+    "W0102",
+    "I0151",
+    "W0130",
+    "W0102",
+    "W0159",
+    "W0165",
+    "W0116",
+    "W0112",
+    "W0159",
+    "W0165",
+    "W0116",
+    "W0112",
+    "W0102",
+    "W0102",
+    "W0102",
+    "W0130",
+    "W0155",
+    "W0155",
+    "W0138",
+    "W0138",
+    "W0165",
+    "W0116",
+    "W0112",
+    "W0159",
+    "W0165",
+    "W0116",
+    "W0112",
+    "W0102",
+    "W0102",
+    "W0102",
+    "W0130",
+    "W0155",
+    "W0155",
+    "W0138",
+    "W0138"
+   ],
+   "street_id": "W0116",
+   "segment_no": "61/S-W0116/S12473",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "I T I Colony",
+   "significant_landmark": "ITI Layout",
+   "total_length_m": 1878.13,
+   "job_no": "078-23-000023",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Compound Wall To Nelson Mandela Park, Modi Road Cement Gully And Cross Roads, Kenchappa Road , Stephens road Reach-1, ITI Layout, A.K. Colony, Bangaragiri Nagar, Periyarnagar Slum, Jhani Bhai Compound, Lababin Masjid, Ayodi Das Nagar & surrounding area in ward no 48, Muneshwaranagar, 47, D.J. Halli & 61, S.K. Garden & 78 Pulikeshinagar Package No 07, (Govt Sl No: 50,62,68,69,53,54,63,29,32,33)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000218/2022-23",
+   "work_order_date": "2023-03-31",
+   "extension_days": 0,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2024-06-25",
+   "contractor_name": "KLakshminarayanaReddy",
+   "contractor_reg_no": "124",
+   "segments": [
+    {
+     "n": 12,
+     "length_m": 156.08,
+     "start": [
+      13.003691396367742,
+      77.60585814714433
+     ],
+     "end": [
+      13.004383953103789,
+      77.60481745004655
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 13,
+     "length_m": 44.41,
+     "start": [
+      13.003602539891867,
+      77.60619208216669
+     ],
+     "end": [
+      13.003965805871767,
+      77.60636240243913
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 141.0,
+     "start": [
+      13.00428202978095,
+      77.60422870516777
+     ],
+     "end": [
+      13.00314126973364,
+      77.60366141796113
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 19,
+     "length_m": 72.75,
+     "start": [
+      13.005434544914335,
+      77.60536998510362
+     ],
+     "end": [
+      13.005157523625064,
+      77.60597616434099
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 21,
+     "length_m": 114.78,
+     "start": [
+      13.005123549294714,
+      77.60603919625282
+     ],
+     "end": [
+      13.004681882576651,
+      77.60699674487114
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 141.03,
+     "start": [
+      13.00313342944025,
+      77.60368824005128
+     ],
+     "end": [
+      13.004272882814021,
+      77.60425955057146
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 20,
+     "length_m": 115.12,
+     "start": [
+      13.005094801780771,
+      77.60602846741676
+     ],
+     "end": [
+      13.004653135011539,
+      77.60698936879636
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 161.38,
+     "start": [
+      13.004395713484511,
+      77.60482281446458
+     ],
+     "end": [
+      13.003684862804429,
+      77.60586887598039
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 153.42,
+     "start": [
+      13.003690089655082,
+      77.60583937168123
+     ],
+     "end": [
+      13.004364352468036,
+      77.6048067212105
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 72.67,
+     "start": [
+      13.005454145465551,
+      77.60537803173065
+     ],
+     "end": [
+      13.005174510788514,
+      77.60598286986352
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 115.1,
+     "start": [
+      13.005143149870495,
+      77.60604992508888
+     ],
+     "end": [
+      13.004694949650606,
+      77.6070074737072
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 18,
+     "length_m": 71.62,
+     "start": [
+      13.005412330954455,
+      77.60537803173065
+     ],
+     "end": [
+      13.005127469409999,
+      77.6059701293707
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 83.5,
+     "start": [
+      13.003624754013828,
+      77.60385721921922
+     ],
+     "end": [
+      13.004296403585426,
+      77.60420188307764
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 24,
+     "length_m": 112.49,
+     "start": [
+      13.004048128663786,
+      77.6046095788479
+     ],
+     "end": [
+      13.003150416742285,
+      77.60413080453874
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Periodic Manaintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 25,
+     "length_m": 115.67,
+     "start": [
+      13.003136042871411,
+      77.60410264134407
+     ],
+     "end": [
+      13.004063809192514,
+      77.60458543896677
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Resurfacing",
+     "other_work": "Road"
+    },
+    {
+     "n": 27,
+     "length_m": 32.69,
+     "start": [
+      13.003078547379607,
+      77.60369092226028
+     ],
+     "end": [
+      13.002946569041207,
+      77.60396048426628
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Resurfacing",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 174.42,
+     "start": [
+      13.003102068264226,
+      77.60370165109634
+     ],
+     "end": [
+      13.004108237351822,
+      77.6045733690262
+     ],
+     "from_landmark": "ITI Layout",
+     "to_landmark": "ITI Layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0116",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0116",
+     "series": "S12473"
+    },
+    "section3_street_id": "W0116",
+    "note": ""
+   }
+  }
+ ]
+}

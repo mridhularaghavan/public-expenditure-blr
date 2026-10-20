@@ -1,0 +1,101 @@
+{
+ "file": "144-23-000002__2",
+ "job_from_filename": "144-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0069",
+    "W0077",
+    "W0054",
+    "W0069",
+    "W0056",
+    "W0060",
+    "W0048"
+   ],
+   "street_id": "W0069",
+   "segment_no": "100/S-W0069/S10695",
+   "ward_no": 100,
+   "ward_name": "Basaveshwara Nagar",
+   "zone": "West",
+   "street_name": "2nd I Crs",
+   "significant_landmark": "Sai Baba Temple road",
+   "total_length_m": 577.63,
+   "job_no": "144-23-000002",
+   "work_name": "Reparis to footpath and desilting of drains in Manjunathagar in ward no. 144",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "38/22-23",
+   "work_order_date": "2023-03-13",
+   "extension_days": 0,
+   "dlp_from": "2023-03-13",
+   "dlp_to": "2023-05-15",
+   "contractor_name": "Ganganarasimhaiah",
+   "contractor_reg_no": "11282",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 387.62,
+     "start": [
+      12.992825842857137,
+      77.5422039628029
+     ],
+     "end": [
+      12.992621986676852,
+      77.54576593637466
+     ],
+     "from_landmark": "Near Sai baba temple road",
+     "to_landmark": "Thimmaiah road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt work"
+    },
+    {
+     "n": 2,
+     "length_m": 79.81,
+     "start": [
+      12.992713460624604,
+      77.54296571016312
+     ],
+     "end": [
+      12.99200519003525
+     ],
+     "from_landmark": "8th B main",
+     "to_landmark": "10th B main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt work"
+    },
+    {
+     "n": 4,
+     "length_m": 110.2,
+     "start": [
+      12.993369458519723,
+      77.54228979349136
+     ],
+     "end": [
+      12.993264917138577,
+      77.54330098628999
+     ],
+     "from_landmark": "Sai baba 8th Ba main",
+     "to_landmark": "dead end road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0069",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "100",
+     "kind": "S",
+     "street_id": "W0069",
+     "series": "S10695"
+    },
+    "section3_street_id": "W0069",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "file": "170-23-000002__2",
+ "job_from_filename": "170-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0178",
+    "W0128"
+   ],
+   "street_id": "W0075",
+   "segment_no": "141/S-W0075/S13376",
+   "ward_no": 141,
+   "ward_name": "Azad Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vittal Nagar",
+   "total_length_m": 102.65,
+   "job_no": "170-23-000002",
+   "work_name": "Improvements of CC Works and other development works near Vittal Nagar and surrounding area in Ward No 170",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/55/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2024-03-13",
+   "dlp_to": "2025-03-12",
+   "contractor_name": "SRIRHEMANTHKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 48.44,
+     "start": [
+      12.953948830162146,
+      77.55319283903107
+     ],
+     "end": [
+      12.953891381030298,
+      77.55336359399726
+     ],
+     "from_landmark": "1st Main Road",
+     "to_landmark": "Ashwath Katte Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 54.21,
+     "start": [
+      12.954598317245518,
+      77.55023074151724
+     ],
+     "end": [
+      12.954576360152206,
+      77.55072963239401
+     ],
+     "from_landmark": "2nd Main Road",
+     "to_landmark": "8th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "SSM Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "141",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S13376"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

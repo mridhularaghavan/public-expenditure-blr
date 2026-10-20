@@ -1,0 +1,607 @@
+{
+ "file": "052-23-000001__2",
+ "job_from_filename": "052-23-000001",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0691",
+    "W0590",
+    "W0693",
+    "W0701",
+    "W0590",
+    "W0697",
+    "W0590",
+    "W0701",
+    "W0695",
+    "W0697",
+    "W0590",
+    "W0588",
+    "W0693",
+    "W0701",
+    "W0588",
+    "W0701",
+    "W0703",
+    "W0590",
+    "W0588",
+    "W0703",
+    "W0699",
+    "W0590",
+    "W0705",
+    "W0590",
+    "W0709",
+    "W0596",
+    "W0590",
+    "W0711"
+   ],
+   "street_id": null,
+   "segment_no": "53/S-W0691/S12105",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Behind Mallappa Convention Hall,first cross Nanjamma Layout,Third Cross Flower Garden Layout,Cross Road,cross road three,cross road two,Forth cross Flower Garden Layout,First cross Vinayaka Nagar,Second Cross Vinayaka Nagar,Third Cross Vinayaka nagar",
+   "total_length_m": 1364.73,
+   "job_no": "052-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 101.58,
+     "start": [
+      13.009272303301945,
+      77.69719004631044
+     ],
+     "end": [
+      13.008524879358545,
+      77.69666509222985
+     ],
+     "from_landmark": "Basavanapura Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 199.04,
+     "start": [
+      13.00795254971123,
+      77.69671261310579
+     ],
+     "end": [
+      13.008638561117568,
+      77.697831094265
+     ],
+     "from_landmark": "Devasandra Main road",
+     "to_landmark": "W0701",
+     "work_type": "Others",
+     "other_work": "Culvert and CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 101.04,
+     "start": [
+      13.007704278448934,
+      77.69706398248674
+     ],
+     "end": [
+      13.008468691803229,
+      77.69756823778152
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "W0701",
+     "work_type": "Others",
+     "other_work": "Desiltiing and CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 60.41,
+     "start": [
+      13.008796670144044,
+      77.6972571015358
+     ],
+     "end": [
+      13.008415117610726,
+      77.69765406847002
+     ],
+     "from_landmark": "W0693",
+     "to_landmark": "W0701",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 56.59,
+     "start": [
+      13.008430797863394,
+      77.69767150282861
+     ],
+     "end": [
+      13.00882215051492,
+      77.69800543785095
+     ],
+     "from_landmark": "W0590",
+     "to_landmark": "W0588",
+     "work_type": "Others",
+     "other_work": "Culvert and CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 95.05,
+     "start": [
+      13.00925923646914,
+      77.697561532259
+     ],
+     "end": [
+      13.008677108368842,
+      77.69820392131805
+     ],
+     "from_landmark": "Basavanapura Main Road",
+     "to_landmark": "4th Cross Flower Garden Layout",
+     "work_type": "Others",
+     "other_work": "RCC Drain and ASphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0691",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0691",
+     "series": "S12105"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0638",
+    "W0811",
+    "W0809",
+    "W0807",
+    "W0638",
+    "W0811",
+    "W0737",
+    "W0791",
+    "W0779",
+    "W0785",
+    "W0789",
+    "W0809",
+    "W0807",
+    "W0437",
+    "W0650",
+    "W0737",
+    "W0741",
+    "W0638",
+    "W0628",
+    "W0642",
+    "W0648",
+    "W0610",
+    "W0644",
+    "W0646",
+    "W0650",
+    "W0626",
+    "W0624",
+    "W0640",
+    "W0737",
+    "W0741",
+    "W0638",
+    "W0791",
+    "W0789",
+    "W0638",
+    "W0648",
+    "W0779",
+    "W0785"
+   ],
+   "street_id": "W0737",
+   "segment_no": "53/S-W0737/S12106",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "Shani Mahatma Temple Rd",
+   "significant_landmark": "Shanimahatma Temple Main Road,Gokul layout main Road,First cross Shanimahatma Layout,second cross Shanimahatma Layout,Third B Cross Gokul Layout,second B Cross Gokul Layout,first B Cross Gokul Layout",
+   "total_length_m": 1332.59,
+   "job_no": "052-23-000001",
+   "work_name": "Improvements to Burial grounds and Roads and Drains at Different Layouts & Surrounding area roads of ward No-52 K R pura & Ward No-53 Basavanapura. 1)Improvements to Burrial Grounds and its Surrounding areas allied works in ward no.52 K R Pura .2)Priyadarshini Layout,Lakshmipura Layout, and Nalapaka hotel Surrounding areas in Ward No.53 Basavanapura",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(10)/110/2022-23",
+   "work_order_date": "2022-10-01",
+   "extension_days": 0,
+   "dlp_from": "2022-10-02",
+   "dlp_to": "2023-07-01",
+   "contractor_name": "MSFUTUROINFRALLP",
+   "contractor_reg_no": "CBSC1CIVIL1127782020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 87.55,
+     "start": [
+      13.007803586983663,
+      77.70423620939256
+     ],
+     "end": [
+      13.007024797933939,
+      77.70413964986803
+     ],
+     "from_landmark": "W0638",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 325.48,
+     "start": [
+      13.008059698284498,
+      77.70152449607849
+     ],
+     "end": [
+      13.007814040511336,
+      77.70438104867937
+     ],
+     "from_landmark": "W0737",
+     "to_landmark": "W0811",
+     "work_type": "Others",
+     "other_work": "Desilting Culverts and Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 152.71,
+     "start": [
+      13.006692897159558,
+      77.70130455493928
+     ],
+     "end": [
+      13.006562227441503,
+      77.70270735025407
+     ],
+     "from_landmark": "W0737",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 141.9,
+     "start": [
+      13.00654132028022,
+      77.70124822854997
+     ],
+     "end": [
+      13.006167604475118,
+      77.70235866308214
+     ],
+     "from_landmark": "W0737",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalt"
+    },
+    {
+     "n": 1,
+     "length_m": 249.34,
+     "start": [
+      13.005864449981848,
+      77.70104974508287
+     ],
+     "end": [
+      13.008059698284498,
+      77.70151376724243
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "W0638",
+     "work_type": "Others",
+     "other_work": "Desilting culvert and Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 125.95,
+     "start": [
+      13.007797053528668,
+      77.70396396517756
+     ],
+     "end": [
+      13.00666676322145,
+      77.70389020442964
+     ],
+     "from_landmark": "W0638",
+     "to_landmark": "kids School",
+     "work_type": "Others",
+     "other_work": "Desilting and CC road"
+    },
+    {
+     "n": 8,
+     "length_m": 162.11,
+     "start": [
+      13.006342702160198,
+      77.70357370376588
+     ],
+     "end": [
+      13.007795746837635,
+      77.70368635654451
+     ],
+     "from_landmark": "W0638",
+     "to_landmark": "W0777",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0737",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0737",
+     "series": "S12106"
+    },
+    "section3_street_id": "W0737",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "map_or_drawing",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "052-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0706",
+    "W0704",
+    "W0547",
+    "W0863",
+    "W0710",
+    "W0716",
+    "W0636",
+    "W0634",
+    "W0632",
+    "W0437",
+    "W0636",
+    "W0751",
+    "W0753",
+    "W0745",
+    "W0747",
+    "W0749",
+    "W0437",
+    "W0632",
+    "W0455",
+    "W0749",
+    "W0630",
+    "W0451",
+    "W0453",
+    "W0630",
+    "W0455",
+    "W0451",
+    "W0453",
+    "W0630",
+    "W0451",
+    "W0453"
+   ],
+   "street_id": "W0437",
+   "segment_no": "53/S-W0437/S12103",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "Laxmi Pura Main Rd",
+   "significant_landmark": "Fourth cross Priyadarshini layout,fifth cross priyadarshini layoutsecond cross Priyadarshini Layout,First Main Lakshmipura Layout,First cross road cement suresh road,Third Cross Lakshmipura Road,Fourth B Cross Lakshmipura Layout,Fouth Cross Lakshmipura Layout,Forth A Cross Lakshmipura Layout",
+   "total_length_m": 1257.75,
+   "job_no": "052-23-000001",
+   "work_name": "Improvements to Burial grounds and Roads and Drains at Different Layouts & Surrounding area roads of ward No-52 K R pura & Ward No-53 Basavanapura. 1)Improvements to Burrial Grounds and its Surrounding areas allied works in ward no.52 K R Pura .2)Priyadarshini Layout,Lakshmipura Layout, and Nalapaka hotel Surrounding areas in Ward No.53 Basavanapura",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(10)/110/2022-23",
+   "work_order_date": "2022-10-01",
+   "extension_days": 0,
+   "dlp_from": "2022-10-02",
+   "dlp_to": "2023-07-01",
+   "contractor_name": "MSFuturoinfrallp",
+   "contractor_reg_no": "CBSC1CIVIL1127782020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 143.82,
+     "start": [
+      13.006522211525493,
+      77.70676970510765
+     ],
+     "end": [
+      13.006385657914947,
+      77.70808971884874
+     ],
+     "from_landmark": "W0547",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 169.3,
+     "start": [
+      13.00638113790251,
+      77.7067557468643
+     ],
+     "end": [
+      13.006195192451532,
+      77.70830668841265
+     ],
+     "from_landmark": "W0547",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 140.56,
+     "start": [
+      13.005846163954482,
+      77.70692998355386
+     ],
+     "end": [
+      13.005713968091522,
+      77.7082202000582
+     ],
+     "from_landmark": "W0861",
+     "to_landmark": "W0873",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 274.08,
+     "start": [
+      13.008075830467396,
+      77.70169040591428
+     ],
+     "end": [
+      13.01050396296922,
+      77.70207654005935
+     ],
+     "from_landmark": "W0638",
+     "to_landmark": "10392",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 112.23,
+     "start": [
+      13.008287039148277,
+      77.70177230782963
+     ],
+     "end": [
+      13.00819116179048,
+      77.70280030938719
+     ],
+     "from_landmark": "W0437",
+     "to_landmark": "W0753",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 84.4,
+     "start": [
+      13.008839369237686,
+      77.70189561956761
+     ],
+     "end": [
+      13.00866929200536,
+      77.70265482168517
+     ],
+     "from_landmark": "W0437",
+     "to_landmark": "W0753",
+     "work_type": "Others",
+     "other_work": "Desilting and Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 60.07,
+     "start": [
+      13.009160277784256,
+      77.70222892202324
+     ],
+     "end": [
+      13.009693725417591,
+      77.70231624253266
+     ],
+     "from_landmark": "W0636",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 28.16,
+     "start": [
+      13.009140302541919,
+      77.70220762985102
+     ],
+     "end": [
+      13.009093816709402,
+      77.70246314039905
+     ],
+     "from_landmark": "W0437",
+     "to_landmark": "W0455",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 22.2,
+     "start": [
+      13.009121417676639,
+      77.70221060957472
+     ],
+     "end": [
+      13.008925363898957,
+      77.70217201851194
+     ],
+     "from_landmark": "W0630",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting and CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0437",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0437",
+     "series": "S12103"
+    },
+    "section3_street_id": "W0437",
+    "note": ""
+   }
+  }
+ ]
+}

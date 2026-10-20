@@ -1,0 +1,62 @@
+{
+ "file": "189-23-000001__1",
+ "job_from_filename": "189-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0007",
+   "segment_no": "152/S-W0007/S12404",
+   "ward_no": 152,
+   "ward_name": "Suddagunte Palya",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Tavarekere Park",
+   "total_length_m": 81.01,
+   "job_no": "189-23-000001",
+   "work_name": "Maintenance of Footpath and other Improvements works in S G Palya ward No 189",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Ae/WO/172/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 4,
+   "dlp_from": "2023-11-03",
+   "dlp_to": "2024-11-02",
+   "contractor_name": "GGOVIND",
+   "contractor_reg_no": "CBSC1CIVIL167292021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 81.01,
+     "start": [
+      12.928103566843191,
+      77.60477721691133
+     ],
+     "end": [
+      12.928605496431626,
+      77.60423541069032
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Tavarekere Park Road",
+     "work_type": "Road",
+     "other_work": "Laying of Cobble Stone Roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0007",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "152",
+     "kind": "S",
+     "street_id": "W0007",
+     "series": "S12404"
+    },
+    "section3_street_id": "W0007",
+    "note": ""
+   }
+  }
+ ]
+}

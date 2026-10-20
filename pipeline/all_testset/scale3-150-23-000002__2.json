@@ -1,0 +1,198 @@
+{
+ "file": "150-23-000002__2",
+ "job_from_filename": "150-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1717",
+    "W1128",
+    "W1715",
+    "W1739",
+    "W1741",
+    "WA1745",
+    "W1743"
+   ],
+   "street_id": "W1717",
+   "segment_no": "150/C-W1717/S101653",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 4th Main Rd, 5th Main Rd, 3rd Main Rd",
+   "significant_landmark": "Reliable lake visa Cross roads",
+   "total_length_m": 1445.54,
+   "job_no": "150-23-000002",
+   "work_name": "Restoration and Re construction of Deteriorated road due to BWSSB water Supply UGD works coming under 110 Villages in ward No 150 Bellanduru in Mahade",
+   "sanctioned_amount": 101400000,
+   "sanctioned_year": "2022",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-06-27",
+   "dlp_to": "2025-06-26",
+   "contractor_name": "G R Girish Ram & Company",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 176.02,
+     "start": [
+      12.897926,
+      77.66476
+     ],
+     "end": [
+      12.899365,
+      77.665451
+     ],
+     "from_landmark": "W1723",
+     "to_landmark": "CH:174 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 164.37,
+     "start": [
+      12.898039,
+      77.664402
+     ],
+     "end": [
+      12.89938,
+      77.665055
+     ],
+     "from_landmark": "W1723",
+     "to_landmark": "CH:164 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 97.97,
+     "start": [
+      12.898274,
+      77.663711
+     ],
+     "end": [
+      12.899077,
+      77.664091
+     ],
+     "from_landmark": "W1723",
+     "to_landmark": "ch:90 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 98.38,
+     "start": [
+      12.89916,
+      77.663711
+     ],
+     "end": [
+      12.89835,
+      77.663338
+     ],
+     "from_landmark": "W1723",
+     "to_landmark": "CH:90 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 89.75,
+     "start": [
+      12.898585,
+      77.662895
+     ],
+     "end": [
+      12.899297,
+      77.663291
+     ],
+     "from_landmark": "W1723",
+     "to_landmark": "CH:80 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 352.79,
+     "start": [
+      12.899441,
+      77.66284
+     ],
+     "end": [
+      12.897888,
+      77.664791
+     ],
+     "from_landmark": "W1160",
+     "to_landmark": "CH:334 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 84.56,
+     "start": [
+      12.896342,
+      77.660369
+     ],
+     "end": [
+      12.896221,
+      77.661139
+     ],
+     "from_landmark": "W1717",
+     "to_landmark": "CH:96 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 160.12,
+     "start": [
+      12.900221,
+      77.66779
+     ],
+     "end": [
+      12.899895,
+      77.669228
+     ],
+     "from_landmark": "W17399",
+     "to_landmark": "CH:164 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 221.58,
+     "start": [
+      12.900255,
+      77.667793
+     ],
+     "end": [
+      12.900868,
+      77.669118
+     ],
+     "from_landmark": "W1723",
+     "to_landmark": "CH:174 Mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1717",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W1717",
+     "series": "S101653"
+    },
+    "section3_street_id": "W1717",
+    "note": ""
+   }
+  }
+ ]
+}

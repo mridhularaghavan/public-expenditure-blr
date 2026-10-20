@@ -1,0 +1,87 @@
+{
+ "file": "055-23-000004__1",
+ "job_from_filename": "055-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0179",
+    "W0177",
+    "W0173",
+    "W0182",
+    "W0181",
+    "W0175",
+    "W0182",
+    "W0181"
+   ],
+   "street_id": "W0181",
+   "segment_no": "74/S-W0181/S3095",
+   "ward_no": 74,
+   "ward_name": "Shakthi Ganapathi Nagar",
+   "zone": "West",
+   "street_name": "1st A Crs",
+   "significant_landmark": "SHANKARMUTT CIRCLE MAIN ROAD KURUBARAHALLI",
+   "total_length_m": 271.91,
+   "job_no": "055-23-000004",
+   "work_name": "IMPROVEMENTS FOOTPATH AND DRAIN TO 12TH MAIN WEST SIDE FROM SHANKARMUTT SIGNAL TO PIPELINE ROAD IN WARD NO.55 PUNEETHRAJKUMAR",
+   "sanctioned_amount": 9500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/123/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "KRISHNAPPA",
+   "contractor_reg_no": "11316",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 109.98,
+     "start": [
+      12.993920913576812,
+      77.53810822963716
+     ],
+     "end": [
+      12.993873870065226,
+      77.53912210464479
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Footpath Layering",
+     "other_work": "IMPROVEMENTS FOOTPATH AND DRAIN"
+    },
+    {
+     "n": 1,
+     "length_m": 161.93,
+     "start": [
+      12.995295625590606,
+      77.53923475742342
+     ],
+     "end": [
+      12.993884324179673,
+      77.53886997699739
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS FOOTPATH AND DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0181",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "74",
+     "kind": "S",
+     "street_id": "W0181",
+     "series": "S3095"
+    },
+    "section3_street_id": "W0181",
+    "note": ""
+   }
+  }
+ ]
+}

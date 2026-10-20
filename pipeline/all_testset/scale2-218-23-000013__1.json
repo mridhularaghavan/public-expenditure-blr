@@ -1,0 +1,107 @@
+{
+ "file": "218-23-000013__1",
+ "job_from_filename": "218-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0105",
+    "W0096",
+    "W0109",
+    "W0107",
+    "W0125",
+    "W0094",
+    "W0096",
+    "W0103",
+    "W0106",
+    "W0041",
+    "W0098",
+    "W0092"
+   ],
+   "street_id": "W0090",
+   "segment_no": "184/S-W0090/S12013",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "Sarvagna Circle Rd",
+   "significant_landmark": "AGS LAYOUT PARK",
+   "total_length_m": 430.71,
+   "job_no": "218-23-000013",
+   "work_name": "Maintenance and Repairs of Footpath in Ward No 218 Subramanyapura",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BSD/ONLINEWO/252/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 3,
+   "dlp_from": "2023-09-14",
+   "dlp_to": "2024-09-14",
+   "contractor_name": "PRASANNAKUMARMN",
+   "contractor_reg_no": "CBSC2CIVIL66062020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 124.06,
+     "start": [
+      12.912982464960985,
+      77.53755033016206
+     ],
+     "end": [
+      12.912579850499448,
+      77.53861784934999
+     ],
+     "from_landmark": "3RD A MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN FLAGGINC WORK"
+    },
+    {
+     "n": 1,
+     "length_m": 165.86,
+     "start": [
+      12.913677888412185,
+      77.5377380847931
+     ],
+     "end": [
+      12.912255666955138,
+      77.53727674484254
+     ],
+     "from_landmark": "W0090",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "WEST SIDE FOOTPATH AND DRAIN AND EAST SIDE DRAIN FLAGGING"
+    },
+    {
+     "n": 3,
+     "length_m": 140.79,
+     "start": [
+      12.913798149414257,
+      77.53729283809662
+     ],
+     "end": [
+      12.912579850499448,
+      77.53705143928529
+     ],
+     "from_landmark": "W0090",
+     "to_landmark": "AGS BUS STAND",
+     "work_type": "Footpath Layering",
+     "other_work": "FOOTPATH"
+    }
+   ],
+   "road": {
+    "road_key": "W0090",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0090",
+     "series": "S12013"
+    },
+    "section3_street_id": "W0090",
+    "note": ""
+   }
+  }
+ ]
+}

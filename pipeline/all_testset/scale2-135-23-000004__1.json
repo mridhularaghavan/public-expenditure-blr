@@ -1,0 +1,137 @@
+{
+ "file": "135-23-000004__1",
+ "job_from_filename": "135-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0053",
+    "W0114",
+    "W0049",
+    "W0043",
+    "W0014",
+    "W0051",
+    "W0020",
+    "W0018",
+    "W0016",
+    "W0049",
+    "W0043",
+    "W0032",
+    "W0026",
+    "W0022",
+    "W0018",
+    "W0016",
+    "W0049",
+    "W0032",
+    "W0047",
+    "W0049",
+    "W0043",
+    "W0028",
+    "W0026",
+    "W0022",
+    "W0018",
+    "W0016"
+   ],
+   "street_id": "W0049",
+   "segment_no": "96/S-W0049/S12663",
+   "ward_no": 96,
+   "ward_name": "Okalipura",
+   "zone": "West",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Okalipuram Surroundings",
+   "total_length_m": 676.58,
+   "job_no": "135-23-000004",
+   "work_name": "Providing cement Concreting to saibaba nagara, Okalipuram and Conservancy roads in ward No-135",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/AE/WO/68/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "BNNaveenkumar",
+   "contractor_reg_no": "BBMPC1CIVIL1692021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 280.98,
+     "start": [
+      12.987145025819503,
+      77.5649930471784
+     ],
+     "end": [
+      12.987146769729137,
+      77.56503594964906
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road Work"
+    },
+    {
+     "n": 3,
+     "length_m": 121.58,
+     "start": [
+      12.987474614503945,
+      77.56403310439786
+     ],
+     "end": [
+      12.986513748887385,
+      77.56384540608883
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    },
+    {
+     "n": 5,
+     "length_m": 59.49,
+     "start": [
+      12.986675927893522,
+      77.56388115825679
+     ],
+     "end": [
+      12.986693366623069,
+      77.56442995225127
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    },
+    {
+     "n": 4,
+     "length_m": 214.53,
+     "start": [
+      12.987279302714162,
+      77.56389545902579
+     ],
+     "end": [
+      12.986827643642112,
+      77.5638722220133
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0049",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "96",
+     "kind": "S",
+     "street_id": "W0049",
+     "series": "S12663"
+    },
+    "section3_street_id": "W0049",
+    "note": ""
+   }
+  }
+ ]
+}

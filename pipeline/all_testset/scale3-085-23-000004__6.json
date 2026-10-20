@@ -1,0 +1,192 @@
+{
+ "file": "085-23-000004__6",
+ "job_from_filename": "085-23-000004__6",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0103",
+    "W0097",
+    "W0105",
+    "W0056",
+    "W0765",
+    "W0757",
+    "W0765",
+    "W0378",
+    "W0765",
+    "W0119",
+    "W0072",
+    "W0737",
+    "W0775",
+    "W0761",
+    "W0767",
+    "W0785",
+    "W0700"
+   ],
+   "street_id": "W0007",
+   "segment_no": "84/S-W0007/S11991",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Victoria View Layout,Nallurahalli Smashana road , Nallurahalli Pure Health speciality Opp Cross",
+   "total_length_m": 811.16,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom at ward no.54 Hoodi, 82 Garudacharpalya, 83 Kadugudi. 84 Hagaduru, 85 Doddanekundhi and 149 Varthur under Manya Mukya Mantgrigala Amruth Nagarothana Yojane additional Grants in Mahadevapura Constituency Package No Amrtuth MDP-07 G.o Sl no.01 to 23. 23 Works",
+   "sanctioned_amount": 178500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/08-P-7/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2026-03-23",
+   "contractor_name": "AsphralnfraEngineersPvtLtdAshokAbhijit",
+   "contractor_reg_no": "BBMPC1CIVIL11590",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 102.85,
+     "start": [
+      12.97043584206111,
+      77.73598641155787
+     ],
+     "end": [
+      12.970218717232145,
+      77.736909091459
+     ],
+     "from_landmark": "Nallurahalli Pure Health speciality Opp Cross",
+     "to_landmark": "CH 00 to CH 101",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 8,
+     "length_m": 27.97,
+     "start": [
+      12.969711092801356,
+      77.73707225918088
+     ],
+     "end": [
+      12.96974248441866,
+      null
+     ],
+     "from_landmark": "3rd Sub Cross RoadLakshmi hardware electrical beside",
+     "to_landmark": "CH 00 to CH 27",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 74.47,
+     "start": [
+      12.966699554278797,
+      77.7368724345888
+     ],
+     "end": [
+      12.966029857393467,
+      77.73686707017079
+     ],
+     "from_landmark": "Victoria View Layout",
+     "to_landmark": "CH 00 to CH 74",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 1,
+     "length_m": 56.0,
+     "start": [
+      12.9659880012783,
+      null
+     ],
+     "end": [
+      12.965946145156071,
+      77.73634135720386
+     ],
+     "from_landmark": "Victoria View Layout Sri sai Homes",
+     "to_landmark": "CH 00 to CH 56",
+     "work_type": "Others",
+     "other_work": "CC Drains and culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 47.48,
+     "start": [
+      12.966746642273213,
+      77.73685634133473
+     ],
+     "end": [
+      12.966840818235356,
+      77.73725333082689
+     ],
+     "from_landmark": "Victoria View Layout",
+     "to_landmark": "CH 00 to CH 46",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culverts"
+    },
+    {
+     "n": 5,
+     "length_m": 502.39,
+     "start": [
+      12.962318832711862,
+      77.73611068722857
+     ],
+     "end": [
+      12.959730218842285,
+      77.73800432679309
+     ],
+     "from_landmark": "Nallurahalli Smashana road",
+     "to_landmark": "CH 00 to CH 502",
+     "work_type": "Others",
+     "other_work": "Asphalting CC drian Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0007",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "S",
+     "street_id": "W0007",
+     "series": "S11991"
+    },
+    "section3_street_id": "W0007",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Extra Pages / Additional Documents",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

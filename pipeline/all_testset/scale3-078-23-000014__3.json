@@ -1,0 +1,226 @@
+{
+ "file": "078-23-000014__3",
+ "job_from_filename": "078-23-000014__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0293",
+    "W0303",
+    "W0206",
+    "W0210",
+    "W0297",
+    "W0299",
+    "W0204",
+    "W0303",
+    "W0196",
+    "W0303",
+    "W0305",
+    "W0305",
+    "W0192",
+    "W0307",
+    "W0196",
+    "W0251",
+    "W0305",
+    "W0192",
+    "W0184",
+    "W0251",
+    "W0305",
+    "W0192",
+    "W0196",
+    "W0303",
+    "W0305",
+    "W0194",
+    "W0204",
+    "W0196",
+    "W0204",
+    "W0196",
+    "W0303",
+    "W0194",
+    "W0204",
+    "W0196",
+    "W0303"
+   ],
+   "street_id": "W0305",
+   "segment_no": "61/S-W0305/S13450",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "11th Crs, D St",
+   "significant_landmark": "Byadarahalli",
+   "total_length_m": 694.87,
+   "job_no": "078-23-000014",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Thangamalainagar Slum, D J Halli main road, Munimarappa Garden Slum, From Varalakshmi Nagar Slum to Subramanya Temple, Hussania Masjid, Modi Main Road, Urdu School Compound wall, from Mardhana Hotel to 9th Cross of Goa Garden & Noor Masjid, Sonnappa Garden Slum, Byadarahalli & surrounding area in ward no 47, D.J. Halli & 61, S.K. Garden Package No 06, (Govt Sl No: 46,47,48,49,51,52,55,56,59,60)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/WO/000119/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2024-04-15",
+   "dlp_to": "2025-04-14",
+   "contractor_name": "StarInfratechPropVenkatramaneGowda",
+   "contractor_reg_no": "123",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 134.74,
+     "start": [
+      12.998612288488092,
+      77.60482957549243
+     ],
+     "end": [
+      12.998505765499715,
+      77.60606464516025
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Concrete Road",
+     "other_work": "ROad"
+    },
+    {
+     "n": 2,
+     "length_m": 52.63,
+     "start": [
+      12.99896271175932,
+      77.60534299980381
+     ],
+     "end": [
+      12.998876031453676,
+      77.60582050285284
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Concrete Road",
+     "other_work": "ROad"
+    },
+    {
+     "n": 5,
+     "length_m": 25.36,
+     "start": [
+      12.999311084645658,
+      77.6059519444041
+     ],
+     "end": [
+      12.999279232292185,
+      77.6061837211486
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 47.71,
+     "start": [
+      12.99936900761102,
+      77.60668399221139
+     ],
+     "end": [
+      12.999403992960863,
+      77.60624511856516
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Concrete Road",
+     "other_work": "ROad"
+    },
+    {
+     "n": 8,
+     "length_m": 129.04,
+     "start": [
+      13.00021327941236,
+      77.60654148989775
+     ],
+     "end": [
+      12.999170385192658,
+      77.60619255426472
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 9,
+     "length_m": 107.6,
+     "start": [
+      12.999418538642743,
+      77.60624113107802
+     ],
+     "end": [
+      13.000328035174345,
+      77.60654773967364
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 26.08,
+     "start": [
+      12.99930503856329,
+      77.60594380063591
+     ],
+     "end": [
+      12.999273447289847,
+      77.60618228389416
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 86.2,
+     "start": [
+      12.998592185861193,
+      77.60578847485851
+     ],
+     "end": [
+      12.999353947575205,
+      77.60593591278928
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 85.51,
+     "start": [
+      12.998605284723114,
+      77.60577186202288
+     ],
+     "end": [
+      12.999360614714918,
+      77.60592009319635
+     ],
+     "from_landmark": "Byadarahalli",
+     "to_landmark": "Byadarahalli",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0305",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0305",
+     "series": "S13450"
+    },
+    "section3_street_id": "W0305",
+    "note": ""
+   }
+  }
+ ]
+}

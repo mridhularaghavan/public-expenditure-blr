@@ -1,0 +1,80 @@
+{
+ "file": "009-23-000010__1",
+ "job_from_filename": "009-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0901",
+    "W0346",
+    "W0607",
+    "W0609",
+    "W0384",
+    "W0611"
+   ],
+   "street_id": "W0901/S019950",
+   "segment_no": null,
+   "ward_no": 6,
+   "ward_name": "Thaiksandra",
+   "zone": "YELAHANKA",
+   "street_name": "NA. Vydhi Hospital Main Rd, Lakshmi Sagar Lyt, 5th Crs",
+   "significant_landmark": "Dinnarahalli",
+   "total_length_m": 226.56,
+   "job_no": "009-23-000010",
+   "work_name": "Improvements to Roads and and Drains",
+   "sanctioned_amount": 4500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/121/22-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": null,
+   "dlp_from": "2023-02-17",
+   "dlp_to": "2024-02-16",
+   "contractor_name": "P Viswanath",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 66.78,
+     "start": [
+      13.057444,
+      77.61109
+     ],
+     "end": [
+      13.057454,
+      77.512306
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Tender",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 159.78,
+     "start": [
+      13.056529,
+      77.611555
+     ],
+     "end": [
+      13.056561,
+      77.613021
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

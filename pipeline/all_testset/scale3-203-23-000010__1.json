@@ -1,0 +1,95 @@
+{
+ "file": "203-23-000010__1",
+ "job_from_filename": "203-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0020",
+    "W0045",
+    "W0041",
+    "W0039",
+    "W0031",
+    "W0033",
+    "W0025",
+    "W0021",
+    "W0006",
+    "W0014",
+    "W0023",
+    "W0005",
+    "W0017",
+    "W0021",
+    "W0011",
+    "W0009"
+   ],
+   "street_id": "W0017",
+   "segment_no": "180/S-W0017/S5396",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Diamond School",
+   "total_length_m": 213.0,
+   "job_no": "203-23-000010",
+   "work_name": "Improvements to roads and drains at yarabnagara area in ward no 203 Banashankari Temple ward (Old Ward No 180)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/139/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "CHELUVARAJU",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 97.71,
+     "start": [
+      12.91729876495784,
+      77.56663352251054
+     ],
+     "end": [
+      12.91710791862323,
+      77.56751328706743
+     ],
+     "from_landmark": "Yarabnagar Main Road",
+     "to_landmark": "11th A Mainroad",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road and Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 115.29,
+     "start": [
+      12.918475211746228,
+      77.56599247455598
+     ],
+     "end": [
+      12.91823730850926,
+      77.56702780723573
+     ],
+     "from_landmark": "13th Main Road",
+     "to_landmark": "9th Mainroad",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road and Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0017",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0017",
+     "series": "S5396"
+    },
+    "section3_street_id": "W0017",
+    "note": ""
+   }
+  }
+ ]
+}

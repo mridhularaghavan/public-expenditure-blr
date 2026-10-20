@@ -1,0 +1,135 @@
+{
+ "file": "223-23-000005__1",
+ "job_from_filename": "223-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0143",
+    "W0206",
+    "W0139",
+    "W0206",
+    "W0145",
+    "W0300",
+    "W0637",
+    "W0570"
+   ],
+   "street_id": "W0206",
+   "segment_no": "195/S-W0206/S12613",
+   "ward_no": 195,
+   "ward_name": "Konanakunte",
+   "zone": "Bommanahalli",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Chunchaghatta",
+   "total_length_m": 430.49,
+   "job_no": "111-11-000006",
+   "work_name": "Improvements to roads and drains at Chunchaghatta in ward no 223 Chunchaghatta",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BSD/WO/248/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 4,
+   "dlp_from": "2023-05-20",
+   "dlp_to": "2024-05-19",
+   "contractor_name": "Ms.LRInfrastructurespropsriVraghuram",
+   "contractor_reg_no": "CBSC1CIVIL114192018",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 28.02,
+     "start": [
+      12.88791691461154,
+      77.57180917090228
+     ],
+     "end": [
+      12.8876674491948,
+      77.57177259917995
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Aspahlting"
+    },
+    {
+     "n": 4,
+     "length_m": 130.04,
+     "start": [
+      12.887705058159314,
+      77.57190767440036
+     ],
+     "end": [
+      12.887555378800489,
+      77.57309747395873
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 16.75,
+     "start": [
+      12.887693583676972,
+      77.5731428192024
+     ],
+     "end": [
+      12.887543904391046,
+      77.5731257523741
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 50.71,
+     "start": [
+      12.885981646210277,
+      77.57801638524985
+     ],
+     "end": [
+      12.885677533635455,
+      77.5776677349367
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "52 MTRS",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 120.7,
+     "start": [
+      12.879319198543598,
+      77.58437447284294
+     ],
+     "end": [
+      12.879133875059312,
+      77.58547162426724
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0206",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "195",
+     "kind": "S",
+     "street_id": "W0206",
+     "series": "S12613"
+    },
+    "section3_street_id": "W0206",
+    "note": ""
+   }
+  }
+ ]
+}

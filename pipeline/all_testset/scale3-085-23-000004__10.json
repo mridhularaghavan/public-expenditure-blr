@@ -1,0 +1,402 @@
+{
+ "file": "085-23-000004__10",
+ "job_from_filename": "085-23-000004__10",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0322",
+    "W0328",
+    "W0324",
+    "W0318",
+    "W0334",
+    "W0347",
+    "W0338",
+    "W0334",
+    "W0324",
+    "W0318",
+    "W0318",
+    "W0338",
+    "W0322",
+    "W0328",
+    "W0324",
+    "W0318",
+    "W0363",
+    "W0334",
+    "W0351",
+    "W0342",
+    "W0336",
+    "W0340",
+    "W0384",
+    "W0406",
+    "W0453",
+    "W0434",
+    "W0428",
+    "W0382",
+    "W0432",
+    "W0418",
+    "W0404",
+    "W0394",
+    "W0410",
+    "W0443",
+    "W0386",
+    "W0388",
+    "W0390",
+    "W0398",
+    "W0392",
+    "W0522",
+    "W0542",
+    "W0573",
+    "W0542",
+    "W0573",
+    "W0542",
+    "W0544",
+    "W0573",
+    "W0398",
+    "W0394",
+    "W0633",
+    "W0631",
+    "W0635",
+    "W0608",
+    "W0606",
+    "W0643",
+    "W0639",
+    "W0612",
+    "W0608",
+    "W0637",
+    "W0645",
+    "W0644",
+    "W0617",
+    "W0621",
+    "W0619",
+    "W0623",
+    "W0644",
+    "W0617",
+    "W0650"
+   ],
+   "street_id": "W0363",
+   "segment_no": "82/S-W0363/S8615",
+   "ward_no": 82,
+   "ward_name": "Garudachar Palya",
+   "zone": "Mahadevapura",
+   "street_name": "R H B Colcny 1st Main Rd",
+   "significant_landmark": "RHB Colony, Garudacharpalya, Pattanduru agrahar, Basavanna Nagara",
+   "total_length_m": 2216.15,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom atWard no.54 Hoodi, 82 Garudacharpalya, 83 Kadugudi, 84 Hagaduru, 85 Doddanekundhi and 149 Varthur under Manya Mukya Mantrigaia Amruth Nagarothana Yojana additional Grants in Mahadevapura Constituency Package No Amrtuth MDP-07 G.o SI no.01 to 23. 23 Works",
+   "sanctioned_amount": 178500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/08-P-07/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2026-03-09",
+   "contractor_name": "AsphrainfraEngineerspvtltdashokabhijit",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 188.67,
+     "start": [
+      12.995165460451684,
+      77.69630095057715
+     ],
+     "end": [
+      12.993488312506877,
+      77.69604121989764
+     ],
+     "from_landmark": "RIA79",
+     "to_landmark": "W0334",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 96.89,
+     "start": [
+      12.99313313443205,
+      77.69760346620563
+     ],
+     "end": [
+      12.993026504276385,
+      77.69849102848853
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 96",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 76.29,
+     "start": [
+      12.99354161116914,
+      77.69694738791051
+     ],
+     "end": [
+      12.993448038039919,
+      77.69764491800946
+     ],
+     "from_landmark": "W0363",
+     "to_landmark": "CH 76",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 83.19,
+     "start": [
+      12.994138365207352,
+      77.69704573097232
+     ],
+     "end": [
+      12.994049144469825,
+      77.69780809549056
+     ],
+     "from_landmark": "W0363",
+     "to_landmark": "CH 83",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 84.41,
+     "start": [
+      12.994874436099291,
+      77.69628785017204
+     ],
+     "end": [
+      12.994767806651605,
+      77.69705915749304
+     ],
+     "from_landmark": "W0347",
+     "to_landmark": "W0363",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 78.73,
+     "start": [
+      12.99474386950366,
+      77.69713964173523
+     ],
+     "end": [
+      12.994632887843405,
+      77.69785729273099
+     ],
+     "from_landmark": "W0363",
+     "to_landmark": "CH 78",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 279,
+     "length_m": 63.0,
+     "start": [
+      12.99503126353982,
+      77.69713069344112
+     ],
+     "end": [
+      12.992541681788436,
+      77.69676649786804
+     ],
+     "from_landmark": "RIA79",
+     "to_landmark": "CH 279",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 9,
+     "length_m": 504.27,
+     "start": [
+      12.993784861239025,
+      77.7016026348865
+     ],
+     "end": [
+      12.989555180760467,
+      77.70000966446035
+     ],
+     "from_landmark": "RI A79",
+     "to_landmark": "CH 504",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 16,
+     "length_m": 97.79,
+     "start": [
+      12.987415929047618,
+      77.71830428259486
+     ],
+     "end": [
+      12.987467069134729,
+      77.7174033063125
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 98",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 18,
+     "length_m": 161.1,
+     "start": [
+      12.98559630770239,
+      77.71841028096829
+     ],
+     "end": [
+      12.985615893417462,
+      77.71989700382998
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 162",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 19,
+     "length_m": 28.56,
+     "start": [
+      12.985869749416105,
+      77.7191985640765
+     ],
+     "end": [
+      12.985612959003147,
+      77.71920527109668
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 28",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 20,
+     "length_m": 28.08,
+     "start": [
+      12.985580316183327,
+      77.71921197811687
+     ],
+     "end": [
+      12.985327877950228,
+      77.71921868513705
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 28",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 10,
+     "length_m": 25.97,
+     "start": [
+      12.991340806784576,
+      77.7004008258777
+     ],
+     "end": [
+      12.991412619404835,
+      77.70017278719148
+     ],
+     "from_landmark": "W0443",
+     "to_landmark": "CH 25",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 11,
+     "length_m": 25.22,
+     "start": [
+      12.991582358203065,
+      77.7005081382006
+     ],
+     "end": [
+      12.991645466295992,
+      77.70028457075205
+     ],
+     "from_landmark": "W0443",
+     "to_landmark": "CH 25",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 12,
+     "length_m": 189.01,
+     "start": [
+      12.981153004846732,
+      77.73353587647169
+     ],
+     "end": [
+      12.980262925416556,
+      77.73476102554625
+     ],
+     "from_landmark": "W0625",
+     "to_landmark": "CH 189",
+     "work_type": "Others",
+     "other_work": "Water line Road Cut Portion CC Road"
+    },
+    {
+     "n": 13,
+     "length_m": 139.67,
+     "start": [
+      12.980244975994175,
+      77.73478531748067
+     ],
+     "end": [
+      12.979918540233141,
+      77.73602388043187
+     ],
+     "from_landmark": "W0635",
+     "to_landmark": "CH 139",
+     "work_type": "Others",
+     "other_work": "Water line Road Cut Portion CC Road"
+    },
+    {
+     "n": 14,
+     "length_m": 90.68,
+     "start": [
+      12.978191437854639,
+      77.73369824063869
+     ],
+     "end": [
+      12.978123974018374,
+      77.73286880591867
+     ],
+     "from_landmark": "W0625",
+     "to_landmark": "CH 90",
+     "work_type": "Others",
+     "other_work": "BWSSB Road Cut Portion CC Road"
+    },
+    {
+     "n": 15,
+     "length_m": 37.99,
+     "start": [
+      12.97796656703853,
+      77.73284823569585
+     ],
+     "end": [
+      12.978308239191016,
+      77.73285047139653
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 38",
+     "work_type": "Others",
+     "other_work": "BWSSB Road Cut Portion CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0363",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "82",
+     "kind": "S",
+     "street_id": "W0363",
+     "series": "S8615"
+    },
+    "section3_street_id": "W0363",
+    "note": ""
+   }
+  }
+ ]
+}

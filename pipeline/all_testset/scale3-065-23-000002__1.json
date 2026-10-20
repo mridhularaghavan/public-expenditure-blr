@@ -1,0 +1,93 @@
+{
+ "file": "065-23-000002__1",
+ "job_from_filename": "065-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0144",
+    "W0136",
+    "W0055"
+   ],
+   "street_id": "W0144, W0136, W0055",
+   "segment_no": "64/C/W0136/S134766",
+   "ward_no": 64,
+   "ward_name": "Rajjmahal Gutthalli",
+   "zone": "WEST",
+   "street_name": "2nd Cross road",
+   "significant_landmark": "Muneshwara Block",
+   "total_length_m": 326.7,
+   "job_no": "065-23-000002",
+   "work_name": "Improvements to roads and drains in swimming pool extension & surrounding area in ward no. 65 Rajmahal Gutttahalli",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "91/22-23.",
+   "work_order_date": "2023-01-17",
+   "extension_days": null,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2024-03-09",
+   "contractor_name": "Nischal K Lakshman",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 96.2,
+     "start": [
+      13.0164,
+      77.5781
+     ],
+     "end": [
+      13.0164,
+      77.5781
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "13th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 118.6,
+     "start": [
+      12.9999,
+      77.5622
+     ],
+     "end": [
+      12.9999,
+      77.5622
+     ],
+     "from_landmark": "Nagappa street",
+     "to_landmark": "2nd cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 112.9,
+     "start": [
+      12.9999,
+      77.5622
+     ],
+     "end": [
+      12.9999,
+      77.5622
+     ],
+     "from_landmark": "Nagappa street",
+     "to_landmark": "1st cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

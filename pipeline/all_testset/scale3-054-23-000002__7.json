@@ -1,0 +1,206 @@
+{
+ "file": "054-23-000002__7",
+ "job_from_filename": "054-23-000002__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0297",
+    "W0299",
+    "W0324",
+    "W0301",
+    "W0303",
+    "W0305",
+    "W0307",
+    "W0309",
+    "W0326",
+    "W0320",
+    "W0330",
+    "W0328",
+    "W0263",
+    "W0320",
+    "W0263"
+   ],
+   "street_id": "W0263",
+   "segment_no": "43/S-W0263/S1076",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": "6th Crs Jai Maruthi Nagar",
+   "significant_landmark": "Jai Maruthinagara and Surroundings",
+   "total_length_m": 883.55,
+   "job_no": "054-23-000002",
+   "work_name": "DESILTING OF DRAINS AND OTHER ALLIED WORKS AT VULNERABLE POINTS IN WARD NO.54 JAI MARUTHINAGARA",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/97/2022-23",
+   "work_order_date": "2023-02-03",
+   "extension_days": 0,
+   "dlp_from": "2023-04-05",
+   "dlp_to": "2024-04-04",
+   "contractor_name": "PUTTARAJU",
+   "contractor_reg_no": "BBMP/PWD: 17579",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 105.47,
+     "start": [
+      13.006747778420598,
+      77.53021180629732
+     ],
+     "end": [
+      13.005806955122358,
+      77.53008842468263
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 2,
+     "length_m": 94.51,
+     "start": [
+      13.006669376615385,
+      77.53052830696106
+     ],
+     "end": [
+      13.005833089151041,
+      77.53037273883821
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 3,
+     "length_m": 145.19,
+     "start": [
+      13.00704047827449,
+      77.53096818923952
+     ],
+     "end": [
+      13.00578604789742,
+      77.53060340881349
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 4,
+     "length_m": 82.81,
+     "start": [
+      13.006418490672123,
+      77.53106474876405
+     ],
+     "end": [
+      13.00570241898006,
+      77.53085553646089
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 5,
+     "length_m": 111.03,
+     "start": [
+      13.006491665765129,
+      77.53141343593599
+     ],
+     "end": [
+      13.005550841495475,
+      77.53107011318208
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 6,
+     "length_m": 121.55,
+     "start": [
+      13.006543933675477,
+      77.53178358078004
+     ],
+     "end": [
+      13.005529934248955,
+      77.53136515617372
+     ],
+     "from_landmark": "St",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 7,
+     "length_m": 89.82,
+     "start": [
+      13.006355769146676,
+      77.53201425075532
+     ],
+     "end": [
+      13.005613563224466,
+      77.53168702125551
+     ],
+     "from_landmark": "St",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 8,
+     "length_m": 62.12,
+     "start": [
+      13.006110109685899,
+      77.53257751464845
+     ],
+     "end": [
+      13.006355769146676,
+      77.53206253051759
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 9,
+     "length_m": 71.05,
+     "start": [
+      13.007902895478649,
+      77.53303349018098
+     ],
+     "end": [
+      13.007317497460921,
+      77.53277063369752
+     ],
+     "from_landmark": "St",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0263",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0263",
+     "series": "S1076"
+    },
+    "section3_street_id": "W0263",
+    "note": ""
+   }
+  }
+ ]
+}

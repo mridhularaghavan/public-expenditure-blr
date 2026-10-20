@@ -1,0 +1,195 @@
+{
+ "file": "099-23-000002__1",
+ "job_from_filename": "099-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0008",
+    "W0017",
+    "W0015",
+    "W0013",
+    "W0015",
+    "W0015",
+    "W0008",
+    "W0010",
+    "W0015",
+    "W0008",
+    "W0010",
+    "W0015",
+    "W0008",
+    "W0017",
+    "W0015",
+    "W0013",
+    "W0015",
+    "W0008",
+    "W0009",
+    "W0013"
+   ],
+   "street_id": "W0008",
+   "segment_no": "27/S-W0008/S11799",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "4th D Crs",
+   "significant_landmark": "HENNUR COSMOPOLITAN CLUB SURROUNDINGS",
+   "total_length_m": 996.7,
+   "job_no": "099-23-000002",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAIN AT 2ND BLOCK, HRBR LAYOUT IN WARD NO.99, HRBR LAYOUT (STAGE I)",
+   "sanctioned_amount": 8400000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SGN/WO/96/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-14",
+   "contractor_name": "KNSRINIVAS",
+   "contractor_reg_no": "BBMPC1CIVIL1822021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 161.2,
+     "start": [
+      13.021719455429547,
+      77.64324009418489
+     ],
+     "end": [
+      13.022093147790235,
+      77.64180243015291
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0113",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 39.03,
+     "start": [
+      13.02125691235633,
+      77.64208406209947
+     ],
+     "end": [
+      13.021607086287784,
+      77.6421082019806
+     ],
+     "from_landmark": "CMR ROAD",
+     "to_landmark": "W0010",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 9,
+     "length_m": 29.64,
+     "start": [
+      13.021703776017477,
+      77.64212161302567
+     ],
+     "end": [
+      13.021970325887718,
+      77.64212697744371
+     ],
+     "from_landmark": "W0010",
+     "to_landmark": "W0008",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 10,
+     "length_m": 165.07,
+     "start": [
+      13.0212699785567,
+      77.64206528663637
+     ],
+     "end": [
+      13.022751681207758,
+      77.64215916395189
+     ],
+     "from_landmark": "W0015",
+     "to_landmark": "CMR ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN AND FOOTPATH"
+    },
+    {
+     "n": 11,
+     "length_m": 165.54,
+     "start": [
+      13.022743841534513,
+      77.64222085475923
+     ],
+     "end": [
+      13.021259525596465,
+      77.64210283756258
+     ],
+     "from_landmark": "CMR ROAD",
+     "to_landmark": "W0015 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN AND FOOTPATH"
+    },
+    {
+     "n": 12,
+     "length_m": 160.23,
+     "start": [
+      13.021745587780789,
+      77.64323741197587
+     ],
+     "end": [
+      13.0221245065641,
+      77.64181047677995
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "7TH MAIN ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN AND FOOTPATH"
+    },
+    {
+     "n": 13,
+     "length_m": 160.99,
+     "start": [
+      13.021685483368806,
+      77.64323741197587
+     ],
+     "end": [
+      13.0220617890124,
+      77.64180243015291
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "7TH MAIN ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN AND FOOTPATH"
+    },
+    {
+     "n": 15,
+     "length_m": 115.0,
+     "start": [
+      13.022286526832483,
+      77.6417836546898
+     ],
+     "end": [
+      13.022492971859638,
+      77.64109700918199
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0009",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN MAINTENANCE"
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0008",
+     "series": "S11799"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

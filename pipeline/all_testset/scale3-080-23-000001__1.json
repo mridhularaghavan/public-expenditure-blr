@@ -1,0 +1,350 @@
+{
+ "file": "080-23-000001__1",
+ "job_from_filename": "080-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0034",
+    "W0094",
+    "W0107",
+    "W0139",
+    "W0135",
+    "W0131",
+    "W0137",
+    "W0133",
+    "W0103",
+    "W0101",
+    "W0097",
+    "W0129",
+    "W0127",
+    "W0125",
+    "W0123",
+    "W0121",
+    "W0119",
+    "W0117",
+    "W0115",
+    "W0113",
+    "W0111",
+    "W0089",
+    "W0085",
+    "W0083",
+    "W0079",
+    "W0075",
+    "W0094",
+    "W0107",
+    "W0139",
+    "W0135",
+    "W0131",
+    "W0137",
+    "W0133",
+    "W0097",
+    "W0129",
+    "W0127",
+    "W0125",
+    "W0123",
+    "W0121",
+    "W0119",
+    "W0117",
+    "W0115",
+    "W0113",
+    "W0111",
+    "W0089",
+    "W0085",
+    "W0083",
+    "W0079",
+    "W0075",
+    "W0047",
+    "W0034",
+    "W0032",
+    "W0034",
+    "W0047",
+    "W0041",
+    "W00172",
+    "W00172",
+    "W00172",
+    "W0040",
+    "W0041",
+    "W0041",
+    "W0034",
+    "W0034"
+   ],
+   "street_id": "W0094",
+   "segment_no": "80/S-W0094/S12544",
+   "ward_no": 80,
+   "ward_name": "Hoysala Nagara",
+   "zone": "East",
+   "street_name": "1st Main Rd, Lakshmipura",
+   "significant_landmark": "Murphy town",
+   "total_length_m": 1467.22,
+   "job_no": "080-23-000001",
+   "work_name": "MAINTENANCE OF ROAD SIDE DRAIN AND CULVERTS AT MURPHY TOWN LAKSHMIPURA 1ST MAIN ROAD, LOWER MICHALPALYA AND INDIRANAGARA 2ND STAGE IN WARD NO 80 HOYSALANAGARA",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/53/2022-23",
+   "work_order_date": "2022-10-11",
+   "extension_days": 10,
+   "dlp_from": "2023-10-16",
+   "dlp_to": "2024-10-16",
+   "contractor_name": "UMESHAHC",
+   "contractor_reg_no": "CBSC1CIVIL120322020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 43.85,
+     "start": [
+      12.978725395992216,
+      77.62743920087816
+     ],
+     "end": [
+      12.979106994151469,
+      77.62754112482072
+     ],
+     "from_landmark": "Sadashivam odaliar Road Left Side",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 1,
+     "length_m": 405.29,
+     "start": [
+      12.978380388933074,
+      77.6287963986397
+     ],
+     "end": [
+      12.976838306073718,
+      77.6321652531624
+     ],
+     "from_landmark": "Old Madras Road Left Side",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 2,
+     "length_m": 405.32,
+     "start": [
+      12.978354252015142,
+      77.62878298759462
+     ],
+     "end": [
+      12.976801714160887,
+      77.6321464776993
+     ],
+     "from_landmark": "Old Madras Road Right Side",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 3,
+     "length_m": 122.16,
+     "start": [
+      12.978743691807727,
+      77.62738287448884
+     ],
+     "end": [
+      12.979807460480917,
+      77.62766450643541
+     ],
+     "from_landmark": "Sadashivam odaliar Road Left Side",
+     "to_landmark": "Near Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 6,
+     "length_m": 17.41,
+     "start": [
+      12.979151426775767,
+      77.6275545358658
+     ],
+     "end": [
+      12.979303020375395,
+      77.62759476900102
+     ],
+     "from_landmark": "Sadashivam odaliar Road Left Side",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 7,
+     "length_m": 49.42,
+     "start": [
+      12.97936052137176,
+      77.62760281562807
+     ],
+     "end": [
+      12.979789164743687,
+      77.62772351503374
+     ],
+     "from_landmark": "Sadashivam odaliar Road Left Side",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 10,
+     "length_m": 37.51,
+     "start": [
+      12.978670508537567,
+      77.62732923030853
+     ],
+     "end": [
+      12.978743691807727,
+      77.62699127197267
+     ],
+     "from_landmark": "Hospital Road Right Side drain",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 11,
+     "length_m": 61.3,
+     "start": [
+      12.978751532871115,
+      77.62694031000139
+     ],
+     "end": [
+      12.978806420307876,
+      77.62637972831727
+     ],
+     "from_landmark": "Hospital Road Right Side drain",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 12,
+     "length_m": 61.21,
+     "start": [
+      12.978746305495557,
+      77.62635827064516
+     ],
+     "end": [
+      12.978699259110556,
+      77.62691885232927
+     ],
+     "from_landmark": "Hospital Road Left Side drain",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 13,
+     "length_m": 35.95,
+     "start": [
+      12.978683576980242,
+      77.62699395418169
+     ],
+     "end": [
+      12.978605166313837,
+      77.62731581926347
+     ],
+     "from_landmark": "Hospital Road Right Side drain",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 14,
+     "length_m": 129.91,
+     "start": [
+      12.978701872798844,
+      77.62744456529617
+     ],
+     "end": [
+      12.978469254433481,
+      77.62861937284471
+     ],
+     "from_landmark": "Old Madras Road Right side drain",
+     "to_landmark": "Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 19,
+     "length_m": 33.11,
+     "start": [
+      12.978761334200009,
+      77.62697584927082
+     ],
+     "end": [
+      12.979050799938767,
+      77.62704759836198
+     ],
+     "from_landmark": "Cross road Right Side",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": 22,
+     "length_m": 12.49,
+     "start": [
+      12.97911026125646,
+      77.6270630210638
+     ],
+     "end": [
+      12.979219382538757,
+      77.62709051370621
+     ],
+     "from_landmark": "Cross road Right Side",
+     "to_landmark": "Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": 25,
+     "length_m": 37.62,
+     "start": [
+      12.9792363714766,
+      77.62712135910989
+     ],
+     "end": [
+      12.979141625462269,
+      77.62745462358
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    },
+    {
+     "n": 28,
+     "length_m": 14.67,
+     "start": [
+      12.979255320675138,
+      77.62704961001874
+     ],
+     "end": [
+      12.979291912222683,
+      77.62691952288152
+     ],
+     "from_landmark": "Cross road upto",
+     "to_landmark": "15m",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0094",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "80",
+     "kind": "S",
+     "street_id": "W0094",
+     "series": "S12544"
+    },
+    "section3_street_id": "W0094",
+    "note": ""
+   }
+  }
+ ]
+}

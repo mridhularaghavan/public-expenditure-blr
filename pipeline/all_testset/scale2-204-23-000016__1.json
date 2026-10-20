@@ -1,0 +1,93 @@
+{
+ "file": "204-23-000016__1",
+ "job_from_filename": "204-23-000016",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0166",
+    "W0168",
+    "W0170",
+    "W0301",
+    "W0389",
+    "W0399",
+    "W0401",
+    "W0395",
+    "W0393",
+    "W0391",
+    "W0299",
+    "W0236",
+    "W0405",
+    "W0403"
+   ],
+   "street_id": "W0301",
+   "segment_no": "181/S-W0301/S7584",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Padmanabhanagar Division Office",
+   "total_length_m": 473.14,
+   "job_no": "204-23-000016",
+   "work_name": "Improvements to roads and drains at Kumarswamy layout roads kumaragiri park surrounding areas in Ward No-204 Kumarswamy Layout (Old Ward No-181).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/Wo/131/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-07-18",
+   "dlp_to": "2024-07-16",
+   "contractor_name": "HCAshok",
+   "contractor_reg_no": "BBmpc1civil3912022",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 370.77,
+     "start": [
+      12.908587657720945,
+      77.56501346826555
+     ],
+     "end": [
+      12.906062111880539,
+      77.5666804611683
+     ],
+     "from_landmark": "W0170",
+     "to_landmark": "W0409",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 6,
+     "length_m": 102.37,
+     "start": [
+      12.905089534629266,
+      77.5655445456505
+     ],
+     "end": [
+      12.904498665957425,
+      77.56482034921648
+     ],
+     "from_landmark": "W0301",
+     "to_landmark": "W0240",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvements to Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0301",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0301",
+     "series": "S7584"
+    },
+    "section3_street_id": "W0301",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "file": "035-23-000005__1",
+ "job_from_filename": "035-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2094",
+    "W2090",
+    "W2573"
+   ],
+   "street_id": "W2090",
+   "segment_no": "198/S-W2090/S4197",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Kanakapura main road beside roads",
+   "total_length_m": 518.66,
+   "job_no": "035-23-000005",
+   "work_name": "Improvements to Roads in Thalaghattapura and Vajarahalli and Surrounding areas in Hemmigepura in Ward No-35, Hemmigepura",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/83/2022-23",
+   "work_order_date": "2023-01-06",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2024-03-23",
+   "contractor_name": "TRmadhusudhan",
+   "contractor_reg_no": "8908",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 142.04,
+     "start": [
+      12.873885581998168,
+      77.54092186692446
+     ],
+     "end": [
+      12.873613872238495,
+      77.542202174742
+     ],
+     "from_landmark": "kanakapura main road",
+     "to_landmark": "W2573",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 2,
+     "length_m": 117.29,
+     "start": [
+      12.874068599395992,
+      77.54125446082185
+     ],
+     "end": [
+      12.873842174805246,
+      77.54231125121466
+     ],
+     "from_landmark": "Kanakapura main road",
+     "to_landmark": "W2573",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W2090",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2090",
+     "series": "S4197"
+    },
+    "section3_street_id": "W2090",
+    "note": ""
+   }
+  }
+ ]
+}

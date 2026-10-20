@@ -1,0 +1,149 @@
+{
+ "file": "026-23-000002__8",
+ "job_from_filename": "026-23-000002__8",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0623",
+    "W0899",
+    "W0650",
+    "W0652",
+    "W0878",
+    "W0901"
+   ],
+   "street_id": "W0623",
+   "segment_no": "26/C-W0623/5113138",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 1st Crs, 8th Crs",
+   "significant_landmark": "Kowdenahalli Village",
+   "total_length_m": 529.87,
+   "job_no": "026-23-00002",
+   "work_name": "Improvements to Roads and Drains, Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Dr",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/NPW/04(5)/06/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": null,
+   "dlp_from": "2022-11-16",
+   "dlp_to": "2025-11-24",
+   "contractor_name": "VENKATACHALAPTHI",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 81.38,
+     "start": [
+      13.019882,
+      77.679581
+     ],
+     "end": [
+      13.019847,
+      77.680331
+     ],
+     "from_landmark": "Kowdeanahhli Tax office Road",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 87.74,
+     "start": [
+      13.018821,
+      77.679263
+     ],
+     "end": [
+      13.018032,
+      77.679178
+     ],
+     "from_landmark": "Hanumathapa Home Anjeneya Temple",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 73.1,
+     "start": [
+      13.018628,
+      77.678542
+     ],
+     "end": [
+      13.018542,
+      77.67921
+     ],
+     "from_landmark": "Kowdenahalli Main Road",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 62.21,
+     "start": [
+      13.018965,
+      77.678567
+     ],
+     "end": [
+      13.018934,
+      77.679139
+     ],
+     "from_landmark": "Kurubara. Beedhi",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 100.73,
+     "start": [
+      13.019317,
+      77.678309
+     ],
+     "end": [
+      13.019251,
+      77.679235
+     ],
+     "from_landmark": "Kowdenahalli tax Office 1st Cross",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 124.71,
+     "start": [
+      13.018408,
+      77.678217
+     ],
+     "end": [
+      13.019258,
+      77.678549
+     ],
+     "from_landmark": "Kowdenahalli tax Office 2nd Cross",
+     "to_landmark": "Dead end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0623",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "C",
+     "street_id": "W0623",
+     "series": "5113138"
+    },
+    "section3_street_id": "W0623",
+    "note": ""
+   }
+  }
+ ]
+}

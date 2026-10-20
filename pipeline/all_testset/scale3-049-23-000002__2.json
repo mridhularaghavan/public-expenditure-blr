@@ -1,0 +1,418 @@
+{
+ "file": "049-23-000002__2",
+ "job_from_filename": "049-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0577",
+    "W0573",
+    "W0466",
+    "W0464",
+    "W0371",
+    "W0583",
+    "W0460",
+    "W0723",
+    "W0725",
+    "W0693",
+    "W0699",
+    "W0737",
+    "W0598",
+    "W0703",
+    "W0702",
+    "W0700",
+    "W0438",
+    "W0436",
+    "W0436",
+    "W0531",
+    "W0434",
+    "W0531",
+    "W0432",
+    "W0428",
+    "W0426",
+    "W0424",
+    "W0420",
+    "W0737",
+    "W0598",
+    "W0737",
+    "W0594",
+    "W0737",
+    "W0594",
+    "W0531",
+    "W0434",
+    "W0436"
+   ],
+   "street_id": "W0598",
+   "segment_no": "160/S-W0598/S3154",
+   "ward_no": 160,
+   "ward_name": "Rajarajeshwari Nagara",
+   "zone": "RR Nagara",
+   "street_name": "8th Crs",
+   "significant_landmark": "Krishnappa layout, Gattigere, sudarshana layout",
+   "total_length_m": 1499.27,
+   "job_no": "049-23-000002",
+   "work_name": "Providing CC Pavements for small roads and Dismantling, re Construction of Culverts in Selected areas of Ward No.49, Rajarajeshwari Nagara",
+   "sanctioned_amount": 20000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RRND/Wo.No/000085/2022-23",
+   "work_order_date": "2023-03-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-05",
+   "dlp_to": "2024-05-04",
+   "contractor_name": "Gouthamconstructions",
+   "contractor_reg_no": "CBSC1CIVIL183952023",
+   "segments": [
+    {
+     "n": 20,
+     "length_m": 84.75,
+     "start": [
+      12.921011089312636,
+      77.51217663288116
+     ],
+     "end": [
+      12.921625447528951,
+      77.51260578632356
+     ],
+     "from_landmark": "Pattanagere Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 22,
+     "length_m": 70.58,
+     "start": [
+      12.923212314736523,
+      77.51306846737862
+     ],
+     "end": [
+      12.922821480997811,
+      77.5132977962494
+     ],
+     "from_landmark": "W0460",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 23,
+     "length_m": 76.27,
+     "start": [
+      12.92126728994399,
+      77.52718225121498
+     ],
+     "end": [
+      12.921866615394404,
+      77.52751350402833
+     ],
+     "from_landmark": "Sudarshana layout W0540",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 24,
+     "length_m": 80.75,
+     "start": [
+      12.921188861207215,
+      77.52748399972917
+     ],
+     "end": [
+      12.921845047546,
+      77.52780318260194
+     ],
+     "from_landmark": "Sudarshana layout W0540",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 26,
+     "length_m": 57.56,
+     "start": [
+      12.921212389830822,
+      77.52423316240312
+     ],
+     "end": [
+      12.92069737389585,
+      77.52417951822282
+     ],
+     "from_landmark": "Gattigere W0540",
+     "to_landmark": "W0550",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 27,
+     "length_m": 72.24,
+     "start": [
+      12.921215004122208,
+      77.5244826078415
+     ],
+     "end": [
+      12.920566659022567,
+      77.52443969249727
+     ],
+     "from_landmark": "Gattigere W0540",
+     "to_landmark": "W0550",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 29,
+     "length_m": 32.29,
+     "start": [
+      12.92372601835227,
+      77.53024935722352
+     ],
+     "end": [
+      12.923882874207532,
+      77.52999857068063
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "CH 30",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 28,
+     "length_m": 46.37,
+     "start": [
+      12.919478455047017,
+      77.52456508576871
+     ],
+     "end": [
+      12.919490219439677,
+      77.52414263784887
+     ],
+     "from_landmark": "Gattigere High tension line",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 1,
+     "length_m": 41.21,
+     "start": [
+      12.926206290023073,
+      77.53096081316473
+     ],
+     "end": [
+      12.926152044555753,
+      77.53133699297905
+     ],
+     "from_landmark": "Kerepalya Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 60.28,
+     "start": [
+      12.92587885636049,
+      77.53129541873933
+     ],
+     "end": [
+      12.925979504677734,
+      77.5307495892048
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 5,
+     "length_m": 26.19,
+     "start": [
+      12.925991922324457,
+      77.53067247569562
+     ],
+     "end": [
+      12.926021986098156,
+      77.53043308854105
+     ],
+     "from_landmark": "W0531",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 114.36,
+     "start": [
+      12.92561743197026,
+      77.53121897578241
+     ],
+     "end": [
+      12.925795200585394,
+      77.53017961978914
+     ],
+     "from_landmark": "Kerepalya Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 111.02,
+     "start": [
+      12.92532986482484,
+      77.53114119172098
+     ],
+     "end": [
+      12.925481491179157,
+      77.53012865781785
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 12,
+     "length_m": 102.53,
+     "start": [
+      12.924759958048856,
+      77.53095880150796
+     ],
+     "end": [
+      12.924935766585236,
+      77.53003008663654
+     ],
+     "from_landmark": "Kerepalya Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 13,
+     "length_m": 98.29,
+     "start": [
+      12.92467499477128,
+      77.5299556553364
+     ],
+     "end": [
+      12.92450768238631,
+      77.53084614872932
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 14,
+     "length_m": 88.79,
+     "start": [
+      12.92455343187771,
+      77.52989932894707
+     ],
+     "end": [
+      12.924192664232189,
+      77.53063023090364
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 15,
+     "length_m": 87.45,
+     "start": [
+      12.924350826923567,
+      77.52973839640619
+     ],
+     "end": [
+      12.92395738070426,
+      77.53043711185457
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 16,
+     "length_m": 84.71,
+     "start": [
+      12.92414691467467,
+      77.52959355711938
+     ],
+     "end": [
+      12.923736475412355,
+      77.53025203943254
+     ],
+     "from_landmark": "kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 17,
+     "length_m": 18.25,
+     "start": [
+      12.923533869795294,
+      77.52977862954141
+     ],
+     "end": [
+      12.923439102595403,
+      77.52991609275341
+     ],
+     "from_landmark": "Kerepalya Main road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 18,
+     "length_m": 34.45,
+     "start": [
+      12.923622754860437,
+      77.52947956323625
+     ],
+     "end": [
+      12.923533869795294,
+      77.5297772884369
+     ],
+     "from_landmark": "Kerepalya Main Road W0594",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "De Silting and Maintenance of Drains"
+    },
+    {
+     "n": 19,
+     "length_m": 110.93,
+     "start": [
+      12.926341576860073,
+      77.53030300140382
+     ],
+     "end": [
+      12.925741608589737,
+      77.530652359128
+     ],
+     "from_landmark": "W0434",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0598",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "160",
+     "kind": "S",
+     "street_id": "W0598",
+     "series": "S3154"
+    },
+    "section3_street_id": "W0598",
+    "note": ""
+   }
+  }
+ ]
+}

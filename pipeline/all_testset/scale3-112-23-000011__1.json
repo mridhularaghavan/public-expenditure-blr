@@ -1,0 +1,99 @@
+{
+ "file": "112-23-000011__1",
+ "job_from_filename": "112-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0362",
+    "W0376",
+    "W0376",
+    "W0333"
+   ],
+   "street_id": "W0362",
+   "segment_no": "149/S-W0362/S12094",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "Chowdoshwari Stroot",
+   "significant_landmark": "Edgha road Varthur",
+   "total_length_m": 125.38,
+   "job_no": "112-23-000011",
+   "work_name": "Improvements of Drains in Varthur Thigalara beedi road(Balance work of 110 village work) at Varthur ward no.112",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-pmt/16-76/WO/290/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2024-06-21",
+   "contractor_name": "AMohithKumar",
+   "contractor_reg_no": "Illclass31121",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 14.31,
+     "start": [
+      12.939112495167121,
+      77.74494051180041
+     ],
+     "end": [
+      12.93898462311945,
+      77.74492560828914
+     ],
+     "from_landmark": "Chowdoshwari road",
+     "to_landmark": "CH 00 to CH 14",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 6.24,
+     "start": [
+      12.939134716156218,
+      77.74490967902017
+     ],
+     "end": [
+      12.939080951757209,
+      77.74489328510866
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 06",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 1,
+     "length_m": 90.52,
+     "start": [
+      12.942127030694106,
+      77.74292589820126
+     ],
+     "end": [
+      12.941346076688506,
+      77.7427680641534
+     ],
+     "from_landmark": "Bhramma kumari road",
+     "to_landmark": "CH 00 to Ch 90",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0362",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0362",
+     "series": "S12094"
+    },
+    "section3_street_id": "W0362",
+    "note": ""
+   }
+  }
+ ]
+}

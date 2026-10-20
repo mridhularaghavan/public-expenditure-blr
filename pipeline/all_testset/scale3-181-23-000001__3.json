@@ -1,0 +1,431 @@
+{
+ "file": "181-23-000001__3",
+ "job_from_filename": "181-23-000001__3",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0148"
+   ],
+   "street_id": "W0148",
+   "segment_no": "117/S-W0148/S12623",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "1st Crs Bangiappa Garden",
+   "significant_landmark": "Bangiappa Garden",
+   "total_length_m": 211.35,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 105.73,
+     "start": [
+      12.96103794019041,
+      77.5982688367367
+     ],
+     "end": [
+      12.960722968190336,
+      77.59918950498106
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "7th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 105.62,
+     "start": [
+      12.96101049451331,
+      77.59826179593803
+     ],
+     "end": [
+      12.960696829417238,
+      77.59918179363012
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "7th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0148",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0148",
+     "series": "S12623"
+    },
+    "section3_street_id": "W0148",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0150"
+   ],
+   "street_id": "W0150",
+   "segment_no": "117/S-W0150/S12621",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Bangiappa Garden",
+   "total_length_m": 325.56,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 104.63,
+     "start": [
+      12.960732116760276,
+      77.5981742888689
+     ],
+     "end": [
+      12.960474649735058,
+      77.59910300374032
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 104.61,
+     "start": [
+      12.960698136355946,
+      77.59816691279413
+     ],
+     "end": [
+      12.960430213774842,
+      77.59909227490427
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 57.98,
+     "start": [
+      12.960457659515908,
+      77.59917207062244
+     ],
+     "end": [
+      12.960309321784091,
+      77.59968504309656
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 58.34,
+     "start": [
+      12.960409302731986,
+      77.59915933012962
+     ],
+     "end": [
+      12.960272073969692,
+      77.59967900812627
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0150",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0150",
+     "series": "S12621"
+    },
+    "section3_street_id": "W0150",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0152"
+   ],
+   "street_id": "W0152",
+   "segment_no": "117/S-W0152/S12620",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Bangiappa Garden",
+   "total_length_m": 215.08,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 107.61,
+     "start": [
+      12.960447203995873,
+      77.59808912873268
+     ],
+     "end": [
+      12.960168172142215,
+      77.59903997182847
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "7th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 107.47,
+     "start": [
+      12.96040211456061,
+      77.59808041155338
+     ],
+     "end": [
+      12.960136805544261,
+      77.59903393685819
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "7th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0152",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0152",
+     "series": "S12620"
+    },
+    "section3_street_id": "W0152",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0154"
+   ],
+   "street_id": "W0154",
+   "segment_no": "117/S-W0154/S12619",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Bangiappa Garden",
+   "total_length_m": 337.79,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 108.54,
+     "start": [
+      12.960134845131766,
+      77.59801402688026
+     ],
+     "end": [
+      12.959874110131304,
+      77.59897895157339
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 107.85,
+     "start": [
+      12.960095636878469,
+      77.59800866246225
+     ],
+     "end": [
+      12.959842090024692,
+      77.59896889328958
+     ],
+     "from_landmark": "8th crs",
+     "to_landmark": "5th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 60.49,
+     "start": [
+      12.95984960494805,
+      77.59904164820911
+     ],
+     "end": [
+      12.959740148433394,
+      77.599588483572
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 60.91,
+     "start": [
+      12.959815951159102,
+      77.59903594851494
+     ],
+     "end": [
+      12.959708781781522,
+      77.59958714246751
+     ],
+     "from_landmark": "5th crs",
+     "to_landmark": "8th crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0154",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0154",
+     "series": "S12619"
+    },
+    "section3_street_id": "W0154",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0156"
+   ],
+   "street_id": "W0156",
+   "segment_no": "117/S-W0156/S12618",
+   "ward_no": 117,
+   "ward_name": "Shanthi Nagara",
+   "zone": "East",
+   "street_name": "5th Crs",
+   "significant_landmark": "Bangiappa Garden",
+   "total_length_m": 165.83,
+   "job_no": "181-23-000001",
+   "work_name": "Comprehensive Development of Roads,Drains and Footpath in Ward No 111,116 & 117 of Shantinagara Sub-Division (Package-1)",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SN//WO/66/2023-24",
+   "work_order_date": "2023-07-27",
+   "extension_days": 1,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 65.37,
+     "start": [
+      12.959801574781862,
+      77.5979670882225
+     ],
+     "end": [
+      12.959689177622096,
+      77.5985585153103
+     ],
+     "from_landmark": "5th Crs",
+     "to_landmark": "7th Crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 100.46,
+     "start": [
+      12.959764980363326,
+      77.5979644060135
+     ],
+     "end": [
+      12.959563710965199,
+      77.598864287138
+     ],
+     "from_landmark": "5th Crs",
+     "to_landmark": "7th Crs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0156",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "117",
+     "kind": "S",
+     "street_id": "W0156",
+     "series": "S12618"
+    },
+    "section3_street_id": "W0156",
+    "note": ""
+   }
+  }
+ ]
+}

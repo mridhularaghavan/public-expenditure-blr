@@ -1,0 +1,83 @@
+{
+ "file": "197-23-000004__1",
+ "job_from_filename": "197-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0089",
+    "W0112",
+    "W0091",
+    "W0089"
+   ],
+   "street_id": "W0089",
+   "segment_no": "179/S-W0089/S11753",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "South",
+   "street_name": "27th Main Rd J P Nagar 1st Phase",
+   "significant_landmark": "Behind R V Dental College",
+   "total_length_m": 439.61,
+   "job_no": "197-23-000005",
+   "work_name": "Improvements to drains and Footpath in LIC Colony behind RV Dental college in ward No. 197 (Old No. 179)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/W.O/PR/76/22-23",
+   "work_order_date": "2023-02-09",
+   "extension_days": 90,
+   "dlp_from": "2023-04-27",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "PrashanthkumarH",
+   "contractor_reg_no": "30073",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 166.33,
+     "start": [
+      12.91350011117271,
+      77.58463382720949
+     ],
+     "end": [
+      12.912328869727709,
+      77.58426904678345
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "26th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting work at 27th main road"
+    },
+    {
+     "n": 2,
+     "length_m": 273.28,
+     "start": [
+      12.914775921500135,
+      77.58473038673402
+     ],
+     "end": [
+      12.912318412190082,
+      77.58469820022584
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "3rd cross dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting work at 26th main road"
+    }
+   ],
+   "road": {
+    "road_key": "W0089",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "S",
+     "street_id": "W0089",
+     "series": "S11753"
+    },
+    "section3_street_id": "W0089",
+    "note": ""
+   }
+  }
+ ]
+}

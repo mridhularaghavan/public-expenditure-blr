@@ -1,0 +1,116 @@
+{
+ "file": "054-23-000004__7",
+ "job_from_filename": "054-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1107",
+    "W0656",
+    "W0658",
+    "W0942",
+    "W1727",
+    "W0942"
+   ],
+   "street_id": "W1727",
+   "segment_no": "150/S-W1727/S11748",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Blooming Dale lyt,Lakedew residency,Kaikondrahalli",
+   "total_length_m": 686.3,
+   "job_no": "054-23-000004",
+   "work_name": "Restoration and Re construction of Deteriorated Road due to BWSSB works coming under 110 villages in Hoody Ward no 54 Doddanekundhi ward no 85 Varthur ward no 149 and Bellanduru in ward no 150 in Mahadevapura Assembly Constituency GO SI no 64 to 68 71 57 73 and 50 9works Package 21",
+   "sanctioned_amount": null,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-12/135/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": 0,
+   "dlp_from": "2023-02-13",
+   "dlp_to": "2026-02-12",
+   "contractor_name": "SRINIVASAREDDYM",
+   "contractor_reg_no": "CBSC1Civil136632020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 305.21,
+     "start": [
+      12.908847929673838,
+      77.68075525757922
+     ],
+     "end": [
+      12.911583639373292,
+      77.68086254593982
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 303",
+     "work_type": "Asphalting",
+     "other_work": "Desilt of Drains and Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 71.85,
+     "start": [
+      12.90886315862741,
+      77.6802662014825
+     ],
+     "end": [
+      12.908925957178832,
+      77.67960637806482
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 71",
+     "work_type": "Others",
+     "other_work": "CC Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 121.59,
+     "start": [
+      12.900205790685392,
+      77.66423821446551
+     ],
+     "end": [
+      12.899211443763937,
+      77.66377151009692
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 121",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 18.49,
+     "start": [
+      12.908803022574252,
+      77.68121302126475
+     ],
+     "end": [
+      12.908769006677451,
+      77.68104672430583
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 18",
+     "work_type": "Others",
+     "other_work": "CC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W1727",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W1727",
+     "series": "S11748"
+    },
+    "section3_street_id": "W1727",
+    "note": ""
+   }
+  }
+ ]
+}

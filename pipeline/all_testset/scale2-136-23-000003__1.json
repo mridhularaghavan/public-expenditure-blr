@@ -1,0 +1,88 @@
+{
+ "file": "136-23-000003__1",
+ "job_from_filename": "136-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0062",
+    "W0111",
+    "W0107",
+    "W0113",
+    "W0109",
+    "W0095",
+    "W0086",
+    "W0058",
+    "W0121"
+   ],
+   "street_id": "W0052",
+   "segment_no": "121/S-W0052/S12662",
+   "ward_no": 121,
+   "ward_name": "Binnipete",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Magadi Road Surroundings",
+   "total_length_m": 468.68,
+   "job_no": "136-23-000003",
+   "work_name": "Improvements to Drains and Concreting of Roads in Magadi road left Side, Markandeshwaranagar, Gopalapura and Binnipete Surrounding Areas in Ward No-136 Binnipete",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/AE/WO/02/2022-23",
+   "work_order_date": "2023-05-16",
+   "extension_days": 0,
+   "dlp_from": "2023-08-03",
+   "dlp_to": "2024-08-02",
+   "contractor_name": "BNNaveenkumar",
+   "contractor_reg_no": "CBSCC1CIVIL16932021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 170.43,
+     "start": [
+      12.974514328368143,
+      77.55839235254082
+     ],
+     "end": [
+      12.973726063855267,
+      77.55970087805896
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road And Drain Work"
+    },
+    {
+     "n": 3,
+     "length_m": 298.25,
+     "start": [
+      12.975527321246574,
+      77.5605542715898
+     ],
+     "end": [
+      12.972848617833876,
+      77.56043986543784
+     ],
+     "from_landmark": "Magadi Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road And Drain Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0052",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "121",
+     "kind": "S",
+     "street_id": "W0052",
+     "series": "S12662"
+    },
+    "section3_street_id": "W0052",
+    "note": ""
+   }
+  }
+ ]
+}

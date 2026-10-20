@@ -1,0 +1,119 @@
+{
+ "file": "080-23-000003__1",
+ "job_from_filename": "080-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0046",
+    "W0046",
+    "W0001",
+    "W0026",
+    "W0036",
+    "W0001",
+    "W0024",
+    "W0036"
+   ],
+   "street_id": "W0208",
+   "segment_no": "78/S-W0208/S8660",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Standage Road",
+   "total_length_m": 257.62,
+   "job_no": "080-23-000",
+   "work_name": "Improvements To Footpath At Promenade Road RHS From Cleveland Road To Wheeler Road In Ward No 80 Pulikeshinagar",
+   "sanctioned_amount": 1300000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000169/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": null,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "SriBRPradeep",
+   "contractor_reg_no": "14",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 72.67,
+     "start": [
+      12.999368118633036,
+      77.61716001032497
+     ],
+     "end": [
+      12.999315901689574,
+      77.61782851454456
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 55.36,
+     "start": [
+      12.999416817649427,
+      77.61725866235021
+     ],
+     "end": [
+      12.99937034457143,
+      77.61776728359185
+     ],
+     "from_landmark": "Stephens Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 68.93,
+     "start": [
+      13.000737729832844,
+      77.61273063486568
+     ],
+     "end": [
+      13.000120465206907,
+      77.61267248457548
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 60.66,
+     "start": [
+      13.000206894493708,
+      77.61262301586338
+     ],
+     "end": [
+      13.000749948179292,
+      77.61267666789134
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0208",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0208",
+     "series": "S8660"
+    },
+    "section3_street_id": "W0208",
+    "note": ""
+   }
+  }
+ ]
+}

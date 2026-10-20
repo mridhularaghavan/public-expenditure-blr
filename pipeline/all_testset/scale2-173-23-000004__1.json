@@ -1,0 +1,118 @@
+{
+ "file": "173-23-000004__1",
+ "job_from_filename": "173-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0138",
+    "W0177",
+    "W0146",
+    "W0181",
+    "W0142",
+    "W0169",
+    "W0175"
+   ],
+   "street_id": "W0138",
+   "segment_no": "142/C-W0138/S43749",
+   "ward_no": 142,
+   "ward_name": "Sunkenahalli",
+   "zone": "SOUTH",
+   "street_name": "2nd crs, NA, Vinayaklyt 3rd crs",
+   "significant_landmark": "Shri Shaneshwara temple",
+   "total_length_m": 317.35,
+   "job_no": "173-23-000004",
+   "work_name": "Improvements of roads and drains in K G Nagar and Sunkenahalli surrounding areas in Ward no 173",
+   "sanctioned_amount": 550000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/CKP/WO.No 000120/22-23",
+   "work_order_date": "2023-03-01",
+   "extension_days": null,
+   "dlp_from": "2023-05-04",
+   "dlp_to": "2024-04-03",
+   "contractor_name": "AFZAL PASH",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 79.82,
+     "start": [
+      12.951214,
+      77.564929
+     ],
+     "end": [
+      12.950511,
+      77.564819
+     ],
+     "from_landmark": "R K Mutta 2nd cross",
+     "to_landmark": "Shanimahathma temple",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 57.72,
+     "start": [
+      12.950705,
+      77.56465
+     ],
+     "end": [
+      12.951222,
+      77.564717
+     ],
+     "from_landmark": "Shanimahathma temple",
+     "to_landmark": "Surrounding",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 45.7,
+     "start": [
+      12.950679,
+      77.564363
+     ],
+     "end": [
+      12.950671,
+      77.564784
+     ],
+     "from_landmark": "RK Mutta Slum",
+     "to_landmark": "Surrounding",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 78.92,
+     "start": [
+      12.951214,
+      77.564929
+     ],
+     "end": [
+      12.950511,
+      77.564819
+     ],
+     "from_landmark": "RK Mutta Slum",
+     "to_landmark": "Surrounding",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0138",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "142",
+     "kind": "C",
+     "street_id": "W0138",
+     "series": "S43749"
+    },
+    "section3_street_id": "W0138",
+    "note": ""
+   }
+  }
+ ]
+}

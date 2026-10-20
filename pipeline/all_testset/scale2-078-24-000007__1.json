@@ -1,0 +1,84 @@
+{
+ "file": "078-24-000007__1",
+ "job_from_filename": "078-24-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0538",
+    "W0465",
+    "W0540",
+    "W0538",
+    "W0453"
+   ],
+   "street_id": "W0538",
+   "segment_no": "23/S-W0538/S13421",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "LIDKAR COLONY AND CHUNA LANE",
+   "total_length_m": 180.94,
+   "job_no": "078-24-000007",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS AND DRAINS CHUNA-2 AND LIDKAR COLONY SURROUNDINGS IN WARD NO.78, HBR LAYOUT",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2024",
+   "work_order_no": "NO.EE/SGN/WO/81/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-06",
+   "dlp_to": "2025-05-05",
+   "contractor_name": "KRISHNAGOWDANPATIL",
+   "contractor_reg_no": "CBSC1CIVIL171262021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 139.53,
+     "start": [
+      13.024404540110028,
+      77.62091070413591
+     ],
+     "end": [
+      13.024162818350394,
+      77.62210831046106
+     ],
+     "from_landmark": "W0453",
+     "to_landmark": "W0540",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 41.41,
+     "start": [
+      13.024567865489763,
+      77.6208731532097
+     ],
+     "end": [
+      13.024195483466844,
+      77.62086644768716
+     ],
+     "from_landmark": "W0534",
+     "to_landmark": "W0540",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0538",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0538",
+     "series": "S13421"
+    },
+    "section3_street_id": "W0538",
+    "note": ""
+   }
+  }
+ ]
+}

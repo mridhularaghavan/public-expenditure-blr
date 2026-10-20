@@ -1,0 +1,90 @@
+{
+ "file": "180-23-000001__3",
+ "job_from_filename": "180-23-000001__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0224",
+    "W0185",
+    "W0222",
+    "W0177",
+    "W0198",
+    "W0153",
+    "W0161",
+    "W0163",
+    "W0155",
+    "W0157",
+    "W0159"
+   ],
+   "street_id": "W0185",
+   "segment_no": "114/S-W0185/S13541",
+   "ward_no": 114,
+   "ward_name": "Agara",
+   "zone": "East",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Agaram",
+   "total_length_m": 189.49,
+   "job_no": "180-23-000001",
+   "work_name": "Comprehensive development of roads, drains and footpath in Ward No 89,112, 114 and 115 of Domlur sub division (Total 15 No of Works ) Package- 02 Rs. 2500.00 Lakhs",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SN/AE/WO/65/2022-23",
+   "work_order_date": "2022-12-30",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2024-12-27",
+   "contractor_name": "SriLokeshRRamaiahlokesh",
+   "contractor_reg_no": "BBMPC1CIVIL2462021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 129.86,
+     "start": [
+      12.96977073957031,
+      77.6248347759247
+     ],
+     "end": [
+      12.969347306502671,
+      77.62560188770294
+     ],
+     "from_landmark": "1st main Road",
+     "to_landmark": "Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 59.63,
+     "start": [
+      12.96884023138697,
+      77.6238262653351
+     ],
+     "end": [
+      12.969106838019949,
+      77.62430369853975
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0185",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "114",
+     "kind": "S",
+     "street_id": "W0185",
+     "series": "S13541"
+    },
+    "section3_street_id": "W0185",
+    "note": ""
+   }
+  }
+ ]
+}

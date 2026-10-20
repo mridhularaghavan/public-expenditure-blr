@@ -1,0 +1,571 @@
+{
+ "file": "006-23-000001__2",
+ "job_from_filename": "006-23-000001",
+ "n_sheets": 6,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0999",
+    "W1019",
+    "W0612",
+    "W1031",
+    "W0676",
+    "W1025",
+    "W1007",
+    "W"
+   ],
+   "street_id": "W0999",
+   "segment_no": "6/C-W0999/S033352",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 3rd Crs, Vinayaka Lyt Rd",
+   "significant_landmark": "Munikempanna layout",
+   "total_length_m": 349.72,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06 (Package 02) Package Onsists of 11 works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": null,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "CG Chandrappa",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 349.72,
+     "start": [
+      13.053861,
+      77.609144
+     ],
+     "end": [
+      13.053647,
+      77.611841
+     ],
+     "from_landmark": "Dasarahalli Main Road",
+     "to_landmark": "Dr Srivatsan House",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0999",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "C",
+     "street_id": "W0999",
+     "series": "S033352"
+    },
+    "section3_street_id": "W0999",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1311",
+    "W0684",
+    "W1011",
+    "W0686",
+    "W0680",
+    "W0682",
+    "W0844",
+    "W"
+   ],
+   "street_id": "W1311",
+   "segment_no": "6/C-W1311/S032825",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "YELAHANKA",
+   "street_name": "3rd Crs Trippasandra Rd Varthur, NA, Vinayaka Lyt Rd",
+   "significant_landmark": "Munikempanna Layout",
+   "total_length_m": 1012.58,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06 (Package 02) Package Onsists of 11 works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": null,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "CG Chandrappa",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 30.84,
+     "start": [
+      13.053486,
+      77.610639
+     ],
+     "end": [
+      13.053213,
+      77.610585
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 42.13,
+     "start": [
+      13.053067,
+      77.611428
+     ],
+     "end": [
+      13.053022,
+      77.611814
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 179.17,
+     "start": [
+      13.051749,
+      77.610256
+     ],
+     "end": [
+      13.051557,
+      77.611883
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 135.17,
+     "start": [
+      13.052856,
+      77.611188
+     ],
+     "end": [
+      13.051644,
+      77.61103
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 136.0,
+     "start": [
+      13.052878,
+      77.610922
+     ],
+     "end": [
+      13.051662,
+      77.610779
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 79.28,
+     "start": [
+      13.05278,
+      77.610124
+     ],
+     "end": [
+      13.052621,
+      77.610836
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 181.78,
+     "start": [
+      13.053036,
+      77.610157
+     ],
+     "end": [
+      13.051996,
+      77.610757
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 228.21,
+     "start": [
+      13.053148,
+      77.609748
+     ],
+     "end": [
+      13.05281,
+      77.61182
+     ],
+     "from_landmark": "Main Raod",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1311",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "C",
+     "street_id": "W1311",
+     "series": "S032825"
+    },
+    "section3_street_id": "W1311",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0936",
+    "W1341",
+    "W1337"
+   ],
+   "street_id": "W0936",
+   "segment_no": "6/C-W0936/S030112",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "YELAHANKA",
+   "street_name": "NA",
+   "significant_landmark": "Mariyannapalya",
+   "total_length_m": 249.25,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06 (Package 02) Package Onsists of 11 works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO /53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": null,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "CG Chandrappa",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 74.5,
+     "start": [
+      13.048045,
+      77.613433
+     ],
+     "end": [
+      13.047373,
+      77.613479
+     ],
+     "from_landmark": "MainRoad",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 174.75,
+     "start": [
+      13.047799,
+      77.612309
+     ],
+     "end": [
+      13.048165,
+      77.613875
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0936",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "C",
+     "street_id": "W0936",
+     "series": "S030112"
+    },
+    "section3_street_id": "W0936",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0786",
+    "W0759",
+    "W1157",
+    "W0387",
+    "W1173",
+    "W1153",
+    "W1165",
+    "W"
+   ],
+   "street_id": "W0786",
+   "segment_no": "6/C-W0786/S031244",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Mani Lyt 1st Main Rd",
+   "significant_landmark": "Anjanadri Layout",
+   "total_length_m": 363.07,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06 (Package 02) Package Onsists of 11 works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/ 53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": null,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "CG Chandrappa",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 286.26,
+     "start": [
+      13.052846,
+      77.625341
+     ],
+     "end": [
+      13.052154,
+      77.62787
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 76.81,
+     "start": [
+      13.053108,
+      77.626196
+     ],
+     "end": [
+      13.052938,
+      77.626883
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0786",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "C",
+     "street_id": "W0786",
+     "series": "S031244"
+    },
+    "section3_street_id": "W0786",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0589"
+   ],
+   "street_id": "W0589",
+   "segment_no": "6/S-W0589/S031842",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "YELAHANKA",
+   "street_name": "7th Crs",
+   "significant_landmark": "Dasarahalli Extension",
+   "total_length_m": 202.03,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06 (Package 02) Package Onsists of 11 works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/ WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": null,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "CG Chandrappa",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.03,
+     "start": [
+      13.060709,
+      77.610883
+     ],
+     "end": [
+      13.062232,
+      77.611629
+     ],
+     "from_landmark": "Buddis School",
+     "to_landmark": "Lake",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0589",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0589",
+     "series": "S031842"
+    },
+    "section3_street_id": "W0589",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1709",
+    "W1080",
+    "W1216",
+    "W1074",
+    "W1695",
+    "I1707",
+    "W0472",
+    "W"
+   ],
+   "street_id": "W1709",
+   "segment_no": "6/C-W1709/S013758",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 8th Crs, 3rd Crs",
+   "significant_landmark": "Saraipalya",
+   "total_length_m": 289.46,
+   "job_no": "006-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No 06 (Package 02) Package Onsists of 11 works)",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/53/2022-23",
+   "work_order_date": "2022-06-22",
+   "extension_days": null,
+   "dlp_from": "2022-06-22",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "CGC Infra Projects Pvt Ltd",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 66.29,
+     "start": [
+      13.0472,
+      77.637629
+     ],
+     "end": [
+      13.047788,
+      77.637747
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 96.61,
+     "start": [
+      13.04783,
+      77.637841
+     ],
+     "end": [
+      13.0487,
+      77.637916
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 89.34,
+     "start": [
+      13.048013,
+      77.636693
+     ],
+     "end": [
+      13.048812,
+      77.636808
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 37.22,
+     "start": [
+      13.048065,
+      77.636441
+     ],
+     "end": [
+      13.048397,
+      77.636497
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1709",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "C",
+     "street_id": "W1709",
+     "series": "S013758"
+    },
+    "section3_street_id": "W1709",
+    "note": ""
+   }
+  }
+ ]
+}

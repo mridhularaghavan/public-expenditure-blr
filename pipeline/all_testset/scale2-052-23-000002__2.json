@@ -1,0 +1,366 @@
+{
+ "file": "052-23-000002__2",
+ "job_from_filename": "052-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0454",
+    "W0447",
+    "W0464",
+    "W0451",
+    "W0222",
+    "W0240",
+    "W0236",
+    "W0199",
+    "W0201",
+    "W0222",
+    "W0199",
+    "W0197",
+    "W0209",
+    "W0224",
+    "W0460",
+    "W0454",
+    "W0458",
+    "W0464",
+    "W0462",
+    "W0452",
+    "W0447",
+    "W0456",
+    "W0460",
+    "W0445",
+    "W0447",
+    "W0190",
+    "W0202",
+    "W0218",
+    "W0214",
+    "W0200",
+    "W0198",
+    "W0180",
+    "W0176",
+    "W0182",
+    "W0196",
+    "W0199",
+    "W0195",
+    "W0222",
+    "W0224",
+    "W0195",
+    "W0226",
+    "W0204",
+    "W0172",
+    "W0177",
+    "W0060",
+    "W0063",
+    "W0051",
+    "W0047",
+    "W0045",
+    "W0039",
+    "W0037",
+    "W0458",
+    "W0462",
+    "W0449",
+    "W0458",
+    "W0462",
+    "W0455",
+    "W0458",
+    "W0455",
+    "W0453",
+    "W0449",
+    "W0166",
+    "W0164",
+    "W0179"
+   ],
+   "street_id": "W0179",
+   "segment_no": "52/S-W0179/S1186",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Muniyappa Garden, Club road, K V Layout, Mss Layout",
+   "total_length_m": 2453.36,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Garden , Manjunatha layout , DNS layout , Marthamma layout , Vrudashrama surroundings , Pavithra layout , Manamma layout , LVS Appartment roads Etc.., )",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-04-21",
+   "dlp_to": "2024-04-22",
+   "contractor_name": "SriNageshGK",
+   "contractor_reg_no": "24320152020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 153.72,
+     "start": [
+      13.014696467383095,
+      77.6939904774316
+     ],
+     "end": [
+      13.015133402739616,
+      77.69533667197189
+     ],
+     "from_landmark": "4th Cross Muniyappa Garden",
+     "to_landmark": "Main rod",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 47.2,
+     "start": [
+      13.013969461946115,
+      77.6942884741979
+     ],
+     "end": [
+      13.013547703271234,
+      77.6942395837066
+     ],
+     "from_landmark": "1st Main 1st Cross Muniyappa garden",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 12,
+     "length_m": 213.32,
+     "start": [
+      13.01992996894637,
+      77.69361717100662
+     ],
+     "end": [
+      13.021812721895795,
+      77.69399516565836
+     ],
+     "from_landmark": "MSS Layout 2nd Cross",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 13,
+     "length_m": 94.42,
+     "start": [
+      13.01994406564633,
+      77.69293592153527
+     ],
+     "end": [
+      13.019906072026906,
+      77.6938065580063
+     ],
+     "from_landmark": "K V Layout 1st Cross",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 15,
+     "length_m": 86.29,
+     "start": [
+      13.019656738782365,
+      77.6929456765373
+     ],
+     "end": [
+      13.019609246732024,
+      77.69374071166061
+     ],
+     "from_landmark": "2nd Cross K v Layout",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 281.81,
+     "start": [
+      13.013335140886923,
+      77.69384123057132
+     ],
+     "end": [
+      13.015784055103339,
+      77.69373196938598
+     ],
+     "from_landmark": "Muniyappa garden Main road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 97.22,
+     "start": [
+      13.014410139603108,
+      77.69392889615165
+     ],
+     "end": [
+      13.014006394449128,
+      77.69388756112303
+     ],
+     "from_landmark": "Raghavendra Mutt Surrounding s",
+     "to_landmark": "Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 324.77,
+     "start": [
+      13.023936458591427,
+      77.69338676389286
+     ],
+     "end": [
+      13.021046241287888,
+      77.69308589505036
+     ],
+     "from_landmark": "Club Road",
+     "to_landmark": "T C palya Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 11,
+     "length_m": 187.84,
+     "start": [
+      13.021027220721406,
+      77.69307965448763
+     ],
+     "end": [
+      13.019354930692888,
+      77.69288091490182
+     ],
+     "from_landmark": "Towards Abhivrudhi layout",
+     "to_landmark": "Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 17,
+     "length_m": 92.08,
+     "start": [
+      13.01932488791994,
+      77.6929003883396
+     ],
+     "end": [
+      13.019261960818186,
+      77.69374785721607
+     ],
+     "from_landmark": "3rd Cross K V Layout",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 18,
+     "length_m": 158.39,
+     "start": [
+      13.021286834074653,
+      77.69202865578534
+     ],
+     "end": [
+      13.022494572357958,
+      77.69177221455496
+     ],
+     "from_landmark": "in Front of Splendid Marketing",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 19,
+     "length_m": 238.04,
+     "start": [
+      13.025254925356066,
+      77.69890392932051
+     ],
+     "end": [
+      13.024734885143198,
+      77.70103538192916
+     ],
+     "from_landmark": "Manjunatha Layout main road",
+     "to_landmark": "Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 53.79,
+     "start": [
+      13.014491361558168,
+      77.69429958031805
+     ],
+     "end": [
+      13.014010696739124,
+      77.6943355520314
+     ],
+     "from_landmark": "1st Cross Muniyappa Garden",
+     "to_landmark": "Main road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 77.81,
+     "start": [
+      13.014649525114162,
+      77.69487254809934
+     ],
+     "end": [
+      13.013951376598072,
+      77.6948676705983
+     ],
+     "from_landmark": "2nd Cross Muniyappa garden",
+     "to_landmark": "Main road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 145.44,
+     "start": [
+      13.014396697145457,
+      77.69399616510397
+     ],
+     "end": [
+      13.014722024507748,
+      77.69528748747119
+     ],
+     "from_landmark": "3rd cross Muniyappa garden",
+     "to_landmark": "Main road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 1,
+     "length_m": 201.22,
+     "start": [
+      13.016462676231315,
+      77.69181468374761
+     ],
+     "end": [
+      13.018267391617801,
+      77.6919512541038
+     ],
+     "from_landmark": "Anandapura main road",
+     "to_landmark": "T C Palya main road",
+     "work_type": "Others",
+     "other_work": "Misssing Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0179",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0179",
+     "series": "S1186"
+    },
+    "section3_street_id": "W0179",
+    "note": ""
+   }
+  }
+ ]
+}

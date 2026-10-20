@@ -1,0 +1,190 @@
+{
+ "file": "053-23-000010__4",
+ "job_from_filename": "053-23-000010__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0053",
+    "W0147",
+    "W0143",
+    "W0077",
+    "W0052",
+    "W0050",
+    "W0044",
+    "W0065",
+    "W0063",
+    "W0139",
+    "W0141",
+    "W0032",
+    "W0065",
+    "W0067",
+    "W0069",
+    "W0071",
+    "W0083",
+    "W0073",
+    "W0063",
+    "W0091",
+    "W0085",
+    "W0079",
+    "W0061",
+    "W0087",
+    "W0045",
+    "W0029",
+    "W0021",
+    "W0019",
+    "W0024",
+    "W0013",
+    "W0027"
+   ],
+   "street_id": "W0027",
+   "segment_no": "75/S-W0027/S11864",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": "16th D Main Rd Jc Nagar Geleyara Balaga",
+   "significant_landmark": "J C NAGARA AND SURROUNDING AREA",
+   "total_length_m": 1465.1,
+   "job_no": "053-22-000010",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER DEVELOPMENT WORKS IN MAHALAKSHMI LAYOUT CONSTITUENCY",
+   "sanctioned_amount": 225000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-08-18",
+   "dlp_to": "2026-08-18",
+   "contractor_name": "ESHWARARAJU",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 214.49,
+     "start": [
+      13.002155068390502,
+      77.53155425975926
+     ],
+     "end": [
+      13.003698933593009,
+      77.53274112889859
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 426.06,
+     "start": [
+      13.00139518035371,
+      77.53196061461375
+     ],
+     "end": [
+      13.001728814076081,
+      77.53205449126885
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 4,
+     "length_m": 360.82,
+     "start": [
+      13.002601654182872,
+      77.53235355917788
+     ],
+     "end": [
+      13.00093348695313,
+      77.5352100916827
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 5,
+     "length_m": 217.26,
+     "start": [
+      13.002581305535973,
+      77.53099367269738
+     ],
+     "end": [
+      13.0041317098563,
+      77.53221406921351
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 7,
+     "length_m": 89.56,
+     "start": [
+      13.00474222995501,
+      77.5314496473004
+     ],
+     "end": [
+      13.005402946213254,
+      77.53192238331354
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads rdrains"
+    },
+    {
+     "n": 8,
+     "length_m": 86.73,
+     "start": [
+      13.003860258614795,
+      77.53036402539523
+     ],
+     "end": [
+      13.00450135194217,
+      77.53081999771993
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 10,
+     "length_m": 70.18,
+     "start": [
+      13.004207367037244,
+      77.53099366799398
+     ],
+     "end": [
+      13.003684025049557,
+      77.53063157232437
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0027",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0027",
+     "series": "S11864"
+    },
+    "section3_street_id": "W0027",
+    "note": ""
+   }
+  }
+ ]
+}

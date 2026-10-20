@@ -1,0 +1,100 @@
+{
+ "file": "078-23-000007__1",
+ "job_from_filename": "078-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0201",
+    "W0090",
+    "W0094",
+    "W0139",
+    "W0205"
+   ],
+   "street_id": "W0201",
+   "segment_no": "61/S-W0201/S8657",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "Masjid Street 2nd Crs",
+   "significant_landmark": "Masjid Street",
+   "total_length_m": 321.53,
+   "job_no": "078-23-000007",
+   "work_name": "Improvements Roads And Drain At Masjid Street And Surrounding Area In Ward No 78 S K Garden",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000162/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-02-01",
+   "contractor_name": "SriGKMaruthiKumar",
+   "contractor_reg_no": "11520",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 75.78,
+     "start": [
+      13.0030697074146,
+      77.61156595133302
+     ],
+     "end": [
+      13.002389823276554,
+      77.61151860914298
+     ],
+     "from_landmark": "Masjid Street",
+     "to_landmark": "Masjid Street",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 138.14,
+     "start": [
+      13.003146101549694,
+      77.6115679897913
+     ],
+     "end": [
+      13.00422911301452,
+      77.61158565973481
+     ],
+     "from_landmark": "Masjid Street",
+     "to_landmark": "Masjid Street",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 107.61,
+     "start": [
+      13.002127273238125,
+      77.61205764543713
+     ],
+     "end": [
+      13.002893570084689,
+      77.61189382880855
+     ],
+     "from_landmark": "Masjid Street",
+     "to_landmark": "Masjid Street",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0201",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0201",
+     "series": "S8657"
+    },
+    "section3_street_id": "W0201",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "file": "119-23-000005__1",
+ "job_from_filename": "119-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0031",
+    "W0029",
+    "W0157",
+    "W0081",
+    "W0151",
+    "W0029",
+    "W0151"
+   ],
+   "street_id": "W0157",
+   "segment_no": "79/S-W0157/S10653",
+   "ward_no": 79,
+   "ward_name": "Sarvagna Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Charls Campell Road",
+   "total_length_m": 443.65,
+   "job_no": "119-23-000005",
+   "work_name": "Maintenance of Footpath and Road Mainteance in Ward No 119 Baiyappanhalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/111/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": null,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2025-05-17",
+   "contractor_name": "Venkatesh",
+   "contractor_reg_no": "2529",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 134.89,
+     "start": [
+      12.996537041495808,
+      77.62308463454248
+     ],
+     "end": [
+      12.99631620059399,
+      77.62394562363626
+     ],
+     "from_landmark": "3rd Cr Rd",
+     "to_landmark": "Charles campell road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 163.64,
+     "start": [
+      12.994226696184883,
+      77.62684643268587
+     ],
+     "end": [
+      12.99477292229971,
+      77.62544631958008
+     ],
+     "from_landmark": "Dead End Road",
+     "to_landmark": "Charles Campell road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 3,
+     "length_m": 44.82,
+     "start": [
+      12.995827475059523,
+      77.62374848127367
+     ],
+     "end": [
+      12.996082291968925,
+      77.62342795729639
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Charls campell road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 89.73,
+     "start": [
+      12.9948108183253,
+      77.6253940165043
+     ],
+     "end": [
+      12.995187164748224,
+      77.62466177344322
+     ],
+     "from_landmark": "Charles Campell Road",
+     "to_landmark": "Charles Campell Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 7,
+     "length_m": 5.48,
+     "start": [
+      12.996535408057907,
+      77.62304993346334
+     ],
+     "end": [
+      12.996501922578547,
+      77.62308698147537
+     ],
+     "from_landmark": "3rd Cr Road",
+     "to_landmark": "3rd Cr",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 10,
+     "length_m": 5.09,
+     "start": [
+      12.994354432184224,
+      77.62518379837276
+     ],
+     "end": [
+      12.99433450406589,
+      77.62522604316473
+     ],
+     "from_landmark": "Charls Campell Road",
+     "to_landmark": "Charls Campell Road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0157",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "79",
+     "kind": "S",
+     "street_id": "W0157",
+     "series": "S10653"
+    },
+    "section3_street_id": "W0157",
+    "note": ""
+   },
+   "job_no_as_read": "119-23-0"
+  }
+ ]
+}

@@ -1,0 +1,485 @@
+{
+ "file": "150-23-000004__2",
+ "job_from_filename": "150-23-000004__2",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1619",
+    "W1623",
+    "W1627",
+    "W1114",
+    "W1605",
+    "I1603",
+    "W1621"
+   ],
+   "street_id": "W1619, W1623, W1627, W1114",
+   "segment_no": "150/C-W1619/S024759",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "2nd Crs, NA, 6th Crs, 1st Crs, 8th Crs, 7th Crs, 2nd Main Rd, 8th Main Rd, 3rd Main Rd, Haraluru Rd",
+   "significant_landmark": "Reliable residency and Reliable lake dew Cross roa",
+   "total_length_m": 1389.05,
+   "job_no": "150-23-000004",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Ward no.150 in Mahadev",
+   "sanctioned_amount": 109300000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-17/132/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": null,
+   "dlp_from": "2022-10-16",
+   "dlp_to": "2025-10-15",
+   "contractor_name": "HARDIK GOWDA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 73.2,
+     "start": [
+      12.89667,
+      77.656894
+     ],
+     "end": [
+      12.896009,
+      77.656878
+     ],
+     "from_landmark": "W1723 13th Cross",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 54.62,
+     "start": [
+      12.899761,
+      77.662977
+     ],
+     "end": [
+      12.899577,
+      77.663443
+     ],
+     "from_landmark": "W1697 1st cross",
+     "to_landmark": "W1719",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 118.57,
+     "start": [
+      12.900374,
+      77.66115
+     ],
+     "end": [
+      12.899995,
+      77.662172
+     ],
+     "from_landmark": "W0744 1st main 1st cross",
+     "to_landmark": "W1130",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 388.46,
+     "start": [
+      12.894544,
+      77.658647
+     ],
+     "end": [
+      12.896808,
+      77.660229
+     ],
+     "from_landmark": "W1675 lake Appt beside",
+     "to_landmark": "W1711",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 145.22,
+     "start": [
+      12.897889,
+      77.659904
+     ],
+     "end": [
+      12.89768,
+      77.661225
+     ],
+     "from_landmark": "W1717 5th Cross",
+     "to_landmark": "CH:147 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 82.25,
+     "start": [
+      12.89757,
+      77.656339
+     ],
+     "end": [
+      12.896827,
+      77.656377
+     ],
+     "from_landmark": "W1619 4th Cross",
+     "to_landmark": "CH:75 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 96.06,
+     "start": [
+      12.897706,
+      77.655899
+     ],
+     "end": [
+      12.896837,
+      77.655878
+     ],
+     "from_landmark": "W1619 3rd Cross",
+     "to_landmark": "CH:98 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 97.85,
+     "start": [
+      12.897732,
+      77.655669
+     ],
+     "end": [
+      12.896879,
+      77.655518
+     ],
+     "from_landmark": "W1619 cross road",
+     "to_landmark": "W1615",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 109.66,
+     "start": [
+      12.89758,
+      77.656892
+     ],
+     "end": [
+      12.898526,
+      77.657192
+     ],
+     "from_landmark": "W1112 Dental clinice road",
+     "to_landmark": "W1114",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 79.28,
+     "start": [
+      12.896675,
+      77.656994
+     ],
+     "end": [
+      12.89735,
+      77.65724
+     ],
+     "from_landmark": "W1114 7th Cross",
+     "to_landmark": "W1619",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 70.68,
+     "start": [
+      12.896618,
+      77.657326
+     ],
+     "end": [
+      12.897219,
+      77.657546
+     ],
+     "from_landmark": "W1114 2nd Main",
+     "to_landmark": "W1619",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 73.2,
+     "start": [
+      12.89667,
+      77.656894
+     ],
+     "end": [
+      12.896009,
+      77.656878
+     ],
+     "from_landmark": "W1614 7th Cross Exten",
+     "to_landmark": "EDN",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1619",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W1619",
+     "series": "S024759"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0644",
+    "W1389",
+    "W1723",
+    "W1166",
+    "W1727",
+    "W0652",
+    "W0942"
+   ],
+   "street_id": "W0644, W1389, W1723, W1166",
+   "segment_no": "150/C-W0644/S032900",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "2nd Crs, NA, 5th Main Rd, 1st Crs, 7th Crs, 4th Crs, 3rd Crs, 3rd Main Rd",
+   "significant_landmark": "HNR Layout and KPCL Layout and Cross ,Reliable La",
+   "total_length_m": 2325.6,
+   "job_no": "150-23-000004",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Ward no.150 in Mahadev",
+   "sanctioned_amount": 109300000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-17/132/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": null,
+   "dlp_from": "2022-10-16",
+   "dlp_to": "2025-10-15",
+   "contractor_name": "HARDIK GOWDA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 105.05,
+     "start": [
+      12.899814,
+      77.664876
+     ],
+     "end": [
+      12.898954,
+      77.664466
+     ],
+     "from_landmark": "W1737 18th Cross Reliable Lake dew",
+     "to_landmark": "CH:136 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 216.98,
+     "start": [
+      12.898404,
+      77.663348
+     ],
+     "end": [
+      12.900164,
+      77.66423
+     ],
+     "from_landmark": "W1737 16th Cross Reliable Lake dew",
+     "to_landmark": "ch:202 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 209.55,
+     "start": [
+      12.898901,
+      77.677077
+     ],
+     "end": [
+      12.89989,
+      77.678042
+     ],
+     "from_landmark": "W1178",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 175.25,
+     "start": [
+      12.898839,
+      77.675446
+     ],
+     "end": [
+      12.898854,
+      77.67706
+     ],
+     "from_landmark": "RIA70 Owner court eas side",
+     "to_landmark": "W1807",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 397.48,
+     "start": [
+      12.903911,
+      77.673256
+     ],
+     "end": [
+      12.900426,
+      77.672578
+     ],
+     "from_landmark": "W0870 owners court eas side",
+     "to_landmark": "CH:355 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 204.39,
+     "start": [
+      12.901909,
+      77.677749
+     ],
+     "end": [
+      12.903721,
+      77.678118
+     ],
+     "from_landmark": "W0140 Muralidhar Layout",
+     "to_landmark": "CH:165 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 60.01,
+     "start": [
+      12.909319,
+      77.678081
+     ],
+     "end": [
+      12.909298,
+      77.678634
+     ],
+     "from_landmark": "W0918 KPCL layout 7th Cross",
+     "to_landmark": "w1172",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 217.87,
+     "start": [
+      12.909685,
+      77.677513
+     ],
+     "end": [
+      12.909649,
+      77.679519
+     ],
+     "from_landmark": "W1389 Mariyamma Temple road",
+     "to_landmark": "Ch:217 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 123.21,
+     "start": [
+      12.91003,
+      77.678065
+     ],
+     "end": [
+      12.908916,
+      77.678065
+     ],
+     "from_landmark": "W0652 N S provision",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 36.11,
+     "start": [
+      12.910302,
+      77.67813
+     ],
+     "end": [
+      12.910292,
+      77.678462
+     ],
+     "from_landmark": "W1069 Cross road",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 254.6,
+     "start": [
+      12.910046,
+      77.678446
+     ],
+     "end": [
+      12.910762,
+      77.680023
+     ],
+     "from_landmark": "W0652 hnr Layout",
+     "to_landmark": "W1099",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 325.1,
+     "start": [
+      12.910407,
+      77.676627
+     ],
+     "end": [
+      12.910788,
+      77.678757
+     ],
+     "from_landmark": "M0156 HNR Layout",
+     "to_landmark": "W1069",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0644",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W0644",
+     "series": "S032900"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "file": "074-23-000001__3",
+ "job_from_filename": "074-23-000001__3",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0064",
+    "W0060",
+    "W0078",
+    "W0024",
+    "W0076",
+    "W0038",
+    "W0063",
+    "W0071"
+   ],
+   "street_id": "W0071",
+   "segment_no": "48/S-W0071/S13430",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "1st Crs Vishwaria Nagar",
+   "significant_landmark": "Muneshwaranagar",
+   "total_length_m": 300.11,
+   "job_no": "074-23-000001",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Saukar Lane Slum main road & 7th Cross, Karimariyamma Nagar Slum roads, M.M. Layout, Chinnanna Layout, Hanumanthappa Layout, Kavalbyrasandra Govt School, Rama Temple, Muneshwaranagar Slum & Dubai Layout, Doddannanagar Slum, Modi Road, Siddhartha Layout, (Gundu Thopu) & surrounding area in ward no 31, Kushalanagar, 32 Kavalbyrasandra & 48 Muneshwaranagar Package No 02, (Govt SI No: 4,8,15,17,18,24,27,41,42,70)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000080/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": 0,
+   "dlp_from": "2024-02-02",
+   "dlp_to": "2025-01-01",
+   "contractor_name": "SathishKumarG",
+   "contractor_reg_no": "177",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 175.32,
+     "start": [
+      13.017347557699027,
+      77.61272114603723
+     ],
+     "end": [
+      13.015953551650322,
+      77.61196578345788
+     ],
+     "from_landmark": "Muneshwaranagar Main Road",
+     "to_landmark": "Muneshwaranagar Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 124.79,
+     "start": [
+      13.017216936887788,
+      77.61228886135322
+     ],
+     "end": [
+      13.016196906646616,
+      77.61180884207968
+     ],
+     "from_landmark": "Vishweshvaraiah Layout",
+     "to_landmark": "Vishweshvaraiah Layout",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0071",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0071",
+     "series": "S13430"
+    },
+    "section3_street_id": "W0071",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "I0350",
+    "W0315",
+    "W0239",
+    "W0245"
+   ],
+   "street_id": "I0350",
+   "segment_no": "32/S-I0350/S13429",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "K B Sandra Main Rd",
+   "significant_landmark": "Kavalbyrasandra",
+   "total_length_m": 185.52,
+   "job_no": "074-23-000001",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Saukar Lane Slum main road & 7th Cross, Karimariyamma Nagar Slum roads, M.M. Layout, Chinnanna Layout, Hanumanthappa Layout, Kavalbyrasandra Govt School, Rama Temple, Muneshwaranagar Slum & Dubai Layout, Doddannanagar Slum, Modi Road, Siddhartha Layout, (Gundu Thopu) & surrounding area in ward no 31, Kushalanagar, 32 Kavalbyrasandra & 48 Muneshwaranagar Package No 02, (Govt SI No: 4,8,15,17,18,24,27,41,42,70)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000080/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": 0,
+   "dlp_from": "2024-02-02",
+   "dlp_to": "2025-01-01",
+   "contractor_name": "SathishKumarG",
+   "contractor_reg_no": "177",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 185.52,
+     "start": [
+      13.019537462330879,
+      77.60784475045654
+     ],
+     "end": [
+      13.019654988216338,
+      77.6062283340477
+     ],
+     "from_landmark": "Kavalbyrasandra Road",
+     "to_landmark": "Kavalbyrasandra Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "I0350",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "I0350",
+     "series": "S13429"
+    },
+    "section3_street_id": "I0350",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0235",
+    "W0253",
+    "W0251",
+    "W0259",
+    "W0261",
+    "W0263",
+    "W0255",
+    "W0192",
+    "W0173",
+    "W0197",
+    "W0193",
+    "W0189",
+    "W0188",
+    "W0183",
+    "W0177",
+    "W0160",
+    "W0175",
+    "W0173",
+    "W0197",
+    "W0195",
+    "W0191",
+    "W0187",
+    "W0189",
+    "W0183",
+    "W0177",
+    "W0160",
+    "W0161",
+    "W0149",
+    "W0155",
+    "W0163",
+    "W0171",
+    "W0165",
+    "W0159",
+    "W0128",
+    "W0161",
+    "W0149",
+    "W0155",
+    "W0163",
+    "W0145",
+    "W0171",
+    "W0165",
+    "W0159",
+    "W0128",
+    "W0216",
+    "W0218",
+    "I0161",
+    "W0072",
+    "W0070"
+   ],
+   "street_id": "W0218",
+   "segment_no": "31/S-W0218/S13431",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "5th Crs",
+   "significant_landmark": "Kushalnagar",
+   "total_length_m": 1123.89,
+   "job_no": "074-23-000001",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Saukar Lane Slum main road & 7th Cross, Karimariyamma Nagar Slum roads, M.M. Layout, Chinnanna Layout, Hanumanthappa Layout, Kavalbyrasandra Govt School, Rama Temple, Muneshwaranagar Slum & Dubai Layout, Doddannanagar Slum, Modi Road, Siddhartha Layout, (Gundu Thopu) & surrounding area in ward no 31, Kushalanagar, 32 Kavalbyrasandra & 48 Muneshwaranagar Package No 02, (Govt SI No: 4,8,15,17,18,24,27,41,42,70)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000080/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": 0,
+   "dlp_from": "2024-02-02",
+   "dlp_to": "2025-01-01",
+   "contractor_name": "SathishKumarG",
+   "contractor_reg_no": "177",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 258.23,
+     "start": [
+      13.013434413995357,
+      77.61661212332034
+     ],
+     "end": [
+      13.014064681816086,
+      77.61432251209735
+     ],
+     "from_landmark": "PT Colony",
+     "to_landmark": "PT Colony",
+     "work_type": "Asphalting",
+     "other_work": "road"
+    },
+    {
+     "n": 2,
+     "length_m": 168.18,
+     "start": [
+      13.015506177648248,
+      77.61337109238781
+     ],
+     "end": [
+      13.01510746004746,
+      77.61486549524592
+     ],
+     "from_landmark": "ANwar Layout",
+     "to_landmark": "ANwar Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 172.58,
+     "start": [
+      13.01545419293365,
+      77.6133461271179
+     ],
+     "end": [
+      13.015042650147047,
+      77.61487861309809
+     ],
+     "from_landmark": "ANwar Layout",
+     "to_landmark": "ANwar Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 184.0,
+     "start": [
+      13.016644080337851,
+      77.61795594719874
+     ],
+     "end": [
+      13.017201156359508,
+      77.61635745155046
+     ],
+     "from_landmark": "Rama Tent Road",
+     "to_landmark": "Rama Tent Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 204.36,
+     "start": [
+      13.016618250519267,
+      77.61794924312892
+     ],
+     "end": [
+      13.017229992877624,
+      77.6161708765349
+     ],
+     "from_landmark": "Rama Tent Road",
+     "to_landmark": "Rama Tent Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 136.54,
+     "start": [
+      13.008847739752046,
+      77.61370049183391
+     ],
+     "end": [
+      13.008989764359834,
+      77.61382603762848
+     ],
+     "from_landmark": "Bilal Nagar",
+     "to_landmark": "Bilal Nagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0218",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0218",
+     "series": "S13431"
+    },
+    "section3_street_id": "W0218",
+    "note": ""
+   }
+  }
+ ]
+}

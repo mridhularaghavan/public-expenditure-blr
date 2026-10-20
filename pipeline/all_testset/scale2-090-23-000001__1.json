@@ -1,0 +1,88 @@
+{
+ "file": "090-23-000001__1",
+ "job_from_filename": "090-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0119",
+    "W0172",
+    "W0113",
+    "W0097",
+    "W0109",
+    "W0107",
+    "W0105",
+    "W0128",
+    "I0131"
+   ],
+   "street_id": "W0121",
+   "segment_no": "90/S-W0121/S4177",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "NALA ROAD",
+   "total_length_m": 297.89,
+   "job_no": "090-23-000001",
+   "work_name": "UPKEEPING OF ROADSIDE DRAINS AND CULVERTS FOR MANSOON PREPARDNESS AT NALA ROAD AND SURROUNDINGS IN HALASURU WARD NO.90",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SJN/AE/WO/000070/2022-23",
+   "work_order_date": "2022-10-12",
+   "extension_days": 0,
+   "dlp_from": "2022-12-29",
+   "dlp_to": "2023-12-28",
+   "contractor_name": "CHALAPATHY",
+   "contractor_reg_no": "CBSC1CIVIL116012019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 175.45,
+     "start": [
+      12.97843527645178,
+      77.62286067008974
+     ],
+     "end": [
+      12.977844581566274,
+      77.62136399745943
+     ],
+     "from_landmark": "W0121",
+     "to_landmark": "W0095",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 122.44,
+     "start": [
+      12.978626075827293,
+      77.6239174604416
+     ],
+     "end": [
+      12.979702913392876,
+      77.62415349483491
+     ],
+     "from_landmark": "W0172",
+     "to_landmark": "W0128",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0121",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0121",
+     "series": "S4177"
+    },
+    "section3_street_id": "W0121",
+    "note": ""
+   }
+  }
+ ]
+}

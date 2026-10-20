@@ -1,0 +1,80 @@
+{
+ "file": "154-23-000001__1",
+ "job_from_filename": "154-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0237",
+    "W0235"
+   ],
+   "street_id": "W0237",
+   "segment_no": "128/S-W0237/S121534",
+   "ward_no": 128,
+   "ward_name": "Nagarabhavi",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "CHANDRALAYOUT 1ST STAGE",
+   "total_length_m": 190.29,
+   "job_no": "154-23-000001",
+   "work_name": "FLOOD CONTROL WORKS AND DESILTING OF DRAINS AT FLOOD EFFECTED AREAS IN WARD JURISDICTION CHANDRALAYOUT IN WARD NO 154",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/129/2022-23",
+   "work_order_date": "2022-12-07",
+   "extension_days": null,
+   "dlp_from": "2023-02-06",
+   "dlp_to": "2024-02-29",
+   "contractor_name": "SIDDARTHA H S",
+   "contractor_reg_no": "0.00",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 97.61,
+     "start": [
+      12.953654,
+      77.521862
+     ],
+     "end": [
+      12.952785,
+      77.521702
+     ],
+     "from_landmark": "2ND CROSS ROAD",
+     "to_landmark": "CHANDRALAYOUT 1ST STAGE",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 92.68,
+     "start": [
+      12.952751,
+      77.521438
+     ],
+     "end": [
+      12.95199,
+      77.521079
+     ],
+     "from_landmark": "3RD CROSS ROAD",
+     "to_landmark": "CHANDRALAYOUT 1ST STAGE",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0237",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "128",
+     "kind": "S",
+     "street_id": "W0237",
+     "series": "S121534"
+    },
+    "section3_street_id": "W0237",
+    "note": ""
+   }
+  }
+ ]
+}

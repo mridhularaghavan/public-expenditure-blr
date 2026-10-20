@@ -1,0 +1,81 @@
+{
+ "file": "197-23-000005__1",
+ "job_from_filename": "197-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0151",
+    "W0147"
+   ],
+   "street_id": "W0151",
+   "segment_no": "168/S-W0151/S11754",
+   "ward_no": 168,
+   "ward_name": "Pattabhiram Nagar",
+   "zone": "South",
+   "street_name": "1st Main Rd Marenahalli Lake",
+   "significant_landmark": "Marenahalli tank bund",
+   "total_length_m": 139.38,
+   "job_no": "197-23-000004",
+   "work_name": "Improvements to drains and footpaths to drains and footpaths in Marenahalli tank bund area in ward No. 197 (Old No. 179)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/JN/TEND/W.O/PR/119/22-23",
+   "work_order_date": "2023-03-10",
+   "extension_days": 90,
+   "dlp_from": "2023-04-28",
+   "dlp_to": "2024-04-27",
+   "contractor_name": "RaghavendraBasavarajNaik",
+   "contractor_reg_no": "29685",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 59.61,
+     "start": [
+      12.91799679072069,
+      77.58918285369874
+     ],
+     "end": [
+      12.91746085351109,
+      77.58916944265367
+     ],
+     "from_landmark": "1st Main road",
+     "to_landmark": "8th cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete and desilting at Marenahalli tank band area"
+    },
+    {
+     "n": 3,
+     "length_m": 79.77,
+     "start": [
+      12.91817195043745,
+      77.5889950990677
+     ],
+     "end": [
+      12.917455624849723,
+      77.58895486593248
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "Marenahalli tank bund road",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road and desilting at Marenahalli tank bund area 8th B main road"
+    }
+   ],
+   "road": {
+    "road_key": "W0151",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "168",
+     "kind": "S",
+     "street_id": "W0151",
+     "series": "S11754"
+    },
+    "section3_street_id": "W0151",
+    "note": ""
+   }
+  }
+ ]
+}

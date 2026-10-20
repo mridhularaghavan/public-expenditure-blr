@@ -1,0 +1,88 @@
+{
+ "file": "WB-RH--52188965-road history (1).pdf + WB-RH-L4-ifms221-58306086-4-ROAD HISTORY.pdf",
+ "job_from_filename": "002-23-000004",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Map / Sketch",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": "Improvements to roads & drains in Balaji Layout and Kenchanahalli surrounding area in Chowdeshwari Ward No.02 of Ynk. SubDn.",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": []
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0229",
+   "segment_no": "2/S-W0229/S12977",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kenchenahalli th cross dead beside old house",
+   "total_length_m": 37.28,
+   "job_no": "002-23-000004",
+   "work_name": "Improvements to Roads and drains in Balaji layout and kenchenahalli surrounding area in Chowdeshwari ward no-02 of yelahanka Sub division.",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-99/2022-23",
+   "work_order_date": "2023-02-04",
+   "extension_days": 311,
+   "dlp_from": "2024-03-28",
+   "dlp_to": "2025-03-27",
+   "contractor_name": "LOKANATHREDDYN",
+   "contractor_reg_no": "CBSC1CIVIL176882021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 37.28,
+     "start": [
+      13.122095643465167,
+      77.58587971329689
+     ],
+     "end": [
+      13.122164866026237,
+      77.58554711937904
+     ],
+     "from_landmark": "Kenchenahalli 10th cross dead end Beside old house",
+     "to_landmark": "Kenchenahalli 10th cross dead beside old house",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0229",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0229",
+     "series": "S12977"
+    },
+    "section3_street_id": "W0229",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

@@ -1,0 +1,147 @@
+{
+ "file": "028-23-000016__1",
+ "job_from_filename": "028-23-000016",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0591",
+    "W0406",
+    "W0404",
+    "W0408",
+    "W0657",
+    "W0601",
+    "W0603",
+    "W0418",
+    "I0164",
+    "W0601",
+    "W0605",
+    "W0416",
+    "W0599",
+    "W0597",
+    "W0601",
+    "W0627",
+    "W0625",
+    "W0657",
+    "W0643",
+    "W0424"
+   ],
+   "street_id": "W0424",
+   "segment_no": "40/S-W0424/S12470",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "6th Crs",
+   "significant_landmark": "Doddabidrakallu Surrounding",
+   "total_length_m": 812.96,
+   "job_no": "028-23-000016",
+   "work_name": "Comprenshive Development of Road drains in Valmikinagara and saibaba Layout and surrounding area of ward No 28 doddabidrakallu at rrnagara zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "69/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2023-12-18",
+   "dlp_to": "2026-12-18",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 30.39,
+     "start": [
+      13.037195857667694,
+      77.4959170818329
+     ],
+     "end": [
+      13.036922791501192,
+      77.49592781066896
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 178.53,
+     "start": [
+      13.035953338849367,
+      77.495846003294
+     ],
+     "end": [
+      13.036099671568483,
+      77.49748617410661
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 230.3,
+     "start": [
+      13.036200275262672,
+      77.49535515904428
+     ],
+     "end": [
+      13.036394949827523,
+      77.49747008085251
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 223.61,
+     "start": [
+      13.036716358505451,
+      77.49746203422548
+     ],
+     "end": [
+      13.03652299073299,
+      77.49540746212007
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 6,
+     "length_m": 150.13,
+     "start": [
+      13.035370620198803,
+      77.49612092971803
+     ],
+     "end": [
+      13.035507807448548,
+      77.49749958515169
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0424",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W0424",
+     "series": "S12470"
+    },
+    "section3_street_id": "W0424",
+    "note": ""
+   },
+   "job_no_as_read": "028-23-0000016"
+  }
+ ]
+}

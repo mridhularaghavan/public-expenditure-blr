@@ -1,0 +1,82 @@
+{
+ "file": "079-23-000002__2",
+ "job_from_filename": "079-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0092",
+    "W0132",
+    "W0092"
+   ],
+   "street_id": "W0239",
+   "segment_no": "60/S-W0239/S5485",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": "Cookson Rd",
+   "significant_landmark": "Cookson Road",
+   "total_length_m": 276.8,
+   "job_no": "079-23-000002",
+   "work_name": "Improvements To Footpath In Cookson Road And Surrounding Area In Ward No 79 Sagayarapura",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000094/2022-23",
+   "work_order_date": "2023-01-31",
+   "extension_days": 0,
+   "dlp_from": "2023-04-29",
+   "dlp_to": "2024-04-28",
+   "contractor_name": "SriRRameshReddy",
+   "contractor_reg_no": "31413",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 171.21,
+     "start": [
+      13.004756845864225,
+      77.61879548611505
+     ],
+     "end": [
+      13.003743435401573,
+      77.61917045847864
+     ],
+     "from_landmark": "Dead End",
+     "to_landmark": "Hennur Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 105.59,
+     "start": [
+      13.004811186269334,
+      77.61865128556275
+     ],
+     "end": [
+      13.00394022526482,
+      77.61826302002915
+     ],
+     "from_landmark": "Dead End",
+     "to_landmark": "Hall Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0239",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0239",
+     "series": "S5485"
+    },
+    "section3_street_id": "W0239",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,239 @@
+{
+ "file": "180-23-000005__1",
+ "job_from_filename": "180-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0228",
+    "W0185",
+    "W0242",
+    "W0242",
+    "W0228",
+    "W0228",
+    "W0224",
+    "W0226",
+    "W0185",
+    "W0181",
+    "W0222",
+    "W0242",
+    "W0177",
+    "W0242",
+    "W0228",
+    "W0226",
+    "W0222",
+    "W0175",
+    "W0224",
+    "W0185",
+    "W0192",
+    "W0194",
+    "W0196",
+    "W0173",
+    "W0228",
+    "W0202",
+    "W0198",
+    "W0163",
+    "W0155",
+    "W0196",
+    "W0234",
+    "W0232"
+   ],
+   "street_id": "W0185",
+   "segment_no": "114/S-W0185/S12781",
+   "ward_no": 114,
+   "ward_name": "Agara",
+   "zone": "East",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Shamudhayabhavan",
+   "total_length_m": 1298.66,
+   "job_no": "180-23-000005",
+   "work_name": "Improvements to Road and Drain at Gouthampura and and Surrounding areas in ward no 180 Agaram",
+   "sanctioned_amount": 6700000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/SN/AE/WO/76/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 207,
+   "dlp_from": "2023-03-18",
+   "dlp_to": "2023-07-17",
+   "contractor_name": "AfzalPasha",
+   "contractor_reg_no": "CBSC1CIVIL122622020",
+   "segments": [
+    {
+     "n": 14,
+     "length_m": 50.66,
+     "start": [
+      12.969080700127394,
+      77.62575209140779
+     ],
+     "end": [
+      12.968808865881956,
+      77.62611687183382
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "1st main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 17,
+     "length_m": 51.03,
+     "start": [
+      12.96881932105073,
+      77.62613564729692
+     ],
+     "end": [
+      12.969078086333797,
+      77.62652456760408
+     ],
+     "from_landmark": "Artillery road",
+     "to_landmark": "4th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 18,
+     "length_m": 81.58,
+     "start": [
+      12.969023196754087,
+      77.62583255767824
+     ],
+     "end": [
+      12.969381285726048,
+      77.62648969888689
+     ],
+     "from_landmark": "Artillery road",
+     "to_landmark": "3rd cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 164.79,
+     "start": [
+      12.969964159373758,
+      77.62523710727692
+     ],
+     "end": [
+      12.96879318312796,
+      77.62610614299776
+     ],
+     "from_landmark": "BBMP Samudhya Bhavan",
+     "to_landmark": "Near Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Work"
+    },
+    {
+     "n": 5,
+     "length_m": 52.1,
+     "start": [
+      12.96882454863496,
+      77.62612223625183
+     ],
+     "end": [
+      12.969096382863247,
+      77.62651383876802
+     ],
+     "from_landmark": "Artilleary road",
+     "to_landmark": "1st main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drin work"
+    },
+    {
+     "n": 6,
+     "length_m": 84.29,
+     "start": [
+      12.969033651913854,
+      77.62582182884218
+     ],
+     "end": [
+      12.96939958222903,
+      77.62650310993196
+     ],
+     "from_landmark": "Artillery road",
+     "to_landmark": "1st main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 7,
+     "length_m": 98.35,
+     "start": [
+      12.969221844714593,
+      77.62570917606355
+     ],
+     "end": [
+      12.969702781225283,
+      77.62647092342378
+     ],
+     "from_landmark": "Artillery road",
+     "to_landmark": "1st main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 8,
+     "length_m": 112.53,
+     "start": [
+      12.969488450938629,
+      77.62556433677675
+     ],
+     "end": [
+      12.969004257276474,
+      77.62643337249757
+     ],
+     "from_landmark": "Artillery road",
+     "to_landmark": "1st main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 10,
+     "length_m": 338.21,
+     "start": [
+      12.969995524733115,
+      77.62449145317079
+     ],
+     "end": [
+      12.970026890088516,
+      77.62448072433473
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "3rd main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 11,
+     "length_m": 265.12,
+     "start": [
+      12.969734146617602,
+      77.62449681758882
+     ],
+     "end": [
+      12.968014271769281,
+      77.62581646442415
+     ],
+     "from_landmark": "3rd main road",
+     "to_landmark": "Cross roads",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0185",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "114",
+     "kind": "S",
+     "street_id": "W0185",
+     "series": "S12781"
+    },
+    "section3_street_id": "W0185",
+    "note": ""
+   }
+  }
+ ]
+}

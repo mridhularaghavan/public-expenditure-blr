@@ -1,0 +1,68 @@
+{
+ "file": "044-23-000002__32",
+ "job_from_filename": "044-23-000002__32",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0082",
+    "W0080",
+    "W0078",
+    "W0076",
+    "I0079"
+   ],
+   "street_id": "I0079",
+   "segment_no": "68/S-I0079/S12282",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "4th Main Rd",
+   "significant_landmark": "Mahalakshmi further extension",
+   "total_length_m": 259.67,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2023-08-31",
+   "extension_days": 0,
+   "dlp_from": "2023-09-06",
+   "dlp_to": "2026-09-05",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 259.67,
+     "start": [
+      13.012162473592891,
+      77.545360926748
+     ],
+     "end": [
+      13.01126627851069,
+      77.54644050828153
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Comprehensive Development"
+    }
+   ],
+   "road": {
+    "road_key": "I0079",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "I0079",
+     "series": "S12282"
+    },
+    "section3_street_id": "I0079",
+    "note": ""
+   }
+  }
+ ]
+}

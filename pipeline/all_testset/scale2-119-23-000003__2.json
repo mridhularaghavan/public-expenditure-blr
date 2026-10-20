@@ -1,0 +1,467 @@
+{
+ "file": "119-23-000003__2",
+ "job_from_filename": "119-23-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0175",
+    "W0088",
+    "W0517",
+    "W0274",
+    "W0278",
+    "W0282"
+   ],
+   "street_id": "W0175",
+   "segment_no": "119/S-W0175/S5330",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Dharmarayaswamy temple",
+   "total_length_m": 103.14,
+   "job_no": "119-23-000003",
+   "work_name": "Comprehensive Development and improvements to Roads, Drains, Footpaths, Parks and buildings in Bamboo Bazaar, Kumbaragundi, Kalasipalyam and surrounding area in Ward No. 119, Chickpet Assembly Constituency - Package 4",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "eeckp/wo/000080/22-23",
+   "work_order_date": "2022-11-02",
+   "extension_days": 0,
+   "dlp_from": "2023-06-03",
+   "dlp_to": "2026-06-04",
+   "contractor_name": "Gopireddy",
+   "contractor_reg_no": "CBSC1CIVIL160822020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 23.12,
+     "start": [
+      12.965584078796756,
+      77.58017733693124
+     ],
+     "end": [
+      12.965780115678873,
+      77.58024841547014
+     ],
+     "from_landmark": "SP road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 1,
+     "length_m": 80.02,
+     "start": [
+      12.958277674086736,
+      77.57729530334473
+     ],
+     "end": [
+      12.957561463677274,
+      77.57722288370134
+     ],
+     "from_landmark": "Kalasipalya police station",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0175",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0175",
+     "series": "S5330"
+    },
+    "section3_street_id": "W0175",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0075",
+    "W0071",
+    "W0014",
+    "W00403",
+    "W0184",
+    "W0084"
+   ],
+   "street_id": "W0075",
+   "segment_no": "119/C-W0075/S122652",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "SOUTH",
+   "street_name": "NA, 8th A Crs, Mani Lyt 2nd Main Rd, Maheshwari Nagar Main Rd, 2nd Crs, East Park Reje Lyt, Om Shakt",
+   "significant_landmark": "Kalasipalya extn",
+   "total_length_m": 2330.24,
+   "job_no": "119-23-000003",
+   "work_name": "Comprehensive development improvements to roads drains footpaths parks and buildings in bamboo bazar kumbar gundi kalasipalya and surrounding area in",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/CKP/ONLINE WO NO.000080/22-23",
+   "work_order_date": "2022-11-02",
+   "extension_days": null,
+   "dlp_from": "2023-03-03",
+   "dlp_to": "2026-03-03",
+   "contractor_name": "GOPI REDDY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 255.54,
+     "start": [
+      77.581997,
+      12.962808
+     ],
+     "end": [
+      77.58433,
+      12.963088
+     ],
+     "from_landmark": "Usman khan road",
+     "to_landmark": "dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 40.4,
+     "start": [
+      77.583993,
+      12.963093
+     ],
+     "end": [
+      77.583955,
+      12.963457
+     ],
+     "from_landmark": "Alfa steel beside road",
+     "to_landmark": "N R Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 41.26,
+     "start": [
+      77.583435,
+      12.962984
+     ],
+     "end": [
+      77.583349,
+      12.963347
+     ],
+     "from_landmark": "Alfa steel beside road",
+     "to_landmark": "N R Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 40.85,
+     "start": [
+      77.582378,
+      12.963195
+     ],
+     "end": [
+      77.582458,
+      12.962835
+     ],
+     "from_landmark": "Alfa steel beside road",
+     "to_landmark": "N R Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 75.94,
+     "start": [
+      77.579639,
+      12.961245
+     ],
+     "end": [
+      77.579687,
+      12.96193
+     ],
+     "from_landmark": "kalasipalya extn 1st cross",
+     "to_landmark": "1st main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 85.52,
+     "start": [
+      77.579746,
+      12.962635
+     ],
+     "end": [
+      77.579832,
+      12.963404
+     ],
+     "from_landmark": "kalasipalya extn 1st cross",
+     "to_landmark": "1st main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 68.37,
+     "start": [
+      77.579684,
+      12.961924
+     ],
+     "end": [
+      77.579722,
+      12.962541
+     ],
+     "from_landmark": "kalasipalya extn 1st cross",
+     "to_landmark": "1st main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 186.88,
+     "start": [
+      77.579735,
+      12.961911
+     ],
+     "end": [
+      77.581393,
+      12.961459
+     ],
+     "from_landmark": "kalasipalya extn 2nd cross",
+     "to_landmark": "1st main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 208.32,
+     "start": [
+      77.580583,
+      12.960092
+     ],
+     "end": [
+      77.582272,
+      12.959198
+     ],
+     "from_landmark": "kalasipalya extn 3rd cross",
+     "to_landmark": "1st main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 196.59,
+     "start": [
+      77.580939,
+      12.960526
+     ],
+     "end": [
+      77.582538,
+      12.959689
+     ],
+     "from_landmark": "kalasipalya extn 4th cross",
+     "to_landmark": "1st main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 273.95,
+     "start": [
+      77.582828,
+      12.960173
+     ],
+     "end": [
+      77.580591,
+      12.961321
+     ],
+     "from_landmark": "NR Road to",
+     "to_landmark": "Kalasipalya market road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 80.65,
+     "start": [
+      77.583214,
+      12.964745
+     ],
+     "end": [
+      77.58356,
+      12.965148
+     ],
+     "from_landmark": "SJP Road",
+     "to_landmark": "PP lane road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 59.04,
+     "start": [
+      77.583198,
+      12.964241
+     ],
+     "end": [
+      77.583208,
+      12.964638
+     ],
+     "from_landmark": "SJP Road",
+     "to_landmark": "PR lane",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 65.93,
+     "start": [
+      77.58272,
+      12.964071
+     ],
+     "end": [
+      77.582715,
+      12.964667
+     ],
+     "from_landmark": "SJP Cross road",
+     "to_landmark": "dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 37.66,
+     "start": [
+      77.583469,
+      12.964029
+     ],
+     "end": [
+      77.583447,
+      12.964369
+     ],
+     "from_landmark": "SJP Cross road",
+     "to_landmark": "dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 181.97,
+     "start": [
+      77.582508,
+      12.967057
+     ],
+     "end": [
+      77.583846,
+      12.966108
+     ],
+     "from_landmark": "Ganigara lane",
+     "to_landmark": "Siddanna road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 25.95,
+     "start": [
+      77.583852,
+      12.967997
+     ],
+     "end": [
+      77.58397,
+      12.968196
+     ],
+     "from_landmark": "Ganigara lane",
+     "to_landmark": "Siddanna road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 19.19,
+     "start": [
+      77.583986,
+      12.968224
+     ],
+     "end": [
+      77.584056,
+      12.968384
+     ],
+     "from_landmark": "Ganigara lane",
+     "to_landmark": "Siddanna road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 202.54,
+     "start": [
+      77.58294,
+      12.968935
+     ],
+     "end": [
+      77.584445,
+      12.967869
+     ],
+     "from_landmark": "Anjaneya temple street",
+     "to_landmark": "Siddanna lane",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 43.01,
+     "start": [
+      77.58261,
+      12.96915
+     ],
+     "end": [
+      77.582937,
+      12.968938
+     ],
+     "from_landmark": "Anjaneya temple street",
+     "to_landmark": "Siddanna lane",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 140.68,
+     "start": [
+      77.584596,
+      12.968127
+     ],
+     "end": [
+      77.583454,
+      12.968726
+     ],
+     "from_landmark": "Old Chamarajapet road",
+     "to_landmark": "dead end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "C",
+     "street_id": "W0075",
+     "series": "S122652"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

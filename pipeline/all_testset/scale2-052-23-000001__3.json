@@ -1,0 +1,230 @@
+{
+ "file": "052-23-000001__3",
+ "job_from_filename": "052-23-000001",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "052-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0769",
+    "W0644",
+    "W0628",
+    "W0612",
+    "W0610",
+    "W0731",
+    "W0628",
+    "W0610",
+    "W0733",
+    "W0610",
+    "W0733",
+    "W0435",
+    "W0735"
+   ],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs",
+   "significant_landmark": "opp.BVNHS School,third cross shanimahatamaswamy temple road,first main bajaj layout,second Main Bajaj Layout,second cross bajaj layout",
+   "total_length_m": 532.59,
+   "job_no": "052-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 73.93,
+     "start": [
+      13.005375263985707,
+      77.70013788973097
+     ],
+     "end": [
+      13.006014453007289,
+      77.70032561174953
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 81.37,
+     "start": [
+      13.00735327589033,
+      77.70142361984026
+     ],
+     "end": [
+      13.007305337045553,
+      77.70217301809367
+     ],
+     "from_landmark": "W0737",
+     "to_landmark": "School",
+     "work_type": "Others",
+     "other_work": "RCC Drain CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 155.35,
+     "start": [
+      13.006098724429974,
+      77.70035535792837
+     ],
+     "end": [
+      13.007445741709617,
+      77.70073596009175
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "W0610",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 156.86,
+     "start": [
+      13.00597565230676,
+      77.70074711012798
+     ],
+     "end": [
+      13.007354953915433,
+      77.70105090002964
+     ],
+     "from_landmark": "MAin Road",
+     "to_landmark": "W0610",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    },
+    {
+     "n": 7,
+     "length_m": 65.08,
+     "start": [
+      13.007449748169366,
+      77.70077333511816
+     ],
+     "end": [
+      13.00728559392095,
+      77.70134990997133
+     ],
+     "from_landmark": "W0610",
+     "to_landmark": "W0737",
+     "work_type": "Others",
+     "other_work": "Desilting and Missing Slabs"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0644",
+   "segment_no": null,
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "052-23-000001",
+   "work_name": "Improvements to Burial Ground & Roads and Drains at Diffrent Layout & Surrounding Area roads of Ward No-52 K R pura (Consisting of 2 Works) (Package-10) 1)Improvements to Burial grounds and its surrounding areas allied works in ward no 52 KR Pura 2) Improvements to roads and drains @ Priyadarshini Layout,Lakshmipura Layout,Vinayaka Layout and Nalapaka Hotel Surrounding areas in Ward no.53, Basavanapura.",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(10)/110//2022-23",
+   "work_order_date": "2022-10-01",
+   "extension_days": 0,
+   "dlp_from": "2022-10-02",
+   "dlp_to": "2023-07-01",
+   "contractor_name": "futuroinfrallp",
+   "contractor_reg_no": "BBMPCIVIIC1256202223",
+   "segments": [],
+   "road": {
+    "road_key": "W0644",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0644",
+    "note": "segment_no not read"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "052-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

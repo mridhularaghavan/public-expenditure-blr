@@ -1,0 +1,115 @@
+{
+ "file": "029-23-000010__1",
+ "job_from_filename": "029-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1505",
+    "W1499",
+    "W1767",
+    "W1743"
+   ],
+   "street_id": "W1743",
+   "segment_no": "40/S-W1743/S12038",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Doddabidarakallu Surrounding",
+   "total_length_m": 291.88,
+   "job_no": "029-23-000010",
+   "work_name": "Comprehensive Development of Road, Drains and Other Basic Infrastructure at Narayanaswamy Layout and Surrounding areas of Ward Doddabidarakallu",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "94/2022-23",
+   "work_order_date": "2023-01-13",
+   "extension_days": 180,
+   "dlp_from": "2023-10-16",
+   "dlp_to": "2026-10-15",
+   "contractor_name": "YHAvinashMasti",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 91.35,
+     "start": [
+      13.01006937880144,
+      77.49668687582017
+     ],
+     "end": [
+      13.010889971885028,
+      77.49664664268494
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 65.5,
+     "start": [
+      13.010202660028405,
+      77.49591439962389
+     ],
+     "end": [
+      13.009617267439145,
+      77.49584734439851
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 71.55,
+     "start": [
+      13.010166073032062,
+      77.49615311622621
+     ],
+     "end": [
+      13.009528413086048,
+      77.4960646033287
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 63.48,
+     "start": [
+      13.00920174239659,
+      77.49383032321931
+     ],
+     "end": [
+      13.008632027684543,
+      77.4937927722931
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W1743",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1743",
+     "series": "S12038"
+    },
+    "section3_street_id": "W1743",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "file": "035-23-000015__1",
+ "job_from_filename": "035-23-000015",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0596",
+    "W0598",
+    "W0600",
+    "W0871",
+    "W0877",
+    "W0869",
+    "W0879",
+    "W0855",
+    "W0857",
+    "W0875",
+    "W0602",
+    "W0849",
+    "W0855",
+    "W0857",
+    "W0598",
+    "W0857",
+    "W0598",
+    "W0855"
+   ],
+   "street_id": "W0602",
+   "segment_no": "198/S-W0602/S12273",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Kodipalya and surrounding",
+   "total_length_m": 481.91,
+   "job_no": "035-23-000015",
+   "work_name": "Comprehensive Development of Road, Drains in Kodipalya and Surrounding areas of ward No.35 migura at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO. No/108/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2024-10-29",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 331.71,
+     "start": [
+      12.90121192700283,
+      77.48748480889577
+     ],
+     "end": [
+      12.901804844951368,
+      77.48470723580651
+     ],
+     "from_landmark": "Hemmigepura main road",
+     "to_landmark": "Govt High school Kodipalya",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0598 Ramappa circle Road Kodipalya 332mtrs"
+    },
+    {
+     "n": 2,
+     "length_m": 66.24,
+     "start": [
+      12.900824898947624,
+      77.48496249426007
+     ],
+     "end": [
+      12.90081181912177,
+      77.48557343886982
+     ],
+     "from_landmark": "W0849",
+     "to_landmark": "W0857",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W0602 Nanjundeshwara nilay Beside road 66mtrs"
+    },
+    {
+     "n": 4,
+     "length_m": 42.71,
+     "start": [
+      12.901230289619187,
+      77.48542442791042
+     ],
+     "end": [
+      12.900846615071744,
+      77.48540654663151
+     ],
+     "from_landmark": "W0598",
+     "to_landmark": "W0602",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W0857 Cross road 43mtrs"
+    },
+    {
+     "n": 3,
+     "length_m": 41.25,
+     "start": [
+      12.901224489376776,
+      77.4852038918572
+     ],
+     "end": [
+      12.900853894604857,
+      77.48518750065077
+     ],
+     "from_landmark": "W0602",
+     "to_landmark": "W0598",
+     "work_type": "Concrete Road",
+     "other_work": "CC road at W0855 Sri Lakshmi Nilaya 41mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W0602",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0602",
+     "series": "S12273"
+    },
+    "section3_street_id": "W0602",
+    "note": ""
+   }
+  }
+ ]
+}

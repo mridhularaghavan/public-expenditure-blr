@@ -1,0 +1,65 @@
+{
+ "file": "240-23-000003__1",
+ "job_from_filename": "240-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0137",
+    "W0131"
+   ],
+   "street_id": "W0137",
+   "segment_no": "187/S-W0137/S5352",
+   "ward_no": 187,
+   "ward_name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "street_name": "12th Main",
+   "significant_landmark": "NANJUNDESHWARA LAYOUT",
+   "total_length_m": 154.08,
+   "job_no": "240-23-000003",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 12TH MAIN ROAD NNJUNDESHWARA LAYOUT IN WARD NO . 240 VINAYAKANAGAR",
+   "sanctioned_amount": 3595000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/ONLINE/W.O/120/2022-23",
+   "work_order_date": "2023-01-17",
+   "extension_days": 0,
+   "dlp_from": "2023-03-08",
+   "dlp_to": "2024-03-08",
+   "contractor_name": "RAMESH",
+   "contractor_reg_no": "CBSC1CIVIL115052019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 154.08,
+     "start": [
+      12.903267249327401,
+      77.59354948997499
+     ],
+     "end": [
+      12.904647690488614,
+      77.5934261083603
+     ],
+     "from_landmark": "12TH MAIN ROAD",
+     "to_landmark": "CULVERT",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0137",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0137",
+     "series": "S5352"
+    },
+    "section3_street_id": "W0137",
+    "note": ""
+   }
+  }
+ ]
+}

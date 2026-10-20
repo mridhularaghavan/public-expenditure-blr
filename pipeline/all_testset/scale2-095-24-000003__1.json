@@ -1,0 +1,92 @@
+{
+ "file": "095-24-000003__1",
+ "job_from_filename": "095-24-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0646",
+    "W0636",
+    "W0648",
+    "W0652",
+    "W0747",
+    "W0640",
+    "W0741",
+    "W0737",
+    "W0747",
+    "W0739",
+    "W0656",
+    "W0737",
+    "W0755"
+   ],
+   "street_id": "W0646",
+   "segment_no": "81/S-W0646/S13577",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "5th Crs",
+   "significant_landmark": "Vibhuthipura",
+   "total_length_m": 213.02,
+   "job_no": "095-24-000003",
+   "work_name": "Improvements to CC Roads & drains Vibhuthipura and Surrounding area at census block number 23 Of censes 2011 in ward no 95 vignan nagar.",
+   "sanctioned_amount": 1286000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/KPD/TND/NPW/09(29)/16/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": null,
+   "dlp_from": "2024-06-10",
+   "dlp_to": "2025-06-10",
+   "contractor_name": "NageshGK",
+   "contractor_reg_no": "CBSC1CIVIL132982020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 95.03,
+     "start": [
+      12.96534232485464,
+      77.6773092173137
+     ],
+     "end": [
+      12.965566077200288,
+      77.67646283552409
+     ],
+     "from_landmark": "Vibhuthipura cross 2",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "cc road"
+    },
+    {
+     "n": 4,
+     "length_m": 117.99,
+     "start": [
+      12.965037171336533,
+      77.67749160598984
+     ],
+     "end": [
+      12.965278563724782,
+      77.67643124068438
+     ],
+     "from_landmark": "Vibhuthipura ambedkar staute",
+     "to_landmark": "Balaji store road",
+     "work_type": "Periodic Manaintainance",
+     "other_work": "Desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0646",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0646",
+     "series": "S13577"
+    },
+    "section3_street_id": "W0646",
+    "note": ""
+   }
+  }
+ ]
+}

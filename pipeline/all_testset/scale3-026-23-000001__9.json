@@ -1,0 +1,134 @@
+{
+ "file": "026-23-000001__9",
+ "job_from_filename": "026-23-000001__9",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0188",
+    "W0085",
+    "W0032",
+    "W0158",
+    "W0034",
+    "W0058",
+    "W0060",
+    "W0028",
+    "W0030",
+    "W0064",
+    "W0062",
+    "W0379",
+    "W0421",
+    "W0268",
+    "W0302",
+    "W0272",
+    "W0055",
+    "W0166",
+    "W0164",
+    "W0158",
+    "W0162",
+    "W0156",
+    "W0022"
+   ],
+   "street_id": "W0049",
+   "segment_no": "26/S-W0049/S12649",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nag",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "pooja agarden",
+   "total_length_m": 1265.19,
+   "job_no": "026-23-000001",
+   "work_name": "Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26 (Consisting of 2 Works) (Package-6) (GO SI.No 13 & 14)1) Riches Garden,Manjunatha Nagara,,Banjara Layout,Sankalpa Layout Extensions Balance Roads & Kalkere Village Surrounding area Balance roads2) K.Channasandra Village and Extensions Balance Roads & Surrounding area Balance roads",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EF/KPD/NPW/04(6)/98/2022-2023",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2023-12-18",
+   "dlp_to": "2026-12-18",
+   "contractor_name": "SriRanganthaB",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 155.81,
+     "start": [
+      13.039188316985758,
+      77.67827510833742
+     ],
+     "end": [
+      13.038987111986241,
+      77.67933726310731
+     ],
+     "from_landmark": "W0188",
+     "to_landmark": "W0188",
+     "work_type": "Others",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 4,
+     "length_m": 314.16,
+     "start": [
+      13.040075446168688,
+      77.67766356468202
+     ],
+     "end": [
+      13.042898821406629,
+      77.67768502235414
+     ],
+     "from_landmark": "Green garden Road",
+     "to_landmark": "dead End",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both Side"
+    },
+    {
+     "n": 5,
+     "length_m": 266.69,
+     "start": [
+      13.033491800497693,
+      77.67373681068422
+     ],
+     "end": [
+      13.035728613433664,
+      77.6733720302582
+     ],
+     "from_landmark": "Kalkere village Main Road",
+     "to_landmark": "Ashwath katte",
+     "work_type": "Others",
+     "other_work": "desilting of drain Both side"
+    },
+    {
+     "n": 6,
+     "length_m": 528.53,
+     "start": [
+      13.036941083024162,
+      77.67373681443848
+     ],
+     "end": [
+      13.041665476816922,
+      77.6728892326355
+     ],
+     "from_landmark": "Kalkere Khane Road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desilting drain Both Side"
+    }
+   ],
+   "road": {
+    "road_key": "W0049",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0049",
+     "series": "S12649"
+    },
+    "section3_street_id": "W0049",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "file": "105-23-000003__2",
+ "job_from_filename": "105-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0186",
+    "W0211",
+    "W0184",
+    "W0233",
+    "W0188",
+    "W0239",
+    "W0237",
+    "W"
+   ],
+   "street_id": "W0186, W0211, W0184, W0233, W0188, W0239, W0237, W",
+   "segment_no": "105/C-W0186/S011541",
+   "ward_no": 105,
+   "ward_name": "Agrahara Dasarahalli",
+   "zone": "WEST",
+   "street_name": "NA, Chowdeshwari Temple Behind Rd",
+   "significant_landmark": "MC layout Multi specialty hospital surrounding",
+   "total_length_m": 1896.43,
+   "job_no": "105-23-000003",
+   "work_name": "Comprehensive Developments of road, Drain and footpath in Agaraharadasarahalli ward no. 105 AD halli and Dr. Rajkumar ward no. 106 (Package GRN - 3)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/GRN/GRN/WO/92/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "H B Rajendra",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 64.69,
+     "start": [
+      12.977296,
+      77.544666
+     ],
+     "end": [
+      12.976727,
+      77.544532
+     ],
+     "from_landmark": "1st A mai road",
+     "to_landmark": "4th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 323.52,
+     "start": [
+      12.977725,
+      77.542595
+     ],
+     "end": [
+      12.977124,
+      77.545513
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "1st cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 157.39,
+     "start": [
+      12.976512,
+      77.54502
+     ],
+     "end": [
+      12.975106,
+      77.5448
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 158.47,
+     "start": [
+      12.976564,
+      77.544553
+     ],
+     "end": [
+      12.975143,
+      77.544376
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 161.48,
+     "start": [
+      12.976622,
+      77.544129
+     ],
+     "end": [
+      12.975174,
+      77.543942
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 161.88,
+     "start": [
+      12.976695,
+      77.543722
+     ],
+     "end": [
+      12.975247,
+      77.543507
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 163.06,
+     "start": [
+      12.976721,
+      77.543298
+     ],
+     "end": [
+      12.975305,
+      77.543046
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 155.82,
+     "start": [
+      12.976753,
+      77.542853
+     ],
+     "end": [
+      12.975357,
+      77.54266
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 183.56,
+     "start": [
+      12.977417,
+      77.54068
+     ],
+     "end": [
+      12.977213,
+      77.542359
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "8th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 181.43,
+     "start": [
+      12.977709,
+      77.540723
+     ],
+     "end": [
+      12.977537,
+      77.542386
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "8th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 185.13,
+     "start": [
+      12.978127,
+      77.540766
+     ],
+     "end": [
+      12.97783,
+      77.542445
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "8th cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0186",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "105",
+     "kind": "C",
+     "street_id": "W0186",
+     "series": "S011541"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

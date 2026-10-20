@@ -1,0 +1,99 @@
+{
+ "file": "075-23-000037__2",
+ "job_from_filename": "075-23-000037__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0063",
+    "W0109",
+    "W0099",
+    "W0105",
+    "W0111",
+    "W0084",
+    "W0090",
+    "W0028",
+    "W0094",
+    "W0092",
+    "W0096",
+    "W0063",
+    "W0099",
+    "W0105",
+    "W0084",
+    "W0090",
+    "W0008",
+    "W0092",
+    "W0020",
+    "W0006"
+   ],
+   "street_id": "M0035",
+   "segment_no": "31/S-M0035/S7595",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "Shampura Main Rd",
+   "significant_landmark": "Shampura Main Road",
+   "total_length_m": 534.65,
+   "job_no": "075-23-000037",
+   "work_name": "Improvements To Drain And Footpath In Shampura main road from Tamil School to AMC Main Road and Surrounding area In Ward No 75 Kushalnagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000203 /2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 0,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2024-05-24",
+   "contractor_name": "Ms SK Associates Prop Syed Shahid Ahmed",
+   "contractor_reg_no": "11041",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 267.71,
+     "start": [
+      13.01734009462338,
+      77.61298072199736
+     ],
+     "end": [
+      13.019709564608872,
+      77.61280906429259
+     ],
+     "from_landmark": "Tamil Sangha School",
+     "to_landmark": "AMC Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 266.94,
+     "start": [
+      13.017387286831394,
+      77.61290404619287
+     ],
+     "end": [
+      13.019753326227274,
+      77.61272852020132
+     ],
+     "from_landmark": "Muneshwaranagar Main Road",
+     "to_landmark": "AMC Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "M0035",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "M0035",
+     "series": "S7595"
+    },
+    "section3_street_id": "M0035",
+    "note": ""
+   }
+  }
+ ]
+}

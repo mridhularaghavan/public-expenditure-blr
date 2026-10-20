@@ -1,0 +1,104 @@
+{
+ "file": "140-23-000003__1",
+ "job_from_filename": "140-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0029",
+    "W0022",
+    "W0018",
+    "W0052",
+    "W0022",
+    "W0021",
+    "W0052",
+    "W0022",
+    "W0023"
+   ],
+   "street_id": "W0022",
+   "segment_no": "98/S-W0022/S5319",
+   "ward_no": 98,
+   "ward_name": "Prakash Nagar",
+   "zone": "West",
+   "street_name": "1st Crs",
+   "significant_landmark": "mariyappanapalya park",
+   "total_length_m": 372.67,
+   "job_no": "140-23-000003",
+   "work_name": "Repair and resetting in footpath and drains of mariyappana palya and surrounding area in ward no.140",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RNR/WO/41/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-05-08",
+   "dlp_to": "2025-05-08",
+   "contractor_name": "BMPadmanabha",
+   "contractor_reg_no": "CBSC1civil124642020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 102.56,
+     "start": [
+      12.997268820594805,
+      77.55777686834337
+     ],
+     "end": [
+      12.997268820594805,
+      77.55871295928956
+     ],
+     "from_landmark": "1st cross start",
+     "to_landmark": "1st cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting work"
+    },
+    {
+     "n": 2,
+     "length_m": 132.09,
+     "start": [
+      12.997172121337558,
+      77.5574576854706
+     ],
+     "end": [
+      12.995985592249491,
+      77.55739867687227
+     ],
+     "from_landmark": "10th main start",
+     "to_landmark": "10th main end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "removing and resetting desilting drain"
+    },
+    {
+     "n": 3,
+     "length_m": 138.02,
+     "start": [
+      12.997208710250145,
+      77.55760788917543
+     ],
+     "end": [
+      12.995969911210363,
+      77.55752742290498
+     ],
+     "from_landmark": "11th main start",
+     "to_landmark": "11th main end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "removing and resetting desilting works"
+    }
+   ],
+   "road": {
+    "road_key": "W0022",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "98",
+     "kind": "S",
+     "street_id": "W0022",
+     "series": "S5319"
+    },
+    "section3_street_id": "W0022",
+    "note": ""
+   }
+  }
+ ]
+}

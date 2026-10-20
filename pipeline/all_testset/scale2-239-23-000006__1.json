@@ -1,0 +1,119 @@
+{
+ "file": "239-23-000006__1",
+ "job_from_filename": "239-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0683",
+    "W0685",
+    "W0689",
+    "W0691",
+    "W0689",
+    "W0686",
+    "W0683",
+    "W0378"
+   ],
+   "street_id": "W0378",
+   "segment_no": "193/S-W0378/S12242",
+   "ward_no": 193,
+   "ward_name": "Arakere",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Janatha Colony Cross Roads",
+   "total_length_m": 358.92,
+   "job_no": "239-23-000006",
+   "work_name": "Improvements to Drains Culverts and Asphalting to Roads at Janatha Colony Cross Roads in Ward No 239 Hulimavu",
+   "sanctioned_amount": 9900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/WOOnline/180/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 29,
+   "dlp_from": "2023-08-13",
+   "dlp_to": "2024-08-12",
+   "contractor_name": "Akhilesh",
+   "contractor_reg_no": "CIVIL98082016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 63.96,
+     "start": [
+      12.88077648938526,
+      77.59990364313127
+     ],
+     "end": [
+      12.880203866360121,
+      77.59984731674196
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 65.21,
+     "start": [
+      12.88075818638644,
+      77.6002362370491
+     ],
+     "end": [
+      12.880175104438493,
+      77.60017186403276
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 62.58,
+     "start": [
+      12.880713736240875,
+      77.60055273771287
+     ],
+     "end": [
+      12.880154186675238,
+      77.60049104690553
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 167.17,
+     "start": [
+      12.880189485399713,
+      77.59955361485481
+     ],
+     "end": [
+      12.880065286161924,
+      77.60109052062036
+     ],
+     "from_landmark": "W0681",
+     "to_landmark": "W0693",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0378",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "193",
+     "kind": "S",
+     "street_id": "W0378",
+     "series": "S12242"
+    },
+    "section3_street_id": "W0378",
+    "note": ""
+   }
+  }
+ ]
+}

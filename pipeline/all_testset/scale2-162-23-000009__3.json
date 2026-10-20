@@ -1,0 +1,81 @@
+{
+ "file": "162-23-000009__3",
+ "job_from_filename": "162-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0335",
+    "W0339"
+   ],
+   "street_id": "W0339",
+   "segment_no": "132/S-W0339/S8641",
+   "ward_no": 132,
+   "ward_name": "Attiguppe",
+   "zone": "South",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Nethaji Lyt",
+   "total_length_m": 115.5,
+   "job_no": "162-23-000009",
+   "work_name": "CC Road to Nethaji Lyt and surrounding area in ward no 162 Gali Anjaneya Temple",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/87/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-03",
+   "contractor_name": "Yogananda",
+   "contractor_reg_no": "CBSCICIVIL160582020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 39.68,
+     "start": [
+      12.953643181219455,
+      77.53510951995851
+     ],
+     "end": [
+      12.953998678367967,
+      77.53514170646669
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "Nethaji Lyt",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 75.82,
+     "start": [
+      12.953439292920034,
+      77.53482520580293
+     ],
+     "end": [
+      12.954111078096133,
+      77.53487616777421
+     ],
+     "from_landmark": "1sst cross",
+     "to_landmark": "Anjanappa Lyt",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0339",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "132",
+     "kind": "S",
+     "street_id": "W0339",
+     "series": "S8641"
+    },
+    "section3_street_id": "W0339",
+    "note": ""
+   }
+  }
+ ]
+}

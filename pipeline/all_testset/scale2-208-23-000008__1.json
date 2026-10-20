@@ -1,0 +1,97 @@
+{
+ "file": "208-23-000008__1",
+ "job_from_filename": "208-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0179",
+    "W0130",
+    "W0130"
+   ],
+   "street_id": "W0130",
+   "segment_no": "183/S-W0130/S12218",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "8th A Crs",
+   "significant_landmark": "Ittamdu",
+   "total_length_m": 151.73,
+   "job_no": "208-23-000008",
+   "work_name": "Filling of Patches and Road Cutting in Concrete Road formed due to BWSSB and other agency Road Cutting in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/96/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-11-03",
+   "dlp_to": "2024-11-03",
+   "contractor_name": "Shivakumaraswamy",
+   "contractor_reg_no": "CBSC2CIVIL80522021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 80.53,
+     "start": [
+      12.920336600679407,
+      77.54449859261514
+     ],
+     "end": [
+      12.919621588453348,
+      77.54438057541849
+     ],
+     "from_landmark": "W0138",
+     "to_landmark": "W0150",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 35.48,
+     "start": [
+      12.921297354286565,
+      77.54325270652772
+     ],
+     "end": [
+      12.921198011227768,
+      77.54356384277345
+     ],
+     "from_landmark": "Ittamdu Main",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 35.72,
+     "start": [
+      12.92128820426965,
+      77.54324465990068
+     ],
+     "end": [
+      12.92118232547802,
+      77.5435557961464
+     ],
+     "from_landmark": "Ittamdu Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0130",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0130",
+     "series": "S12218"
+    },
+    "section3_street_id": "W0130",
+    "note": ""
+   }
+  }
+ ]
+}

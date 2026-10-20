@@ -1,0 +1,191 @@
+{
+ "file": "091-23-000002__2",
+ "job_from_filename": "091-23-000002__2",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Certificate / Bill Summary",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Drawing / Map",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0423",
+    "W0460",
+    "W0431",
+    "W0427",
+    "W0423",
+    "W0460",
+    "W0431",
+    "W0427",
+    "W0423",
+    "W0423",
+    "W0460",
+    "W0454",
+    "W0460",
+    "W0431",
+    "W0427"
+   ],
+   "street_id": "W0460",
+   "segment_no": "56/S-W0460/S12337",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Indiragandhi street main road",
+   "total_length_m": 352.83,
+   "job_no": "091-23-000002",
+   "work_name": "Development of roads and drain in Indiragandhi street ward no.91 A.Narayanapura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/113/274/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2024-06-14",
+   "contractor_name": "AbilashM",
+   "contractor_reg_no": "CBSC1CIVIL115382019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 88.27,
+     "start": [
+      12.989240095129173,
+      77.67498540826558
+     ],
+     "end": [
+      12.989285435036146,
+      77.67579876755023
+     ],
+     "from_landmark": "Indiragandhi street 3rd cross",
+     "to_landmark": "3rd cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 89.16,
+     "start": [
+      12.98927723699623,
+      77.67498346721304
+     ],
+     "end": [
+      12.989245847848132,
+      77.67580576458059
+     ],
+     "from_landmark": "Indiragandhi street 3rd cross",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 84.99,
+     "start": [
+      12.990043637782774,
+      77.67495762065546
+     ],
+     "end": [
+      12.989279824351662,
+      77.67498647443954
+     ],
+     "from_landmark": "Indiragandhi street 2nd main",
+     "to_landmark": "street 2nd main",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 90.41,
+     "start": [
+      12.99009895867755,
+      77.67530791236058
+     ],
+     "end": [
+      12.989285921227909,
+      77.67531060181099
+     ],
+     "from_landmark": "Indiragandhi street 4th main",
+     "to_landmark": "street 4th main",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0460",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0460",
+     "series": "S12337"
+    },
+    "section3_street_id": "W0460",
+    "note": ""
+   }
+  }
+ ]
+}

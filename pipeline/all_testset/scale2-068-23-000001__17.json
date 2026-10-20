@@ -1,0 +1,118 @@
+{
+ "file": "068-23-000001__17",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0052",
+    "W0097",
+    "W0093",
+    "W0099",
+    "W0095",
+    "W0038",
+    "W0040",
+    "W"
+   ],
+   "street_id": "W0052",
+   "segment_no": "68/C-W0052/S102406",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "WEST",
+   "street_name": "NA, 16th Crs, 15th Crs, Om Shakthi Lyt 2nd Crs, 3rd Crs",
+   "significant_landmark": "1st B Main 2nd Cross Saraswathipuram 1st C Cross M",
+   "total_length_m": 642.88,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WAD NO.68 74 75 & 102",
+   "sanctioned_amount": 37470000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2023-01-25",
+   "dlp_to": "2026-01-25",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 214.28,
+     "start": [
+      13.004619,
+      77.53824
+     ],
+     "end": [
+      13.003456,
+      77.539067
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 126.4,
+     "start": [
+      13.006378,
+      77.539045
+     ],
+     "end": [
+      13.00623,
+      77.5402
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 168.48,
+     "start": [
+      13.008396,
+      77.541356
+     ],
+     "end": [
+      13.007516,
+      77.540649
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 133.72,
+     "start": [
+      13.007301,
+      77.537505
+     ],
+     "end": [
+      13.007165,
+      77.538729
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0052",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "C",
+     "street_id": "W0052",
+     "series": "S102406"
+    },
+    "section3_street_id": "W0052",
+    "note": ""
+   }
+  }
+ ]
+}

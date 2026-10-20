@@ -1,0 +1,298 @@
+{
+ "file": "126-23-000001__2",
+ "job_from_filename": "126-23-000001",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0116",
+    "W0147",
+    "I0116",
+    "W0149",
+    "W0032",
+    "W0149",
+    "I0116",
+    "W0147",
+    "W0145",
+    "I0116",
+    "W0038",
+    "W0133",
+    "W0028",
+    "W0030"
+   ],
+   "street_id": null,
+   "segment_no": "126/S-W0135/S11871",
+   "ward_no": 126,
+   "ward_name": "Maruthi Mandira Ward",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "SUBBANNA GARDEN MRCR LAYOUT",
+   "total_length_m": 665.98,
+   "job_no": "126-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 164.83,
+     "start": [
+      12.967726753537484,
+      77.53522753715517
+     ],
+     "end": [
+      12.966409393026987,
+      77.5345301628113
+     ],
+     "from_landmark": "19th cross",
+     "to_landmark": "MRCR Layout",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 5,
+     "length_m": 166.9,
+     "start": [
+      12.967637884198618,
+      77.53551721572877
+     ],
+     "end": [
+      12.966299612669642,
+      77.5348198413849
+     ],
+     "from_landmark": "18th cross",
+     "to_landmark": "MRCR layout",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 166.97,
+     "start": [
+      12.967533331994616,
+      77.53514707088472
+     ],
+     "end": [
+      12.966780554828896,
+      77.53436386585237
+     ],
+     "from_landmark": "20th cross",
+     "to_landmark": "MRCR LAYOUT",
+     "work_type": "Others",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 7,
+     "length_m": 167.28,
+     "start": [
+      12.968286106882882,
+      77.53338754177095
+     ],
+     "end": [
+      12.966838058720493,
+      77.53296911716463
+     ],
+     "from_landmark": "21st Main",
+     "to_landmark": "2nd Main SUbbanna garden",
+     "work_type": "Others",
+     "other_work": "NEW CC Road and NEW CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0135",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "126",
+     "kind": "S",
+     "street_id": "W0135",
+     "series": "S11871"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0144",
+    "W0138",
+    "W0056",
+    "W0131",
+    "W0134",
+    "W0137",
+    "W0133",
+    "W0113",
+    "W0091",
+    "W0038",
+    "W0133",
+    "W0134",
+    "W0016",
+    "W0020",
+    "W0018",
+    "W0113",
+    "W0056",
+    "W0131",
+    "W0097",
+    "W0105"
+   ],
+   "street_id": "W0135",
+   "segment_no": "126/S-W0016/S11872",
+   "ward_no": 126,
+   "ward_name": "Maruthi Mandira Ward",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "SUBBANNA GARDEN GKW LAYOUT MADHURANAGARA",
+   "total_length_m": 899.42,
+   "job_no": "126-23-000001",
+   "work_name": "NEW CC Road and NEW CC Drain",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/98/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2024-05-31",
+   "contractor_name": "SRINANJUNDESHWARACONSTRUCTIONRAJESH",
+   "contractor_reg_no": "CBSC1CIVIL140932020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 185.23,
+     "start": [
+      12.966791010082895,
+      77.53267407417299
+     ],
+     "end": [
+      12.965139074501183,
+      77.53245413303375
+     ],
+     "from_landmark": "2ND B CROSS",
+     "to_landmark": "SUBBANNA GARDEN",
+     "work_type": "Others",
+     "other_work": "NEW CC ROAD AND CULVERTS"
+    },
+    {
+     "n": 5,
+     "length_m": 310.69,
+     "start": [
+      12.967460145425662,
+      77.5305336713791
+     ],
+     "end": [
+      12.966712595667126,
+      77.53329634666443
+     ],
+     "from_landmark": "2ND MAIN",
+     "to_landmark": "SUBBANNA GARDEN",
+     "work_type": "Others",
+     "other_work": "NEW CC DRAIN AND CULVERTS"
+    },
+    {
+     "n": 8,
+     "length_m": 142.97,
+     "start": [
+      12.96707330177506,
+      77.53303885459901
+     ],
+     "end": [
+      12.965797758990691,
+      77.53287255764009
+     ],
+     "from_landmark": "2ND B CROSS",
+     "to_landmark": "SUBBANNA GARDEN",
+     "work_type": "Others",
+     "other_work": "NEW CC ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 70.56,
+     "start": [
+      12.970157579026804,
+      77.5259041786194
+     ],
+     "end": [
+      12.969535499066614,
+      77.52577543258668
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "MADHURANAGARA",
+     "work_type": "Others",
+     "other_work": "NEW CC ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 189.97,
+     "start": [
+      12.96702625318194,
+      77.53093600273134
+     ],
+     "end": [
+      12.966534856233238,
+      77.53261506557466
+     ],
+     "from_landmark": "3RD MAIN",
+     "to_landmark": "SUBBANNA GARDEN",
+     "work_type": "Others",
+     "other_work": "NEW CC DRAIN AND CULVERTS"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "126",
+     "kind": "S",
+     "street_id": "W0016",
+     "series": "S11872"
+    },
+    "section3_street_id": "W0135",
+    "note": "conflict W0016 vs W0135"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0016",
+   "segment_no": null,
+   "ward_no": 126,
+   "ward_name": "Maruthi Mandira Ward",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "126-23-000001",
+   "work_name": "NEW CC ROAD AND CULVERTS AND DESILTING OF DRAINS",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/98/22-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2024-05-31",
+   "contractor_name": "SRINANJUNDESHWARACONSTRUCTIONRAJESH",
+   "contractor_reg_no": "CBSC1CIVIL140932020",
+   "segments": [],
+   "road": {
+    "road_key": "W0016",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0016",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

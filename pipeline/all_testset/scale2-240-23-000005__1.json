@@ -1,0 +1,89 @@
+{
+ "file": "240-23-000005__1",
+ "job_from_filename": "240-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0272",
+    "W0333",
+    "W0329",
+    "W0193",
+    "W0202",
+    "W0156",
+    "W0229",
+    "W0221",
+    "W0215",
+    "W0207"
+   ],
+   "street_id": "W0202",
+   "segment_no": "187/S-W0202/S12388",
+   "ward_no": 187,
+   "ward_name": "Puttonahalli",
+   "zone": "Bommanahalli",
+   "street_name": "4th Main Rd",
+   "significant_landmark": "vinayaka nagara",
+   "total_length_m": 351.57,
+   "job_no": "240-23-000005",
+   "work_name": "Improvements to roads and drains at Faridamma house road and 4th cross Vinayaka nagara in ward no 240 Vinayaka nagara",
+   "sanctioned_amount": 4380000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/ONLINE/W.O/137/2022-23",
+   "work_order_date": "2023-02-10",
+   "extension_days": 0,
+   "dlp_from": "2023-08-26",
+   "dlp_to": "2024-08-25",
+   "contractor_name": "NAGABHUSHAN R",
+   "contractor_reg_no": "CBSC1CIVIL165482021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 78.38,
+     "start": [
+      12.897042097101858,
+      77.58872285485269
+     ],
+     "end": [
+      12.8970603989104,
+      77.5894457101822
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "W0333",
+     "work_type": "Asphalting",
+     "other_work": "Roads and drains"
+    },
+    {
+     "n": 2,
+     "length_m": 273.19,
+     "start": [
+      12.898629120381461,
+      77.5888153910637
+     ],
+     "end": [
+      12.898940248971078,
+      77.59131520986557
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0202",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0202",
+     "series": "S12388"
+    },
+    "section3_street_id": "W0202",
+    "note": ""
+   }
+  }
+ ]
+}

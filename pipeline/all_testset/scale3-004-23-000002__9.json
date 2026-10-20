@@ -1,0 +1,116 @@
+{
+ "file": "004-23-000002__9",
+ "job_from_filename": "004-23-000002__9",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0248",
+    "W0279",
+    "W0267",
+    "W0206",
+    "W0204"
+   ],
+   "street_id": "W0279",
+   "segment_no": "4/S-W0279/S13496",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Ambadkar nagar colony first main road and cross roads",
+   "total_length_m": 217.63,
+   "job_no": "004-23-000002",
+   "work_name": "Improvements of Concrete rods and drains in Ambedkar Colony",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-39/2023-24",
+   "work_order_date": "2024-03-09",
+   "extension_days": 37,
+   "dlp_from": "2024-07-12",
+   "dlp_to": "2025-07-11",
+   "contractor_name": "CHANDANN",
+   "contractor_reg_no": "CBSC1CIVIL119092020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 60.56,
+     "start": [
+      13.092305930739716,
+      77.58669108152391
+     ],
+     "end": [
+      13.092389530364967,
+      77.58724361658098
+     ],
+     "from_landmark": "Ambadkar Colony cross road",
+     "to_landmark": "Ambadkar Colony cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 1,
+     "length_m": 66.7,
+     "start": [
+      13.092269355894746,
+      77.58387476205827
+     ],
+     "end": [
+      13.091715507578654,
+      77.58363872766496
+     ],
+     "from_landmark": "Ambadkar Colony 1st main road",
+     "to_landmark": "Ambadkar Colony 1st main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 26.63,
+     "start": [
+      13.092484886152901,
+      77.58427172899248
+     ],
+     "end": [
+      13.092439167629049,
+      77.58451312780382
+     ],
+     "from_landmark": "Ambadkar Colony cross road",
+     "to_landmark": "Ambadkar Colony cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 63.74,
+     "start": [
+      13.0924574550396,
+      77.58475318551064
+     ],
+     "end": [
+      13.092356874264729,
+      77.58533325426579
+     ],
+     "from_landmark": "Ambadkar Colony cross road",
+     "to_landmark": "Ambadkar Colony cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0279",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0279",
+     "series": "S13496"
+    },
+    "section3_street_id": "W0279",
+    "note": ""
+   }
+  }
+ ]
+}

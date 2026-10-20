@@ -1,0 +1,65 @@
+{
+ "file": "031-23-000008__1",
+ "job_from_filename": "031-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0525",
+    "W0414",
+    "W0406"
+   ],
+   "street_id": "W0525",
+   "segment_no": "72/S-W0525/S12320",
+   "ward_no": 72,
+   "ward_name": "Herohalli",
+   "zone": "RR Nagara",
+   "street_name": "6th Main Rd",
+   "significant_landmark": "Anupama Hospital",
+   "total_length_m": 169.41,
+   "job_no": "031-23-000008",
+   "work_name": "Depo Collection and Providing Restoration of Roads Cutting by BWSSB & BESCOM Doddagollarahatti Ward Limits in Ward No:31 of Herohalli Sub Division For the Year 2022-23",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2025-08-14",
+   "contractor_name": "PrajwalGowdaT",
+   "contractor_reg_no": "26316202021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 169.41,
+     "start": [
+      12.984438852355842,
+      77.47961461544038
+     ],
+     "end": [
+      12.982949079961271,
+      77.47928738594057
+     ],
+     "from_landmark": "Anupama Hospital Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "Wet mix Maccadam"
+    }
+   ],
+   "road": {
+    "road_key": "W0525",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "72",
+     "kind": "S",
+     "street_id": "W0525",
+     "series": "S12320"
+    },
+    "section3_street_id": "W0525",
+    "note": ""
+   }
+  }
+ ]
+}

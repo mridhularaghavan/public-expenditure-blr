@@ -1,0 +1,148 @@
+{
+ "file": "078-23-000019__2",
+ "job_from_filename": "078-23-000019__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0048",
+    "W0085",
+    "W0046",
+    "I0206",
+    "W0061",
+    "I0206",
+    "W0219",
+    "W0045",
+    "W0014",
+    "W0051",
+    "I0206",
+    "W0061",
+    "W0089",
+    "W0091",
+    "W0101",
+    "W0099",
+    "W0097",
+    "W0093",
+    "W0034",
+    "W0048",
+    "W0085"
+   ],
+   "street_id": "W0061",
+   "segment_no": "61/S-W0061/S5438",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "10th Crs",
+   "significant_landmark": "Urdu School Road",
+   "total_length_m": 449.48,
+   "job_no": "078-23-000019",
+   "work_name": "Improvements Roads And Drain At Mardhana Hotel And Surrounding Area In Ward No 78 S K Garden",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000135/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-04-10",
+   "dlp_to": "2024-04-09",
+   "contractor_name": "SriLGangadhar",
+   "contractor_reg_no": "13",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 32.84,
+     "start": [
+      13.009992119163043,
+      77.60748394782074
+     ],
+     "end": [
+      13.01028138839085,
+      77.60754511118175
+     ],
+     "from_landmark": "Urdu School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 91.72,
+     "start": [
+      13.011528133289646,
+      77.60657182772248
+     ],
+     "end": [
+      13.010767959001239,
+      77.60624351224979
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Modi Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 84.74,
+     "start": [
+      13.011731213158376,
+      77.60604814375482
+     ],
+     "end": [
+      13.01106051781379,
+      77.60569514234886
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 92.72,
+     "start": [
+      13.011517679918533,
+      77.60660549840017
+     ],
+     "end": [
+      13.010744951394177,
+      77.60628387924523
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 147.46,
+     "start": [
+      13.009954423975866,
+      77.60772182526328
+     ],
+     "end": [
+      13.010331719613502,
+      77.60867431612122
+     ],
+     "from_landmark": "Urdu School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0061",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0061",
+     "series": "S5438"
+    },
+    "section3_street_id": "W0061",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "file": "153-23-000001__WB-RH--50679433-Road History.pdf",
+ "job_from_filename": "153-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0073",
+    "W0098",
+    "W0075",
+    "W0101",
+    "W0107",
+    "W0108",
+    "W0101",
+    "W0107",
+    "W0102",
+    "W0114",
+    "W0095",
+    "W0103",
+    "W0122",
+    "W0120",
+    "W0095",
+    "W0103",
+    "W0126"
+   ],
+   "street_id": "W0126",
+   "segment_no": "128/S-W0126/S12550",
+   "ward_no": 128,
+   "ward_name": "Nagarabhavi",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Teachers Layout",
+   "total_length_m": 708.56,
+   "job_no": "153-23-000001",
+   "work_name": "Flood control works and Desilting of drains at Flood Effected areas in ward Jurisdiction Nagarabhavi in ward No 153 old ward 128",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/116/2022-23",
+   "work_order_date": "2022-11-23",
+   "extension_days": 0,
+   "dlp_from": "2023-11-10",
+   "dlp_to": "2024-11-30",
+   "contractor_name": "Puttaswamy",
+   "contractor_reg_no": "CBSC1CIVIL164162021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 111.26,
+     "start": [
+      12.957724179544211,
+      77.51302286982538
+     ],
+     "end": [
+      12.957511145897705,
+      77.51402601599693
+     ],
+     "from_landmark": "2nd main road Teachers layout",
+     "to_landmark": "2nd cross to Dead End",
+     "work_type": "Others",
+     "other_work": "NEW RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 232.63,
+     "start": [
+      12.956217910126318,
+      77.51603901386261
+     ],
+     "end": [
+      12.955899011137362,
+      77.5181606411934
+     ],
+     "from_landmark": "8th cross Teachers layout",
+     "to_landmark": "1st main road",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 105.2,
+     "start": [
+      12.956500213808576,
+      77.5161784887314
+     ],
+     "end": [
+      12.956379973390456,
+      77.51714140176773
+     ],
+     "from_landmark": "7th cross Teachers Layout",
+     "to_landmark": "2nd Main road",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 74.27,
+     "start": [
+      12.955944754869897,
+      77.51587405800821
+     ],
+     "end": [
+      12.955679441104332,
+      77.5165030360222
+     ],
+     "from_landmark": "9th cross Teachers layout",
+     "to_landmark": "4th main road to Dead End",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 104.14,
+     "start": [
+      12.955644153045249,
+      77.51548111438753
+     ],
+     "end": [
+      12.955356620525663,
+      77.5163957476616
+     ],
+     "from_landmark": "10th cross road Teachers layout",
+     "to_landmark": "4th main road to dead end",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 81.06,
+     "start": [
+      12.95552521917968,
+      77.51573592424394
+     ],
+     "end": [
+      12.95505471102284,
+      77.51630723476411
+     ],
+     "from_landmark": "11th cross Teachers layout",
+     "to_landmark": "6th main to dead end",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0126",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "128",
+     "kind": "S",
+     "street_id": "W0126",
+     "series": "S12550"
+    },
+    "section3_street_id": "W0126",
+    "note": ""
+   }
+  }
+ ]
+}

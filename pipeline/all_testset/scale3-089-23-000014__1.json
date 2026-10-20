@@ -1,0 +1,130 @@
+{
+ "file": "089-23-000014__1",
+ "job_from_filename": "089-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0096",
+    "W0094",
+    "W0085",
+    "W0087",
+    "W0096",
+    "W0094",
+    "W0085",
+    "W0096",
+    "W0094",
+    "W0086",
+    "W0093",
+    "W0085",
+    "W0082",
+    "W0096",
+    "W0094",
+    "W0086",
+    "W0093",
+    "W0085",
+    "W0082"
+   ],
+   "street_id": "W0082",
+   "segment_no": "55/S-W0082/S12412",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "Thomas Rd",
+   "significant_landmark": "JC LAYOUT",
+   "total_length_m": 315.47,
+   "job_no": "089-23-000014",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT JC LAYOUT SURROUNDING AREAS IN WARD NO.89, DEVASANDRA",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/KPD/TND/NPW/09/96/198/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-19",
+   "dlp_to": "2024-06-18",
+   "contractor_name": "RAMARA",
+   "contractor_reg_no": "29301",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 36.74,
+     "start": [
+      13.005510333703745,
+      77.69803762435913
+     ],
+     "end": [
+      13.005401550649662,
+      77.6983578130603
+     ],
+     "from_landmark": "W0085",
+     "to_landmark": "W0087",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 44.14,
+     "start": [
+      13.005695885469711,
+      77.69762255251408
+     ],
+     "end": [
+      13.005528627545988,
+      77.69799202680589
+     ],
+     "from_landmark": "W0085",
+     "to_landmark": "W0083",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 114.24,
+     "start": [
+      13.00586706338423,
+      77.69867196679117
+     ],
+     "end": [
+      13.005524707437054,
+      77.69803225994112
+     ],
+     "from_landmark": "W0096",
+     "to_landmark": "W0093 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 120.35,
+     "start": [
+      13.005887317251794,
+      77.69868068397047
+     ],
+     "end": [
+      13.005537121115145,
+      77.69800074398519
+     ],
+     "from_landmark": "W0093",
+     "to_landmark": "W0096 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0082",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0082",
+     "series": "S12412"
+    },
+    "section3_street_id": "W0082",
+    "note": ""
+   }
+  }
+ ]
+}

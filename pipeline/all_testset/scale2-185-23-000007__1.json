@@ -1,0 +1,135 @@
+{
+ "file": "185-23-000007__1",
+ "job_from_filename": "185-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0315",
+    "W0397",
+    "W0433",
+    "W0397",
+    "W0433",
+    "W0397",
+    "W0433",
+    "W0397",
+    "W0433"
+   ],
+   "street_id": "W0433",
+   "segment_no": "148/S-W0433/S12107",
+   "ward_no": 148,
+   "ward_name": "Ejipura",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "AshwiniLayout and Srinivagilu",
+   "total_length_m": 264.51,
+   "job_no": "185-23-000007",
+   "work_name": "Improvements to Drains and Construction of New Culverts in Daffodill Apartment Oppisite road in Srinivagilu in Ward No 185 Ejipura",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BT)/Ae/WO/146/2022-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 4,
+   "dlp_from": "2023-09-30",
+   "dlp_to": "2024-09-29",
+   "contractor_name": "MsKrithikaEnterprises",
+   "contractor_reg_no": "3CIVIL31467",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 72.42,
+     "start": [
+      12.94008424597154,
+      77.62871056795122
+     ],
+     "end": [
+      12.939449020393736,
+      77.62885808944704
+     ],
+     "from_landmark": "3rd Main Ashwini Layout",
+     "to_landmark": "Inner ring road",
+     "work_type": "Concrete Road",
+     "other_work": "Providing Concrete to Road"
+    },
+    {
+     "n": 4,
+     "length_m": 55.42,
+     "start": [
+      12.935653317791198,
+      77.63204187154771
+     ],
+     "end": [
+      12.935522610749944,
+      77.63253539800645
+     ],
+     "from_landmark": "From Ashwarya Appt2",
+     "to_landmark": "RO Plant Srinivagilu Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drains and Providing Culvert Slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 26.81,
+     "start": [
+      12.935655931931317,
+      77.6320043206215
+     ],
+     "end": [
+      12.935561822869508,
+      77.63181656599045
+     ],
+     "from_landmark": "Srinivagilu Road from Aishwarya App2",
+     "to_landmark": "Ro Plant Opp Srinivagilu Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting and Providing Culvert Slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 5.4,
+     "start": [
+      12.935624562247995,
+      77.63198822736742
+     ],
+     "end": [
+      12.935667695561547,
+      77.63201102614403
+     ],
+     "from_landmark": "Srinivagilu Road",
+     "to_landmark": "RO Plant",
+     "work_type": "Others",
+     "other_work": "Desilting of Culvert and Providing Slab"
+    },
+    {
+     "n": 8,
+     "length_m": 104.46,
+     "start": [
+      12.9356716167715,
+      77.63203114271165
+     ],
+     "end": [
+      12.936570879292823,
+      77.6323100924492
+     ],
+     "from_landmark": "From 5th Main Srinivagilu Road",
+     "to_landmark": "8th cross Lakshmi Sagar Lyt",
+     "work_type": "Others",
+     "other_work": "Desilting of Existing Drains and Construction of 3 Culverts and Providing Culvert Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0433",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "148",
+     "kind": "S",
+     "street_id": "W0433",
+     "series": "S12107"
+    },
+    "section3_street_id": "W0433",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "file": "176-23-000003__2",
+ "job_from_filename": "176-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0053",
+    "W0046",
+    "W0085",
+    "W0044",
+    "W0036",
+    "W0161",
+    "W0232",
+    "W"
+   ],
+   "street_id": "W0053",
+   "segment_no": "152/C-W0053/S110851",
+   "ward_no": 152,
+   "ward_name": "Suddagunte Palya",
+   "zone": "SOUTH",
+   "street_name": "NA, 2nd Crs, Kaveri Nagar Near Society Mahadevpurana Post Whitefield Rd, Lakshmi Sagar Lyt, 1st Crs,",
+   "significant_landmark": "S G Palya",
+   "total_length_m": 1238.31,
+   "job_no": "176-23-00003",
+   "work_name": "Comprehensive Developmental Works to Roads, Drains, Footpath and Asphalting to Bad Roads in Ward No 146, 152, 172 and 176 (Comprising of 20 Works) (Pa",
+   "sanctioned_amount": 191800000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(BTM)/AEE/WO/61/2022-23",
+   "work_order_date": "2022-10-28",
+   "extension_days": null,
+   "dlp_from": "2022-12-29",
+   "dlp_to": "2025-12-28",
+   "contractor_name": "M Ramesh Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 41.64,
+     "start": [
+      12.927365,
+      77.615424
+     ],
+     "end": [
+      12.927265,
+      77.615794
+     ],
+     "from_landmark": "1st B Cross Maruthinagara",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 66.74,
+     "start": [
+      12.927824,
+      77.610657
+     ],
+     "end": [
+      12.927793,
+      77.611271
+     ],
+     "from_landmark": "1st A crs Maruthinagara",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 74.29,
+     "start": [
+      12.926036,
+      77.611086
+     ],
+     "end": [
+      12.925366,
+      77.611052
+     ],
+     "from_landmark": "1st Crs Maruthinagara",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 266.49,
+     "start": [
+      12.930726,
+      77.611714
+     ],
+     "end": [
+      12.928342,
+      77.611565
+     ],
+     "from_landmark": "3rd crs Chikkadugodi",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 255.0,
+     "start": [
+      12.933878,
+      77.607378
+     ],
+     "end": [
+      12.93357,
+      77.609703
+     ],
+     "from_landmark": "Srinivasa Temple road Chikkadugodi",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 88.62,
+     "start": [
+      12.93345,
+      77.608545
+     ],
+     "end": [
+      12.933348,
+      77.609355
+     ],
+     "from_landmark": "5th Crss Chikkadugodi",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 101.3,
+     "start": [
+      12.93224,
+      77.607415
+     ],
+     "end": [
+      12.932224,
+      77.608348
+     ],
+     "from_landmark": "Arch road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 148.05,
+     "start": [
+      12.931743,
+      77.607407
+     ],
+     "end": [
+      12.931675,
+      77.608769
+     ],
+     "from_landmark": "1st crs Venkateshwara Layout",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 98.09,
+     "start": [
+      12.931999,
+      77.60742
+     ],
+     "end": [
+      12.931994,
+      77.608324
+     ],
+     "from_landmark": "3rd crss Venkkateshwara Layut",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 98.09,
+     "start": [
+      12.931999,
+      77.60742
+     ],
+     "end": [
+      12.931994,
+      77.608324
+     ],
+     "from_landmark": "8th crs Venkteshwara Lyt",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0053",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "152",
+     "kind": "C",
+     "street_id": "W0053",
+     "series": "S110851"
+    },
+    "section3_street_id": "W0053",
+    "note": ""
+   }
+  }
+ ]
+}

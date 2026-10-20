@@ -1,0 +1,67 @@
+{
+ "file": "006-23-000013__1",
+ "job_from_filename": "006-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0222",
+    "W0220",
+    "W0212",
+    "W0224",
+    "W0463"
+   ],
+   "street_id": "W0320",
+   "segment_no": "5/S-W0320/S3095",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kogilu Bande Road",
+   "total_length_m": 251.87,
+   "job_no": "006-23-000013",
+   "work_name": "Improvements to Roads and Drains at Kogilu Layout in ward No. 06, Kogilu",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/194/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-03-27",
+   "dlp_to": "2024-03-26",
+   "contractor_name": "CMahesh",
+   "contractor_reg_no": "291",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 251.87,
+     "start": [
+      13.11108117146388,
+      77.63215452432634
+     ],
+     "end": [
+      13.109119334229876,
+      77.6312828063965
+     ],
+     "from_landmark": "PVT School",
+     "to_landmark": "allowblack Factory",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0320",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0320",
+     "series": "S3095"
+    },
+    "section3_street_id": "W0320",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "file": "171-23-000004__1",
+ "job_from_filename": "171-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0158",
+    "W0189",
+    "W0183",
+    "W0158",
+    "W0158"
+   ],
+   "street_id": "W0162",
+   "segment_no": "118/S-W0162/S12565",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": "Shivaji Lane",
+   "significant_landmark": "sudhamnagar ward",
+   "total_length_m": 330.51,
+   "job_no": "171-23-000004",
+   "work_name": "Improvements of roads and drains in Kalasipalya, MTB road, Journalist Colony and surrounding areas in ward 171",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(CKP)/ONLINE WO/130/22-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2024-03-30",
+   "contractor_name": "MSSHREESAIENTERPRISESRSHIVAKUMAR",
+   "contractor_reg_no": "CBSC2CIVIL91022022",
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 87.22,
+     "start": [
+      12.956993591003421,
+      77.57926739752294
+     ],
+     "end": [
+      12.956793299584573,
+      77.58004523813726
+     ],
+     "from_landmark": "Amith Khan garden",
+     "to_landmark": "Sudhamanagar",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 12,
+     "length_m": 31.5,
+     "start": [
+      12.959172934201609,
+      77.58429519832136
+     ],
+     "end": [
+      12.95945458106117,
+      77.58432134985925
+     ],
+     "from_landmark": "3rd cross Sindhi Colony",
+     "to_landmark": "Sudhamanagar",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 14,
+     "length_m": 36.65,
+     "start": [
+      12.959376817806977,
+      77.58356228470804
+     ],
+     "end": [
+      12.959685256790017,
+      77.5836816430092
+     ],
+     "from_landmark": "1st cross Sindhi Colony",
+     "to_landmark": "Sindhi Colony",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 87.46,
+     "start": [
+      12.956997511877876,
+      77.57926806807518
+     ],
+     "end": [
+      12.956798624024279,
+      77.58004792034627
+     ],
+     "from_landmark": "Amith Khan garden",
+     "to_landmark": "sudhamanagar",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 87.68,
+     "start": [
+      12.956991303826626,
+      77.57926505059005
+     ],
+     "end": [
+      12.956788643542332,
+      77.58004657924175
+     ],
+     "from_landmark": "Amith Khan garden",
+     "to_landmark": "Sudhamanagar",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0162",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0162",
+     "series": "S12565"
+    },
+    "section3_street_id": "W0162",
+    "note": ""
+   }
+  }
+ ]
+}

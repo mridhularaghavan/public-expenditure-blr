@@ -1,0 +1,66 @@
+{
+ "file": "051-23-000001__4",
+ "job_from_filename": "051-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0428",
+    "W0432",
+    "W0476"
+   ],
+   "street_id": "W0231",
+   "segment_no": "51/S-W0231/S6571",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "Mahadevapura",
+   "street_name": "Gas Godown Rd",
+   "significant_landmark": "Vijinapura",
+   "total_length_m": 215.82,
+   "job_no": "051-23-000001",
+   "work_name": "Improvements to Roads & Drains, at Different Layouts & Surrounding area roads of Ward No-51 Vijinapura 1) Kothur Vijinapura, Ambedkar Nagar, Muthamma Layout, FCI Gowdon area, Brindavan Layout and Surrounding Area Balance roads 2) Kasturi Nagara BDA Layout, East of NGEF BDA Layout, SP Naidu Layout, RTO Office area and Surrounding area Balance roads.",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE / KPD / TND /04/(7)/93/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2026-06-26",
+   "contractor_name": "SriVHRangaswamy",
+   "contractor_reg_no": "12771",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 68.44,
+     "start": [
+      13.003034119035915,
+      77.67141669988634
+     ],
+     "end": [
+      13.00256631422814,
+      77.67169028520586
+     ],
+     "from_landmark": "W0347",
+     "to_landmark": "W0432",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0231",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0231",
+     "series": "S6571"
+    },
+    "section3_street_id": "W0231",
+    "note": ""
+   }
+  }
+ ]
+}

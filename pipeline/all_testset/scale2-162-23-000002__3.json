@@ -1,0 +1,97 @@
+{
+ "file": "162-23-000002__3",
+ "job_from_filename": "162-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0254",
+    "W0256",
+    "W0250"
+   ],
+   "street_id": "W0256",
+   "segment_no": "157/S-W0256/S5521",
+   "ward_no": 157,
+   "ward_name": "Gali Anjaneya Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "RPC Layout",
+   "total_length_m": 111.45,
+   "job_no": "162-23-000002",
+   "work_name": "CC Road to RPC Layout Surrounding area in ward no.162 Gali Anjaneya Temple",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/90/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-03",
+   "contractor_name": "Yogananda",
+   "contractor_reg_no": "CBSCICIVIL160582020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 10.19,
+     "start": [
+      12.947681340032375,
+      77.5495458394289
+     ],
+     "end": [
+      12.947656506897813,
+      77.54963636398317
+     ],
+     "from_landmark": "14th E Main",
+     "to_landmark": "8th E cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 20.01,
+     "start": [
+      12.947429087550335,
+      77.5494606792927
+     ],
+     "end": [
+      12.947380074732747,
+      77.54963837563993
+     ],
+     "from_landmark": "14th F main",
+     "to_landmark": "14th main",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 81.25,
+     "start": [
+      12.948487108556026,
+      77.54789158701898
+     ],
+     "end": [
+      12.948279295025527,
+      77.54861041903497
+     ],
+     "from_landmark": "14th C Main",
+     "to_landmark": "14th main",
+     "work_type": "Road",
+     "other_work": "cutting roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0256",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "157",
+     "kind": "S",
+     "street_id": "W0256",
+     "series": "S5521"
+    },
+    "section3_street_id": "W0256",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "file": "006-23-000001__1",
+ "job_from_filename": "006-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0061",
+   "segment_no": "5/S-W0061/S5470",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Datta Township Layout",
+   "total_length_m": 134.95,
+   "job_no": "006-23-000001",
+   "work_name": "package No 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-29",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "BBMP/PWD/CBSCcivil171572021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 134.95,
+     "start": [
+      13.126948232606956,
+      77.62764638500165
+     ],
+     "end": [
+      13.125779174573763,
+      77.62731170529607
+     ],
+     "from_landmark": "Datta Township Cross Road1",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0061",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0061",
+     "series": "S5470"
+    },
+    "section3_street_id": "W0061",
+    "note": ""
+   }
+  }
+ ]
+}

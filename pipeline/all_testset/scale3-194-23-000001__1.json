@@ -1,0 +1,302 @@
+{
+ "file": "194-23-000001__1",
+ "job_from_filename": "194-23-000001__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "10419",
+    "W0421",
+    "W0103",
+    "W0098",
+    "W0105",
+    "W0103",
+    "W0107",
+    "W0105",
+    "W0103",
+    "W0094",
+    "W0113",
+    "W0103",
+    "W0098",
+    "W0094"
+   ],
+   "street_id": "W0105",
+   "segment_no": "194/S-W0105/S13090",
+   "ward_no": 194,
+   "ward_name": "Gottigere",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Gottigere",
+   "total_length_m": 767.17,
+   "job_no": "194-23-000001",
+   "work_name": "Improvements and development of Parks, Play grounds, roads, Footpath and Other allied works at Anjanapura sub division",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/BSD/WO/88/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-18",
+   "dlp_to": "2027-03-17",
+   "contractor_name": "SAANVIEARTHMOVERSANDCONSTRUCTIONS",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 178.38,
+     "start": [
+      12.860393098249869,
+      77.57803834041836
+     ],
+     "end": [
+      12.861980341761383,
+      77.57827727552355
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 177.4,
+     "start": [
+      12.860374089342015,
+      77.57848207713586
+     ],
+     "end": [
+      12.861947076302362,
+      77.57875514573398
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 63.24,
+     "start": [
+      12.8674996991411,
+      77.5778530656785
+     ],
+     "end": [
+      12.866931821741368,
+      77.57782137021037
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 27.9,
+     "start": [
+      12.86691994148377,
+      77.57781405580864
+     ],
+     "end": [
+      12.866810642688472,
+      77.57804567667577
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 170.86,
+     "start": [
+      12.867933816625412,
+      77.57771395333707
+     ],
+     "end": [
+      12.867952825040243,
+      77.57927922258622
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 11,
+     "length_m": 149.39,
+     "start": [
+      12.86705057685227,
+      77.57761753366644
+     ],
+     "end": [
+      12.868372045587172,
+      77.57778332643983
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0105",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "194",
+     "kind": "S",
+     "street_id": "W0105",
+     "series": "S13090"
+    },
+    "section3_street_id": "W0105",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0324",
+    "W0225",
+    "W0221",
+    "W0223",
+    "W0219",
+    "W0316",
+    "W0312",
+    "W0315",
+    "W0324",
+    "W0293",
+    "W0299",
+    "W0295",
+    "W0303",
+    "W0287",
+    "W0068",
+    "W0317",
+    "W0312",
+    "W0315",
+    "W0311",
+    "W0307",
+    "W0303",
+    "W0297",
+    "W0291",
+    "W0289",
+    "W0325"
+   ],
+   "street_id": "W0069",
+   "segment_no": "195/S-W0069/S13091",
+   "ward_no": 195,
+   "ward_name": "Konanakunte",
+   "zone": "Bommanahalli",
+   "street_name": "9th Main Rd",
+   "significant_landmark": "Konanakunte",
+   "total_length_m": 635.14,
+   "job_no": "194-23-000001",
+   "work_name": "Improvements and development of Parks, Play grounds, roads, Footpath and Other allied works at Anjanapura sub division",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/88/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-18",
+   "dlp_to": "2027-03-17",
+   "contractor_name": "SAANVIEARTHMOVERSANDCONSTRUCTIONS",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 128.52,
+     "start": [
+      12.883631238720648,
+      77.57433112882406
+     ],
+     "end": [
+      12.883590848373863,
+      77.57551605225096
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 87.28,
+     "start": [
+      12.884557630699469,
+      77.57756988766742
+     ],
+     "end": [
+      12.883780712945935,
+      77.57768447892494
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 122.91,
+     "start": [
+      12.883588882698236,
+      77.57560133028679
+     ],
+     "end": [
+      12.883693422312966,
+      77.57673017709737
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 14.43,
+     "start": [
+      12.885068980848537,
+      77.57020079226585
+     ],
+     "end": [
+      12.885044628002285,
+      77.57033153612304
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 282.0,
+     "start": [
+      12.884254134011071,
+      77.57554037745717
+     ],
+     "end": [
+      12.884662999143798,
+      77.5780809414977
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0069",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "195",
+     "kind": "S",
+     "street_id": "W0069",
+     "series": "S13091"
+    },
+    "section3_street_id": "W0069",
+    "note": ""
+   }
+  }
+ ]
+}

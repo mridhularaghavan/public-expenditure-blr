@@ -1,0 +1,181 @@
+{
+ "file": "S104",
+ "job_from_filename": "087-20-000040",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0243",
+    "W0276",
+    "W0297",
+    "W0279",
+    "W0254",
+    "W0283",
+    "W0289",
+    "W0295",
+    "W0281",
+    "W0263",
+    "I0049",
+    "W0014",
+    "W0019",
+    "W0019",
+    "W0017",
+    "W0018",
+    "W0352",
+    "W0325",
+    "W0319",
+    "W0329",
+    "W0317",
+    "W0313"
+   ],
+   "street_id": "W0254",
+   "segment_no": "87/S-W0254/S13193",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "Vibhuthipura Yallamma Temple Rd",
+   "significant_landmark": "HAL",
+   "total_length_m": 656.16,
+   "job_no": "087-20-000040",
+   "work_name": "Improvements to Concrete roads in ward no 87 HAL Airport ward area",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2020-21",
+   "work_order_no": "EE/KPD/TND/NPW/17/33/352/2020-21",
+   "work_order_date": "2021-02-24",
+   "extension_days": 20,
+   "dlp_from": "2023-11-27",
+   "dlp_to": "2024-11-27",
+   "contractor_name": "BRanganath",
+   "contractor_reg_no": "CBSC1CIVIL156322020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 128.14,
+     "start": [
+      12.964720861222043,
+      77.67457365989686
+     ],
+     "end": [
+      12.963570771080766,
+      77.67449855804445
+     ],
+     "from_landmark": "8th cross Vinayaka nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 1,
+     "length_m": 124.89,
+     "start": [
+      12.964307874919223,
+      77.67736852169038
+     ],
+     "end": [
+      12.964433339184966,
+      77.67622321844102
+     ],
+     "from_landmark": "Vinayaka nagar 1st main",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "cc road"
+    },
+    {
+     "n": 6,
+     "length_m": 86.64,
+     "start": [
+      12.97039281894271,
+      77.66585111618043
+     ],
+     "end": [
+      12.970549645429735,
+      77.66506791114809
+     ],
+     "from_landmark": "1st cross Jagadish nagar",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 18.83,
+     "start": [
+      12.970434639348912,
+      77.66505181789398
+     ],
+     "end": [
+      12.970267357681905,
+      77.66502499580385
+     ],
+     "from_landmark": "2nd cross Jagadish nagar",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 9,
+     "length_m": 14.54,
+     "start": [
+      12.970262130128006,
+      77.66473531723024
+     ],
+     "end": [
+      12.97039281894271,
+      77.66474068164827
+     ],
+     "from_landmark": "3rd cross Jagadish nagar",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 10,
+     "length_m": 73.01,
+     "start": [
+      12.96982301520769,
+      77.66565263271333
+     ],
+     "end": [
+      12.969927566444946,
+      77.66498744487764
+     ],
+     "from_landmark": "4th cross Jagadish nagar",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 210.11,
+     "start": [
+      12.9625931902823,
+      77.67875254154207
+     ],
+     "end": [
+      12.961997230005085,
+      77.68059253692627
+     ],
+     "from_landmark": "2nd main Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Maintainance",
+     "other_work": "Desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0254",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0254",
+     "series": "S13193"
+    },
+    "section3_street_id": "W0254",
+    "note": ""
+   }
+  }
+ ]
+}

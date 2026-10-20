@@ -1,0 +1,442 @@
+{
+ "file": "055-23-000001__3",
+ "job_from_filename": "055-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0062",
+    "W0105",
+    "W0157",
+    "W0384",
+    "W0065",
+    "W0106",
+    "W0071"
+   ],
+   "street_id": "W0157",
+   "segment_no": "55/S-W0157/S12536",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Bescom Road nd Cross th Cross R R Temple Road and Cross roads",
+   "total_length_m": 375.78,
+   "job_no": "055-23-000001",
+   "work_name": "Improvements to Roads and Drains,at Different Layouts and surrounding area roads of Ward No 55 Devasandra (Consisting of 2 Works) (Package 14) (GO Sl.No 27 and 281) V.R.mall road, M.D.Pura police station road, B.N.pura and Singaiahnapalya Surrounding areas 2) R.R.Temple road, Geetha clinic road, Tent Road, Diesel shed road, Sanjay Nagar Mahadevapura Bande Surrounding areas",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04/14/107/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-10-20",
+   "dlp_to": "2024-10-19",
+   "contractor_name": "CGCINFRAPROJECTSPVTLTD",
+   "contractor_reg_no": "CBSC1CIVIL124102020",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 82.34,
+     "start": [
+      13.003731904456485,
+      77.69559815526009
+     ],
+     "end": [
+      13.003964499160558,
+      77.6948766410351
+     ],
+     "from_landmark": "3rd Cross Timmappa Layout",
+     "to_landmark": "Ch 83 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Culvert"
+    },
+    {
+     "n": 12,
+     "length_m": 40.96,
+     "start": [
+      13.003428746986762,
+      77.69187927246095
+     ],
+     "end": [
+      13.003104681695717,
+      77.69169956445695
+     ],
+     "from_landmark": "Puturu Kattu road",
+     "to_landmark": "Ch 41 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and RCC Drain Culvert"
+    },
+    {
+     "n": 13,
+     "length_m": 31.4,
+     "start": [
+      13.00312558914662,
+      77.6954010128975
+     ],
+     "end": [
+      13.00292958172523,
+      77.69550293684007
+     ],
+     "from_landmark": "Justic Bheemayya Road",
+     "to_landmark": "Ch 31 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "CC Raod and Culvert"
+    },
+    {
+     "n": 2,
+     "length_m": 43.54,
+     "start": [
+      12.997300182507992,
+      77.6841250061989
+     ],
+     "end": [
+      12.997475286450394,
+      77.6837655901909
+     ],
+     "from_landmark": "Bescom Road 2nd Cross",
+     "to_landmark": "Ch 44 Mtr",
+     "work_type": "Others",
+     "other_work": "CC Raod and Desilting of Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 86.56,
+     "start": [
+      13.005748153547726,
+      77.69669115543367
+     ],
+     "end": [
+      13.005428011396939,
+      77.6974193751812
+     ],
+     "from_landmark": "9th Cross R R Temple Road",
+     "to_landmark": "Ch 86 Mtrs",
+     "work_type": "Others",
+     "other_work": "CC road and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0157",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0157",
+     "series": "S12536"
+    },
+    "section3_street_id": "W0157",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0377",
+    "W0395",
+    "W0282",
+    "W0298",
+    "W0385",
+    "W0381",
+    "W0391",
+    "W0389",
+    "W0387",
+    "W0395",
+    "W0278",
+    "W0377",
+    "W0262",
+    "W0387",
+    "W0260",
+    "W0282",
+    "W0278",
+    "W0298",
+    "W0377",
+    "W0262",
+    "W0254",
+    "W0282",
+    "W0278",
+    "W0298",
+    "W0385",
+    "W0381",
+    "W0377",
+    "W0387",
+    "W0254",
+    "W0383",
+    "W0377",
+    "W0204",
+    "W0180",
+    "W0182",
+    "W0188",
+    "W0202",
+    "W0178",
+    "W0021",
+    "W0309",
+    "W0404",
+    "W0400",
+    "W0398",
+    "W0396",
+    "W0238"
+   ],
+   "street_id": "W0021",
+   "segment_no": "55/S-W0021/S12534",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": "Sanjay Nagar, Bheemaiyya Lyt, Krishnarajapura",
+   "significant_landmark": "Bridage school, Industrial Area Devasandra and Cross",
+   "total_length_m": 2614.97,
+   "job_no": "055-23-000001",
+   "work_name": "Improvements to Roads and Drains,at Different Layouts and surrounding area roads of Ward No 55 Devasandra (Consisting of 2 Works) (Package 14) (GO Sl.No 27 and 281) V.R.mall road, M.D.Pura police station road, B.N.pura and Singaiahnapalya Surrounding areas 2) R.R.Temple road, Geetha clinic road, Tent Road, Diesel shed road, Sanjay Nagar Mahadevapura Bande Surrounding areas",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04/14/107/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2023-10-20",
+   "dlp_to": "2026-10-20",
+   "contractor_name": "CGCINFRAPROJECTSPVTLTD",
+   "contractor_reg_no": "CBSC1CIVIL124102020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 295.77,
+     "start": [
+      12.994793830452473,
+      77.69901394844057
+     ],
+     "end": [
+      12.997438697577712,
+      77.69930362701417
+     ],
+     "from_landmark": "BESCom sbi",
+     "to_landmark": "Ch 296 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 5,
+     "length_m": 216.93,
+     "start": [
+      12.997475286450394,
+      77.69930362701417
+     ],
+     "end": [
+      12.99773140841237,
+      77.69731879234314
+     ],
+     "from_landmark": "5th Cross DIEA",
+     "to_landmark": "Ch 222",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 6,
+     "length_m": 375.74,
+     "start": [
+      12.995138814718894,
+      77.69788742065431
+     ],
+     "end": [
+      12.998484091832273,
+      77.69837021827698
+     ],
+     "from_landmark": "Canara Bank Road",
+     "to_landmark": "Ch 376 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 7,
+     "length_m": 339.64,
+     "start": [
+      12.995640609159748,
+      77.69696947407532
+     ],
+     "end": [
+      12.998661808417783,
+      77.69742608070375
+     ],
+     "from_landmark": "Pohexmahall compound wall parall road",
+     "to_landmark": "Ch 340 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 8,
+     "length_m": 97.98,
+     "start": [
+      12.9981966088851,
+      77.69738852977754
+     ],
+     "end": [
+      12.998076388596475,
+      77.69828438758852
+     ],
+     "from_landmark": "6th Cross DIEA",
+     "to_landmark": "CH 112 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 9,
+     "length_m": 102.25,
+     "start": [
+      12.998635673633775,
+      77.69743680953981
+     ],
+     "end": [
+      12.998541588388584,
+      77.69837558269502
+     ],
+     "from_landmark": "8th Cross DIEA",
+     "to_landmark": "Ch 108 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": null,
+     "length_m": 21.21,
+     "start": [
+      12.995337441806337,
+      77.69903540611269
+     ],
+     "end": [
+      12.995368803963512,
+      77.69884228706361
+     ],
+     "from_landmark": "Industrial Area B21 opp ATM Road",
+     "to_landmark": "Ch 21 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 11,
+     "length_m": 590.5,
+     "start": [
+      13.00792380252515,
+      77.69240498542787
+     ],
+     "end": [
+      13.002623809838642,
+      77.69274830818188
+     ],
+     "from_landmark": "Diesel Shed Road",
+     "to_landmark": "Ch 590,Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain two sides"
+    },
+    {
+     "n": 16,
+     "length_m": 90.01,
+     "start": [
+      12.998426595262668,
+      77.68847286701204
+     ],
+     "end": [
+      12.997862082780932,
+      77.68787741666107
+     ],
+     "from_landmark": "Kamadenu Nagara Main road",
+     "to_landmark": "Ch 90 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 35.05,
+     "start": [
+      12.995076090342462,
+      77.68599998703003
+     ],
+     "end": [
+      12.995044728148315,
+      77.68567800521852
+     ],
+     "from_landmark": "5th Main Kamadenu Nagara",
+     "to_landmark": "Ch 35 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain both sides"
+    },
+    {
+     "n": 18,
+     "length_m": 72.35,
+     "start": [
+      12.995368803963512,
+      77.68617153167725
+     ],
+     "end": [
+      12.995311306672328,
+      77.68550634384157
+     ],
+     "from_landmark": "4th Main Kamadenu Nagara",
+     "to_landmark": "Ch 75 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drains both sides"
+    },
+    {
+     "n": 19,
+     "length_m": 131.29,
+     "start": [
+      12.9957190144495,
+      77.6863592863083
+     ],
+     "end": [
+      12.995614474057646,
+      77.6851522922516
+     ],
+     "from_landmark": "3rd Main Kamadenu Nagara",
+     "to_landmark": "Ch 132",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain both sides"
+    },
+    {
+     "n": 20,
+     "length_m": 126.61,
+     "start": [
+      12.996147629595875,
+      77.68660604953767
+     ],
+     "end": [
+      12.996048316396111,
+      77.6854419708252
+     ],
+     "from_landmark": "2nd Main Kamadenu Nagara",
+     "to_landmark": "Ch 125 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 3,
+     "length_m": 119.64,
+     "start": [
+      12.998844751828766,
+      77.70152986049654
+     ],
+     "end": [
+      12.999404035134674,
+      77.70204484462738
+     ],
+     "from_landmark": "Bridage school",
+     "to_landmark": "Ch 120 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "Desilting of Drains two sieds"
+    }
+   ],
+   "road": {
+    "road_key": "W0021",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0021",
+     "series": "S12534"
+    },
+    "section3_street_id": "W0021",
+    "note": ""
+   }
+  }
+ ]
+}

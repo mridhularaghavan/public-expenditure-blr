@@ -1,0 +1,146 @@
+{
+ "file": "068-23-000001__7",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0121",
+    "W0123",
+    "W0127",
+    "W0100",
+    "W0131",
+    "W0119",
+    "W0100",
+    "W0104",
+    "W0119",
+    "W0121",
+    "I0117",
+    "W0067",
+    "W0131",
+    "W0113",
+    "W0115",
+    "W0104",
+    "W0119",
+    "W0123",
+    "W0121",
+    "W0129"
+   ],
+   "street_id": "W0131",
+   "segment_no": "68/S-W0131/S12991",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Mahalakshmipuram",
+   "total_length_m": 760.38,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102 SUB : IMPROVEMENTS TO ROAD TO 2ND 3RD CROSS AND SURROUNDING AREA IN MUNESHWARA BLOCK IN WARD NO.68",
+   "sanctioned_amount": 37170000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-12-21",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 131.57,
+     "start": [
+      13.0072429676357,
+      77.54169836165818
+     ],
+     "end": [
+      13.00607200273877,
+      77.54152401929875
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads"
+    },
+    {
+     "n": 5,
+     "length_m": 74.27,
+     "start": [
+      13.007925615147093,
+      77.54208594408266
+     ],
+     "end": [
+      13.007277988982588,
+      77.54191830719861
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road"
+    },
+    {
+     "n": 1,
+     "length_m": 150.68,
+     "start": [
+      13.008215393849811,
+      77.54161589283298
+     ],
+     "end": [
+      13.007961904308255,
+      77.54298213343827
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road"
+    },
+    {
+     "n": 3,
+     "length_m": 93.33,
+     "start": [
+      13.008126286542481,
+      77.5419169648204
+     ],
+     "end": [
+      13.007308577120028,
+      77.54172250603484
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road"
+    },
+    {
+     "n": 2,
+     "length_m": 310.53,
+     "start": [
+      13.007492434593141,
+      77.54034855345357
+     ],
+     "end": [
+      13.006851348995887,
+      77.5431279729917
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0131",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0131",
+     "series": "S12991"
+    },
+    "section3_street_id": "W0131",
+    "note": ""
+   }
+  }
+ ]
+}

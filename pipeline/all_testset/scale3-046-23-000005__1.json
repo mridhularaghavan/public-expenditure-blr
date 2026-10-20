@@ -1,0 +1,136 @@
+{
+ "file": "046-23-000005__1",
+ "job_from_filename": "046-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0312",
+    "W0293",
+    "W0316",
+    "W0308",
+    "W0302",
+    "W0227",
+    "W0227",
+    "W0312",
+    "W0308"
+   ],
+   "street_id": "W0316",
+   "segment_no": "129/S-W0316/S3148",
+   "ward_no": 129,
+   "ward_name": "Jnana Bharathi Ward",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "RHCS layout Narasapura",
+   "total_length_m": 247.94,
+   "job_no": "046-23-000005",
+   "work_name": "Improvements to Roads and drains at RHCS layout 2nd stage and Narasapura village Surroundings ward no.46 Sir M Vishweshwaraiah for the year 2022-23",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RRND/Wo.No/000098/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2028-05-02",
+   "contractor_name": "Srinivasak",
+   "contractor_reg_no": "CBSC1CIVIL179122022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 52.05,
+     "start": [
+      12.97679125932766,
+      77.49527335166931
+     ],
+     "end": [
+      12.977219907129502,
+      77.4954664707184
+     ],
+     "from_landmark": "DS Max appartment",
+     "to_landmark": "W0304",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 66.25,
+     "start": [
+      12.976574321438964,
+      77.49459207057954
+     ],
+     "end": [
+      12.976646851898723,
+      77.49398522078991
+     ],
+     "from_landmark": "W0291 Sri Veerabhadraswamy nilaya",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 3,
+     "length_m": 25.19,
+     "start": [
+      12.977453833514543,
+      77.49452468007804
+     ],
+     "end": [
+      12.977384243705124,
+      77.49474596232177
+     ],
+     "from_landmark": "Sai Tech pharma",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 4,
+     "length_m": 52.05,
+     "start": [
+      12.977625030897084,
+      77.49486833810808
+     ],
+     "end": [
+      12.97805367726144,
+      77.49506145715715
+     ],
+     "from_landmark": "W0304 Tejas Nilaya",
+     "to_landmark": "CH 52",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 5,
+     "length_m": 52.4,
+     "start": [
+      12.97752571029257,
+      77.49483615159988
+     ],
+     "end": [
+      12.977089221902375,
+      77.49465376138689
+     ],
+     "from_landmark": "W0304 Tejas Nilaya",
+     "to_landmark": "CH 52",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0316",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "129",
+     "kind": "S",
+     "street_id": "W0316",
+     "series": "S3148"
+    },
+    "section3_street_id": "W0316",
+    "note": ""
+   }
+  }
+ ]
+}

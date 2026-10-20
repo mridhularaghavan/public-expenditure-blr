@@ -1,0 +1,331 @@
+{
+ "file": "099-23-000004__1",
+ "job_from_filename": "099-23-000004",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0230",
+    "W0228",
+    "W0235",
+    "W0241",
+    "W0247",
+    "W0253",
+    "W0263",
+    "W0275",
+    "W0279",
+    "W0245",
+    "W0230",
+    "W0247",
+    "W0253",
+    "W0263",
+    "W0275",
+    "W0279",
+    "W0245"
+   ],
+   "street_id": "W0230",
+   "segment_no": "29/S-W0230/S11802",
+   "ward_no": 29,
+   "ward_name": "Kacharkanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "NEAR BANASAWADI POLICE STATION",
+   "total_length_m": 359.29,
+   "job_no": "099-23-000004",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 1ST BLOCK, HRBR LAYOUT IN WARD NO.99, HRBR LAYOUT",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/95/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-14",
+   "contractor_name": "KNSRINIVAS",
+   "contractor_reg_no": "BBMPC1CIVIL182202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 179.77,
+     "start": [
+      13.017368380514277,
+      77.6392985880375
+     ],
+     "end": [
+      13.017531710532328,
+      77.63765439391138
+     ],
+     "from_landmark": "W0241",
+     "to_landmark": "I0074 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 179.52,
+     "start": [
+      13.017337021138497,
+      77.63929456472398
+     ],
+     "end": [
+      13.017496431257543,
+      77.63765573501587
+     ],
+     "from_landmark": "W0241",
+     "to_landmark": "I0074",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0230",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "29",
+     "kind": "S",
+     "street_id": "W0230",
+     "series": "S11802"
+    },
+    "section3_street_id": "W0230",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0023",
+    "W0021",
+    "W0023",
+    "W0021",
+    "W0019",
+    "W0018",
+    "W0023",
+    "W0021",
+    "W0018",
+    "W0023",
+    "W0021",
+    "W0019",
+    "W0018",
+    "W0019",
+    "W0021",
+    "W0023",
+    "W0018",
+    "W0021",
+    "W0021"
+   ],
+   "street_id": "W0023",
+   "segment_no": "27/S-W0023/S11800",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "5th C Main",
+   "significant_landmark": "NEAR BANASAWADI POLICE STATION",
+   "total_length_m": 755.67,
+   "job_no": "099-23-000004",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 1ST BLOCK, HRBR LAYOUT IN WARD NO.99, HRBR LAYOUT",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/95/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-14",
+   "contractor_name": "KNSRINIVAS",
+   "contractor_reg_no": "BBMPC1CIVIL1822021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 59.31,
+     "start": [
+      13.019809173088419,
+      77.64060884714128
+     ],
+     "end": [
+      13.020342276618688,
+      77.64062762260438
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "W0024",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 2,
+     "length_m": 78.85,
+     "start": [
+      13.01984837191647,
+      77.6403057575226
+     ],
+     "end": [
+      13.020556563008649,
+      77.6403433084488
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "W0024",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 141.4,
+     "start": [
+      13.02078391543928,
+      77.63963252305984
+     ],
+     "end": [
+      13.020496458308216,
+      77.64090389013292
+     ],
+     "from_landmark": "W0025",
+     "to_landmark": "I0035",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 140.71,
+     "start": [
+      13.020812661134048,
+      77.63963654637338
+     ],
+     "end": [
+      13.020518670916603,
+      77.64089986681938
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "W0024 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 7,
+     "length_m": 139.93,
+     "start": [
+      13.020752556495738,
+      77.63963386416437
+     ],
+     "end": [
+      13.020472939073642,
+      77.64089316129684
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "I0035",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 8,
+     "length_m": 9.69,
+     "start": [
+      13.020667626003702,
+      77.6399812102318
+     ],
+     "end": [
+      13.020648026655259,
+      77.64006838202477
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0021",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 9,
+     "length_m": 8.89,
+     "start": [
+      13.020576162364332,
+      77.64039158821107
+     ],
+     "end": [
+      13.020591841847763,
+      77.64031112194063
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0021",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 10,
+     "length_m": 10.01,
+     "start": [
+      13.02050691130064,
+      77.64068126678468
+     ],
+     "end": [
+      13.020527817284174,
+      77.64059141278268
+     ],
+     "from_landmark": "CULVERT W0023",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 11,
+     "length_m": 9.75,
+     "start": [
+      13.020540883522992,
+      77.64092803001405
+     ],
+     "end": [
+      13.020453339709793,
+      77.64092266559602
+     ],
+     "from_landmark": "CULVERT W0018",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 3,
+     "length_m": 78.58,
+     "start": [
+      13.019845758661463,
+      77.64033526182176
+     ],
+     "end": [
+      13.020551336513545,
+      77.64037549495698
+     ],
+     "from_landmark": "W0024",
+     "to_landmark": "W0018 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 78.55,
+     "start": [
+      13.019850985171466,
+      77.64028429985048
+     ],
+     "end": [
+      13.020556563008649,
+      77.64031916856767
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "W0024 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0023",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0023",
+     "series": "S11800"
+    },
+    "section3_street_id": "W0023",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "file": "026-23-000002__2",
+ "job_from_filename": "026-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1075",
+    "W1015",
+    "W1065",
+    "W1051",
+    "W1073",
+    "W1067",
+    "W1061",
+    "W1049",
+    "W1047",
+    "W1011",
+    "W1053",
+    "W1037",
+    "W1035",
+    "W1033",
+    "W1007",
+    "W0971",
+    "W1018",
+    "W1067",
+    "W1012",
+    "W1061",
+    "W1039",
+    "W1037",
+    "W1035",
+    "W1016",
+    "W1033",
+    "W1015",
+    "W0973",
+    "W1006",
+    "W1016",
+    "W1014",
+    "W1007",
+    "W1018",
+    "W0971",
+    "W1018",
+    "W1065",
+    "W1075",
+    "W1051",
+    "W1018",
+    "W1047",
+    "W0706",
+    "W0708",
+    "W1018",
+    "W1020",
+    "W1047",
+    "W0969",
+    "W1009",
+    "W1011",
+    "W0947",
+    "W1020",
+    "W1049",
+    "W1018",
+    "W1045",
+    "W1039",
+    "W1015",
+    "W1035",
+    "W1016",
+    "W1029",
+    "W1041",
+    "W0896",
+    "W0918"
+   ],
+   "street_id": "W0165",
+   "segment_no": "26/S-W0165/S5289",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "New manjunatha Layout",
+   "total_length_m": 1467.15,
+   "job_no": "026-23-000002",
+   "work_name": "Improvements to Roads and Drains, Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26 (Consisting of 3 Works) (Package-5) (GO Sl.No 10, 11 & 12) 1) P&T Layout ,Kowdenahalli,Shanthi Layout ,New Manjunatha Layout roads and surrounding area Balance roads2) Sir.M.V Nagara ,New Manjunatha Layout ,Adithya layout, Priyadarshini Layout, Gangoosa layout, Chandravada Layout, Vinayaka Layout & Surrounding roads in Ward No-26. 3) N.R.I Layout,M.R Riches Garden and Extensions Balance Roads & Surrounding Area roads in Ward No-26.",
+   "sanctioned_amount": 15000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/NPW/04(05)/06/2022-2023",
+   "work_order_date": "2022-07-12",
+   "extension_days": 0,
+   "dlp_from": "2023-03-22",
+   "dlp_to": "2026-02-23",
+   "contractor_name": "SRIMUNIVENKATAPPAVENKATACHALAPATHI",
+   "contractor_reg_no": "CBSC1CIVIL130572020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 331.88,
+     "start": [
+      13.018220308704882,
+      77.680721282959
+     ],
+     "end": [
+      13.017906715846495,
+      77.6837655901909
+     ],
+     "from_landmark": "new Manjunatha layout 3rd main",
+     "to_landmark": "dead End",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 2,
+     "length_m": 56.52,
+     "start": [
+      13.01794068842531,
+      77.68324524164201
+     ],
+     "end": [
+      13.017433712534418,
+      77.6832076907158
+     ],
+     "from_landmark": "New manjunatha Layout 3rd main",
+     "to_landmark": "2nd cross",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 12.42,
+     "start": [
+      13.017974660999485,
+      77.68309503793718
+     ],
+     "end": [
+      13.017864903435393,
+      77.68307358026506
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "2nd cross",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 4,
+     "length_m": 73.76,
+     "start": [
+      13.018050445955856,
+      77.6822715997696
+     ],
+     "end": [
+      13.017402353166895,
+      77.6821267604828
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "5th cross parlell Road",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 5,
+     "length_m": 44.79,
+     "start": [
+      13.018084418514965,
+      77.68198728561401
+     ],
+     "end": [
+      13.017683280692795,
+      77.68194973468782
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "6th cross dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 6,
+     "length_m": 29.23,
+     "start": [
+      13.01811447115955,
+      77.68168017268181
+     ],
+     "end": [
+      13.017851837055474,
+      77.68166810274126
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "7th Cross Dead End",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 7,
+     "length_m": 134.73,
+     "start": [
+      13.018141910527484,
+      77.68136501312257
+     ],
+     "end": [
+      13.016934575463718,
+      77.68137574195863
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "11th Cross Dead End",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 8,
+     "length_m": 32.1,
+     "start": [
+      13.018162816710555,
+      77.6811182498932
+     ],
+     "end": [
+      13.017875356538818,
+      77.68109142780304
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "12th cross Dead End",
+     "work_type": "Others",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 9,
+     "length_m": 31.04,
+     "start": [
+      13.018186989482516,
+      77.68083259463312
+     ],
+     "end": [
+      13.017909329121947,
+      77.68080443143846
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "13th cross",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 33.28,
+     "start": [
+      13.018032153037462,
+      77.68315672874452
+     ],
+     "end": [
+      13.01832483956951,
+      77.68322110176088
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "2nd A Cross",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 36.16,
+     "start": [
+      13.0179629012628,
+      77.68354162573816
+     ],
+     "end": [
+      13.018286947136177,
+      77.68356978893281
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "1st A Cross",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 12,
+     "length_m": 40.13,
+     "start": [
+      13.018073965420344,
+      77.682703435421
+     ],
+     "end": [
+      13.018434596929895,
+      77.68271684646608
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 13,
+     "length_m": 127.45,
+     "start": [
+      13.01811055124959,
+      77.6822367310524
+     ],
+     "end": [
+      13.019247322538158,
+      77.68238693475725
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "Kowdenahalli main Road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 14,
+     "length_m": 184.97,
+     "start": [
+      13.0183666651903,
+      77.68224745988846
+     ],
+     "end": [
+      13.018515608283765,
+      77.68054693937303
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 15,
+     "length_m": 26.17,
+     "start": [
+      13.018094871609152,
+      77.68247008323671
+     ],
+     "end": [
+      13.018328759476061,
+      77.68249690532684
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "4th Cross",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 16,
+     "length_m": 60.12,
+     "start": [
+      13.017870129987163,
+      77.68246203660966
+     ],
+     "end": [
+      13.017344860982817,
+      77.68233060836792
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "3rd Cross parallel Road",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 17,
+     "length_m": 71.38,
+     "start": [
+      13.017708106830925,
+      77.68138110637666
+     ],
+     "end": [
+      13.017661067830245,
+      77.6820382475853
+     ],
+     "from_landmark": "New manjunatha 3rd Main",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 18,
+     "length_m": 141.02,
+     "start": [
+      13.01481257837201,
+      77.68152460455894
+     ],
+     "end": [
+      13.014030381358085,
+      77.68202651292086
+     ],
+     "from_landmark": "Kanaka Ganapathi Temple Road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "C C Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0165",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0165",
+     "series": "S5289"
+    },
+    "section3_street_id": "W0165",
+    "note": ""
+   }
+  }
+ ]
+}

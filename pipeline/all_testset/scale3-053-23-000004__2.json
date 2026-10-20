@@ -1,0 +1,81 @@
+{
+ "file": "053-23-000004__2",
+ "job_from_filename": "053-23-000004__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0196",
+    "W0169",
+    "W0159"
+   ],
+   "street_id": "W0196",
+   "segment_no": "43/S-W0196/S12513",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Nandini Layout and surrounding",
+   "total_length_m": 382.92,
+   "job_no": "053-23-000004",
+   "work_name": "MAINTENANCE OF ROADS AND FOOTPATHS IN WARD NO.53 NANDINI LAYOUT",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/142/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-06-16",
+   "dlp_to": "2025-06-16",
+   "contractor_name": "PUTTARAJU",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 175.4,
+     "start": [
+      13.013625133373253,
+      77.5364633699758
+     ],
+     "end": [
+      13.01325063109742,
+      77.537998923834
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Roads and Footpath"
+    },
+    {
+     "n": 2,
+     "length_m": 207.52,
+     "start": [
+      13.013919113277673,
+      77.53640302145229
+     ],
+     "end": [
+      13.013541340685101,
+      77.53822355801344
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Roads and Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0196",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0196",
+     "series": "S12513"
+    },
+    "section3_street_id": "W0196",
+    "note": ""
+   }
+  }
+ ]
+}

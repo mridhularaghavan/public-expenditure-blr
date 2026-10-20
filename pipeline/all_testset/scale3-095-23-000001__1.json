@@ -1,0 +1,750 @@
+{
+ "file": "095-23-000001__1",
+ "job_from_filename": "095-23-000001__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0289",
+   "segment_no": "30/S-W0289/S5495",
+   "ward_no": 30,
+   "ward_name": "Kadugondanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "SONNAPPA BLOCK",
+   "total_length_m": 40.37,
+   "job_no": "095-23-000001",
+   "work_name": "Comprehensive Developments of Roads and Drains and Other Allied Works in Gandhinagar, Samadhana Nagar, Chuna Lanes, Byrappa Layout, Govindapura Village, Subhash Layout, 2nd Block HBR Layout, Hilal Nagar, 3rd and 4th Block HBR Layout, Poornanjaneya Layout, Kaveri Layout, Chikkanna Layout, B M Layout, Venkateshpuram, Pillanna Garden & Arokyamma Layout, Sonnappa block in Ward No-23,24,30.",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SGN/WO/77/2022-23",
+   "work_order_date": "2022-12-07",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-02",
+   "contractor_name": "JVMANJUNATHAREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL622021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 40.37,
+     "start": [
+      13.012523309908534,
+      77.61972784996034
+     ],
+     "end": [
+      13.012883949493945,
+      77.61977076530458
+     ],
+     "from_landmark": "W0314",
+     "to_landmark": "W0294",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0289",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "30",
+     "kind": "S",
+     "street_id": "W0289",
+     "series": "S5495"
+    },
+    "section3_street_id": "W0289",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0344",
+    "W0304",
+    "W0239",
+    "W0372",
+    "W0328",
+    "W0340",
+    "W0280",
+    "W0294",
+    "W0298",
+    "W0302",
+    "W0394",
+    "W0396",
+    "W0400",
+    "W0406",
+    "W0326",
+    "W0324",
+    "W0237",
+    "W0300",
+    "W0278",
+    "W0292",
+    "W0296",
+    "W0320",
+    "W0328",
+    "W0268",
+    "W0272",
+    "W0274",
+    "W0280",
+    "W0284",
+    "W0282",
+    "W0286",
+    "W0288",
+    "W0290",
+    "W0294",
+    "W0298",
+    "W0306",
+    "W0314",
+    "W0312",
+    "W0302",
+    "W0316",
+    "W0318",
+    "W0322",
+    "W0270",
+    "W0300",
+    "W0233",
+    "W0235",
+    "W0306",
+    "W0231",
+    "W0235",
+    "W0276",
+    "W0300",
+    "W0229",
+    "W0246",
+    "W0256",
+    "W0235",
+    "W0248",
+    "W0254",
+    "W0276",
+    "W0223",
+    "W0242",
+    "W0258",
+    "W0244",
+    "W0240",
+    "W0300",
+    "W0227",
+    "W0343",
+    "W0345",
+    "W0440",
+    "W0227",
+    "W0310",
+    "W0300",
+    "W0227",
+    "W0308",
+    "W0310",
+    "W0183",
+    "W0218",
+    "W0220",
+    "W0222",
+    "W0185",
+    "W0183",
+    "W0220",
+    "W0312",
+    "W0207",
+    "W0330",
+    "W0213",
+    "W0232",
+    "W0211",
+    "W0207",
+    "W0330",
+    "W0211",
+    "W0207",
+    "W0258",
+    "W0213",
+    "W0474",
+    "W0472",
+    "W0407",
+    "W0524",
+    "W0417",
+    "W0524",
+    "W0415",
+    "W0524",
+    "W0409",
+    "W0558",
+    "W0556",
+    "W0503",
+    "W0566",
+    "W0519",
+    "W0509",
+    "W0572",
+    "W0521",
+    "W0572",
+    "W0523",
+    "W0513",
+    "W0503",
+    "W0572",
+    "W0507",
+    "W0570",
+    "W0517",
+    "W0515",
+    "W0574",
+    "W0572",
+    "W0507",
+    "W0574",
+    "W0505",
+    "W0574",
+    "W0503",
+    "W0507",
+    "W0505",
+    "W0501",
+    "W0501",
+    "W0411",
+    "W0474",
+    "W0407",
+    "W0411",
+    "W0474",
+    "W0300",
+    "W0227"
+   ],
+   "street_id": "W0474",
+   "segment_no": "23/S-W0474/S5402",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "NAGAWARA SURROUNDINGS",
+   "total_length_m": 3389.63,
+   "job_no": "095-23-000001",
+   "work_name": "Comprehensive Developments of Roads and Drains and Other Allied Works in Gandhinagar, Samadhana Nagar, Chuna Lanes, Byrappa Layout, Govindapura Village, Subhash Layout, 2nd Block HBR Layout, Hilal Nagar, 3rd and 4th Block HBR Layout, Poornanjaneya Layout, Kaveri Layout, Chikkanna Layout, B M Layout, Venkateshpuram, Pillanna Garden & Arokyamma Layout, Sonnappa block in Ward No-23,24,30.",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/77/2022-23",
+   "work_order_date": "2022-12-07",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-02",
+   "contractor_name": "JVMANJUNATHAREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL622021",
+   "segments": [
+    {
+     "n": 24,
+     "length_m": 469.73,
+     "start": [
+      13.03358064625684,
+      77.61682569980623
+     ],
+     "end": [
+      13.029647884324154,
+      77.61527806520463
+     ],
+     "from_landmark": "GOVINDAPURA MN RD",
+     "to_landmark": "RAILWAY TRACK",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 25,
+     "length_m": 405.66,
+     "start": [
+      13.030340368531913,
+      77.61488646268846
+     ],
+     "end": [
+      13.033690396856473,
+      77.61635094881059
+     ],
+     "from_landmark": "GOVINDAPURA MN RD",
+     "to_landmark": "RAILWAY TRACK",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 26,
+     "length_m": 228.11,
+     "start": [
+      13.032577209946636,
+      77.61546581983568
+     ],
+     "end": [
+      13.030732339866514,
+      77.61454582214357
+     ],
+     "from_landmark": "W0235",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 27,
+     "length_m": 139.11,
+     "start": [
+      13.033839344020988,
+      77.61578500270845
+     ],
+     "end": [
+      13.032652990434988,
+      77.61537730693819
+     ],
+     "from_landmark": "KEB RD",
+     "to_landmark": "W0285",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 29,
+     "length_m": 258.46,
+     "start": [
+      13.031729250831095,
+      77.61474296450615
+     ],
+     "end": [
+      13.033898138929679,
+      77.61558786034585
+     ],
+     "from_landmark": "KEB RD",
+     "to_landmark": "RAILWAY TRACK",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 30,
+     "length_m": 258.26,
+     "start": [
+      13.032201173027836,
+      77.61352658271791
+     ],
+     "end": [
+      13.03424176222777,
+      77.61448681354524
+     ],
+     "from_landmark": "KEB RD",
+     "to_landmark": "GOVNDAPURA MN RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 1,
+     "length_m": 75.44,
+     "start": [
+      13.03209378214735,
+      77.61389672756196
+     ],
+     "end": [
+      13.031825936608872,
+      77.61453509330751
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "W0225",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 31,
+     "length_m": 36.73,
+     "start": [
+      13.027305182824819,
+      77.61870224028827
+     ],
+     "end": [
+      13.0272999564721,
+      77.61904120445253
+     ],
+     "from_landmark": "W0343",
+     "to_landmark": "W0347",
+     "work_type": "Concrete Road",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 43.33,
+     "start": [
+      13.03145487206694,
+      77.61426955461503
+     ],
+     "end": [
+      13.031626685471524,
+      77.61391147971155
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 84.14,
+     "start": [
+      13.031156974778671,
+      77.6141381263733
+     ],
+     "end": [
+      13.031835082558862,
+      77.6144827902317
+     ],
+     "from_landmark": "W0300",
+     "to_landmark": "W0330",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 5,
+     "length_m": 80.31,
+     "start": [
+      13.032462232609669,
+      77.62076184153558
+     ],
+     "end": [
+      13.033146869601067,
+      77.62099787592888
+     ],
+     "from_landmark": "W0185",
+     "to_landmark": "KEB RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 30.78,
+     "start": [
+      13.032796711987093,
+      77.62085303664207
+     ],
+     "end": [
+      13.032888171113166,
+      77.6205848157406
+     ],
+     "from_landmark": "W0183",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 30.98,
+     "start": [
+      13.031068128149615,
+      77.6153176277876
+     ],
+     "end": [
+      13.030935511430748,
+      77.61556908488275
+     ],
+     "from_landmark": "W0237",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 134.4,
+     "start": [
+      13.033342853124024,
+      77.6122994720936
+     ],
+     "end": [
+      13.033903365146935,
+      77.61304914951324
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0213",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 92.9,
+     "start": [
+      13.033152095830353,
+      77.61246979236604
+     ],
+     "end": [
+      13.033942561740325,
+      77.61274740099908
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0207",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 108.18,
+     "start": [
+      13.03298485643826,
+      77.61269107460976
+     ],
+     "end": [
+      13.03388899305592,
+      77.6130598783493
+     ],
+     "from_landmark": "W0207",
+     "to_landmark": "W0330",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 11,
+     "length_m": 28.77,
+     "start": [
+      13.025312627856065,
+      77.61854499578476
+     ],
+     "end": [
+      13.025053921182677,
+      77.6185503602028
+     ],
+     "from_landmark": "W0472",
+     "to_landmark": "W0474",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 12,
+     "length_m": 63.36,
+     "start": [
+      13.023657161798466,
+      77.61915922164917
+     ],
+     "end": [
+      13.024226841974562,
+      77.61917129158975
+     ],
+     "from_landmark": "W0524",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 13,
+     "length_m": 61.32,
+     "start": [
+      13.023680680307049,
+      77.61897951364519
+     ],
+     "end": [
+      13.024232068392136,
+      77.61898756027223
+     ],
+     "from_landmark": "W0524",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 14,
+     "length_m": 59.72,
+     "start": [
+      13.023702893053635,
+      77.61879041790962
+     ],
+     "end": [
+      13.024239908018284,
+      77.61878639459611
+     ],
+     "from_landmark": "W0524",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": null,
+     "length_m": 98.1,
+     "start": [
+      13.023031296057967,
+      77.61715561151506
+     ],
+     "end": [
+      13.023019536561288,
+      77.61805955159531
+     ],
+     "from_landmark": "W0519",
+     "to_landmark": "W0503",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 16,
+     "length_m": 52.94,
+     "start": [
+      13.02251126444868,
+      77.61826872825624
+     ],
+     "end": [
+      13.022039576542367,
+      77.61820435523988
+     ],
+     "from_landmark": "W0572",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 17,
+     "length_m": 27.27,
+     "start": [
+      13.0224851321782,
+      77.61849939823152
+     ],
+     "end": [
+      13.022240795315847,
+      77.6184779405594
+     ],
+     "from_landmark": "W0572",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 18,
+     "length_m": 87.64,
+     "start": [
+      13.022525637196283,
+      77.61717438697816
+     ],
+     "end": [
+      13.022573981886593,
+      77.61797636747362
+     ],
+     "from_landmark": "W0519",
+     "to_landmark": "W0503",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 19,
+     "length_m": 48.58,
+     "start": [
+      13.02255438268896,
+      77.6174868643284
+     ],
+     "end": [
+      13.0221231999486,
+      77.6175592839718
+     ],
+     "from_landmark": "W0572",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 20,
+     "length_m": 55.48,
+     "start": [
+      13.022381909682865,
+      77.61736616492271
+     ],
+     "end": [
+      13.021884089196377,
+      77.61735275387764
+     ],
+     "from_landmark": "W0574",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 21,
+     "length_m": 36.17,
+     "start": [
+      13.02238452291132,
+      77.61716634035112
+     ],
+     "end": [
+      13.02241326842018,
+      77.61749893426897
+     ],
+     "from_landmark": "W0507",
+     "to_landmark": "W0503",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 22,
+     "length_m": 73.73,
+     "start": [
+      13.022695496877345,
+      77.61638313531877
+     ],
+     "end": [
+      13.022033043462574,
+      77.61641129851343
+     ],
+     "from_landmark": "W0582",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 23,
+     "length_m": 74.91,
+     "start": [
+      13.022696803489819,
+      77.61639118194581
+     ],
+     "end": [
+      13.022023897150548,
+      77.616423368454
+     ],
+     "from_landmark": "W0582",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 32,
+     "length_m": 52.34,
+     "start": [
+      13.025051961282605,
+      77.6185765117407
+     ],
+     "end": [
+      13.025123824275102,
+      77.61905394494535
+     ],
+     "from_landmark": "W0407",
+     "to_landmark": "CRSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 33,
+     "length_m": 25.1,
+     "start": [
+      13.025076133382399,
+      77.61877968907356
+     ],
+     "end": [
+      13.02485466459597,
+      77.61882461607456
+     ],
+     "from_landmark": "W0474",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 67.68,
+     "start": [
+      13.032102928087454,
+      77.6139034330845
+     ],
+     "end": [
+      13.03186905322731,
+      77.61448010802269
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "W0225",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0474",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0474",
+     "series": "S5402"
+    },
+    "section3_street_id": "W0474",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "file": "054-23-000007__1",
+ "job_from_filename": "054-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0205",
+    "W0310",
+    "W0304",
+    "W0229",
+    "W0207",
+    "W0236",
+    "W0209",
+    "W0309",
+    "W0326",
+    "W0320",
+    "W0330",
+    "W0328"
+   ],
+   "street_id": "W0309",
+   "segment_no": "43/S-W0309/S12439",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": "5th Crs",
+   "significant_landmark": "JAI MARUTHINAGARA AND SURROUNDINGS",
+   "total_length_m": 531.33,
+   "job_no": "054-23-000007",
+   "work_name": "IMPROVEMENTS TO ROADS DRAINS CULVERTS TO RAVI BADAVANE IN WARD NO.54 JAI MARUTHI AGARA",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/134/2023-24",
+   "work_order_date": "2023-09-15",
+   "extension_days": 0,
+   "dlp_from": "2023-10-16",
+   "dlp_to": "2026-10-15",
+   "contractor_name": "IMPROVEMENTSTOROADSRAINSCULVERTSTORAVIBADAVANEINWARDNOJAIMARUTHIAGARA",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 135.05,
+     "start": [
+      13.00992276823908,
+      77.52996973628288
+     ],
+     "end": [
+      13.011113652513277,
+      77.53015413533178
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 2,
+     "length_m": 48.35,
+     "start": [
+      13.008289347083927,
+      77.53133866835026
+     ],
+     "end": [
+      13.007883763814004,
+      77.53117773694154
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 210.28,
+     "start": [
+      13.011228080929799,
+      77.53121896900853
+     ],
+     "end": [
+      13.012536394032642,
+      77.52981752465757
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 4,
+     "length_m": 137.65,
+     "start": [
+      13.006748765633958,
+      77.53220066071583
+     ],
+     "end": [
+      13.005623590522482,
+      77.53167092816209
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0309",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0309",
+     "series": "S12439"
+    },
+    "section3_street_id": "W0309",
+    "note": ""
+   }
+  }
+ ]
+}

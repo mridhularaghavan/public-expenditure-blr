@@ -1,0 +1,100 @@
+{
+ "file": "165-23-000003__1",
+ "job_from_filename": "165-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0058",
+    "W0225",
+    "W0221",
+    "W0056",
+    "W0050"
+   ],
+   "street_id": "W0012",
+   "segment_no": "140/S-W0012/S13381",
+   "ward_no": 140,
+   "ward_name": "Chamrajapet",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Eidgah Maidan",
+   "total_length_m": 171.8,
+   "job_no": "1123-000003",
+   "work_name": "Comprehensive Development of drain at 3rd Main Road(N & S) B/w 3rd cross to 4th cross and restoration of sholder drains and CC footpath in ward jurisdiction in Ward No 165",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/63/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": null,
+   "dlp_from": "2024-01-29",
+   "dlp_to": "2025-01-28",
+   "contractor_name": "SRIRHEMANTHKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 108.5,
+     "start": [
+      12.96077472296096,
+      77.56332394482344
+     ],
+     "end": [
+      12.960797725042315,
+      77.56432494517868
+     ],
+     "from_landmark": "6th Cross Road",
+     "to_landmark": "7th Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Cement Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 30.68,
+     "start": [
+      12.960999932988491,
+      77.56488170474384
+     ],
+     "end": [
+      12.960997728544845,
+      77.56516474485424
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "4th Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Cement Concrete Road"
+    },
+    {
+     "n": 3,
+     "length_m": 32.62,
+     "start": [
+      12.961472692353603,
+      77.56448889525588
+     ],
+     "end": [
+      12.961475044820022,
+      77.5647898391094
+     ],
+     "from_landmark": "8th Cross Road",
+     "to_landmark": "9th Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0012",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "140",
+     "kind": "S",
+     "street_id": "W0012",
+     "series": "S13381"
+    },
+    "section3_street_id": "W0012",
+    "note": ""
+   }
+  }
+ ]
+}

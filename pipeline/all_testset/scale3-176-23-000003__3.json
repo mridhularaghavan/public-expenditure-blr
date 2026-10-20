@@ -1,0 +1,67 @@
+{
+ "file": "176-23-000003__3",
+ "job_from_filename": "176-23-000003__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0083",
+    "W0085",
+    "W0157",
+    "W0086"
+   ],
+   "street_id": "W0086",
+   "segment_no": "152/S-W0086/S11934",
+   "ward_no": 152,
+   "ward_name": "Suddagunte Palya",
+   "zone": "South",
+   "street_name": "John Nagar Rd",
+   "significant_landmark": "Sn Johan Main Road",
+   "total_length_m": 585.96,
+   "job_no": "176-23-000003",
+   "work_name": "Comprehensive development Works to Roads, Drains and Footpath and Asphalting to Bad Roads in ward No 146, 152, 172 and 176 (Comprising of 20 Works)",
+   "sanctioned_amount": 191800000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Je/WO/70/22-23",
+   "work_order_date": "2022-11-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-19",
+   "dlp_to": "2025-04-18",
+   "contractor_name": "RAMESHM",
+   "contractor_reg_no": "CBSC1CIVIL5267",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 585.96,
+     "start": [
+      12.931130814358177,
+      77.60996460914613
+     ],
+     "end": [
+      12.92950478441993,
+      77.61495351791382
+     ],
+     "from_landmark": "St Johan Road from Hosur Main Rd",
+     "to_landmark": "Tavarekere Main Rd",
+     "work_type": "Others",
+     "other_work": "Construction of NEW RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0086",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "152",
+     "kind": "S",
+     "street_id": "W0086",
+     "series": "S11934"
+    },
+    "section3_street_id": "W0086",
+    "note": ""
+   }
+  }
+ ]
+}

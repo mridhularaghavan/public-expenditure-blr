@@ -1,0 +1,135 @@
+{
+ "file": "109-23-000008__1",
+ "job_from_filename": "109-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0507",
+    "W0519",
+    "W0507",
+    "W0660",
+    "W0523",
+    "W0519",
+    "W0660",
+    "W0519",
+    "W0523"
+   ],
+   "street_id": "W0507",
+   "segment_no": "85/S-W0507/S12330",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Ashwath Nagara(Hemanth Nagara)",
+   "total_length_m": 683.39,
+   "job_no": "109-23-000008",
+   "work_name": "Improvements of Roads & Drains in Ashwath Nagar at Ward No-109, AECS Layout",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/16-54/WO/295/ 2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "SriKBabunaiduContractor",
+   "contractor_reg_no": "Cbsc2civil69612020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 24.53,
+     "start": [
+      12.961535918317084,
+      77.70225546670409
+     ],
+     "end": [
+      12.961551153091772,
+      77.70202966371859
+     ],
+     "from_landmark": "Karnuya Apartment road",
+     "to_landmark": "CH 00 to Ch 25",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 201.53,
+     "start": [
+      12.959650312487652,
+      77.70180444261354
+     ],
+     "end": [
+      12.96144132614692,
+      77.70206950087899
+     ],
+     "from_landmark": "Ashwath Nagar 1st main Hemanth nagara",
+     "to_landmark": "CH 00 to CH 202",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 83.36,
+     "start": [
+      12.961506536899241,
+      77.70228564829492
+     ],
+     "end": [
+      12.960761790920175,
+      77.70219937550917
+     ],
+     "from_landmark": "2nd main LHS Sri sai Sannidhi Apartment beside road",
+     "to_landmark": "CH 00 to CH 83",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 14.1,
+     "start": [
+      12.960713059706622,
+      77.70203509223083
+     ],
+     "end": [
+      12.960702177691022,
+      77.7021647612331
+     ],
+     "from_landmark": "Sri sai Sannidhi Apartment Opp road",
+     "to_landmark": "CH 00 to CH 14",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 60.88,
+     "start": [
+      12.961455213873904,
+      77.70255376840367
+     ],
+     "end": [
+      12.960911112817694,
+      77.70249116960319
+     ],
+     "from_landmark": "3rd main road LHS",
+     "to_landmark": "CH 00 to CH 60",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0507",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0507",
+     "series": "S12330"
+    },
+    "section3_street_id": "W0507",
+    "note": ""
+   }
+  }
+ ]
+}

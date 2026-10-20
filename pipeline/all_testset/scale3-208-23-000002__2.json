@@ -1,0 +1,228 @@
+{
+ "file": "208-23-000002__2",
+ "job_from_filename": "208-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0178",
+    "W0178",
+    "W0178",
+    "I0176",
+    "W0189",
+    "W0187",
+    "W0135",
+    "W0070",
+    "W0078",
+    "W0177",
+    "W0177",
+    "W0072",
+    "W0084",
+    "W0033",
+    "W0084",
+    "W0088",
+    "W0033",
+    "W0090",
+    "W0141",
+    "W0143",
+    "W0197"
+   ],
+   "street_id": "W0274",
+   "segment_no": "183/S-W0274/S8632",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Naidu Layout",
+   "total_length_m": 279.56,
+   "job_no": "208-23-000002",
+   "work_name": "Improvements to roads and drains Naidu layout and surrounding areas in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 4175980,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/78/2022-23",
+   "work_order_date": "2023-03-06",
+   "extension_days": 0,
+   "dlp_from": "2023-06-02",
+   "dlp_to": "2024-06-01",
+   "contractor_name": "CHELVARAJUD",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 41.76,
+     "start": [
+      12.917883721136818,
+      77.54327550530434
+     ],
+     "end": [
+      12.917847774148557,
+      77.54365906119347
+     ],
+     "from_landmark": "w0177",
+     "to_landmark": "W0189",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 4,
+     "length_m": 17.01,
+     "start": [
+      12.91788502829992,
+      77.54327382892372
+     ],
+     "end": [
+      12.91787064950532,
+      77.54343006759882
+     ],
+     "from_landmark": "w0177",
+     "to_landmark": "W0189",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 5,
+     "length_m": 13.09,
+     "start": [
+      12.917841238331949,
+      77.54373013973238
+     ],
+     "end": [
+      12.917828166698223,
+      77.54385016858579
+     ],
+     "from_landmark": "w0177",
+     "to_landmark": "W0189",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 8,
+     "length_m": 11.53,
+     "start": [
+      12.91823600134799,
+      77.5445079803467
+     ],
+     "end": [
+      12.918132735586159,
+      77.54449859261514
+     ],
+     "from_landmark": "W0178",
+     "to_landmark": "W0187",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 12,
+     "length_m": 26.46,
+     "start": [
+      12.922635213866958,
+      77.5464351475239
+     ],
+     "end": [
+      12.922398621732018,
+      77.546408995986
+     ],
+     "from_landmark": "W0070",
+     "to_landmark": "W0078",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 14,
+     "length_m": 2.54,
+     "start": [
+      12.918117049643925,
+      77.54316955804826
+     ],
+     "end": [
+      12.918117049643925,
+      77.54319302737714
+     ],
+     "from_landmark": "W0178",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 15,
+     "length_m": 24.12,
+     "start": [
+      12.918113128158216,
+      77.54315614700319
+     ],
+     "end": [
+      12.917929798632372,
+      77.54303712397815
+     ],
+     "from_landmark": "w0178",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 6,
+     "length_m": 37.03,
+     "start": [
+      12.922575412284962,
+      77.54663933068514
+     ],
+     "end": [
+      12.922242745299629,
+      77.54662290215494
+     ],
+     "from_landmark": "W0072",
+     "to_landmark": "W0084",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 17,
+     "length_m": 37.97,
+     "start": [
+      12.922230000681349,
+      77.54660446196796
+     ],
+     "end": [
+      12.92197380103762,
+      77.5465075671673
+     ],
+     "from_landmark": "W0033",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    },
+    {
+     "n": 20,
+     "length_m": 68.05,
+     "start": [
+      12.919918312239867,
+      77.54705473780632
+     ],
+     "end": [
+      12.920161769268393,
+      77.54648040980102
+     ],
+     "from_landmark": "W0197",
+     "to_landmark": "W0143",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road Patch"
+    }
+   ],
+   "road": {
+    "road_key": "W0274",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0274",
+     "series": "S8632"
+    },
+    "section3_street_id": "W0274",
+    "note": ""
+   }
+  }
+ ]
+}

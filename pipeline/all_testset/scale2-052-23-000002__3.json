@@ -1,0 +1,172 @@
+{
+ "file": "052-23-000002__3",
+ "job_from_filename": "052-23-000002",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0062",
+   "segment_no": "52/S-W0062/S121649",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "DNS Layout main road",
+   "total_length_m": 154.07,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 154.07,
+     "start": [
+      13.025634,
+      77.699017
+     ],
+     "end": [
+      13.025695,
+      77.700203
+     ],
+     "from_landmark": "Sacred Heart Main",
+     "to_landmark": "End",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0062",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0062",
+     "series": "S121649"
+    },
+    "section3_street_id": "W0062",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0054",
+   "segment_no": "52/S-W0054/S121842",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "1st Cross Sacred Heart road",
+   "total_length_m": 30.8,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 30.8,
+     "start": [
+      13.021958,
+      77.699745
+     ],
+     "end": [
+      13.022045,
+      77.699475
+     ],
+     "from_landmark": "Sacred heart main",
+     "to_landmark": "End",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0054",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0054",
+     "series": "S121842"
+    },
+    "section3_street_id": "W0054",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0002",
+   "segment_no": "52/S-W0002/S121014",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Sacred heart to Netaji road",
+   "total_length_m": 769.24,
+   "job_no": "052-23-000002",
+   "work_name": "Improvements to roads and drains at T.C.Palya and Anandapura surrounding layouts in Ward No.52 K.R Puram ( Papanna Layout , Beml layout , Rangappa Gar",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(09)/96/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2023-06-21",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 769.24,
+     "start": [
+      13.026675,
+      77.694489
+     ],
+     "end": [
+      13.02741,
+      77.701541
+     ],
+     "from_landmark": "Sacred heart end",
+     "to_landmark": "Netaji road end",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0002",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0002",
+     "series": "S121014"
+    },
+    "section3_street_id": "W0002",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "file": "131-21-000004__WB-RH--41345612-Road History.pdf",
+ "job_from_filename": "131-21-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0158",
+    "W0154",
+    "W0150",
+    "W0119",
+    "W0061",
+    "W0314",
+    "W0308",
+    "W0304",
+    "W0277",
+    "W0290",
+    "W0225",
+    "W0223",
+    "W0276",
+    "W0200",
+    "W0217",
+    "W0116",
+    "W0083",
+    "W0125",
+    "M0021",
+    "W0218",
+    "W0214",
+    "W0240",
+    "W0216",
+    "W0119"
+   ],
+   "street_id": "W0119",
+   "segment_no": "131/S-W0119/S11728",
+   "ward_no": 131,
+   "ward_name": "Nayandahalli",
+   "zone": "West",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Vinayaka layout Nayandahalli thotada road",
+   "total_length_m": 673.32,
+   "job_no": "131-21-000004",
+   "work_name": "Resurfacing of Bad roads in Vinayaka layout and Gangodanahalli surrounding area in Nayandahalli ward No 131",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/GRN/WO/78/2021-22",
+   "work_order_date": "2021-09-09",
+   "extension_days": 0,
+   "dlp_from": "2021-12-08",
+   "dlp_to": "2022-12-31",
+   "contractor_name": "AJAYR",
+   "contractor_reg_no": "CBSC1CIVIL113032018",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 60.31,
+     "start": [
+      12.946029931194461,
+      77.52174474298954
+     ],
+     "end": [
+      12.945954777781647,
+      77.52229593694211
+     ],
+     "from_landmark": "Nayandahalli thotada road 2nd cross",
+     "to_landmark": "Thigalara badavane road",
+     "work_type": "Others",
+     "other_work": "ASPHALTING"
+    },
+    {
+     "n": 2,
+     "length_m": 60.4,
+     "start": [
+      12.946297215757275,
+      77.52179704606533
+     ],
+     "end": [
+      12.94620441772638,
+      77.52234622836114
+     ],
+     "from_landmark": "Thotada road 1st cross",
+     "to_landmark": "Thigalara badavane Main road",
+     "work_type": "Others",
+     "other_work": "Asphalting and drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 159.39,
+     "start": [
+      12.946567114059166,
+      77.52184465527534
+     ],
+     "end": [
+      12.946408965452836,
+      77.52330645918848
+     ],
+     "from_landmark": "Vinayaka layout sharada nilaya",
+     "to_landmark": "Vinayaka Layout Main road",
+     "work_type": "Others",
+     "other_work": "ASPHALTING and Drain Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 30.18,
+     "start": [
+      12.94089918835035,
+      77.52415068447591
+     ],
+     "end": [
+      12.9406763374913,
+      77.52399176359177
+     ],
+     "from_landmark": "Vinayaka layout RO Plant",
+     "to_landmark": "Vinayaka layout Main road",
+     "work_type": "Others",
+     "other_work": "Asphalting and Drain Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 93.73,
+     "start": [
+      12.941822612221497,
+      77.51937702298164
+     ],
+     "end": [
+      12.941867051500584,
+      77.52024069428444
+     ],
+     "from_landmark": "Railway track Parallel road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 73.58,
+     "start": [
+      12.942747993221982,
+      77.5193113088608
+     ],
+     "end": [
+      12.942089247777258,
+      77.51924693584444
+     ],
+     "from_landmark": "Near Railway track Murugan cranes",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "ASPHALTING"
+    },
+    {
+     "n": 8,
+     "length_m": 131.28,
+     "start": [
+      12.947991754005718,
+      77.52460062503816
+     ],
+     "end": [
+      12.946878182925943,
+      77.52419829368593
+     ],
+     "from_landmark": "Aziz sait industrial area",
+     "to_landmark": "Ganapathi metals road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 64.45,
+     "start": [
+      12.943547896064809,
+      77.52205252647401
+     ],
+     "end": [
+      12.943009399662088,
+      77.52183258533479
+     ],
+     "from_landmark": "Vinayaka temple",
+     "to_landmark": "Sollapurada mma temple",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0119",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "131",
+     "kind": "S",
+     "street_id": "W0119",
+     "series": "S11728"
+    },
+    "section3_street_id": "W0119",
+    "note": ""
+   }
+  }
+ ]
+}

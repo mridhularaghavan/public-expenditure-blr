@@ -1,0 +1,260 @@
+{
+ "file": "173-23-000008__3",
+ "job_from_filename": "173-23-000008",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0201",
+    "W0201",
+    "W0206",
+    "W0195",
+    "W0199"
+   ],
+   "street_id": "W0201",
+   "segment_no": "142/S-W0206/S13075",
+   "ward_no": 142,
+   "ward_name": "Sunkenahalli",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Sunkenahalli and surrounding area",
+   "total_length_m": 335.04,
+   "job_no": "173-23-000008",
+   "work_name": "onstruction and improvements of roads and drains in Someshwara area and surroundings in ward No 176 Someshwaranagara Construction and improvement of roads and drains in Mohammadan block and surrounding areas in ward No 175 Ashokastamba ward Construction and improvement of roads and drains in Ward No 173 sunkenahalli ward and ward No 174 V V Puram ward Construction and Improvements of roads and drains Chinnayanapalya and lakkasandra area in Ward No 177",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/(CKP)ONLINE WO/159/22-23",
+   "work_order_date": "2024-03-01",
+   "extension_days": 0,
+   "dlp_from": "2024-03-01",
+   "dlp_to": "2025-03-01",
+   "contractor_name": "HEMANTHKUMARR",
+   "contractor_reg_no": "CBSCC1CIVIL18414",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 99.63,
+     "start": [
+      12.95039271133965,
+      77.56899252533914
+     ],
+     "end": [
+      12.950429307135256,
+      77.56991118192674
+     ],
+     "from_landmark": "Sathya Pramoda theertha Road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "New RCC drain and culverts"
+    },
+    {
+     "n": 8,
+     "length_m": 235.41,
+     "start": [
+      12.95048550781089,
+      77.56989240646364
+     ],
+     "end": [
+      12.950386176375583,
+      77.56772249937059
+     ],
+     "from_landmark": "Sathya Pramodatheertha Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and Culverts"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "142",
+     "kind": "S",
+     "street_id": "W0206",
+     "series": "S13075"
+    },
+    "section3_street_id": "W0201",
+    "note": "conflict W0206 vs W0201"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0177",
+    "W0200",
+    "W0200",
+    "W0192",
+    "W0177",
+    "W0186",
+    "W0177",
+    "W0177"
+   ],
+   "street_id": "W0175",
+   "segment_no": "143/S-W0175/S13076",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "VVPURAM SURROUNDING AREA",
+   "total_length_m": 329.89,
+   "job_no": "173-23-000008",
+   "work_name": "Construction and improvements of roads and drains in Someshwara area and surroundings in ward No 176 Someshwaranagara Construction and improvement of roads and drains in Mohammadan block and surrounding areas in ward No 175 Ashokastamba ward Construction and improvement of roads and drains in Ward No 173 sunkenahalli ward and ward No 174 V V Puram ward Construction and Improvements of roads and drains Chinnayanapalya and lakkasandra area in Ward No 177",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/(CKP)ONLINE WO/159/22-23",
+   "work_order_date": "2024-03-01",
+   "extension_days": 0,
+   "dlp_from": "2024-03-01",
+   "dlp_to": "2025-03-01",
+   "contractor_name": "HEMANTHKUMARR",
+   "contractor_reg_no": "CBSCC1CIVIL184142023",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 46.22,
+     "start": [
+      12.944985623480166,
+      77.57527559995651
+     ],
+     "end": [
+      12.944569990406723,
+      77.57527828216554
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "krishna road corner",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 47.28,
+     "start": [
+      12.945070579840696,
+      77.57525816559793
+     ],
+     "end": [
+      12.94549536120896,
+      77.57525548338891
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "HBSamaja road corner",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 3,
+     "length_m": 31.1,
+     "start": [
+      12.945814273514316,
+      77.57524743676187
+     ],
+     "end": [
+      12.945534571760321,
+      77.57525011897087
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "Govindappa road corner",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 6,
+     "length_m": 35.47,
+     "start": [
+      12.945905764674148,
+      77.57524877786638
+     ],
+     "end": [
+      12.946224676454378,
+      77.57524341344833
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "Surveyor street Corner",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 7,
+     "length_m": 32.0,
+     "start": [
+      12.94654358782657,
+      77.57524073123933
+     ],
+     "end": [
+      12.946282185092636,
+      77.57525682449342
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 8,
+     "length_m": 68.6,
+     "start": [
+      12.947296426168467,
+      77.57524609565736
+     ],
+     "end": [
+      12.946679517139865,
+      77.57524609565736
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 12,
+     "length_m": 40.13,
+     "start": [
+      12.947751264898002,
+      77.57525950670244
+     ],
+     "end": [
+      12.947390530801302,
+      77.57524877786638
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    },
+    {
+     "n": 14,
+     "length_m": 29.09,
+     "start": [
+      12.948127682529154,
+      77.57524609565736
+     ],
+     "end": [
+      12.947866281456742,
+      77.57525682449342
+     ],
+     "from_landmark": "Vasavi Vidyaniketan road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0175",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0175",
+     "series": "S13076"
+    },
+    "section3_street_id": "W0175",
+    "note": ""
+   }
+  }
+ ]
+}

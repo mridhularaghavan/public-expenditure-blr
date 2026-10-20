@@ -1,0 +1,85 @@
+{
+ "file": "S031",
+ "job_from_filename": "007-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1118",
+    "W1086",
+    "W1138",
+    "W1126",
+    "W1130",
+    "W1821",
+    "W1773",
+    "W1779",
+    "W1825",
+    "W1819",
+    "W1535",
+    "W1487",
+    "W1805",
+    "W1795",
+    "W1771",
+    "W1767",
+    "W1793",
+    "W1791",
+    "W1789",
+    "W1785",
+    "W1783",
+    "W1777"
+   ],
+   "street_id": "W1138",
+   "segment_no": "6/S-W1138/S12659",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": "Thanisandra Vidya Sagar Main Rd",
+   "significant_landmark": "Saraipalya Main Road",
+   "total_length_m": 467.03,
+   "job_no": "0074-23-000009",
+   "work_name": "Improvements to Drains and Construction of Culverts at Saraipalya Govt School Surrounding area in ward No. 07 Thanisandra",
+   "sanctioned_amount": 5800000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/166/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-01-08",
+   "dlp_to": "2025-01-01",
+   "contractor_name": "JCRamachadra",
+   "contractor_reg_no": "152192020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 467.03,
+     "start": [
+      13.047445419941575,
+      77.62878298759462
+     ],
+     "end": [
+      13.047696264323866,
+      77.63240933418274
+     ],
+     "from_landmark": "Thanisandra Main Road",
+     "to_landmark": "Saraipalya Govt School",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs and Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W1138",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W1138",
+     "series": "S12659"
+    },
+    "section3_street_id": "W1138",
+    "note": ""
+   }
+  }
+ ]
+}

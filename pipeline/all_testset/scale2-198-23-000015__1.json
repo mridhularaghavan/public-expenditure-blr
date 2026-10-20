@@ -1,0 +1,62 @@
+{
+ "file": "198-23-000015__1",
+ "job_from_filename": "198-23-000015",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0063",
+   "segment_no": "170/S-W0063/S4144",
+   "ward_no": 170,
+   "ward_name": "Jayanagara East",
+   "zone": "South",
+   "street_name": "D Main Rd",
+   "significant_landmark": "Bilal masjid",
+   "total_length_m": 171.83,
+   "job_no": "198-23-000015",
+   "work_name": "Improvements to drains and footpath of 39th cross from East End D main road to Bilal masijd in ward No. 198 J P Nagara",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/WO/PR/86/22-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 90,
+   "dlp_from": "2023-04-27",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "MAHADEVATS",
+   "contractor_reg_no": "BBMPC1CIVIL82021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 171.83,
+     "start": [
+      12.92052744454723,
+      77.59848475456239
+     ],
+     "end": [
+      12.92055358753147,
+      77.60006994009018
+     ],
+     "from_landmark": "East D main road",
+     "to_landmark": "Bilal Masijd road",
+     "work_type": "Footpath Layering",
+     "other_work": "Tiles drain culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0063",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "170",
+     "kind": "S",
+     "street_id": "W0063",
+     "series": "S4144"
+    },
+    "section3_street_id": "W0063",
+    "note": ""
+   }
+  }
+ ]
+}

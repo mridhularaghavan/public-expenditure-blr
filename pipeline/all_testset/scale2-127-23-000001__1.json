@@ -1,0 +1,309 @@
+{
+ "file": "127-23-000001__1",
+ "job_from_filename": "127-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0042",
+    "W0029",
+    "W0021",
+    "W0009",
+    "W0062",
+    "W0031",
+    "W0068"
+   ],
+   "street_id": "W",
+   "segment_no": "127/C-W0042/S040723",
+   "ward_no": 127,
+   "ward_name": "Mudalapalya",
+   "zone": "WEST",
+   "street_name": "NA, 8th Crs, 4th Crs Lakshmi Sagar Lyt",
+   "significant_landmark": "Panchasheelanagara",
+   "total_length_m": 515.95,
+   "job_no": "127-23-000001",
+   "work_name": "Comprehensive Development of Roads drain and Footpath in Panchasheelanagara surrounding Shakthigarden Annapoorneshwarinagara SVG Nagara SUrroundigs M",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/93/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": null,
+   "dlp_from": "2023-01-10",
+   "dlp_to": "2024-01-31",
+   "contractor_name": "VASU SEVARTHI",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 39.32,
+     "start": [
+      12.97218,
+      77.519685
+     ],
+     "end": [
+      12.97183,
+      77.519623
+     ],
+     "from_landmark": "3rd Main from",
+     "to_landmark": "3rd A cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 57.72,
+     "start": [
+      12.972896,
+      77.519859
+     ],
+     "end": [
+      12.972381,
+      77.519773
+     ],
+     "from_landmark": "4th main from",
+     "to_landmark": "4th A cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 86.72,
+     "start": [
+      12.973779,
+      77.519749
+     ],
+     "end": [
+      12.973019,
+      77.519556
+     ],
+     "from_landmark": "5th Main from",
+     "to_landmark": "5th A cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 91.58,
+     "start": [
+      12.973868,
+      77.519414
+     ],
+     "end": [
+      12.97305,
+      77.519285
+     ],
+     "from_landmark": "1st main from",
+     "to_landmark": "1st A main to SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 87.3,
+     "start": [
+      12.974553,
+      77.520254
+     ],
+     "end": [
+      12.973808,
+      77.519988
+     ],
+     "from_landmark": "2nd main from",
+     "to_landmark": "2nd A main to SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 110.88,
+     "start": [
+      12.972999,
+      77.519048
+     ],
+     "end": [
+      12.972011,
+      77.518876
+     ],
+     "from_landmark": "2nd main from",
+     "to_landmark": "3rd A cross Kailasagiri Park",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 42.43,
+     "start": [
+      12.973313,
+      77.518353
+     ],
+     "end": [
+      12.973206,
+      77.518729
+     ],
+     "from_landmark": "3rd main from",
+     "to_landmark": "3rd A main to SWD",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "127",
+     "kind": "C",
+     "street_id": "W0042",
+     "series": "S040723"
+    },
+    "section3_street_id": "W",
+    "note": "conflict W0042 vs W"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0007",
+    "W0018",
+    "W0022",
+    "W0084",
+    "W0051",
+    "W0131",
+    "W0069"
+   ],
+   "street_id": null,
+   "segment_no": "127/C-W0007/S044854",
+   "ward_no": 127,
+   "ward_name": "Mudalapalya",
+   "zone": "WEST",
+   "street_name": "NA, Om Shakthi Lyt 8th Crs",
+   "significant_landmark": "Mudalapalya SVG Nagara Annapoorneshwarinagara",
+   "total_length_m": 500.54,
+   "job_no": "127-23-000001",
+   "work_name": "Comprehensive Developments of Roads drain and Footpath in Panchasheelanagara surrounding Shakthigarden Annapoorneshwarinagara SVG Nagara Surroundings M",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/93/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": null,
+   "dlp_from": "2023-01-10",
+   "dlp_to": "2024-01-31",
+   "contractor_name": "VASU SEVARTHI",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 96.0,
+     "start": [
+      12.972631,
+      77.526694
+     ],
+     "end": [
+      12.971776,
+      77.526542
+     ],
+     "from_landmark": "1st Cross From",
+     "to_landmark": "1st Main to SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 94.62,
+     "start": [
+      12.972874,
+      77.522681
+     ],
+     "end": [
+      12.972051,
+      77.522445
+     ],
+     "from_landmark": "GI.R water tank road from",
+     "to_landmark": "water tank to 8th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 70.85,
+     "start": [
+      12.972379,
+      77.521201
+     ],
+     "end": [
+      12.972212,
+      77.521831
+     ],
+     "from_landmark": "7th cross Annapoorneshwari nagara",
+     "to_landmark": "to dead end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 80.7,
+     "start": [
+      12.97251,
+      77.520458
+     ],
+     "end": [
+      12.972382,
+      77.52119
+     ],
+     "from_landmark": "9th cross from tent road",
+     "to_landmark": "to 10 E cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 84.24,
+     "start": [
+      12.97488,
+      77.517905
+     ],
+     "end": [
+      12.974635,
+      77.51864
+     ],
+     "from_landmark": "1st Main road from Nagarbhavi main road",
+     "to_landmark": "7th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 74.13,
+     "start": [
+      12.975055,
+      77.518077
+     ],
+     "end": [
+      12.974846,
+      77.518726
+     ],
+     "from_landmark": "Bust stop to",
+     "to_landmark": "Vishwabharathi school",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0007",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "127",
+     "kind": "C",
+     "street_id": "W0007",
+     "series": "S044854"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

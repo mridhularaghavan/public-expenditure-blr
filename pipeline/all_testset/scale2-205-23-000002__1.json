@@ -1,0 +1,174 @@
+{
+ "file": "205-23-000002__1",
+ "job_from_filename": "205-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0377",
+    "W0373",
+    "W0375",
+    "W0407",
+    "W0421",
+    "W0405",
+    "W0109",
+    "W0374",
+    "W0373",
+    "W0375",
+    "W0377",
+    "W0376",
+    "W0379",
+    "W0373",
+    "W0375",
+    "W0377"
+   ],
+   "street_id": "W0109",
+   "segment_no": "182/S-W0109/S4265",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": "10th Main Rd Jhbcs",
+   "significant_landmark": "Kumaraswamy Layout",
+   "total_length_m": 589.45,
+   "job_no": "205-23-000002",
+   "work_name": "Improvements to roads and drains in Govinayakanahalli and surrounding areas in Ward No-205 Vikram Nagar (Old Ward No-181 and 182).",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/Wo/85/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2024-05-30",
+   "contractor_name": "ManjunathS",
+   "contractor_reg_no": "CBSC1CIVIL122762020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 65.04,
+     "start": [
+      12.90463984709444,
+      77.55607903003694
+     ],
+     "end": [
+      12.90518888409183,
+      77.55628556013109
+     ],
+     "from_landmark": "7th Cross",
+     "to_landmark": "8th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 70.47,
+     "start": [
+      12.904569256535906,
+      77.5555318593979
+     ],
+     "end": [
+      12.90515228166285,
+      77.55578666925432
+     ],
+     "from_landmark": "7thCross",
+     "to_landmark": "8th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 67.86,
+     "start": [
+      12.904598015654754,
+      77.55579739809038
+     ],
+     "end": [
+      12.90516535395953,
+      77.55560280680656
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "8th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 127.64,
+     "start": [
+      12.90652748352826,
+      77.5556988298893
+     ],
+     "end": [
+      12.905824196827176,
+      77.55791902542116
+     ],
+     "from_landmark": "Govinayakanahalli Main road",
+     "to_landmark": "15 F Bus Stop",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 41.24,
+     "start": [
+      12.917973261794163,
+      77.55804508924486
+     ],
+     "end": [
+      12.917607255984935,
+      77.55798339843751
+     ],
+     "from_landmark": "Thimaiah Road",
+     "to_landmark": "10th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 103.07,
+     "start": [
+      12.905175811796385,
+      77.5556042790413
+     ],
+     "end": [
+      12.905262088933746,
+      77.55655109882356
+     ],
+     "from_landmark": "Govinayakanahalli Main road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 114.13,
+     "start": [
+      12.9044855936259,
+      77.55520731210709
+     ],
+     "end": [
+      12.904624160305389,
+      77.5562506914139
+     ],
+     "from_landmark": "Govinayakanahalli Main Road",
+     "to_landmark": "Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0109",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0109",
+     "series": "S4265"
+    },
+    "section3_street_id": "W0109",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "file": "003-23-000001__4",
+ "job_from_filename": "003-23-000001__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0457",
+    "W0457",
+    "W0396",
+    "W0402"
+   ],
+   "street_id": "W0402",
+   "segment_no": "3/S-W0402/S12079",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "SFS area",
+   "total_length_m": 20.84,
+   "job_no": "003-23-000001",
+   "work_name": "Construction of Culverts at 407 SFS and surrounding areas in ward No:03 of Yelahanka Satellite Town Sub Division",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-79/2022-23",
+   "work_order_date": "2023-01-12",
+   "extension_days": 0,
+   "dlp_from": "2023-10-20",
+   "dlp_to": "2024-10-19",
+   "contractor_name": "ShivakumarBM",
+   "contractor_reg_no": "CBSC3CIVIL",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 5.84,
+     "start": [
+      13.102557123190104,
+      77.57587641477586
+     ],
+     "end": [
+      13.102609370784267,
+      77.57588177919389
+     ],
+     "from_landmark": "4th main",
+     "to_landmark": "4th main",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 5.71,
+     "start": [
+      13.103471454486833,
+      77.57592201232912
+     ],
+     "end": [
+      13.103421819446469,
+      77.57590860128404
+     ],
+     "from_landmark": "1st cross road",
+     "to_landmark": "1st cross road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 5.38,
+     "start": [
+      13.102143060614209,
+      77.57323712110521
+     ],
+     "end": [
+      13.10214044822981,
+      77.57328674197198
+     ],
+     "from_landmark": "3rd cross road",
+     "to_landmark": "3rd cross road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 3.91,
+     "start": [
+      13.101391998959432,
+      77.57257595658302
+     ],
+     "end": [
+      13.101359344052906,
+      77.57256254553796
+     ],
+     "from_landmark": "3rd cross 1st main",
+     "to_landmark": "3rd cross 1st main",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0402",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0402",
+     "series": "S12079"
+    },
+    "section3_street_id": "W0402",
+    "note": ""
+   }
+  }
+ ]
+}

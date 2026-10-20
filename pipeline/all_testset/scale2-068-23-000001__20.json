@@ -1,0 +1,182 @@
+{
+ "file": "068-23-000001__20",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0137",
+    "W0060",
+    "W0133",
+    "W0062",
+    "W0135",
+    "W0129",
+    "W0125"
+   ],
+   "street_id": "W0137",
+   "segment_no": "75/C-W0137/S033052",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "WEST",
+   "street_name": "NA, Vinayaka Lyt 4th Crs, Veera Anjaneya Temple Rd",
+   "significant_landmark": "21st Main 22nd Main 23rd Main 24th Main 25th main",
+   "total_length_m": 881.27,
+   "job_no": "068-23-000001",
+   "work_name": "Package-4 Comprehensive Development of Roads Drains and Other works in Ward No.68 74 75 & 102",
+   "sanctioned_amount": 317170000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2023-03-03",
+   "dlp_to": "2026-03-03",
+   "contractor_name": "SRI.T.N.NIJAGUNA GOWDA M/S NIJAGUNA LAND DEVELOPERS AND BUILDERS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 138.46,
+     "start": [
+      13.0039116700896,
+      77.530055
+     ],
+     "end": [
+      12.999689,
+      77.530055
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 71.79,
+     "start": [
+      13.0004942999769,
+      77.530208
+     ],
+     "end": [
+      13.000325,
+      77.530208
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 116.88,
+     "start": [
+      13.0036442999769,
+      77.530647
+     ],
+     "end": [
+      13.000789,
+      77.530647
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 205.85,
+     "start": [
+      13.0011781299927,
+      77.530693
+     ],
+     "end": [
+      12.999838,
+      77.530693
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 68.35,
+     "start": [
+      13.0010441299927,
+      77.531245
+     ],
+     "end": [
+      13.000512,
+      77.531245
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 11.94,
+     "start": [
+      13.0005991300059,
+      77.531239
+     ],
+     "end": [
+      13.000515,
+      77.531239
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 47.87,
+     "start": [
+      13.0004141300007,
+      77.531382
+     ],
+     "end": [
+      13.000007,
+      77.531382
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 220.13,
+     "start": [
+      13.0013071300107,
+      77.531873
+     ],
+     "end": [
+      13.000129,
+      77.531873
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0137",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "C",
+     "street_id": "W0137",
+     "series": "S033052"
+    },
+    "section3_street_id": "W0137",
+    "note": ""
+   }
+  }
+ ]
+}

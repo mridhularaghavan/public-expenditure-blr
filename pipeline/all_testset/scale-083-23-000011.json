@@ -1,0 +1,301 @@
+{
+ "file": "S067",
+ "job_from_filename": "083-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0233",
+    "W0205",
+    "W0213",
+    "W0217",
+    "W0229",
+    "W0235",
+    "W0241",
+    "W0188",
+    "W0209",
+    "W0229",
+    "W0055",
+    "W0575",
+    "W0573",
+    "W0499",
+    "W0497",
+    "W0495",
+    "W0493",
+    "W0491",
+    "W0432",
+    "W0563",
+    "W0548",
+    "W0563",
+    "W0550",
+    "W0388",
+    "W0394",
+    "W0094",
+    "W0103",
+    "W0205",
+    "W0213",
+    "W0185"
+   ],
+   "street_id": "W0205",
+   "segment_no": "26/S-W0205/S12904",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs Puja Garden",
+   "significant_landmark": "POOJA GARDEN",
+   "total_length_m": 2332.82,
+   "job_no": "083-23-000011",
+   "work_name": "CONSTRUCTION OF ROADS AND DRAUINS IN KALKERE VILLAGE , RAJANNA LAYOUT, POOJA GARDEN AND SURROUNDING AREA OF RAMAMURTHYNAGARA WARD NO-26",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPDD/TND/NW/10/27/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2026-03-24",
+   "contractor_name": "YRAGHURAMCHOWDARY",
+   "contractor_reg_no": "11525",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 295.19,
+     "start": [
+      13.038945303134652,
+      77.67759919166566
+     ],
+     "end": [
+      13.038832941810957,
+      77.68031895160676
+     ],
+     "from_landmark": "POOJA GARDEN MAIN ROAD",
+     "to_landmark": "DEAD END 6TH CROSS",
+     "work_type": "Asphalting",
+     "other_work": "ASPAHALT ROAD AND CULVERT"
+    },
+    {
+     "n": 4,
+     "length_m": 49.48,
+     "start": [
+      13.037218068778026,
+      77.67857015132905
+     ],
+     "end": [
+      13.036773846192443,
+      77.6785969734192
+     ],
+     "from_landmark": "POOJA GARDEN 3RD B CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN BOTH SIDE Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 158.06,
+     "start": [
+      13.038848620138257,
+      77.67968595027924
+     ],
+     "end": [
+      13.03742711442471,
+      77.67968595027924
+     ],
+     "from_landmark": "POOJA GARDEN 4TH CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 6,
+     "length_m": 86.98,
+     "start": [
+      13.04305821506797,
+      77.67299920320512
+     ],
+     "end": [
+      13.042287375916857,
+      77.67286241054536
+     ],
+     "from_landmark": "SANKALPA GREEN PARK MAIN ROAD UP TO SURESH VILLA",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE AND 3 CULVERTS"
+    },
+    {
+     "n": 7,
+     "length_m": 292.95,
+     "start": [
+      13.030324689665637,
+      77.67944991588594
+     ],
+     "end": [
+      13.030272426770807,
+      77.68215358257294
+     ],
+     "from_landmark": "12TH MAIN ROAD NRI LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN AND 2 CULVERTS"
+    },
+    {
+     "n": 13,
+     "length_m": 171.44,
+     "start": [
+      13.02701381349243,
+      77.6791951
+     ],
+     "end": [
+      13.027008587133567,
+      77.6776126
+     ],
+     "from_landmark": "6TH MAIN NRI LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": null,
+     "length_m": 180.74,
+     "start": [
+      13.026600930802058,
+      77.67918169498445
+     ],
+     "end": [
+      13.026603543985807,
+      77.67751336097719
+     ],
+     "from_landmark": "7TH MAIN NRI LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": null,
+     "length_m": 159.53,
+     "start": [
+      13.035888011714674,
+      77.68230110406877
+     ],
+     "end": [
+      13.03590630331413,
+      77.6808285713196
+     ],
+     "from_landmark": "MR RICHES GARDEN 2ND A CROASS ROAD L SHAPE",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 9,
+     "length_m": 163.91,
+     "start": [
+      13.035548310336308,
+      77.68226891756059
+     ],
+     "end": [
+      13.035577054317152,
+      77.68075615167619
+     ],
+     "from_landmark": "M R RICHES GARDEN 3RD A CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 11,
+     "length_m": 318.56,
+     "start": [
+      13.041384576500743,
+      77.68465743468833
+     ],
+     "end": [
+      13.041711204745168,
+      77.68173582851887
+     ],
+     "from_landmark": "KANAKANA GARA KHANE HANUMATH APPA ROAD",
+     "to_landmark": "K CHANNASANDRA VILLAGE",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE"
+    },
+    {
+     "n": 12,
+     "length_m": 57.11,
+     "start": [
+      13.043741516238972,
+      77.6816748082638
+     ],
+     "end": [
+      13.043229367163725,
+      77.68163457512857
+     ],
+     "from_landmark": "K CHANASANDRA VILLAGE INSIDE THOPU",
+     "to_landmark": "CHANDRASHEKAR HOME",
+     "work_type": "Others",
+     "other_work": "R C C DRAIN BOTH SIDE"
+    },
+    {
+     "n": 1,
+     "length_m": 177.92,
+     "start": [
+      13.038906107329856,
+      77.67849504947664
+     ],
+     "end": [
+      13.037306913199448,
+      77.67844140529634
+     ],
+     "from_landmark": "pOOJA GARDEN 1ST CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN Both Side"
+    },
+    {
+     "n": 2,
+     "length_m": 171.43,
+     "start": [
+      13.038890429006196,
+      77.67883837223054
+     ],
+     "end": [
+      13.037348722327899,
+      77.67884373664856
+     ],
+     "from_landmark": "POOJA GARDEN 3RD CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 49.52,
+     "start": [
+      13.038765002381185,
+      77.6775348186493
+     ],
+     "end": [
+      13.038320782572873,
+      77.67750263214113
+     ],
+     "from_landmark": "POOJA GARDENM 3RD A CROSS ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE Culvut"
+    }
+   ],
+   "road": {
+    "road_key": "W0205",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0205",
+     "series": "S12904"
+    },
+    "section3_street_id": "W0205",
+    "note": ""
+   }
+  }
+ ]
+}

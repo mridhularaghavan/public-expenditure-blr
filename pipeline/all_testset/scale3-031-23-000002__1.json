@@ -1,0 +1,135 @@
+{
+ "file": "031-23-000002__1",
+ "job_from_filename": "031-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0275",
+    "W0230",
+    "W0291",
+    "W0232",
+    "W0277",
+    "W0279",
+    "W0307",
+    "W"
+   ],
+   "street_id": "W0275",
+   "segment_no": "31/C-W0275/S050514",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "EAST",
+   "street_name": "NA, Ambedkar Nagar Slum, Chikkanna Lyt, Maheshwari Nagar 4th Main Rd, Maheshwari Nagar Opp Police St",
+   "significant_landmark": "Muslims Colony",
+   "total_length_m": 665.94,
+   "job_no": "031-23-000002",
+   "work_name": "Flood Prevention & Improvements Of Works Muslim colony & Surrounding Area in Ward No 31",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/000085/2022-23",
+   "work_order_date": "2022-12-16",
+   "extension_days": null,
+   "dlp_from": "2023-02-24",
+   "dlp_to": "2024-02-24",
+   "contractor_name": "Rohan Construction",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 93.45,
+     "start": [
+      13.01077,
+      77.61378
+     ],
+     "end": [
+      13.011614,
+      77.613761
+     ],
+     "from_landmark": "cross Road",
+     "to_landmark": "cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 104.34,
+     "start": [
+      13.010394,
+      77.614504
+     ],
+     "end": [
+      13.010695,
+      77.615174
+     ],
+     "from_landmark": "Rehmainia Masjid Main road",
+     "to_landmark": "Rehmainia Masjid Main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 153.08,
+     "start": [
+      13.010854,
+      77.613535
+     ],
+     "end": [
+      13.010185,
+      77.614759
+     ],
+     "from_landmark": "Muslims Colony MAin road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 119.74,
+     "start": [
+      13.011191,
+      77.613769
+     ],
+     "end": [
+      13.010734,
+      77.614769
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Cross road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 195.33,
+     "start": [
+      13.011748,
+      77.613498
+     ],
+     "end": [
+      13.010961,
+      77.61511
+     ],
+     "from_landmark": "BWSSB Main road",
+     "to_landmark": "BWSSB Main road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0275",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "C",
+     "street_id": "W0275",
+     "series": "S050514"
+    },
+    "section3_street_id": "W0275",
+    "note": ""
+   }
+  }
+ ]
+}

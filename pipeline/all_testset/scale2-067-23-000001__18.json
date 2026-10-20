@@ -1,0 +1,82 @@
+{
+ "file": "067-23-000001__18",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0073",
+    "W0079",
+    "W0068",
+    "W0066"
+   ],
+   "street_id": "W0073, W0079, W0068, W0066",
+   "segment_no": "67/C-W0073/S101038",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "WEST",
+   "street_name": "NA, Om Shakthi Lyt 4th Crs",
+   "significant_landmark": "14th cross road and Surrounding area Nagapura",
+   "total_length_m": 291.83,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVEDEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO. 67 & 102 SUB EST SL NO.19 PROVIDING CHILDREN PLAY EQUIPMENTS TO MAHADEVI",
+   "sanctioned_amount": 219200000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2022-12-09",
+   "dlp_to": "2025-12-09",
+   "contractor_name": "SRINIVASA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 68.41,
+     "start": [
+      13.004015,
+      77.541798
+     ],
+     "end": [
+      13.003403,
+      77.541704
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 223.42,
+     "start": [
+      13.003182,
+      77.541231
+     ],
+     "end": [
+      13.004018,
+      77.541656
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0073",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "C",
+     "street_id": "W0073",
+     "series": "S101038"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

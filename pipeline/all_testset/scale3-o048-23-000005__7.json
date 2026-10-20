@@ -1,0 +1,230 @@
+{
+ "file": "o048-23-000005__7",
+ "job_from_filename": "o048-23-000005__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0208",
+    "W0166",
+    "W0187",
+    "W0193",
+    "W0197",
+    "W0189",
+    "W0191",
+    "W0208",
+    "W0166",
+    "W0193",
+    "W0195",
+    "W0208",
+    "W0193",
+    "W0197",
+    "W0195",
+    "I0206",
+    "W0208",
+    "W0179",
+    "W0143",
+    "W0283",
+    "W0177",
+    "W0269",
+    "W0175",
+    "W0219",
+    "W0273",
+    "W0055",
+    "W0293",
+    "I0173",
+    "W0197",
+    "W0265",
+    "W0169",
+    "W0261",
+    "W0263",
+    "W0267",
+    "W0295",
+    "W0313",
+    "W0167",
+    "W0171",
+    "W0083",
+    "W0041",
+    "W0043",
+    "W0049",
+    "W0061",
+    "W0065",
+    "W0021",
+    "W0003",
+    "W0075",
+    "W0071",
+    "W0103",
+    "W0091",
+    "W0101",
+    "W0197",
+    "W0189",
+    "W0191",
+    "W0195"
+   ],
+   "street_id": "W0187",
+   "segment_no": "47/S-W0187/S12471",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Roshan Nagar",
+   "total_length_m": 1220.03,
+   "job_no": "o048-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at D.J. Halli, S.R Block Slum, Vishweshwaraiah Layout & Muneshwara Temple Back side, SR Block Amudha Gully Slum, Velangana Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams town, Srinivasnagar Slum, Thippu Mohalla Zanda Galli & surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 05, (Govt Sl No: 25,26,28,57,43,44,58,61,40,45)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000073/2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": 0,
+   "dlp_from": "2023-10-25",
+   "dlp_to": "2024-10-24",
+   "contractor_name": "AbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 117.74,
+     "start": [
+      13.012455363261257,
+      77.60480135679246
+     ],
+     "end": [
+      13.013140708879055,
+      77.60423943400383
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 9,
+     "length_m": 61.55,
+     "start": [
+      13.012478883256644,
+      77.60478593409061
+     ],
+     "end": [
+      13.012970189317079,
+      77.60452643036844
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 19,
+     "length_m": 27.03,
+     "start": [
+      13.01247169659163,
+      77.60479800403118
+     ],
+     "end": [
+      13.012693829777879,
+      77.60469675064088
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 24,
+     "length_m": 856.16,
+     "start": [
+      13.013464107726188,
+      77.60197028517723
+     ],
+     "end": [
+      13.010996465852052,
+      77.60917369276287
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Modi Road",
+     "work_type": "Periodic Manintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 23,
+     "length_m": 70.17,
+     "start": [
+      13.012501096583595,
+      77.60482951998712
+     ],
+     "end": [
+      13.013114575620465,
+      77.60498039424421
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Periodic Manintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 26.64,
+     "start": [
+      13.012748301378096,
+      77.60442794300617
+     ],
+     "end": [
+      13.012517429910954,
+      77.60449256747961
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Others",
+     "other_work": "Road"
+    },
+    {
+     "n": 17,
+     "length_m": 22.04,
+     "start": [
+      13.01269444831105,
+      77.60454922914506
+     ],
+     "end": [
+      13.0125017499167,
+      77.60459113866092
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Others",
+     "other_work": "Road"
+    },
+    {
+     "n": 18,
+     "length_m": 38.7,
+     "start": [
+      13.013120455603888,
+      77.60465249419214
+     ],
+     "end": [
+      13.012774189675655,
+      77.60468468070033
+     ],
+     "from_landmark": "Roshan Nagar",
+     "to_landmark": "Roshan Nagar",
+     "work_type": "Others",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0187",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0187",
+     "series": "S12471"
+    },
+    "section3_street_id": "W0187",
+    "note": ""
+   }
+  }
+ ]
+}
