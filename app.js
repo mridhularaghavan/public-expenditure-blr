@@ -53,6 +53,10 @@ function niceDate(d) {
 function tenderBasis(t) {
   const rec = t.portal === 'eproc' ? 'the old eProc tender record'
     : 'the KPPP tender record';
+  if (t.source === 'work_orders' && /not printed/.test(t.method || ''))
+    return 'Matched to ' + rec + ' by work name, the contractor paid being '
+      + 'among its bidders, and the date. The tender number is not printed on '
+      + 'this job’s papers, so treat it as likely, not certain.';
   if (t.source === 'work_orders')
     return 'Tender number printed on this job’s own papers — work order or BoQ (read by a '
       + 'model from a scan) and found in ' + rec + '.'

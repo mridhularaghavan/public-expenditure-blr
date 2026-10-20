@@ -86,6 +86,22 @@ def main() -> None:
             "source_file": r.filename,
         })
 
+    # Dates each job's work orders were issued, to test a tender's date against.
+    wo_dates = reg.dropna(subset=["wo_date"]).groupby("job").wo_date.agg(["min", "max"])
+
+    def plausible(job, g):
+        """A tender is published before its work order, and not years before.
+        WO-9 'notifications' are sometimes newspaper pages that also carry
+        other bodies' tenders (a KPTCL ad gave WORK_INDENT9271, a 2014 tender)."""
+        pub = str(g.publishedDate.min())[:10]
+        if job in wo_dates.index:
+            lo, hi = str(wo_dates.loc[job, "min"])[:10], str(wo_dates.loc[job, "max"])[:10]
+            lo_y = str(int(lo[:4]) - 3) + lo[4:]
+            hi_m = str(pd.Timestamp(hi) + pd.Timedelta(days=60))[:10]
+            return lo_y <= pub <= hi_m
+        fy = 2000 + int(job.split("-")[1])          # 115-23-... is FY 2022-23
+        return str(fy - 4) <= pub[:4] <= str(fy + 1)
+
     def add_tender(job, ind, method, confidence, printed):
         g = kppp.get(ind)
         if g is None:
@@ -107,8 +123,14 @@ def main() -> None:
                 note = f"The letter prints department {dept}; KPPP files it under {h.dept.iloc[0]}."
                 confidence = "medium" if confidence == "high" else confidence
             g = h
+        elif "WO-9" in method:
+            # WO-9 "notifications" are often newspaper pages carrying other
+            # bodies' tenders, so a bare number there can belong to anyone.
+            skipped.append((job, ind, "bare indent on a WO-9 page")); return
         elif g[["org", "dept", "fy"]].drop_duplicates().shape[0] > 1:
             skipped.append((job, ind, "bare indent shared by several departments")); return
+        if not plausible(job, g):
+            skipped.append((job, ind, "tender date does not fit the work order")); return
         j = jobs.setdefault(job, {"work_orders": [], "tenders": []})
         base = re.sub(r"/CALL-\d+$", "", g.tenderNumber.iloc[-1], flags=re.I)
         have = next((x for x in j["tenders"] if x["tender_number"].startswith(base)), None)
@@ -177,5 +199,92 @@ def main() -> None:
     print(f"skipped {len(skipped)} indent hits:", Counter(x[2] for x in skipped))
 
 
+def cross_check(doc) -> None:
+    """Printed numbers and work names check each other.
+
+    * A printed tender whose KPPP title does not resemble the job's work name
+      came from a letter for another work filed under this job. Demote to low:
+      build_roads.py shows only high and medium.
+    * Where nothing printed survives, add the tender matched by work name +
+      contractor among bidders + date (pipeline/wo_register/name_bidder_match.py).
+    """
+    import sys
+    sys.path.insert(0, str(HERE / "pipeline" / "wo_register"))
+    import name_bidder_match as M
+    links = WO / "name_bidder_links.csv"
+    if not links.exists():
+        print("no name_bidder_links.csv; run name_bidder_match.py run first"); return
+    jobs, _ = M.load()
+    desc = jobs.set_index("job_number").desc
+    demoted = added = 0
+    for job, v in doc["jobs"].items():
+        for x in v["tenders"]:
+            if x.get("matched") or job not in desc.index:
+                continue
+            x["name_score"] = M.name_score(desc[job], x["title"])
+            if x["name_score"] < 0.5 and x["confidence"] != "low":
+                x["confidence"] = "low"
+                x["note"] = ("Printed on a letter filed with this job, but the tender's "
+                             "work name is a different work.")
+                demoted += 1
+    m = pd.read_csv(links)
+    m = m[m.confidence.isin(["high", "medium"])]
+    for r in m.itertuples():
+        v = doc["jobs"].setdefault(r.job, {"work_orders": [], "tenders": []})
+        if any(x["confidence"] in ("high", "medium") for x in v["tenders"]):
+            continue
+        v["tenders"].append({
+            "indent": re.search(r"INDENT(\d+)", r.tender_number).group(1),
+            "tender_number": r.tender_number, "title": r.title, "published": r.published,
+            "calls": int(r.calls), "printed_as": None, "matched": True,
+            "methods": ["matched by work name, contractor among bidders, and date; not printed"],
+            "name_score": float(r.name_score),
+            "confidence": "medium",
+        })
+        added += 1
+    print(f"cross-check: demoted {demoted} printed links; added {added} matched links")
+
+
+def clean_existing() -> None:
+    """Apply the WO-9 and date checks to the committed work_orders.json in place.
+    For when this Mac lacks some of the readings the file was built from."""
+    doc = json.loads(OUT.read_text())
+    dropped = Counter()
+    for job, v in doc["jobs"].items():
+        dates = sorted(w["date"] for w in v["work_orders"] if w.get("date"))
+        keep = []
+        for x in v["tenders"]:
+            only_wo9 = all("WO-9" in m for m in x["methods"])
+            if only_wo9 and not x.get("printed_as"):
+                dropped["bare indent on a WO-9 page"] += 1; continue
+            pub = x.get("published") or ""
+            if dates:
+                lo = str(int(dates[0][:4]) - 3) + dates[0][4:]
+                hi = str(pd.Timestamp(dates[-1]) + pd.Timedelta(days=60))[:10]
+                ok = lo <= pub <= hi
+            else:
+                fy = 2000 + int(job.split("-")[1])
+                ok = str(fy - 4) <= pub[:4] <= str(fy + 1)
+            if not ok:
+                dropped["tender date does not fit the work order"] += 1; continue
+            keep.append(x)
+        for x in keep:
+            x.pop("several", None)
+            if len(keep) > 1:
+                x["several"] = True
+        v["tenders"] = keep
+    cross_check(doc)
+    c = doc["counts"]
+    c["jobs_matched_only"] = sum(1 for v in doc["jobs"].values()
+                                 if v["tenders"] and all(x.get("matched") for x in v["tenders"]))
+    c["jobs_with_tender"] = sum(1 for v in doc["jobs"].values() if v["tenders"])
+    c["jobs_with_high_tender"] = sum(1 for v in doc["jobs"].values()
+                                     if any(x["confidence"] == "high" for x in v["tenders"]))
+    doc["generated"] = date.today().isoformat()
+    OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
+    print(c, "| dropped:", dict(dropped))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    clean_existing() if sys.argv[1:] == ["clean"] else main()
