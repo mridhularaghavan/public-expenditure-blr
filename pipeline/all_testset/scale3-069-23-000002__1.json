@@ -1,0 +1,170 @@
+{
+ "file": "069-23-000002__1",
+ "job_from_filename": "069-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0416",
+    "W0416",
+    "W0329",
+    "W0414",
+    "W0319",
+    "W0329",
+    "W0414",
+    "W0319",
+    "W0315",
+    "W0313",
+    "W0309",
+    "W0332",
+    "W0361",
+    "W0359",
+    "W0357",
+    "W0355",
+    "W0303",
+    "W0301",
+    "W0315",
+    "W0313",
+    "W0309",
+    "W0332",
+    "W0361",
+    "W0359",
+    "W0357",
+    "W0355",
+    "W0303"
+   ],
+   "street_id": "W0414",
+   "segment_no": "22/S-W0414/S9679",
+   "ward_no": 22,
+   "ward_name": "Vishwanatha Nagenahalli",
+   "zone": "East",
+   "street_name": "6th Crs",
+   "significant_landmark": "D Mart to Naga Temple",
+   "total_length_m": 1130.31,
+   "job_no": "069-23-000002",
+   "work_name": "Improvements to Footpath in Ward No. 69, Manorayanapalya",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/H/AE/WO/80/2022-23",
+   "work_order_date": "2023-02-07",
+   "extension_days": 0,
+   "dlp_from": "2023-04-10",
+   "dlp_to": "2025-04-10",
+   "contractor_name": "SantoshkumarN",
+   "contractor_reg_no": "1132",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 79.74,
+     "start": [
+      13.029224031162059,
+      77.60744207678582
+     ],
+     "end": [
+      13.029479455543257,
+      77.60675430588931
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 80.34,
+     "start": [
+      13.029505634311422,
+      77.60676489985649
+     ],
+     "end": [
+      13.02925702938978,
+      77.60746121582065
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 212.2,
+     "start": [
+      13.029527256769109,
+      77.6067015590815
+     ],
+     "end": [
+      13.029894316828008,
+      77.60478688838168
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 211.56,
+     "start": [
+      13.0298617349453,
+      77.60478481722218
+     ],
+     "end": [
+      13.029500096825345,
+      77.6066944282925
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 231.26,
+     "start": [
+      13.029879782783217,
+      77.6047186430628
+     ],
+     "end": [
+      13.030075422183756,
+      77.60259599520799
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 315.21,
+     "start": [
+      13.030160718347982,
+      77.60183338567379
+     ],
+     "end": [
+      13.02985073766257,
+      77.60471980850754
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0414",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "22",
+     "kind": "S",
+     "street_id": "W0414",
+     "series": "S9679"
+    },
+    "section3_street_id": "W0414",
+    "note": ""
+   }
+  }
+ ]
+}

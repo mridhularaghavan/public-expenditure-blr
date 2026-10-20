@@ -1,0 +1,102 @@
+{
+ "file": "164-23-000002__1",
+ "job_from_filename": "164-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0311",
+    "W0323",
+    "W0325",
+    "W0286",
+    "W0321",
+    "W0284",
+    "W0288"
+   ],
+   "street_id": "W0311",
+   "segment_no": "158/C-W0311/S023216",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "SOUTH",
+   "street_name": "NA, 10th Crs Lakshmi Sagar Lyt, 4th Crs, Maheshwari Nagar",
+   "significant_landmark": "Mohan Bar Beside Road",
+   "total_length_m": 333.51,
+   "job_no": "164-23-000002",
+   "work_name": "Improvements to footpath in Avalahalli in ward no.164",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022 - 2023",
+   "work_order_no": "EE(VJN)AE/TND/WO/74/22-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": null,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2024-03-31",
+   "contractor_name": "T.N.Lakshman Gowda",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 129.58,
+     "start": [
+      12.943745,
+      77.546105
+     ],
+     "end": [
+      12.943484,
+      77.54727
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "Vinobha Colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 117.36,
+     "start": [
+      12.943484,
+      77.546049
+     ],
+     "end": [
+      12.943152,
+      77.547076
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "Vinobha Colony",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 86.57,
+     "start": [
+      12.943243,
+      77.545971
+     ],
+     "end": [
+      12.942812,
+      77.546387
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "Vinobha Colony",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0311",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "C",
+     "street_id": "W0311",
+     "series": "S023216"
+    },
+    "section3_street_id": "W0311",
+    "note": ""
+   }
+  }
+ ]
+}

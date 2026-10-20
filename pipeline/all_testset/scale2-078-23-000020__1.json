@@ -1,0 +1,82 @@
+{
+ "file": "078-23-000020__1",
+ "job_from_filename": "078-23-000020",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0019",
+    "W0033",
+    "W0027",
+    "W0015",
+    "W0013",
+    "W0011",
+    "W0007",
+    "W0005",
+    "W0069",
+    "W0067",
+    "W0063",
+    "W0059",
+    "W0053",
+    "W0047",
+    "W0039",
+    "W0035",
+    "W0017",
+    "W0009",
+    "W0046"
+   ],
+   "street_id": "W0048",
+   "segment_no": "61/S-W0048/S5445",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "Sonappa Garden Rd, 1 St Crs",
+   "significant_landmark": "Urdu School",
+   "total_length_m": 294.04,
+   "job_no": "078-23-000016",
+   "work_name": "Improvements Roads And Drain At A.K Colony And Surrounding Area In Ward No 78 S K Garden",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000134/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "SriLGangadhar",
+   "contractor_reg_no": "13",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 294.04,
+     "start": [
+      13.010809196936483,
+      77.60390943898418
+     ],
+     "end": [
+      13.010143917344765,
+      77.6065249756264
+     ],
+     "from_landmark": "Dead End",
+     "to_landmark": "Urdu School",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0048",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0048",
+     "series": "S5445"
+    },
+    "section3_street_id": "W0048",
+    "note": ""
+   }
+  }
+ ]
+}

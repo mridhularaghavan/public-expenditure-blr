@@ -1,0 +1,119 @@
+{
+ "file": "123-23-000008__1",
+ "job_from_filename": "123-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0297",
+    "W0297",
+    "W0496",
+    "W0551",
+    "W0549",
+    "W0472",
+    "W0498",
+    "W0551"
+   ],
+   "street_id": null,
+   "segment_no": "57/S-W0297/S12408",
+   "ward_no": 57,
+   "ward_name": "CV Raman Nagara",
+   "zone": "East",
+   "street_name": "10th A Crs",
+   "significant_landmark": "Thiruma layout",
+   "total_length_m": 438.08,
+   "job_no": null,
+   "work_name": "Modified Estimate for improvements to roads and dralns at Tirumala Layout in Ward No-123 Jalakaneswharanagara",
+   "sanctioned_amount": 4500000,
+   "sanctioned_year": "2022",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 90.96,
+     "start": [
+      12.984642279594475,
+      77.67562687797002
+     ],
+     "end": [
+      12.985427818133129,
+      77.67586078964669
+     ],
+     "from_landmark": "10th Cr LS",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 91.57,
+     "start": [
+      12.984632115502773,
+      77.67566263519348
+     ],
+     "end": [
+      12.985422010096284,
+      77.67590101649243
+     ],
+     "from_landmark": "10th Cross RS",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 154.56,
+     "start": [
+      12.973934750101396,
+      77.67842517312353
+     ],
+     "end": [
+      12.974346740268393,
+      77.67706322597951
+     ],
+     "from_landmark": "4th Cr",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 100.99,
+     "start": [
+      12.973623134169697,
+      77.67833269723248
+     ],
+     "end": [
+      12.973854014602592,
+      77.67743131782063
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0297",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "57",
+     "kind": "S",
+     "street_id": "W0297",
+     "series": "S12408"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

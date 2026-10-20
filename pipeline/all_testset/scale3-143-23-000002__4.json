@@ -1,0 +1,91 @@
+{
+ "file": "143-23-000002__4",
+ "job_from_filename": "143-23-000002__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0182",
+    "W0181",
+    "W0177",
+    "W0184",
+    "W0175",
+    "W0185",
+    "W0187",
+    "W0181",
+    "W0177",
+    "W0204",
+    "W0175",
+    "W0179"
+   ],
+   "street_id": "W0204",
+   "segment_no": "143/S-W0204/S3167",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": "Krishna Rao Rd",
+   "significant_landmark": "V.V.PURAM SURROUNDING AREA",
+   "total_length_m": 907.25,
+   "job_no": "143-23-000002",
+   "work_name": "Comprehensive Development and improvements to Roads, Drains, Footpaths and Parks in Parvathipura, V.V.Puram, Mavalli and surrounding area in Chickpet Assembly Constituency, Ward No. 143 - Package 2",
+   "sanctioned_amount": 240000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "000075",
+   "work_order_date": "2022-10-31",
+   "extension_days": 0,
+   "dlp_from": "2023-03-04",
+   "dlp_to": "2025-03-04",
+   "contractor_name": "BBUMESHSMLPASPHALTS",
+   "contractor_reg_no": "CBSC1CIVIL147522020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 595.33,
+     "start": [
+      12.947343478489337,
+      77.57387280464174
+     ],
+     "end": [
+      12.947411442937112,
+      77.57936596870422
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "Kanakapura main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road Works"
+    },
+    {
+     "n": 2,
+     "length_m": 311.92,
+     "start": [
+      12.94500914985983,
+      77.57388621568681
+     ],
+     "end": [
+      12.945050974529298,
+      77.57676422595978
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "Kanakapura main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road works"
+    }
+   ],
+   "road": {
+    "road_key": "W0204",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0204",
+     "series": "S3167"
+    },
+    "section3_street_id": "W0204",
+    "note": ""
+   }
+  }
+ ]
+}

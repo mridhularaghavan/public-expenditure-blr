@@ -1,0 +1,215 @@
+{
+ "file": "010-23-000009__1",
+ "job_from_filename": "010-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1057",
+    "W0810",
+    "W1029",
+    "I1065",
+    "W1025",
+    "W0796",
+    "W1049",
+    "W"
+   ],
+   "street_id": null,
+   "segment_no": "7/C-W1057/S115510",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 1st Crs, 3rd Crs",
+   "significant_landmark": "Sandhyagappa Layout",
+   "total_length_m": 739.65,
+   "job_no": "010-23-000009",
+   "work_name": "Improvements to roads and drains Mariyapanaplya and Surrounding Area Ward No:10 (Kempappura)",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/175/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": null,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2025-03-14",
+   "contractor_name": "K.Shankar Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 64.4,
+     "start": [
+      13.050924,
+      77.607666
+     ],
+     "end": [
+      13.050889,
+      77.608259
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 40.91,
+     "start": [
+      13.048886,
+      77.609705
+     ],
+     "end": [
+      13.048794,
+      77.60934
+     ],
+     "from_landmark": "College Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 23.02,
+     "start": [
+      13.049145,
+      77.609467
+     ],
+     "end": [
+      13.049351,
+      77.609442
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "2nd Cross Road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 47.66,
+     "start": [
+      13.049113,
+      77.609669
+     ],
+     "end": [
+      13.04906,
+      77.60924
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 137.5,
+     "start": [
+      13.048685,
+      77.609771
+     ],
+     "end": [
+      13.049491,
+      77.60925
+     ],
+     "from_landmark": "5th Cross Gare Chinnap",
+     "to_landmark": "3rd Cross Dead End",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 57.82,
+     "start": [
+      13.05085,
+      77.608269
+     ],
+     "end": [
+      13.050327,
+      77.608259
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "4th Main",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 52.23,
+     "start": [
+      13.050879,
+      77.607993
+     ],
+     "end": [
+      13.050317,
+      77.607983
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "4th Main",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 64.4,
+     "start": [
+      13.050924,
+      77.607666
+     ],
+     "end": [
+      13.050889,
+      77.608259
+     ],
+     "from_landmark": "Sandhyagappa Layout",
+     "to_landmark": "2nd Cross",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 1,
+     "length_m": 29.62,
+     "start": [
+      13.049755,
+      77.609109
+     ],
+     "end": [
+      13.04979,
+      77.60938
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 272.84,
+     "start": [
+      13.048546,
+      77.609165
+     ],
+     "end": [
+      13.050611,
+      77.609497
+     ],
+     "from_landmark": "7th Cross Gare Chinapp",
+     "to_landmark": "Coffee Board Layout Ro.",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1057",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "C",
+     "street_id": "W1057",
+     "series": "S115510"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

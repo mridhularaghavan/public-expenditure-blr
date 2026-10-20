@@ -1,0 +1,113 @@
+{
+ "file": "068-23-000001__2",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0054",
+    "W0056",
+    "W0044",
+    "W0017",
+    "W0034",
+    "W0103",
+    "W0042",
+    "W0036",
+    "W0021",
+    "W0022",
+    "W0019",
+    "W0027",
+    "W0008",
+    "W0022",
+    "W0029",
+    "W0055",
+    "W0041",
+    "W0037",
+    "W0031"
+   ],
+   "street_id": "W0027",
+   "segment_no": "68/S-W0027/S11936",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "6th Crs",
+   "significant_landmark": "SARASWATHIPURAM AND SURROUNDING",
+   "total_length_m": 689.12,
+   "job_no": "068-23-000001",
+   "work_name": "IMPROVEMENTS TO ROAD AND DRAIN IN 6TH CROSS AND SURROUNDING AREA IN SARASWATHIPURAM IN WARD NO.68",
+   "sanctioned_amount": 37170000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-03-31",
+   "dlp_to": "2026-03-31",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 280.62,
+     "start": [
+      13.006430721449936,
+      77.5389799396801
+     ],
+     "end": [
+      13.008929641820052,
+      77.53934203534975
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road and drain"
+    },
+    {
+     "n": 4,
+     "length_m": 187.23,
+     "start": [
+      13.010741151656617,
+      77.54048332319162
+     ],
+     "end": [
+      13.009864576294296,
+      77.53961831686973
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road and drain"
+    },
+    {
+     "n": 6,
+     "length_m": 221.27,
+     "start": [
+      13.010728068465022,
+      77.54077165863222
+     ],
+     "end": [
+      13.009615994657457,
+      77.54167019233095
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road and drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0027",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0027",
+     "series": "S11936"
+    },
+    "section3_street_id": "W0027",
+    "note": ""
+   }
+  }
+ ]
+}

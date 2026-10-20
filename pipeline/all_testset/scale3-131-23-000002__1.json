@@ -1,0 +1,229 @@
+{
+ "file": "131-23-000002__1",
+ "job_from_filename": "131-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0198",
+    "W0220",
+    "W0161",
+    "W0157",
+    "W0076",
+    "W0045",
+    "W0074",
+    "W0290",
+    "W0119",
+    "W0146",
+    "W0144",
+    "W0190",
+    "W0144",
+    "W0107",
+    "W0192",
+    "W0144",
+    "W0101",
+    "W0146",
+    "W0144",
+    "W0099",
+    "W0101",
+    "W0107"
+   ],
+   "street_id": "W0182",
+   "segment_no": "131/S-W0182/S1063",
+   "ward_no": 131,
+   "ward_name": "Nayandahalli",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "VINAYAKA LAYOUT NAYANDAHALLI NEAR KALIKAMBA TEMPLE NEAR RAILWAY STATION",
+   "total_length_m": 628.51,
+   "job_no": "131-23-000002",
+   "work_name": "Comprehensive Developments of roads, drain and footpath in ITI Layout 1st stage , 2nd and 3rd Stage surrounding . Vinayaka Layout surrounding and other areas of Nayanadalli Ward in Ward No.131",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/103/22-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-20",
+   "dlp_to": "2024-03-31",
+   "contractor_name": "RAJAY",
+   "contractor_reg_no": "O(BBMP/PWD): CBSC1CIVIL113032018",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 35.29,
+     "start": [
+      12.943057106307824,
+      77.51957684755327
+     ],
+     "end": [
+      12.943072790682516,
+      77.51990206539631
+     ],
+     "from_landmark": "Vinayaka layout main road",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 34.29,
+     "start": [
+      12.943045343026157,
+      77.51998253166676
+     ],
+     "end": [
+      12.94306429497968,
+      77.52029836177827
+     ],
+     "from_landmark": "Vinayaka layout main road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 24.14,
+     "start": [
+      12.943370140099313,
+      77.51965999603273
+     ],
+     "end": [
+      12.943362297921446,
+      77.51988261938097
+     ],
+     "from_landmark": "Vinayaka layout main road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 76.43,
+     "start": [
+      12.94848318754763,
+      77.51961171627046
+     ],
+     "end": [
+      12.948399539353616,
+      77.52031177282335
+     ],
+     "from_landmark": "Vinayaka layout main road",
+     "to_landmark": "L Shape Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work"
+    },
+    {
+     "n": 9,
+     "length_m": 26.97,
+     "start": [
+      12.948718447942747,
+      77.52009719610216
+     ],
+     "end": [
+      12.948687079902895,
+      77.52034395933153
+     ],
+     "from_landmark": "Vinayaka layout main road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 10,
+     "length_m": 18.38,
+     "start": [
+      12.941932403367222,
+      77.52138733863832
+     ],
+     "end": [
+      12.942089247777258,
+      77.52133369445802
+     ],
+     "from_landmark": "Nayandahalli Near Aralikatte",
+     "to_landmark": "Railway station road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 103.22,
+     "start": [
+      12.944871912613852,
+      77.51930058002473
+     ],
+     "end": [
+      12.944445823159157,
+      77.51993358135225
+     ],
+     "from_landmark": "Vinayaka Layout Main road",
+     "to_landmark": "7th cross road",
+     "work_type": "Others",
+     "other_work": "New RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 88.11,
+     "start": [
+      12.944860149417817,
+      77.5190591812134
+     ],
+     "end": [
+      12.944070706993449,
+      77.518989443779
+     ],
+     "from_landmark": "7th cross road Vinayaka layout",
+     "to_landmark": "4th cross road Vinayaka layout Near Kalikamba temple",
+     "work_type": "Others",
+     "other_work": "NEW RCC Drain Desilting Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 84.05,
+     "start": [
+      12.944865377505007,
+      77.51878559589387
+     ],
+     "end": [
+      12.944112531820366,
+      77.51871585845949
+     ],
+     "from_landmark": "7th cross road Vinayaka layout",
+     "to_landmark": "4th cross road Vinayaka layout",
+     "work_type": "Others",
+     "other_work": "NEW RCC Drain and Desilting Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 137.63,
+     "start": [
+      12.944886289852679,
+      77.51870244741441
+     ],
+     "end": [
+      12.94489151793932,
+      77.51997247338296
+     ],
+     "from_landmark": "Vinayaka layout main road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0182",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "131",
+     "kind": "S",
+     "street_id": "W0182",
+     "series": "S1063"
+    },
+    "section3_street_id": "W0182",
+    "note": ""
+   }
+  }
+ ]
+}

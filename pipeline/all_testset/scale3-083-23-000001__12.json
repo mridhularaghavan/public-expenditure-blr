@@ -1,0 +1,151 @@
+{
+ "file": "083-23-000001__12",
+ "job_from_filename": "083-23-000001__12",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1257",
+    "W0724",
+    "W0726",
+    "W0957",
+    "W0238",
+    "W0443",
+    "W0242",
+    "W"
+   ],
+   "street_id": "W1257",
+   "segment_no": "84/C-W1257/S110950",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Garudachar Palya Main Rd, 3rd Crs, Shetty Lyt, 2nd Main Rd",
+   "significant_landmark": "1to 4th Cross roads in Gasdown roads and other Cro",
+   "total_length_m": 230.51,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Reconstruction of Deteriorated road Due to BWSSB water supply, UGD works coming under 110 Villages in Kadugudi ward No 83 and Hagaduru",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-09-16",
+   "dlp_to": "2023-09-15",
+   "contractor_name": "Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 19.5,
+     "start": [
+      12.970275,
+      77.755914
+     ],
+     "end": [
+      12.970275,
+      77.756094
+     ],
+     "from_landmark": "W0443",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 24.49,
+     "start": [
+      12.970016,
+      77.755909
+     ],
+     "end": [
+      12.970003,
+      77.756134
+     ],
+     "from_landmark": "W0443",
+     "to_landmark": "CH:23 MTRS",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 23.6,
+     "start": [
+      12.969747,
+      77.755903
+     ],
+     "end": [
+      12.969736,
+      77.75612
+     ],
+     "from_landmark": "W0443",
+     "to_landmark": "CH:23 MTRS",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 54.44,
+     "start": [
+      12.966261,
+      77.756435
+     ],
+     "end": [
+      12.966248,
+      77.756937
+     ],
+     "from_landmark": "W0445",
+     "to_landmark": "CH:52 MTRS",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 83.3,
+     "start": [
+      12.965571,
+      77.759037
+     ],
+     "end": [
+      12.966301,
+      77.759227
+     ],
+     "from_landmark": "W0957",
+     "to_landmark": "CH:87 MTRS",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 25.18,
+     "start": [
+      12.956146,
+      77.746078
+     ],
+     "end": [
+      12.956374,
+      77.746089
+     ],
+     "from_landmark": "W0724",
+     "to_landmark": "CH:24 MTRS",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1257",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "C",
+     "street_id": "W1257",
+     "series": "S110950"
+    },
+    "section3_street_id": "W1257",
+    "note": ""
+   }
+  }
+ ]
+}

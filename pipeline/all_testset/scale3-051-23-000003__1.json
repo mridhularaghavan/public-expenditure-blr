@@ -1,0 +1,198 @@
+{
+ "file": "051-23-000003__1",
+ "job_from_filename": "051-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0189",
+    "W0216",
+    "W0220",
+    "W0224",
+    "W0218",
+    "W0187",
+    "W0222"
+   ],
+   "street_id": "W0189",
+   "segment_no": "51/S-W0189/S103055",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Vinayaka Lyt 3rd Crs",
+   "significant_landmark": "Ramamuthy Nagara Church",
+   "total_length_m": 1029.92,
+   "job_no": "051-23-000003",
+   "work_name": "FLOOD PREVENTIVE AND PROTECTIVE WORKS AT LOW LYING AREAS AND VULNERABLE POINTS AT NAGAPPA REDDY LAYOUT, LAKSHMANAMURTHY NAGARA, RR LAYOUT AND SURROUND",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/KPD/TND/NPW/06/(5)/117/2022-23",
+   "work_order_date": "2022-11-19",
+   "extension_days": null,
+   "dlp_from": "2022-12-26",
+   "dlp_to": "2023-12-25",
+   "contractor_name": "NAVEEN D.R",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 87.15,
+     "start": [
+      13.010245,
+      77.678407
+     ],
+     "end": [
+      13.009463,
+      77.678509
+     ],
+     "from_landmark": "W0210",
+     "to_landmark": "Full Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 119.77,
+     "start": [
+      13.010161,
+      77.678662
+     ],
+     "end": [
+      13.009539,
+      77.679174
+     ],
+     "from_landmark": "Dead End Road",
+     "to_landmark": "W0179",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 5.79,
+     "start": [
+      13.010809,
+      77.678721
+     ],
+     "end": [
+      13.010757,
+      77.678718
+     ],
+     "from_landmark": "Cuvert",
+     "to_landmark": "Culvert",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 225.09,
+     "start": [
+      13.011596,
+      77.678268
+     ],
+     "end": [
+      13.010561,
+      77.67926
+     ],
+     "from_landmark": "W0181",
+     "to_landmark": "M0043",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 171.33,
+     "start": [
+      13.011037,
+      77.679276
+     ],
+     "end": [
+      13.009495,
+      77.679421
+     ],
+     "from_landmark": "Dead End Road",
+     "to_landmark": "Border Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 53.54,
+     "start": [
+      13.010472,
+      77.679351
+     ],
+     "end": [
+      13.010472,
+      77.679845
+     ],
+     "from_landmark": "W0181",
+     "to_landmark": "W0187",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 52.98,
+     "start": [
+      13.010838,
+      77.679341
+     ],
+     "end": [
+      13.010854,
+      77.679829
+     ],
+     "from_landmark": "W0181",
+     "to_landmark": "W0187",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 175.31,
+     "start": [
+      13.011283,
+      77.679893
+     ],
+     "end": [
+      13.009788,
+      77.679968
+     ],
+     "from_landmark": "M0043",
+     "to_landmark": "Border",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 138.96,
+     "start": [
+      13.01122,
+      77.680119
+     ],
+     "end": [
+      13.009971,
+      77.680253
+     ],
+     "from_landmark": "M0043",
+     "to_landmark": "Border",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0189",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0189",
+     "series": "S103055"
+    },
+    "section3_street_id": "W0189",
+    "note": ""
+   }
+  }
+ ]
+}

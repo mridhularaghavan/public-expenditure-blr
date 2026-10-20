@@ -1,0 +1,215 @@
+{
+ "file": "088-23-000002__1",
+ "job_from_filename": "088-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0116",
+    "W0083",
+    "W0085",
+    "W0111",
+    "W0132",
+    "W0109",
+    "W0110",
+    "W"
+   ],
+   "street_id": "W0116",
+   "segment_no": "88/C-W0116/S120227",
+   "ward_no": 88,
+   "ward_name": "Jeevanbhima Nagara",
+   "zone": "EAST",
+   "street_name": "NA, Subhash Chandra Bose Lyt, 14th Crs",
+   "significant_landmark": "18th Main Road",
+   "total_length_m": 1057.38,
+   "job_no": "088-23-000002",
+   "work_name": "Keeping of Road Side Drains and Construction of Culverts in 18th A B C & D Main in Ward No.88",
+   "sanctioned_amount": 2099768.52,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/43/2022-23",
+   "work_order_date": "2022-09-20",
+   "extension_days": null,
+   "dlp_from": "2022-11-06",
+   "dlp_to": "2023-11-05",
+   "contractor_name": "Santosh N",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 119.31,
+     "start": [
+      12.961326,
+      77.643036
+     ],
+     "end": [
+      12.962404,
+      77.643075
+     ],
+     "from_landmark": "18th Main",
+     "to_landmark": "18th E Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 69.31,
+     "start": [
+      12.961592,
+      77.642358
+     ],
+     "end": [
+      12.961524,
+      77.642993
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "1st C Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 82.67,
+     "start": [
+      12.961836,
+      77.64225
+     ],
+     "end": [
+      12.961743,
+      77.643006
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "1st C Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 83.08,
+     "start": [
+      12.962063,
+      77.64225
+     ],
+     "end": [
+      12.961975,
+      77.64301
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "1st C Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 84.12,
+     "start": [
+      12.962303,
+      77.642241
+     ],
+     "end": [
+      12.962206,
+      77.64301
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "1st C Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 156.98,
+     "start": [
+      12.963768,
+      77.644177
+     ],
+     "end": [
+      12.962396,
+      77.64381
+     ],
+     "from_landmark": "17th Main",
+     "to_landmark": "18th Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 157.76,
+     "start": [
+      12.963705,
+      77.644475
+     ],
+     "end": [
+      12.96232,
+      77.644129
+     ],
+     "from_landmark": "17th Main",
+     "to_landmark": "18th Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 152.34,
+     "start": [
+      12.963629,
+      77.644777
+     ],
+     "end": [
+      12.962295,
+      77.644432
+     ],
+     "from_landmark": "17th Main",
+     "to_landmark": "18th Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 128.0,
+     "start": [
+      12.96256,
+      77.642237
+     ],
+     "end": [
+      12.962387,
+      77.643404
+     ],
+     "from_landmark": "5th Cross",
+     "to_landmark": "2nd Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 23.81,
+     "start": [
+      12.962274,
+      77.64438
+     ],
+     "end": [
+      12.962312,
+      77.644164
+     ],
+     "from_landmark": "5th Cross",
+     "to_landmark": "2nd Cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0116",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "88",
+     "kind": "C",
+     "street_id": "W0116",
+     "series": "S120227"
+    },
+    "section3_street_id": "W0116",
+    "note": ""
+   }
+  }
+ ]
+}

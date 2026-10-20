@@ -1,0 +1,132 @@
+{
+ "file": "203-23-000011__2",
+ "job_from_filename": "203-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0028",
+    "W0028",
+    "W0028",
+    "W0028",
+    "W0028"
+   ],
+   "street_id": "W0028",
+   "segment_no": "180/S-W0028/S12854",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Ambedkar Statue",
+   "total_length_m": 104.58,
+   "job_no": "203-23-000011",
+   "work_name": "Improvements to roads and drains at 1st main, Bhavaninagara in Ward No 203 Banashankari Temple Ward (Old Ward No 180)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/WO/04/2023-24",
+   "work_order_date": "2023-12-13",
+   "extension_days": 0,
+   "dlp_from": "2024-02-15",
+   "dlp_to": "2025-02-14",
+   "contractor_name": "CHELUVARAJUD",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 64.36,
+     "start": [
+      12.916843870714395,
+      77.56501883268358
+     ],
+     "end": [
+      12.916470020227573,
+      77.5654721260071
+     ],
+     "from_landmark": "13th Mainroad",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvements to Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 10.41,
+     "start": [
+      12.916412504718414,
+      77.56555125117302
+     ],
+     "end": [
+      12.916366753735755,
+      77.56563507020475
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvements to Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 7.67,
+     "start": [
+      12.916338649556549,
+      77.56569072604181
+     ],
+     "end": [
+      12.916308584617138,
+      77.56575442850591
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvements to Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 10.83,
+     "start": [
+      12.91627002305913,
+      77.56581008434297
+     ],
+     "end": [
+      12.916207278816431,
+      77.5658865272999
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvements to Drain"
+    },
+    {
+     "n": 14,
+     "length_m": 11.31,
+     "start": [
+      12.916160220624066,
+      77.56595358252525
+     ],
+     "end": [
+      12.91609551559509,
+      77.56603404879571
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvements to Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0028",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0028",
+     "series": "S12854"
+    },
+    "section3_street_id": "W0028",
+    "note": ""
+   }
+  }
+ ]
+}

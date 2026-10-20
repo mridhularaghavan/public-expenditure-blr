@@ -1,0 +1,153 @@
+{
+ "file": "204-23-000009__1",
+ "job_from_filename": "204-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0107",
+    "W0048",
+    "W0118",
+    "W0151",
+    "W0317",
+    "W0315",
+    "W0319",
+    "W0305",
+    "W0311",
+    "W0146"
+   ],
+   "street_id": "W0146",
+   "segment_no": "181/S-W0146/S12837",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": "35th Crs",
+   "significant_landmark": "Sagar college",
+   "total_length_m": 193.94,
+   "job_no": "204-23-000009",
+   "work_name": "Filling of patches and road cutting In concrete road formed due to Bwssb and other agency road cutting in ward no 204 Kumaraswamty layout (old ward no 181)",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/82/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2024-01-22",
+   "dlp_to": "2025-01-21",
+   "contractor_name": "HEMANTHAHY",
+   "contractor_reg_no": "CBSC2CIVIL89562022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 20.79,
+     "start": [
+      12.91444389771817,
+      77.56527967751026
+     ],
+     "end": [
+      12.914630170957269,
+      77.56529644131662
+     ],
+     "from_landmark": "subramanyapuram main rd",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 5,
+     "length_m": 55.04,
+     "start": [
+      12.915766434708594,
+      77.56521563977005
+     ],
+     "end": [
+      12.915930158222697,
+      77.56473653018476
+     ],
+     "from_landmark": "outer ring rd",
+     "to_landmark": "1st crs rd",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 7,
+     "length_m": 19.15,
+     "start": [
+      12.909651072210682,
+      77.56311245262624
+     ],
+     "end": [
+      12.909705321261304,
+      77.56328009068967
+     ],
+     "from_landmark": "6th cros rd",
+     "to_landmark": "6th cros rd",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 18,
+     "length_m": 53.81,
+     "start": [
+      12.911097491664567,
+      77.56228566169739
+     ],
+     "end": [
+      12.911575925900221,
+      77.56235808134079
+     ],
+     "from_landmark": "3rd cros rd",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 20,
+     "length_m": 25.78,
+     "start": [
+      12.907565416049275,
+      77.56852246820927
+     ],
+     "end": [
+      12.907649731537122,
+      77.56874375045301
+     ],
+     "from_landmark": "pipe line rd",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    },
+    {
+     "n": 25,
+     "length_m": 19.37,
+     "start": [
+      12.908555631031218,
+      77.55851581692697
+     ],
+     "end": [
+      12.908475891092072,
+      77.5586747378111
+     ],
+     "from_landmark": "50ft rd",
+     "to_landmark": "1st main rd gowdanpalya rd",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    }
+   ],
+   "road": {
+    "road_key": "W0146",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0146",
+     "series": "S12837"
+    },
+    "section3_street_id": "W0146",
+    "note": ""
+   }
+  }
+ ]
+}

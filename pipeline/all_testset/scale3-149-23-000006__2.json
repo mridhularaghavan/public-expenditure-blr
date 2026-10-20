@@ -1,0 +1,103 @@
+{
+ "file": "149-23-000006__2",
+ "job_from_filename": "149-23-000006__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0675",
+    "W0677",
+    "W0518",
+    "W0679",
+    "W0886",
+    "W0870",
+    "W0963",
+    "W"
+   ],
+   "street_id": "W0677",
+   "segment_no": "149/C-W0675/S042228",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Gunduthopu road, muthasandra cross roads",
+   "total_length_m": 993.84,
+   "job_no": "149-23-000006",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages Varthur in ward no 149 Mah",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-02/WO/28/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2023-03-20",
+   "dlp_to": "2026-03-19",
+   "contractor_name": "H Srinivasa Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 870.61,
+     "start": [
+      12.936765,
+      77.727974
+     ],
+     "end": [
+      12.93053,
+      77.723866
+     ],
+     "from_landmark": "W0866",
+     "to_landmark": "CH:833 Mtrs",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 31.07,
+     "start": [
+      12.942303,
+      77.75674
+     ],
+     "end": [
+      12.942041,
+      77.756635
+     ],
+     "from_landmark": "W0518",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 92.16,
+     "start": [
+      12.943045,
+      77.7572
+     ],
+     "end": [
+      12.942271,
+      77.756921
+     ],
+     "from_landmark": "W0518",
+     "to_landmark": "CH:93 Mtrs",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "C",
+     "street_id": "W0675",
+     "series": "S042228"
+    },
+    "section3_street_id": "W0677",
+    "note": "conflict W0675 vs W0677"
+   }
+  }
+ ]
+}

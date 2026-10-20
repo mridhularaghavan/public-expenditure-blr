@@ -1,0 +1,594 @@
+{
+ "file": "085-23-000004__2",
+ "job_from_filename": "085-23-000004__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0325",
+    "W0580",
+    "W0378",
+    "W0501",
+    "W0491",
+    "W0487",
+    "W0606",
+    "W0616",
+    "W0614",
+    "W1061",
+    "W0616",
+    "W1063",
+    "W1061",
+    "W0614",
+    "W1055",
+    "W1057",
+    "W0620",
+    "W0614",
+    "W1055",
+    "W0620",
+    "W1055",
+    "W1061",
+    "W0456",
+    "W0462",
+    "W0577",
+    "W0456",
+    "W0577",
+    "W0456",
+    "W0577",
+    "W0518",
+    "W0577",
+    "W0324",
+    "W0329",
+    "W0310",
+    "W0324",
+    "W0326",
+    "W0329",
+    "W0682",
+    "W0326",
+    "W0329",
+    "W0634",
+    "W1129",
+    "W1127",
+    "W1125",
+    "W1123",
+    "W0634",
+    "W1123",
+    "W0634",
+    "W1125",
+    "W0634",
+    "W1125",
+    "W0634",
+    "W1127",
+    "W0634",
+    "W1127",
+    "W0634",
+    "W1129",
+    "W1129",
+    "W0720",
+    "W1333",
+    "W1331",
+    "W1329",
+    "W1327",
+    "W1327",
+    "W1329",
+    "W1331",
+    "W1333"
+   ],
+   "street_id": "W0462",
+   "segment_no": "149/S-W0462/S8621",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Varthur, Brundavana lyt,Kaveri nagara,Kaveri Layout,Kunnappa lyt patel lyt,Lady velankani road, vinayaka nagara,Sai baba templo road",
+   "total_length_m": 2176.94,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom atWard no.54 Hoodi, 82 Garudacharpalya, 83 Kadugudi, 84 Hagaduru, 85 Doddanekundhi and 149 Varthur under Manya Mukya Mantrigala Amruth Nagarothana Yojana additional Grants in Mahadevapura Constituency Package No Amrtuth MDP-07 G.o Sl no.01 to 23. 23 Works",
+   "sanctioned_amount": 178500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/08-P-07/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2028-02-28",
+   "dlp_to": "2027-02-27",
+   "contractor_name": "AsphrainfraEngineerspvtltdashokabhljit",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 192.2,
+     "start": [
+      12.942101621728757,
+      77.7415135369875
+     ],
+     "end": [
+      12.943829177414619,
+      77.74157174588187
+     ],
+     "from_landmark": "Edigah road",
+     "to_landmark": "CH 193",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 21,
+     "length_m": 82.29,
+     "start": [
+      12.938472978742828,
+      77.76005364954472
+     ],
+     "end": [
+      12.938594534855557,
+      77.76080265641214
+     ],
+     "from_landmark": "W1121",
+     "to_landmark": "W0735",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 22,
+     "length_m": 138.22,
+     "start": [
+      12.939745067043592,
+      77.74722799658777
+     ],
+     "end": [
+      12.938886661400334,
+      77.74672575294973
+     ],
+     "from_landmark": "RI A78",
+     "to_landmark": "CH 139",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 23,
+     "length_m": 85.78,
+     "start": [
+      12.939142843681466,
+      77.74866431951524
+     ],
+     "end": [
+      12.939248714853456,
+      77.74788044393064
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 86",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 24,
+     "length_m": 51.35,
+     "start": [
+      12.938407299225576,
+      77.74773091094177
+     ],
+     "end": [
+      12.937965513948749,
+      77.74784892797472
+     ],
+     "from_landmark": "w0608",
+     "to_landmark": "W0616",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 47,
+     "length_m": 13.13,
+     "start": [
+      12.93797270284716,
+      77.74786904454231
+     ],
+     "end": [
+      12.93793479816471,
+      77.74830222129823
+     ],
+     "from_landmark": "W01061",
+     "to_landmark": "W01063",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 26,
+     "length_m": 43.71,
+     "start": [
+      12.938176603798713,
+      77.74778455495836
+     ],
+     "end": [
+      12.938204051990995,
+      77.74738222360612
+     ],
+     "from_landmark": "W1061",
+     "to_landmark": "W1053",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 27,
+     "length_m": 50.69,
+     "start": [
+      12.938184446079847,
+      77.7473728359155
+     ],
+     "end": [
+      12.93778710051414,
+      77.74715960033974
+     ],
+     "from_landmark": "RI A76",
+     "to_landmark": "W0614",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 28,
+     "length_m": 64.27,
+     "start": [
+      12.937951789879737,
+      77.7472440899237
+     ],
+     "end": [
+      12.937882515794756,
+      77.7478328348434
+     ],
+     "from_landmark": "W0155",
+     "to_landmark": "W1061",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 29,
+     "length_m": 120.2,
+     "start": [
+      12.943804727070512,
+      77.75133445858957
+     ],
+     "end": [
+      12.943813876221885,
+      77.75244355201721
+     ],
+     "from_landmark": "W0514",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "CC Roads and CC drains"
+    },
+    {
+     "n": 30,
+     "length_m": 106.57,
+     "start": [
+      12.944115799404617,
+      77.751591950655
+     ],
+     "end": [
+      12.94384655196201,
+      77.7522960305214
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 107",
+     "work_type": "Others",
+     "other_work": "CC Roads and CC drains"
+    },
+    {
+     "n": 31,
+     "length_m": 27.03,
+     "start": [
+      12.944087044817284,
+      77.75181189179422
+     ],
+     "end": [
+      12.943843937907742,
+      77.75181323298058
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "Ch 27",
+     "work_type": "Others",
+     "other_work": "CC Roads and CC drains"
+    },
+    {
+     "n": 32,
+     "length_m": 33.74,
+     "start": [
+      12.94378381461217,
+      77.75179579854012
+     ],
+     "end": [
+      12.943480584098031,
+      77.75178372859956
+     ],
+     "from_landmark": "Ch 00",
+     "to_landmark": "CH 33",
+     "work_type": "Others",
+     "other_work": "CC drains"
+    },
+    {
+     "n": 6,
+     "length_m": 57.67,
+     "start": [
+      12.941121676316024,
+      77.74238690722542
+     ],
+     "end": [
+      12.941171343844827,
+      77.74185717094498
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 57",
+     "work_type": "Others",
+     "other_work": "Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 102.86,
+     "start": [
+      12.941006704356651,
+      77.74240226734703
+     ],
+     "end": [
+      12.941930991294528,
+      77.74244041727688
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 103",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    },
+    {
+     "n": 1,
+     "length_m": 233.38,
+     "start": [
+      12.93554000124601,
+      77.7460857274681
+     ],
+     "end": [
+      12.934923268064551,
+      77.74625860838006
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 233",
+     "work_type": "Others",
+     "other_work": "Asphalt road and CC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 37.9,
+     "start": [
+      12.940985743972208,
+      77.74237886059838
+     ],
+     "end": [
+      12.94096221721285,
+      77.74203151453095
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 37",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 112.72,
+     "start": [
+      12.933699240303506,
+      77.75839805603027
+     ],
+     "end": [
+      12.933602516421718,
+      77.75943338871004
+     ],
+     "from_landmark": "W1121",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    },
+    {
+     "n": 9,
+     "length_m": 28.67,
+     "start": [
+      12.933667216913669,
+      77.75857374072076
+     ],
+     "end": [
+      12.933409721887141,
+      77.7588044967567
+     ],
+     "from_landmark": "W0634",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Drain and Culverts"
+    },
+    {
+     "n": 10,
+     "length_m": 28.49,
+     "start": [
+      12.933638461141543,
+      77.75886341929436
+     ],
+     "end": [
+      12.933383580289163,
+      77.75883659720422
+     ],
+     "from_landmark": "W0634",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": 11,
+     "length_m": 21.06,
+     "start": [
+      12.933686823120025,
+      77.7588674426079
+     ],
+     "end": [
+      12.933875042622793,
+      77.7588889028001
+     ],
+     "from_landmark": "Wo634",
+     "to_landmark": "CH 21",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": null,
+     "length_m": 30.32,
+     "start": [
+      12.933654146108568,
+      77.75913432240486
+     ],
+     "end": [
+      12.93392471163456,
+      77.75916919112207
+     ],
+     "from_landmark": "W0634",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": 13,
+     "length_m": 20.72,
+     "start": [
+      12.933614933689153,
+      77.75913298130037
+     ],
+     "end": [
+      12.933429328156334,
+      77.75911554694177
+     ],
+     "from_landmark": "W0634",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": 14,
+     "length_m": 37.19,
+     "start": [
+      12.933966538202998,
+      77.75943338871004
+     ],
+     "end": [
+      12.933633232858877,
+      77.75940522551537
+     ],
+     "from_landmark": "W0634",
+     "to_landmark": "CH 37",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": 15,
+     "length_m": 20.5,
+     "start": [
+      12.933579642546306,
+      77.75940120220186
+     ],
+     "end": [
+      12.933395344066438,
+      77.75939583778383
+     ],
+     "from_landmark": "CH 38",
+     "to_landmark": "CH 57",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": 16,
+     "length_m": 120.69,
+     "start": [
+      12.93140138266027,
+      77.75774091444943
+     ],
+     "end": [
+      12.930889001934796,
+      77.75872260299366
+     ],
+     "from_landmark": "W1325",
+     "to_landmark": "w1335",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    },
+    {
+     "n": 17,
+     "length_m": 62.33,
+     "start": [
+      12.931247145715831,
+      77.7579206224982
+     ],
+     "end": [
+      12.930706008563595,
+      77.7577704189571
+     ],
+     "from_landmark": "W0720",
+     "to_landmark": "CH 62",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    },
+    {
+     "n": 18,
+     "length_m": 52.31,
+     "start": [
+      12.93111905047415,
+      77.75816470351857
+     ],
+     "end": [
+      12.93066156729605,
+      77.75805205073995
+     ],
+     "from_landmark": "W0720",
+     "to_landmark": "CH 51",
+     "work_type": "Others",
+     "other_work": "Drains and Culvert"
+    },
+    {
+     "n": 19,
+     "length_m": 49.36,
+     "start": [
+      12.930988341137247,
+      77.758422195584
+     ],
+     "end": [
+      12.930559613770015,
+      77.75830417838735
+     ],
+     "from_landmark": "W0720",
+     "to_landmark": "CH 49",
+     "work_type": "Others",
+     "other_work": "Drains and Culvert"
+    },
+    {
+     "n": 20,
+     "length_m": 43.85,
+     "start": [
+      12.930855017461722,
+      77.75869041648548
+     ],
+     "end": [
+      12.930473345369306,
+      77.75858849254293
+     ],
+     "from_landmark": "W0720",
+     "to_landmark": "CH 43",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0462",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0462",
+     "series": "S8621"
+    },
+    "section3_street_id": "W0462",
+    "note": ""
+   }
+  }
+ ]
+}

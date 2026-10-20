@@ -1,0 +1,135 @@
+{
+ "file": "044-23-000002__30",
+ "job_from_filename": "044-23-000002__30",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0378",
+    "W0376",
+    "W0359",
+    "W0385",
+    "W0383",
+    "W0386",
+    "W0389",
+    "W"
+   ],
+   "street_id": "W0378",
+   "segment_no": "44/C-W0378/S032718",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "WEST",
+   "street_name": "8th Crs Lakshmi Sagar Lyt, 7th Crs Lakshmi Sagar Lyt, NA, 8th Crs Gramatana, 1st Crs, Doddamuniswamm",
+   "significant_landmark": "Further extension Marappanapalya",
+   "total_length_m": 819.09,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43, 44 & 68 IMPROVEMENTS TO ROADS AND DRAINS AT MAHALAKSHMI LAYOUT FURT",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": "2023-02-20",
+   "dlp_to": "2026-02-20",
+   "contractor_name": "SRI C R GIRISH M/S RAM AND COMPANY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 212.84,
+     "start": [
+      13.010755,
+      77.546814
+     ],
+     "end": [
+      13.01207,
+      77.54802
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 124.79,
+     "start": [
+      13.01267,
+      77.547278
+     ],
+     "end": [
+      13.013291,
+      77.546858
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 99.71,
+     "start": [
+      13.013566,
+      77.54753
+     ],
+     "end": [
+      13.012665,
+      77.547573
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 214.76,
+     "start": [
+      13.011791,
+      77.548714
+     ],
+     "end": [
+      13.012031,
+      77.550541
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 166.99,
+     "start": [
+      13.011812,
+      77.548606
+     ],
+     "end": [
+      13.012217,
+      77.547651
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0378",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "C",
+     "street_id": "W0378",
+     "series": "S032718"
+    },
+    "section3_street_id": "W0378",
+    "note": ""
+   }
+  }
+ ]
+}

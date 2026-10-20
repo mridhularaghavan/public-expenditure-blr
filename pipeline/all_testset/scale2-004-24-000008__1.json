@@ -1,0 +1,62 @@
+{
+ "file": "004-24-000008__1",
+ "job_from_filename": "004-24-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0299",
+   "segment_no": "4/S-W0299/S13263",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Allalasandra Lake to LBS Nagara Road",
+   "total_length_m": 442.94,
+   "job_no": "004-24-000008",
+   "work_name": "Restoration of BWSSB road cutting portion in LBS Nagara Census block No.130/1 and 130/2 131/2 in Yelahanka New Town ward No:04",
+   "sanctioned_amount": 3804000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-10/WO-18/2023-24",
+   "work_order_date": "2024-03-06",
+   "extension_days": 0,
+   "dlp_from": "2024-06-26",
+   "dlp_to": "2025-06-25",
+   "contractor_name": "BRMohan",
+   "contractor_reg_no": "CBSC2CIVIL58712019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 442.94,
+     "start": [
+      13.097003140696334,
+      77.5923264026642
+     ],
+     "end": [
+      13.093204625224557,
+      77.5911730527878
+     ],
+     "from_landmark": "Allalasandra Lake to LBS Nagara Road",
+     "to_landmark": "Allalasandra Lake to LBS Nagara Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0299",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0299",
+     "series": "S13263"
+    },
+    "section3_street_id": "W0299",
+    "note": ""
+   }
+  }
+ ]
+}

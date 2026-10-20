@@ -1,0 +1,101 @@
+{
+ "file": "067-23-000001__2",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0174",
+    "W0165",
+    "W0170",
+    "W0167",
+    "W0175",
+    "W0171"
+   ],
+   "street_id": "W0174",
+   "segment_no": "67/C-W0174/S010129",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "19th H Main 19th G Main 19th F Main Nagarapura",
+   "total_length_m": 639.48,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.67 AND 102",
+   "sanctioned_amount": 219200000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-02-17",
+   "dlp_to": "2026-02-17",
+   "contractor_name": "SRINIVASA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 217.35,
+     "start": [
+      13.004031,
+      77.551329
+     ],
+     "end": [
+      13.002087,
+      77.551616
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 212.73,
+     "start": [
+      13.004089,
+      77.551817
+     ],
+     "end": [
+      13.002178,
+      77.55204
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 209.4,
+     "start": [
+      13.004136,
+      77.552265
+     ],
+     "end": [
+      13.002254,
+      77.552474
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0174",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "C",
+     "street_id": "W0174",
+     "series": "S010129"
+    },
+    "section3_street_id": "W0174",
+    "note": ""
+   }
+  }
+ ]
+}

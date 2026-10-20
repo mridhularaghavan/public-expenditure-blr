@@ -1,0 +1,621 @@
+{
+ "file": "006-23-000001__4",
+ "job_from_filename": "006-23-000001",
+ "n_sheets": 6,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0018",
+    "W0023",
+    "W0013",
+    "W0011",
+    "W0011",
+    "W0013",
+    "W0022",
+    "W0023"
+   ],
+   "street_id": "W0018",
+   "segment_no": "6/S-W0018/S4170",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "MCECHS layout",
+   "total_length_m": 332.72,
+   "job_no": "005-23-000001",
+   "work_name": "Package 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "BBMP",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 102.05,
+     "start": [
+      13.069330111658052,
+      77.62718331815451
+     ],
+     "end": [
+      13.06934683316725,
+      77.62812531007513
+     ],
+     "from_landmark": "6th Cross",
+     "to_landmark": "3rd Cross",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 68.6,
+     "start": [
+      13.069301963393217,
+      77.62746094867468
+     ],
+     "end": [
+      13.068692241097501,
+      77.62736440652432
+     ],
+     "from_landmark": "6th Cross",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 75.97,
+     "start": [
+      13.069301963393217,
+      77.62781493685948
+     ],
+     "end": [
+      13.068629598312206,
+      77.62769050474726
+     ],
+     "from_landmark": "6th Cross",
+     "to_landmark": "4th Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 86.1,
+     "start": [
+      13.069314491925386,
+      77.6281367443002
+     ],
+     "end": [
+      13.068548162635677,
+      77.62802303910273
+     ],
+     "from_landmark": "6th Cross",
+     "to_landmark": "3rd Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0018",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W0018",
+     "series": "S4170"
+    },
+    "section3_street_id": "W0018",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0032",
+   "segment_no": "5/S-W0032/S4156",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "BSF STF Layout",
+   "total_length_m": 103.2,
+   "job_no": "006-23-000001",
+   "work_name": "Package 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-28",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "CBSC1CIVIL171572021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 103.2,
+     "start": [
+      13.124613972506877,
+      77.63040806725957
+     ],
+     "end": [
+      13.124653203975269,
+      77.62945588975796
+     ],
+     "from_landmark": "Main ROad",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0032",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0032",
+     "series": "S4156"
+    },
+    "section3_street_id": "W0032",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1278",
+    "W2227",
+    "W2225",
+    "W1278",
+    "W2211",
+    "W2221",
+    "W2223",
+    "W2219",
+    "W2149",
+    "W1278",
+    "W2211",
+    "W2151",
+    "W2181"
+   ],
+   "street_id": "W2225",
+   "segment_no": "5/S-W2225/S4152",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Royal enclave Layout",
+   "total_length_m": 675.76,
+   "job_no": "006-23-000001",
+   "work_name": "Package 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-22",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "CBSC1CIVIL171572021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 161.86,
+     "start": [
+      13.064107727360485,
+      77.62010067701341
+     ],
+     "end": [
+      13.063013620197928,
+      77.6197050511837
+     ],
+     "from_landmark": "Royal Enclave Cross Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 244.46,
+     "start": [
+      13.063398125522413,
+      77.61966882251166
+     ],
+     "end": [
+      13.063300022447475,
+      77.61741578278955
+     ],
+     "from_landmark": "Royal Enclave 5th Cross",
+     "to_landmark": "2md Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 269.44,
+     "start": [
+      13.062837909401827,
+      77.61739164590837
+     ],
+     "end": [
+      13.064650533335328,
+      77.61666171580553
+     ],
+     "from_landmark": "Royal Enclave 2nd main",
+     "to_landmark": "1st Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W2225",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W2225",
+     "series": "S4152"
+    },
+    "section3_street_id": "W2225",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0136",
+    "W0168",
+    "W0287",
+    "W0297",
+    "W0168",
+    "W0297",
+    "W0168"
+   ],
+   "street_id": "W0287",
+   "segment_no": "5/S-W0287/S4149",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kattigenahalli",
+   "total_length_m": 398.41,
+   "job_no": "006-23-000001",
+   "work_name": "Package 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "CBSC1CIVIL171572021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 303.52,
+     "start": [
+      13.11771281422062,
+      77.62605385836856
+     ],
+     "end": [
+      13.118902822288465,
+      77.62760035715887
+     ],
+     "from_landmark": "Doddamma Temple",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 72.14,
+     "start": [
+      13.118910368653578,
+      77.62734411406115
+     ],
+     "end": [
+      13.118266023527363,
+      77.62726664006328
+     ],
+     "from_landmark": "MainRoad",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 22.75,
+     "start": [
+      13.118590641342957,
+      77.62727277246145
+     ],
+     "end": [
+      13.118590641342957,
+      77.6270627026381
+     ],
+     "from_landmark": "Main ROad",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0287",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0287",
+     "series": "S4149"
+    },
+    "section3_street_id": "W0287",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0128",
+    "W0130",
+    "W0132",
+    "W0257",
+    "W0259",
+    "W0261",
+    "W0265",
+    "W0265",
+    "W0235",
+    "W0247"
+   ],
+   "street_id": "W0259",
+   "segment_no": "5/S-W0259/S4148",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kuvempunagara Main Road, Manjunatha layout Shivapura",
+   "total_length_m": 976.8,
+   "job_no": "006-23-000001",
+   "work_name": "Package 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "CBSC1CIVIL171572021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 417.42,
+     "start": [
+      13.12167087513813,
+      77.62495957685454
+     ],
+     "end": [
+      13.118269216409493,
+      77.62472715486099
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting toRoad"
+    },
+    {
+     "n": 2,
+     "length_m": 244.85,
+     "start": [
+      13.121747788953126,
+      77.62526314168372
+     ],
+     "end": [
+      13.120409770635435,
+      77.62610641551537
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "W0261",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 133.09,
+     "start": [
+      13.121762003408366,
+      77.62557286002618
+     ],
+     "end": [
+      13.120571344449317,
+      77.62544771245027
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 131.38,
+     "start": [
+      13.121533300231821,
+      77.62143956807772
+     ],
+     "end": [
+      13.120352012147762,
+      77.62141572987413
+     ],
+     "from_landmark": "MainRoad",
+     "to_landmark": "Ch 13100 mtrs",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 5,
+     "length_m": 50.06,
+     "start": [
+      13.119493924100587,
+      77.62222910189767
+     ],
+     "end": [
+      13.119938245780984,
+      77.62236551198673
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0259",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0259",
+     "series": "S4148"
+    },
+    "section3_street_id": "W0259",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0076",
+    "W0151",
+    "W0157",
+    "W0166",
+    "W00890",
+    "W0345",
+    "W0335",
+    "W0353",
+    "W0357",
+    "W0361",
+    "W0365",
+    "W0369",
+    "W0371",
+    "W0170",
+    "W0347",
+    "W0004",
+    "W0005"
+   ],
+   "street_id": "W0347",
+   "segment_no": "5/S-W0347/S4146",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Vinayakangara, Dwarakangara and Kalidasa layout Bhagath Enclave Near Reva collage",
+   "total_length_m": 700.11,
+   "job_no": "006-23-000001",
+   "work_name": "Package 01 (Consists of 5 Works)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/80/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "AGNarayanaswamy",
+   "contractor_reg_no": "CBSC1CIVIL171572021",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 71.88,
+     "start": [
+      13.120119500490887,
+      77.61556901230361
+     ],
+     "end": [
+      13.120038186830447,
+      77.61622752927141
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "W0163",
+     "work_type": "Asphalting",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 431.74,
+     "start": [
+      13.119242408807867,
+      77.63299768911273
+     ],
+     "end": [
+      13.119280140658683,
+      77.62903162002793
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "2nd Cross",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drain and Culverts"
+    },
+    {
+     "n": 9,
+     "length_m": 118.86,
+     "start": [
+      13.116774155021409,
+      77.62933392178705
+     ],
+     "end": [
+      13.11571765127774,
+      77.62917235110032
+     ],
+     "from_landmark": "Kalidasa Layout Cross Road",
+     "to_landmark": "Near lake",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 77.63,
+     "start": [
+      13.121262540512879,
+      77.61739628348408
+     ],
+     "end": [
+      13.121959510378135,
+      77.61743799977923
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0347",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0347",
+     "series": "S4146"
+    },
+    "section3_street_id": "W0347",
+    "note": ""
+   }
+  }
+ ]
+}

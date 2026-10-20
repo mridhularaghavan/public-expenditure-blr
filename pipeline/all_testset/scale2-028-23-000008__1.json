@@ -1,0 +1,72 @@
+{
+ "file": "028-23-000008__1",
+ "job_from_filename": "028-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2287",
+    "W2281",
+    "W1161",
+    "W1171",
+    "W1173",
+    "W1169",
+    "W1177",
+    "W0792",
+    "W0794"
+   ],
+   "street_id": "W1173",
+   "segment_no": "40/S-W1173/S13009",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "5th Crs",
+   "significant_landmark": "Presidency School",
+   "total_length_m": 538.97,
+   "job_no": "028-23-000008",
+   "work_name": "Repairs and Maintainance of Footpath in Doddabidrakallu Ward Limits in Ward No-28 of Herohalli Sub-Division For the Year 2022-23",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "128/22-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 90,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2025-12-30",
+   "contractor_name": "JKShukesh",
+   "contractor_reg_no": "CBSC1CIVIL118472019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 538.97,
+     "start": [
+      13.014080851024838,
+      77.4908208847046
+     ],
+     "end": [
+      13.017269075810677,
+      77.48893260955812
+     ],
+     "from_landmark": "Presidency School",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W1173",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1173",
+     "series": "S13009"
+    },
+    "section3_street_id": "W1173",
+    "note": ""
+   }
+  }
+ ]
+}

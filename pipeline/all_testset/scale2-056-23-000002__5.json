@@ -1,0 +1,374 @@
+{
+ "file": "056-23-000002__5",
+ "job_from_filename": "056-23-000002",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0074",
+    "W0083",
+    "W0068",
+    "W0070",
+    "W0396",
+    "W0396",
+    "W0404",
+    "W0275",
+    "W0279"
+   ],
+   "street_id": "W004",
+   "segment_no": "56/S-W0404/S12478",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "A.Narayanapura",
+   "total_length_m": 278.39,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of compound wall around Hanuman Park and improvement of roads and Drains in ward no 56. A narayanapura",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(16)/92/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2024-05-17",
+   "contractor_name": "KALLURIDASARADHARAMMIREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL1452021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 71.77,
+     "start": [
+      13.000303067340212,
+      77.6733183860779
+     ],
+     "end": [
+      12.999701970586852,
+      77.67355978488924
+     ],
+     "from_landmark": "W0083",
+     "to_landmark": "W0083",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 62.82,
+     "start": [
+      12.996419433939405,
+      77.67813026905061
+     ],
+     "end": [
+      12.996942133763596,
+      77.67835021018983
+     ],
+     "from_landmark": "W0223",
+     "to_landmark": "W0223",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 56.25,
+     "start": [
+      12.996523973992288,
+      77.67802298069002
+     ],
+     "end": [
+      12.99701531165115,
+      77.67814636230469
+     ],
+     "from_landmark": "W0223",
+     "to_landmark": "W0223",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 87.55,
+     "start": [
+      12.995462890411257,
+      77.6818370819092
+     ],
+     "end": [
+      12.995559590334297,
+      77.68263906240465
+     ],
+     "from_landmark": "W0404",
+     "to_landmark": "W0404",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0404",
+     "series": "S12478"
+    },
+    "section3_street_id": "W004",
+    "note": "conflict W0404 vs W004"
+   },
+   "job_no_as_read": "056-23-0000"
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0431",
+    "W0427",
+    "W0423",
+    "W0431",
+    "W0427"
+   ],
+   "street_id": "W0431",
+   "segment_no": "56/S-W0431/S5422",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "indragandhi street",
+   "total_length_m": 115.31,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of compound wall around Hanuman Park and improvement of roads and Drains in ward no 56. A narayanapura",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(16)/92/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2026-05-17",
+   "contractor_name": "Kalluridasaradharamireddy",
+   "contractor_reg_no": "BBMPC1CIVIL1452021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 24.27,
+     "start": [
+      12.98820636847432,
+      77.67534613609314
+     ],
+     "end": [
+      12.988424603002478,
+      77.67534479498865
+     ],
+     "from_landmark": "4th main",
+     "to_landmark": "4th main",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 1,
+     "length_m": 91.04,
+     "start": [
+      12.98819068694396,
+      77.67499879002571
+     ],
+     "end": [
+      12.988479488302746,
+      77.67556339502336
+     ],
+     "from_landmark": "4th main indragandhi street",
+     "to_landmark": "4th main",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0431",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0431",
+     "series": "S5422"
+    },
+    "section3_street_id": "W0431",
+    "note": ""
+   },
+   "job_no_as_read": "056-23-00002"
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0025",
+    "W0025",
+    "W0019",
+    "W0042",
+    "W0019"
+   ],
+   "street_id": null,
+   "segment_no": "81/S-W0017/S5420",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Ramanjanappa layout",
+   "total_length_m": 392.63,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of compound wall around Hanuman Park and improvement of roads and Drains in ward no 56. A narayanapura",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 88.93,
+     "start": [
+      12.98931060708162,
+      77.6766872406006
+     ],
+     "end": [
+      12.990110360262163,
+      77.67666872406006
+     ],
+     "from_landmark": "5th cross Ramanjanappa layout",
+     "to_landmark": "5th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 36.36,
+     "start": [
+      12.98925049481041,
+      77.67670065164567
+     ],
+     "end": [
+      12.98892379742985,
+      77.67671406269075
+     ],
+     "from_landmark": "5th cross Ramanjanappa layout",
+     "to_landmark": "5th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 90.57,
+     "start": [
+      12.989011036026216,
+      77.67639756202698
+     ],
+     "end": [
+      12.989296232409385,
+      77.67642304301262
+     ],
+     "from_landmark": "4th cross Ramanjanappa layout",
+     "to_landmark": "4th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 7,
+     "length_m": 58.14,
+     "start": [
+      12.98925049481041,
+      77.67640292644502
+     ],
+     "end": [
+      12.988727778795274,
+      77.6764163374901
+     ],
+     "from_landmark": "4th cross Ramanjanappa layout",
+     "to_landmark": "4th cross",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0017",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0017",
+     "series": "S5420"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "handwritten list / estimate",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "056-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "estimate certificate Kannada",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 56,
+   "ward_name": "A narayanapura",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": "Construction of compound wall around Hanuman Park and improvement of roads and Drains in ward no 56. A narayanapura",
+   "total_length_m": null,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of compound wall around Hanuman Park and improvement of roads and Drains in ward no 56. A narayanapura",
+   "sanctioned_amount": 1034359800,
+   "sanctioned_year": null,
+   "work_order_no": "EE/KPD/TND/NPW/04(16)/92/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

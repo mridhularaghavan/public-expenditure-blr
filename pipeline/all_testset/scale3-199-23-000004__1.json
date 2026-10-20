@@ -1,0 +1,67 @@
+{
+ "file": "199-23-000004__1",
+ "job_from_filename": "199-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0183",
+    "W0194",
+    "W0174",
+    "W0179"
+   ],
+   "street_id": "W0174",
+   "segment_no": "178/S-W0174/S12048",
+   "ward_no": 178,
+   "ward_name": "Sarakki",
+   "zone": "South",
+   "street_name": "16th Crs, 6th Phase",
+   "significant_landmark": "near by outer ring road",
+   "total_length_m": 277.69,
+   "job_no": "199-23-000004",
+   "work_name": "Improvements to footpath in 6th phase J P Nagar in ward No. 199(old no.178)(Old No. 179)",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "199-23-000004",
+   "work_order_date": "2023-02-04",
+   "extension_days": 90,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-22",
+   "contractor_name": "GirishV",
+   "contractor_reg_no": "CBSC2CIVIL93032023",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 277.69,
+     "start": [
+      12.905808510112411,
+      77.58037984371187
+     ],
+     "end": [
+      12.90575883550914,
+      77.58294135332109
+     ],
+     "from_landmark": "29th main to 33rd main",
+     "to_landmark": "near by outer ring road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting at 16th cross j p nagar 6th phase"
+    }
+   ],
+   "road": {
+    "road_key": "W0174",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "178",
+     "kind": "S",
+     "street_id": "W0174",
+     "series": "S12048"
+    },
+    "section3_street_id": "W0174",
+    "note": ""
+   }
+  }
+ ]
+}

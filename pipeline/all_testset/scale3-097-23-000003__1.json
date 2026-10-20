@@ -1,0 +1,285 @@
+{
+ "file": "097-23-000003__1",
+ "job_from_filename": "097-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0344",
+    "W0359",
+    "W0344",
+    "W0301",
+    "W0330",
+    "W0359",
+    "W0333",
+    "W0355",
+    "W0345",
+    "W0329",
+    "W0325",
+    "W0351",
+    "W0341",
+    "W0335",
+    "W0327",
+    "W0323",
+    "W0311",
+    "W0305",
+    "W0301",
+    "W0305",
+    "W0359",
+    "W0355",
+    "W0351",
+    "W0345",
+    "W0341",
+    "W0335",
+    "W0330",
+    "W0329",
+    "W0330",
+    "W0327"
+   ],
+   "street_id": "W0301",
+   "segment_no": "30/S-W0301/S1057",
+   "ward_no": 30,
+   "ward_name": "Kadugondanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "PILLANNA GARDEN, TH MAIN",
+   "total_length_m": 610.93,
+   "job_no": "097-23-000003",
+   "work_name": "IMPROVEMENTS TO FOOTPATH AT 8TH MAIN PILLANNA GARDEN AND SURROUNDING AREA IN WARD NO.97, VENKATESHAPURA",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/88/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-04-18",
+   "dlp_to": "2024-04-17",
+   "contractor_name": "BPSHANMUGAM",
+   "contractor_reg_no": "BBMPC1CIVIL92021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 60.13,
+     "start": [
+      13.011204038672004,
+      77.61942475874042
+     ],
+     "end": [
+      13.010683982205853,
+      77.61927276758331
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0346",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING OF DRAINS"
+    },
+    {
+     "n": 3,
+     "length_m": 100.58,
+     "start": [
+      13.010942557939227,
+      77.61938899618262
+     ],
+     "end": [
+      13.010744994491724,
+      77.62029498234435
+     ],
+     "from_landmark": "W0359",
+     "to_landmark": "W0346",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING OF DRAINS"
+    },
+    {
+     "n": 4,
+     "length_m": 6.03,
+     "start": [
+      13.01146990175099,
+      77.61771366000632
+     ],
+     "end": [
+      13.011462633560498,
+      77.6177687938538
+     ],
+     "from_landmark": "W0301",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 1,
+     "length_m": 390.15,
+     "start": [
+      13.011554414453874,
+      77.61657119468417
+     ],
+     "end": [
+      13.011147667058635,
+      77.62014745619358
+     ],
+     "from_landmark": "W0299",
+     "to_landmark": "W0311",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING WORK"
+    },
+    {
+     "n": 5,
+     "length_m": 6.48,
+     "start": [
+      13.01143212750773,
+      77.61803850351899
+     ],
+     "end": [
+      13.011427866809326,
+      77.61809810955616
+     ],
+     "from_landmark": "W0305",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 6,
+     "length_m": 6.21,
+     "start": [
+      13.011201662020456,
+      77.6194575371651
+     ],
+     "end": [
+      13.011210378066815,
+      77.61940091310163
+     ],
+     "from_landmark": "W0359",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 7,
+     "length_m": 6.21,
+     "start": [
+      13.011245242169396,
+      77.61916249561312
+     ],
+     "end": [
+      13.011236526124272,
+      77.6192191196766
+     ],
+     "from_landmark": "W0355",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 8,
+     "length_m": 5.53,
+     "start": [
+      13.011268484875123,
+      77.6189270584332
+     ],
+     "end": [
+      13.011262674178965,
+      77.61897772204313
+     ],
+     "from_landmark": "W0355",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 5.85,
+     "start": [
+      13.011291727578685,
+      77.61871248275901
+     ],
+     "end": [
+      13.011285916922958,
+      77.61876612667757
+     ],
+     "from_landmark": "W0351",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVE"
+    },
+    {
+     "n": 10,
+     "length_m": 5.21,
+     "start": [
+      13.011320780974994,
+      77.61848598617765
+     ],
+     "end": [
+      13.011314970280045,
+      77.61853366964262
+     ],
+     "from_landmark": "W0345",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 11,
+     "length_m": 6.17,
+     "start": [
+      13.011344023673646,
+      77.61824160823555
+     ],
+     "end": [
+      13.01133821301914,
+      77.61829823246275
+     ],
+     "from_landmark": "W0345",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 12,
+     "length_m": 5.57,
+     "start": [
+      13.011410846450033,
+      77.61769026799799
+     ],
+     "end": [
+      13.011402130450618,
+      77.61774093177156
+     ],
+     "from_landmark": "W0329",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 13,
+     "length_m": 6.81,
+     "start": [
+      13.011428278487857,
+      77.61736840448665
+     ],
+     "end": [
+      13.011434089140248,
+      77.61743098900374
+     ],
+     "from_landmark": "W0327",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0301",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "30",
+     "kind": "S",
+     "street_id": "W0301",
+     "series": "S1057"
+    },
+    "section3_street_id": "W0301",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "file": "054-23-000001__6",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0067",
+    "W0156",
+    "W0158",
+    "W0152",
+    "W0063",
+    "W0136",
+    "W0138"
+   ],
+   "street_id": "W0136",
+   "segment_no": "43/S-W0136/S8598",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": "6th Main Rd",
+   "significant_landmark": "JAI MARUTHINAGARA",
+   "total_length_m": 375.15,
+   "job_no": "054-23-000001",
+   "work_name": "PROVIDING CC TO 7TH CROSS J.C.NAGARA NEAR CHOWDESHWARI TEMPLE IN WARD NO.54 JAI MARUTHINAGARA",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/96/2022-23",
+   "work_order_date": "2023-02-01",
+   "extension_days": 0,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2026-06-12",
+   "contractor_name": "DIWAKARBE",
+   "contractor_reg_no": "3075",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 199.24,
+     "start": [
+      13.016001630704292,
+      77.53213226795198
+     ],
+     "end": [
+      13.016289093049302,
+      77.53219395875931
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 175.91,
+     "start": [
+      13.016962014962298,
+      77.53258019685747
+     ],
+     "end": [
+      13.017096599125663,
+      77.53337278962137
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0136",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0136",
+     "series": "S8598"
+    },
+    "section3_street_id": "W0136",
+    "note": ""
+   }
+  }
+ ]
+}

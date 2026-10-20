@@ -1,0 +1,62 @@
+{
+ "file": "198-23-000010__1",
+ "job_from_filename": "198-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0065",
+   "segment_no": "170/S-W0065/S4146",
+   "ward_no": 170,
+   "ward_name": "Jayanagara East",
+   "zone": "South",
+   "street_name": "9th Block Jayanagar",
+   "significant_landmark": "Bilal Masjid",
+   "total_length_m": 168.35,
+   "job_no": "198-23-000010",
+   "work_name": "Improvements to drains and footpath of 39th cross from 39th cross from Bilal masjid to BG Road in ward No. 198 J P Nagara",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/JN/TEND/WO/PR/89/22-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 90,
+   "dlp_from": "2023-04-27",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "MAHADEVATS",
+   "contractor_reg_no": "BBMPC1CIVIL82021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 168.35,
+     "start": [
+      12.920438558380367,
+      77.5985035300255
+     ],
+     "end": [
+      12.920469929972288,
+      77.60005652904512
+     ],
+     "from_landmark": "Bilal masjid",
+     "to_landmark": "BG Road",
+     "work_type": "Footpath Layering",
+     "other_work": "Culvert work"
+    }
+   ],
+   "road": {
+    "road_key": "W0065",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "170",
+     "kind": "S",
+     "street_id": "W0065",
+     "series": "S4146"
+    },
+    "section3_street_id": "W0065",
+    "note": ""
+   }
+  }
+ ]
+}

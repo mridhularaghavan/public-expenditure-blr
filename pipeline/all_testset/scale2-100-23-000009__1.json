@@ -1,0 +1,218 @@
+{
+ "file": "100-23-000009__1",
+ "job_from_filename": "100-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0219",
+    "W0391",
+    "W0389",
+    "W0336",
+    "W0405",
+    "W0399",
+    "W0397",
+    "W0403",
+    "W0391",
+    "W0389",
+    "W0336",
+    "W0405",
+    "W0399",
+    "W0397",
+    "W0403",
+    "W0391",
+    "W0389",
+    "W0336",
+    "W0405",
+    "W0399",
+    "W0397",
+    "W0403",
+    "W0389",
+    "W0389",
+    "W0219",
+    "W0219",
+    "W0219"
+   ],
+   "street_id": "W0336",
+   "segment_no": "27/S-W0336/S12686",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "Ramamurthy Nagar Rd",
+   "significant_landmark": "BANASAWADI SUB REGISTER OFFICE",
+   "total_length_m": 1232.61,
+   "job_no": "100-23-000009",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT BANASAWADI VILLAGE SURROUNDING AREA IN WARD NO.100, BANASAWADI",
+   "sanctioned_amount": 5900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/124/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 8,
+   "dlp_from": "2023-12-30",
+   "dlp_to": "2024-12-29",
+   "contractor_name": "KNSRINIVAS",
+   "contractor_reg_no": "BBMPC1CIVIL1822021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 187.57,
+     "start": [
+      13.012640909830985,
+      77.64779180288316
+     ],
+     "end": [
+      13.014313436022913,
+      77.64801710844041
+     ],
+     "from_landmark": "W0235",
+     "to_landmark": "W0056",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 5,
+     "length_m": 153.2,
+     "start": [
+      13.01372674647951,
+      77.65628233551979
+     ],
+     "end": [
+      13.013657493501912,
+      77.65769451856615
+     ],
+     "from_landmark": "W0385",
+     "to_landmark": "W0407",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 153.36,
+     "start": [
+      13.013741119736588,
+      77.65628233104233
+     ],
+     "end": [
+      13.013669253442865,
+      77.65770256519318
+     ],
+     "from_landmark": "W0385",
+     "to_landmark": "W0407 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 7,
+     "length_m": 152.93,
+     "start": [
+      13.01371498654128,
+      77.65628233551979
+     ],
+     "end": [
+      13.013643120239987,
+      77.65769183635712
+     ],
+     "from_landmark": "W0385",
+     "to_landmark": "W0407 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 9,
+     "length_m": 99.59,
+     "start": [
+      13.013765946269565,
+      77.65654116868974
+     ],
+     "end": [
+      13.014645326597357,
+      77.65671551227571
+     ],
+     "from_landmark": "W0389",
+     "to_landmark": "ORR RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 10,
+     "length_m": 99.82,
+     "start": [
+      13.013767252929123,
+      77.65651971101762
+     ],
+     "end": [
+      13.014649246562124,
+      77.65669137239458
+     ],
+     "from_landmark": "W0389",
+     "to_landmark": "ORR LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 2,
+     "length_m": 188.55,
+     "start": [
+      13.012672269800879,
+      77.64782935380937
+     ],
+     "end": [
+      13.014352635720199,
+      77.64806270599367
+     ],
+     "from_landmark": "W0235",
+     "to_landmark": "W0056 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 188.22,
+     "start": [
+      13.012630456506804,
+      77.64775961637498
+     ],
+     "end": [
+      13.014308209396134,
+      77.64799028635026
+     ],
+     "from_landmark": "W0235",
+     "to_landmark": "W0056 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 9.37,
+     "start": [
+      13.014449328280355,
+      77.6479956507683
+     ],
+     "end": [
+      13.014438875032418,
+      77.64808148145677
+     ],
+     "from_landmark": "RCC CULVERT",
+     "to_landmark": "CULVERT W0056",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0336",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0336",
+     "series": "S12686"
+    },
+    "section3_street_id": "W0336",
+    "note": ""
+   }
+  }
+ ]
+}

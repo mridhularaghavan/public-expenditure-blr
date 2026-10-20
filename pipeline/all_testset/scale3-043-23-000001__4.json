@@ -1,0 +1,130 @@
+{
+ "file": "043-23-000001__4",
+ "job_from_filename": "043-23-000001__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0269",
+    "W0267",
+    "W0273",
+    "W0247",
+    "W0268",
+    "W0255",
+    "W0253",
+    "W0251",
+    "W0261",
+    "W0245",
+    "W0259",
+    "W0265",
+    "W0268",
+    "W0259",
+    "W0268",
+    "W0261",
+    "W0181",
+    "W0175",
+    "W0240"
+   ],
+   "street_id": "W0268",
+   "segment_no": "43/S-W0268/S3102",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "Jai Maruthinagara and surroundings area",
+   "total_length_m": 787.8,
+   "job_no": "043-23-000001",
+   "work_name": "PACKAGE-1 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": 0,
+   "dlp_from": "2023-03-09",
+   "dlp_to": "2025-03-09",
+   "contractor_name": "GOPALKRISHNA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 255.47,
+     "start": [
+      13.007902895478649,
+      77.53428339958192
+     ],
+     "end": [
+      13.009706121760399,
+      77.5329101085663
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "DEVELOPMENT OF ROADS AND DRAINS"
+    },
+    {
+     "n": 3,
+     "length_m": 149.79,
+     "start": [
+      13.008195593969369,
+      77.53288328647615
+     ],
+     "end": [
+      13.009340250821472,
+      77.53360211849214
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "DEVELOPMENT OF ROADS AND DRAINS"
+    },
+    {
+     "n": 4,
+     "length_m": 146.84,
+     "start": [
+      13.008111965864412,
+      77.53304958343507
+     ],
+     "end": [
+      13.009240942902053,
+      77.53375232219697
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "DEVELOPMENT OF ROADS AND DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 235.7,
+     "start": [
+      13.009361157746808,
+      77.53617167472841
+     ],
+     "end": [
+      13.009747935547612,
+      77.5382047891617
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "DEVELOPMENT OF ROADS AND DRAINS"
+    }
+   ],
+   "road": {
+    "road_key": "W0268",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0268",
+     "series": "S3102"
+    },
+    "section3_street_id": "W0268",
+    "note": ""
+   }
+  }
+ ]
+}

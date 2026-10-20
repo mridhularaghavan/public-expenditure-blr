@@ -1,0 +1,100 @@
+{
+ "file": "157-23-000010__2",
+ "job_from_filename": "157-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0001",
+    "W0003",
+    "W0016",
+    "W0018",
+    "W0018"
+   ],
+   "street_id": "W0016",
+   "segment_no": "123/S-W0016/S12029",
+   "ward_no": 123,
+   "ward_name": "Vijayanagara",
+   "zone": "South",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Fifth main road and sixth main road",
+   "total_length_m": 831.6,
+   "job_no": "157-23-000010",
+   "work_name": "Improvements to roads at 5th Main & 6th Main road in Ward No 157 Vijayanagar.",
+   "sanctioned_amount": 5200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/137/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2023-03-23",
+   "dlp_to": "2025-03-24",
+   "contractor_name": "GnanendramurthyMD",
+   "contractor_reg_no": "CBSc1CIVIL13045202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 458.66,
+     "start": [
+      12.972943850854447,
+      77.53981947898866
+     ],
+     "end": [
+      12.971584697764373,
+      77.54381597042085
+     ],
+     "from_landmark": "Service road",
+     "to_landmark": "4th cross road",
+     "work_type": "Asphalting",
+     "other_work": "Re Surfacing"
+    },
+    {
+     "n": 3,
+     "length_m": 198.7,
+     "start": [
+      12.972776570874927,
+      77.53905236721039
+     ],
+     "end": [
+      12.97220677260041,
+      77.54079043865204
+     ],
+     "from_landmark": "Sservice road",
+     "to_landmark": "4th cross",
+     "work_type": "Asphalting",
+     "other_work": "Re Surfacing"
+    },
+    {
+     "n": 4,
+     "length_m": 165.8,
+     "start": [
+      12.972133587406333,
+      77.54098892211914
+     ],
+     "end": [
+      12.9716526559527,
+      77.5424373149872
+     ],
+     "from_landmark": "Service road",
+     "to_landmark": "4th cross road",
+     "work_type": "Asphalting",
+     "other_work": "Re Surfacing"
+    }
+   ],
+   "road": {
+    "road_key": "W0016",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "123",
+     "kind": "S",
+     "street_id": "W0016",
+     "series": "S12029"
+    },
+    "section3_street_id": "W0016",
+    "note": ""
+   }
+  }
+ ]
+}

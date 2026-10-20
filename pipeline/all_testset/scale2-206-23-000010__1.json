@@ -1,0 +1,99 @@
+{
+ "file": "206-23-000010__1",
+ "job_from_filename": "206-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0290",
+    "W0099",
+    "W0097",
+    "W0286",
+    "W0290"
+   ],
+   "street_id": "W0097",
+   "segment_no": "183/S-W0097/S11916",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "2nd A Crs",
+   "significant_landmark": "Syndicate Bank Coloney",
+   "total_length_m": 161.02,
+   "job_no": "206-23-000010",
+   "work_name": "Improvements Roads and Drain in syndicente bank colony and surrounding areas in Ward No-206 Padmanabha Nagar (Old Ward No-182).",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/132/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-17",
+   "dlp_to": "2024-06-16",
+   "contractor_name": "HCashok",
+   "contractor_reg_no": "BBMPC1CIVIL3912022",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 155.09,
+     "start": [
+      12.922252875636763,
+      77.5545220077038
+     ],
+     "end": [
+      12.921856811827176,
+      77.5558939576149
+     ],
+     "from_landmark": "7th Main",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 12,
+     "length_m": 3.33,
+     "start": [
+      12.922166440972838,
+      77.55595548078418
+     ],
+     "end": [
+      12.922157127595154,
+      77.55598464980723
+     ],
+     "from_landmark": "w0097",
+     "to_landmark": "7th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 25,
+     "length_m": 2.6,
+     "start": [
+      12.92185419754252,
+      77.55589798092844
+     ],
+     "end": [
+      12.92183181272902,
+      77.55589110776785
+     ],
+     "from_landmark": "w0290",
+     "to_landmark": "w0099",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R new culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0097",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0097",
+     "series": "S11916"
+    },
+    "section3_street_id": "W0097",
+    "note": ""
+   }
+  }
+ ]
+}

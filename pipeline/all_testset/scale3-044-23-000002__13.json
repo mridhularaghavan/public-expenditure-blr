@@ -1,0 +1,103 @@
+{
+ "file": "044-23-000002__13",
+ "job_from_filename": "044-23-000002__13",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0228",
+    "W0199",
+    "W0232",
+    "W0230",
+    "W0232",
+    "W0199",
+    "W0234",
+    "W0238"
+   ],
+   "street_id": "W0232",
+   "segment_no": "44/S-W0232/S4218",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": "Circular Rd -3 Mig Block",
+   "significant_landmark": "Circular road from Kanva Hospital road",
+   "total_length_m": 477.21,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68 IMPROVEMENTS TO ROADS AND DRAINS AT BDA QUARTERS AND DOLLARSE SCHEME NANDINI LAYOUT IN WARD NO.44 MARAPPANAPALYA",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-04-10",
+   "dlp_to": "2026-04-10",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 149.4,
+     "start": [
+      13.012021549612705,
+      77.53872513771059
+     ],
+     "end": [
+      13.012967575989542,
+      77.53969609737398
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 129.76,
+     "start": [
+      13.01223845653187,
+      77.53889679908752
+     ],
+     "end": [
+      13.013134828896117,
+      77.53815382719041
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to Roads and Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 198.05,
+     "start": [
+      13.011864749312014,
+      77.53790974617006
+     ],
+     "end": [
+      13.012816002945494,
+      77.53799557685853
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to Roads and Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0232",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0232",
+     "series": "S4218"
+    },
+    "section3_street_id": "W0232",
+    "note": ""
+   }
+  }
+ ]
+}

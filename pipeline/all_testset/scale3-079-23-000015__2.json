@@ -1,0 +1,100 @@
+{
+ "file": "079-23-000015__2",
+ "job_from_filename": "079-23-000015__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0146",
+    "W0219",
+    "W0217",
+    "W0227",
+    "W0146"
+   ],
+   "street_id": "W0146",
+   "segment_no": "60/S-W0146/S5458",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": "Kandaswamy Rd",
+   "significant_landmark": "Khandaswamy Modaliar Road",
+   "total_length_m": 345.97,
+   "job_no": "079-23-000015",
+   "work_name": "Improvements To Roads & Dains In Kandaswamy Modaliar Road And Surrounding Area In Ward No 79 Sagayapuram",
+   "sanctioned_amount": 1200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000159/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "SriKGunashekar",
+   "contractor_reg_no": "17780",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 148.95,
+     "start": [
+      13.003880112377702,
+      77.61227521007517
+     ],
+     "end": [
+      13.003742262081884,
+      77.61364011763429
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 146.24,
+     "start": [
+      13.003816504106332,
+      77.61227243488304
+     ],
+     "end": [
+      13.003678653735363,
+      77.61361266251748
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 50.78,
+     "start": [
+      13.003422518049446,
+      77.61447626727194
+     ],
+     "end": [
+      13.003587520814675,
+      77.61403953971504
+     ],
+     "from_landmark": "Roagers Road",
+     "to_landmark": "SWD",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0146",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0146",
+     "series": "S5458"
+    },
+    "section3_street_id": "W0146",
+    "note": ""
+   }
+  }
+ ]
+}

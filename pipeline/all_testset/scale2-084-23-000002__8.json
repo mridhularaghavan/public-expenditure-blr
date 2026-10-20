@@ -1,0 +1,403 @@
+{
+ "file": "084-23-000002__8",
+ "job_from_filename": "084-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0408",
+    "W0409",
+    "W0226",
+    "W0224",
+    "W0222",
+    "W0413",
+    "W0411",
+    "W0226",
+    "W0407",
+    "W0405",
+    "W0224",
+    "W0407",
+    "W0405",
+    "W0222",
+    "W1009",
+    "W0528",
+    "W0981",
+    "W1015",
+    "W0524",
+    "W1005",
+    "W1007",
+    "W0526",
+    "W1005",
+    "W1007",
+    "W0524",
+    "W1003",
+    "W0983",
+    "W0985",
+    "W0522",
+    "W0516",
+    "W0518",
+    "W0983",
+    "W0518",
+    "W0445",
+    "W0256",
+    "W0467",
+    "W0277",
+    "W0281",
+    "W0186",
+    "W0190",
+    "W0192",
+    "W0194",
+    "W0180",
+    "W0295",
+    "W0186",
+    "W0309",
+    "W0186",
+    "W0190",
+    "W0196",
+    "W0188",
+    "W0182",
+    "W0184",
+    "W0194"
+   ],
+   "street_id": "W0449",
+   "segment_no": "84/S-W0449/S4262",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Hagaduru Colony Imradihall Nagondanahalli Cros roads ELV Hospital Cross roads sri rama Mandir cross roads",
+   "total_length_m": 1844.48,
+   "job_no": "084-23-000002",
+   "work_name": "Comprehensive development of roads and drains and Footpaths works in ward no 84 and ward no 149 Varthuru of BBMP Mahadevapura constituency, Manya Mukhya Manthrigala Nava Nagaraothana Yojane Annexure 09 works sl.no 37 to 63 (27 works package-24)",
+   "sanctioned_amount": 130000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/20-03/WO/161/2022-23",
+   "work_order_date": "2022-08-26",
+   "extension_days": 0,
+   "dlp_from": "2023-01-30",
+   "dlp_to": "2026-01-30",
+   "contractor_name": "GHUMESHKUMARSRISAICONSTRUCTION",
+   "contractor_reg_no": "CBSC1CIVIL142342020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 105.32,
+     "start": [
+      12.963003565577047,
+      77.74792671203613
+     ],
+     "end": [
+      12.96304538722514,
+      77.74695575237276
+     ],
+     "from_landmark": "kangaroo kids road",
+     "to_landmark": "END",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 15,
+     "length_m": 218.67,
+     "start": [
+      12.967651943350942,
+      77.75849461555482
+     ],
+     "end": [
+      12.974553914904094,
+      77.75855898857118
+     ],
+     "from_landmark": "ELV CARE HEALTH",
+     "to_landmark": "W0226",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 16,
+     "length_m": 130.62,
+     "start": [
+      12.974522550119552,
+      77.75859117507936
+     ],
+     "end": [
+      12.974104352614473,
+      77.75971770286561
+     ],
+     "from_landmark": "W0409",
+     "to_landmark": "END",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 17,
+     "length_m": 147.71,
+     "start": [
+      12.975599405458087,
+      77.75731444358827
+     ],
+     "end": [
+      12.974972111653154,
+      77.75851607322694
+     ],
+     "from_landmark": "ELV MAIN RHS",
+     "to_landmark": "W0409",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 19,
+     "length_m": 130.56,
+     "start": [
+      12.97651943350942,
+      77.75726079940797
+     ],
+     "end": [
+      12.976441022160483,
+      77.75845706462862
+     ],
+     "from_landmark": "ELE HOSPITAL SERVICE ROAD",
+     "to_landmark": "W0411",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 10,
+     "length_m": 43.89,
+     "start": [
+      12.965852649286122,
+      77.76225239038469
+     ],
+     "end": [
+      12.966247336291957,
+      77.76224702596666
+     ],
+     "from_landmark": "sri ram Madir road",
+     "to_landmark": "ch 43 Mtr",
+     "work_type": "Concrete Road",
+     "other_work": "cc drain"
+    },
+    {
+     "n": null,
+     "length_m": 81.34,
+     "start": [
+      12.96580037281456,
+      77.76207000017168
+     ],
+     "end": [
+      12.966456441736746,
+      77.76190638542177
+     ],
+     "from_landmark": "sarkari nayabeke angadi",
+     "to_landmark": "ch 80 mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 2,
+     "length_m": 23.16,
+     "start": [
+      12.965476258445761,
+      77.76312611997128
+     ],
+     "end": [
+      12.965462535852286,
+      77.76291288435459
+     ],
+     "from_landmark": "BIG BOSS BIRYANI BESIDE ROAD",
+     "to_landmark": "CH 23",
+     "work_type": "Concrete Road",
+     "other_work": "NO"
+    },
+    {
+     "n": 6,
+     "length_m": 21.8,
+     "start": [
+      12.965853956197758,
+      77.76277542114259
+     ],
+     "end": [
+      12.965657919373818,
+      77.76277676224709
+     ],
+     "from_landmark": "Sri venkateshwa raswamy back side",
+     "to_landmark": "ch 22",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 8,
+     "length_m": 34.24,
+     "start": [
+      12.96568732490725,
+      77.76275731623173
+     ],
+     "end": [
+      12.965587999535911,
+      77.76267617940903
+     ],
+     "from_landmark": "Sri venkateshwa raswamy back side cross",
+     "to_landmark": "ch 61",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 9,
+     "length_m": 27.53,
+     "start": [
+      12.96579645207875,
+      77.76227787137032
+     ],
+     "end": [
+      12.965549445598194,
+      77.76229530572893
+     ],
+     "from_landmark": "SLD Provision road",
+     "to_landmark": "ch 100 mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 12,
+     "length_m": 124.46,
+     "start": [
+      12.965735027209659,
+      77.7620404958725
+     ],
+     "end": [
+      12.964812345436904,
+      77.76190638542177
+     ],
+     "from_landmark": "Sri rama mandir road",
+     "to_landmark": "ch 125 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 13,
+     "length_m": 41.89,
+     "start": [
+      12.965392615959482,
+      77.76182860136034
+     ],
+     "end": [
+      12.965376932990175,
+      77.76144236326219
+     ],
+     "from_landmark": "Sri Rama Mandir",
+     "to_landmark": "ch 42 Mtr",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 25,
+     "length_m": 108.57,
+     "start": [
+      12.968416796735617,
+      77.75594651699068
+     ],
+     "end": [
+      12.967444462586656,
+      77.75585532188417
+     ],
+     "from_landmark": "Hagaduru colony 2nd cross",
+     "to_landmark": "Ch 110 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 26,
+     "length_m": 121.07,
+     "start": [
+      12.968186782548875,
+      77.75680482387543
+     ],
+     "end": [
+      12.969268892892549,
+      77.75690674781801
+     ],
+     "from_landmark": "krishnappa layout 1st cross",
+     "to_landmark": "Ch 142 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desiliting"
+    },
+    {
+     "n": 20,
+     "length_m": 193.37,
+     "start": [
+      12.969681870961548,
+      77.75169253349306
+     ],
+     "end": [
+      12.967946312944472,
+      77.75157988071442
+     ],
+     "from_landmark": "Vinayaka Layout 1st cross",
+     "to_landmark": "ch 218 Mtrs",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 22,
+     "length_m": 68.71,
+     "start": [
+      12.968683403822347,
+      77.75191783905031
+     ],
+     "end": [
+      12.968066547777573,
+      77.7518802881241
+     ],
+     "from_landmark": "5th main 1st cross",
+     "to_landmark": "ch 69 Mtrs",
+     "work_type": "Others",
+     "other_work": "cc Drain"
+    },
+    {
+     "n": 23,
+     "length_m": 150.34,
+     "start": [
+      12.967925402533108,
+      77.75216460227968
+     ],
+     "end": [
+      12.969274120467325,
+      77.75226116180421
+     ],
+     "from_landmark": "2nd Main road",
+     "to_landmark": "ch 150 Mtrs",
+     "work_type": "Others",
+     "other_work": "cc Drain"
+    },
+    {
+     "n": 24,
+     "length_m": 27.34,
+     "start": [
+      12.969399958222903,
+      77.75170862674715
+     ],
+     "end": [
+      12.969389127084643,
+      77.75196075439455
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "ch 27 Mtrs",
+     "work_type": "Others",
+     "other_work": "cc drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0449",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "S",
+     "street_id": "W0449",
+     "series": "S4262"
+    },
+    "section3_street_id": "W0449",
+    "note": ""
+   }
+  }
+ ]
+}

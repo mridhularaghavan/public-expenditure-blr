@@ -1,0 +1,288 @@
+{
+ "file": "085-23-000004__7",
+ "job_from_filename": "085-23-000004__7",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0740",
+    "W0324",
+    "W0329",
+    "W0310",
+    "W0324",
+    "W0326",
+    "W0329",
+    "W0310",
+    "W0329",
+    "W0306",
+    "W0298",
+    "W0391",
+    "W0682"
+   ],
+   "street_id": "W0391",
+   "segment_no": "149/S-W0391/S11987",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Halasahalli main road,Kunnappa Layout,Lady velankani school road,Eidgah road",
+   "total_length_m": 849.16,
+   "job_no": "085-23-000004",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads dug by Bescom at ward no.54 Hoodi, 82 Garudacharpalya, 83 Kadugudi. 84 Hagaduru, 85 Doddanekundhi and 149 Varthur under Manya Mukya Mantgrigala Amruth Nagarothana Yojane additional Grants in Mahadevapura Constituency Package No Amrtruth MDP-07 G.o Sl no.01 to 23. 23 Works",
+   "sanctioned_amount": 178500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/08-P-7/197/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-24",
+   "dlp_to": "2026-03-23",
+   "contractor_name": "AsphraInfraEngineersPvtLtdAshokAbhijit",
+   "contractor_reg_no": "BBMPC1CIVIL11590",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 308.89,
+     "start": [
+      12.929157000250841,
+      77.75702118870868
+     ],
+     "end": [
+      12.927288019458773,
+      77.759045362418
+     ],
+     "from_landmark": "Halasahalli main road",
+     "to_landmark": "CH 00 to 496",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 71.37,
+     "start": [
+      12.941121322466937,
+      77.74239107965741
+     ],
+     "end": [
+      12.94116318276073,
+      77.74173393844879
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "CH 00 to CH 71",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 106.59,
+     "start": [
+      12.940999402392496,
+      77.7423881739344
+     ],
+     "end": [
+      12.941955625315375,
+      77.74245724081652
+     ],
+     "from_landmark": "Ch 00 to CH106",
+     "to_landmark": "Kunnappa Layout",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 107.72,
+     "start": [
+      12.941615351938257,
+      77.74241790174757
+     ],
+     "end": [
+      12.941417823973516,
+      77.74166285990988
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "CH 00 to CH 108",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 226.39,
+     "start": [
+      12.942105732884567,
+      77.74490207432338
+     ],
+     "end": [
+      12.944141231012996,
+      77.74494588372363
+     ],
+     "from_landmark": "Eidgah road",
+     "to_landmark": "CH 00 to CH 226",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 28.2,
+     "start": [
+      12.93554528782772,
+      77.74608761070796
+     ],
+     "end": [
+      12.935608088402255,
+      77.74583548306056
+     ],
+     "from_landmark": "CH00 to CH 28",
+     "to_landmark": "Lady velankani school road",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0391",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0391",
+     "series": "S11987"
+    },
+    "section3_street_id": "W0391",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Extra Page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Extra Page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Extra Page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 149,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Road History Extra Page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 149,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

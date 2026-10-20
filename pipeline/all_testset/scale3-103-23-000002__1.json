@@ -1,0 +1,244 @@
+{
+ "file": "103-23-000002__1",
+ "job_from_filename": "103-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0160",
+    "W0163",
+    "W0259",
+    "W0267",
+    "W0261",
+    "W0277",
+    "W0279",
+    "W0181",
+    "W0177",
+    "W0241",
+    "W0162",
+    "W0172",
+    "W0241",
+    "W0174",
+    "W0184",
+    "W0239",
+    "W0188",
+    "W0186",
+    "W0291",
+    "W0230",
+    "W0295",
+    "W0293",
+    "W0289",
+    "W0228",
+    "W0291",
+    "W0230",
+    "W0295",
+    "W0293",
+    "W0289",
+    "W0228",
+    "W0206",
+    "W0208",
+    "W0297",
+    "W0206",
+    "W0208",
+    "W0297",
+    "W0206",
+    "W0206"
+   ],
+   "street_id": "W0297",
+   "segment_no": "59/S-W0297/S12689",
+   "ward_no": 59,
+   "ward_name": "Maruthi Seva Nagar",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "GANESH GARDEN, JEEVANAHALLI MAIN ROAD",
+   "total_length_m": 877.2,
+   "job_no": "103-23-000002",
+   "work_name": "Improvements to Roads and CC Drains at Ganesh garden, Jeevanahalli and Surrounding area in Ward No.103, Maruthi Seva Nagara.",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/108/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 3,
+   "dlp_from": "2023-12-02",
+   "dlp_to": "2024-12-01",
+   "contractor_name": "GMNANDAKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL168652021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 190.39,
+     "start": [
+      12.99703360611967,
+      77.6281124353409
+     ],
+     "end": [
+      12.99680623191518,
+      77.62983709573747
+     ],
+     "from_landmark": "W0153",
+     "to_landmark": "W0185",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 2,
+     "length_m": 60.07,
+     "start": [
+      12.997288421791009,
+      77.62719511985779
+     ],
+     "end": [
+      12.997357679338517,
+      77.62774497270586
+     ],
+     "from_landmark": "W0241",
+     "to_landmark": "CROSS ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 43.52,
+     "start": [
+      12.996785323931903,
+      77.6272615045309
+     ],
+     "end": [
+      12.996787284055413,
+      77.6276631653309
+     ],
+     "from_landmark": "W0241",
+     "to_landmark": "W0153 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 11,
+     "length_m": 153.1,
+     "start": [
+      12.996594538503109,
+      77.62724608182907
+     ],
+     "end": [
+      12.995231594496612,
+      77.62715086340904
+     ],
+     "from_landmark": "W0166",
+     "to_landmark": "DEAD END ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 12,
+     "length_m": 150.03,
+     "start": [
+      12.994959788852594,
+      77.6290686428547
+     ],
+     "end": [
+      12.994623951660296,
+      77.63040974736215
+     ],
+     "from_landmark": "W0275",
+     "to_landmark": "W0293 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 13,
+     "length_m": 149.92,
+     "start": [
+      12.994925813126173,
+      77.62907937169076
+     ],
+     "end": [
+      12.994588669127339,
+      77.6304191350937
+     ],
+     "from_landmark": "W0275",
+     "to_landmark": "W0293 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 14,
+     "length_m": 43.15,
+     "start": [
+      12.996318814096927,
+      77.63103470206262
+     ],
+     "end": [
+      12.995973831470234,
+      77.63085231184961
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "W0208 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 15,
+     "length_m": 42.93,
+     "start": [
+      12.996306399957682,
+      77.63106018304826
+     ],
+     "end": [
+      12.995964684197094,
+      77.63087578117849
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "W0208 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 17,
+     "length_m": 22.34,
+     "start": [
+      12.996160043743046,
+      77.63099991627932
+     ],
+     "end": [
+      12.996062690677494,
+      77.63117954134941
+     ],
+     "from_landmark": "W0297",
+     "to_landmark": "DEAD END LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 20,
+     "length_m": 21.75,
+     "start": [
+      12.996136195512404,
+      77.63098876923324
+     ],
+     "end": [
+      12.996042762696279,
+      77.63116512447596
+     ],
+     "from_landmark": "W0297",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0297",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "59",
+     "kind": "S",
+     "street_id": "W0297",
+     "series": "S12689"
+    },
+    "section3_street_id": "W0297",
+    "note": ""
+   }
+  }
+ ]
+}

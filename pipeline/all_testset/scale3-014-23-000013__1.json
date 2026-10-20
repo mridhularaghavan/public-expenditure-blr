@@ -1,0 +1,100 @@
+{
+ "file": "014-23-000013__1",
+ "job_from_filename": "014-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0026",
+    "W0024",
+    "W0055",
+    "W0024",
+    "W0061"
+   ],
+   "street_id": "W0024",
+   "segment_no": "9/S-W0024/S1041",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "5th Crs",
+   "significant_landmark": "Vidyaranyapura Last Bus Stop",
+   "total_length_m": 394.28,
+   "job_no": "014-23-000013",
+   "work_name": "Improvements to Footpaths in Ward No 14 (Vidyaranyapura)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/202/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-05-26",
+   "dlp_to": "2024-05-25",
+   "contractor_name": "ShivarajuKM",
+   "contractor_reg_no": "CBSC1CIVIL172642021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 180.66,
+     "start": [
+      13.084355681915358,
+      77.56081938748368
+     ],
+     "end": [
+      13.083403908418841,
+      77.56217122099089
+     ],
+     "from_landmark": "4th Cross HMT Layout",
+     "to_landmark": "6th Block",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Flagging Course"
+    },
+    {
+     "n": 2,
+     "length_m": 112.91,
+     "start": [
+      13.084495135545687,
+      77.56099104886061
+     ],
+     "end": [
+      13.08424063256707,
+      77.56182432184916
+     ],
+     "from_landmark": "5th Cross HMT Layout",
+     "to_landmark": "6th Block Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Flagging Course"
+    },
+    {
+     "n": 3,
+     "length_m": 100.71,
+     "start": [
+      13.084244118858551,
+      77.56187081358121
+     ],
+     "end": [
+      13.083435285625637,
+      77.56228923818753
+     ],
+     "from_landmark": "6th Cross HMT Layout",
+     "to_landmark": "6th Block Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Flagging Course"
+    }
+   ],
+   "road": {
+    "road_key": "W0024",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0024",
+     "series": "S1041"
+    },
+    "section3_street_id": "W0024",
+    "note": ""
+   }
+  }
+ ]
+}

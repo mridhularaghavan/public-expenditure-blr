@@ -1,0 +1,89 @@
+{
+ "file": "204-23-000004__1",
+ "job_from_filename": "204-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0409",
+    "W0301",
+    "W0399",
+    "W0395",
+    "W0393",
+    "W0391",
+    "W0236",
+    "W0405",
+    "W0407",
+    "W0403"
+   ],
+   "street_id": "W0301",
+   "segment_no": "181/S-W0301/S5508",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Sagar Hospital Road",
+   "total_length_m": 649.78,
+   "job_no": "204-23-000004",
+   "work_name": "Improvement to road and drain in Kumarswamy loyout PHC and surrounding areas in Ward No-204 Kumarswamy Layout (Old Ward No-181)",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/77/2022-23",
+   "work_order_date": "2023-03-06",
+   "extension_days": 0,
+   "dlp_from": "2023-06-02",
+   "dlp_to": "2024-01-03",
+   "contractor_name": "ManjunathS",
+   "contractor_reg_no": "CBSC1CIVIL122762020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 205.56,
+     "start": [
+      12.907235997126481,
+      77.56528973579408
+     ],
+     "end": [
+      12.906085641928465,
+      77.56675958633424
+     ],
+     "from_landmark": "W0303",
+     "to_landmark": "W0409",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and CC Slab"
+    },
+    {
+     "n": 4,
+     "length_m": 238.66,
+     "start": [
+      12.905011100815127,
+      77.56542384624483
+     ],
+     "end": [
+      12.90524117326682,
+      77.56380915641786
+     ],
+     "from_landmark": "Pipe Line road",
+     "to_landmark": "PHC",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and CC Slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0301",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0301",
+     "series": "S5508"
+    },
+    "section3_street_id": "W0301",
+    "note": ""
+   }
+  }
+ ]
+}

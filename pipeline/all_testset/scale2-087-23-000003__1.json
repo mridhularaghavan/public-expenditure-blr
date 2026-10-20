@@ -1,0 +1,61 @@
+{
+ "file": "087-23-000003__1",
+ "job_from_filename": "087-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Work Order / Certification Letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 87,
+   "ward_name": "Medahalli",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "087-23-000003",
+   "work_name": "Improvements to Roads & Drains at ambedkar colony and akshaya nagar surrounding areas in ward no. 87 Medahalli",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/KPD/TND/NPW/9/58/286/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "RCC Drain",
+     "other_work": "Ambedkar Colony shanti main road"
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": null,
+     "end": null,
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": "Ambedkar Colony 2nd Block Main Road"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

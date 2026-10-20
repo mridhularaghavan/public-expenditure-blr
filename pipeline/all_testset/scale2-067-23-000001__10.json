@@ -1,0 +1,139 @@
+{
+ "file": "067-23-000001__10",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0177",
+    "W0092",
+    "W0129",
+    "W0094",
+    "W0092",
+    "W0117",
+    "W0092",
+    "W0129",
+    "W0117",
+    "W0094",
+    "W0137",
+    "W0133",
+    "W0117"
+   ],
+   "street_id": "W0177",
+   "segment_no": "67/S-W0177/S5330",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "West",
+   "street_name": "1st A Main Rd",
+   "significant_landmark": "KMWA School",
+   "total_length_m": 806.62,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVE DVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.67 & 102",
+   "sanctioned_amount": 219200000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": 0,
+   "dlp_from": "2023-04-05",
+   "dlp_to": "2026-04-05",
+   "contractor_name": "SRINIVASRAJ",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 214.4,
+     "start": [
+      13.004233681523406,
+      77.55321979522705
+     ],
+     "end": [
+      13.002352012289808,
+      77.55280137062074
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Development of roads drains"
+    },
+    {
+     "n": 2,
+     "length_m": 107.61,
+     "start": [
+      13.003825987733828,
+      77.54543066024782
+     ],
+     "end": [
+      13.002958329490042,
+      77.54587054252625
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Development of roads drains"
+    },
+    {
+     "n": 3,
+     "length_m": 145.65,
+     "start": [
+      13.003428746986762,
+      77.54458308219911
+     ],
+     "end": [
+      13.00223702092951,
+      77.54514098167421
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Development of roads drains"
+    },
+    {
+     "n": 5,
+     "length_m": 142.06,
+     "start": [
+      13.002655171075135,
+      77.5449585914612
+     ],
+     "end": [
+      13.00312558914662,
+      77.54616022109987
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Development of roads drains"
+    },
+    {
+     "n": 7,
+     "length_m": 196.9,
+     "start": [
+      13.002226567166845,
+      77.54513025283815
+     ],
+     "end": [
+      13.002979236953287,
+      77.5467610359192
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Development of roads drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0177",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "S",
+     "street_id": "W0177",
+     "series": "S5330"
+    },
+    "section3_street_id": "W0177",
+    "note": ""
+   }
+  }
+ ]
+}

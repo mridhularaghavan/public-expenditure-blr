@@ -1,0 +1,142 @@
+{
+ "file": "055-23-000002__1",
+ "job_from_filename": "055-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0021",
+    "W0027",
+    "W0036",
+    "W0033",
+    "W0034",
+    "W0049",
+    "W0079",
+    "W0237",
+    "W0164",
+    "W0235",
+    "W0233",
+    "W0170",
+    "W0160",
+    "W0223",
+    "W0225"
+   ],
+   "street_id": "W0223",
+   "segment_no": "75/S-W0223/S12510",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Shankarmutt circle and surrounding",
+   "total_length_m": 650.97,
+   "job_no": "055-23-000002",
+   "work_name": "IMPROVEMENTS OF ROADS AND DRAINS IN WARD NO.55 PUNEETHRAJKUMAR",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/141/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2025-06-30",
+   "contractor_name": "PUTTARAJU",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 167.72,
+     "start": [
+      13.003338941713322,
+      77.53109961274987
+     ],
+     "end": [
+      13.004127226257804,
+      77.52978198684093
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 2,
+     "length_m": 221.02,
+     "start": [
+      13.002387820721657,
+      77.53122434286134
+     ],
+     "end": [
+      13.003944768025983,
+      77.53249167770501
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 79.53,
+     "start": [
+      13.001817194043264,
+      77.5337664037331
+     ],
+     "end": [
+      13.002386332684544,
+      77.53420896510708
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road and drain"
+    },
+    {
+     "n": 4,
+     "length_m": 72.85,
+     "start": [
+      12.99877785866528,
+      77.53043761670529
+     ],
+     "end": [
+      12.998965938537703,
+      77.53107798960247
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road and drain"
+    },
+    {
+     "n": 5,
+     "length_m": 109.85,
+     "start": [
+      12.997923052315276,
+      77.52972498680951
+     ],
+     "end": [
+      12.998655747798614,
+      77.53008708247911
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road and drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0223",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0223",
+     "series": "S12510"
+    },
+    "section3_street_id": "W0223",
+    "note": ""
+   }
+  }
+ ]
+}

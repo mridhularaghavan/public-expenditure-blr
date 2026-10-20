@@ -1,0 +1,384 @@
+{
+ "file": "085-23-000002__2",
+ "job_from_filename": "085-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0914",
+    "W0201",
+    "W0201",
+    "W0221",
+    "W0298",
+    "W0671",
+    "W0679",
+    "W0689",
+    "W0644",
+    "W0667",
+    "W0667",
+    "W0665",
+    "W0688",
+    "W0696",
+    "W0702",
+    "W0706",
+    "W0690",
+    "W0694",
+    "W0671",
+    "W0702",
+    "W0700",
+    "W0696",
+    "W0688",
+    "W0690",
+    "W0686",
+    "W0715",
+    "W0692",
+    "W0693",
+    "W0699",
+    "W0703",
+    "W0707",
+    "W0705",
+    "W0583",
+    "W0567",
+    "W0577",
+    "W0618",
+    "W0579",
+    "W0581",
+    "W0587",
+    "W0589",
+    "W0591",
+    "W0593",
+    "W0567",
+    "W0583",
+    "W0848",
+    "W0842",
+    "W0769",
+    "W0840",
+    "W0771"
+   ],
+   "street_id": "W0644",
+   "segment_no": "85/S-W0644/S12697",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Main Rd Aecs Lyt Kundanhalli",
+   "significant_landmark": "Doddanekundhi, AECS layout, Kundalahalli, BEML layout LN Puram",
+   "total_length_m": 2899.44,
+   "job_no": "085-23-000003",
+   "work_name": "Comprehensive development of Roads drains and Other civil improvements works in ward no 85.under Manya Mukhya Manthrigala Amruth Nagarathana Yojane in Mahadevapura Constituency Package no Amruth MDP-06",
+   "sanctioned_amount": 140000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TDN/07-06/WO/202/2022-23",
+   "work_order_date": "2022-11-19",
+   "extension_days": 6,
+   "dlp_from": "2023-10-06",
+   "dlp_to": "2026-10-05",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "CBSC1CIVIL131332020",
+   "segments": [
+    {
+     "n": 16,
+     "length_m": 215.27,
+     "start": [
+      12.970950885939331,
+      77.71236240869258
+     ],
+     "end": [
+      12.971034456569196,
+      77.71434724336359
+     ],
+     "from_landmark": "Kundalahalli colony Green Avenue road",
+     "to_landmark": "CH 00 to CH 215",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 17,
+     "length_m": 138.12,
+     "start": [
+      12.971596920814951,
+      77.69390255215514
+     ],
+     "end": [
+      12.970399475091838,
+      77.69356682897978
+     ],
+     "from_landmark": "Doddanekundhi 4th A cross road",
+     "to_landmark": "CH 00 to CH 130",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 18,
+     "length_m": 79.59,
+     "start": [
+      12.970205486973548,
+      77.6931349933284
+     ],
+     "end": [
+      12.96998089009364,
+      77.69383236767227
+     ],
+     "from_landmark": "Doddanekundhi 4th cross road",
+     "to_landmark": "CH 00 to CH 80",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 1,
+     "length_m": 219.0,
+     "start": [
+      12.962423130468563,
+      77.71103650334227
+     ],
+     "end": [
+      12.962793987633965,
+      77.71302133801328
+     ],
+     "from_landmark": "AECS layout D Block 3rd main road",
+     "to_landmark": "CH 00 to CH 219",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 240.93,
+     "start": [
+      12.961294128780542,
+      77.7093145251547
+     ],
+     "end": [
+      12.96167543434805,
+      77.71150320771086
+     ],
+     "from_landmark": "AECS layout D Block 3rd main road RHS",
+     "to_landmark": "CH 00 to CH 241 RHS and CH 0 to CH 9 LHS",
+     "work_type": "Others",
+     "other_work": "CC Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 270.52,
+     "start": [
+      12.961372479287302,
+      77.7117982507025
+     ],
+     "end": [
+      12.96107997060295,
+      77.7094003584319
+     ],
+     "from_landmark": "AECS layout D Block 4th main road",
+     "to_landmark": "CH 00 to CH 271 RHS and CH 00 to CH 269 LHS",
+     "work_type": "Others",
+     "other_work": "CC Drains and culverts"
+    },
+    {
+     "n": null,
+     "length_m": 239.54,
+     "start": [
+      12.960697588015215,
+      77.71191090348113
+     ],
+     "end": [
+      12.96033717450294,
+      77.70973294976103
+     ],
+     "from_landmark": "AECS layout 6th main road",
+     "to_landmark": "CH 00 to CH 240 Road CH 00 to CH 255 Drain and CH 00 to CH 255",
+     "work_type": "Others",
+     "other_work": "Asphalt road CC Drains and Culvert"
+    },
+    {
+     "n": null,
+     "length_m": 26.9,
+     "start": [
+      12.960139241232158,
+      77.71078974011292
+     ],
+     "end": [
+      12.960113124269942,
+      77.71054297688352
+     ],
+     "from_landmark": "AECS Layout D Block 7th main road",
+     "to_landmark": "CH 00 to CH 25",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": null,
+     "length_m": 90.23,
+     "start": [
+      12.962251805284389,
+      77.71519079805786
+     ],
+     "end": [
+      12.962416340687081,
+      77.71600618959837
+     ],
+     "from_landmark": "AECS layout C Block 2nd main road",
+     "to_landmark": "CH 00 to CH 90",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 80.49,
+     "start": [
+      12.961896617377583,
+      77.71524980665619
+     ],
+     "end": [
+      12.96204548295905,
+      77.71597668529921
+     ],
+     "from_landmark": "AECS layout C Block 3rd main road",
+     "to_landmark": "CH 00 to CH 80",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 140.01,
+     "start": [
+      12.961701030592067,
+      77.71179288628446
+     ],
+     "end": [
+      12.960463091336047,
+      77.7120289206778
+     ],
+     "from_landmark": "AECS layout 4th cross road both side Drain",
+     "to_landmark": "CH 00 to CH 140 and CH 00 to CH 140 both side Drain",
+     "work_type": "Others",
+     "other_work": "CC Drains and Culvert"
+    },
+    {
+     "n": 7,
+     "length_m": 127.59,
+     "start": [
+      12.962662874886995,
+      77.71506518128264
+     ],
+     "end": [
+      12.961524184333333,
+      77.71521002056944
+     ],
+     "from_landmark": "AECS layout C Block 1st cross road",
+     "to_landmark": "CH 00 to CH 128",
+     "work_type": "Others",
+     "other_work": "Drains"
+    },
+    {
+     "n": 10,
+     "length_m": 99.66,
+     "start": [
+      12.958726195660125,
+      77.71396234632904
+     ],
+     "end": [
+      12.958987366613885,
+      77.71484211088591
+     ],
+     "from_landmark": "Lakshminarayanpura cross road",
+     "to_landmark": "CH 00 to CH 100",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 555.97,
+     "start": [
+      12.964781911565478,
+      77.71353051067763
+     ],
+     "end": [
+      12.963777101539915,
+      77.70850449803221
+     ],
+     "from_landmark": "AECS layout A Block 1st main road",
+     "to_landmark": "CH 00 to CH 554 LHS and CH 00 to CH 552 RHS",
+     "work_type": "Others",
+     "other_work": "CC Drains and Culverts"
+    },
+    {
+     "n": 12,
+     "length_m": 39.92,
+     "start": [
+      12.963833459636625,
+      77.70865425468857
+     ],
+     "end": [
+      12.964188644779579,
+      77.70860061050827
+     ],
+     "from_landmark": "AECS layout A Block 6th cross",
+     "to_landmark": "CH 00 to CH 40 and CH 00 to CH 39",
+     "work_type": "Others",
+     "other_work": "CC Drains and Culvert"
+    },
+    {
+     "n": 13,
+     "length_m": 97.21,
+     "start": [
+      12.965088635913958,
+      77.71030694249022
+     ],
+     "end": [
+      12.964226791850525,
+      77.71045714619507
+     ],
+     "from_landmark": "Sreenivasreddy lyt main road",
+     "to_landmark": "CH 00 to CH 96 to CH 00 to CH 87",
+     "work_type": "Others",
+     "other_work": "CC Drains and Culvert"
+    },
+    {
+     "n": 14,
+     "length_m": 148.3,
+     "start": [
+      12.958904321651938,
+      77.72095531227934
+     ],
+     "end": [
+      12.957572346479552,
+      77.72088557484496
+     ],
+     "from_landmark": "BEML Layout 6th Main 15th Cross",
+     "to_landmark": "CH 00 to CH 147 and CH 00 to CH 146",
+     "work_type": "Others",
+     "other_work": "CC Drains and Culverts"
+    },
+    {
+     "n": 15,
+     "length_m": 90.19,
+     "start": [
+      12.958914768487876,
+      77.72184044125426
+     ],
+     "end": [
+      12.95895133241021,
+      77.72100895645964
+     ],
+     "from_landmark": "BEML layout 6th stage 15th cross from sukajeevan yoga to starfenest shop",
+     "to_landmark": "CH 00 to CH 90",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0644",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0644",
+     "series": "S12697"
+    },
+    "section3_street_id": "W0644",
+    "note": ""
+   }
+  }
+ ]
+}

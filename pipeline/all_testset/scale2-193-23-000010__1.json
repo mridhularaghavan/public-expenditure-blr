@@ -1,0 +1,128 @@
+{
+ "file": "193-23-000010__1",
+ "job_from_filename": "193-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0052",
+    "W0211",
+    "W0049",
+    "W0039",
+    "W0035",
+    "W0207",
+    "W0075",
+    "W0063",
+    "W0053",
+    "W0193",
+    "W0209",
+    "W0073",
+    "W0065",
+    "W0033",
+    "W0180",
+    "W0272",
+    "W0276"
+   ],
+   "street_id": "W0276",
+   "segment_no": "176/S-W0276/S4253",
+   "ward_no": 176,
+   "ward_name": "B T M Layout",
+   "zone": "South",
+   "street_name": "3rd Crs Abbayappa Lyt",
+   "significant_landmark": "Bannerughatta Road N S Palya",
+   "total_length_m": 1169.39,
+   "job_no": "193-23-000010",
+   "work_name": "Desilting of Drains from N S Palya Circle to Bannerughatta Road in Ward No 193 N S Palya",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Ae/WO/145/22-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "SriVenkataramappa",
+   "contractor_reg_no": "CBSCCIVIL1127702020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 786.76,
+     "start": [
+      12.913421679997427,
+      77.60277092456819
+     ],
+     "end": [
+      12.913939325299335,
+      77.61000752449037
+     ],
+     "from_landmark": "4th Main Road N S Palya",
+     "to_landmark": "7th Main Road",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 127.34,
+     "start": [
+      12.908455629300207,
+      77.60406240820885
+     ],
+     "end": [
+      12.908446478813003,
+      77.60523721575737
+     ],
+     "from_landmark": "4th Main Rd N S Palya",
+     "to_landmark": "Dead End",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 119.63,
+     "start": [
+      12.908205951601058,
+      77.60405838489534
+     ],
+     "end": [
+      12.908199415532282,
+      77.60516211390497
+     ],
+     "from_landmark": "29th Main Rd",
+     "to_landmark": "Tankshore",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 135.66,
+     "start": [
+      12.907983725166964,
+      77.60403424501419
+     ],
+     "end": [
+      12.907958888082648,
+      77.60528549551965
+     ],
+     "from_landmark": "19th A Crss N S Palya",
+     "to_landmark": "8th Main N S Palya",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0276",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "176",
+     "kind": "S",
+     "street_id": "W0276",
+     "series": "S4253"
+    },
+    "section3_street_id": "W0276",
+    "note": ""
+   }
+  }
+ ]
+}

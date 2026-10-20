@@ -1,0 +1,135 @@
+{
+ "file": "026-23-000001__7",
+ "job_from_filename": "026-23-000001__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0077",
+    "W0036",
+    "W0075",
+    "W0036",
+    "W0077",
+    "W0075",
+    "W00115",
+    "W0112"
+   ],
+   "street_id": "W0077",
+   "segment_no": "26/S-W0077/S5360",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Vinayaka layout",
+   "total_length_m": 382.3,
+   "job_no": "026-23-000001",
+   "work_name": "Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/NPW/04(6)/98/2022-2023",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-19",
+   "dlp_to": "2026-06-19",
+   "contractor_name": "ConstructionofdrainRestorationandResurfacingtoCauverywatersupplyandUGDPipelineLayingRoadsandDrainsatDifferentLayoutssurroundingarearoadsofRamamurthynagarainWardNoConsistingofWorksPackageGOSiNoRichesGardenManjunathaNagaraBanjaraLayoutSankalpaLayoutExtensionsBalanceRoadsKalkereVillageSurroundingareaBalanceroadsKChannasandraVillageandExtensionsBalanceRoadsSurroundingareaBalanceroads",
+   "contractor_reg_no": "15632",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.64,
+     "start": [
+      13.043069973612686,
+      77.67596036195755
+     ],
+     "end": [
+      13.042564355684956,
+      77.67589733004571
+     ],
+     "from_landmark": "1st cross vinayaka layout",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 156.91,
+     "start": [
+      13.043060828077948,
+      77.67568409442903
+     ],
+     "end": [
+      13.0416811549647,
+      77.67563045024873
+     ],
+     "from_landmark": "2nd cross vinayaka Layout",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 30.33,
+     "start": [
+      13.043133992346343,
+      77.67596840858461
+     ],
+     "end": [
+      13.043390067115299,
+      77.67604351043701
+     ],
+     "from_landmark": "1st A cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 33.75,
+     "start": [
+      13.043113088271877,
+      77.67570286989213
+     ],
+     "end": [
+      13.043413584172631,
+      77.67566263675691
+     ],
+     "from_landmark": "2nd A Cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 104.67,
+     "start": [
+      13.037387918379403,
+      77.66540050506593
+     ],
+     "end": [
+      13.03724419949352,
+      77.66663555371476
+     ],
+     "from_landmark": "banjara layout main opp",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0077",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0077",
+     "series": "S5360"
+    },
+    "section3_street_id": "W0077",
+    "note": ""
+   }
+  }
+ ]
+}

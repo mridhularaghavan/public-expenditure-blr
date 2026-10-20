@@ -1,0 +1,102 @@
+{
+ "file": "013-23-000009__1",
+ "job_from_filename": "013-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0252",
+    "W0309",
+    "W0311",
+    "W0252",
+    "W0311",
+    "W0252",
+    "W0309"
+   ],
+   "street_id": "W0309",
+   "segment_no": "10/S-W0309/S1031",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Gangamma Gudi",
+   "total_length_m": 242.31,
+   "job_no": "013-23-000009",
+   "work_name": "Improvements to Roads and Drains at Gangamma Gudi and Surrounding areas in Ward No 13 (Doddabommasandra)",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/132/2022-23",
+   "work_order_date": "2023-03-02",
+   "extension_days": 0,
+   "dlp_from": "2023-05-23",
+   "dlp_to": "2024-05-22",
+   "contractor_name": "Suresh",
+   "contractor_reg_no": "CBSC2CIVIL84792022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 31.23,
+     "start": [
+      13.056925070250966,
+      77.54832878708841
+     ],
+     "end": [
+      13.056922457387548,
+      77.54861712455751
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 39.81,
+     "start": [
+      13.05688587729657,
+      77.54846960306169
+     ],
+     "end": [
+      13.056527914691927,
+      77.54846289753915
+     ],
+     "from_landmark": "Church Backside road",
+     "to_landmark": "2nd A Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 171.27,
+     "start": [
+      13.057520802392439,
+      77.54835426807405
+     ],
+     "end": [
+      13.055984437629172,
+      77.54824161529542
+     ],
+     "from_landmark": "Gangamma Gudi Main Road",
+     "to_landmark": "BEL Circle Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0309",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0309",
+     "series": "S1031"
+    },
+    "section3_street_id": "W0309",
+    "note": ""
+   }
+  }
+ ]
+}

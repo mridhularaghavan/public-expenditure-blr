@@ -1,0 +1,182 @@
+{
+ "file": "090-23-000005__1",
+ "job_from_filename": "090-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0030",
+    "W0244",
+    "W0252",
+    "W0233",
+    "W0258",
+    "W0036",
+    "W"
+   ],
+   "street_id": "W0030",
+   "segment_no": "90/S-W0030/S043446",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "EAST",
+   "street_name": "NA, Ambedkar Nagar Slum, 2nd A Crs, Maheshwari Nagar",
+   "significant_landmark": "BHOVI STREET AND SURROUNDINGS",
+   "total_length_m": 585.81,
+   "job_no": "090-23-000005",
+   "work_name": "ESTIMATE FOR RESTORATION OF ROAD CUTTING PORTION DONE BY BWSSB FROM BHOVI STREET AND SURROUNDING IN WARD NO.90, HALASURU",
+   "sanctioned_amount": 3548000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SJN/AE/WO/000081/2022-23",
+   "work_order_date": "2022-11-07",
+   "extension_days": null,
+   "dlp_from": "2022-12-31",
+   "dlp_to": "2023-12-30",
+   "contractor_name": "K N SRINIVAS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 50.22,
+     "start": [
+      12.976442,
+      77.621897
+     ],
+     "end": [
+      12.976024,
+      77.621779
+     ],
+     "from_landmark": "W0264",
+     "to_landmark": "W0227 (HALF ROAD)",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 137.01,
+     "start": [
+      12.976551,
+      77.621779
+     ],
+     "end": [
+      12.975642,
+      77.621803
+     ],
+     "from_landmark": "W0244",
+     "to_landmark": "W0227",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 85.22,
+     "start": [
+      12.976429,
+      77.620945
+     ],
+     "end": [
+      12.976572,
+      77.621707
+     ],
+     "from_landmark": "W0264",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 36.38,
+     "start": [
+      12.976737,
+      77.621744
+     ],
+     "end": [
+      12.976732,
+      77.62208
+     ],
+     "from_landmark": "W0233",
+     "to_landmark": "W0244",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 50.15,
+     "start": [
+      12.976991,
+      77.621696
+     ],
+     "end": [
+      12.977019,
+      77.621235
+     ],
+     "from_landmark": "W0244",
+     "to_landmark": "W0252 (D/E)",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 32.52,
+     "start": [
+      12.983543,
+      77.616522
+     ],
+     "end": [
+      12.983352,
+      77.61675
+     ],
+     "from_landmark": "W0043",
+     "to_landmark": "W0036 (D/E)",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 40.04,
+     "start": [
+      12.98377,
+      77.616782
+     ],
+     "end": [
+      12.983564,
+      77.617085
+     ],
+     "from_landmark": "W0043",
+     "to_landmark": "W0040 (D/E)",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 154.27,
+     "start": [
+      12.984716,
+      77.616334
+     ],
+     "end": [
+      12.984018,
+      77.617565
+     ],
+     "from_landmark": "W0009",
+     "to_landmark": "W0043",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0030",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0030",
+     "series": "S043446"
+    },
+    "section3_street_id": "W0030",
+    "note": ""
+   }
+  }
+ ]
+}

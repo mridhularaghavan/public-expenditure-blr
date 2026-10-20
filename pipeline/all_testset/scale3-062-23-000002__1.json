@@ -1,0 +1,179 @@
+{
+ "file": "062-23-000002__1",
+ "job_from_filename": "062-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0191",
+    "W0195",
+    "W0130",
+    "W0213"
+   ],
+   "street_id": "W0116",
+   "segment_no": "62/S-W0191/S033805",
+   "ward_no": 62,
+   "ward_name": "Ramaswamy Palya",
+   "zone": "EAST",
+   "street_name": "Hill top road",
+   "significant_landmark": "NA",
+   "total_length_m": 284.71,
+   "job_no": "062-23-000002",
+   "work_name": "Providing CC Roads to Hill top road and surrouding areas roads in ward No.62",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022 - 2023",
+   "work_order_no": "EE/SJN/AE/WO/000085/2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": 90,
+   "dlp_from": "2023-02-28",
+   "dlp_to": "2024-04-25",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 12.43,
+     "start": [
+      13.004126,
+      77.602835
+     ],
+     "end": [
+      13.004511,
+      77.602783
+     ],
+     "from_landmark": "1st main Cihinnappa garden",
+     "to_landmark": "1st main Cihinnappa garden",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 2,
+     "length_m": 46.07,
+     "start": [
+      13.004199,
+      77.602199
+     ],
+     "end": [
+      13.00356,
+      77.60356
+     ],
+     "from_landmark": "Gully A road",
+     "to_landmark": "Gully A road",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 3,
+     "length_m": 36.78,
+     "start": [
+      13.00426,
+      77.603238
+     ],
+     "end": [
+      13.004067,
+      77.603496
+     ],
+     "from_landmark": "Gully 1",
+     "to_landmark": "Gully 1",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 4,
+     "length_m": 40.92,
+     "start": [
+      13.004176,
+      77.603135
+     ],
+     "end": [
+      13.003521,
+      77.603521
+     ],
+     "from_landmark": "Gully 2",
+     "to_landmark": "Gully 2",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 5,
+     "length_m": 38.01,
+     "start": [
+      13.004473,
+      77.603195
+     ],
+     "end": [
+      13.004607,
+      77.602826
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 6,
+     "length_m": 37.29,
+     "start": [
+      13.004908,
+      77.602981
+     ],
+     "end": [
+      13.004649,
+      77.602543
+     ],
+     "from_landmark": "Gully 4",
+     "to_landmark": "Gully 7",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 7,
+     "length_m": 38.56,
+     "start": [
+      13.004954,
+      77.602714
+     ],
+     "end": [
+      13.004607,
+      77.602238
+     ],
+     "from_landmark": "Gully 18",
+     "to_landmark": "Gully 18",
+     "work_type": "Road",
+     "other_work": "Yes"
+    },
+    {
+     "n": 8,
+     "length_m": 34.65,
+     "start": [
+      13.004879,
+      77.602397
+     ],
+     "end": [
+      13.004607,
+      77.602238
+     ],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Road",
+     "other_work": "Yes"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "62",
+     "kind": "S",
+     "street_id": "W0191",
+     "series": "S033805"
+    },
+    "section3_street_id": "W0116",
+    "note": "conflict W0191 vs W0116"
+   }
+  }
+ ]
+}

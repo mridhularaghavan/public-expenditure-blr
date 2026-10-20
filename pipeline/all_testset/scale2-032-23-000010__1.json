@@ -1,0 +1,174 @@
+{
+ "file": "032-23-000010__1",
+ "job_from_filename": "032-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0653",
+    "W0653",
+    "W0618",
+    "W0622",
+    "W0620",
+    "W0643",
+    "W0514",
+    "W0510",
+    "W0506",
+    "W0729",
+    "W1354",
+    "W0724",
+    "W0721",
+    "W0498",
+    "W0500",
+    "W0723"
+   ],
+   "street_id": "W0643",
+   "segment_no": "130/S-W0643/S12256",
+   "ward_no": 130,
+   "ward_name": "Ullalu",
+   "zone": "RR Nagara",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Shivu Layout and Mariyappanapalya",
+   "total_length_m": 496.02,
+   "job_no": "032-23-000010",
+   "work_name": "Construction and Maintenance of Culverts, Drains and Concrete roads in Shivu Layout in ward No.32, Ullal.",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.o/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2024-10-29",
+   "contractor_name": "STprakashgowda",
+   "contractor_reg_no": "30607",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 93.09,
+     "start": [
+      12.946729618795667,
+      77.49040543789873
+     ],
+     "end": [
+      12.946014718726376,
+      77.48995840535326
+     ],
+     "from_landmark": "W0484",
+     "to_landmark": "W0655",
+     "work_type": "Others",
+     "other_work": "Drain work at W0655 93m LHS"
+    },
+    {
+     "n": 11,
+     "length_m": 27.79,
+     "start": [
+      12.946019258714822,
+      77.48997390112093
+     ],
+     "end": [
+      12.945815831520093,
+      77.48982489027247
+     ],
+     "from_landmark": "W0438",
+     "to_landmark": "Road end",
+     "work_type": "Others",
+     "other_work": "Drain work at 0653"
+    },
+    {
+     "n": 12,
+     "length_m": 94.59,
+     "start": [
+      12.944892684980784,
+      77.48743057569814
+     ],
+     "end": [
+      12.945636649341946,
+      77.48785376675667
+     ],
+     "from_landmark": "W0622",
+     "to_landmark": "W0618",
+     "work_type": "Others",
+     "other_work": "Drain work at W0643 95m"
+    },
+    {
+     "n": 2,
+     "length_m": 87.4,
+     "start": [
+      12.945952532610136,
+      77.49815165882207
+     ],
+     "end": [
+      12.945179508068222,
+      77.49800562811853
+     ],
+     "from_landmark": "W0506",
+     "to_landmark": "W0511",
+     "work_type": "Others",
+     "other_work": "Drain work at W0729 87m"
+    },
+    {
+     "n": 3,
+     "length_m": 77.13,
+     "start": [
+      12.947198766881005,
+      77.49678597049072
+     ],
+     "end": [
+      12.94712611464586,
+      77.49749377222562
+     ],
+     "from_landmark": "W1811",
+     "to_landmark": "road end",
+     "work_type": "Others",
+     "other_work": "W1354 77m"
+    },
+    {
+     "n": 7,
+     "length_m": 32.62,
+     "start": [
+      12.944696158943199,
+      77.49665148625033
+     ],
+     "end": [
+      12.944654746761927,
+      77.49694950804961
+     ],
+     "from_landmark": "W0721",
+     "to_landmark": "road dead end",
+     "work_type": "Others",
+     "other_work": "Drain work at W0724 32m"
+    },
+    {
+     "n": 4,
+     "length_m": 83.4,
+     "start": [
+      12.946395421363578,
+      77.49683171671381
+     ],
+     "end": [
+      12.94638016434479,
+      77.49755367448505
+     ],
+     "from_landmark": "W0498",
+     "to_landmark": "W0723",
+     "work_type": "Others",
+     "other_work": "W0500 84m"
+    }
+   ],
+   "road": {
+    "road_key": "W0643",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "130",
+     "kind": "S",
+     "street_id": "W0643",
+     "series": "S12256"
+    },
+    "section3_street_id": "W0643",
+    "note": ""
+   }
+  }
+ ]
+}

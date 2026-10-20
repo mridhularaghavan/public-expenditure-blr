@@ -1,0 +1,82 @@
+{
+ "file": "197-23-000010__1",
+ "job_from_filename": "197-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0134",
+    "W0136",
+    "W0151"
+   ],
+   "street_id": "W0134",
+   "segment_no": "179/S-W0134/S5295",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "South",
+   "street_name": "5th A Crs",
+   "significant_landmark": "Masjid road",
+   "total_length_m": 376.94,
+   "job_no": "197-23-000010",
+   "work_name": "Improvements to footpath in ITI layout and Surrounding area in ward No. 197 (Old No. 179)",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/WO/PR/100/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 90,
+   "dlp_from": "2023-04-18",
+   "dlp_to": "2024-04-17",
+   "contractor_name": "SAMRUDHADURGACONSTRUCTIONS",
+   "contractor_reg_no": "CIVIL28997",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 185.33,
+     "start": [
+      12.912436059463142,
+      77.57915675640108
+     ],
+     "end": [
+      12.912260895725332,
+      77.58085727691652
+     ],
+     "from_landmark": "34th main road",
+     "to_landmark": "32nd main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "removing and resetting drain slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 191.61,
+     "start": [
+      12.91211187573231,
+      77.57909238338472
+     ],
+     "end": [
+      12.91194455493252,
+      77.58085191249849
+     ],
+     "from_landmark": "34th main road",
+     "to_landmark": "32nd main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting of 6th cross road"
+    }
+   ],
+   "road": {
+    "road_key": "W0134",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "S",
+     "street_id": "W0134",
+     "series": "S5295"
+    },
+    "section3_street_id": "W0134",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "file": "068-23-000001__22",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0151",
+    "W0147",
+    "W0067"
+   ],
+   "street_id": "W0067",
+   "segment_no": "102/S-W0067/S4272",
+   "ward_no": 102,
+   "ward_name": "Vrisabhavathi Nagar",
+   "zone": "West",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Maruthinagara and surroundings",
+   "total_length_m": 458.14,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-02-16",
+   "dlp_to": "2026-02-15",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 167.91,
+     "start": [
+      12.990978063414618,
+      77.525115609169
+     ],
+     "end": [
+      12.98953014742682,
+      77.52467572689058
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAINS"
+    },
+    {
+     "n": 2,
+     "length_m": 178.88,
+     "start": [
+      12.989592873204083,
+      77.524391412735
+     ],
+     "end": [
+      12.991129649798864,
+      77.52487957477571
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAINS"
+    },
+    {
+     "n": 3,
+     "length_m": 111.35,
+     "start": [
+      12.99026194717601,
+      77.52740621566774
+     ],
+     "end": [
+      12.991260327642069,
+      77.52747595310213
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAINS"
+    }
+   ],
+   "road": {
+    "road_key": "W0067",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "102",
+     "kind": "S",
+     "street_id": "W0067",
+     "series": "S4272"
+    },
+    "section3_street_id": "W0067",
+    "note": ""
+   }
+  }
+ ]
+}

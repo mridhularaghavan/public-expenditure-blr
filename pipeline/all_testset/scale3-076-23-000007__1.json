@@ -1,0 +1,104 @@
+{
+ "file": "076-23-000007__1",
+ "job_from_filename": "076-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0008",
+    "W0017",
+    "W0011",
+    "W0007",
+    "W0029",
+    "W0004",
+    "W0011",
+    "W0005",
+    "W0003"
+   ],
+   "street_id": "W0008",
+   "segment_no": "48/S-W0008/S10668",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "2nd Crs Np Rd",
+   "significant_landmark": "Np factory",
+   "total_length_m": 299.3,
+   "job_no": "076-23-000007",
+   "work_name": "Improvements to Roads and Drains in Kaverinagar East Side Road and Surrounding area in ward no 76 Munneshwaranagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000168 /2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-30",
+   "contractor_name": "Pradeep",
+   "contractor_reg_no": "143",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 66.55,
+     "start": [
+      13.018800207938233,
+      77.60774785776323
+     ],
+     "end": [
+      13.018684817498457,
+      77.60835063454265
+     ],
+     "from_landmark": "Np Factory Main road",
+     "to_landmark": "2nd MAain road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintainance"
+    },
+    {
+     "n": 3,
+     "length_m": 110.43,
+     "start": [
+      13.015436717671692,
+      77.60876520031843
+     ],
+     "end": [
+      13.016407352894102,
+      77.60898055414391
+     ],
+     "from_landmark": "NP fcatory MAin road",
+     "to_landmark": "Modi kareem shop lane",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 61.16,
+     "start": [
+      13.019160771223714,
+      77.60780696331241
+     ],
+     "end": [
+      13.019044858841813,
+      77.60835879372553
+     ],
+     "from_landmark": "NP Factory Main road",
+     "to_landmark": "1st MAin Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0008",
+     "series": "S10668"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

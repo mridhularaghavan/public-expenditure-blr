@@ -1,0 +1,81 @@
+{
+ "file": "074-23-000006__1",
+ "job_from_filename": "074-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0220",
+    "W0211",
+    "W0220"
+   ],
+   "street_id": "W0220",
+   "segment_no": "32/S-W0220/S8674",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "6th Crs K.b, Sandra New Extn.",
+   "significant_landmark": "KHB Main Road",
+   "total_length_m": 564.91,
+   "job_no": "074-23-000016",
+   "work_name": "Improvements To Roads & Drain In Hanumanthappa Layout And Surrounding Area In Ward No 74 Kavalbyrasandra",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000103/2022-23",
+   "work_order_date": "2023-02-01",
+   "extension_days": null,
+   "dlp_from": "2023-01-01",
+   "dlp_to": "2024-05-30",
+   "contractor_name": "Sri.PadmavathiB",
+   "contractor_reg_no": "11700",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 283.39,
+     "start": [
+      13.0270273597765,
+      77.60657382144132
+     ],
+     "end": [
+      13.026344770931075,
+      77.60908792739527
+     ],
+     "from_landmark": "KHB Main Road",
+     "to_landmark": "LR Bande Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 281.52,
+     "start": [
+      13.026986205560567,
+      77.6065620729367
+     ],
+     "end": [
+      13.026297017761076,
+      77.60905581921374
+     ],
+     "from_landmark": "KHB Main Road",
+     "to_landmark": "LR Bande Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0220",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0220",
+     "series": "S8674"
+    },
+    "section3_street_id": "W0220",
+    "note": ""
+   }
+  }
+ ]
+}

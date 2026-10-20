@@ -1,0 +1,265 @@
+{
+ "file": "073-23-000003__2",
+ "job_from_filename": "073-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0235",
+    "W0233",
+    "W0231",
+    "W0204",
+    "W0229",
+    "W0231",
+    "W0204",
+    "W0229",
+    "W0231",
+    "W0204",
+    "W0229",
+    "W0235",
+    "W0233",
+    "W0210",
+    "W0204",
+    "W0235",
+    "W0233",
+    "W0210",
+    "W0204",
+    "W0235",
+    "W0233",
+    "W0210",
+    "W0204",
+    "W0231",
+    "W0210",
+    "W0247",
+    "W0204",
+    "W0229",
+    "I0133",
+    "W0126",
+    "W0124",
+    "W0137",
+    "W0235",
+    "W0233",
+    "W0231",
+    "W0204",
+    "W0229",
+    "W0235",
+    "W0233",
+    "W0231",
+    "W0204",
+    "W0229"
+   ],
+   "street_id": "W0235",
+   "segment_no": "46/S-W0235/S8667",
+   "ward_no": 46,
+   "ward_name": "Jayachamrajendra Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Panduranga Temple Road",
+   "total_length_m": 739.82,
+   "job_no": "073-23-000003",
+   "work_name": "Improvements to roads and Drains Munireddypalya and Surrounding areas in Ward No.73, JC Nagar",
+   "sanctioned_amount": 6700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/H/AE/WO/73/2022-23",
+   "work_order_date": "2023-02-04",
+   "extension_days": 0,
+   "dlp_from": "2023-05-20",
+   "dlp_to": "2025-05-20",
+   "contractor_name": "KShankarreddy",
+   "contractor_reg_no": "106",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 73.63,
+     "start": [
+      13.013349945263094,
+      77.59618902840897
+     ],
+     "end": [
+      13.013703625295081,
+      77.59561446557957
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 40.0,
+     "start": [
+      13.013684200562805,
+      77.59568195560506
+     ],
+     "end": [
+      13.013993306786285,
+      77.5958708107272
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 70.38,
+     "start": [
+      13.013656067394397,
+      77.59565792751467
+     ],
+     "end": [
+      13.013115487333806,
+      77.59532024572438
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 12,
+     "length_m": 67.89,
+     "start": [
+      13.013494030983429,
+      77.5959269530478
+     ],
+     "end": [
+      13.012963630746782,
+      77.59561668843331
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 13,
+     "length_m": 67.26,
+     "start": [
+      13.01297411842099,
+      77.5956056814924
+     ],
+     "end": [
+      13.013500060255751,
+      77.59591213179849
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 67.85,
+     "start": [
+      13.012978630867295,
+      77.59559173633389
+     ],
+     "end": [
+      13.01350831270909,
+      77.59590259834495
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 70.72,
+     "start": [
+      13.013104604501683,
+      77.5953317046672
+     ],
+     "end": [
+      13.013646750222808,
+      77.59567287781059
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 75.78,
+     "start": [
+      13.016698177640354,
+      77.59507706740399
+     ],
+     "end": [
+      13.017377314717974,
+      77.59502021886382
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 58.58,
+     "start": [
+      13.016735239783717,
+      77.59528185192312
+     ],
+     "end": [
+      13.017259929189642,
+      77.59523411098972
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 73.49,
+     "start": [
+      13.01336333461506,
+      77.59619596602847
+     ],
+     "end": [
+      13.013717187797093,
+      77.59562303506377
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 74.24,
+     "start": [
+      13.013341608338736,
+      77.59618404194393
+     ],
+     "end": [
+      13.013693963851132,
+      77.59560200698239
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0235",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "46",
+     "kind": "S",
+     "street_id": "W0235",
+     "series": "S8667"
+    },
+    "section3_street_id": "W0235",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "file": "085-23-000007__1",
+ "job_from_filename": "085-23-000007",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0306",
+    "W0304",
+    "W0322",
+    "W0314",
+    "W0312",
+    "W0215",
+    "W0213",
+    "W0221",
+    "W0099",
+    "W0215",
+    "W0219",
+    "W0300",
+    "W0205",
+    "W0201",
+    "W0312",
+    "W0215",
+    "W0197",
+    "W0314",
+    "W0205",
+    "W0318",
+    "W0312",
+    "W0314",
+    "W0205",
+    "W0215"
+   ],
+   "street_id": "W0300",
+   "segment_no": "51/S-W0300/S6572",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "Mahadevapura",
+   "street_name": "5th Crs A Rd, Muthamma Rd",
+   "significant_landmark": "Vijinapura",
+   "total_length_m": 319.03,
+   "job_no": "085-23-000007",
+   "work_name": "Developments and Improvements to roads and drains at Ambedkar Nagara & Surrounding Area in Vijinapura ward No-85",
+   "sanctioned_amount": 6500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / TND /NPW/10/(16) 2022-2023",
+   "work_order_date": "2023-03-26",
+   "extension_days": 0,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "SriDoddamaneRangappaReedyNaveen",
+   "contractor_reg_no": "17457",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 87.57,
+     "start": [
+      13.006059148384308,
+      77.67173722386362
+     ],
+     "end": [
+      13.006810499846953,
+      77.6718968153
+     ],
+     "from_landmark": "w0216",
+     "to_landmark": "w0219",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 69.62,
+     "start": [
+      13.006837940465978,
+      77.67173051834108
+     ],
+     "end": [
+      13.006852314122376,
+      77.67237290740015
+     ],
+     "from_landmark": "w0300",
+     "to_landmark": "w0223",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 86.01,
+     "start": [
+      13.006546547070709,
+      77.67103046178819
+     ],
+     "end": [
+      13.006483825577625,
+      77.67182171344759
+     ],
+     "from_landmark": "W0382",
+     "to_landmark": "W0219",
+     "work_type": "Others",
+     "other_work": "cc road"
+    },
+    {
+     "n": 5,
+     "length_m": 31.36,
+     "start": [
+      13.006515186326146,
+      77.67136171460153
+     ],
+     "end": [
+      13.00623424614595,
+      77.67133623361589
+     ],
+     "from_landmark": "Wo382",
+     "to_landmark": "w0219",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 44.47,
+     "start": [
+      13.006419797370407,
+      77.67135903239252
+     ],
+     "end": [
+      13.006413263878951,
+      77.6717694103718
+     ],
+     "from_landmark": "w0215",
+     "to_landmark": "w0219",
+     "work_type": "Others",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0300",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0300",
+     "series": "S6572"
+    },
+    "section3_street_id": "W0300",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   },
+   "job_no": "085-23-000007"
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0378",
+    "W0335",
+    "W0327",
+    "W0329",
+    "W0079",
+    "W0347",
+    "W0378",
+    "W0360",
+    "W0366",
+    "W0404",
+    "W0380",
+    "W0376",
+    "W0394",
+    "W0350",
+    "W0342",
+    "W0346",
+    "W0410",
+    "W0396",
+    "W0219",
+    "W0373",
+    "W0404",
+    "W0195",
+    "W0203",
+    "W0322",
+    "W0318",
+    "W0197",
+    "W0334",
+    "W0347",
+    "W0462",
+    "W0391",
+    "W0131",
+    "W0387",
+    "W0371",
+    "W0373",
+    "W0385",
+    "W0464",
+    "W0476",
+    "W0394",
+    "W0071",
+    "W0069"
+   ],
+   "street_id": "W0075",
+   "segment_no": "51/S-W0075/S8692",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Ambedkarnagara",
+   "total_length_m": 1089.81,
+   "job_no": "085-23-000007",
+   "work_name": "Developments and Improvements to roads and drains at Ambedkar Nagara & Surrounding Area in Vijinapura ward No-85",
+   "sanctioned_amount": 6500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / TND /NPW/10/(16) 2022-2023",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-06",
+   "dlp_to": "2024-06-06",
+   "contractor_name": "SriDoddamaneRangappaReedyNaveen",
+   "contractor_reg_no": "17457",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 104.61,
+     "start": [
+      13.004416620826614,
+      77.67118602991106
+     ],
+     "end": [
+      13.004568199004229,
+      77.67024725675584
+     ],
+     "from_landmark": "W0378",
+     "to_landmark": "W0347",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 207.28,
+     "start": [
+      13.005461985685596,
+      77.671175301075
+     ],
+     "end": [
+      13.003606460031182,
+      77.67127990722658
+     ],
+     "from_landmark": "S W D",
+     "to_landmark": "W0347",
+     "work_type": "Others",
+     "other_work": "Desilting Of drain Both Side"
+    },
+    {
+     "n": 3,
+     "length_m": 240.68,
+     "start": [
+      13.00381553403811,
+      77.67126381397249
+     ],
+     "end": [
+      13.004526384343789,
+      77.67336130142213
+     ],
+     "from_landmark": "w0404",
+     "to_landmark": "Ramana House Road",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain Both Side"
+    },
+    {
+     "n": 5,
+     "length_m": 45.2,
+     "start": [
+      13.00595983915114,
+      77.67080783843994
+     ],
+     "end": [
+      13.006355769146676,
+      77.67182171344759
+     ],
+     "from_landmark": "w0195",
+     "to_landmark": "w0317",
+     "work_type": "Others",
+     "other_work": "Desilting Of Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 77.4,
+     "start": [
+      13.005624016844425,
+      77.67087757587434
+     ],
+     "end": [
+      13.006295661003215,
+      77.67101705074312
+     ],
+     "from_landmark": "w0197",
+     "to_landmark": "w0334",
+     "work_type": "Others",
+     "other_work": "Desilting Of Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 405.3,
+     "start": [
+      13.003198765210914,
+      77.67138183116914
+     ],
+     "end": [
+      13.003449654410351,
+      77.67510473728181
+     ],
+     "from_landmark": "w0464",
+     "to_landmark": "yallamma Temple",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain Both Side"
+    },
+    {
+     "n": 8,
+     "length_m": 2.84,
+     "start": [
+      13.004074262877763,
+      77.67126314342023
+     ],
+     "end": [
+      13.004048782019169,
+      77.671265155077
+     ],
+     "from_landmark": "w0394",
+     "to_landmark": "w0394",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 12,
+     "length_m": 3.17,
+     "start": [
+      13.00712998686621,
+      77.6700709015131
+     ],
+     "end": [
+      13.007112999836686,
+      77.670094370842
+     ],
+     "from_landmark": "w0071",
+     "to_landmark": "w0071",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 13,
+     "length_m": 3.33,
+     "start": [
+      13.007250202734188,
+      77.66980871558191
+     ],
+     "end": [
+      13.007232562365898,
+      77.66983335260153
+     ],
+     "from_landmark": "w0069",
+     "to_landmark": "w0069",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S8692"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

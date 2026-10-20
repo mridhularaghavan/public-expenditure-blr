@@ -1,0 +1,176 @@
+{
+ "file": "084-23-000002__4",
+ "job_from_filename": "084-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0714",
+    "W1321",
+    "W1323",
+    "W1117",
+    "W0986",
+    "W0814",
+    "W1253",
+    "W0796",
+    "W1245",
+    "W0318",
+    "W0190",
+    "W1261",
+    "W1249",
+    "W1243",
+    "W1241",
+    "W1247",
+    "W1235"
+   ],
+   "street_id": "W0004",
+   "segment_no": "149/S-W0004/S13489",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Opp Jyothu Nilaya and Anganawadi Center and other Cross roads",
+   "total_length_m": 805.19,
+   "job_no": "084-23-000002",
+   "work_name": "Comprehensive Development of Roads and drains and Footpaths Works in Ward no.84 Hagaduru Ward no.149 Varthuru of BBMP Mahadevapura Constituency, Manya Mukhya Manthrigala Nava-Nagarothana jane Annexure-09 Works SI no.37 to 63 (27 works -Package-24)",
+   "sanctioned_amount": 130000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/20-03/WO/161/2022-23",
+   "work_order_date": "2022-08-26",
+   "extension_days": 0,
+   "dlp_from": "2023-02-23",
+   "dlp_to": "2024-02-22",
+   "contractor_name": "GHUMESHKUMARSRISAICONSTRUCTION",
+   "contractor_reg_no": "CBSC1CIVIL142342020",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 85.7,
+     "start": [
+      12.931712905995248,
+      77.75765061389396
+     ],
+     "end": [
+      12.932040549639629,
+      77.75693535793836
+     ],
+     "from_landmark": "Halasahalli road",
+     "to_landmark": "Ch 85 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain both sides 85 Mtrs and 31 Mtrs and Two culverts"
+    },
+    {
+     "n": 13,
+     "length_m": 8.53,
+     "start": [
+      12.934494380089063,
+      77.70359516160171
+     ],
+     "end": [
+      12.934494380089063,
+      77.70367383951452
+     ],
+     "from_landmark": "Kaverappa Layout 2ndCross",
+     "to_landmark": "CH 8 3 Mtrs",
+     "work_type": "Others",
+     "other_work": "Missing Slab"
+    },
+    {
+     "n": 2,
+     "length_m": 34.15,
+     "start": [
+      12.92011031462935,
+      77.73467044824274
+     ],
+     "end": [
+      12.920092871477445,
+      77.7343558300156
+     ],
+     "from_landmark": "Opp Tippanna House",
+     "to_landmark": "Ch 34 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 30.61,
+     "start": [
+      12.92044283537587,
+      77.73410906414954
+     ],
+     "end": [
+      12.920714949686527,
+      77.73406616167892
+     ],
+     "from_landmark": "Chairmanroad",
+     "to_landmark": "Ch 31 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 8.41,
+     "start": [
+      12.941141337844705,
+      77.74566615507916
+     ],
+     "end": [
+      12.941066199833742,
+      77.74565721918275
+     ],
+     "from_landmark": "Idga road",
+     "to_landmark": "Ch 8 2 Mtrs",
+     "work_type": "Others",
+     "other_work": "Missing slab"
+    },
+    {
+     "n": 12,
+     "length_m": 10.11,
+     "start": [
+      12.9476920141887,
+      77.70868241776043
+     ],
+     "end": [
+      12.94768504343162,
+      77.70877540122457
+     ],
+     "from_landmark": "Lakshminarayana Temple",
+     "to_landmark": "Ch 10 mtrs",
+     "work_type": "Others",
+     "other_work": "Culvert slab"
+    },
+    {
+     "n": 1,
+     "length_m": 74.26,
+     "start": [
+      12.91945084204245,
+      77.7345309451538
+     ],
+     "end": [
+      12.919750983314103,
+      77.73398400854886
+     ],
+     "from_landmark": "Opp Jyothu Nilaya and Anganawadi Center",
+     "to_landmark": "CH 74 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drains, Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0004",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0004",
+     "series": "S13489"
+    },
+    "section3_street_id": "W0004",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "file": "172-23-000003__1",
+ "job_from_filename": "172-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0259",
+    "W0177",
+    "W0265",
+    "W0156",
+    "W0180",
+    "W0157",
+    "W0057"
+   ],
+   "street_id": "W0259",
+   "segment_no": "172/C-W0259/S040303",
+   "ward_no": 172,
+   "ward_name": "Madivala",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "Madivala 8th Cross",
+   "total_length_m": 521.7,
+   "job_no": "172-23-000003",
+   "work_name": "Comprehensive Developmental works to Roads, Drains, Footpath and Asphalting to Bad roads in ward No. 172 and 176 (Comprising of 11 works) (Package No. 02)",
+   "sanctioned_amount": 1082000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "65/22-23/10-11-22",
+   "work_order_date": "2022-11-10",
+   "extension_days": null,
+   "dlp_from": "2023-02-02",
+   "dlp_to": "2024-02-01",
+   "contractor_name": "N Chandrareddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 16.5,
+     "start": [
+      12.921716,
+      77.616575
+     ],
+     "end": [
+      12.921845,
+      77.616653
+     ],
+     "from_landmark": "2nd Main from 13th cross",
+     "to_landmark": "20th Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 176.98,
+     "start": [
+      12.920407,
+      77.613245
+     ],
+     "end": [
+      12.919719,
+      77.64717
+     ],
+     "from_landmark": "3rd Main from 13th cross",
+     "to_landmark": "20th Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 80.08,
+     "start": [
+      12.920227,
+      77.61049
+     ],
+     "end": [
+      12.919903,
+      77.61125
+     ],
+     "from_landmark": "7th cross from 20th Main",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 67.89,
+     "start": [
+      12.920165,
+      77.611428
+     ],
+     "end": [
+      12.919927,
+      77.612005
+     ],
+     "from_landmark": "6th cross from 20th Main",
+     "to_landmark": "1st Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 27.32,
+     "start": [
+      12.921606,
+      77.612523
+     ],
+     "end": [
+      12.921726,
+      77.612303
+     ],
+     "from_landmark": "4th cross from 20th Main",
+     "to_landmark": "27th Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 27.32,
+     "start": [
+      12.921606,
+      77.612523
+     ],
+     "end": [
+      12.921726,
+      77.612303
+     ],
+     "from_landmark": "8th cross from 15th Main",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0259",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "172",
+     "kind": "C",
+     "street_id": "W0259",
+     "series": "S040303"
+    },
+    "section3_street_id": "W0259",
+    "note": ""
+   }
+  }
+ ]
+}

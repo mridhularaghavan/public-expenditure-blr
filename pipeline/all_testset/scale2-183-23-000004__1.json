@@ -1,0 +1,69 @@
+{
+ "file": "183-23-000004__1",
+ "job_from_filename": "183-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0276",
+    "W0079",
+    "W0274",
+    "W0304",
+    "W0290",
+    "W0270"
+   ],
+   "street_id": "W0079",
+   "segment_no": "116/S-W0079/S12780",
+   "ward_no": 116,
+   "ward_name": "Nilasandra",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Anepalya main road",
+   "total_length_m": 223.22,
+   "job_no": "183-23-000004",
+   "work_name": "Improvement of roads and drains footpath at anepalya cross roads and surrouding area in ward no-183 neelasandra",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SN/AE/WO/75/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 1,
+   "dlp_from": "2023-03-19",
+   "dlp_to": "2024-02-03",
+   "contractor_name": "Afzalpasha",
+   "contractor_reg_no": "CBSC1CIVIL122622020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 223.22,
+     "start": [
+      12.951879411209662,
+      77.61204667389393
+     ],
+     "end": [
+      12.949889518605003,
+      77.61180996894836
+     ],
+     "from_landmark": "Anaplaya main road",
+     "to_landmark": "Masjeed street road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0079",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "116",
+     "kind": "S",
+     "street_id": "W0079",
+     "series": "S12780"
+    },
+    "section3_street_id": "W0079",
+    "note": ""
+   }
+  }
+ ]
+}

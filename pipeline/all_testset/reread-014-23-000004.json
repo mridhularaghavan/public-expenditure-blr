@@ -1,0 +1,200 @@
+{
+ "file": "WB-RH--97058296-Road History.pdf + WB-RH--29031560-Road history - 014-23-000004.pdf",
+ "job_from_filename": "014-23-000004",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0102",
+    "W0253",
+    "W0004",
+    "W0007",
+    "W0030",
+    "W0077"
+   ],
+   "street_id": "W0030",
+   "segment_no": "9/S-W0030/S12409",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "3rd Crs",
+   "significant_landmark": "BMTC Bus Stand",
+   "total_length_m": 504.22,
+   "job_no": "009-23-000004",
+   "work_name": "Package No. 07 Consists of 7 Works",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/77/2022-23",
+   "work_order_date": "2022-11-24",
+   "extension_days": 1,
+   "dlp_from": "2023-06-08",
+   "dlp_to": "2026-07-07",
+   "contractor_name": "klakshminarayanareddy",
+   "contractor_reg_no": "BBMPC1CIVIL1242021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.65,
+     "start": [
+      13.084609418737777,
+      77.55782783031465
+     ],
+     "end": [
+      13.083961500445879,
+      77.55957663059236
+     ],
+     "from_landmark": "Ganesh Temple",
+     "to_landmark": "Defence Layout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 203.04,
+     "start": [
+      13.084024202290488,
+      77.56041884422304
+     ],
+     "end": [
+      13.083005295339646,
+      77.56197452545167
+     ],
+     "from_landmark": "BMTP Bus Stop",
+     "to_landmark": "GKVK Double Road Connection Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 5,
+     "length_m": 98.53,
+     "start": [
+      13.085387963465001,
+      77.56216764450075
+     ],
+     "end": [
+      13.084583293033134,
+      77.56254851
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "7th Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Roads"
+    }
+   ],
+   "road": {
+    "road_key": "W0030",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0030",
+     "series": "S12409"
+    },
+    "section3_street_id": "W0030",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0234",
+    "W0413",
+    "W0421",
+    "W0401",
+    "W0413",
+    "W0411",
+    "W0403",
+    "W0220",
+    "W0234",
+    "W0401",
+    "W0413"
+   ],
+   "street_id": "W0234",
+   "segment_no": "9/S-W0234/S12696",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Temple",
+   "total_length_m": 221.15,
+   "job_no": "014-23-000004",
+   "work_name": "Improvements to Roads and Drains at Basavasamithi and Surrounding area in Ward No. 14 (Vidyaranyapura).",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/161/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 6,
+   "dlp_from": "2024-01-12",
+   "dlp_to": "2027-01-11",
+   "contractor_name": "SSEnterprises",
+   "contractor_reg_no": "CBSC2CIVIL84672022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 42.25,
+     "start": [
+      13.070523016954299,
+      77.56200905889274
+     ],
+     "end": [
+      13.070467496657967,
+      77.56239496171476
+     ],
+     "from_landmark": "Basavasamithi Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 90.93,
+     "start": [
+      13.070627852303339,
+      77.56113097071649
+     ],
+     "end": [
+      13.070506360866705,
+      77.5619611144066
+     ],
+     "from_landmark": "Basavasamithi Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing Covering Slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 87.97,
+     "start": [
+      13.071298013669178,
+      77.56213545799257
+     ],
+     "end": [
+      13.07052203718448,
+      77.56197720766069
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "2nd Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing Covering Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0234",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0234",
+     "series": "S12696"
+    },
+    "section3_street_id": "W0234",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

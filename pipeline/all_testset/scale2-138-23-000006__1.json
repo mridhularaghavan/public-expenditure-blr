@@ -1,0 +1,65 @@
+{
+ "file": "138-23-000006__1",
+ "job_from_filename": "138-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0003",
+    "W0005"
+   ],
+   "street_id": "W0041",
+   "segment_no": "109/S-W0041/S3132",
+   "ward_no": 109,
+   "ward_name": "Chickpete",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Balapete circrle road",
+   "total_length_m": 300.52,
+   "job_no": "138-23-000006",
+   "work_name": "Improvement to drain and concreting of road in PSC road Balapete circle Santhusapete KV temple street and surrounding area in chikkpete iward No 138(109)",
+   "sanctioned_amount": 4500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/GNR/WO/103/22-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-04-28",
+   "dlp_to": "2024-02-28",
+   "contractor_name": "MRSrinivas",
+   "contractor_reg_no": "bbmpc1civil2602021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 300.52,
+     "start": [
+      12.973103289480207,
+      77.57810264825822
+     ],
+     "end": [
+      12.973861274991465,
+      77.57890731096268
+     ],
+     "from_landmark": "Balapete circle",
+     "to_landmark": "Laksman rao road",
+     "work_type": "Concrete Road",
+     "other_work": "concrete"
+    }
+   ],
+   "road": {
+    "road_key": "W0041",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "109",
+     "kind": "S",
+     "street_id": "W0041",
+     "series": "S3132"
+    },
+    "section3_street_id": "W0041",
+    "note": ""
+   }
+  }
+ ]
+}

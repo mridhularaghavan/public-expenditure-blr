@@ -1,0 +1,103 @@
+{
+ "file": "013-23-000008__1",
+ "job_from_filename": "013-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0452",
+    "W0452",
+    "W0697",
+    "W0701",
+    "W0799",
+    "W0793",
+    "W0783",
+    "W0791"
+   ],
+   "street_id": "W0791",
+   "segment_no": "9/S-W0791/S12893",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "7th Crs",
+   "significant_landmark": "Telecom Layout and Ganesh Nagar",
+   "total_length_m": 341.21,
+   "job_no": "013-23-000008",
+   "work_name": "Improvements to Roads and Drains at Telecom Layout Roads and Surrounding areas in Ward No 13, Doddabommasandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/02/2023-24",
+   "work_order_date": "2023-12-12",
+   "extension_days": 0,
+   "dlp_from": "2024-02-12",
+   "dlp_to": "2025-02-11",
+   "contractor_name": "MSSriMaruthiEnterprisesSmtShashikala",
+   "contractor_reg_no": "CBSC1CIVIL267032020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 117.77,
+     "start": [
+      13.066921683392529,
+      77.56736576557161
+     ],
+     "end": [
+      13.066477514191487,
+      77.56835281848907
+     ],
+     "from_landmark": "Telecom Layout Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and Flagging Course"
+    },
+    {
+     "n": 3,
+     "length_m": 70.82,
+     "start": [
+      13.065994152682299,
+      77.56939619779588
+     ],
+     "end": [
+      13.06626849311446,
+      77.5688061118126
+     ],
+     "from_landmark": "Telecom Layout Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and Flagging Course"
+    },
+    {
+     "n": 4,
+     "length_m": 152.62,
+     "start": [
+      13.064298460769589,
+      77.56992727518083
+     ],
+     "end": [
+      13.062937195814996,
+      77.56976097822191
+     ],
+     "from_landmark": "Ganesh Nagar 7th Cross",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and Desilt"
+    }
+   ],
+   "road": {
+    "road_key": "W0791",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0791",
+     "series": "S12893"
+    },
+    "section3_street_id": "W0791",
+    "note": ""
+   }
+  }
+ ]
+}

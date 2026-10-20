@@ -1,0 +1,183 @@
+{
+ "file": "012-23-000004__1",
+ "job_from_filename": "012-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0540",
+    "W0544",
+    "W0536",
+    "W0542",
+    "W0546",
+    "W0532",
+    "W0538",
+    "W0531",
+    "W0522",
+    "W0540",
+    "W0498",
+    "W0498",
+    "W0526",
+    "W0484",
+    "W0512",
+    "W0480",
+    "W0488",
+    "W0496",
+    "W0504",
+    "W0516",
+    "W0518",
+    "W0531",
+    "W0582",
+    "W0530",
+    "W0524",
+    "W0520",
+    "W0574",
+    "W0578",
+    "W0545",
+    "W0553",
+    "W0557",
+    "W0545",
+    "W0551",
+    "W0567",
+    "W0559",
+    "W0547",
+    "W0172",
+    "W0182",
+    "W0186",
+    "W0199",
+    "W0386"
+   ],
+   "street_id": "W0018",
+   "segment_no": "8/S-W0018/S12261",
+   "ward_no": 8,
+   "ward_name": "Kodigehalli",
+   "zone": "Yelahanka",
+   "street_name": "2nd Crs A K Colony",
+   "significant_landmark": "Devinagara and Surroundings",
+   "total_length_m": 994.94,
+   "job_no": "012-23-000004",
+   "work_name": "Improvements to Roads and Drains in Kodigehalli and Surrounding area in Ward No 12 Kodigehalli",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/150/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-07-12",
+   "dlp_to": "2024-07-11",
+   "contractor_name": "PVishwanath",
+   "contractor_reg_no": "BBMP/PWD): BBMPC1CIVIL62021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 101.49,
+     "start": [
+      13.048804157301335,
+      77.5674730539322
+     ],
+     "end": [
+      13.047900075197111,
+      77.56734430789948
+     ],
+     "from_landmark": "Lottegolahalli Main Road",
+     "to_landmark": "6th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and resetting of Drains and Culvert Construction"
+    },
+    {
+     "n": 4,
+     "length_m": 285.32,
+     "start": [
+      13.04894003062659,
+      77.56750524044038
+     ],
+     "end": [
+      13.05147980288421,
+      77.56788074970247
+     ],
+     "from_landmark": "3rd Cross Devinagara",
+     "to_landmark": "6th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and resetting and culverts construction"
+    },
+    {
+     "n": 6,
+     "length_m": 202.78,
+     "start": [
+      13.048187500501992,
+      77.56953835487367
+     ],
+     "end": [
+      13.049964304059666,
+      77.5699245929718
+     ],
+     "from_landmark": "Kanurramma Street Devi Nagara",
+     "to_landmark": "6th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Resetting"
+    },
+    {
+     "n": 8,
+     "length_m": 121.5,
+     "start": [
+      13.048161370942642,
+      77.56949543952943
+     ],
+     "end": [
+      13.047873945607355,
+      77.57057368755342
+     ],
+     "from_landmark": "Kanuramma Layout Cross",
+     "to_landmark": "Storm Water Drain",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Resetting"
+    },
+    {
+     "n": 9,
+     "length_m": 126.79,
+     "start": [
+      13.058090404587784,
+      77.57268726825716
+     ],
+     "end": [
+      13.059172122572608,
+      77.57305741310121
+     ],
+     "from_landmark": "Tata Nagar 5th Cross",
+     "to_landmark": "Storm Water Drain",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Resetting"
+    },
+    {
+     "n": 10,
+     "length_m": 157.06,
+     "start": [
+      13.055503668461764,
+      77.57269799709321
+     ],
+     "end": [
+      13.055906051415711,
+      77.5713086128235
+     ],
+     "from_landmark": "7th Cross Tata Nagara",
+     "to_landmark": "Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Resetting of Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0018",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "8",
+     "kind": "S",
+     "street_id": "W0018",
+     "series": "S12261"
+    },
+    "section3_street_id": "W0018",
+    "note": ""
+   }
+  }
+ ]
+}

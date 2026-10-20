@@ -1,0 +1,290 @@
+{
+ "file": "S023",
+ "job_from_filename": "150-21-000009",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0235",
+    "W0126",
+    "W0124",
+    "W0128",
+    "W0231",
+    "W0235",
+    "W0233",
+    "W0128",
+    "W0130",
+    "W01055",
+    "W1059",
+    "W1061",
+    "W0646",
+    "W1061",
+    "W0648",
+    "W0646",
+    "W1061",
+    "W0648",
+    "W1057",
+    "W1059",
+    "W0644",
+    "W0231",
+    "W0235",
+    "W0124",
+    "W0231",
+    "W0122",
+    "W0120"
+   ],
+   "street_id": "W0644",
+   "segment_no": "150/S-W0644/S10656",
+   "ward_no": 150,
+   "ward_name": "Bollanduru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Kasavanahalli Cross road and Govt school Kadubisanahalli Cross",
+   "total_length_m": 638.59,
+   "job_no": "150-21-000009",
+   "work_name": "Construction and Improvements of Roads and drains works in Ward no.84, 149 and 150 Under BBMP Grants 2020-21. (10 works -Package-04), Name of Work:- Improvements to roads and Drains at Kasavanahalli And Kadubisanahalli SC ST Colonys in Ward No. 150 Bellandur",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/16-01/114TO123/2022-23",
+   "work_order_date": "2022-07-21",
+   "extension_days": 0,
+   "dlp_from": "2022-09-24",
+   "dlp_to": "2023-09-23",
+   "contractor_name": "chowdeshwarianterprisespropganilkumar",
+   "contractor_reg_no": "BSC1CIVIL1241922020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 25.7,
+     "start": [
+      12.9400711755027,
+      77.69710421562196
+     ],
+     "end": [
+      12.940301215654117,
+      77.69712701439857
+     ],
+     "from_landmark": "Govt school back side road",
+     "to_landmark": "ch 25 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 27.48,
+     "start": [
+      12.940319514293414,
+      77.69712433218957
+     ],
+     "end": [
+      12.940311672019595,
+      77.69687086343765
+     ],
+     "from_landmark": "Govt school Parallel road",
+     "to_landmark": "ch 25 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 10,
+     "length_m": 72.07,
+     "start": [
+      12.909612509625381,
+      77.67619639635087
+     ],
+     "end": [
+      12.909541920470785,
+      77.67685621976854
+     ],
+     "from_landmark": "Cross road 1 kasavanahalli",
+     "to_landmark": "ch 72 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 41.94,
+     "start": [
+      12.909566757397826,
+      77.6767945289612
+     ],
+     "end": [
+      12.909769374342025,
+      77.6769581437111
+     ],
+     "from_landmark": "Kasavanahalli cross road 2",
+     "to_landmark": "ch 42 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 15.99,
+     "start": [
+      12.909608588006206,
+      77.67680257558823
+     ],
+     "end": [
+      12.909605973593386,
+      77.67695009708406
+     ],
+     "from_landmark": "Cross road 3 kasavanahalli",
+     "to_landmark": "Ch 16 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 13,
+     "length_m": 184.9,
+     "start": [
+      12.909309237560745,
+      77.67624467611314
+     ],
+     "end": [
+      12.909298779896787,
+      77.67795056104661
+     ],
+     "from_landmark": "Kasavanahalli road",
+     "to_landmark": "ch 185 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain and Desiliting of Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 88.71,
+     "start": [
+      12.94008163187782,
+      77.6968963442331
+     ],
+     "end": [
+      12.939975761059447,
+      77.69770771265031
+     ],
+     "from_landmark": "Cross road 1",
+     "to_landmark": "CH 100 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desiliting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0644",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W0644",
+     "series": "S10656"
+    },
+    "section3_street_id": "W0644",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 150,
+   "ward_name": "Bellandur",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "150-21-000009",
+   "work_name": "Improvements to roads and Drains at Kasavanahalli And Kadubisanahalli SC ST Colonys in Ward No. 150 Bellandur.",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MD/E-PMT/16-02/WO/124-128/2022-23",
+   "work_order_date": "2023-01-31",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "RCC Drain",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "RCC Drain",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Missing Slabs",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Missing Slabs",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Missing Slabs",
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Missing Slabs",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

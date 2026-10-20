@@ -1,0 +1,211 @@
+{
+ "file": "003-23-000002__3",
+ "job_from_filename": "003-23-000002__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0219",
+    "W0221",
+    "W0299",
+    "W0221",
+    "W0297",
+    "W0253",
+    "W0251",
+    "W0233",
+    "W0235",
+    "W0132",
+    "W0134",
+    "W0255",
+    "W0253",
+    "W0251",
+    "W0134",
+    "W0134",
+    "W0235",
+    "W0221",
+    "W0221",
+    "W0134"
+   ],
+   "street_id": "W0219",
+   "segment_no": "3/S-W0219/S13459",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "first cross road Chithralayout, Chithralayout near floormil and Atturu Colony Anganavadi school road",
+   "total_length_m": 553.17,
+   "job_no": "003-23-000002",
+   "work_name": "Construction of Concrete Road and drains at Attur Colony",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-12/2023-24",
+   "work_order_date": "2024-03-05",
+   "extension_days": 23,
+   "dlp_from": "2024-06-29",
+   "dlp_to": "2025-06-28",
+   "contractor_name": "JAGADISHVARUNKAARTHICKCONSTRUCTIONS",
+   "contractor_reg_no": "CBSC1CIVIL182202022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 117.18,
+     "start": [
+      13.108842429179315,
+      77.56375014781953
+     ],
+     "end": [
+      13.107794889329059,
+      77.56363213062288
+     ],
+     "from_landmark": "1st cross road Chithralayout",
+     "to_landmark": "1st cross road Chithralayout",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 60.82,
+     "start": [
+      13.106953719437957,
+      77.56322175264359
+     ],
+     "end": [
+      13.107444837611906,
+      77.56333907318115
+     ],
+     "from_landmark": "Chithralayout near floormil",
+     "to_landmark": "Chithralayout near floormil",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 198.94,
+     "start": [
+      13.107734805860774,
+      77.5636911392212
+     ],
+     "end": [
+      13.10768255935468,
+      77.56552577018739
+     ],
+     "from_landmark": "Attur Colony Anganavadi school road",
+     "to_landmark": "Attur Colony Anganavadi school road",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 144.43,
+     "start": [
+      13.107167930676894,
+      77.56546944379808
+     ],
+     "end": [
+      13.10763553748972,
+      77.5645373761654
+     ],
+     "from_landmark": "Attur Colony 2nd main road",
+     "to_landmark": "Attur Colony 2nd main road",
+     "work_type": "Others",
+     "other_work": "CC Road and CC drain"
+    },
+    {
+     "n": 5,
+     "length_m": 7.24,
+     "start": [
+      13.107676028540626,
+      77.56455212831499
+     ],
+     "end": [
+      13.107612026553863,
+      77.5645400583744
+     ],
+     "from_landmark": "Attur Colony Anganavadi school road",
+     "to_landmark": "Attur Colony Anganavadi school road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 6,
+     "length_m": 4.21,
+     "start": [
+      13.10768255935468,
+      77.56439387798311
+     ],
+     "end": [
+      13.107644680630823,
+      77.56439253687859
+     ],
+     "from_landmark": "Attur Colony Anganavadi school road",
+     "to_landmark": "Attur Colony Anganavadi school road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": null,
+     "length_m": 6.66,
+     "start": [
+      13.107715213422289,
+      77.56372064352037
+     ],
+     "end": [
+      13.107657742260393,
+      77.56370320916177
+     ],
+     "from_landmark": "Attur Colony Anganavadi school road",
+     "to_landmark": "Attur Colony Anganavadi school road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": null,
+     "length_m": 6.71,
+     "start": [
+      13.106931514603737,
+      77.56321907043458
+     ],
+     "end": [
+      13.10699159826816,
+      77.56322444348527
+     ],
+     "from_landmark": "Attur Colony Chithra layout road",
+     "to_landmark": "Attur Colony Chithra layout road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 9,
+     "length_m": 6.98,
+     "start": [
+      13.10723323894436,
+      77.56455749273302
+     ],
+     "end": [
+      13.107235851274703,
+      77.56462186574937
+     ],
+     "from_landmark": "Attur Colony 2nd main road",
+     "to_landmark": "Attur Colony 2nd main road",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0219",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0219",
+     "series": "S13459"
+    },
+    "section3_street_id": "W0219",
+    "note": ""
+   }
+  }
+ ]
+}

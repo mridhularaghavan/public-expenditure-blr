@@ -1,0 +1,117 @@
+{
+ "file": "S045",
+ "job_from_filename": "091-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0189",
+    "W0190",
+    "W0367",
+    "W0126",
+    "W0117",
+    "W0128"
+   ],
+   "street_id": "W0115",
+   "segment_no": "56/S-W0115/S12731",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd 14th Crs",
+   "significant_landmark": "Pailayout main road and cross road",
+   "total_length_m": 684.61,
+   "job_no": "091-23-000013",
+   "work_name": "Improvements to roads And drains in Pai layout and surroung area ward no 91. A.Narayanapaura",
+   "sanctioned_amount": 100000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/110/260/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-27",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "Akashcm",
+   "contractor_reg_no": "SEBCC532184202122",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 392.5,
+     "start": [
+      12.990918958237422,
+      77.67201343548598
+     ],
+     "end": [
+      12.991173557382234,
+      77.66858300135439
+     ],
+     "from_landmark": "1st main Pailayout",
+     "to_landmark": "1st main Pailayout Lshape road",
+     "work_type": "Others",
+     "other_work": "Desilting and Coping"
+    },
+    {
+     "n": 5,
+     "length_m": 137.5,
+     "start": [
+      12.992822181925941,
+      77.66715429298378
+     ],
+     "end": [
+      12.991716599473476,
+      77.66772275071976
+     ],
+     "from_landmark": "1st main 13th cross Pailayout",
+     "to_landmark": "1st main 13th cross Pailayout",
+     "work_type": "Others",
+     "other_work": "Desilting and coping"
+    },
+    {
+     "n": 6,
+     "length_m": 88.01,
+     "start": [
+      12.99273847871697,
+      77.66800519209387
+     ],
+     "end": [
+      12.992047926086695,
+      77.66840203994728
+     ],
+     "from_landmark": "1st main 14th A cross Pailayout",
+     "to_landmark": "1st main 14th A cross Pailayout",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 66.6,
+     "start": [
+      12.992728015743054,
+      77.6684270664976
+     ],
+     "end": [
+      12.992197894839535,
+      77.66871308285944
+     ],
+     "from_landmark": "1st main 14th B cross Pailayout",
+     "to_landmark": "1st main 14th B cross Pailayout",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0115",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0115",
+     "series": "S12731"
+    },
+    "section3_street_id": "W0115",
+    "note": ""
+   }
+  }
+ ]
+}

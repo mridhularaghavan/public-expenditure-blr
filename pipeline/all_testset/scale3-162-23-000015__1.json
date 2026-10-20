@@ -1,0 +1,82 @@
+{
+ "file": "162-23-000015__1",
+ "job_from_filename": "162-23-000015__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0002",
+    "W0001",
+    "W0015"
+   ],
+   "street_id": "W0013",
+   "segment_no": "157/S-W0013/S5520",
+   "ward_no": 157,
+   "ward_name": "Gali Anjaneya Temple",
+   "zone": "South",
+   "street_name": "1st Crs",
+   "significant_landmark": "Near Govt School",
+   "total_length_m": 47.01,
+   "job_no": "162-23-000015",
+   "work_name": "CC Road to Deepanjalinagar and surrounding area in ward no 162 Gali Anjaneya Temple",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/110/22-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-03",
+   "contractor_name": "MsSrinidhiEnterprisesPropBVNikil",
+   "contractor_reg_no": "SEBCC6REGN32815",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 19.34,
+     "start": [
+      12.95064234683865,
+      77.53868222236635
+     ],
+     "end": [
+      12.950612449406613,
+      77.53885807469489
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "Govt School",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 27.67,
+     "start": [
+      12.951008304186175,
+      77.54072338342668
+     ],
+     "end": [
+      12.950759976044697,
+      77.54073947668076
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "chord road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0013",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "157",
+     "kind": "S",
+     "street_id": "W0013",
+     "series": "S5520"
+    },
+    "section3_street_id": "W0013",
+    "note": ""
+   }
+  }
+ ]
+}

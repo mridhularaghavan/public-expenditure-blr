@@ -1,0 +1,314 @@
+{
+ "file": "084-23-000003__5",
+ "job_from_filename": "084-23-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0510",
+    "W0905",
+    "W1013",
+    "W1011",
+    "W0534",
+    "W1013",
+    "W0534",
+    "W0559"
+   ],
+   "street_id": "W0559",
+   "segment_no": "84/S-W0559/S6577",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Lingaraju House road Care Medical Beside road and Cross roads",
+   "total_length_m": 408.21,
+   "job_no": "084-23-000003",
+   "work_name": "Comprensive development of roads and drains and other civil improvements works in ward no 84 under manya mukhya Manthrigala Amurth Nagarothana Yojane in Mahadevapura constituency package no Amruth MDP 03(GO Sl.No 21 to 45, 25 works)",
+   "sanctioned_amount": 178000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/07-03/187/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": 6,
+   "dlp_from": "2023-03-29",
+   "dlp_to": "2024-03-28",
+   "contractor_name": "VENKATACHALAPATHIM",
+   "contractor_reg_no": "CBCIVIL130572020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 63.28,
+     "start": [
+      12.96403211469623,
+      77.76030242443085
+     ],
+     "end": [
+      12.96400728319197,
+      77.7608858048916
+     ],
+     "from_landmark": "Lingaraju House road",
+     "to_landmark": "ch 63 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 2,
+     "length_m": 58.46,
+     "start": [
+      12.964796662431034,
+      77.75538057088853
+     ],
+     "end": [
+      12.965322042589824,
+      77.75537788867952
+     ],
+     "from_landmark": "Care Medical Beside road",
+     "to_landmark": "ch 58 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 3,
+     "length_m": 54.08,
+     "start": [
+      12.966489114446617,
+      77.76280090212823
+     ],
+     "end": [
+      12.96650349043761,
+      77.76230201125146
+     ],
+     "from_landmark": "2nd Cross road",
+     "to_landmark": "ch 54 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 4,
+     "length_m": 26.17,
+     "start": [
+      12.966678616079284,
+      77.76281431317331
+     ],
+     "end": [
+      12.966443372651586,
+      77.76281028985979
+     ],
+     "from_landmark": "1st Cros sri vaikunta mahadwar opp",
+     "to_landmark": "ch 27 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 5,
+     "length_m": 206.22,
+     "start": [
+      12.976080329636838,
+      77.7638751268387
+     ],
+     "end": [
+      12.977726965160473,
+      77.7647227048874
+     ],
+     "from_landmark": "Nagondanahalli Shivanakunte opp slumboard",
+     "to_landmark": "ch 207 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": "W0559",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "S",
+     "street_id": "W0559",
+     "series": "S6577"
+    },
+    "section3_street_id": "W0559",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0245",
+    "W0144",
+    "W0243",
+    "W0144",
+    "W0410",
+    "W0527",
+    "W0532",
+    "W0561",
+    "W0267",
+    "W0263",
+    "W0305"
+   ],
+   "street_id": "W0263",
+   "segment_no": "84/S-W0263/S6578",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Hagaduru cross roads",
+   "total_length_m": 893.98,
+   "job_no": "084-23-000003",
+   "work_name": "Comprensive development of roads and drains and other civil improvements works in ward no 84 under manya mukhya Manthrigala Amurth Nagarothana Yojane in Mahadevapura constituency package no Amruth MDP 03(GO Sl.No 21 to 45, 25 works)",
+   "sanctioned_amount": 178000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/07-03/187/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": 6,
+   "dlp_from": "2023-03-29",
+   "dlp_to": "2026-03-28",
+   "contractor_name": "VENKATACHALAPATHIM",
+   "contractor_reg_no": "CBCIVIL130572020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 142.39,
+     "start": [
+      12.97350841995465,
+      77.75201439857484
+     ],
+     "end": [
+      12.97223813767699,
+      77.75184810161592
+     ],
+     "from_landmark": "Sai Layot 1st Cross",
+     "to_landmark": "ch 142 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 2,
+     "length_m": 142.17,
+     "start": [
+      12.973424780168815,
+      77.75241136550905
+     ],
+     "end": [
+      12.972149269949725,
+      77.75232017040254
+     ],
+     "from_landmark": "SAI LAYOUT 2ND Cros",
+     "to_landmark": "ch 142 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 3,
+     "length_m": 287.97,
+     "start": [
+      12.963811244913373,
+      77.74817347526552
+     ],
+     "end": [
+      12.963785106464577,
+      77.74554491043092
+     ],
+     "from_landmark": "RBL Bank Opp",
+     "to_landmark": "ch 288 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 4,
+     "length_m": 67.62,
+     "start": [
+      12.966827603468463,
+      77.7619680762291
+     ],
+     "end": [
+      12.96730854460723,
+      77.76213437318802
+     ],
+     "from_landmark": "Dairy road opp vajro fashion",
+     "to_landmark": "ch 68 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "NO"
+    },
+    {
+     "n": 5,
+     "length_m": 65.17,
+     "start": [
+      12.971459237104716,
+      77.76253402233125
+     ],
+     "end": [
+      12.972044719641728,
+      77.76256084442139
+     ],
+     "from_landmark": "Immedihalli Circle n",
+     "to_landmark": "ch 65 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 7,
+     "length_m": 33.8,
+     "start": [
+      12.968428558819005,
+      77.75118023157121
+     ],
+     "end": [
+      12.968731758998654,
+      77.75120303034782
+     ],
+     "from_landmark": "1st Cros rusthumji layout",
+     "to_landmark": "ch 34 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 8,
+     "length_m": 72.89,
+     "start": [
+      12.967245813207063,
+      77.75101125240327
+     ],
+     "end": [
+      12.967899264516422,
+      77.75106489658357
+     ],
+     "from_landmark": "2nd Cross Rusthumji layout",
+     "to_landmark": "ch 73 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": null,
+     "length_m": 81.97,
+     "start": [
+      12.966994887448257,
+      77.75234699249269
+     ],
+     "end": [
+      12.967731981144663,
+      77.75235772132875
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": "W0263",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "S",
+     "street_id": "W0263",
+     "series": "S6578"
+    },
+    "section3_street_id": "W0263",
+    "note": ""
+   }
+  }
+ ]
+}

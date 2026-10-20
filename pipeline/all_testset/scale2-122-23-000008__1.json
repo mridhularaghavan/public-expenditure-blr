@@ -1,0 +1,103 @@
+{
+ "file": "122-23-000008__1",
+ "job_from_filename": "122-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0166",
+    "W0191",
+    "W0166",
+    "W0168",
+    "W0191",
+    "W0158",
+    "W0189",
+    "W0191"
+   ],
+   "street_id": "W0158",
+   "segment_no": "58/S-W0158/S12336",
+   "ward_no": 58,
+   "ward_name": "New Tippasandra",
+   "zone": "East",
+   "street_name": "7th Crs",
+   "significant_landmark": "Byrasandra Main road",
+   "total_length_m": 196.58,
+   "job_no": "122-23-000008",
+   "work_name": "Improvements to roads and drains lakshmi layout & GM Palya surrounding area in ward no.122 New Tippasandra",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/168/22-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 30,
+   "dlp_from": "2023-07-15",
+   "dlp_to": "2024-07-15",
+   "contractor_name": "SURENDRABT",
+   "contractor_reg_no": "BBMP/PWD: CBSC1CIVIL135752020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.77,
+     "start": [
+      12.975741853205813,
+      77.6660817861557
+     ],
+     "end": [
+      12.97575230808316,
+      77.66661420464517
+     ],
+     "from_landmark": "7th Main",
+     "to_landmark": "Byrasandra",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 39.12,
+     "start": [
+      12.975975780981457,
+      77.66662225127222
+     ],
+     "end": [
+      12.9756242358053,
+      77.66660884022713
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Byrasandra",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 3,
+     "length_m": 98.69,
+     "start": [
+      12.976031975889185,
+      77.6660817861557
+     ],
+     "end": [
+      12.976014986732368,
+      77.66699239611626
+     ],
+     "from_landmark": "GM palya main road",
+     "to_landmark": "Byrasandra",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0158",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "58",
+     "kind": "S",
+     "street_id": "W0158",
+     "series": "S12336"
+    },
+    "section3_street_id": "W0158",
+    "note": ""
+   }
+  }
+ ]
+}

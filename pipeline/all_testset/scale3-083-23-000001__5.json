@@ -1,0 +1,151 @@
+{
+ "file": "083-23-000001__5",
+ "job_from_filename": "083-23-000001__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0034",
+    "W0550",
+    "W0695",
+    "W0341",
+    "W0216",
+    "W0214",
+    "W0578",
+    "W"
+   ],
+   "street_id": "W0034",
+   "segment_no": "03/S-W0034/S061815",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 4th Main Rd, 16th Crs",
+   "significant_landmark": "Kaveri main road anbd Govt school 8th Cross, Siddar",
+   "total_length_m": 490.64,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re-construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Kadugudi ward No 83 and",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WQ/30/2022-23",
+   "work_order_date": "2022-04-06",
+   "extension_days": null,
+   "dlp_from": "2022-11-18",
+   "dlp_to": "2023-11-17",
+   "contractor_name": "ra Prakash M/s Karthik rprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.38,
+     "start": [
+      12.981194,
+      77.768125
+     ],
+     "end": [
+      12.980685,
+      77.768125
+     ],
+     "from_landmark": "W0578",
+     "to_landmark": "W0570",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 36.19,
+     "start": [
+      12.979279,
+      77.767607
+     ],
+     "end": [
+      12.9796,
+      77.767669
+     ],
+     "from_landmark": "W0596",
+     "to_landmark": "CH.30 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 40.5,
+     "start": [
+      12.979205,
+      77.768428
+     ],
+     "end": [
+      12.979187,
+      77.768801
+     ],
+     "from_landmark": "W0596",
+     "to_landmark": "CH.30 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 28.26,
+     "start": [
+      12.982608,
+      77.767961
+     ],
+     "end": [
+      12.982595,
+      77.768222
+     ],
+     "from_landmark": "W0695",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 94.07,
+     "start": [
+      12.994162,
+      77.769847
+     ],
+     "end": [
+      12.993355,
+      77.769573
+     ],
+     "from_landmark": "W0214",
+     "to_landmark": "CH.91 MTRS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 235.24,
+     "start": [
+      12.991374,
+      77.748369
+     ],
+     "end": [
+      12.991298,
+      77.750536
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "W0023",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "03",
+     "kind": "S",
+     "street_id": "W0034",
+     "series": "S061815"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

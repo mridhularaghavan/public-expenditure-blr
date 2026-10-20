@@ -1,0 +1,166 @@
+{
+ "file": "068-23-000001__16",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0008",
+    "W0029",
+    "W0047",
+    "W0006",
+    "W0049",
+    "W0051",
+    "W0027"
+   ],
+   "street_id": "W0008",
+   "segment_no": "68/C-W0008/S055823",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "WEST",
+   "street_name": "NA, Om Shakthi Lyt 8th Crs, Om Shakthi Lyt, 9th Crs",
+   "significant_landmark": "6th 8th and surrounding area Mahalakshmipuram",
+   "total_length_m": 899.73,
+   "job_no": "068-23-000001",
+   "work_name": "PACKEGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102 CONSTRUCTION OF RCC DRAIN AND CONCRETE ROADS AND OTHER",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2022-12-13",
+   "dlp_to": "2025-12-13",
+   "contractor_name": "SRI.T.N.NIJAGUNA GOWDA M/S NIJAGUNA LAND DEVELOPERS AND BUILDERS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 65.86,
+     "start": [
+      13.010949,
+      77.542795
+     ],
+     "end": [
+      13.010856,
+      77.543395
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 70.43,
+     "start": [
+      13.010844,
+      77.542158
+     ],
+     "end": [
+      13.010942,
+      77.542795
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 123.42,
+     "start": [
+      13.010844,
+      77.540497
+     ],
+     "end": [
+      13.009737,
+      77.540358
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 102.06,
+     "start": [
+      13.008876,
+      77.540207
+     ],
+     "end": [
+      13.009786,
+      77.540358
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 100.98,
+     "start": [
+      13.010703,
+      77.540781
+     ],
+     "end": [
+      13.009798,
+      77.540655
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 250.36,
+     "start": [
+      13.010998,
+      77.539942
+     ],
+     "end": [
+      13.010844,
+      77.542164
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 186.62,
+     "start": [
+      13.010776,
+      77.540826
+     ],
+     "end": [
+      13.012437,
+      77.541059
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "C",
+     "street_id": "W0008",
+     "series": "S055823"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

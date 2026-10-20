@@ -1,0 +1,62 @@
+{
+ "file": "170-23-000003__1",
+ "job_from_filename": "170-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0010",
+   "segment_no": "141/S-W0010/S13471",
+   "ward_no": 141,
+   "ward_name": "Azad Nagar",
+   "zone": "West",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Shani Ningapura Temple",
+   "total_length_m": 94.78,
+   "job_no": "170-23-000003",
+   "work_name": "Annual maintenance and Repairs of Footpath in ward jurisdiction in Ward No 170",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CMP/TEND/WO/80/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2024-01-30",
+   "dlp_to": "2025-01-29",
+   "contractor_name": "SRIGANGAMUTHIAH",
+   "contractor_reg_no": "BBMPC1CIVIL125892020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 94.78,
+     "start": [
+      12.95711892823169,
+      77.55384555439379
+     ],
+     "end": [
+      12.957410640991696,
+      77.55466738330144
+     ],
+     "from_landmark": "W0019",
+     "to_landmark": "10001",
+     "work_type": "Footpath Layering",
+     "other_work": "Maintenance and Repair of Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0010",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "141",
+     "kind": "S",
+     "street_id": "W0010",
+     "series": "S13471"
+    },
+    "section3_street_id": "W0010",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "file": "S013",
+ "job_from_filename": "150-21-000022",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1789",
+    "W1787",
+    "W1777",
+    "W1329",
+    "W1777",
+    "W1787",
+    "W1789",
+    "W1791",
+    "W1793",
+    "W1793",
+    "W1791",
+    "W1329",
+    "W1791",
+    "W1777"
+   ],
+   "street_id": "W1329",
+   "segment_no": "150/S-W1329/S12060",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "West Gate of Kasavanahally Owners Court",
+   "total_length_m": 831.77,
+   "job_no": "150-21-000022",
+   "work_name": "Developmental works at ward no 150 Bellandur under P-3075 Bangalore District in charge Ministers Discretionary Grants Package-01 (9 works) Improvements to Roads and Drains at West Gate of Kasavanahally Owners Court in Bellandur Ward No:150",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2021",
+   "work_order_no": "EE/MD/E-PMT/21-01/WO/125/ 2021-22",
+   "work_order_date": "2021-11-24",
+   "extension_days": 0,
+   "dlp_from": "2022-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "AjayRADRconstructionContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 77.19,
+     "start": [
+      12.898888811920807,
+      77.67424773307624
+     ],
+     "end": [
+      12.899583002056895,
+      77.67425170743145
+     ],
+     "from_landmark": "Owners Court 3rd cross RHS",
+     "to_landmark": "CH 00 to CH 75",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 6,
+     "length_m": 70.52,
+     "start": [
+      12.898839399728043,
+      77.67367346836703
+     ],
+     "end": [
+      12.898205319227834,
+      77.67366154505582
+     ],
+     "from_landmark": "Owners Court 4th cross LHS",
+     "to_landmark": "CH 00 to CH 70",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 7,
+     "length_m": 64.06,
+     "start": [
+      12.898847156064635,
+      77.67313095561857
+     ],
+     "end": [
+      12.89827124814836,
+      77.67311505782934
+     ],
+     "from_landmark": "Owners Court 5th cross LHS",
+     "to_landmark": "CH 00 to CH 60",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 1,
+     "length_m": 298.55,
+     "start": [
+      12.898842515307528,
+      77.67530977962112
+     ],
+     "end": [
+      12.898923956648881,
+      77.62757535643404
+     ],
+     "from_landmark": "Owners Court Main road from hosa road",
+     "to_landmark": "CH 00 to CH 299",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road Culvert and Desilting of drains both side"
+    },
+    {
+     "n": 2,
+     "length_m": 84.75,
+     "start": [
+      12.898819373288521,
+      77.67510568683545
+     ],
+     "end": [
+      12.89805731295442,
+      77.67509376344238
+     ],
+     "from_landmark": "Owners Court 1st cross from Main road",
+     "to_landmark": "CH 00 to CH 85",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 3,
+     "length_m": 79.57,
+     "start": [
+      12.89882325147711,
+      77.67478971790086
+     ],
+     "end": [
+      12.898107729275548,
+      77.67479766677502
+     ],
+     "from_landmark": "Owners Court 2nd cross LHS",
+     "to_landmark": "CH 00 to CH 79",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 4,
+     "length_m": 98.91,
+     "start": [
+      12.898880383987118,
+      77.67480163465625
+     ],
+     "end": [
+      12.899769716653868,
+      77.67481218549673
+     ],
+     "from_landmark": "Owners Court 2nd cross RHS",
+     "to_landmark": "CH 00 to CH 98",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 8,
+     "length_m": 58.22,
+     "start": [
+      12.898906397926295,
+      77.67311713487476
+     ],
+     "end": [
+      12.899429949266818,
+      77.67310918591873
+     ],
+     "from_landmark": "Owners Court 5th cross RHS",
+     "to_landmark": "CH 00 to CH 55",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1329",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W1329",
+     "series": "S12060"
+    },
+    "section3_street_id": "W1329",
+    "note": ""
+   }
+  }
+ ]
+}

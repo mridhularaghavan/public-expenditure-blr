@@ -1,0 +1,87 @@
+{
+ "file": "010-23-000007__1",
+ "job_from_filename": "010-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "10596",
+    "W0939",
+    "W0943",
+    "W0949",
+    "W0937",
+    "W0672",
+    "W1009",
+    "W1015",
+    "W1007"
+   ],
+   "street_id": "W0672",
+   "segment_no": "7/S-W0672/S11922",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Coffee Board Layout Park",
+   "total_length_m": 445.13,
+   "job_no": "010-23-000007",
+   "work_name": "Improvements to footpaths in Cross Roads of Kempapura in Ward No 10, Kempapura",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/171/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-09-13",
+   "dlp_to": "2024-09-12",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 164.83,
+     "start": [
+      13.053196486017551,
+      77.60438024997713
+     ],
+     "end": [
+      13.052734001780715,
+      77.60582596063614
+     ],
+     "from_landmark": "Coffe Board Layout Namma Clinic",
+     "to_landmark": "Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 280.3,
+     "start": [
+      13.052650388718956,
+      77.60432660579681
+     ],
+     "end": [
+      13.051908321556308,
+      77.60679960250856
+     ],
+     "from_landmark": "Coffe Board Layout 13th Main Road",
+     "to_landmark": "Park End",
+     "work_type": "Footpath Layering",
+     "other_work": "Cobble Stone"
+    }
+   ],
+   "road": {
+    "road_key": "W0672",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0672",
+     "series": "S11922"
+    },
+    "section3_street_id": "W0672",
+    "note": ""
+   }
+  }
+ ]
+}

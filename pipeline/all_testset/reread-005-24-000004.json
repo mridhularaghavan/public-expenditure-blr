@@ -1,0 +1,196 @@
+{
+ "file": "WB-RH--41695922-Road History.pdf + WB-RH-L3-ifms220-30092834-3-Road History (1).pdf",
+ "job_from_filename": "005-24-000004",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0407",
+    "W0196",
+    "W0413",
+    "W0196",
+    "W0419",
+    "W0417"
+   ],
+   "street_id": "W0407",
+   "segment_no": "5/S-W0407/S13420",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Ambabhavani Layout and Songoli Rayanna Layout",
+   "total_length_m": 474.47,
+   "job_no": "005-24-000004",
+   "work_name": "Improvements to Roads and drains and Construction of Culvets at Ambabhavani Lyaout and Sangoli Rayanna Layout and Surrounding area in ward No. 05 Kogilu",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-2024",
+   "work_order_no": "BBMP/EE/BTP/WO/31/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-03-14",
+   "dlp_to": "2025-03-13",
+   "contractor_name": "Siddesha",
+   "contractor_reg_no": "BBMP18484",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 62.59,
+     "start": [
+      13.11168251976292,
+      77.6121908427922
+     ],
+     "end": [
+      13.111120355803207,
+      77.61216080210033
+     ],
+     "from_landmark": "Ambabhavani Main Road",
+     "to_landmark": "End Layout",
+     "work_type": "Asphalting",
+     "other_work": "Providing Wet Mix"
+    },
+    {
+     "n": 3,
+     "length_m": 82.4,
+     "start": [
+      13.111702987858719,
+      77.61301831182402
+     ],
+     "end": [
+      13.110963930919835,
+      77.61296253003773
+     ],
+     "from_landmark": "Ambabhavani Main ROAD",
+     "to_landmark": "End Cross Road 3",
+     "work_type": "Asphalting",
+     "other_work": "Providing Wet Mix"
+    },
+    {
+     "n": 4,
+     "length_m": 184.49,
+     "start": [
+      13.11133554742595,
+      77.61471751194702
+     ],
+     "end": [
+      13.111352249259422,
+      77.61301402098032
+     ],
+     "from_landmark": "Sangoli Rayanna Main ROad",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slab and Flaging cource drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0407",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0407",
+     "series": "S13420"
+    },
+    "section3_street_id": "W0407",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0407",
+    "W0196",
+    "W0413",
+    "W0196",
+    "W0419",
+    "W0417"
+   ],
+   "street_id": "W0407",
+   "segment_no": "5/S-W0407/S13420",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Ambabhavani Layout and Songoli Rayanna Layout",
+   "total_length_m": 474.47,
+   "job_no": "005-24-000004",
+   "work_name": "Improvements to Roads and drains and Construction of Culvets at Ambabhavani Lyayout and Sangoli Rayanna Layout and Surrounding area in ward No. 05 Kogilu",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-2024",
+   "work_order_no": "BBMP/EE/BTP/WO/31/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-03-14",
+   "dlp_to": "2025-03-13",
+   "contractor_name": "Siddesha",
+   "contractor_reg_no": "BBMP18484",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 62.59,
+     "start": [
+      13.11168251976292,
+      77.6121908427922
+     ],
+     "end": [
+      13.111120355803207,
+      77.61216080210033
+     ],
+     "from_landmark": "Ambabhavani Layout Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Providing Wet Mix"
+    },
+    {
+     "n": 3,
+     "length_m": 82.4,
+     "start": [
+      13.111170298785872,
+      77.61301831182402
+     ],
+     "end": [
+      13.110963930919835,
+      77.61296253003773
+     ],
+     "from_landmark": "Ambabhavani Layout Main Road",
+     "to_landmark": "End Cross Road 3",
+     "work_type": "Asphalting",
+     "other_work": "Providing Wet Mix"
+    },
+    {
+     "n": 4,
+     "length_m": 184.49,
+     "start": [
+      13.11133554742595,
+      77.61471751194702
+     ],
+     "end": [
+      13.111352249259422,
+      77.61301402098032
+     ],
+     "from_landmark": "Sangoli Rayanna Main ROad",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slab and Flaging cource drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0407",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0407",
+     "series": "S13420"
+    },
+    "section3_street_id": "W0407",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

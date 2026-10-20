@@ -1,0 +1,190 @@
+{
+ "file": "044-23-000002__34",
+ "job_from_filename": "044-23-000002__34",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0159",
+    "W0161",
+    "W0169",
+    "W0167",
+    "W0165",
+    "W0163",
+    "W0162",
+    "W0200",
+    "W0178",
+    "W0182",
+    "W0175",
+    "W0198",
+    "W0182",
+    "W0179",
+    "W0184",
+    "W0178",
+    "W0159",
+    "W0161",
+    "W0165",
+    "W0163",
+    "W0179",
+    "W0175",
+    "W0161",
+    "W0163",
+    "W0173",
+    "W0159",
+    "W0161",
+    "W0167",
+    "W0165",
+    "W0163",
+    "W0166"
+   ],
+   "street_id": "W0179",
+   "segment_no": "44/S-W0179/S12751",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vijayanandanagara",
+   "total_length_m": 840.23,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68 Improvements to roads and drains at Vijayanandanagara in ward no.44 Marappanapalya Improvements to Shankaranagara main road in ward no.44 Marappanapalya",
+   "sanctioned_amount": 36070000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-11-08",
+   "dlp_to": "2026-11-08",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 123.43,
+     "start": [
+      13.017308918345455,
+      77.54111666541817
+     ],
+     "end": [
+      13.016869007304706,
+      77.54216271957486
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 5,
+     "length_m": 200.48,
+     "start": [
+      13.0141426265568,
+      77.54013329925515
+     ],
+     "end": [
+      13.015863036631028,
+      77.54066973728423
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 6,
+     "length_m": 106.11,
+     "start": [
+      13.015750725954373,
+      77.54079513094709
+     ],
+     "end": [
+      13.014825107150076,
+      77.54055708657167
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 7,
+     "length_m": 95.84,
+     "start": [
+      13.015985602182807,
+      77.54052691278167
+     ],
+     "end": [
+      13.015540782691623,
+      77.54128463149773
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 8,
+     "length_m": 87.01,
+     "start": [
+      13.016570408591615,
+      77.54114046587665
+     ],
+     "end": [
+      13.01587701479071,
+      77.54076831199399
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 9,
+     "length_m": 82.13,
+     "start": [
+      13.016475557667336,
+      77.5413382773999
+     ],
+     "end": [
+      13.015821412373603,
+      77.54098623994331
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 10,
+     "length_m": 145.23,
+     "start": [
+      13.016730673863943,
+      77.54084542496068
+     ],
+     "end": [
+      13.016197546128444,
+      77.54206917421449
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0179",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0179",
+     "series": "S12751"
+    },
+    "section3_street_id": "W0179",
+    "note": ""
+   }
+  }
+ ]
+}

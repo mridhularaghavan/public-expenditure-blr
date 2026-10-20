@@ -1,0 +1,92 @@
+{
+ "file": "035-23-000013__1",
+ "job_from_filename": "035-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2036",
+    "W2056",
+    "W2066",
+    "W2074",
+    "W2453",
+    "W2451",
+    "W2461",
+    "W2457",
+    "W2489",
+    "W2455",
+    "W2034",
+    "W2032",
+    "W2451"
+   ],
+   "street_id": "W2453",
+   "segment_no": "198/S-W2453/S12345",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Narayanappa lyt",
+   "total_length_m": 608.73,
+   "job_no": "035-23-000013",
+   "work_name": "Comprehensive Development of Road drains in Narayanappa Layout and Surrounding areas of ward No.35 Hemmigepura at RR Nagara Aone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO.No/109/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-11-06",
+   "dlp_to": "2024-11-05",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "1254",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 507.01,
+     "start": [
+      12.869074397775705,
+      77.53439128642853
+     ],
+     "end": [
+      12.87277587491779,
+      77.53707944513293
+     ],
+     "from_landmark": "W2040",
+     "to_landmark": "W2437",
+     "work_type": "Asphalting",
+     "other_work": "W2455 Old Kanakappura Road From Ainchana Tailors to Police Station road 506mtrs"
+    },
+    {
+     "n": 3,
+     "length_m": 101.72,
+     "start": [
+      12.869695080993669,
+      77.53468573233224
+     ],
+     "end": [
+      12.870572660737778,
+      77.53485560485012
+     ],
+     "from_landmark": "W2032",
+     "to_landmark": "W2455",
+     "work_type": "Concrete Road",
+     "other_work": "W2451 Cross rd Pulekkamma Temple Beside Road till Sri Muddamma Nilaya 102Mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W2453",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2453",
+     "series": "S12345"
+    },
+    "section3_street_id": "W2453",
+    "note": ""
+   }
+  }
+ ]
+}

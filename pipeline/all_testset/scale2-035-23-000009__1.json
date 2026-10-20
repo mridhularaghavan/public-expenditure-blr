@@ -1,0 +1,88 @@
+{
+ "file": "035-23-000009__1",
+ "job_from_filename": "035-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0696",
+    "W0937",
+    "W0710",
+    "W0712",
+    "W0700",
+    "W0698",
+    "W0708",
+    "W0706",
+    "W0947"
+   ],
+   "street_id": "W0696",
+   "segment_no": "198/S-W0696/S4233",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Srinivasapura Colony near Overhead water tank",
+   "total_length_m": 313.33,
+   "job_no": "035-23-000009",
+   "work_name": "Improvements to Roads Asphalting of Bad reach Roads, Construction of RO Water Plant in Ganakallu Village and Providing Ornamental and Metal Steel name boards and Providing Water supply lines and valves in Hemmigepura in Ward No-35, Hemmigepura",
+   "sanctioned_amount": 9000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/76/2022-23",
+   "work_order_date": "2023-01-05",
+   "extension_days": 0,
+   "dlp_from": "2023-04-24",
+   "dlp_to": "2024-04-23",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 107.97,
+     "start": [
+      12.901034421577299,
+      77.5075672566993
+     ],
+     "end": [
+      12.901017006170022,
+      77.50856325036126
+     ],
+     "from_landmark": "W0929",
+     "to_landmark": "W0937",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 97.39,
+     "start": [
+      12.899847689068805,
+      77.50937819492493
+     ],
+     "end": [
+      12.900714978270999,
+      77.50937819492493
+     ],
+     "from_landmark": "W0710",
+     "to_landmark": "W0698",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0696",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0696",
+     "series": "S4233"
+    },
+    "section3_street_id": "W0696",
+    "note": ""
+   }
+  }
+ ]
+}

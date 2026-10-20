@@ -1,0 +1,280 @@
+{
+ "file": "068-23-000005__1",
+ "job_from_filename": "068-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0222",
+    "W0195",
+    "W0195",
+    "W0203",
+    "I0003",
+    "I0001",
+    "W0032",
+    "W0026",
+    "W0012",
+    "I0003",
+    "I0001",
+    "W0013",
+    "I0005",
+    "W0022",
+    "W0008",
+    "W0020",
+    "W0006",
+    "W0002",
+    "W0026",
+    "W0026",
+    "W0032",
+    "W0191",
+    "W0191",
+    "W0193",
+    "W0193"
+   ],
+   "street_id": "I0005",
+   "segment_no": "22/S-I0005/S11731",
+   "ward_no": 22,
+   "ward_name": "Vishwanatha Nagenahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Guddadahalli Circle and Surrounding Areas.",
+   "total_length_m": 773.2,
+   "job_no": "068-23-000005",
+   "work_name": "Comprehensive Development to roads and drains at Manorayanapalya, Sanaulla layout, Vinayaka Layout, Gopalappa Layout and surrounding areas in Ward No.68, Vishwanath Nagenahalli",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/H/AE/WO/92/2022-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2025-05-12",
+   "contractor_name": "Knarayanaswamy",
+   "contractor_reg_no": "29542",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 84.16,
+     "start": [
+      13.037356616547198,
+      77.60624597743237
+     ],
+     "end": [
+      13.037182403158237,
+      77.60702086978921
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 12,
+     "length_m": 21.66,
+     "start": [
+      13.037583107663151,
+      77.60624754937525
+     ],
+     "end": [
+      13.037389934668965,
+      77.60622179638544
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 15,
+     "length_m": 21.89,
+     "start": [
+      13.037321557179183,
+      77.60622299019059
+     ],
+     "end": [
+      13.037126817765111,
+      77.60619348157519
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 16,
+     "length_m": 28.19,
+     "start": [
+      13.036876326747967,
+      77.60844794981544
+     ],
+     "end": [
+      13.037129018337996,
+      77.60846941062663
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 17,
+     "length_m": 146.13,
+     "start": [
+      13.040059144294242,
+      77.59714834747608
+     ],
+     "end": [
+      13.039191896197968,
+      77.5963561883714
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 18,
+     "length_m": 142.82,
+     "start": [
+      13.03971365060905,
+      77.59713249867735
+     ],
+     "end": [
+      13.040969673486746,
+      77.59739795166587
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 25,
+     "length_m": 48.59,
+     "start": [
+      13.039742261735148,
+      77.59665284756704
+     ],
+     "end": [
+      13.03968381336028,
+      77.5970937871324
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 29,
+     "length_m": 60.92,
+     "start": [
+      13.039680608848034,
+      77.59717171383052
+     ],
+     "end": [
+      13.039671211331994,
+      77.59773398707968
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 30,
+     "length_m": 56.75,
+     "start": [
+      13.039428012151417,
+      77.59645313699397
+     ],
+     "end": [
+      13.039350221470855,
+      77.5969708790333
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 38.03,
+     "start": [
+      13.037325320472815,
+      77.60563235933236
+     ],
+     "end": [
+      13.037658096364247,
+      77.60571336607967
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 38.55,
+     "start": [
+      13.037654963810102,
+      77.60573697293925
+     ],
+     "end": [
+      13.037317007989177,
+      77.60565770104736
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 41.59,
+     "start": [
+      13.03725779290532,
+      77.60588619917098
+     ],
+     "end": [
+      13.037628142901495,
+      77.6059394958594
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 41.92,
+     "start": [
+      13.037251536221952,
+      77.60591054611585
+     ],
+     "end": [
+      13.037624913424871,
+      77.60596391805657
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "I0005",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "22",
+     "kind": "S",
+     "street_id": "I0005",
+     "series": "S11731"
+    },
+    "section3_street_id": "I0005",
+    "note": ""
+   }
+  }
+ ]
+}

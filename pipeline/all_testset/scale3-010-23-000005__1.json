@@ -1,0 +1,153 @@
+{
+ "file": "010-23-000005__1",
+ "job_from_filename": "010-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0917",
+    "W0953",
+    "W0716",
+    "W0877",
+    "W1005",
+    "W0927",
+    "W0949",
+    "W0917",
+    "W0742",
+    "W0917"
+   ],
+   "street_id": "W0742",
+   "segment_no": "7/S-W0742/S12515",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Chiranjeevi Layout, Balaji Layout, Vayunandana Layout",
+   "total_length_m": 362.68,
+   "job_no": "010-23-000005",
+   "work_name": "Improvements to roads and Drains in various cross roads of Kempapura and Surrounding areas in Ward No 10, Kempapura",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/145/2022-23",
+   "work_order_date": "2023-04-04",
+   "extension_days": 0,
+   "dlp_from": "2023-05-10",
+   "dlp_to": "2026-05-09",
+   "contractor_name": "SMVaradarajappa",
+   "contractor_reg_no": "CBSC1CIVIL179092022",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 30.15,
+     "start": [
+      13.048150919118108,
+      77.60026574134828
+     ],
+     "end": [
+      13.046350565656565,
+      77.59999215602876
+     ],
+     "from_landmark": "2nd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 93.76,
+     "start": [
+      13.047191962338447,
+      77.60057687759401
+     ],
+     "end": [
+      13.046350585751888,
+      77.6005205512047
+     ],
+     "from_landmark": "Vayunandana Layout 6th Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 63.92,
+     "start": [
+      13.04710312146762,
+      77.59641945362092
+     ],
+     "end": [
+      13.04710834740207,
+      77.59582936763765
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Vidyanikethan school road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 48.43,
+     "start": [
+      13.048793705503986,
+      77.60404765605928
+     ],
+     "end": [
+      13.048359955524543,
+      77.60400742292406
+     ],
+     "from_landmark": "2nd Cross Balaji Layout",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 93.03,
+     "start": [
+      13.048132628424142,
+      77.60028451681139
+     ],
+     "end": [
+      13.047304319864674,
+      77.60016381740571
+     ],
+     "from_landmark": "Vayunandana Layout 1st Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain Left side"
+    },
+    {
+     "n": 5,
+     "length_m": 33.39,
+     "start": [
+      13.047630940290492,
+      77.59978830814362
+     ],
+     "end": [
+      13.047576068089109,
+      77.60009139776231
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0742",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0742",
+     "series": "S12515"
+    },
+    "section3_street_id": "W0742",
+    "note": ""
+   }
+  }
+ ]
+}

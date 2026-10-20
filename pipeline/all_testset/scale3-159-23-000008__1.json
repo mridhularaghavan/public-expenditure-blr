@@ -1,0 +1,87 @@
+{
+ "file": "159-23-000008__1",
+ "job_from_filename": "159-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0132",
+    "I0153",
+    "W0094",
+    "W0098",
+    "W0096",
+    "W0160",
+    "W0162",
+    "W0164"
+   ],
+   "street_id": "I0153",
+   "segment_no": "133/S-I0153/S12177",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "RPC Lyt",
+   "total_length_m": 245.97,
+   "job_no": "159-23-000008",
+   "work_name": "Improvements to roads and culverts Maruthi Nagar surrounding area in ward no 159 Hampinagar",
+   "sanctioned_amount": 1200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/141/22-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-04-21",
+   "dlp_to": "2024-04-21",
+   "contractor_name": "ManjunathNK",
+   "contractor_reg_no": "205402016",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 18.98,
+     "start": [
+      12.958186187470377,
+      77.53900140523912
+     ],
+     "end": [
+      12.958316882626319,
+      77.5388887524605
+     ],
+     "from_landmark": "8th main",
+     "to_landmark": "RPC LYT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 226.99,
+     "start": [
+      12.957626811427778,
+      77.53923475742342
+     ],
+     "end": [
+      12.955603637119403,
+      77.53895580768587
+     ],
+     "from_landmark": "5t main",
+     "to_landmark": "1st main Maruthi Nagar",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain and Asphalting works"
+    }
+   ],
+   "road": {
+    "road_key": "I0153",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "I0153",
+     "series": "S12177"
+    },
+    "section3_street_id": "I0153",
+    "note": ""
+   }
+  }
+ ]
+}

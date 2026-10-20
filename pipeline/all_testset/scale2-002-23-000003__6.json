@@ -1,0 +1,71 @@
+{
+ "file": "002-23-000003__6",
+ "job_from_filename": "002-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0323",
+    "W0315",
+    "W0295",
+    "W0232",
+    "W0311",
+    "W0305",
+    "W0325"
+   ],
+   "street_id": null,
+   "segment_no": "2/C-W0323/S050120",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "YELAHANKA",
+   "street_name": "10th Crs Lakshmi Sagar Lyt, NA, Chunch Rd, Lakshmi Sagar Lyt North Side, 2nd Crs, 11th Crs Lakshmi",
+   "significant_landmark": "Sushilamma Layout 1st main",
+   "total_length_m": 272.08,
+   "job_no": "002-23-000003",
+   "work_name": "Improvements to Roads and drains in sl",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/CPMT-12/W/O 120-002",
+   "work_order_date": "2023-02-14",
+   "extension_days": null,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2023-05-17",
+   "contractor_name": "Y D RAMESH S/O Bacheiraj",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 272.08,
+     "start": [
+      13.115464,
+      77.576043
+     ],
+     "end": [
+      13.115529,
+      77.576565
+     ],
+     "from_landmark": "WO 232",
+     "to_landmark": "Asphalt",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0323",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "C",
+     "street_id": "W0323",
+     "series": "S050120"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   },
+   "job_no_as_read": "BBMP/EE/YNK-D/CPMT-12/W/O 120-002"
+  }
+ ]
+}

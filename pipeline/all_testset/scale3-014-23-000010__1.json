@@ -1,0 +1,86 @@
+{
+ "file": "014-23-000010__1",
+ "job_from_filename": "014-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0087",
+    "W0071",
+    "W0077",
+    "W0083",
+    "W0079",
+    "W0087",
+    "W0083",
+    "W0081"
+   ],
+   "street_id": "W0083",
+   "segment_no": "9/S-W0083/S5562",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "7th Main Rd",
+   "significant_landmark": "Houses",
+   "total_length_m": 257.03,
+   "job_no": "014-23-000010",
+   "work_name": "Improvements to Roads and Drains at HMT Layout 6th, 7th Block and Surrounding area in Ward No. 14 (Vidyaranyapura).",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/156/2022-23",
+   "work_order_date": "2023-03-10",
+   "extension_days": 33,
+   "dlp_from": "2023-07-13",
+   "dlp_to": "2026-07-12",
+   "contractor_name": "SSROADDEVELOPERS",
+   "contractor_reg_no": "CBSC1CIVIL2922021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 180.0,
+     "start": [
+      13.085513366412602,
+      77.56337463855745
+     ],
+     "end": [
+      13.084222758026524,
+      77.56237149238588
+     ],
+     "from_landmark": "7th Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "new RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 77.03,
+     "start": [
+      13.085967951562873,
+      77.56285429000856
+     ],
+     "end": [
+      13.085393188589084,
+      77.56325125694276
+     ],
+     "from_landmark": "9th Main",
+     "to_landmark": "7th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "new RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0083",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0083",
+     "series": "S5562"
+    },
+    "section3_street_id": "W0083",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,727 @@
+{
+ "file": "081-23-000001__1",
+ "job_from_filename": "081-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0062",
+    "W0073",
+    "W0069",
+    "W0063",
+    "W0061",
+    "W0037",
+    "W0074",
+    "W0143",
+    "W0149",
+    "W0151",
+    "W0145",
+    "W0186",
+    "W0184",
+    "W0186",
+    "W0184",
+    "W0180",
+    "W0151",
+    "W0319",
+    "W0283",
+    "W0277",
+    "W0286",
+    "W0275",
+    "W0321",
+    "W0285",
+    "W0061",
+    "W0275",
+    "W0063",
+    "W0069",
+    "W0051",
+    "W0064",
+    "W0031",
+    "W0039",
+    "W0041",
+    "W0045",
+    "W0066",
+    "W0075",
+    "W0072",
+    "W0068",
+    "W0285",
+    "W0073"
+   ],
+   "street_id": "W0184",
+   "segment_no": "81/S-W0184/S12219",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "6th Crs",
+   "significant_landmark": "KGF muni reddy layout",
+   "total_length_m": 2036.93,
+   "job_no": "081-23-000001",
+   "work_name": "Improvements of roads and drains in B.K Abbaiah Reddy Layout, Sai baba temple road KGF Munireddy layout, Akash Nagar Nandhini layout, S R R. Layout Guru reddy layout, Kondareddy layout, Ankappa Reddy, Ranganath Layout, Venkateshwara layout Saraswathi nagar, Shiva ganga layout Mahadevapura Village, Puttappa layout, Chinnappa Layout Anjaneya temple road and surrounding areas in ward No 81 Vignan Nagara.",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(18)/103/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2026-05-31",
+   "contractor_name": "NIRATHISRICONSTRUCTIONS",
+   "contractor_reg_no": "BBMPC1CIVIL137262020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 153.5,
+     "start": [
+      12.993981024717538,
+      77.67933323979379
+     ],
+     "end": [
+      12.993787623604161,
+      77.68073603510857
+     ],
+     "from_landmark": "1st main layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 10,
+     "length_m": 226.72,
+     "start": [
+      12.993962730024077,
+      77.67732024192811
+     ],
+     "end": [
+      12.993331718783464,
+      77.67930507659914
+     ],
+     "from_landmark": "1st main layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 12,
+     "length_m": 44.89,
+     "start": [
+      12.990836931180617,
+      77.68370524048807
+     ],
+     "end": [
+      12.990868293906207,
+      77.68329218029979
+     ],
+     "from_landmark": "3rd cross KGF munireddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 14,
+     "length_m": 58.15,
+     "start": [
+      12.990362569472909,
+      77.68371596932413
+     ],
+     "end": [
+      12.990322059202432,
+      77.6842510700226
+     ],
+     "from_landmark": "4th cross KGF munireddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slab"
+    },
+    {
+     "n": 16,
+     "length_m": 61.62,
+     "start": [
+      12.990660515775295,
+      77.68377229571342
+     ],
+     "end": [
+      12.990621312334877,
+      77.68433958292007
+     ],
+     "from_landmark": "5th cross KGF munireddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 17,
+     "length_m": 63.66,
+     "start": [
+      12.990961075279584,
+      77.6837857067585
+     ],
+     "end": [
+      12.990920565106737,
+      77.68437176942827
+     ],
+     "from_landmark": "6th cross KGF munireddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 18,
+     "length_m": 81.09,
+     "start": [
+      12.99115709215165,
+      77.68442004919054
+     ],
+     "end": [
+      12.99043052216983,
+      77.68435567617418
+     ],
+     "from_landmark": "1st cross gullappa reddy layout",
+     "to_landmark": "pragathi Club road opposite",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 19,
+     "length_m": 467.11,
+     "start": [
+      12.987988133754438,
+      77.68925070762636
+     ],
+     "end": [
+      12.987522260791762,
+      77.6849799603224
+     ],
+     "from_landmark": "Raga Appartment road",
+     "to_landmark": "service road",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 72.26,
+     "start": [
+      12.994668381509472,
+      77.6796242594719
+     ],
+     "end": [
+      12.994020227627564,
+      77.67957597970964
+     ],
+     "from_landmark": "6th cross kaverappa layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slab"
+    },
+    {
+     "n": 20,
+     "length_m": 39.44,
+     "start": [
+      12.987623537597093,
+      77.68483981490137
+     ],
+     "end": [
+      12.987270702096632,
+      77.68480226397514
+     ],
+     "from_landmark": "1st main ranganatha layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 80.04,
+     "start": [
+      12.99468928967105,
+      77.67988979816438
+     ],
+     "end": [
+      12.99397057060715,
+      77.67984822392464
+     ],
+     "from_landmark": "7th cross kaverappa layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 85.59,
+     "start": [
+      12.993931367689287,
+      77.68012449145318
+     ],
+     "end": [
+      12.994699743751173,
+      77.68017143011095
+     ],
+     "from_landmark": "8th cross kaverappa layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 172.18,
+     "start": [
+      12.993962730024077,
+      77.67923533916475
+     ],
+     "end": [
+      12.994511570241592,
+      77.67777493953704
+     ],
+     "from_landmark": "1st cross kaverappa layout opp rd",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "desilt missing slabs"
+    },
+    {
+     "n": 7,
+     "length_m": 130.99,
+     "start": [
+      12.993703990643606,
+      77.67934396862985
+     ],
+     "end": [
+      12.993552405830819,
+      77.68054291605951
+     ],
+     "from_landmark": "3rd cross nandagokul street",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 9,
+     "length_m": 130.1,
+     "start": [
+      12.993442637460335,
+      77.67934262752533
+     ],
+     "end": [
+      12.993314574300106,
+      77.68053621053697
+     ],
+     "from_landmark": "1st main rd thayappa reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 23,
+     "length_m": 39.12,
+     "start": [
+      12.987211896131175,
+      77.68532797694208
+     ],
+     "end": [
+      12.98686036684731,
+      77.68531456589699
+     ],
+     "from_landmark": "2nd main Ranganatha layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 5,
+     "length_m": 91.03,
+     "start": [
+      12.994710197830862,
+      77.68045306205751
+     ],
+     "end": [
+      12.99389216476524,
+      77.68042087554933
+     ],
+     "from_landmark": "9th cross kaverappa layout",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0184",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0184",
+     "series": "S12219"
+    },
+    "section3_street_id": "W0184",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0070",
+    "W0060",
+    "W0091",
+    "W0080",
+    "W0094",
+    "W0127",
+    "W0105",
+    "W0129",
+    "W0125",
+    "W0123",
+    "W0146",
+    "W0117",
+    "W0121",
+    "W0117",
+    "W0121",
+    "W0129",
+    "W0137",
+    "W0129",
+    "W0098",
+    "W0145",
+    "W0190",
+    "W0143",
+    "W0188",
+    "W0190",
+    "W0143",
+    "W0137",
+    "W0098",
+    "W0190",
+    "W0146",
+    "W0070",
+    "W0101",
+    "W0099",
+    "W0093",
+    "W0103",
+    "W0129",
+    "W0125",
+    "W0150",
+    "W0060",
+    "W0101",
+    "W0060",
+    "W0052",
+    "W0058",
+    "W0056",
+    "W0054",
+    "W0101",
+    "W0056",
+    "W0094",
+    "W0096",
+    "W0098",
+    "W0105",
+    "W0140",
+    "W0146",
+    "W0142",
+    "W0148",
+    "W0088",
+    "W0080"
+   ],
+   "street_id": "W0105",
+   "segment_no": "81/S-W0105/S12733",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Vignana nagar",
+   "total_length_m": 1697.31,
+   "job_no": "081-23-000001",
+   "work_name": "Improvements of roads and drains in B.K Abbaiah Reddy Layout, Sai baba temple road KGF Munireddy layout, Akash Nagar Nandhini layout, S R R. Layout Guru reddy layout, Kondareddy layout, Ankappa Reddy, Ranganath Layout, Venkateshwara layout Saraswathi nagar, Shiva ganga layout Mahadevapura Village, Puttappa layout, Chinnappa Layout Anjaneya temple road and surrounding areas in ward No 81 Vignan Nagara.",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(18)/103/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2026-05-31",
+   "contractor_name": "NIRATHISRICONSTRUCTIONS",
+   "contractor_reg_no": "CBSC1CIVIL137262020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 131.43,
+     "start": [
+      12.992734368950783,
+      77.68113970756532
+     ],
+     "end": [
+      12.993894778293686,
+      77.6813703775406
+     ],
+     "from_landmark": "2nd cross Anugraha layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 10,
+     "length_m": 95.52,
+     "start": [
+      12.991924170023578,
+      77.68181025981903
+     ],
+     "end": [
+      12.991979610608247,
+      77.6826819774889
+     ],
+     "from_landmark": "High tension to3rd cross bachappa layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 11,
+     "length_m": 171.31,
+     "start": [
+      12.991113968453067,
+      77.68138110637666
+     ],
+     "end": [
+      12.990640914055861,
+      77.68288582563402
+     ],
+     "from_landmark": "2nd main road from 3rd cross",
+     "to_landmark": "SRR layout",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 12,
+     "length_m": 38.27,
+     "start": [
+      12.991085219316531,
+      77.68163859844209
+     ],
+     "end": [
+      12.991406686744801,
+      77.68176466226579
+     ],
+     "from_landmark": "1st cross road from 1st main",
+     "to_landmark": "SRR Layout",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 13,
+     "length_m": 43.4,
+     "start": [
+      12.99133350720421,
+      77.68206238746644
+     ],
+     "end": [
+      12.990967609177822,
+      77.68192291259767
+     ],
+     "from_landmark": "2nd cross from 1st main",
+     "to_landmark": "SRR layout",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 14,
+     "length_m": 66.52,
+     "start": [
+      12.990784659962465,
+      77.68257200717927
+     ],
+     "end": [
+      12.991370096977203,
+      77.68269807100297
+     ],
+     "from_landmark": "4th cross from 1st main",
+     "to_landmark": "SRR layout",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 16,
+     "length_m": 74.2,
+     "start": [
+      12.991430208735414,
+      77.68312454223634
+     ],
+     "end": [
+      12.991498161140221,
+      77.68244326114656
+     ],
+     "from_landmark": "4th cross from High tension road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 17,
+     "length_m": 79.82,
+     "start": [
+      12.99040700008454,
+      77.68366676895619
+     ],
+     "end": [
+      12.990485407026844,
+      77.68293544650079
+     ],
+     "from_landmark": "1st cross from KGF muni reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 18,
+     "length_m": 27.95,
+     "start": [
+      12.99471032422612,
+      77.68325328826906
+     ],
+     "end": [
+      12.990720627705242,
+      77.68328413367271
+     ],
+     "from_landmark": "2nd cross from KGF muni reddy layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 19,
+     "length_m": 120.54,
+     "start": [
+      12.990486713809005,
+      77.682883143425
+     ],
+     "end": [
+      12.99154259154869,
+      77.6831352710724
+     ],
+     "from_landmark": "3rd cross from 1st main",
+     "to_landmark": "SRR layout",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 2,
+     "length_m": 150.29,
+     "start": [
+      12.993453091592947,
+      77.6813167333603
+     ],
+     "end": [
+      12.993304120161653,
+      77.68269538879396
+     ],
+     "from_landmark": "2nd A cross Anugraha layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 26,
+     "length_m": 27.1,
+     "start": [
+      12.990303764239412,
+      77.68246605992319
+     ],
+     "end": [
+      12.990350808427324,
+      77.68222063779832
+     ],
+     "from_landmark": "cross road from 1st cross to 2nd cross",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 145.84,
+     "start": [
+      12.9938790971225,
+      77.68140256404878
+     ],
+     "end": [
+      12.993717058295543,
+      77.6827383041382
+     ],
+     "from_landmark": "2nd B cross Anugraha layout",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 4,
+     "length_m": 153.35,
+     "start": [
+      12.993314574300106,
+      77.68272757530214
+     ],
+     "end": [
+      12.99468928967105,
+      77.68284022808075
+     ],
+     "from_landmark": "2nd A cross Anugraha to satya colony road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 5,
+     "length_m": 39.52,
+     "start": [
+      12.994681449110674,
+      77.68287241458894
+     ],
+     "end": [
+      12.994678835590484,
+      77.68323719501497
+     ],
+     "from_landmark": "Anugraha satya colony road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 6,
+     "length_m": 25.01,
+     "start": [
+      12.994048976424315,
+      77.68285900354387
+     ],
+     "end": [
+      12.994041135843709,
+      77.68308967351913
+     ],
+     "from_landmark": "Vishwanath Residency road anugraha road",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 7,
+     "length_m": 280.14,
+     "start": [
+      12.992676871049543,
+      77.68229305744173
+     ],
+     "end": [
+      12.990491940937588,
+      77.6810109615326
+     ],
+     "from_landmark": "High tension road from 1st main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0105",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0105",
+     "series": "S12733"
+    },
+    "section3_street_id": "W0105",
+    "note": ""
+   }
+  }
+ ]
+}

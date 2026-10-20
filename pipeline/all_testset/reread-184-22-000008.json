@@ -1,0 +1,62 @@
+{
+ "file": "WB-RH--26949171-road 8.pdf",
+ "job_from_filename": "184-22-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0261",
+   "segment_no": "184/S-W0261/S12753",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "10th Main Rd",
+   "significant_landmark": "BBMP GOVT HOSPITAL",
+   "total_length_m": 127.44,
+   "job_no": "184-22-000008",
+   "work_name": "RE ASPHALTING OF ROADS IN WARD NO 184 UTTARAHALLI",
+   "sanctioned_amount": 806000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/BSD/ONLINEWO/34/2022-23",
+   "work_order_date": "2022-05-07",
+   "extension_days": 3,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2024-05-25",
+   "contractor_name": "RAGHURAMLINRASTRUCTURE",
+   "contractor_reg_no": "BBMPC1CIVIL232022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 127.44,
+     "start": [
+      12.9076386201954,
+      77.5442773103714
+     ],
+     "end": [
+      12.906566700200583,
+      77.54386425018312
+     ],
+     "from_landmark": "UTTARAHALLI MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Resurfacing",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0261",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0261",
+     "series": "S12753"
+    },
+    "section3_street_id": "W0261",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

@@ -1,0 +1,81 @@
+{
+ "file": "035-23-000014__1",
+ "job_from_filename": "035-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0305",
+    "W0008"
+   ],
+   "street_id": "W0008",
+   "segment_no": "198/S-W0008/S12276",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Krushti Garden",
+   "total_length_m": 185.14,
+   "job_no": "035-23-000014",
+   "work_name": "Comprehensive Development of Road, Drains in Krushti Garden and Surrounding areas of ward No.35 Hemmigepura at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO. No/103/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2026-10-29",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "BBMP/PWD: 12548",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 133.91,
+     "start": [
+      12.916042019713213,
+      77.50348746358182
+     ],
+     "end": [
+      12.914867810769959,
+      77.5032132833718
+     ],
+     "from_landmark": "W0262",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at WB305 Sri Nikethana house road 133mtrs"
+    },
+    {
+     "n": 4,
+     "length_m": 51.23,
+     "start": [
+      12.930662480676268,
+      77.50785328568561
+     ],
+     "end": [
+      12.930616893617158,
+      77.50832363974492
+     ],
+     "from_landmark": "W0007",
+     "to_landmark": "road dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0008 Manjunatha Provision store Beside road 51 Mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0008",
+     "series": "S12276"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

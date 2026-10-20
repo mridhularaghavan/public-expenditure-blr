@@ -1,0 +1,245 @@
+{
+ "file": "208-23-000009__1",
+ "job_from_filename": "208-23-000009__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0090",
+    "W0148",
+    "W0205",
+    "W0090",
+    "W0090",
+    "W0148",
+    "W0184",
+    "W0186",
+    "W0305",
+    "W0265",
+    "W0265",
+    "W0184"
+   ],
+   "street_id": "W0182",
+   "segment_no": "161/S-W0182/S12220",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": "10th Crs",
+   "significant_landmark": "AHBCS Layout Ittamadu",
+   "total_length_m": 326.98,
+   "job_no": "208-23-000009",
+   "work_name": "Foot path maintenance in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/90/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-11-03",
+   "dlp_to": "2024-11-03",
+   "contractor_name": "BCSukumar",
+   "contractor_reg_no": "CBSC1CIVIL114852019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 144.64,
+     "start": [
+      12.927682837834746,
+      77.54392373501003
+     ],
+     "end": [
+      12.92894632037529,
+      77.5442360377835
+     ],
+     "from_landmark": "100 Feet road",
+     "to_landmark": "W0269",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 3,
+     "length_m": 22.52,
+     "start": [
+      12.928455470400241,
+      77.54408855469816
+     ],
+     "end": [
+      12.928514895443886,
+      77.54388987912948
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 5,
+     "length_m": 21.03,
+     "start": [
+      12.928403176401215,
+      77.54407270941543
+     ],
+     "end": [
+      12.928455470400241,
+      77.54388622249432
+     ],
+     "from_landmark": "5th main road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 7,
+     "length_m": 22.05,
+     "start": [
+      12.928112617103878,
+      77.54397020343784
+     ],
+     "end": [
+      12.92816491116378,
+      77.54377739655988
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 9,
+     "length_m": 56.32,
+     "start": [
+      12.924896405154609,
+      77.5427258515252
+     ],
+     "end": [
+      12.92537537697946,
+      77.54289405535228
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 11,
+     "length_m": 36.82,
+     "start": [
+      12.925138862442015,
+      77.54275754213155
+     ],
+     "end": [
+      12.925261279588643,
+      77.54244185517825
+     ],
+     "from_landmark": "10th Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 12,
+     "length_m": 23.6,
+     "start": [
+      12.92511865769699,
+      77.54282214212719
+     ],
+     "end": [
+      12.92505328932271,
+      77.54302934979005
+     ],
+     "from_landmark": "10th Cross",
+     "to_landmark": "20 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0182",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0182",
+     "series": "S12220"
+    },
+    "section3_street_id": "W0182",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0096",
+    "W0127",
+    "W0011",
+    "W0125"
+   ],
+   "street_id": "W0125",
+   "segment_no": "183/S-W0125/S12222",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "2nd A Main Rd",
+   "significant_landmark": "Sri Anjaneya Swamy Temple",
+   "total_length_m": 95.41,
+   "job_no": "208-23-000009",
+   "work_name": "Foot path maintenance in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/90/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-11-03",
+   "dlp_to": "2024-11-03",
+   "contractor_name": "BCSukumar",
+   "contractor_reg_no": "CBSC1CIVIL114852019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 79.8,
+     "start": [
+      12.921773839824928,
+      77.54623741159374
+     ],
+     "end": [
+      12.921710847631681,
+      77.54696995147954
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 3,
+     "length_m": 15.61,
+     "start": [
+      12.922582529996326,
+      77.54513464476102
+     ],
+     "end": [
+      12.922589661141336,
+      77.54527847121116
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "17 Mtrs",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0125",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0125",
+     "series": "S12222"
+    },
+    "section3_street_id": "W0125",
+    "note": ""
+   }
+  }
+ ]
+}

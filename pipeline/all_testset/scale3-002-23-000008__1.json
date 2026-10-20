@@ -1,0 +1,132 @@
+{
+ "file": "002-23-000008__1",
+ "job_from_filename": "002-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0211",
+    "W0311",
+    "W0315",
+    "W0319",
+    "W0323"
+   ],
+   "street_id": "W0211",
+   "segment_no": "2/S-W0211/S12427",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Sushashilamma Layout and Balaji Layout",
+   "total_length_m": 155.11,
+   "job_no": "002-23-000008",
+   "work_name": "Maintenance and Repairs to footpath in chowdeshwari ward no -02 of Yelahanka Sub division.",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-65/2022-23",
+   "work_order_date": "2023-01-10",
+   "extension_days": 0,
+   "dlp_from": "2023-12-13",
+   "dlp_to": "2024-12-12",
+   "contractor_name": "KIRANGOWDADSRICHANNAKESHAVAENTERPRISES",
+   "contractor_reg_no": "CBSC1CIVIL3042021",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 21.07,
+     "start": [
+      13.119241175409359,
+      77.583062723279
+     ],
+     "end": [
+      13.119399213629016,
+      77.5829554349184
+     ],
+     "from_landmark": "Balaji Layout 2nd Main road",
+     "to_landmark": "Balaji Layout 2nd Main road",
+     "work_type": "Others",
+     "other_work": "Kerb Stones"
+    },
+    {
+     "n": 1,
+     "length_m": 25.14,
+     "start": [
+      13.115531166366495,
+      77.57672399282457
+     ],
+     "end": [
+      13.115757125215858,
+      77.57671594619752
+     ],
+     "from_landmark": "Shushilamma Layout 6th Main Road",
+     "to_landmark": "Shushilamma Layout 6th Main Road",
+     "work_type": "Others",
+     "other_work": "Kerb Stone"
+    },
+    {
+     "n": 2,
+     "length_m": 42.44,
+     "start": [
+      13.115536390850915,
+      77.57704585790636
+     ],
+     "end": [
+      13.11591777791309,
+      77.57702976465227
+     ],
+     "from_landmark": "Shushilamma Layout 5th Main Road",
+     "to_landmark": "Shushilamma Layout 5th Main Road",
+     "work_type": "Others",
+     "other_work": "Kerb Stones"
+    },
+    {
+     "n": 3,
+     "length_m": 44.03,
+     "start": [
+      13.11554683981939,
+      77.57735431194307
+     ],
+     "end": [
+      13.115942594174046,
+      77.577340900898
+     ],
+     "from_landmark": "Shushilamma Layout 4th Main Road",
+     "to_landmark": "Shushilamma Layout 4th Main Road",
+     "work_type": "Others",
+     "other_work": "Kerb Stones"
+    },
+    {
+     "n": 4,
+     "length_m": 22.43,
+     "start": [
+      13.115569043875965,
+      77.57763594388963
+     ],
+     "end": [
+      13.115770186414666,
+      77.57761985063554
+     ],
+     "from_landmark": "Shushilamma Layout 3rd Main Road",
+     "to_landmark": "Shushilamma Layout 3rd Main Road",
+     "work_type": "Others",
+     "other_work": "Kerb Stone"
+    }
+   ],
+   "road": {
+    "road_key": "W0211",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0211",
+     "series": "S12427"
+    },
+    "section3_street_id": "W0211",
+    "note": ""
+   }
+  }
+ ]
+}

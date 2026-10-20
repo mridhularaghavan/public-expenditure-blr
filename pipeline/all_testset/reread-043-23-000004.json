@@ -1,0 +1,107 @@
+{
+ "file": "WB-RH--34168780-043-23-04 rd History.pdf",
+ "job_from_filename": "043-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0319",
+    "W0176",
+    "W0221",
+    "W0206",
+    "W0329",
+    "W0210",
+    "W0192",
+    "W0196",
+    "W0186",
+    "W0180",
+    "W0098"
+   ],
+   "street_id": "W0319",
+   "segment_no": "69/S-W0319/S13195",
+   "ward_no": 69,
+   "ward_name": "Laggere",
+   "zone": "RR Nagara",
+   "street_name": "9th Crs",
+   "significant_landmark": "Aralimara Surroundings, Laggere",
+   "total_length_m": 728.45,
+   "job_no": "043-",
+   "work_name": "Maintenance and Improvements of drains & culverts at selected roads of Laggere Main road surrounding areas in ward no.43, Ranadheera Kanteerava",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RRND/Wo/000135/2022-23",
+   "work_order_date": "2023-03-25",
+   "extension_days": 7,
+   "dlp_from": "2023-12-12",
+   "dlp_to": "2024-12-11",
+   "contractor_name": "SatishGowdaKNkanishkaConstructions",
+   "contractor_reg_no": "29867REGN202021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 64.27,
+     "start": [
+      13.004853889541423,
+      77.5271728627422
+     ],
+     "end": [
+      13.005353620312004,
+      77.52747093362233
+     ],
+     "from_landmark": "Opp to Narayana School",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements of RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 287.75,
+     "start": [
+      13.006361037474013,
+      77.51945438752243
+     ],
+     "end": [
+      13.003787537147868,
+      77.51923221609353
+     ],
+     "from_landmark": "Byraveshwara Provision store",
+     "to_landmark": "Holy Angels School",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements of RCC drain"
+    },
+    {
+     "n": 1,
+     "length_m": 24.41,
+     "start": [
+      13.010527969686928,
+      77.52174883946546
+     ],
+     "end": [
+      13.01049300682787,
+      77.52197124518274
+     ],
+     "from_landmark": "Ambika Fancy store",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0319",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "69",
+     "kind": "S",
+     "street_id": "W0319",
+     "series": "S13195"
+    },
+    "section3_street_id": "W0319",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

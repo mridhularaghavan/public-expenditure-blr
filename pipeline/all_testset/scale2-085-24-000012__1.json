@@ -1,0 +1,116 @@
+{
+ "file": "085-24-000012__1",
+ "job_from_filename": "085-24-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0305",
+    "W0279",
+    "W0261",
+    "W0272"
+   ],
+   "street_id": "W0279",
+   "segment_no": "59/S-W0279/S13638",
+   "ward_no": 59,
+   "ward_name": "Maruthi Seva Nagar",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "PARK ROAD SURROUNDING",
+   "total_length_m": 162.5,
+   "job_no": "085-24-000012",
+   "work_name": "COMPREHENSIVE DEVELOPMENT WORKS IN PARK ROAD AND SURROUNDING IN WARD NO.85, MARUTHI SEVA NAGARA",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "NO.EE/SGN/WO/67/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": null,
+   "dlp_from": "2024-05-09",
+   "dlp_to": "2025-05-08",
+   "contractor_name": "PVISHWANATH",
+   "contractor_reg_no": "CBSC1CIVIL141652020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 13.38,
+     "start": [
+      12.996311626963761,
+      77.63165429234505
+     ],
+     "end": [
+      12.996200879749127,
+      77.63160601258278
+     ],
+     "from_landmark": "W0158",
+     "to_landmark": "W0160",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 51.06,
+     "start": [
+      12.996804925166288,
+      77.6296439766884
+     ],
+     "end": [
+      12.99637239090125,
+      77.62948572635652
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "W0170",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 46.9,
+     "start": [
+      12.996951281000719,
+      77.62904584407808
+     ],
+     "end": [
+      12.996546188747855,
+      77.62892514467241
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "W0170",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 51.16,
+     "start": [
+      12.996799698170602,
+      77.62965872883797
+     ],
+     "end": [
+      12.996367163896455,
+      77.62949779629709
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "W0170 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0279",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "59",
+     "kind": "S",
+     "street_id": "W0279",
+     "series": "S13638"
+    },
+    "section3_street_id": "W0279",
+    "note": ""
+   },
+   "job_no_as_read": "085"
+  }
+ ]
+}

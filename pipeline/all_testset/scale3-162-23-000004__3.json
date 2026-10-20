@@ -1,0 +1,85 @@
+{
+ "file": "162-23-000004__3",
+ "job_from_filename": "162-23-000004__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0042",
+    "W0036",
+    "W0051",
+    "W0016",
+    "W0047",
+    "W0045"
+   ],
+   "street_id": "W0045",
+   "segment_no": "157/S-W0045/S5507",
+   "ward_no": 157,
+   "ward_name": "Gali Anjaneya Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Patel Puttanna Industrial road",
+   "total_length_m": 39.9,
+   "job_no": "162-23-000004",
+   "work_name": "CC Road to Patel Puttanna Industrial area and surrounding area in ward no 162 Gali Anjaneya Temple",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/91/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-02",
+   "contractor_name": "NAVEENDY",
+   "contractor_reg_no": "CBSCICIVIL182232022",
+   "segments": [
+    {
+     "n": 12,
+     "length_m": 15.72,
+     "start": [
+      12.95041231623082,
+      77.54244670271875
+     ],
+     "end": [
+      12.95045544698597,
+      77.54230856895448
+     ],
+     "from_landmark": "Patel Puttanna Industrial",
+     "to_landmark": "lake side",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 13,
+     "length_m": 24.18,
+     "start": [
+      12.952200929311482,
+      77.54228107631208
+     ],
+     "end": [
+      12.95205846808992,
+      77.54234746098518
+     ],
+     "from_landmark": "Patel Puttanna Industrial",
+     "to_landmark": "FCI Lyt",
+     "work_type": "Road",
+     "other_work": "ROAD CUTTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0045",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "157",
+     "kind": "S",
+     "street_id": "W0045",
+     "series": "S5507"
+    },
+    "section3_street_id": "W0045",
+    "note": ""
+   }
+  }
+ ]
+}

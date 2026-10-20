@@ -1,0 +1,119 @@
+{
+ "file": "022-23-000002__1",
+ "job_from_filename": "022-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0355",
+    "W0340",
+    "W0359",
+    "W0381",
+    "W0423",
+    "W0385",
+    "W0427",
+    "W"
+   ],
+   "street_id": "W0355, W0340, W0359, W0381",
+   "segment_no": "22/C-W0355/S020015",
+   "ward_no": 22,
+   "ward_name": "Vishwanatha Nagenahalli",
+   "zone": "EAST",
+   "street_name": "NA, Mariyappa Lyt, 2nd Crs, 8th Crs Gramatana, East Park Reje Lyt, Mani Lyt 1st Main Rd",
+   "significant_landmark": "Doddamma Temple",
+   "total_length_m": 908.16,
+   "job_no": "022-23-000002",
+   "work_name": "Comprehensive Developments and Improvements to Roads and Drains in V. Nagenahalli and Surrounding areas in Ward No.22, Vishwanath Nagenahalli (Packag",
+   "sanctioned_amount": 147500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/H/AE//WO/43/2022-23",
+   "work_order_date": "2022-11-07",
+   "extension_days": null,
+   "dlp_from": "2023-02-03",
+   "dlp_to": "2026-03-02",
+   "contractor_name": "K Laxminarayan Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 138.62,
+     "start": [
+      13.028206,
+      77.602003
+     ],
+     "end": [
+      13.028942,
+      77.601483
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 191.38,
+     "start": [
+      13.028234,
+      77.604449
+     ],
+     "end": [
+      13.028712,
+      77.602754
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 255.34,
+     "start": [
+      13.027955,
+      77.604374
+     ],
+     "end": [
+      13.028634,
+      77.602127
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 322.82,
+     "start": [
+      13.02912,
+      77.604621
+     ],
+     "end": [
+      13.029752,
+      77.601716
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0355",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "22",
+     "kind": "C",
+     "street_id": "W0355",
+     "series": "S020015"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

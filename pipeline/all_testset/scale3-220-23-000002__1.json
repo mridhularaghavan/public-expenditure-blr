@@ -1,0 +1,121 @@
+{
+ "file": "220-23-000002__1",
+ "job_from_filename": "220-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0041",
+    "W0044",
+    "W0042",
+    "W0040",
+    "W0024",
+    "W0055",
+    "W0042",
+    "W0139",
+    "W0146",
+    "W0141"
+   ],
+   "street_id": "W0055",
+   "segment_no": "185/S-W0055/S13292",
+   "ward_no": 185,
+   "ward_name": "Yelchenahalli",
+   "zone": "Bommanahalli",
+   "street_name": "3rd Main Rd Ramakrishna Nagar",
+   "significant_landmark": "RAMAKRISHNA NAGAR",
+   "total_length_m": 425.68,
+   "job_no": "220-23-000002",
+   "work_name": "MAINTENANCE AND REPAIRS OF FOOTPATH IN WARD NO 220 YELECHENAHALLI",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/ONLINEWO/147/2022-23",
+   "work_order_date": "2023-01-31",
+   "extension_days": 12,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-30",
+   "contractor_name": "SRIGNANENDRAMURTHY",
+   "contractor_reg_no": "BBMPC1CIVIL1252021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 38.14,
+     "start": [
+      12.906475194622267,
+      77.57193624973299
+     ],
+     "end": [
+      12.906132702017661,
+      77.57191747426988
+     ],
+     "from_landmark": "W0006",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 42.08,
+     "start": [
+      12.906186298219577,
+      77.57161170244217
+     ],
+     "end": [
+      12.90580981733868,
+      77.57158890366554
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "5th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 20.36,
+     "start": [
+      12.90597452779381,
+      77.5716157257557
+     ],
+     "end": [
+      12.905969298892144,
+      77.57180348038673
+     ],
+     "from_landmark": "3rd main road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 325.1,
+     "start": [
+      12.902629315610538,
+      77.56313323974611
+     ],
+     "end": [
+      12.902814944032057,
+      77.56609976291658
+     ],
+     "from_landmark": "Pipe line road",
+     "to_landmark": "2nd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0055",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "185",
+     "kind": "S",
+     "street_id": "W0055",
+     "series": "S13292"
+    },
+    "section3_street_id": "W0055",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "file": "118-23-000010__1",
+ "job_from_filename": "118-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0234",
+    "W0232",
+    "W0232",
+    "W0230",
+    "W0230",
+    "W0228",
+    "W0228",
+    "W0226",
+    "W0226"
+   ],
+   "street_id": "W0271",
+   "segment_no": "50/S-W0271/S7585",
+   "ward_no": 50,
+   "ward_name": "Benniganahalli",
+   "zone": "East",
+   "street_name": "8th Main, 1st Crs",
+   "significant_landmark": "sadanandanagara park",
+   "total_length_m": 510.59,
+   "job_no": "118-23-000010",
+   "work_name": "Improvements to Drains and Roads drom 8th A Main to 8th F Main Sadanandanagara (Grape garden) In Ward No.118 Lalbahadur Nagara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/115/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2024-05-17",
+   "contractor_name": "BBHARATH",
+   "contractor_reg_no": "12513",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 55.15,
+     "start": [
+      12.99711201096949,
+      77.66055375337602
+     ],
+     "end": [
+      12.996908158308477,
+      77.6610177755356
+     ],
+     "from_landmark": "8th Main Sadanandanagara",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 2,
+     "length_m": 53.97,
+     "start": [
+      12.997399495206906,
+      77.66069859266283
+     ],
+     "end": [
+      12.997198256275668,
+      77.66115188598634
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting Work"
+    },
+    {
+     "n": 3,
+     "length_m": 53.71,
+     "start": [
+      12.997368133306276,
+      77.66067445278169
+     ],
+     "end": [
+      12.997166894349618,
+      77.6611250638962
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 4,
+     "length_m": 55.83,
+     "start": [
+      12.997655617247075,
+      77.66082197427751
+     ],
+     "end": [
+      12.997440004322689,
+      77.6612873375416
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "dead",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 5,
+     "length_m": 54.8,
+     "start": [
+      12.997634709335333,
+      77.66081526875497
+     ],
+     "end": [
+      12.997426936866711,
+      77.66127392649652
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 6,
+     "length_m": 55.56,
+     "start": [
+      12.997886910903194,
+      77.66093060374261
+     ],
+     "end": [
+      12.99768567236712,
+      77.66139999032022
+     ],
+     "from_landmark": "5th main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": 7,
+     "length_m": 55.65,
+     "start": [
+      12.997901285078104,
+      77.66094133257867
+     ],
+     "end": [
+      12.99770396678623,
+      77.66141340136528
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": null,
+     "length_m": 35.42,
+     "start": [
+      12.998416141339488,
+      77.66120150685312
+     ],
+     "end": [
+      12.998341657124083,
+      77.66151934862138
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    },
+    {
+     "n": null,
+     "length_m": 35.35,
+     "start": [
+      12.99839784697286,
+      77.66119480133058
+     ],
+     "end": [
+      12.998320749270139,
+      77.66151130199434
+     ],
+     "from_landmark": "5th Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting work"
+    }
+   ],
+   "road": {
+    "road_key": "W0271",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "50",
+     "kind": "S",
+     "street_id": "W0271",
+     "series": "S7585"
+    },
+    "section3_street_id": "W0271",
+    "note": ""
+   }
+  }
+ ]
+}

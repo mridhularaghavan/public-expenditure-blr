@@ -1,0 +1,129 @@
+{
+ "file": "237-23-000003__1",
+ "job_from_filename": "237-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0148",
+    "W0167",
+    "W0142",
+    "W0152",
+    "W0146",
+    "W0128",
+    "W0130",
+    "W0136",
+    "W0132",
+    "W0138",
+    "W0150",
+    "W0149",
+    "W0151",
+    "W0147",
+    "W0189",
+    "W0180",
+    "W0178",
+    "W0174"
+   ],
+   "street_id": "W0162",
+   "segment_no": "188/S-W0162/S5406",
+   "ward_no": 188,
+   "ward_name": "Bilekhalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Someshwara Layout, Thanamma Layout, Bilekahalli",
+   "total_length_m": 822.74,
+   "job_no": "237-23-000003",
+   "work_name": "Improvements of roads and drains at Thanamma layout and surrounding areas in Ward No. 237 Bilekahalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "123",
+   "work_order_date": "2023-01-25",
+   "extension_days": 0,
+   "dlp_from": "2023-04-11",
+   "dlp_to": "2024-04-10",
+   "contractor_name": "YogeshV",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 136.41,
+     "start": [
+      12.898393812787804,
+      77.60701954364778
+     ],
+     "end": [
+      12.897761095716223,
+      77.60809779167177
+     ],
+     "from_landmark": "3rd Cross Thanamma Layout",
+     "to_landmark": "Road Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 280.32,
+     "start": [
+      12.89917294152891,
+      77.60939598083496
+     ],
+     "end": [
+      12.897002878936199,
+      77.60852426290514
+     ],
+     "from_landmark": "Thanamma Layout Main Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 105.07,
+     "start": [
+      12.89705255527833,
+      77.60695785284044
+     ],
+     "end": [
+      12.89645905307219,
+      77.60655820369722
+     ],
+     "from_landmark": "Bilekahalli",
+     "to_landmark": "Road Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 300.94,
+     "start": [
+      12.896166223271265,
+      77.61094093322755
+     ],
+     "end": [
+      12.895711290579419,
+      77.61095702648163
+     ],
+     "from_landmark": "Thanamma Layout",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0162",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "188",
+     "kind": "S",
+     "street_id": "W0162",
+     "series": "S5406"
+    },
+    "section3_street_id": "W0162",
+    "note": ""
+   }
+  }
+ ]
+}

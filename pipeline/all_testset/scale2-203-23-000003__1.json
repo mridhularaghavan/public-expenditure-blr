@@ -1,0 +1,107 @@
+{
+ "file": "203-23-000003__1",
+ "job_from_filename": "203-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0349",
+    "W0248",
+    "W0228",
+    "W0226",
+    "W0224",
+    "W0297",
+    "W0357",
+    "W0353",
+    "W0367",
+    "W0365",
+    "W0363",
+    "W0349"
+   ],
+   "street_id": "W0244",
+   "segment_no": "180/S-W0244/S12867",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Pipeline Road",
+   "total_length_m": 391.23,
+   "job_no": "203-23-000003",
+   "work_name": "Improvements to drains at Pipe line road in Ward No. 203 Banashankari Temple Ward (Old Ward No. 180)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/119/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2024-01-29",
+   "dlp_to": "2025-01-28",
+   "contractor_name": "NAGENDRAK",
+   "contractor_reg_no": "CBSC2CIVIL61622020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 41.99,
+     "start": [
+      12.90993016057444,
+      77.57094651460649
+     ],
+     "end": [
+      12.90959159432239,
+      77.57111817598344
+     ],
+     "from_landmark": "Pipeline Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 5,
+     "length_m": 34.17,
+     "start": [
+      12.907422929346254,
+      77.57194295525551
+     ],
+     "end": [
+      12.907415086039137,
+      77.57225811481477
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain"
+    },
+    {
+     "n": 3,
+     "length_m": 315.07,
+     "start": [
+      12.910948470977905,
+      77.57283210754396
+     ],
+     "end": [
+      12.909107927452599,
+      77.57062196731567
+     ],
+     "from_landmark": "Kanakapura Main Road",
+     "to_landmark": "Outer Ring Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0244",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0244",
+     "series": "S12867"
+    },
+    "section3_street_id": "W0244",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,201 @@
+{
+ "file": "073-23-000004__1",
+ "job_from_filename": "073-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0019",
+    "W0005",
+    "W0008",
+    "W0012",
+    "W0010",
+    "W0016",
+    "W0020",
+    "I0188",
+    "W0215",
+    "I0003",
+    "W0005",
+    "W0008",
+    "W0194",
+    "W0047",
+    "W0030",
+    "W0051",
+    "W0049",
+    "W0099",
+    "I0101",
+    "W0126",
+    "W0137",
+    "W0090",
+    "W0106",
+    "W0125",
+    "W0119",
+    "W0100",
+    "W0102"
+   ],
+   "street_id": "W0008",
+   "segment_no": "46/S-W0008/S3112",
+   "ward_no": 46,
+   "ward_name": "Jayachamrajendra Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Ram Temple Dinnur",
+   "total_length_m": 705.67,
+   "job_no": "073-23-000004",
+   "work_name": "Improvements to roads and Drains Ex service men Colony and Nandiview Layout in ward No.73, JC Nagar",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "81/2022-23",
+   "work_order_date": "2023-02-07",
+   "extension_days": 0,
+   "dlp_from": "2023-05-26",
+   "dlp_to": "2024-05-26",
+   "contractor_name": "ChethanP",
+   "contractor_reg_no": "972",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 155.05,
+     "start": [
+      13.024079342923374,
+      77.59869210675612
+     ],
+     "end": [
+      13.025472505665181,
+      77.5987328886083
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 5,
+     "length_m": 68.56,
+     "start": [
+      13.025207996225687,
+      77.59809026401125
+     ],
+     "end": [
+      13.02517562507208,
+      77.59872228495817
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 6,
+     "length_m": 59.59,
+     "start": [
+      13.022871291586773,
+      77.59988940725698
+     ],
+     "end": [
+      13.023374614694175,
+      77.60007826246098
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 7,
+     "length_m": 69.13,
+     "start": [
+      13.022679151457645,
+      77.60008684681821
+     ],
+     "end": [
+      13.023245129175542,
+      77.60035081469765
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "C C Pavement"
+    },
+    {
+     "n": 8,
+     "length_m": 76.8,
+     "start": [
+      13.018679610932466,
+      77.5943602638593
+     ],
+     "end": [
+      13.019343285589423,
+      77.59455667944097
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 9,
+     "length_m": 73.67,
+     "start": [
+      13.019199178414695,
+      77.59498589566485
+     ],
+     "end": [
+      13.01857262443229,
+      77.59476484924406
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "asphalt road"
+    },
+    {
+     "n": 10,
+     "length_m": 58.73,
+     "start": [
+      13.01672919907594,
+      77.59529155306653
+     ],
+     "end": [
+      13.017255508385167,
+      77.59524648539578
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 12,
+     "length_m": 144.14,
+     "start": [
+      13.018603846958904,
+      77.59817665834943
+     ],
+     "end": [
+      13.017989822603719,
+      77.59739977704972
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "SWD",
+     "work_type": "Road",
+     "other_work": "Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "46",
+     "kind": "S",
+     "street_id": "W0008",
+     "series": "S3112"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

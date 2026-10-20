@@ -1,0 +1,138 @@
+{
+ "file": "028-23-000012__1",
+ "job_from_filename": "028-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2099",
+    "W1466",
+    "W1363",
+    "W2093",
+    "W2091",
+    "W1468",
+    "W1478",
+    "W1397",
+    "W0876",
+    "W1397",
+    "W1379"
+   ],
+   "street_id": "W0381",
+   "segment_no": "40/S-W0381/S12036",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Doddabidarakallu Surrounding",
+   "total_length_m": 399.49,
+   "job_no": "028-23-000012",
+   "work_name": "Improvements of Roads and Drains at Chennanayakanapalya, Bhavani Nagara and Doddabidarakallu Surrounding area in Ward No-40 Doddabidarakallu",
+   "sanctioned_amount": 400000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "117/2022-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 180,
+   "dlp_from": "2023-10-16",
+   "dlp_to": "2026-10-15",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202223",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 38.27,
+     "start": [
+      12.994285500489417,
+      77.47574150562288
+     ],
+     "end": [
+      12.994620031379116,
+      77.47582465410234
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 3,
+     "length_m": 35.87,
+     "start": [
+      13.012229309858379,
+      77.48609349131586
+     ],
+     "end": [
+      13.011913096081974,
+      77.48602777719499
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 152.15,
+     "start": [
+      12.994302488397015,
+      77.47546255588533
+     ],
+     "end": [
+      12.992995722879538,
+      77.47504949569702
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 86.1,
+     "start": [
+      13.012753283038096,
+      77.48737156391145
+     ],
+     "end": [
+      13.01198757622263,
+      77.4872535467148
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 87.1,
+     "start": [
+      13.012800322970133,
+      77.48682171106339
+     ],
+     "end": [
+      13.012026776287689,
+      77.48670369386674
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0381",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W0381",
+     "series": "S12036"
+    },
+    "section3_street_id": "W0381",
+    "note": ""
+   }
+  }
+ ]
+}

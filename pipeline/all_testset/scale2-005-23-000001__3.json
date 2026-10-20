@@ -1,0 +1,584 @@
+{
+ "file": "005-23-000001__3",
+ "job_from_filename": "005-23-000001",
+ "n_sheets": 6,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0101",
+    "W0099",
+    "W0097"
+   ],
+   "street_id": "W0101, W0099, W0097",
+   "segment_no": "5/S-W0101/S024145",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "Om Shakthi Lyt 1st Crs, NA, 16th Crs",
+   "significant_landmark": "Ananda Nagara",
+   "total_length_m": 288.02,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward no. 05 (Package-1) (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "K R Santhosh Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 98.82,
+     "start": [
+      13.121618,
+      77.613091
+     ],
+     "end": [
+      13.12073,
+      77.612994
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 189.2,
+     "start": [
+      13.121658,
+      77.612475
+     ],
+     "end": [
+      13.121636,
+      77.612795
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0101",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0101",
+     "series": "S024145"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0082",
+    "W0127",
+    "W0086",
+    "W0088",
+    "W0153",
+    "W0151",
+    "W0157",
+    "W"
+   ],
+   "street_id": "W0082, W0127, W0086, W0088,",
+   "segment_no": "5/C-W0082/S025041",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "NA",
+   "significant_landmark": "Defence Colony Vinayakanagara",
+   "total_length_m": 600.3,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward no. 05 (Package-1) (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "K R Santhosh Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 29.92,
+     "start": [
+      13.118555,
+      77.615181
+     ],
+     "end": [
+      13.118555,
+      77.614905
+     ],
+     "from_landmark": "MaiN Raod",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 109.91,
+     "start": [
+      13.118993,
+      77.615227
+     ],
+     "end": [
+      13.118,
+      77.615186
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 110.05,
+     "start": [
+      13.119003,
+      77.615544
+     ],
+     "end": [
+      13.11801,
+      77.615477
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 104.86,
+     "start": [
+      13.118983,
+      77.615822
+     ],
+     "end": [
+      13.118038,
+      77.615753
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 245.56,
+     "start": [
+      13.118951,
+      77.616175
+     ],
+     "end": [
+      13.117985,
+      77.614839
+     ],
+     "from_landmark": "MaiNRoad",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0082",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "C",
+     "street_id": "W0082",
+     "series": "S025041"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0504"
+   ],
+   "street_id": "W0504",
+   "segment_no": "5/S-W0504/S025541",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "N G E F Industrial Area",
+   "significant_landmark": "Vidanasouda layout main Road Gastlikempanahalli",
+   "total_length_m": 588.14,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward no. 05 (Package-1) (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "K R Santhosh Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 588.14,
+     "start": [
+      13.094257,
+      77.613668
+     ],
+     "end": [
+      13.093995,
+      77.608251
+     ],
+     "from_landmark": "Jakkur Lake",
+     "to_landmark": "Vidhanasoud Layout",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0504",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0504",
+     "series": "S025541"
+    },
+    "section3_street_id": "W0504",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0170",
+    "W0347",
+    "W0333",
+    "W0090",
+    "W0319",
+    "W0337",
+    "W0331"
+   ],
+   "street_id": "W0170, W0347, W0333, W0090,",
+   "segment_no": "5/C-W0170/S030126",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "NA, R H B Colcny 2nd Main Rd, 11th Crs Lakshmi Sagar Lyt, Lakshmi Sagar Lyt 6th Crs",
+   "significant_landmark": "Kalidasa Layout Kattigenahalli",
+   "total_length_m": 314.39,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward no. 05 (Package-1) (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "K R Santhosh Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 148.27,
+     "start": [
+      13.118177,
+      77.628117
+     ],
+     "end": [
+      13.117936,
+      77.629461
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 42.68,
+     "start": [
+      13.118028,
+      77.628769
+     ],
+     "end": [
+      13.117645,
+      77.628723
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 123.44,
+     "start": [
+      13.115663,
+      77.629175
+     ],
+     "end": [
+      13.116767,
+      77.629336
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0170",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "C",
+     "street_id": "W0170",
+     "series": "S030126"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1153",
+    "W1117",
+    "W1133",
+    "W0634",
+    "W1137",
+    "W1139",
+    "W1145",
+    "W"
+   ],
+   "street_id": "W1153, W1117, W1133, W0634,",
+   "segment_no": "5/C-W1153/S032959",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 6th Crs",
+   "significant_landmark": "Mari Sonnappa Nagara Thirumenahalli",
+   "total_length_m": 1080.98,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward no. 05 (Package-1) (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "K R Santhosh Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 47.49,
+     "start": [
+      13.097301,
+      77.634311
+     ],
+     "end": [
+      13.096894,
+      77.634172
+     ],
+     "from_landmark": "maiN Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 147.69,
+     "start": [
+      13.095613,
+      77.632918
+     ],
+     "end": [
+      13.094468,
+      77.632516
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 160.16,
+     "start": [
+      13.097075,
+      77.633465
+     ],
+     "end": [
+      13.095739,
+      77.632897
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 486.35,
+     "start": [
+      13.095859,
+      77.632485
+     ],
+     "end": [
+      13.097266,
+      77.634904
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 239.29,
+     "start": [
+      13.097201,
+      77.633202
+     ],
+     "end": [
+      13.095216,
+      77.632325
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1153",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "C",
+     "street_id": "W1153",
+     "series": "S032959"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1941",
+    "W1096",
+    "W1104",
+    "W1935",
+    "W1923",
+    "W1100"
+   ],
+   "street_id": "W1941, W1096, W1104, W1935,",
+   "segment_no": "5/C-W1941/S032051",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 1st Crs",
+   "significant_landmark": "Winn Field Garden",
+   "total_length_m": 489.69,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward no. 05 (Package-1) (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "K R Santhosh Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 134.65,
+     "start": [
+      13.072924,
+      77.623952
+     ],
+     "end": [
+      13.07171,
+      77.623867
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 174.02,
+     "start": [
+      13.072785,
+      77.625042
+     ],
+     "end": [
+      13.071215,
+      77.624944
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 181.02,
+     "start": [
+      13.072725,
+      77.625586
+     ],
+     "end": [
+      13.071093,
+      77.625471
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1941",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "C",
+     "street_id": "W1941",
+     "series": "S032051"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "file": "162-23-000007__4",
+ "job_from_filename": "162-23-000007__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0188",
+    "W0180",
+    "W0194",
+    "W0055",
+    "W0202"
+   ],
+   "street_id": "W0202",
+   "segment_no": "157/S-W0202/S8642",
+   "ward_no": 157,
+   "ward_name": "Gali Anjaneya Temple",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Byatarayanapura",
+   "total_length_m": 120.23,
+   "job_no": "162-23-000007",
+   "work_name": "Byatarayanapura",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/89/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-03",
+   "dlp_to": "2024-05-03",
+   "contractor_name": "Yogananda",
+   "contractor_reg_no": "CBSCICIVIL160582020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 83.72,
+     "start": [
+      12.948488415558817,
+      77.54270553588867
+     ],
+     "end": [
+      12.949230792034696,
+      77.5428342819214
+     ],
+     "from_landmark": "Conservency road",
+     "to_landmark": "Govt School",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 36.51,
+     "start": [
+      12.949437297773894,
+      77.54357859492302
+     ],
+     "end": [
+      12.949497419665798,
+      77.54324734210968
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "Near Satlight bus stand",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0202",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "157",
+     "kind": "S",
+     "street_id": "W0202",
+     "series": "S8642"
+    },
+    "section3_street_id": "W0202",
+    "note": ""
+   }
+  }
+ ]
+}

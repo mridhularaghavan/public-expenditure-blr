@@ -1,0 +1,90 @@
+{
+ "file": "138-23-000005__1",
+ "job_from_filename": "138-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0109",
+    "10050",
+    "W0034",
+    "W0038",
+    "W0040",
+    "W0048",
+    "W0099",
+    "W0109",
+    "W0038",
+    "W0040",
+    "W0048"
+   ],
+   "street_id": "W0099",
+   "segment_no": "109/S-W0099/S4272",
+   "ward_no": 109,
+   "ward_name": "Chickpete",
+   "zone": "West",
+   "street_name": "2nd Crs R T St",
+   "significant_landmark": "Chickpete Surroundings",
+   "total_length_m": 334.11,
+   "job_no": "138-23-000005",
+   "work_name": "Improvements to Drains and Concreting of Roads in MS Lane, MM Lane, JM Road and Surrounding Areas in Chickpete ward no-138",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/AE/WO/98/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-11",
+   "dlp_to": "2024-05-10",
+   "contractor_name": "BasavarajendraBP",
+   "contractor_reg_no": "43565151",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 108.67,
+     "start": [
+      12.970848985741604,
+      77.57996076045748
+     ],
+     "end": [
+      12.969997926538664,
+      77.57948168281413
+     ],
+     "from_landmark": "JM Lane",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Drain and Concrete Work"
+    },
+    {
+     "n": 2,
+     "length_m": 225.44,
+     "start": [
+      12.970201971729505,
+      77.57909377308455
+     ],
+     "end": [
+      12.970025793755987,
+      77.57949598374682
+     ],
+     "from_landmark": "JM Lane",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Drain and Concrete Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0099",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "109",
+     "kind": "S",
+     "street_id": "W0099",
+     "series": "S4272"
+    },
+    "section3_street_id": "W0099",
+    "note": ""
+   }
+  }
+ ]
+}

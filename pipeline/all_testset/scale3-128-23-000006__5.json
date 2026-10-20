@@ -1,0 +1,69 @@
+{
+ "file": "128-23-000006__5",
+ "job_from_filename": "128-23-000006__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0099",
+    "W0000",
+    "W0095",
+    "W0003",
+    "W0000",
+    "W0070"
+   ],
+   "street_id": "W0086",
+   "segment_no": "110/S-W0080/S13186",
+   "ward_no": 110,
+   "ward_name": "Sampangiram Nagara",
+   "zone": "East",
+   "street_name": "Ebrahim Saheb St",
+   "significant_landmark": "IBRAHIM STREET",
+   "total_length_m": 221.88,
+   "job_no": "128-23-000006",
+   "work_name": "Comprehensive Development of Cross Road &Footpath Shivaji Road Cross Road, Madhavananagara, Broadway Cross Road, New Market, Obodulla Road and Surrounding Area In Ward No 92 & 93 Package05",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000136/22-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2023-09-12",
+   "contractor_name": "AbbuSambashivaReddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 221.88,
+     "start": [
+      12.982878511573672,
+      77.60851219296457
+     ],
+     "end": [
+      12.98348487632461,
+      77.60656155645847
+     ],
+     "from_landmark": "Narayanapillai Stroot",
+     "to_landmark": "Jumma Masjid Road",
+     "work_type": "Others",
+     "other_work": "CC Road and Drain Improvement & Sanitary Line SWD Line and HDPE Pipes"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "110",
+     "kind": "S",
+     "street_id": "W0080",
+     "series": "S13186"
+    },
+    "section3_street_id": "W0086",
+    "note": "conflict W0080 vs W0086"
+   }
+  }
+ ]
+}

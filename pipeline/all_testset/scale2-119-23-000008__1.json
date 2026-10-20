@@ -1,0 +1,149 @@
+{
+ "file": "119-23-000008__1",
+ "job_from_filename": "119-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0254",
+    "W0250",
+    "W0381",
+    "I0395",
+    "W0377",
+    "W0383",
+    "W0381",
+    "W0274",
+    "W0282",
+    "W0278",
+    "W0276",
+    "W0254",
+    "W0385",
+    "W0383",
+    "W0389",
+    "W0254",
+    "W0377",
+    "W0381",
+    "W0274",
+    "W0250",
+    "W0385",
+    "W0383"
+   ],
+   "street_id": null,
+   "segment_no": "79/S-W0274/S12402",
+   "ward_no": 79,
+   "ward_name": "Sarvagna Nagara",
+   "zone": "East",
+   "street_name": "7th Crs",
+   "significant_landmark": "Baiyappanhalli",
+   "total_length_m": 267.58,
+   "job_no": "119-23-000008",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 57.47,
+     "start": [
+      12.989494718987046,
+      77.64679116965192
+     ],
+     "end": [
+      12.990008721543688,
+      77.64684629529302
+     ],
+     "from_landmark": "baiyappanahalli Cr Rd",
+     "to_landmark": "Cr Rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 81.2,
+     "start": [
+      12.990954977017621,
+      77.64658474306061
+     ],
+     "end": [
+      12.990671115257284,
+      77.64727381406544
+     ],
+     "from_landmark": "Baiyappanahalli main road",
+     "to_landmark": "Main rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 76.39,
+     "start": [
+      12.988834137059198,
+      77.64713976424896
+     ],
+     "end": [
+      12.989520346532657,
+      77.64714163809136
+     ],
+     "from_landmark": "8th Cr",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "CC rd"
+    },
+    {
+     "n": 8,
+     "length_m": 36.59,
+     "start": [
+      12.989357713810483,
+      77.64651659612105
+     ],
+     "end": [
+      12.989492823967659,
+      77.6468078632304
+     ],
+     "from_landmark": "5th Cr",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "CC Rd"
+    },
+    {
+     "n": 10,
+     "length_m": 15.93,
+     "start": [
+      12.989640434158279,
+      77.64707432703155
+     ],
+     "end": [
+      12.989518864777942,
+      77.64715202962383
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Cr Rd",
+     "work_type": "Road",
+     "other_work": "CC Rd"
+    }
+   ],
+   "road": {
+    "road_key": "W0274",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "79",
+     "kind": "S",
+     "street_id": "W0274",
+     "series": "S12402"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

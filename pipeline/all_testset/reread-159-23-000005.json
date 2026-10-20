@@ -1,0 +1,369 @@
+{
+ "file": "WB-RH--51720154-12299-159.pdf + WB-RH-L4-ifms485-75507690-4-RH 159-23-05.pdf",
+ "job_from_filename": "159-23-000005",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0148",
+    "W0138",
+    "W0079",
+    "W0136",
+    "W0146",
+    "W0140",
+    "W0146",
+    "W0091",
+    "W0148",
+    "W0142",
+    "W0093",
+    "W0148",
+    "W0144"
+   ],
+   "street_id": "W0144",
+   "segment_no": "133/S-W0144/S12299",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "RPC Lyt",
+   "total_length_m": 316.35,
+   "job_no": "159-23-000005",
+   "work_name": "Improvements to roads and culverts RPC layout surrounding area in ward no 159 Hampinagat",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/121/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-05-24",
+   "dlp_to": "2024-05-24",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153152020",
+   "segments": [
+    {
+     "n": 12,
+     "length_m": 38.27,
+     "start": [
+      12.958177692282852,
+      77.53784336149693
+     ],
+     "end": [
+      12.95824957462956,
+      77.53749802708626
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "RPC Layout",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 73.37,
+     "start": [
+      12.959358520567148,
+      77.53637015819551
+     ],
+     "end": [
+      12.958980812959187,
+      77.53692537546159
+     ],
+     "from_landmark": "4t cross",
+     "to_landmark": "Near BGS Govt Hospital",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 23.7,
+     "start": [
+      12.958133255912688,
+      77.53817528486253
+     ],
+     "end": [
+      12.958013669759476,
+      77.53835633397104
+     ],
+     "from_landmark": "6th cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 9,
+     "length_m": 4.59,
+     "start": [
+      12.958460647218642,
+      77.53821685910225
+     ],
+     "end": [
+      12.958420131751025,
+      77.53820881247522
+     ],
+     "from_landmark": "6th A cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 6,
+     "length_m": 87.2,
+     "start": [
+      12.957728753884313,
+      77.53780514001848
+     ],
+     "end": [
+      12.958502469629916,
+      77.5379365682602
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "RPC Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 79.09,
+     "start": [
+      12.96131239679504,
+      77.53908991813661
+     ],
+     "end": [
+      12.960664155946999,
+      77.53878951072694
+     ],
+     "from_landmark": "6th A cross",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 17,
+     "length_m": 3.65,
+     "start": [
+      12.958261337193415,
+      77.53749400377275
+     ],
+     "end": [
+      12.958229970355253,
+      77.53748394548894
+     ],
+     "from_landmark": "6th cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 18,
+     "length_m": 6.48,
+     "start": [
+      12.958676293951484,
+      77.53691330552101
+     ],
+     "end": [
+      12.958621402073573,
+      77.53689318895341
+     ],
+     "from_landmark": "6th cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0144",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "W0144",
+     "series": "S12299"
+    },
+    "section3_street_id": "W0144",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0148",
+    "W0138",
+    "W0079",
+    "W0136",
+    "W0146",
+    "W0140",
+    "W0146",
+    "W0091",
+    "W0148",
+    "W0142",
+    "W0093",
+    "W0148",
+    "W0144"
+   ],
+   "street_id": "W0144",
+   "segment_no": "133/S-W0144/S12299",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "RPC Lyt",
+   "total_length_m": 316.35,
+   "job_no": "159-23-00",
+   "work_name": "Improvements to roads and culverts RPC layout surrounding area in ward no 159 Hampinagara",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/121/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": null,
+   "dlp_from": "2023-05-24",
+   "dlp_to": "2024-05-24",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153",
+   "segments": [
+    {
+     "n": 12,
+     "length_m": 38.27,
+     "start": [
+      12.958177692282852,
+      77.53784336149693
+     ],
+     "end": [
+      12.95824957462956,
+      77.53749802708626
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "RPC Layout",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 73.37,
+     "start": [
+      12.959358520567148,
+      77.53637015819551
+     ],
+     "end": [
+      12.958980812959187,
+      77.53692537546159
+     ],
+     "from_landmark": "4t cross",
+     "to_landmark": "Near BGS Govt Hospital",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 23.7,
+     "start": [
+      12.958133255912688,
+      77.53817528486253
+     ],
+     "end": [
+      12.958013669759476,
+      77.53835633397104
+     ],
+     "from_landmark": "6th cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 9,
+     "length_m": 4.59,
+     "start": [
+      12.958460647218642,
+      77.53821685910225
+     ],
+     "end": [
+      12.958420131751025,
+      77.53820881247522
+     ],
+     "from_landmark": "6th A cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 6,
+     "length_m": 87.2,
+     "start": [
+      12.957728753884313,
+      77.53780514001848
+     ],
+     "end": [
+      12.958502469629916,
+      77.5379365682602
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "RPC Lyt",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 79.09,
+     "start": [
+      12.96131239679504,
+      77.53908991813661
+     ],
+     "end": [
+      12.960664155946999,
+      77.53878951072694
+     ],
+     "from_landmark": "6th A cross",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains"
+    },
+    {
+     "n": 17,
+     "length_m": 3.65,
+     "start": [
+      12.958261337193415,
+      77.53749400377275
+     ],
+     "end": [
+      12.958229970355253,
+      77.53748394548894
+     ],
+     "from_landmark": "6th cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 18,
+     "length_m": 6.48,
+     "start": [
+      12.958676293951484,
+      77.53691330552101
+     ],
+     "end": [
+      12.958621402073573,
+      77.53689318895341
+     ],
+     "from_landmark": "6th cross Near",
+     "to_landmark": "RPC Layout",
+     "work_type": "Routine Maintenan",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0144",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "W0144",
+     "series": "S12299"
+    },
+    "section3_street_id": "W0144",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

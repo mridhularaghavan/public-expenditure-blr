@@ -1,0 +1,67 @@
+{
+ "file": "132-23-000006__1",
+ "job_from_filename": "132-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0169",
+    "W0168",
+    "W0166",
+    "W0164"
+   ],
+   "street_id": "W0174",
+   "segment_no": "77/S-W0174/S3133",
+   "ward_no": 77,
+   "ward_name": "Dattatreya Temple",
+   "zone": "West",
+   "street_name": "5th Crs Nagappa St",
+   "significant_landmark": "pipeline road",
+   "total_length_m": 118.54,
+   "job_no": "131-23-000006",
+   "work_name": "Improvement to drain in Basappa garden, Yellappa garden, Muneshwara block Malleshwaram, sirur park Anjaneya block, Vivekananda block, Nagappa street pipeline road and surrounding area in ward No 132(077)",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GNR/WO/076/22-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-02-05",
+   "dlp_to": "2024-02-05",
+   "contractor_name": "MRSrinivas",
+   "contractor_reg_no": "bbmpc1civil2602021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 118.54,
+     "start": [
+      12.996978722710077,
+      77.57831722497941
+     ],
+     "end": [
+      12.997335464655569,
+      77.57904812693596
+     ],
+     "from_landmark": "Malleshwaram cross road",
+     "to_landmark": "piipeline",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0174",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "77",
+     "kind": "S",
+     "street_id": "W0174",
+     "series": "S3133"
+    },
+    "section3_street_id": "W0174",
+    "note": ""
+   }
+  }
+ ]
+}

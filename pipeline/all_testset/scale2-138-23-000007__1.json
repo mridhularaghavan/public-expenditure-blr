@@ -1,0 +1,70 @@
+{
+ "file": "138-23-000007__1",
+ "job_from_filename": "138-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0012",
+    "W0020",
+    "W0075",
+    "W0010",
+    "W0077",
+    "W0034",
+    "W0069"
+   ],
+   "street_id": "W0075",
+   "segment_no": "109/S-W0075/S3130",
+   "ward_no": 109,
+   "ward_name": "Chickpete",
+   "zone": "West",
+   "street_name": "26th Crs",
+   "significant_landmark": "Killari road",
+   "total_length_m": 202.79,
+   "job_no": "138-23-000007",
+   "work_name": "Improvements to drain and concrete of roads in Killari road , RT street Huriyopete and surrounding area in chikkapete in ward No 138(109)",
+   "sanctioned_amount": 3700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/Gnr/WO/102/22-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-04-28",
+   "dlp_to": "2024-02-28",
+   "contractor_name": "MRSrinivas",
+   "contractor_reg_no": "bbmpc1civil2602021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.79,
+     "start": [
+      12.971370369099176,
+      77.57846474647523
+     ],
+     "end": [
+      12.971885280337391,
+      77.57865518331529
+     ],
+     "from_landmark": "Killari road",
+     "to_landmark": "Rt street",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "109",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S3130"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

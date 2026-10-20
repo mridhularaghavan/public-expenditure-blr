@@ -1,0 +1,84 @@
+{
+ "file": "166-23-000009__1",
+ "job_from_filename": "166-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0092",
+    "W0103",
+    "W0105",
+    "W0107",
+    "W0103"
+   ],
+   "street_id": "W0097",
+   "segment_no": "138/S-W0097/S13374",
+   "ward_no": 138,
+   "ward_name": "Chalavadipalya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Doraiswamy Nagar",
+   "total_length_m": 91.75,
+   "job_no": "166-23-000009",
+   "work_name": "Improvements of Drains and Roads at Flower Garden and Doraiswamy Nagar surrounding areas in ward No 166",
+   "sanctioned_amount": 5700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/61/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2024-06-21",
+   "dlp_to": "2025-06-20",
+   "contractor_name": "RHEMANTHKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 51.4,
+     "start": [
+      12.966179899740576,
+      77.56635618211477
+     ],
+     "end": [
+      12.96618930950787,
+      77.56683039671772
+     ],
+     "from_landmark": "1st Main Road",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Others",
+     "other_work": "Hume pipe Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 40.35,
+     "start": [
+      12.966147470523067,
+      77.56646749377353
+     ],
+     "end": [
+      12.965785036256168,
+      77.56648573280303
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Others",
+     "other_work": "Hume pipe Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0097",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "138",
+     "kind": "S",
+     "street_id": "W0097",
+     "series": "S13374"
+    },
+    "section3_street_id": "W0097",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "file": "083-23-000001__11",
+ "job_from_filename": "083-23-000001__11",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1029",
+    "W0560",
+    "W0558",
+    "W0556",
+    "W0651",
+    "W0310",
+    "W0637",
+    "W"
+   ],
+   "street_id": "W1029",
+   "segment_no": "84/C-W1029/S072414",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Chikkanna Lyt 4th Crs, 4th Main Rd, Chikkanna Lyt 3rd Crs, 2nd Crs, Vydhi Hospital Main Rd, Laks",
+   "significant_landmark": "Kakayappa Layout, Lakshminarayana layout,SGB Layou",
+   "total_length_m": 1000.16,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Kadugudi Ward no.83 and Haga",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-09-20",
+   "dlp_to": "2025-09-19",
+   "contractor_name": "Surya Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 164.25,
+     "start": [
+      12.971818,
+      77.76667
+     ],
+     "end": [
+      12.971488,
+      77.768145
+     ],
+     "from_landmark": "W0253",
+     "to_landmark": "CH:160 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 180.02,
+     "start": [
+      12.971102,
+      77.767706
+     ],
+     "end": [
+      12.971473,
+      77.766166
+     ],
+     "from_landmark": "W0253",
+     "to_landmark": "CH:184 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 97.78,
+     "start": [
+      12.977065,
+      77.768124
+     ],
+     "end": [
+      12.976215,
+      77.767899
+     ],
+     "from_landmark": "W0290",
+     "to_landmark": "CH:104 mTRS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 96.13,
+     "start": [
+      12.974454,
+      77.770355
+     ],
+     "end": [
+      12.973586,
+      77.770309
+     ],
+     "from_landmark": "W0220",
+     "to_landmark": "CH:113 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 101.82,
+     "start": [
+      12.974554,
+      77.770173
+     ],
+     "end": [
+      12.973634,
+      77.770146
+     ],
+     "from_landmark": "W0220",
+     "to_landmark": "CH:102 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 37.3,
+     "start": [
+      12.973641,
+      77.769805
+     ],
+     "end": [
+      12.973623,
+      77.770148
+     ],
+     "from_landmark": "W0651",
+     "to_landmark": "W0637",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 33.1,
+     "start": [
+      12.973871,
+      77.769835
+     ],
+     "end": [
+      12.973837,
+      77.770138
+     ],
+     "from_landmark": "W0651",
+     "to_landmark": "W0637",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 96.23,
+     "start": [
+      12.954763,
+      77.724259
+     ],
+     "end": [
+      12.953911,
+      77.724081
+     ],
+     "from_landmark": "W0556",
+     "to_landmark": "W0560",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 78.94,
+     "start": [
+      12.954211,
+      77.724165
+     ],
+     "end": [
+      12.954102,
+      77.724883
+     ],
+     "from_landmark": "W1029",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 60.58,
+     "start": [
+      12.95469,
+      77.724331
+     ],
+     "end": [
+      12.954611,
+      77.724883
+     ],
+     "from_landmark": "W1029",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 54.01,
+     "start": [
+      12.953927,
+      77.724106
+     ],
+     "end": [
+      12.953846,
+      77.724596
+     ],
+     "from_landmark": "W1029",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1029",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "84",
+     "kind": "C",
+     "street_id": "W1029",
+     "series": "S072414"
+    },
+    "section3_street_id": "W1029",
+    "note": ""
+   }
+  }
+ ]
+}

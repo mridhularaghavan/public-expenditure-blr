@@ -1,0 +1,382 @@
+{
+ "file": "053-23-000002__3",
+ "job_from_filename": "053-23-000002",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Work Order / Certification Letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "053-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0724",
+    "W0692",
+    "W0726",
+    "W0706",
+    "W0712",
+    "W0698",
+    "W0700",
+    "W0688",
+    "W0730",
+    "W0728",
+    "W0732",
+    "W0734",
+    "W0448",
+    "W0446",
+    "W0680",
+    "W0682",
+    "W0690",
+    "W0686",
+    "W0694",
+    "W0702",
+    "W0710",
+    "W0547",
+    "W0823",
+    "W0859",
+    "W0833",
+    "W0734",
+    "W0845",
+    "W0833",
+    "W0732",
+    "W0845",
+    "W0728",
+    "W0845",
+    "W0726",
+    "W0845",
+    "W0724",
+    "W0827",
+    "W0825",
+    "W0833"
+   ],
+   "street_id": "W0833",
+   "segment_no": "53/S-W0833/S11816",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd Krishna Nagar Rd",
+   "significant_landmark": "Krishna nagar and vijay bank colony Main Road,first cross Krishna nagar,second cross krishna nagar,third cross krishna nagar,fourth cross krishna nagar,fifth cross krishna nagar",
+   "total_length_m": 1087.95,
+   "job_no": "053-23-000002",
+   "work_name": "Improvements to Roads and Drains at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Muneshwara Layout,Swatantra nagar,and Doddabasavanapura Surrounding Areas . 2)Devasandra ,Kuvempu Layout,Vijay Bank Colony and Krishna nagar Surrounding Areas.",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(11)/100/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "ShankarNK",
+   "contractor_reg_no": "CBSCC1CIVIL127822019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 758.81,
+     "start": [
+      13.0045274250131,
+      77.70510290589962
+     ],
+     "end": [
+      13.010122422847878,
+      77.70705615966135
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "Basavanapura Main Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain Culverts and Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 55.77,
+     "start": [
+      13.004849232324691,
+      77.70522349716194
+     ],
+     "end": [
+      13.00467231375235,
+      77.7057051518619
+     ],
+     "from_landmark": "Krishna Nagar Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Culverts and CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 59.19,
+     "start": [
+      13.005095115960694,
+      77.70532471413041
+     ],
+     "end": [
+      13.004900386992137,
+      77.70583331951269
+     ],
+     "from_landmark": "Krishna nagar Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Culvert and CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 60.34,
+     "start": [
+      13.005356474771233,
+      77.70543446093387
+     ],
+     "end": [
+      13.00515462176244,
+      77.70595147751625
+     ],
+     "from_landmark": "Krishna Nagar Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Culvert and CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 106.36,
+     "start": [
+      13.005604007008507,
+      77.7055406376996
+     ],
+     "end": [
+      13.00525017073448,
+      77.70645273301122
+     ],
+     "from_landmark": "Krishna Nagar Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Culvert and CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 47.48,
+     "start": [
+      13.006169389241188,
+      77.70520654193791
+     ],
+     "end": [
+      13.006095772500688,
+      77.70563820217046
+     ],
+     "from_landmark": "Krishna Nagar Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0833",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0833",
+     "series": "S11816"
+    },
+    "section3_street_id": "W0833",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1071",
+    "W1087",
+    "W1085",
+    "W1073",
+    "W1077",
+    "W1075",
+    "W1081",
+    "W1079",
+    "W0754",
+    "W0756",
+    "W0754",
+    "W0758",
+    "W1083",
+    "W0758",
+    "W1087",
+    "W1085"
+   ],
+   "street_id": "W0754",
+   "segment_no": "53/S-W0754/S12323",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "6th B Crs",
+   "significant_landmark": "second cross kuvempu Layout,cross road,third cross kuvempu layout,cross road one,cross road two,sixth cross kuvempu layout,End Road kuvempu layout,center road kuvempu layout",
+   "total_length_m": 730.85,
+   "job_no": "053-23-000002",
+   "work_name": "Improvements to Roads and Drains at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Muneshwara Layout,Swatantra nagar,and Doddabasavanapura Surrounding Areas . 2)Devasandra ,Kuvempu Layout,Vijay Bank Colony and Krishna nagar Surrounding Areas.",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/04(11)/100/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-07-21",
+   "contractor_name": "Shankarnk",
+   "contractor_reg_no": "CBSCC1CIVIL127822019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 77.71,
+     "start": [
+      13.00512749423172,
+      77.70237980979459
+     ],
+     "end": [
+      13.004453131283176,
+      77.70223528898764
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 10,
+     "length_m": 53.95,
+     "start": [
+      13.00353723797299,
+      77.703027287158
+     ],
+     "end": [
+      13.003761142370118,
+      77.70330465214941
+     ],
+     "from_landmark": "6th Cross Kuvempu Layout",
+     "to_landmark": "ENd",
+     "work_type": "Others",
+     "other_work": "Desilting and CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 50.38,
+     "start": [
+      13.005125416630543,
+      77.70255913229617
+     ],
+     "end": [
+      13.00467507434566,
+      77.70250847707554
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 22.94,
+     "start": [
+      13.005105572234216,
+      77.70273694090595
+     ],
+     "end": [
+      13.00490074064043,
+      77.70271161337747
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 64.08,
+     "start": [
+      13.004377702778973,
+      77.7024936344461
+     ],
+     "end": [
+      13.004220810094186,
+      77.70306275994919
+     ],
+     "from_landmark": "6th Cross Kuvempu Layout",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting Culverts and CCRoad"
+    },
+    {
+     "n": 8,
+     "length_m": 232.53,
+     "start": [
+      13.005005098704366,
+      77.70329620943913
+     ],
+     "end": [
+      13.002994862722188,
+      77.70270630677673
+     ],
+     "from_landmark": "Devasandra Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting Culvert and Asphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 47.15,
+     "start": [
+      13.003317334447418,
+      77.70285147908791
+     ],
+     "end": [
+      13.003487302227008,
+      77.7031151837737
+     ],
+     "from_landmark": "6th Cross Kuvempu Layout",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0754",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0754",
+     "series": "S12323"
+    },
+    "section3_street_id": "W0754",
+    "note": ""
+   }
+  }
+ ]
+}

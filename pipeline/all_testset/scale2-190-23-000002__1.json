@@ -1,0 +1,644 @@
+{
+ "file": "190-23-000002__1",
+ "job_from_filename": "190-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0385",
+    "W0383",
+    "W0354",
+    "10252",
+    "W0359",
+    "W0352",
+    "W0371",
+    "W0350",
+    "W0562",
+    "W0253",
+    "W0290",
+    "W0655",
+    "W0653",
+    "W0292",
+    "W0253",
+    "W0303",
+    "W0247",
+    "W0305",
+    "W0305",
+    "W0517",
+    "W0494",
+    "W0519",
+    "W0557",
+    "W0553",
+    "W0549",
+    "W0541",
+    "W0529",
+    "W0500",
+    "W0393",
+    "W0543",
+    "W0515",
+    "W0545",
+    "W0537",
+    "W0488",
+    "W0559",
+    "W0535",
+    "W0531",
+    "W0521",
+    "W0533",
+    "W0523",
+    "W0391",
+    "W0315",
+    "W0311",
+    "W0313",
+    "W0309",
+    "W0320",
+    "W0387",
+    "W0391",
+    "W0320",
+    "W0316",
+    "W0301",
+    "W0633",
+    "W0554",
+    "W0637",
+    "W0641",
+    "W0643",
+    "W0631",
+    "W0635",
+    "W0639",
+    "W0645",
+    "W0647",
+    "W0639",
+    "W0631",
+    "W0597",
+    "W0526",
+    "W0532",
+    "W0607",
+    "W0605",
+    "W0581",
+    "W0601",
+    "W0603",
+    "W0530",
+    "W0226",
+    "W0246",
+    "W0291",
+    "W0459",
+    "W0461",
+    "W0248",
+    "W0250",
+    "W0293",
+    "W0285",
+    "W0230",
+    "W0234",
+    "W0337",
+    "W0302",
+    "W0300",
+    "W0459",
+    "W0400",
+    "W0461",
+    "W0210",
+    "W0229",
+    "W0202",
+    "W0216",
+    "W0208",
+    "W0187",
+    "W0185",
+    "W0206",
+    "W0292",
+    "W0307",
+    "W0306",
+    "W0290"
+   ],
+   "street_id": "W0226",
+   "segment_no": "190/S-W0226/S12287",
+   "ward_no": 190,
+   "ward_name": "Mangammanapalya",
+   "zone": "Bommanahalli",
+   "street_name": "7th Crs",
+   "significant_landmark": "Mangammanapalya",
+   "total_length_m": 4427.95,
+   "job_no": "190-23-000002",
+   "work_name": "Comprehensive development of roads and drain in Mangammanapalya and surrounding area in ward no 190 Package",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BPD/TEN/GL05/WO/11/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": 0,
+   "dlp_from": "2023-04-26",
+   "dlp_to": "2026-04-25",
+   "contractor_name": "ANANDAKUMAR",
+   "contractor_reg_no": "cbsc1civil163982021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 26.39,
+     "start": [
+      12.898199357039937,
+      77.6436732709408
+     ],
+     "end": [
+      12.898192493893134,
+      77.6439166814089
+     ],
+     "from_landmark": "Bande palya main",
+     "to_landmark": "Dead road",
+     "work_type": "Asphalting",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 2,
+     "length_m": 231.98,
+     "start": [
+      12.898472248676947,
+      77.63917386531831
+     ],
+     "end": [
+      12.898561142654922,
+      77.64130353927614
+     ],
+     "from_landmark": "Bande palya main road",
+     "to_landmark": "10th cross Hosapalya",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain new"
+    },
+    {
+     "n": 22,
+     "length_m": 191.7,
+     "start": [
+      12.901302940187097,
+      77.63961259913886
+     ],
+     "end": [
+      12.90302296476446,
+      77.63972962858483
+     ],
+     "from_landmark": "6th cross road",
+     "to_landmark": "7th cross road",
+     "work_type": "Asphalting",
+     "other_work": "RCCdrain"
+    },
+    {
+     "n": 23,
+     "length_m": 230.22,
+     "start": [
+      12.901126743905314,
+      77.6410821328244
+     ],
+     "end": [
+      12.901347687148236,
+      77.63897560230583
+     ],
+     "from_landmark": "10th main road",
+     "to_landmark": "dead end road",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 24,
+     "length_m": 168.56,
+     "start": [
+      12.901323931615048,
+      77.64074876732272
+     ],
+     "end": [
+      12.902739141984442,
+      77.64092431132802
+     ],
+     "from_landmark": "6th cross road",
+     "to_landmark": "7th cross",
+     "work_type": "Asphalting",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": null,
+     "length_m": 45.89,
+     "start": [
+      12.898194287182761,
+      77.64524040029201
+     ],
+     "end": [
+      12.898240614540018,
+      77.64566097495553
+     ],
+     "from_landmark": "Hosa palya main road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "De silt"
+    },
+    {
+     "n": 28,
+     "length_m": 229.47,
+     "start": [
+      12.897597106188876,
+      77.64539486074466
+     ],
+     "end": [
+      12.897651748837223,
+      77.64751114364887
+     ],
+     "from_landmark": "Hosapalya main road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 29,
+     "length_m": 106.34,
+     "start": [
+      12.898115070815777,
+      77.64518089145496
+     ],
+     "end": [
+      12.897385710511797,
+      77.64492001330818
+     ],
+     "from_landmark": "Hosapalya main road",
+     "to_landmark": "ITI Layout",
+     "work_type": "Asphalting",
+     "other_work": "De silt"
+    },
+    {
+     "n": 30,
+     "length_m": 242.93,
+     "start": [
+      12.89920271412344,
+      77.64515761438632
+     ],
+     "end": [
+      12.899399901551762,
+      77.64734216448092
+     ],
+     "from_landmark": "Hosapalya main road",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 31,
+     "length_m": 176.03,
+     "start": [
+      12.899025211261563,
+      77.64467797230266
+     ],
+     "end": [
+      12.897442953995366,
+      77.64462920984255
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "ITI Layout main road",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 32,
+     "length_m": 496.6,
+     "start": [
+      12.89959732558712,
+      77.64035157172978
+     ],
+     "end": [
+      12.899069908789667,
+      77.64490109254686
+     ],
+     "from_landmark": "Hosapalya main road",
+     "to_landmark": "ITI layout park",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 33,
+     "length_m": 136.13,
+     "start": [
+      12.899488399232368,
+      77.64025087399132
+     ],
+     "end": [
+      12.900704780278327,
+      77.64039228466736
+     ],
+     "from_landmark": "ITI Layout main road",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 34,
+     "length_m": 194.81,
+     "start": [
+      12.891946213176128,
+      77.64945842455839
+     ],
+     "end": [
+      12.892259821422622,
+      77.64769079192641
+     ],
+     "from_landmark": "Kudlu main road",
+     "to_landmark": "8th cross Muneshwar layout",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 35,
+     "length_m": 166.26,
+     "start": [
+      12.892192882944997,
+      77.6486501015786
+     ],
+     "end": [
+      12.893642128502893,
+      77.64902557114655
+     ],
+     "from_landmark": "2nd main road Muneshwar layout",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 36,
+     "length_m": 45.5,
+     "start": [
+      12.89229590838446,
+      77.64775906295036
+     ],
+     "end": [
+      12.892703360870073,
+      77.64779685372602
+     ],
+     "from_landmark": "2nd main road muneshwar layout",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "No work"
+    },
+    {
+     "n": 26,
+     "length_m": 318.96,
+     "start": [
+      12.894718540753903,
+      77.65268746841517
+     ],
+     "end": [
+      12.896091746502124,
+      77.65115633286361
+     ],
+     "from_landmark": "Somasundra palya main road",
+     "to_landmark": "Kudlu main road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 37,
+     "length_m": 88.87,
+     "start": [
+      12.90132905826079,
+      77.63501312429759
+     ],
+     "end": [
+      12.901210271613492,
+      77.6358237971689
+     ],
+     "from_landmark": "Popur colony main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "De silt"
+    },
+    {
+     "n": 5,
+     "length_m": 30.3,
+     "start": [
+      12.900327903914793,
+      77.63861596584321
+     ],
+     "end": [
+      12.900310255972787,
+      77.63889491558076
+     ],
+     "from_landmark": "old mangamman apalya",
+     "to_landmark": "Dead end road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 9,
+     "length_m": 98.92,
+     "start": [
+      12.899714146978026,
+      77.63778984546663
+     ],
+     "end": [
+      12.900603080923633,
+      77.63782471418382
+     ],
+     "from_landmark": "Church jroad",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "no work"
+    },
+    {
+     "n": 16,
+     "length_m": 86.36,
+     "start": [
+      12.893721984146103,
+      77.6376463194763
+     ],
+     "end": [
+      12.894441851886283,
+      77.63734886948441
+     ],
+     "from_landmark": "bande palya main road",
+     "to_landmark": "Dead end road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 17,
+     "length_m": 80.13,
+     "start": [
+      12.893779966119432,
+      77.6377350792296
+     ],
+     "end": [
+      12.89447369992116,
+      77.63753515399426
+     ],
+     "from_landmark": "Bande palya main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "New drain"
+    },
+    {
+     "n": null,
+     "length_m": 32.36,
+     "start": [
+      12.900071028191585,
+      77.63863340020181
+     ],
+     "end": [
+      12.900055014301886,
+      77.63893146067859
+     ],
+     "from_landmark": "old Mangamman apalya main road",
+     "to_landmark": "Dead End road",
+     "work_type": "Concrete Road",
+     "other_work": "No work"
+    },
+    {
+     "n": null,
+     "length_m": 33.49,
+     "start": [
+      12.899855330815686,
+      77.63861261308195
+     ],
+     "end": [
+      12.899833434253496,
+      77.63892073184253
+     ],
+     "from_landmark": "Old Mangamman apalya main road",
+     "to_landmark": "Dead End road",
+     "work_type": "Concrete Road",
+     "other_work": "No work"
+    },
+    {
+     "n": 12,
+     "length_m": 126.25,
+     "start": [
+      12.899695845363613,
+      77.63811707496644
+     ],
+     "end": [
+      12.900825313916464,
+      77.63821363449098
+     ],
+     "from_landmark": "Church road",
+     "to_landmark": "Dead end road",
+     "work_type": "Concrete Road",
+     "other_work": "No work"
+    },
+    {
+     "n": 13,
+     "length_m": 124.44,
+     "start": [
+      12.900124625692488,
+      77.63498425483705
+     ],
+     "end": [
+      12.901243634308557,
+      77.63497352600099
+     ],
+     "from_landmark": "church road",
+     "to_landmark": "dead end road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 14,
+     "length_m": 61.85,
+     "start": [
+      12.900509565655659,
+      77.64587267153671
+     ],
+     "end": [
+      12.901063112464215,
+      77.64592874807126
+     ],
+     "from_landmark": "10th main road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 15,
+     "length_m": 87.67,
+     "start": [
+      12.893719608348674,
+      77.63763169083647
+     ],
+     "end": [
+      12.89445373078858,
+      77.63733667903304
+     ],
+     "from_landmark": "Bandepalya main road",
+     "to_landmark": "Dead End road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 18,
+     "length_m": 82.85,
+     "start": [
+      12.89378164944634,
+      77.63773046988288
+     ],
+     "end": [
+      12.894501517054758,
+      77.63753542069718
+     ],
+     "from_landmark": "Bandepalya main road",
+     "to_landmark": "Dead End road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 19,
+     "length_m": 94.46,
+     "start": [
+      12.901996053809988,
+      77.63826299187136
+     ],
+     "end": [
+      12.902839435178699,
+      77.6381630292537
+     ],
+     "from_landmark": "Madeenagara 1st cross",
+     "to_landmark": "dead end road",
+     "work_type": "Concrete Road",
+     "other_work": "no work"
+    },
+    {
+     "n": 20,
+     "length_m": 131.41,
+     "start": [
+      12.902422368093413,
+      77.63596033292596
+     ],
+     "end": [
+      12.902309521294967,
+      77.63716719934332
+     ],
+     "from_landmark": "Gangamma temple",
+     "to_landmark": "1st cross road",
+     "work_type": "Concrete Road",
+     "other_work": "No work"
+    },
+    {
+     "n": 25,
+     "length_m": 260.82,
+     "start": [
+      12.900721485904496,
+      77.641095262963
+     ],
+     "end": [
+      12.90305920127804,
+      77.64129031214878
+     ],
+     "from_landmark": "ITI layout main road",
+     "to_landmark": "7th cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0226",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "190",
+     "kind": "S",
+     "street_id": "W0226",
+     "series": "S12287"
+    },
+    "section3_street_id": "W0226",
+    "note": ""
+   }
+  }
+ ]
+}

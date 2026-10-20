@@ -1,0 +1,119 @@
+{
+ "file": "050-23-000003__1",
+ "job_from_filename": "050-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0173",
+    "W0178",
+    "W0181",
+    "W0222",
+    "W0154",
+    "W0155",
+    "W0152",
+    "W"
+   ],
+   "street_id": "W0173, W0178, W0181, W0222, W10454",
+   "segment_no": "50/C-W0173/S030545",
+   "ward_no": 50,
+   "ward_name": "Benniganahalli",
+   "zone": "EAST",
+   "street_name": "NA, Vinayaka Lyt 3rd Crs",
+   "significant_landmark": "Kasturi Nagara",
+   "total_length_m": 720.22,
+   "job_no": "050-23-000003",
+   "work_name": "Maintenance of Road Side Drains at 1st A Cross, 3rd Cross, 2nd G Main, 4th D Cross and Internal Cross at Vulnerable Reaches in Kasturinagara in Ward N",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/47/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": null,
+   "dlp_from": "2022-10-29",
+   "dlp_to": "2023-10-28",
+   "contractor_name": "KS Venkatachala",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 256.12,
+     "start": [
+      13.008093,
+      77.658635
+     ],
+     "end": [
+      13.007693,
+      77.660961
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "2nd B Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 187.55,
+     "start": [
+      13.003917,
+      77.660566
+     ],
+     "end": [
+      13.004738,
+      77.662079
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "2nd G Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 187.98,
+     "start": [
+      13.004142,
+      77.660459
+     ],
+     "end": [
+      13.004942,
+      77.661988
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "2nd G Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 88.57,
+     "start": [
+      13.000237,
+      77.663293
+     ],
+     "end": [
+      12.999867,
+      77.662569
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Service Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0173",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "50",
+     "kind": "C",
+     "street_id": "W0173",
+     "series": "S030545"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

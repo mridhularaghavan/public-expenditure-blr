@@ -1,0 +1,132 @@
+{
+ "file": "158-23-000003__1",
+ "job_from_filename": "158-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0146",
+    "W0148",
+    "W0150",
+    "W0118",
+    "W0132"
+   ],
+   "street_id": "W0146",
+   "segment_no": "124/S-W0146/S12007",
+   "ward_no": 124,
+   "ward_name": "Hosahalli",
+   "zone": "South",
+   "street_name": "1st B Main Rd",
+   "significant_landmark": "Binny Layout",
+   "total_length_m": 432.91,
+   "job_no": "158-23-000003",
+   "work_name": "Re Surfacing of roads at Binny Layout in ward no 158 Hosahalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/97/2022-23",
+   "work_order_date": "2023-03-02",
+   "extension_days": 0,
+   "dlp_from": "2023-02-02",
+   "dlp_to": "2023-03-03",
+   "contractor_name": "Gnanendramurthy M D",
+   "contractor_reg_no": "CBSC1CIVIL130452022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 92.29,
+     "start": [
+      12.966127100581657,
+      77.54432022571564
+     ],
+     "end": [
+      12.966644075883448,
+      77.54353165626527
+     ],
+     "from_landmark": "13th cross road",
+     "to_landmark": "Pipelineroad",
+     "work_type": "Asphalting",
+     "other_work": "ASphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 88.85,
+     "start": [
+      12.9658500354628,
+      77.54419147968294
+     ],
+     "end": [
+      12.966132328222448,
+      77.54342436790466
+     ],
+     "from_landmark": "13th cross road",
+     "to_landmark": "Pipeline road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 85.18,
+     "start": [
+      12.965552059424672,
+      77.54405200481416
+     ],
+     "end": [
+      12.96582389722812,
+      77.54331707954408
+     ],
+     "from_landmark": "13th cross road",
+     "to_landmark": "Pipeline road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 81.07,
+     "start": [
+      12.965217489412776,
+      77.5438964366913
+     ],
+     "end": [
+      12.965494555235896,
+      77.54320442676546
+     ],
+     "from_landmark": "13th cross road",
+     "to_landmark": "Pipeline road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 85.52,
+     "start": [
+      12.964752227242357,
+      77.54370868206026
+     ],
+     "end": [
+      12.964720861222043,
+      77.54292011260988
+     ],
+     "from_landmark": "13th cross road",
+     "to_landmark": "Pipeline road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0146",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "124",
+     "kind": "S",
+     "street_id": "W0146",
+     "series": "S12007"
+    },
+    "section3_street_id": "W0146",
+    "note": ""
+   }
+  }
+ ]
+}

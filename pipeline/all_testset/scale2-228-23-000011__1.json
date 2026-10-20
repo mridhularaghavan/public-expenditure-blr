@@ -1,0 +1,175 @@
+{
+ "file": "228-23-000011__1",
+ "job_from_filename": "228-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0741",
+    "W0604",
+    "W0741",
+    "W0735",
+    "W0608",
+    "W0741",
+    "W0610",
+    "W0741",
+    "W0608",
+    "W0610",
+    "W0743",
+    "W0608",
+    "W0612",
+    "W0771",
+    "W0769",
+    "W0731"
+   ],
+   "street_id": "W0612",
+   "segment_no": "191/S-W0612/S11806",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Parappana Agrahara Village",
+   "total_length_m": 294.6,
+   "job_no": "228-23-000011",
+   "work_name": "Improvements of Roads and Drains in Parappana Agrahara Village in Ward No 228 Naganathapura",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/258/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-06-03",
+   "dlp_to": "2024-06-02",
+   "contractor_name": "SedumJagadish",
+   "contractor_reg_no": "BBMPC1CIVIL4122022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 15.15,
+     "start": [
+      12.879571430162562,
+      77.65835635364057
+     ],
+     "end": [
+      12.879584503795215,
+      77.65821721404792
+     ],
+     "from_landmark": "W0741",
+     "to_landmark": "W0739",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 47.7,
+     "start": [
+      12.879417488086876,
+      77.65831377357244
+     ],
+     "end": [
+      12.87946978264549,
+      77.65787707641722
+     ],
+     "from_landmark": "W0741",
+     "to_landmark": "W0735",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 40.89,
+     "start": [
+      12.879226292309342,
+      77.65828963836535
+     ],
+     "end": [
+      12.879285197733683,
+      77.65801068545174
+     ],
+     "from_landmark": "W0741",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 16.97,
+     "start": [
+      12.879260277504326,
+      77.65828963369133
+     ],
+     "end": [
+      12.87940735601489,
+      77.65833154320718
+     ],
+     "from_landmark": "W0610",
+     "to_landmark": "W0608",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 49.8,
+     "start": [
+      12.879336104658336,
+      77.6585276797414
+     ],
+     "end": [
+      12.879765900377754,
+      77.65865676105024
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 83.25,
+     "start": [
+      12.87888408296565,
+      77.65789568424226
+     ],
+     "end": [
+      12.879158629861024,
+      77.65854276716709
+     ],
+     "from_landmark": "W0735",
+     "to_landmark": "W0610",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 40.84,
+     "start": [
+      12.878191177558852,
+      77.65703067183497
+     ],
+     "end": [
+      12.878557241031347,
+      77.65706084668636
+     ],
+     "from_landmark": "W0771",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0612",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W0612",
+     "series": "S11806"
+    },
+    "section3_street_id": "W0612",
+    "note": ""
+   }
+  }
+ ]
+}

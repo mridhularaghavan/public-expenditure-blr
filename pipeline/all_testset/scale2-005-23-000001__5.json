@@ -1,0 +1,244 @@
+{
+ "file": "005-23-000001__5",
+ "job_from_filename": "005-23-000001",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1044",
+    "W1855",
+    "W1044",
+    "W1863",
+    "W1044",
+    "W1871",
+    "W1044"
+   ],
+   "street_id": "W1855",
+   "segment_no": "5/S-W1855/S11898",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Venkateshwara Layout",
+   "total_length_m": 662.76,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No. 05 (Package 01 (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/49/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": null,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "KRSanthoshKumar",
+   "contractor_reg_no": "13091",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 212.2,
+     "start": [
+      13.076418352171075,
+      77.6200808286012
+     ],
+     "end": [
+      13.0783161790166,
+      77.62028682205711
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "5th Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 211.56,
+     "start": [
+      13.078320720308538,
+      77.6206041665769
+     ],
+     "end": [
+      13.076424798885004,
+      77.62044111734265
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "4th Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 3,
+     "length_m": 214.67,
+     "start": [
+      13.078329072384625,
+      77.62103324316456
+     ],
+     "end": [
+      13.07640809460356,
+      77.62083586767235
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "3rd Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 4,
+     "length_m": 24.33,
+     "start": [
+      13.077293416774692,
+      77.62097317204943
+     ],
+     "end": [
+      13.077268360599675,
+      77.62119629174407
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1855",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W1855",
+     "series": "S11898"
+    },
+    "section3_street_id": "W1855",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W2127",
+    "W2137"
+   ],
+   "street_id": "W2127",
+   "segment_no": "5/S-W2127/S11897",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Nisarga layout",
+   "total_length_m": 153.5,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No. 05 (Package 01 (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/49/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": 0,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "KRSanthoshKumar",
+   "contractor_reg_no": "13091",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 74.1,
+     "start": [
+      13.06563251179815,
+      77.61511584803098
+     ],
+     "end": [
+      13.064981018002909,
+      77.61525958862237
+     ],
+     "from_landmark": "Rachenahalli lake Road",
+     "to_landmark": "7th Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 2,
+     "length_m": 79.4,
+     "start": [
+      13.065678450415941,
+      77.61578735287428
+     ],
+     "end": [
+      13.064974753646833,
+      77.61566292059838
+     ],
+     "from_landmark": "Rachenahalli lake Road",
+     "to_landmark": "5th Cross End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W2127",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W2127",
+     "series": "S11897"
+    },
+    "section3_street_id": "W2127",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W1078",
+   "segment_no": "5/S-W1078/S11878",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "MCECH Layout White Pearl Appt Road",
+   "total_length_m": 96.5,
+   "job_no": "005-23-000001",
+   "work_name": "Improvements and Restoration of Roads in ward No. 05 (Package 01 (Package Consists of 6 works)",
+   "sanctioned_amount": 60000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/48/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": 0,
+   "dlp_from": "2022-06-18",
+   "dlp_to": "2025-06-17",
+   "contractor_name": "KRSanthoshKumar",
+   "contractor_reg_no": "13091",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 96.5,
+     "start": [
+      13.073390106650915,
+      77.6172353849627
+     ],
+     "end": [
+      13.073421427441351,
+      77.61812571896391
+     ],
+     "from_landmark": "Sampgehalli Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1078",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W1078",
+     "series": "S11878"
+    },
+    "section3_street_id": "W1078",
+    "note": ""
+   }
+  }
+ ]
+}

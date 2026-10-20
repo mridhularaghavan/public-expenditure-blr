@@ -1,0 +1,156 @@
+{
+ "file": "078-24-000004__1",
+ "job_from_filename": "078-24-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0600",
+    "W0567",
+    "W0598",
+    "W0588",
+    "W0541",
+    "W0594",
+    "W0594",
+    "W0600",
+    "W0567",
+    "W0600",
+    "W0567",
+    "W0598",
+    "W0565"
+   ],
+   "street_id": "W0600",
+   "segment_no": "23/S-W0600/S13419",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": "5th Crs Kushal Nagara",
+   "significant_landmark": "SAIT LANE AND BASAVANAGARA",
+   "total_length_m": 364.75,
+   "job_no": "078-24-000004",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS AND DRAINS SAIT LANE AND BASAVANAGARA SURROUNDINGS IN WARD NO.78, HBR LAYOUT",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "NO.EE/SGN/WO/25/2023-24",
+   "work_order_date": "2024-03-12",
+   "extension_days": 0,
+   "dlp_from": "2024-05-06",
+   "dlp_to": "2025-05-05",
+   "contractor_name": "SANTHOSH",
+   "contractor_reg_no": "CBSC1CIVIL119102020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 79.29,
+     "start": [
+      13.020514751044683,
+      77.61749491095544
+     ],
+     "end": [
+      13.020425900597804,
+      77.61689141392709
+     ],
+     "from_landmark": "3RD AMC RD",
+     "to_landmark": "CORNER ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 41.8,
+     "start": [
+      13.021247766015666,
+      77.61524185538292
+     ],
+     "end": [
+      13.021334002928514,
+      77.61486634612083
+     ],
+     "from_landmark": "W0543",
+     "to_landmark": "W0539 CROSS RD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 105.32,
+     "start": [
+      13.020510831172686,
+      77.61392757296564
+     ],
+     "end": [
+      13.020658479641282,
+      77.6129673421383
+     ],
+     "from_landmark": "W0016",
+     "to_landmark": "WARD BORDER RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 4,
+     "length_m": 105.72,
+     "start": [
+      13.020495151684129,
+      77.61391952633858
+     ],
+     "end": [
+      13.02064149353875,
+      77.61295527219772
+     ],
+     "from_landmark": "W0016",
+     "to_landmark": "WARD BORDER LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 5,
+     "length_m": 14.89,
+     "start": [
+      13.020549703233794,
+      77.61689543724061
+     ],
+     "end": [
+      13.020416427570332,
+      77.61688236147168
+     ],
+     "from_landmark": "W0600",
+     "to_landmark": "AMC RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 6,
+     "length_m": 17.73,
+     "start": [
+      13.0205702825578,
+      77.6169376820326
+     ],
+     "end": [
+      13.02057550905251,
+      77.61677406728269
+     ],
+     "from_landmark": "W0598",
+     "to_landmark": "W0565",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0600",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0600",
+     "series": "S13419"
+    },
+    "section3_street_id": "W0600",
+    "note": ""
+   }
+  }
+ ]
+}

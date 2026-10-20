@@ -1,0 +1,257 @@
+{
+ "file": "o203-23-000012__1",
+ "job_from_filename": "o203-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0068",
+    "W0068",
+    "W0259",
+    "W0261",
+    "W0263",
+    "W0194",
+    "W0194",
+    "W0261",
+    "W0307",
+    "W0194",
+    "W0194",
+    "W0313",
+    "W0309",
+    "W0311",
+    "W0315",
+    "W0068",
+    "W0068",
+    "W0068"
+   ],
+   "street_id": "W0068",
+   "segment_no": "180/S-W0068/S12856",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": "",
+   "significant_landmark": "Eshwarinagar Main Road",
+   "total_length_m": 635.34,
+   "job_no": "203-23-000012",
+   "work_name": "Improvements to footpath at Umarbhagh layout, ORR Road and surrounding area in Ward No 203 Banashankari Temple Ward (Old Ward No-180)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2024",
+   "work_order_no": "EE/PN/WO/06/2023-24",
+   "work_order_date": "2024-01-04",
+   "extension_days": 0,
+   "dlp_from": "2024-02-26",
+   "dlp_to": "2025-02-25",
+   "contractor_name": "RAMAV",
+   "contractor_reg_no": "CBSC2CIVIL91292022",
+   "segments": [
+    {
+     "n": 11,
+     "length_m": 9.56,
+     "start": [
+      12.916042248311193,
+      77.56812818348409
+     ],
+     "end": [
+      12.916031137342562,
+      77.56821569055319
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 8.1,
+     "start": [
+      12.916049437761227,
+      77.56828609853983
+     ],
+     "end": [
+      12.916036039240549,
+      77.56835952401161
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 144.06,
+     "start": [
+      12.912595536789318,
+      77.56769299507143
+     ],
+     "end": [
+      12.913817757180839,
+      77.56813287734987
+     ],
+     "from_landmark": "Eshwarinagar Main Road",
+     "to_landmark": "1st cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 18,
+     "length_m": 137.01,
+     "start": [
+      12.912543249152609,
+      77.56790220737459
+     ],
+     "end": [
+      12.913698803373231,
+      77.568336725235
+     ],
+     "from_landmark": "Eshwarinagar Main Road",
+     "to_landmark": "2nd Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 19,
+     "length_m": 78.41,
+     "start": [
+      12.912456974528114,
+      77.56816506385805
+     ],
+     "end": [
+      12.91313932756261,
+      77.5683347454071
+     ],
+     "from_landmark": "Eshwarinagar Main Road",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 22,
+     "length_m": 25.49,
+     "start": [
+      12.912532791623951,
+      77.56738454103471
+     ],
+     "end": [
+      12.912504033417886,
+      77.56761789321901
+     ],
+     "from_landmark": "Arch",
+     "to_landmark": "1st cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 26,
+     "length_m": 16.49,
+     "start": [
+      12.912526255668327,
+      77.56770506501198
+     ],
+     "end": [
+      12.912502726226629,
+      77.56785526871683
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "2nd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 28,
+     "length_m": 21.02,
+     "start": [
+      12.912490961504947,
+      77.5679236650467
+     ],
+     "end": [
+      12.912449131378956,
+      77.56811276078226
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 29,
+     "length_m": 99.83,
+     "start": [
+      12.912415144396437,
+      77.56820797920227
+     ],
+     "end": [
+      12.912140633983501,
+      77.56907969713212
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 25.62,
+     "start": [
+      12.916091920870766,
+      77.56783347576858
+     ],
+     "end": [
+      12.916053032486149,
+      77.56806649267675
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "4th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 22.89,
+     "start": [
+      12.916189958788316,
+      77.56724171340466
+     ],
+     "end": [
+      12.916155318728523,
+      77.56744991987944
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "6th cross",
+     "work_type": "Others",
+     "other_work": "CC Road and Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 25.84,
+     "start": [
+      12.916141266627418,
+      77.5675317272544
+     ],
+     "end": [
+      12.916104012216014,
+      77.56776709109546
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "5th cross",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvement to Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0068",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0068",
+     "series": "S12856"
+    },
+    "section3_street_id": "W0068",
+    "note": ""
+   }
+  }
+ ]
+}

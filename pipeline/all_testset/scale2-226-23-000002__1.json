@@ -1,0 +1,100 @@
+{
+ "file": "226-23-000002__1",
+ "job_from_filename": "226-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0422",
+    "W0470",
+    "W0407",
+    "W0403"
+   ],
+   "street_id": "W0468",
+   "segment_no": "192/S-W0468/S5363",
+   "ward_no": 192,
+   "ward_name": "Begur",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Near Nice Road, Chikkakammanahalli",
+   "total_length_m": 102.33,
+   "job_no": "226-23-000002",
+   "work_name": "Construction of CC Road, Drain and Culverts near Nice Road at Chikkakammanahalli in Ward No 226 Kalena Agrahara",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/OnlineWO/160/2022-23",
+   "work_order_date": "2023-02-03",
+   "extension_days": 0,
+   "dlp_from": "2023-04-29",
+   "dlp_to": "2024-04-28",
+   "contractor_name": "SedumJagadish",
+   "contractor_reg_no": "BBMPC1CIVIL4122022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 33.13,
+     "start": [
+      12.853867859134242,
+      77.60007172979913
+     ],
+     "end": [
+      12.853898384457302,
+      77.60037571203151
+     ],
+     "from_landmark": "W0483",
+     "to_landmark": "1st Cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 37.62,
+     "start": [
+      12.852255910082949,
+      77.59999156244534
+     ],
+     "end": [
+      12.852226838160444,
+      77.59964585720158
+     ],
+     "from_landmark": "W0407",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 31.58,
+     "start": [
+      12.859620748716274,
+      77.59978115690022
+     ],
+     "end": [
+      12.85958586349612,
+      77.60007023799865
+     ],
+     "from_landmark": "Dodda Kammanahalli Main Road",
+     "to_landmark": "w0413",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0468",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "192",
+     "kind": "S",
+     "street_id": "W0468",
+     "series": "S5363"
+    },
+    "section3_street_id": "W0468",
+    "note": ""
+   },
+   "job_no_as_read": "EE/BSD/OnlineWO/160/2022-23"
+  }
+ ]
+}

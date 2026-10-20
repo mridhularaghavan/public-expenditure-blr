@@ -1,0 +1,62 @@
+{
+ "file": "317-23-000006__1",
+ "job_from_filename": "317-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0335",
+    "W0327",
+    "W0331",
+    "W0284"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-1/12726",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Mission Road (Subbaiah Circle To Richmond Circle)",
+   "total_length_m": 385.11,
+   "job_no": "317-23-000006",
+   "work_name": "Asphalting of bad reaches in Arterial and Sub Arterial roads in RI - West zone by using BBMP Batch Mix Plant. (Kalinga Rao road & Mission road )",
+   "sanctioned_amount": 20000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/RI/EAST/WO/19/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-04-17",
+   "dlp_to": "2026-04-16",
+   "contractor_name": "JMC CONSTRUCTION PRIVATE LIMITED",
+   "contractor_reg_no": "BBMPC1CIVIL3152021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 385.11,
+     "start": [
+      12.962353451769077,
+      77.59455886060731
+     ],
+     "end": [
+      12.964846500390939,
+      77.59693290500277
+     ],
+     "from_landmark": "Richmond Circle",
+     "to_landmark": "CH 385 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

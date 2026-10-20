@@ -1,0 +1,153 @@
+{
+ "file": "118-23-000002__2",
+ "job_from_filename": "118-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0174",
+    "W0206",
+    "W0210",
+    "W0212",
+    "W0271",
+    "W0178",
+    "W0182",
+    "W0196",
+    "W0180",
+    "W0190",
+    "W0198",
+    "W0188",
+    "W0184",
+    "W0194",
+    "W0200",
+    "W0283",
+    "W0287",
+    "W0191",
+    "W0201",
+    "W0197",
+    "W0199",
+    "W0161",
+    "W0106",
+    "W0189",
+    "W0187",
+    "W0183"
+   ],
+   "street_id": "W0106",
+   "segment_no": "118/S-W0106/S10690",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": "2nd Crs J C. Rd",
+   "significant_landmark": "sudhamnagar ward",
+   "total_length_m": 665.49,
+   "job_no": "118-23-000002",
+   "work_name": "Comprehensive Development and improvements to Roads, Drains, Footpaths, Parks and buildings in Vinobha Nagar, Gurappa Garden, Shambu Palya, Narayanaswamy Garden and surrounding area in Ward No. 118, Chickpet Assembly Constituency - Package 5",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CKP/ONLINE WO/00081/22-23",
+   "work_order_date": "2022-11-02",
+   "extension_days": 0,
+   "dlp_from": "2023-07-10",
+   "dlp_to": "2025-07-10",
+   "contractor_name": "K LakshmiNaryanaReddy",
+   "contractor_reg_no": "BBMPC1CIVIL1242021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 152.14,
+     "start": [
+      12.954840368123365,
+      77.58239686489107
+     ],
+     "end": [
+      12.9561996126544,
+      77.58255779743196
+     ],
+     "from_landmark": "Lalbagh fort main road",
+     "to_landmark": "H Siddaiah referal road",
+     "work_type": "Concrete Road",
+     "other_work": "Cement concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 163.22,
+     "start": [
+      12.956345992392189,
+      77.58381307125093
+     ],
+     "end": [
+      12.957673861797517,
+      77.5844192504883
+     ],
+     "from_landmark": "HSiddaiah road",
+     "to_landmark": "Mariamma temple",
+     "work_type": "Concrete Road",
+     "other_work": "Cement concrete"
+    },
+    {
+     "n": 3,
+     "length_m": 144.94,
+     "start": [
+      12.957835924114129,
+      77.586168050766
+     ],
+     "end": [
+      12.958149592814406,
+      77.5848698616028
+     ],
+     "from_landmark": "Lalbagh main road",
+     "to_landmark": "karvel pumpsets",
+     "work_type": "Concrete Road",
+     "other_work": "Cement concrete"
+    },
+    {
+     "n": 4,
+     "length_m": 69.39,
+     "start": [
+      12.958625322922394,
+      77.5914627313614
+     ],
+     "end": [
+      12.959226519011514,
+      77.59163439273836
+     ],
+     "from_landmark": "4th cross road",
+     "to_landmark": "Rice mill road",
+     "work_type": "Concrete Road",
+     "other_work": "Cement concrete"
+    },
+    {
+     "n": 5,
+     "length_m": 135.8,
+     "start": [
+      12.959840783081479,
+      77.58336246013641
+     ],
+     "end": [
+      12.959427788682214,
+      77.58454129099847
+     ],
+     "from_landmark": "JCNagar mainroad",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Cement concrete"
+    }
+   ],
+   "road": {
+    "road_key": "W0106",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0106",
+     "series": "S10690"
+    },
+    "section3_street_id": "W0106",
+    "note": ""
+   }
+  }
+ ]
+}

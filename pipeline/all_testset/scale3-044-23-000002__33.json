@@ -1,0 +1,129 @@
+{
+ "file": "044-23-000002__33",
+ "job_from_filename": "044-23-000002__33",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0359",
+    "W0369",
+    "W0367",
+    "W0365",
+    "W0331",
+    "W0346",
+    "W0350",
+    "W0348",
+    "W0352",
+    "W0359",
+    "W0367",
+    "W0331",
+    "W0063",
+    "W0299",
+    "W0288",
+    "W0299",
+    "W0288",
+    "W0296"
+   ],
+   "street_id": "W0299",
+   "segment_no": "44/S-W0299/S12398",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": "4th Lorry Stand Godown Street",
+   "significant_landmark": "MARAPPANAPALYA AND SURROUNDINGS",
+   "total_length_m": 1361.22,
+   "job_no": "044-23-000002",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS TO (W0367) WAD PACK ROAD IN WARD NO.44 MARAPPANAPALYA",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-10-26",
+   "dlp_to": "2026-10-26",
+   "contractor_name": "GIRISH",
+   "contractor_reg_no": "BBMP/PWD): 3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 346.58,
+     "start": [
+      13.017954858046359,
+      77.54871636340461
+     ],
+     "end": [
+      13.015547609219823,
+      77.55067436221073
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Improvements to road"
+    },
+    {
+     "n": 2,
+     "length_m": 423.03,
+     "start": [
+      13.014959895354266,
+      77.54844814372964
+     ],
+     "end": [
+      13.01849227170785,
+      77.54989652640813
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Improvements to roads"
+    },
+    {
+     "n": 4,
+     "length_m": 310.0,
+     "start": [
+      13.018593564634854,
+      77.54655719326152
+     ],
+     "end": [
+      13.018083335814344,
+      77.54852860301837
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road"
+    },
+    {
+     "n": 6,
+     "length_m": 281.61,
+     "start": [
+      13.018031004593858,
+      77.54532338579466
+     ],
+     "end": [
+      13.017442277602074,
+      77.54710704224132
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to road"
+    }
+   ],
+   "road": {
+    "road_key": "W0299",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0299",
+     "series": "S12398"
+    },
+    "section3_street_id": "W0299",
+    "note": ""
+   }
+  }
+ ]
+}

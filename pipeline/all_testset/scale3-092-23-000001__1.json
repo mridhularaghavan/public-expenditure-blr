@@ -1,0 +1,205 @@
+{
+ "file": "092-23-000001__1",
+ "job_from_filename": "092-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0784",
+    "W0778",
+    "W0721",
+    "W0723",
+    "W0719",
+    "W0717",
+    "W0715",
+    "W0713",
+    "W0711",
+    "W0798",
+    "W0537",
+    "W0776",
+    "W0529",
+    "W0523"
+   ],
+   "street_id": "W0719",
+   "segment_no": "81/S-W0719/S8677",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "4th Crs Syed Block",
+   "significant_landmark": "Syed block",
+   "total_length_m": 1623.65,
+   "job_no": "092-23-000001",
+   "work_name": "Footpath Maintenance works in ward no-92 vignan nagar ward area",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/131/238/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-15",
+   "contractor_name": "Chethan P",
+   "contractor_reg_no": "CBSC2CIVIL61052019",
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 48.92,
+     "start": [
+      12.96966154559363,
+      77.67400234937668
+     ],
+     "end": [
+      12.96954856798889,
+      77.67384878125381
+     ],
+     "from_landmark": "LBS nagar 10th cross Syed block",
+     "to_landmark": "W0784",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 1,
+     "length_m": 210.43,
+     "start": [
+      12.964841097611773,
+      77.67504572868349
+     ],
+     "end": [
+      12.966733506180427,
+      77.67503499984743
+     ],
+     "from_landmark": "5th cross Syed block",
+     "to_landmark": "W0721",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 230.19,
+     "start": [
+      12.96478882092771,
+      77.67477214336397
+     ],
+     "end": [
+      12.966858969223246,
+      77.67476677894594
+     ],
+     "from_landmark": "4th cross Syed block",
+     "to_landmark": "W0719",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 233.69,
+     "start": [
+      12.964736544232695,
+      77.67448782920839
+     ],
+     "end": [
+      12.966838058720493,
+      77.67446637153627
+     ],
+     "from_landmark": "3rd cross Syed block",
+     "to_landmark": "W0717",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 225.55,
+     "start": [
+      12.964726088892363,
+      77.67424106597902
+     ],
+     "end": [
+      12.966754416691947,
+      77.6742196083066
+     ],
+     "from_landmark": "2nd cross Syed block",
+     "to_landmark": "W0715",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 232.59,
+     "start": [
+      12.964648426752667,
+      77.67403721809389
+     ],
+     "end": [
+      12.96677532793936,
+      77.67398357391359
+     ],
+     "from_landmark": "1st cross Syed block",
+     "to_landmark": "W0713",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 229.03,
+     "start": [
+      12.964694722868751,
+      77.67379045486452
+     ],
+     "end": [
+      12.966754416691947,
+      77.67377972602846
+     ],
+     "from_landmark": "Apsa hostel road",
+     "to_landmark": "W0711",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 8,
+     "length_m": 113.92,
+     "start": [
+      12.969687098527647,
+      77.6748687028885
+     ],
+     "end": [
+      12.968756590314607,
+      77.67442888236359
+     ],
+     "from_landmark": "LBS nagar 7th A cross layout",
+     "to_landmark": "W0537",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 8,
+     "length_m": 99.33,
+     "start": [
+      12.970554872977603,
+      77.67223477363588
+     ],
+     "end": [
+      12.969697553659515,
+      77.67197728157045
+     ],
+     "from_landmark": "D cross Brundhavan layout",
+     "to_landmark": "W0529",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0719",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0719",
+     "series": "S8677"
+    },
+    "section3_street_id": "W0719",
+    "note": ""
+   }
+  }
+ ]
+}

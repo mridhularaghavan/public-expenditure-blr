@@ -1,0 +1,86 @@
+{
+ "file": "221-23-000001__1",
+ "job_from_filename": "221-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0713",
+    "W0547",
+    "W0543",
+    "W0541",
+    "W0713",
+    "W0422",
+    "W0547"
+   ],
+   "street_id": "W0713",
+   "segment_no": "196/S-W0713/S12845",
+   "ward_no": 196,
+   "ward_name": "Anjanapura",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Nanjappa Layout",
+   "total_length_m": 148.97,
+   "job_no": "221-23-000001",
+   "work_name": "Improvements to Roads and drains at Nanjappa Layout in ward no 221",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/204/2022-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "Krishnamurthy N",
+   "contractor_reg_no": "CBSC1CIVIK114192018",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 106.82,
+     "start": [
+      12.86960157802472,
+      77.56530153657768
+     ],
+     "end": [
+      12.869397239052368,
+      77.56626215353921
+     ],
+     "from_landmark": "Starting Road",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 42.15,
+     "start": [
+      12.869851061366854,
+      77.56591837943938
+     ],
+     "end": [
+      12.869475648207056,
+      77.56586474092967
+     ],
+     "from_landmark": "Starting Road",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0713",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "196",
+     "kind": "S",
+     "street_id": "W0713",
+     "series": "S12845"
+    },
+    "section3_street_id": "W0713",
+    "note": ""
+   }
+  }
+ ]
+}

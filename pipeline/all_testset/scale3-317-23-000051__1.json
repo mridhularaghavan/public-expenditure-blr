@@ -1,0 +1,66 @@
+{
+ "file": "317-23-000051__1",
+ "job_from_filename": "317-23-000051__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0383",
+    "W0281",
+    "W0405",
+    "W0449",
+    "W0478",
+    "W0461",
+    "W0401",
+    "W0411"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-8/12984",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Bommanahalli Constituency",
+   "total_length_m": 1004.64,
+   "job_no": "317-23-000051",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of selected Arterial, Sub Arterial and other connecting roads of Bommanahalli Assembly constituency, Amrutha Nagarottana-RI-Bom-2022-23-Package No.03",
+   "sanctioned_amount": 105000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RI/BOM/WO/17/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": 0,
+   "dlp_from": "2023-03-25",
+   "dlp_to": "2025-03-24",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "02",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 1004.64,
+     "start": [
+      12.915607286199865,
+      77.6448440551758
+     ],
+     "end": [
+      12.9158948645401,
+      77.65410840511323
+     ],
+     "from_landmark": "19th main road",
+     "to_landmark": "31st main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

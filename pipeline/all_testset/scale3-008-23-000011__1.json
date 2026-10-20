@@ -1,0 +1,70 @@
+{
+ "file": "008-23-000011__1",
+ "job_from_filename": "008-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1727",
+    "W1000",
+    "W0994",
+    "W1014",
+    "W1006",
+    "W1002",
+    "W1395"
+   ],
+   "street_id": "W1393",
+   "segment_no": "5/S-W1393/S11989",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Jakkur Surrounding area",
+   "total_length_m": 239.18,
+   "job_no": "008-23-000011",
+   "work_name": "Improvements to Roads and Drains at Jakkur and Jakkur Extension Surrounding area in ward No. 08, Jakkur",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/176/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-03-15",
+   "dlp_to": "2024-03-14",
+   "contractor_name": "MSVenkatesh",
+   "contractor_reg_no": "13047",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 239.18,
+     "start": [
+      13.077114363146118,
+      77.60706996963563
+     ],
+     "end": [
+      13.075011693589964,
+      77.60692834886869
+     ],
+     "from_landmark": "Govt School",
+     "to_landmark": "BDA Layout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1393",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W1393",
+     "series": "S11989"
+    },
+    "section3_street_id": "W1393",
+    "note": ""
+   }
+  }
+ ]
+}

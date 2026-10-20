@@ -1,0 +1,148 @@
+{
+ "file": "145-23-000001__4",
+ "job_from_filename": "145-23-000001__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0020",
+    "W0044",
+    "W0024",
+    "W0018",
+    "W0032",
+    "W0073",
+    "W0077",
+    "W0034",
+    "W0038",
+    "W0044",
+    "W0048"
+   ],
+   "street_id": "W0043",
+   "segment_no": "100/S-10043/S12993",
+   "ward_no": 100,
+   "ward_name": "Basaveshwara Nagar",
+   "zone": "West",
+   "street_name": "7th Main Rd",
+   "significant_landmark": "Basaveshwaranagar",
+   "total_length_m": 726.05,
+   "job_no": "145-23-000001",
+   "work_name": "Comprehensive developmen of roads, drains and building in ward no. 97, 99, 10 & 107 in Rajajinagar aconstituecy pkge RNR 2022-23 [pkg-02]",
+   "sanctioned_amount": 475000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RNR/WO/29/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-21",
+   "dlp_to": "2023-12-07",
+   "contractor_name": "NaveenRamShettyrnsinfrastructureltd",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 37.96,
+     "start": [
+      12.99428419372724,
+      77.54501491785051
+     ],
+     "end": [
+      12.994575601521277,
+      77.54519730806352
+     ],
+     "from_landmark": "Manjunathaswamy temple road",
+     "to_landmark": "dead road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 122.21,
+     "start": [
+      12.99410124695534,
+      77.54451334476472
+     ],
+     "end": [
+      12.994158744350543,
+      77.54562377929689
+     ],
+     "from_landmark": "14th main road",
+     "to_landmark": "dead road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain maintenance"
+    },
+    {
+     "n": 5,
+     "length_m": 217.74,
+     "start": [
+      12.994077725217732,
+      77.54364967346193
+     ],
+     "end": [
+      12.99390000535054,
+      77.54559963941574
+     ],
+     "from_landmark": "13th main road",
+     "to_landmark": "dead road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain maintenance"
+    },
+    {
+     "n": 7,
+     "length_m": 123.84,
+     "start": [
+      12.993931367689287,
+      77.5425097346306
+     ],
+     "end": [
+      12.99377455595594,
+      77.54363894462587
+     ],
+     "from_landmark": "Basaveshwaranagar cross road",
+     "to_landmark": "and other cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drainage maintenance"
+    },
+    {
+     "n": 9,
+     "length_m": 114.15,
+     "start": [
+      12.993662174152767,
+      77.542402444627
+     ],
+     "end": [
+      12.993523656976564,
+      77.54344582557678
+     ],
+     "from_landmark": "sanegoruvanahalli road",
+     "to_landmark": "and other cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    },
+    {
+     "n": 10,
+     "length_m": 110.15,
+     "start": [
+      12.99337207205368,
+      77.54229515790941
+     ],
+     "end": [
+      12.993270144208674,
+      77.54330635070802
+     ],
+     "from_landmark": "Manjunahnagar 14th A main road",
+     "to_landmark": "dead end road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0043",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0043",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

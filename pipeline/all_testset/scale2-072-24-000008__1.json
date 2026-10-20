@@ -1,0 +1,145 @@
+{
+ "file": "072-24-000008__1",
+ "job_from_filename": "072-24-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0082",
+    "W0112",
+    "W0073",
+    "W0123",
+    "W0082",
+    "W0112",
+    "W0111",
+    "W0121",
+    "W0082",
+    "W0073",
+    "W0123",
+    "W0122",
+    "W0082",
+    "W0126",
+    "W0121",
+    "W0073",
+    "W0123",
+    "W0111"
+   ],
+   "street_id": "W0112",
+   "segment_no": "47/S-W0112/S13298",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Varalakshmi Nagar Road",
+   "total_length_m": 270.13,
+   "job_no": "072-24-000008",
+   "work_name": "Improvements To CC Road And Drains In Varalakshmi Nagar And Surrounding Area In Ward No 72 (Old Ward No 47) D.J Halli (Block No 11)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000020/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-06-14",
+   "dlp_to": "2025-06-13",
+   "contractor_name": "MSudhakar",
+   "contractor_reg_no": "7109",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 87.33,
+     "start": [
+      13.015279902214271,
+      77.6056654548404
+     ],
+     "end": [
+      13.015257509408874,
+      77.60646752855442
+     ],
+     "from_landmark": "Varalakshmi Nagar",
+     "to_landmark": "Varalakshmi Nagar",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 88.1,
+     "start": [
+      13.015275885705154,
+      77.60594793231354
+     ],
+     "end": [
+      13.015117156335569,
+      77.60517105076826
+     ],
+     "from_landmark": "Varalakshmi Nagar",
+     "to_landmark": "Varalakshmi Nagar",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 21.68,
+     "start": [
+      13.015291913535554,
+      77.60601833688736
+     ],
+     "end": [
+      13.01527207237618,
+      77.606217385903
+     ],
+     "from_landmark": "Varalakshmi Nagar",
+     "to_landmark": "Varalakshmi Nagar",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 57.56,
+     "start": [
+      13.015265978960365,
+      77.60608959412271
+     ],
+     "end": [
+      13.015029133707941,
+      77.60580372585129
+     ],
+     "from_landmark": "Nelson Mandela Park",
+     "to_landmark": "Nelson Mandela Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 15.46,
+     "start": [
+      13.014952086726632,
+      77.6055133576291
+     ],
+     "end": [
+      13.014954175201186,
+      77.60537064320194
+     ],
+     "from_landmark": "Varalakshmi Nagar",
+     "to_landmark": "Varalakshmi Nagar",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0112",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0112",
+     "series": "S13298"
+    },
+    "section3_street_id": "W0112",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "file": "174-23-000007__1",
+ "job_from_filename": "174-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0108",
+    "W0105",
+    "W0101",
+    "W0097",
+    "W0108",
+    "W0129"
+   ],
+   "street_id": "W0129",
+   "segment_no": "143/S-W0129/S13030",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": "M M V Rd",
+   "significant_landmark": "VVPURAM SURROUNDING AREA",
+   "total_length_m": 388.69,
+   "job_no": "174-23-000007",
+   "work_name": "Improvements of roads and drains in Gutte Anjeneya Swamy temple road and surrounding areas in ward 174",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CKP/ONLINE WO/114/2022-23",
+   "work_order_date": "2023-02-28",
+   "extension_days": 0,
+   "dlp_from": "2024-03-11",
+   "dlp_to": "2025-03-10",
+   "contractor_name": "HEMANTHKUMARR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 81.59,
+     "start": [
+      12.955587953533437,
+      77.57760912179948
+     ],
+     "end": [
+      12.955229844718401,
+      77.57826626300813
+     ],
+     "from_landmark": "Anjanaye temple road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 2,
+     "length_m": 97.7,
+     "start": [
+      12.955194556595618,
+      77.57831990718843
+     ],
+     "end": [
+      12.954748880244262,
+      77.57909640669824
+     ],
+     "from_landmark": "Anjanaya temple road",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 3,
+     "length_m": 209.4,
+     "start": [
+      12.949079180117222,
+      77.57557332515718
+     ],
+     "end": [
+      12.950574383272082,
+      77.5767481327057
+     ],
+     "from_landmark": "MMV Road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "SSM Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0129",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0129",
+     "series": "S13030"
+    },
+    "section3_street_id": "W0129",
+    "note": ""
+   }
+  }
+ ]
+}

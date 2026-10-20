@@ -1,0 +1,201 @@
+{
+ "file": "208-23-000010__1",
+ "job_from_filename": "208-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0004",
+    "W0023",
+    "W0006",
+    "W0004",
+    "W0006",
+    "W0012",
+    "W0025",
+    "W0019",
+    "W0023",
+    "W0006",
+    "W0025",
+    "W0019",
+    "W0018",
+    "W0025",
+    "W0019",
+    "W0026",
+    "W0030",
+    "W0017",
+    "W0021",
+    "W0028",
+    "W0012",
+    "W0019",
+    "W0018",
+    "W0006",
+    "W0026",
+    "W0016"
+   ],
+   "street_id": "W0023",
+   "segment_no": "183/S-W0023/S5361",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "Banashankari 1st Stage , 1st Main Rd",
+   "significant_landmark": "Ittamdu BDA Layout",
+   "total_length_m": 1010.23,
+   "job_no": "208-23-000010",
+   "work_name": "Improvements to roads and drains in BDA layout in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/99/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "Rakesh",
+   "contractor_reg_no": "CBSC2Civil70902020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 82.63,
+     "start": [
+      12.92673632643883,
+      77.54698097705842
+     ],
+     "end": [
+      12.926289292100837,
+      77.5475898385048
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 2,
+     "length_m": 119.66,
+     "start": [
+      12.925810886045355,
+      77.54719287157059
+     ],
+     "end": [
+      12.926634371309412,
+      77.54790365695955
+     ],
+     "from_landmark": "100 Feet Ring road",
+     "to_landmark": "3rd Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 7,
+     "length_m": 85.81,
+     "start": [
+      12.9264905883638,
+      77.5467449426651
+     ],
+     "end": [
+      12.92604616782656,
+      77.54738867282869
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 9,
+     "length_m": 153.43,
+     "start": [
+      12.926229164614185,
+      77.54636943340302
+     ],
+     "end": [
+      12.92546057720472,
+      77.54752278327943
+     ],
+     "from_landmark": "KEB Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 11,
+     "length_m": 115.56,
+     "start": [
+      12.925722001759192,
+      77.54606634378435
+     ],
+     "end": [
+      12.92532986482484,
+      77.54705339670183
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 13,
+     "length_m": 144.99,
+     "start": [
+      12.92553246898494,
+      77.54564791917802
+     ],
+     "end": [
+      12.925020076211192,
+      77.54687771201134
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 5,
+     "length_m": 142.6,
+     "start": [
+      12.92496125554493,
+      77.54548832774164
+     ],
+     "end": [
+      12.92449330397298,
+      77.54671275615694
+     ],
+     "from_landmark": "KEB Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    },
+    {
+     "n": 19,
+     "length_m": 165.55,
+     "start": [
+      12.9250815111145,
+      77.54609584808351
+     ],
+     "end": [
+      12.92645398905534,
+      77.54668593406679
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R"
+    }
+   ],
+   "road": {
+    "road_key": "W0023",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0023",
+     "series": "S5361"
+    },
+    "section3_street_id": "W0023",
+    "note": ""
+   }
+  }
+ ]
+}

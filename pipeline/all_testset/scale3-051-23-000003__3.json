@@ -1,0 +1,107 @@
+{
+ "file": "051-23-000003__3",
+ "job_from_filename": "051-23-000003__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0142",
+    "W0144",
+    "W0139",
+    "W0219",
+    "W0142",
+    "W0140",
+    "W0139",
+    "W0137",
+    "W0142",
+    "W0144",
+    "W0140",
+    "W0139"
+   ],
+   "street_id": "W0144",
+   "segment_no": "67/S-W0144/S8605",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "West",
+   "street_name": "9th A Crs",
+   "significant_landmark": "Nagapura",
+   "total_length_m": 583.76,
+   "job_no": "051-23-000003",
+   "work_name": "REASPHALTING TO 12TH CROSS G.D.NAIDU HALL ROAD AND SURROUNDING AREA IN WARD NO.51 NAGAPURA",
+   "sanctioned_amount": 6700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/116/2022-23",
+   "work_order_date": "2023-03-02",
+   "extension_days": 0,
+   "dlp_from": "2023-04-13",
+   "dlp_to": "2026-04-12",
+   "contractor_name": "VIJAYKUMAR",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 145.34,
+     "start": [
+      12.99874282623071,
+      77.54892960190774
+     ],
+     "end": [
+      12.99858209731796,
+      77.54986166954042
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Reasphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 163.04,
+     "start": [
+      12.999102179114443,
+      77.5486144423485
+     ],
+     "end": [
+      12.998978039086152,
+      77.54977771799564
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Reasphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 275.38,
+     "start": [
+      12.998844751828766,
+      77.54789829254152
+     ],
+     "end": [
+      12.997621641889598,
+      77.54920184612274
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Reasphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0144",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "S",
+     "street_id": "W0144",
+     "series": "S8605"
+    },
+    "section3_street_id": "W0144",
+    "note": ""
+   }
+  }
+ ]
+}

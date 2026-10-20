@@ -1,0 +1,62 @@
+{
+ "file": "181-23-000008__1",
+ "job_from_filename": "181-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0293",
+   "segment_no": "111/S-W0293/S13389",
+   "ward_no": 111,
+   "ward_name": "Shantala Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Anjaneya Temple Street",
+   "total_length_m": 104.06,
+   "job_no": "181-23-000068",
+   "work_name": "Improvements of roads and drains at linden street and surrounding area in ward no-181 shanthalanagar",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SN/AE/WO/18/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 1,
+   "dlp_from": "2024-03-16",
+   "dlp_to": "2024-07-12",
+   "contractor_name": "GMParamashiva",
+   "contractor_reg_no": "CBSC1CIVIL118642020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 104.06,
+     "start": [
+      12.965836312889936,
+      77.6129393465817
+     ],
+     "end": [
+      12.96524754845568,
+      77.61219285428525
+     ],
+     "from_landmark": "Loyola road",
+     "to_landmark": "Anjaneya Temple Street",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0293",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "111",
+     "kind": "S",
+     "street_id": "W0293",
+     "series": "S13389"
+    },
+    "section3_street_id": "W0293",
+    "note": ""
+   }
+  }
+ ]
+}

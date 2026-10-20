@@ -1,0 +1,110 @@
+{
+ "file": "073-24-000008__1",
+ "job_from_filename": "073-24-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0145",
+    "W0141",
+    "W0080",
+    "W0076",
+    "W0078",
+    "W0145",
+    "W0080",
+    "W0076",
+    "W0078",
+    "W0082",
+    "W0084",
+    "W0086",
+    "W0088",
+    "W0090",
+    "W0139"
+   ],
+   "street_id": "W0080",
+   "segment_no": "61/S-W0080/S13509",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "Street",
+   "significant_landmark": "Basappa Lane",
+   "total_length_m": 213.32,
+   "job_no": "073-24-000008",
+   "work_name": "Improvements To CC Road And Drains Near Health Ward Office And Surrounding Area In Ward No 73 (Old Ward No 61) S.K Garden (Block No 39)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/TEND/WO/000032/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-06-05",
+   "dlp_to": "2025-06-04",
+   "contractor_name": "MFBuildersDevelopers",
+   "contractor_reg_no": "11634",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 50.56,
+     "start": [
+      13.004732239480413,
+      77.61224914150525
+     ],
+     "end": [
+      13.004793332013461,
+      77.61178666101995
+     ],
+     "from_landmark": "Basappa Lane",
+     "to_landmark": "Basappa Lane",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 36.59,
+     "start": [
+      13.004975186095942,
+      77.61226693053399
+     ],
+     "end": [
+      13.004755879815217,
+      77.6121499691785
+     ],
+     "from_landmark": "Basappa Lane",
+     "to_landmark": "Basappa Lane",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 126.17,
+     "start": [
+      13.005037736985674,
+      77.61171641365667
+     ],
+     "end": [
+      13.003915904033867,
+      77.61154516455187
+     ],
+     "from_landmark": "Basappa Lane",
+     "to_landmark": "Basappa Lane",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRain"
+    }
+   ],
+   "road": {
+    "road_key": "W0080",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0080",
+     "series": "S13509"
+    },
+    "section3_street_id": "W0080",
+    "note": ""
+   }
+  }
+ ]
+}

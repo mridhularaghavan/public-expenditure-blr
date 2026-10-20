@@ -1,0 +1,168 @@
+{
+ "file": "034-23-000014__1",
+ "job_from_filename": "034-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0478",
+    "W0422",
+    "W0482",
+    "W0462",
+    "W0456",
+    "W0448",
+    "W0428",
+    "W0420",
+    "W0432",
+    "W0450",
+    "W0418",
+    "W0466",
+    "W0484",
+    "W0472",
+    "W0468",
+    "W0430",
+    "W0446",
+    "W0480",
+    "W0476",
+    "W0474",
+    "W0458",
+    "W0464",
+    "W0470",
+    "W0442",
+    "W0452",
+    "W0485",
+    "W0469",
+    "W0424",
+    "W0422",
+    "W0426",
+    "W0477",
+    "W0485",
+    "W0471",
+    "W0473",
+    "W0481",
+    "W0475",
+    "W0422",
+    "W0418",
+    "W0471",
+    "W0446",
+    "W0450"
+   ],
+   "street_id": "W0445",
+   "segment_no": "198/S-W0445/S12270",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": "Munikalappa Thotada Rd",
+   "significant_landmark": "Kengeri Kote road",
+   "total_length_m": 811.26,
+   "job_no": "034-23-000014",
+   "work_name": "Comprehensive Development of roads in Kengeri Kote and Suroounding area of ward No.34, Bandemutt at RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO. No/99/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-30",
+   "dlp_to": "2024-10-29",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 507.36,
+     "start": [
+      12.90573834865882,
+      77.48201906907562
+     ],
+     "end": [
+      12.910154213781578,
+      77.48261511182969
+     ],
+     "from_landmark": "Bangalore Mysore highway",
+     "to_landmark": "SWD",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0469 508mtrs"
+    },
+    {
+     "n": 3,
+     "length_m": 149.83,
+     "start": [
+      12.909571799126647,
+      77.48258411556037
+     ],
+     "end": [
+      12.909298585636623,
+      77.48393713443123
+     ],
+     "from_landmark": "W0469",
+     "to_landmark": "W0426",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting at W0422 and W0424 total length 217mtrs"
+    },
+    {
+     "n": 6,
+     "length_m": 69.38,
+     "start": [
+      12.90954984699873,
+      77.4828416100478
+     ],
+     "end": [
+      12.910014682330939,
+      77.48273879246095
+     ],
+     "from_landmark": "W0422",
+     "to_landmark": "Road dead end",
+     "work_type": "Others",
+     "other_work": "CC road W0475"
+    },
+    {
+     "n": 8,
+     "length_m": 46.13,
+     "start": [
+      12.908520369827746,
+      77.48250216389705
+     ],
+     "end": [
+      12.908507290404398,
+      77.48292759000287
+     ],
+     "from_landmark": "W0469",
+     "to_landmark": "W0456 41 mtrs",
+     "work_type": "Others",
+     "other_work": "CC road at w0446 New St Annes English School"
+    },
+    {
+     "n": 9,
+     "length_m": 38.56,
+     "start": [
+      12.908319566629244,
+      77.48250581464339
+     ],
+     "end": [
+      12.908303580645555,
+      77.48286120562422
+     ],
+     "from_landmark": "W0469",
+     "to_landmark": "W0450 39mtrs only",
+     "work_type": "Others",
+     "other_work": "CC road at W0450 Arounodaya nilaya 39mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W0445",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0445",
+     "series": "S12270"
+    },
+    "section3_street_id": "W0445",
+    "note": ""
+   }
+  }
+ ]
+}

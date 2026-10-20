@@ -1,0 +1,68 @@
+{
+ "file": "073-24-000010__1",
+ "job_from_filename": "073-24-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0125",
+    "W0064",
+    "W0127",
+    "W0123",
+    "W0121"
+   ],
+   "street_id": "W0064",
+   "segment_no": "61/S-W0064/S13261",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "nd Cross AK Colony",
+   "total_length_m": 62.55,
+   "job_no": "073-24-000010",
+   "work_name": "Improvements To CC Road At A.K Colony Opp To Little Robin School And Surrounding Area In Ward No 73 (Old Ward No 61) S.K Garden (Block No 33-1)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000027/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-06-14",
+   "dlp_to": "2025-06-13",
+   "contractor_name": "TNataraj",
+   "contractor_reg_no": "12340",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 62.55,
+     "start": [
+      13.008568793437231,
+      77.61125758193745
+     ],
+     "end": [
+      13.00847008214524,
+      77.61182588713638
+     ],
+     "from_landmark": "2nd Cross AK Colony",
+     "to_landmark": "2nd Cross AK Colony",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0064",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0064",
+     "series": "S13261"
+    },
+    "section3_street_id": "W0064",
+    "note": ""
+   }
+  }
+ ]
+}

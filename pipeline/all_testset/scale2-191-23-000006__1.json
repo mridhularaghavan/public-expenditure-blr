@@ -1,0 +1,84 @@
+{
+ "file": "191-23-000006__1",
+ "job_from_filename": "191-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0161",
+    "W0216",
+    "W0214",
+    "W0143",
+    "W0242",
+    "W0150"
+   ],
+   "street_id": "W0244",
+   "segment_no": "173/S-W0244/S11907",
+   "ward_no": 173,
+   "ward_name": "Jakkasandra",
+   "zone": "South",
+   "street_name": "4th Crs",
+   "significant_landmark": "Teachers Colony",
+   "total_length_m": 132.29,
+   "job_no": "191-23-000006",
+   "work_name": "Improvements to Drains in 6th Main road connecting to Service road and Surrounding roads in Teacher Colony Ward No 191 Jakkasandra",
+   "sanctioned_amount": 2200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Ae/WO/94/22-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2024-05-11",
+   "contractor_name": "VENKATESHN",
+   "contractor_reg_no": "CLASS331732022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 42.21,
+     "start": [
+      12.916794198304308,
+      77.63168647885323
+     ],
+     "end": [
+      12.917164126805426,
+      77.63177365064622
+     ],
+     "from_landmark": "Service Road teachers colony",
+     "to_landmark": "5th Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 90.08,
+     "start": [
+      12.918106592348554,
+      77.63687789440156
+     ],
+     "end": [
+      12.918911802811433,
+      77.63696908950806
+     ],
+     "from_landmark": "11th Main road from 4th cross",
+     "to_landmark": "up to Culvert",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0244",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "173",
+     "kind": "S",
+     "street_id": "W0244",
+     "series": "S11907"
+    },
+    "section3_street_id": "W0244",
+    "note": ""
+   }
+  }
+ ]
+}

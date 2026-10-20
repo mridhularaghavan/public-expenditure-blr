@@ -1,0 +1,290 @@
+{
+ "file": "093-23-000006__1",
+ "job_from_filename": "093-23-000006__1",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0588",
+    "W0643",
+    "W0641"
+   ],
+   "street_id": "W0588",
+   "segment_no": "81/S-W0588/S8612",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "12th C Crs",
+   "significant_landmark": "Kallappa layout",
+   "total_length_m": 28.93,
+   "job_no": "093-23-000006",
+   "work_name": "Improvements to Roads and Drains in Annasandra palya in ward no 93 HAL Airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/138/259/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2024-05-06",
+   "contractor_name": "HANUMANTHAIAH",
+   "contractor_reg_no": "BBMPC1CIVIL1452021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 28.93,
+     "start": [
+      12.967360820761945,
+      77.68800348043442
+     ],
+     "end": [
+      12.967367355280517,
+      77.68773660063745
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "kallappa layout",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0588",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0588",
+     "series": "S8612"
+    },
+    "section3_street_id": "W0588",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0176",
+    "W0180",
+    "W0123"
+   ],
+   "street_id": "W0176",
+   "segment_no": "87/S-W0176/S6579",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Annasandra palya main road",
+   "total_length_m": 170.42,
+   "job_no": "093-23-000006",
+   "work_name": "Improvement of roads and drains in annasandrapalya in ward no 93 HAL Airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/138/259/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-05",
+   "dlp_to": "2023-09-05",
+   "contractor_name": "HANUMANTHAIAH",
+   "contractor_reg_no": "BBMPC1CIVIL1452021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 83.55,
+     "start": [
+      12.965227944732462,
+      77.67346858978273
+     ],
+     "end": [
+      12.965152143654839,
+      77.67270147800446
+     ],
+     "from_landmark": "annsandra palya 3rd cross",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilt"
+    },
+    {
+     "n": 2,
+     "length_m": 86.87,
+     "start": [
+      12.964869849783321,
+      77.67257541418077
+     ],
+     "end": [
+      12.964995313765753,
+      77.67336666584016
+     ],
+     "from_landmark": "2nd cross annasadra palya",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0176",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0176",
+     "series": "S6579"
+    },
+    "section3_street_id": "W0176",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0588",
+    "W0643",
+    "W0641",
+    "W0582",
+    "W0588",
+    "W0643"
+   ],
+   "street_id": "W0643",
+   "segment_no": "81/S-W0643/S5395",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "12th Crs",
+   "significant_landmark": "kallappa layout",
+   "total_length_m": 78.09,
+   "job_no": "093-23-000006",
+   "work_name": "Improvements to Roads and Drains in Annasandra palya in ward no 93 HAL Airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/LOA/09/138/259/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-05",
+   "dlp_to": "2024-05-05",
+   "contractor_name": "Hanumanthalah",
+   "contractor_reg_no": "BBMPC1CIVIL452021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 28.34,
+     "start": [
+      12.967364088021258,
+      77.68773525953294
+     ],
+     "end": [
+      12.967363434569402,
+      77.6879967749119
+     ],
+     "from_landmark": "kallappa layout 12th cross",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "cc road"
+    },
+    {
+     "n": 1,
+     "length_m": 49.75,
+     "start": [
+      12.967577766686682,
+      77.68799543380739
+     ],
+     "end": [
+      12.967130805599014,
+      77.6880168914795
+     ],
+     "from_landmark": "kallappa layout 12th cross",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "rcc drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0643",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0643",
+     "series": "S5395"
+    },
+    "section3_street_id": "W0643",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0180",
+    "W0213",
+    "W0166"
+   ],
+   "street_id": "W0166",
+   "segment_no": "87/S-W0166/S5396",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "5th Crs Annasandrapalya",
+   "significant_landmark": "RAMA TEMPLE",
+   "total_length_m": 155.75,
+   "job_no": "093-23-000006",
+   "work_name": "IMPROVEMNTS TO ROADS & DRAINS IN ANNASANDRAPALYA IN WARD NO 93 HAL AIRPORT",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/LOA/09/138/259/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-05",
+   "dlp_to": "2024-06-05",
+   "contractor_name": "HANUMANTHAIAH",
+   "contractor_reg_no": "BBMPC1CIVIL452021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 87.58,
+     "start": [
+      12.964869849783321,
+      77.67257541418077
+     ],
+     "end": [
+      12.965003155262549,
+      77.6733720302582
+     ],
+     "from_landmark": "RAMA TEMPLE MAIN ROAD",
+     "to_landmark": "END",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 68.17,
+     "start": [
+      12.966174149344782,
+      77.67266392707826
+     ],
+     "end": [
+      12.966132328222448,
+      77.67203662901687
+     ],
+     "from_landmark": "RAMA TEMPLE MAIN ROAD",
+     "to_landmark": "END",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0166",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0166",
+     "series": "S5396"
+    },
+    "section3_street_id": "W0166",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "file": "173-23-000002__1",
+ "job_from_filename": "173-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0169",
+    "W0165",
+    "W0210",
+    "W0169",
+    "W0165",
+    "W0226",
+    "W0186"
+   ],
+   "street_id": "W0210",
+   "segment_no": "173/S-W0210/S12068",
+   "ward_no": 173,
+   "ward_name": "Jakkasandra",
+   "zone": "South",
+   "street_name": "1st Avenue Teachers Colony",
+   "significant_landmark": "TEACHERS COLONY",
+   "total_length_m": 405.82,
+   "job_no": "173-23-000002",
+   "work_name": "Improvements to drains, culverts and providing new shoulder drains and construction of Rain water harvesting pits n service road & Teachers colony in ward no 173, jakkasandra",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/( BTM)/Ae/WO/52/2022",
+   "work_order_date": "2022-09-21",
+   "extension_days": 8,
+   "dlp_from": "2023-08-31",
+   "dlp_to": "2024-08-30",
+   "contractor_name": "SMMAHESHA",
+   "contractor_reg_no": "CBSC1CIVIL18049",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 200.33,
+     "start": [
+      12.918375867564936,
+      77.63212770223618
+     ],
+     "end": [
+      12.917884374718362,
+      77.63390600681306
+     ],
+     "from_landmark": "1st Avenue road 5th main",
+     "to_landmark": "6th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 205.49,
+     "start": [
+      12.918075220459798,
+      77.63204991817476
+     ],
+     "end": [
+      12.917552355067302,
+      77.63386845588686
+     ],
+     "from_landmark": "2nd Anenue 5th MAin road",
+     "to_landmark": "6th MAin road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0210",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "173",
+     "kind": "S",
+     "street_id": "W0210",
+     "series": "S12068"
+    },
+    "section3_street_id": "W0210",
+    "note": ""
+   }
+  }
+ ]
+}

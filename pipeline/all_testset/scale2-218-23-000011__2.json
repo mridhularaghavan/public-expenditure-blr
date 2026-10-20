@@ -1,0 +1,100 @@
+{
+ "file": "218-23-000011__2",
+ "job_from_filename": "218-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0116",
+    "W0506",
+    "W0545",
+    "W1121",
+    "W1123",
+    "W1024"
+   ],
+   "street_id": "W0116",
+   "segment_no": "184/S-W0116/S12005",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "4th Crs",
+   "significant_landmark": "PRIDE APARTMENT PP LAYOUT AND AREHALLI KABBALAMMA TEMPLE OPP",
+   "total_length_m": 223.56,
+   "job_no": "218-23-000011",
+   "work_name": "Construction of CC Drains and CC roads in Ward No 218 Subramanyapura",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BSD/ONLINEWO/249/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 3,
+   "dlp_from": "2023-09-14",
+   "dlp_to": "2024-09-24",
+   "contractor_name": "PRAKASH",
+   "contractor_reg_no": "CBSC1CIVIL120002020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 63.69,
+     "start": [
+      12.91217462100336,
+      77.53900140523912
+     ],
+     "end": [
+      12.912087039058171,
+      77.53958210349084
+     ],
+     "from_landmark": "AREHALLI MAIN ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 110.03,
+     "start": [
+      12.902608399723416,
+      77.536461353302
+     ],
+     "end": [
+      12.901693327949818,
+      77.53607511520386
+     ],
+     "from_landmark": "SANDYA DEEPA ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 49.84,
+     "start": [
+      12.893226140788812,
+      77.54263445734979
+     ],
+     "end": [
+      12.893043119839213,
+      77.54305422306062
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "2ND CROSS VINAYAKA NAGAR",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0116",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0116",
+     "series": "S12005"
+    },
+    "section3_street_id": "W0116",
+    "note": ""
+   }
+  }
+ ]
+}

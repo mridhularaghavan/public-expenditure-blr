@@ -1,0 +1,91 @@
+{
+ "file": "096-23-000003__1",
+ "job_from_filename": "096-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0328",
+    "W0330",
+    "W0344",
+    "W0241",
+    "W0371",
+    "W0315",
+    "W0328",
+    "W0330",
+    "W0344",
+    "W0241",
+    "W0371",
+    "W0315"
+   ],
+   "street_id": "W0371",
+   "segment_no": "30/S-W0371/S12089",
+   "ward_no": 30,
+   "ward_name": "Kadugondanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "YASEEN NAGAR MAIN ROAD",
+   "total_length_m": 431.47,
+   "job_no": "096-23-000003",
+   "work_name": "IMPROVEMENTS TO FOOTPATH AND DRAINS AT YASEEN NAGAR MAIN ROAD IN WARD NO.96, KADUGONDANAHALLI",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/99/2022-23",
+   "work_order_date": "2023-02-24",
+   "extension_days": null,
+   "dlp_from": "2023-07-22",
+   "dlp_to": "2024-07-21",
+   "contractor_name": "GCSCONSTRUCTIONS",
+   "contractor_reg_no": "CBSC1CIVIL111812017",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 216.98,
+     "start": [
+      13.012408323263776,
+      77.62059420347215
+     ],
+     "end": [
+      13.010490129097548,
+      77.62033939361574
+     ],
+     "from_landmark": "W0346",
+     "to_landmark": "W0314 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 214.49,
+     "start": [
+      13.012395256596207,
+      77.62062370777132
+     ],
+     "end": [
+      13.010497969158392,
+      77.62039035558702
+     ],
+     "from_landmark": "W0346",
+     "to_landmark": "W0314 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0371",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "30",
+     "kind": "S",
+     "street_id": "W0371",
+     "series": "S12089"
+    },
+    "section3_street_id": "W0371",
+    "note": ""
+   }
+  }
+ ]
+}

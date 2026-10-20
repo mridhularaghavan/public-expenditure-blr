@@ -1,0 +1,100 @@
+{
+ "file": "083-23-000001__1",
+ "job_from_filename": "083-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0633",
+    "W0596",
+    "W0570",
+    "W0633",
+    "W0361"
+   ],
+   "street_id": "W0361",
+   "segment_no": "83/S-W0361/S11739",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Near Rajakaluve beside tamarind tree and slumboard bside road Slumboard to Veerabadraswamy Nilaya and Cross roads",
+   "total_length_m": 304.58,
+   "job_no": "083-23-00001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Kadugodi ward no.83 and Hagaduru ward no.84 in Mahadevapura Assembly Constituency (Package.09) GO SI no.36, 37, 38, 39, 55, 56, 57, 58 (8 works)",
+   "sanctioned_amount": null,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": 0,
+   "dlp_from": "2023-03-08",
+   "dlp_to": "2026-03-05",
+   "contractor_name": null,
+   "contractor_reg_no": "CBSC1CIVIL1656420",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 207.93,
+     "start": [
+      12.980053145964712,
+      77.76498019695283
+     ],
+     "end": [
+      12.980654290273423,
+      77.76675581932068
+     ],
+     "from_landmark": "Near Rajakaluve beside tamarind tree and slumboard bside road",
+     "to_landmark": "ch 207 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 3,
+     "length_m": 30.26,
+     "start": [
+      12.980100192093488,
+      77.76510357856752
+     ],
+     "end": [
+      12.980335422603769,
+      77.76521623134613
+     ],
+     "from_landmark": "Slumboard to Veerabadraswamy Nilaya",
+     "to_landmark": "ch 29 Mtr",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 66.39,
+     "start": [
+      12.982954307248448,
+      77.76102125644684
+     ],
+     "end": [
+      12.983550217265508,
+      77.76105880737306
+     ],
+     "from_landmark": "Bajaj Motocycle showroom beside",
+     "to_landmark": "ch 66 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    }
+   ],
+   "road": {
+    "road_key": "W0361",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "S",
+     "street_id": "W0361",
+     "series": "S11739"
+    },
+    "section3_street_id": "W0361",
+    "note": ""
+   }
+  }
+ ]
+}

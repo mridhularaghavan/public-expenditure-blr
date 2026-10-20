@@ -1,0 +1,129 @@
+{
+ "file": "076-23-000014__1",
+ "job_from_filename": "076-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0275",
+    "W0277",
+    "W0269",
+    "W0287",
+    "W0198",
+    "W0234",
+    "W0236",
+    "W0240",
+    "W0303",
+    "W0301",
+    "W0297",
+    "W0287",
+    "W0236",
+    "W0240",
+    "W0238",
+    "W0277",
+    "W0289",
+    "W0287",
+    "W0234"
+   ],
+   "street_id": "W0287",
+   "segment_no": "31/S-W0287/S8620",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "5th Crs, Muslim Colony",
+   "significant_landmark": "Muslims Colony",
+   "total_length_m": 350.24,
+   "job_no": "076-23-000014",
+   "work_name": "Improvements to Roads and Drains in 4th Cross Malik Sab Road and Surrounding area in ward no 76 Munneshwaranagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/0000214 /2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-10",
+   "dlp_to": "2024-05-09",
+   "contractor_name": "Rajkumar",
+   "contractor_reg_no": "6164",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 60.28,
+     "start": [
+      13.011717701319762,
+      77.61347279328491
+     ],
+     "end": [
+      13.011483780957,
+      77.61397474980038
+     ],
+     "from_landmark": "Shampura Main road",
+     "to_landmark": "Muslims Colony Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 1,
+     "length_m": 160.86,
+     "start": [
+      13.011396010539979,
+      77.61428885834668
+     ],
+     "end": [
+      13.012616484302507,
+      77.61507572281751
+     ],
+     "from_landmark": "Muslims Colony Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 99.82,
+     "start": [
+      13.012331291999383,
+      77.61492280673619
+     ],
+     "end": [
+      13.011814176548114,
+      77.6156685250198
+     ],
+     "from_landmark": "2nd Main Road",
+     "to_landmark": "2nd MAin road",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 29.28,
+     "start": [
+      13.012177588027972,
+      77.61481476997241
+     ],
+     "end": [
+      13.012018856654654,
+      77.61503035385047
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0287",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0287",
+     "series": "S8620"
+    },
+    "section3_street_id": "W0287",
+    "note": ""
+   }
+  }
+ ]
+}

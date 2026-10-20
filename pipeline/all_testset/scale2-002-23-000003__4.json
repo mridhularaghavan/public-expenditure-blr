@@ -1,0 +1,116 @@
+{
+ "file": "002-23-000003__4",
+ "job_from_filename": "002-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0283",
+    "W0331",
+    "W0333",
+    "W0385",
+    "W0361"
+   ],
+   "street_id": "W0385",
+   "segment_no": "2/S-W0385/S3140",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Fifth Phase Fourth Cross road, Vinayaka Layout Cross road one, Opp to Mathru Palace",
+   "total_length_m": 346.17,
+   "job_no": "002-23-000003",
+   "work_name": "Improvements to roads, drains and other developmental works at 5th phase, puttenahalli, ISAAC layout kondappa layout, kamakshamma layout, hanumappa layout, A sector and surrounding areas in ward No 02 & 04 of Yelahanka Division under Amruth Nagarothan Grants. (PACKAGE No-02)",
+   "sanctioned_amount": 12500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-37/2022-23",
+   "work_order_date": "2022-02-05",
+   "extension_days": 0,
+   "dlp_from": "2023-06-13",
+   "dlp_to": "2026-06-12",
+   "contractor_name": "NandhiConstructions",
+   "contractor_reg_no": "13459",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 123.41,
+     "start": [
+      13.109148069641796,
+      77.57513612508775
+     ],
+     "end": [
+      13.108040447699135,
+      77.57506370544435
+     ],
+     "from_landmark": "5th Phase 4th Cross",
+     "to_landmark": "END",
+     "work_type": "Asphaiting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 30.76,
+     "start": [
+      13.112871889395517,
+      77.57744014263153
+     ],
+     "end": [
+      13.11260021311566,
+      77.57749378681184
+     ],
+     "from_landmark": "Vinayaka Layout cross road 1",
+     "to_landmark": "END",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 25.15,
+     "start": [
+      13.112895399828695,
+      77.57764667272569
+     ],
+     "end": [
+      13.112673356758984,
+      77.57769092917444
+     ],
+     "from_landmark": "Vinayaka Layout opp to Mathru Palace",
+     "to_landmark": "END",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 166.85,
+     "start": [
+      13.112993359942802,
+      77.58824139833452
+     ],
+     "end": [
+      13.112149595547551,
+      77.58951544761659
+     ],
+     "from_landmark": "Kondappa Layout main road",
+     "to_landmark": "END",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0385",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0385",
+     "series": "S3140"
+    },
+    "section3_street_id": "W0385",
+    "note": ""
+   }
+  }
+ ]
+}

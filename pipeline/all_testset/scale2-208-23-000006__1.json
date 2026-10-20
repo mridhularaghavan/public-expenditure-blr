@@ -1,0 +1,179 @@
+{
+ "file": "208-23-000006__1",
+ "job_from_filename": "208-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0052",
+    "W0058",
+    "W0027",
+    "W0064",
+    "W0027",
+    "W0011",
+    "W0054",
+    "W0031",
+    "W0127",
+    "W0027",
+    "W0064",
+    "W0029",
+    "W0135",
+    "W0127",
+    "W0070",
+    "W0135",
+    "W0131",
+    "W0078",
+    "W0135",
+    "W0070",
+    "W0078"
+   ],
+   "street_id": "W0052",
+   "segment_no": "183/S-W0052/S7573",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "4th Crs Ittmadu",
+   "significant_landmark": "KEB Road",
+   "total_length_m": 440.59,
+   "job_no": "208-23-000006",
+   "work_name": "Improvements to roads and drains Ittamadu revenue and surrounding area in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/89/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-06-02",
+   "dlp_to": "2024-06-01",
+   "contractor_name": "Dolphin Constructions",
+   "contractor_reg_no": "CBSC2CIVIL90122022",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 23.39,
+     "start": [
+      12.9236031478635,
+      77.54644319415094
+     ],
+     "end": [
+      12.923580926598431,
+      77.54665777087212
+     ],
+     "from_landmark": "KEB road",
+     "to_landmark": "W0027",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 7,
+     "length_m": 31.33,
+     "start": [
+      12.923337799686774,
+      77.5458812713623
+     ],
+     "end": [
+      12.923056765596058,
+      77.54586115479471
+     ],
+     "from_landmark": "W0052",
+     "to_landmark": "W0064",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 9,
+     "length_m": 68.0,
+     "start": [
+      12.92359530506429,
+      77.54526838660242
+     ],
+     "end": [
+      12.923493348652155,
+      77.54588395357133
+     ],
+     "from_landmark": "W0027",
+     "to_landmark": "W0011",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 12,
+     "length_m": 129.85,
+     "start": [
+      12.92307441193201,
+      77.54526503384113
+     ],
+     "end": [
+      12.922977030284823,
+      77.54645794630052
+     ],
+     "from_landmark": "W0127",
+     "to_landmark": "KEB Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 14,
+     "length_m": 122.37,
+     "start": [
+      12.922761352676021,
+      77.54529923200609
+     ],
+     "end": [
+      12.922646324541818,
+      77.54642173647882
+     ],
+     "from_landmark": "KEB road",
+     "to_landmark": "W0127",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 17,
+     "length_m": 39.04,
+     "start": [
+      12.922416268114459,
+      77.54603415727617
+     ],
+     "end": [
+      12.92237836106916,
+      77.54639223217966
+     ],
+     "from_landmark": "W0127",
+     "to_landmark": "W0135",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    },
+    {
+     "n": 18,
+     "length_m": 26.61,
+     "start": [
+      12.922638481712559,
+      77.54642441868783
+     ],
+     "end": [
+      12.922400582441249,
+      77.54639759659767
+     ],
+     "from_landmark": "W0070",
+     "to_landmark": "W0078",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R"
+    }
+   ],
+   "road": {
+    "road_key": "W0052",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0052",
+     "series": "S7573"
+    },
+    "section3_street_id": "W0052",
+    "note": ""
+   }
+  }
+ ]
+}

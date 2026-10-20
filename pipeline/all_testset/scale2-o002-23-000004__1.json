@@ -1,0 +1,64 @@
+{
+ "file": "o002-23-000004__1",
+ "job_from_filename": "o002-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0051"
+   ],
+   "street_id": "W0051",
+   "segment_no": "2/S-W0051/S11966",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": "2nd Crs",
+   "significant_landmark": "ISRO LAYOUT SECOND CROSS ROAD",
+   "total_length_m": 56.42,
+   "job_no": "002-23-000004",
+   "work_name": "Remodeling and Desilting of Existing drain at Puttenahalli Bus Depo and Kondappa Layout Eastern and Western Roads in Chowdeshwari Ward No 02 of Yelahanka Sub Division",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-10/WO-115/2022-23",
+   "work_order_date": "2023-02-09",
+   "extension_days": 33,
+   "dlp_from": "2023-10-06",
+   "dlp_to": "2024-10-05",
+   "contractor_name": "GVENKATEGOWDA",
+   "contractor_reg_no": "CBSC2CIVIL116992019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.42,
+     "start": [
+      13.13479177979435,
+      77.5804764032364
+     ],
+     "end": [
+      13.135298514543805,
+      77.58044958114625
+     ],
+     "from_landmark": "ISRO LAYOUT 2ND CROSS ROAD",
+     "to_landmark": "ISRO LAYOUT 2ND CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "Desilt Drain wall and Slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0051",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0051",
+     "series": "S11966"
+    },
+    "section3_street_id": "W0051",
+    "note": ""
+   }
+  }
+ ]
+}

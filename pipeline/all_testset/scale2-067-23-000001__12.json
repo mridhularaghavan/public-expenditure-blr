@@ -1,0 +1,134 @@
+{
+ "file": "067-23-000001__12",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0105",
+    "W0103",
+    "W0090",
+    "W0107",
+    "W0100",
+    "W0097",
+    "W0080"
+   ],
+   "street_id": "W0105",
+   "segment_no": "67/C-W0105/S021922",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "WEST",
+   "street_name": "NA, Subhash Chandra Bose Lyt, 16th Crs",
+   "significant_landmark": "7th main 10th B Cross road 5th Main road 9th main",
+   "total_length_m": 656.77,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.67 & 102",
+   "sanctioned_amount": 219200000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2026-03-10",
+   "contractor_name": "SRINIVASA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 121.04,
+     "start": [
+      13.002479,
+      77.54236
+     ],
+     "end": [
+      13.001458,
+      77.542855
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 104.18,
+     "start": [
+      13.002598,
+      77.542856
+     ],
+     "end": [
+      13.001446,
+      77.543265
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 120.05,
+     "start": [
+      13.002169,
+      77.542553
+     ],
+     "end": [
+      13.002644,
+      77.543548
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 123.1,
+     "start": [
+      13.002415,
+      77.54318
+     ],
+     "end": [
+      13.001429,
+      77.543705
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 188.4,
+     "start": [
+      13.002926,
+      77.543403
+     ],
+     "end": [
+      13.001405,
+      77.544181
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0105",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "C",
+     "street_id": "W0105",
+     "series": "S021922"
+    },
+    "section3_street_id": "W0105",
+    "note": ""
+   }
+  }
+ ]
+}

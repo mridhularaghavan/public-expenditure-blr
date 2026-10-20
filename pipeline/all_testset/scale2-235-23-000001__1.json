@@ -1,0 +1,68 @@
+{
+ "file": "235-23-000001__1",
+ "job_from_filename": "235-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0338",
+    "W0346",
+    "W0354",
+    "W0343",
+    "W0360"
+   ],
+   "street_id": "W0354",
+   "segment_no": "175/S-W0354/S11752",
+   "ward_no": 175,
+   "ward_name": "Bommanahalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "DC Halli Bus Stop",
+   "total_length_m": 175.96,
+   "job_no": "235-23-000001",
+   "work_name": "Improvements of roads and drains at Bommanahalli and surrounding area in Ward No. 235 Bommanahalli",
+   "sanctioned_amount": 3500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "103",
+   "work_order_date": "2023-01-13",
+   "extension_days": 0,
+   "dlp_from": "2023-04-30",
+   "dlp_to": "2024-04-29",
+   "contractor_name": "MRajashekar",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 175.96,
+     "start": [
+      12.888706791483969,
+      77.61507689952852
+     ],
+     "end": [
+      12.88813418658813,
+      77.6151815056801
+     ],
+     "from_landmark": "DC Halli Bus Stop",
+     "to_landmark": "Temple Road Culvert",
+     "work_type": "Concrete Road",
+     "other_work": "Road Concrete drains desilting and culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0354",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "175",
+     "kind": "S",
+     "street_id": "W0354",
+     "series": "S11752"
+    },
+    "section3_street_id": "W0354",
+    "note": ""
+   }
+  }
+ ]
+}

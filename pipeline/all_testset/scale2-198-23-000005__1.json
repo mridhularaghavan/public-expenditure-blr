@@ -1,0 +1,159 @@
+{
+ "file": "198-23-000005__1",
+ "job_from_filename": "198-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0004",
+    "W0008",
+    "W0004",
+    "W0005",
+    "W0011",
+    "W0007",
+    "W0010",
+    "W0011",
+    "W0027",
+    "I0033",
+    "W0108",
+    "W0016",
+    "W0019",
+    "W0017",
+    "W0013",
+    "W0389",
+    "W0072"
+   ],
+   "street_id": "W0072",
+   "segment_no": "198/S-W0072/S12125",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Kenchenahalli and Pattanagere",
+   "total_length_m": 924.4,
+   "job_no": "198-23-000005",
+   "work_name": "Improvements of Roads and Drains in Gnanakshi and Meenakshi Layout, Kodipalya, Saidatta Layout and LIC Layout and Sunkal Palya and Surrounding area in Ward No-198 Hemmigepura",
+   "sanctioned_amount": 200000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/46/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-16",
+   "dlp_to": "2024-03-15",
+   "contractor_name": "SURESHBABUANDSON",
+   "contractor_reg_no": "12703",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 115.95,
+     "start": [
+      12.930874522931488,
+      77.50841155889715
+     ],
+     "end": [
+      12.930877429218683,
+      77.50948145704135
+     ],
+     "from_landmark": "W0005",
+     "to_landmark": "W0011",
+     "work_type": "Asphalting",
+     "other_work": "W0004 8th cross 115M"
+    },
+    {
+     "n": 2,
+     "length_m": 121.27,
+     "start": [
+      12.931152241601357,
+      77.50833005128956
+     ],
+     "end": [
+      12.931160960453093,
+      77.50832111060917
+     ],
+     "from_landmark": "W0007",
+     "to_landmark": "W0004",
+     "work_type": "Asphalting",
+     "other_work": "W0005 Rathnamma Nilaya 125M"
+    },
+    {
+     "n": 3,
+     "length_m": 250.48,
+     "start": [
+      12.930306316099095,
+      77.50860006102641
+     ],
+     "end": [
+      12.93023947149203,
+      77.51090674968769
+     ],
+     "from_landmark": "I0033",
+     "to_landmark": "Road end",
+     "work_type": "Asphalting",
+     "other_work": "W0010 7th Cross 250M"
+    },
+    {
+     "n": 4,
+     "length_m": 209.49,
+     "start": [
+      12.92974339518883,
+      77.5109374473414
+     ],
+     "end": [
+      12.929679456732117,
+      77.50901222648169
+     ],
+     "from_landmark": "W0017",
+     "to_landmark": "5th E Cross",
+     "work_type": "Concrete Road",
+     "other_work": "W0016 5th cross road"
+    },
+    {
+     "n": 5,
+     "length_m": 80.68,
+     "start": [
+      12.929138979923488,
+      77.50856519143132
+     ],
+     "end": [
+      12.929862647223997,
+      77.50861883534986
+     ],
+     "from_landmark": "Kenchenahalli Road",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "W0013 81M"
+    },
+    {
+     "n": 7,
+     "length_m": 146.53,
+     "start": [
+      12.921380870062128,
+      77.50988438789732
+     ],
+     "end": [
+      12.921190501517467,
+      77.50988736812408
+     ],
+     "from_landmark": "Kalabyreshwara Nilaya",
+     "to_landmark": "Adhishakthi Maramma Temple",
+     "work_type": "Concrete Road",
+     "other_work": "W0072 Kalabyreshwara Nilaya 142M and RCC Drain one side 142M"
+    }
+   ],
+   "road": {
+    "road_key": "W0072",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0072",
+     "series": "S12125"
+    },
+    "section3_street_id": "W0072",
+    "note": ""
+   }
+  }
+ ]
+}

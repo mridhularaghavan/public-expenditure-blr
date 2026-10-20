@@ -1,0 +1,167 @@
+{
+ "file": "044-23-000002__4",
+ "job_from_filename": "044-23-000002__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0207",
+    "W0148",
+    "W0205",
+    "W0203",
+    "W0215",
+    "W0219",
+    "W0146",
+    "W"
+   ],
+   "street_id": "W0207",
+   "segment_no": "68/C-W0207/S040820",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "WEST",
+   "street_name": "NA, Chowdeshwari Temple Rd, Ambedkar Nagar Slum",
+   "significant_landmark": "3rd 4th 5th cross and surroundings",
+   "total_length_m": 831.28,
+   "job_no": "044-23-000002",
+   "work_name": "Package-2 Comprehensive Development of roads drains and other works in ward no.43 44 & 68 Construction of rcc drains and concrete roads and other imp",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": "2023-02-06",
+   "dlp_to": "2026-02-06",
+   "contractor_name": "SRI C R GIRISH M/S RAM AND COMPANY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 44.92,
+     "start": [
+      13.002137,
+      77.538742
+     ],
+     "end": [
+      13.001743,
+      77.538843
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 78.78,
+     "start": [
+      13.00186,
+      77.539095
+     ],
+     "end": [
+      13.00242,
+      77.538748
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 33.42,
+     "start": [
+      13.002414,
+      77.538761
+     ],
+     "end": [
+      13.002248,
+      77.539013
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 426.94,
+     "start": [
+      13.00135,
+      77.536589
+     ],
+     "end": [
+      13.002371,
+      77.539904
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 70.84,
+     "start": [
+      13.002746,
+      77.539967
+     ],
+     "end": [
+      13.002119,
+      77.539979
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 111.52,
+     "start": [
+      13.003017,
+      77.538938
+     ],
+     "end": [
+      13.002752,
+      77.539929
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 64.86,
+     "start": [
+      13.00298,
+      77.538199
+     ],
+     "end": [
+      13.002722,
+      77.538736
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0207",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "C",
+     "street_id": "W0207",
+     "series": "S040820"
+    },
+    "section3_street_id": "W0207",
+    "note": ""
+   }
+  }
+ ]
+}

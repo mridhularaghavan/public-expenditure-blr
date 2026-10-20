@@ -1,0 +1,83 @@
+{
+ "file": "197-23-000008__1",
+ "job_from_filename": "197-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0167",
+    "W0142",
+    "W0144",
+    "W0169"
+   ],
+   "street_id": "W0167",
+   "segment_no": "179/S-W0167/S4291",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "South",
+   "street_name": "29th Main Rd J P Nagar",
+   "significant_landmark": "R V Dental collage",
+   "total_length_m": 254.14,
+   "job_no": "197-23-000008",
+   "work_name": "Improvements to drain & footpath in Shakambarinagar 1st phase J P Nagar in ward No. 197 (Old No. 179)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/WO/PR/91/22-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": 90,
+   "dlp_from": "2023-04-29",
+   "dlp_to": "2024-04-28",
+   "contractor_name": "ChethanN",
+   "contractor_reg_no": "CBSC2CIVIL92232023",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 132.01,
+     "start": [
+      12.91234978480165,
+      77.5825309753418
+     ],
+     "end": [
+      12.91116285158685,
+      77.58250415325166
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "8th cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting works"
+    },
+    {
+     "n": 3,
+     "length_m": 122.13,
+     "start": [
+      12.912250438184843,
+      77.58276164531709
+     ],
+     "end": [
+      12.911152394000434,
+      77.58273482322694
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "5th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "28th main road drain desilting works"
+    }
+   ],
+   "road": {
+    "road_key": "W0167",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "S",
+     "street_id": "W0167",
+     "series": "S4291"
+    },
+    "section3_street_id": "W0167",
+    "note": ""
+   }
+  }
+ ]
+}

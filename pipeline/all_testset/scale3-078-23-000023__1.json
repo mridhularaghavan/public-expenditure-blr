@@ -1,0 +1,300 @@
+{
+ "file": "078-23-000023__1",
+ "job_from_filename": "078-23-000023__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0092",
+    "W0090",
+    "W0088",
+    "W0145",
+    "W0141",
+    "W0080",
+    "W0074",
+    "W0076",
+    "W0078",
+    "W0082",
+    "W0084",
+    "W0086",
+    "W0088",
+    "W0090",
+    "W0094",
+    "W0139",
+    "W0022",
+    "W0020",
+    "W0026",
+    "W0091",
+    "W0034",
+    "W0086",
+    "W0088",
+    "W0090",
+    "W0094",
+    "W0139",
+    "W0217",
+    "W0211",
+    "W0209",
+    "W0178",
+    "W0265",
+    "W0263",
+    "W0255",
+    "W0249",
+    "W0217",
+    "W0211",
+    "W0209",
+    "W0174",
+    "W0219",
+    "W0178",
+    "I0206",
+    "W0143",
+    "W0283",
+    "W0219",
+    "W0273",
+    "W0083",
+    "W0079",
+    "W0051",
+    "W0057",
+    "W0061",
+    "W0065",
+    "W0075",
+    "W0071",
+    "W0091",
+    "W0091",
+    "W0099",
+    "W0097",
+    "W0093",
+    "W0034",
+    "W0085",
+    "W0097"
+   ],
+   "street_id": "W0034",
+   "segment_no": "61/S-W0034/S13002",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "4th Crs",
+   "significant_landmark": "Masjid Street",
+   "total_length_m": 1565.74,
+   "job_no": "078-23-000023",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Compound Wall To Nelson Mandela Park, Modi Road Cement Gully And Cross Roads, Kenchappa Road , Stephens road Reach-1, ITI Layout, A.K. Colony, Bangaragiri Nagar, Periyarnagar Slum, Jhani Bhai Compound, Lababin Masjid, Ayodi Das Nagar & surrounding area in ward no 48, Muneshwaranagar, 47, D.J. Halli & 61, S.K. Garden & 78 Pulikeshinagar Package No 07, (Govt Sl No: 50,62,68,69,53,54,63,29,32,33)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000218/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-09-12",
+   "dlp_to": "2024-09-11",
+   "contractor_name": "SriKLakshminarayanaReddy",
+   "contractor_reg_no": "12",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 54.91,
+     "start": [
+      13.0036692879543,
+      77.61215241226851
+     ],
+     "end": [
+      13.003727769888307,
+      77.61164915622967
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 65.58,
+     "start": [
+      13.004041271565878,
+      77.61157939383965
+     ],
+     "end": [
+      13.003970257865396,
+      77.61218029655305
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 64.53,
+     "start": [
+      13.004310187279735,
+      77.6116182879517
+     ],
+     "end": [
+      13.00424021787889,
+      77.61220953324275
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 52.99,
+     "start": [
+      13.004793999829667,
+      77.61175832240137
+     ],
+     "end": [
+      13.00473342950669,
+      77.61224333678348
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 274.37,
+     "start": [
+      13.003145100405721,
+      77.61138414302496
+     ],
+     "end": [
+      13.005578851510466,
+      77.61179545332543
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 14,
+     "length_m": 80.69,
+     "start": [
+      13.0111408673139,
+      77.60814699398398
+     ],
+     "end": [
+      13.010441192403755,
+      77.60794955458653
+     ],
+     "from_landmark": "Cement Gully",
+     "to_landmark": "Cement Gully",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 155.78,
+     "start": [
+      13.003162236270395,
+      77.61140352632118
+     ],
+     "end": [
+      13.004544412007002,
+      77.6116296983947
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 151.92,
+     "start": [
+      13.001780276436762,
+      77.60859536101565
+     ],
+     "end": [
+      13.002199120060823,
+      77.60726160060369
+     ],
+     "from_landmark": "Williams Town",
+     "to_landmark": "Williams Town",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 216.43,
+     "start": [
+      13.002313995987267,
+      77.60891622911394
+     ],
+     "end": [
+      13.002234627186985,
+      77.60728306141486
+     ],
+     "from_landmark": "Williams Town",
+     "to_landmark": "Williams Town",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 246.82,
+     "start": [
+      13.01116853348275,
+      77.6081226795857
+     ],
+     "end": [
+      13.011780349656997,
+      77.60595904668253
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Modi Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 15,
+     "length_m": 147.4,
+     "start": [
+      13.010354000284003,
+      77.60867416006401
+     ],
+     "end": [
+      13.009969799165797,
+      77.60771108509327
+     ],
+     "from_landmark": "Sonnappa Block",
+     "to_landmark": "Sonnappa Block",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 17,
+     "length_m": 54.32,
+     "start": [
+      13.009894434155058,
+      77.60809917709174
+     ],
+     "end": [
+      13.010376897768825,
+      77.6081764359793
+     ],
+     "from_landmark": "Sonnappa Block",
+     "to_landmark": "Sonnappa Block",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0034",
+     "series": "S13002"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "file": "072-23-000007__1",
+ "job_from_filename": "072-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0095",
+    "W0276",
+    "W0238"
+   ],
+   "street_id": "W0276",
+   "segment_no": "72/S-W0276/S4167",
+   "ward_no": 72,
+   "ward_name": "Herohalli",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "KSRTC Lyt Nagarahole nagara main road and etc.,",
+   "total_length_m": 533.24,
+   "job_no": "072-23-000007",
+   "work_name": "Desilting Teritory Drains and Road side Drains at Anjananagar Gaddekhane Herohalli Village Lake Road, Mahadeshwaranagar Vigneshwaranagar, Maruthi Nagar and Kempegowdanagar and SWD Drain Approach Territory drains in Ward No-72 of Herohalli Sub Division for the year 2022-23",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/Ken/Online W.O/44/2022-23",
+   "work_order_date": "2022-09-20",
+   "extension_days": 0,
+   "dlp_from": "2022-11-22",
+   "dlp_to": "2023-11-21",
+   "contractor_name": "MSathish",
+   "contractor_reg_no": "CBSC1CIVIL120692020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 161.93,
+     "start": [
+      12.995429343147803,
+      77.49350044514678
+     ],
+     "end": [
+      12.994618133905458,
+      77.49474095485873
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Others",
+     "other_work": "Desing of Drains and Missing Covering Slab"
+    },
+    {
+     "n": 2,
+     "length_m": 209.38,
+     "start": [
+      12.99684933099683,
+      77.49421122336126
+     ],
+     "end": [
+      12.995750278962833,
+      77.49578030051046
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains and Missing Covering Slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0276",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "72",
+     "kind": "S",
+     "street_id": "W0276",
+     "series": "S4167"
+    },
+    "section3_street_id": "W0276",
+    "note": ""
+   }
+  }
+ ]
+}

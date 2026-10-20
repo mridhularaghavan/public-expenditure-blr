@@ -1,0 +1,198 @@
+{
+ "file": "145-23-000001__5",
+ "job_from_filename": "145-23-000001__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0060",
+    "W0049",
+    "W0062",
+    "I0001",
+    "I0004",
+    "W0001",
+    "W0023",
+    "W0090",
+    "W0089",
+    "W0080",
+    "W0068",
+    "W0070",
+    "W0083",
+    "W0076",
+    "W0080",
+    "W0086",
+    "W0125",
+    "W0154",
+    "W0115",
+    "W0119",
+    "W0127",
+    "W0123",
+    "W0066"
+   ],
+   "street_id": "M0095",
+   "segment_no": "99/S-M0095/S12173",
+   "ward_no": 99,
+   "ward_name": "Rajajinagar",
+   "zone": "West",
+   "street_name": "West Of Chord Rd",
+   "significant_landmark": "Manjunathnagar",
+   "total_length_m": 1047.11,
+   "job_no": "145-23-000001",
+   "work_name": "Package-2 Comprehensive development of roads and drains and buildings in ward no. 97, 99, 101, & 107 in Rajajinagara Constituency package RNR 2022-23 [2]",
+   "sanctioned_amount": 4750000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RNR/WO/29/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 0,
+   "dlp_from": "2022-12-21",
+   "dlp_to": "2023-08-18",
+   "contractor_name": "SriNaveenRamasshetyRNSINFRASTRUCTURELTD",
+   "contractor_reg_no": "CBSC1CIVIL129412020",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 105.12,
+     "start": [
+      12.996346255876194,
+      77.54688441753389
+     ],
+     "end": [
+      12.995415847191838,
+      77.54671275615694
+     ],
+     "from_landmark": "40ft road",
+     "to_landmark": "3rd main raod",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 7,
+     "length_m": 51.65,
+     "start": [
+      12.99751971578928,
+      77.5406295061116
+     ],
+     "end": [
+      12.997375973781809,
+      77.54108279943466
+     ],
+     "from_landmark": "1st cross road",
+     "to_landmark": "13th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 9,
+     "length_m": 122.5,
+     "start": [
+      12.99458997588791,
+      77.54907310009004
+     ],
+     "end": [
+      12.993492294586318,
+      77.5489765405655
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "Manjunathnagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 1,
+     "length_m": 125.14,
+     "start": [
+      12.995025126774953,
+      77.54960820078851
+     ],
+     "end": [
+      12.99489445091302,
+      77.55075484514238
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "woc road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 2,
+     "length_m": 165.98,
+     "start": [
+      12.994855248141041,
+      77.54929706454278
+     ],
+     "end": [
+      12.994599123211708,
+      77.55080446600915
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "woc road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 125.5,
+     "start": [
+      12.994647473346149,
+      77.54873514175416
+     ],
+     "end": [
+      12.993523656976564,
+      77.54864394664766
+     ],
+     "from_landmark": "40ft road",
+     "to_landmark": "Manjunathnagar road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 200.41,
+     "start": [
+      12.991941158092736,
+      77.55454614758492
+     ],
+     "end": [
+      12.992194672217412,
+      77.55633351809979
+     ],
+     "from_landmark": "SMC distributors",
+     "to_landmark": "Venkateshwara bakery",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC road"
+    },
+    {
+     "n": 10,
+     "length_m": 150.81,
+     "start": [
+      12.99515710932568,
+      77.54938423633577
+     ],
+     "end": [
+      12.995154495810503,
+      77.5507038831711
+     ],
+     "from_landmark": "woc road",
+     "to_landmark": "4th cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "M0095",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "99",
+     "kind": "S",
+     "street_id": "M0095",
+     "series": "S12173"
+    },
+    "section3_street_id": "M0095",
+    "note": ""
+   }
+  }
+ ]
+}

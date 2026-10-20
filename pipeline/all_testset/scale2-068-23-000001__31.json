@@ -1,0 +1,101 @@
+{
+ "file": "068-23-000001__31",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0056",
+    "W0052",
+    "W0032",
+    "W0050",
+    "W0054",
+    "W0060",
+    "W0044",
+    "W0135",
+    "W0091",
+    "W0093",
+    "W0095",
+    "W0137",
+    "W0062",
+    "W0147",
+    "W0143",
+    "W0077",
+    "W0052",
+    "W0050",
+    "W0044",
+    "W0065",
+    "W0063",
+    "W0139"
+   ],
+   "street_id": "W0062",
+   "segment_no": "75/S-W0062/S4187",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": "Pipeline Rd J C Nagar Geleyara Balaga",
+   "significant_landmark": "Kurubarahalli Circle infront of Wodeyar Statue",
+   "total_length_m": 1051.77,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 37170000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-02-16",
+   "dlp_to": "2026-02-15",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 689.03,
+     "start": [
+      13.000512144130544,
+      77.53090381622316
+     ],
+     "end": [
+      13.001358903330066,
+      77.53579616546632
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Development of Roads and Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 362.74,
+     "start": [
+      13.001029608429148,
+      77.53242194652557
+     ],
+     "end": [
+      13.001698651579362,
+      77.53205180168153
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Development of Roads and Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0062",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0062",
+     "series": "S4187"
+    },
+    "section3_street_id": "W0062",
+    "note": ""
+   }
+  }
+ ]
+}

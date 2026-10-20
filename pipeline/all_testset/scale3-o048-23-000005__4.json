@@ -1,0 +1,162 @@
+{
+ "file": "o048-23-000005__4",
+ "job_from_filename": "o048-23-000005__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0060",
+    "W0061",
+    "W0067",
+    "W0071",
+    "W0024",
+    "W0001",
+    "W0007",
+    "W0071",
+    "W0010",
+    "W0020",
+    "W0037",
+    "W0033",
+    "W0036",
+    "W0031",
+    "W0000",
+    "W0013",
+    "W0008",
+    "W0017",
+    "W0011"
+   ],
+   "street_id": "W0011",
+   "segment_no": "48/S-W0011/S12098",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Shadabnagar Main Road",
+   "total_length_m": 404.0,
+   "job_no": "048-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at D.J. Halli, S.R Block Slum, Vishweshwaraiah Layout & Muneshwara Temple Back side, SR Block Amudha Gully Slum, Velangana Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams town, Srinivasnagar Slum, Thippu Mohalla Zanda Galli & surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 05, (Govt Sl No: 28,26,20,57,43,44,58,61,40,45)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000073/2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": 0,
+   "dlp_from": "2023-05-05",
+   "dlp_to": "2024-05-04",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 82.85,
+     "start": [
+      13.016078657176442,
+      77.611988173707
+     ],
+     "end": [
+      13.016398596656739,
+      77.6112975741415
+     ],
+     "from_landmark": "Muneshwara Nagar Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concroto Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 86.29,
+     "start": [
+      13.01714838812698,
+      77.61256150359948
+     ],
+     "end": [
+      13.017442872538096,
+      77.61182466011205
+     ],
+     "from_landmark": "Muneshwara Nagar Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concroto Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 3,
+     "length_m": 149.32,
+     "start": [
+      13.01757224040721,
+      77.61056806998727
+     ],
+     "end": [
+      13.018092211935565,
+      77.60929737749868
+     ],
+     "from_landmark": "Shadab Nagar Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Concroto Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 56.51,
+     "start": [
+      13.018328191499183,
+      77.60812823603658
+     ],
+     "end": [
+      13.017824994634053,
+      77.60805555302146
+     ],
+     "from_landmark": "Anthony Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 83.88,
+     "start": [
+      13.018293975471742,
+      77.60833773698103
+     ],
+     "end": [
+      13.017546746646238,
+      77.6082323532706
+     ],
+     "from_landmark": "Anthony Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 36.14,
+     "start": [
+      13.01838169739178,
+      77.60832272814037
+     ],
+     "end": [
+      13.018702284651793,
+      77.60837745319255
+     ],
+     "from_landmark": "Anthony Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0011",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0011",
+     "series": "S12098"
+    },
+    "section3_street_id": "W0011",
+    "note": ""
+   }
+  }
+ ]
+}

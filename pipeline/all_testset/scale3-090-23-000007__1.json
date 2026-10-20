@@ -1,0 +1,227 @@
+{
+ "file": "090-23-000007__1",
+ "job_from_filename": "090-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0237",
+    "W0299",
+    "W0301",
+    "W0314",
+    "W0316",
+    "W0301",
+    "W0315",
+    "W0303",
+    "W0243",
+    "W0235",
+    "W0241",
+    "W0233",
+    "W0282",
+    "W0233",
+    "W0239",
+    "W0235",
+    "W0245",
+    "W0241",
+    "W0233",
+    "W0274"
+   ],
+   "street_id": "W0282",
+   "segment_no": "81/S-W0282/S8681",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs",
+   "significant_landmark": "shivganga layout",
+   "total_length_m": 1084.62,
+   "job_no": "090-23-000007",
+   "work_name": "Footpath maintainance works in ward no 90 mahadevapura ward arae",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/109/231/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-18",
+   "dlp_to": "2024-06-18",
+   "contractor_name": "CBHASKAR",
+   "contractor_reg_no": "CBSC1CIVIL115242019",
+   "segments": [
+    {
+     "n": 15,
+     "length_m": 107.21,
+     "start": [
+      12.991511228908237,
+      77.69073665142061
+     ],
+     "end": [
+      12.990669663243834,
+      77.69025385379793
+     ],
+     "from_landmark": "Anugraha layout 4th cross",
+     "to_landmark": "shivaganga layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 18,
+     "length_m": 126.47,
+     "start": [
+      12.98673622069883,
+      77.68870890140535
+     ],
+     "end": [
+      12.986992353737113,
+      77.68757164478303
+     ],
+     "from_landmark": "Venkateshwara layout",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 19,
+     "length_m": 113.91,
+     "start": [
+      12.985337938742397,
+      77.68728196620943
+     ],
+     "end": [
+      12.98434476173199,
+      77.68702447414398
+     ],
+     "from_landmark": "Venkateshwara layout",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 20,
+     "length_m": 77.06,
+     "start": [
+      12.984271580111036,
+      77.68705666065217
+     ],
+     "end": [
+      12.98413567132924,
+      77.68775403499605
+     ],
+     "from_landmark": "venkateshwara layout 4 B cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 1,
+     "length_m": 172.01,
+     "start": [
+      12.989064930750965,
+      77.68904685974123
+     ],
+     "end": [
+      12.989002204840371,
+      77.69047379493715
+     ],
+     "from_landmark": "Shivaganga layout main road",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 108.74,
+     "start": [
+      12.989370719338275,
+      77.68945187330247
+     ],
+     "end": [
+      12.990303764239412,
+      77.68975228071213
+     ],
+     "from_landmark": "shivaganga layout 1st cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 110.49,
+     "start": [
+      12.989311913869964,
+      77.68974959850313
+     ],
+     "end": [
+      12.99026194717601,
+      77.69003927707674
+     ],
+     "from_landmark": "shivaganga layout 2nd cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 7,
+     "length_m": 111.78,
+     "start": [
+      12.989195609680506,
+      77.69004464149477
+     ],
+     "end": [
+      12.990152177351085,
+      77.69035041332246
+     ],
+     "from_landmark": "shivaganga layout 3rd cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 8,
+     "length_m": 52.46,
+     "start": [
+      12.989122429488424,
+      77.69029140472414
+     ],
+     "end": [
+      12.989577191761253,
+      77.69042015075685
+     ],
+     "from_landmark": "shivaganga layout 4th cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    },
+    {
+     "n": 9,
+     "length_m": 104.49,
+     "start": [
+      12.990429215387364,
+      77.68983542919159
+     ],
+     "end": [
+      12.990068543166206,
+      77.69072592258455
+     ],
+     "from_landmark": "shivaganga layout 4th cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "desilt and missing slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0282",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0282",
+     "series": "S8681"
+    },
+    "section3_street_id": "W0282",
+    "note": ""
+   }
+  }
+ ]
+}

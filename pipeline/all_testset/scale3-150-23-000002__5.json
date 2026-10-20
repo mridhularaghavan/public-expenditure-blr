@@ -1,0 +1,119 @@
+{
+ "file": "150-23-000002__5",
+ "job_from_filename": "150-23-000002__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0671",
+    "W0290",
+    "W0294",
+    "W0246",
+    "W0292",
+    "W0407",
+    "W0296",
+    "W"
+   ],
+   "street_id": "W0671",
+   "segment_no": "150/S-W0671/S062928",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 3rd Crs Lakshmi Sagar Lyt, Mani Lyt 2nd Main Rd, 1st Crs, Nagappa Lyt, Gosale Rd, 4th Crs",
+   "significant_landmark": "Plam Ave road, Joy avenue road,Munireddy garden,ro",
+   "total_length_m": 844.9,
+   "job_no": "150-23-000002",
+   "work_name": "Restoration and Re-construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Varthur in ward no 149 & in Bel",
+   "sanctioned_amount": 101400000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/12-P-10/36/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-07-25",
+   "dlp_to": "2025-07-24",
+   "contractor_name": "Girish Ram & Company",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 73.28,
+     "start": [
+      12.930542,
+      77.675604
+     ],
+     "end": [
+      12.929922,
+      77.675366
+     ],
+     "from_landmark": "W0246",
+     "to_landmark": "W0294",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 116.3,
+     "start": [
+      12.923049,
+      77.67568
+     ],
+     "end": [
+      12.922335,
+      77.67598
+     ],
+     "from_landmark": "W0747",
+     "to_landmark": "W0470",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 207.38,
+     "start": [
+      12.925266,
+      77.669118
+     ],
+     "end": [
+      12.92714,
+      77.669142
+     ],
+     "from_landmark": "W0254",
+     "to_landmark": "W0426",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 447.94,
+     "start": [
+      12.927158,
+      77.669667
+     ],
+     "end": [
+      12.923127,
+      77.669468
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "W0254",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0671",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W0671",
+     "series": "S062928"
+    },
+    "section3_street_id": "W0671",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "file": "008-23-000012__1",
+ "job_from_filename": "008-23-000012__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1030",
+    "W1431"
+   ],
+   "street_id": "W1030",
+   "segment_no": "6/S-W1030/S5527",
+   "ward_no": 6,
+   "ward_name": "Thanisandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Fathima Layout",
+   "total_length_m": 173.37,
+   "job_no": "008-23-000012",
+   "work_name": "Improvements to Roads and Drains at Rachenahalli Sriramprua and Nagawara Colony in ward No. 08 Jakkur",
+   "sanctioned_amount": 8600000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/191/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-03-27",
+   "dlp_to": "2024-03-26",
+   "contractor_name": "MNRamaiah",
+   "contractor_reg_no": "BBMPC1CIVIL2692021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 173.37,
+     "start": [
+      13.047884943113539,
+      77.62571738729049
+     ],
+     "end": [
+      13.047538290336922,
+      77.6270346522836
+     ],
+     "from_landmark": "Fathima Layout Cross 1",
+     "to_landmark": "Near SWD Drain",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs and 2 Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W1030",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "6",
+     "kind": "S",
+     "street_id": "W1030",
+     "series": "S5527"
+    },
+    "section3_street_id": "W1030",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1290",
+    "W2299"
+   ],
+   "street_id": "W1290",
+   "segment_no": "5/S-W1290/S5528",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": "1st Crs",
+   "significant_landmark": "MCECHS Layout",
+   "total_length_m": 252.3,
+   "job_no": "008-23-00",
+   "work_name": "Improvements to Roads and Drains at Rachenahalli Sriramprua and Nagawara Colony in ward No. 08 Jakkur",
+   "sanctioned_amount": 8600000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/191/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": null,
+   "dlp_from": "2023-03-27",
+   "dlp_to": "2024-03-26",
+   "contractor_name": "MNRamaiah",
+   "contractor_reg_no": "BBMPC1CIVIL2692021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 252.3,
+     "start": [
+      13.069455000152065,
+      77.62268257167307
+     ],
+     "end": [
+      13.070608779410268,
+      77.62069129955307
+     ],
+     "from_landmark": "Railway Underpass",
+     "to_landmark": "MCECHS Layout 17th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs 1 Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W1290",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W1290",
+     "series": "S5528"
+    },
+    "section3_street_id": "W1290",
+    "note": ""
+   }
+  }
+ ]
+}

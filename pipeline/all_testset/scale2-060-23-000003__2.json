@@ -1,0 +1,102 @@
+{
+ "file": "060-23-000003__2",
+ "job_from_filename": "060-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0092",
+    "W0239",
+    "W0152",
+    "W0142",
+    "W0132",
+    "W0136",
+    "W0134"
+   ],
+   "street_id": "W0092",
+   "segment_no": "60/C-W0092/S053733",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "EAST",
+   "street_name": "NA. 1st Crs",
+   "significant_landmark": "Cookson Road",
+   "total_length_m": 763.53,
+   "job_no": "060-23-000003",
+   "work_name": "Flood Prevention & Improvements Of Works In Between Hall Road To Cookson Road & Surrounding Area In Ward No 60 Sagayapuram",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/AGR/64/2022-23",
+   "work_order_date": "2022-11-07",
+   "extension_days": null,
+   "dlp_from": "2022-12-13",
+   "dlp_to": "2023-12-12",
+   "contractor_name": "Sri. Naveen Krishnaiah",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 31.46,
+     "start": [
+      13.00451,
+      77.618808
+     ],
+     "end": [
+      13.004761,
+      77.618743
+     ],
+     "from_landmark": "Cookson Road",
+     "to_landmark": "Cookson Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 268.71,
+     "start": [
+      13.002033,
+      77.61751
+     ],
+     "end": [
+      13.004264,
+      77.61849
+     ],
+     "from_landmark": "Cookson Road",
+     "to_landmark": "Cookson Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 453.36,
+     "start": [
+      13.002354,
+      77.616301
+     ],
+     "end": [
+      13.0032,
+      77.619189
+     ],
+     "from_landmark": "Clarke Road",
+     "to_landmark": "Clarke Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0092",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "C",
+     "street_id": "W0092",
+     "series": "S053733"
+    },
+    "section3_street_id": "W0092",
+    "note": ""
+   }
+  }
+ ]
+}

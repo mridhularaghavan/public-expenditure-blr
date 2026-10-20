@@ -1,0 +1,116 @@
+{
+ "file": "130-23-000005__1",
+ "job_from_filename": "130-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0371",
+    "W0375",
+    "W0242",
+    "W0406",
+    "W0379"
+   ],
+   "street_id": "W0371",
+   "segment_no": "130/S-W0371/S100227",
+   "ward_no": 130,
+   "ward_name": "Ullalu",
+   "zone": "RR Nagara",
+   "street_name": "Dr Ambekdar Govt Ashraya Colony Garudacharapalya, 6th Crs, Muthkurappa Lyt, NA",
+   "significant_landmark": "Ullal Cross roads & White Feather Arena Badminton",
+   "total_length_m": 541.88,
+   "job_no": "130-23-000005",
+   "work_name": "Desilting of drains and construction of culverts at Lowlaying area of Janani School Road in Byraveshwaranagara in Ward Ward-130, Ullal",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/64/2022-23",
+   "work_order_date": "2022-12-26",
+   "extension_days": null,
+   "dlp_from": "2023-03-09",
+   "dlp_to": "2024-03-08",
+   "contractor_name": "Sri Prasanna",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 108.48,
+     "start": [
+      12.95189,
+      77.480441
+     ],
+     "end": [
+      12.952833,
+      77.480716
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "Dead end road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 153.28,
+     "start": [
+      12.952931,
+      77.480432
+     ],
+     "end": [
+      12.951607,
+      77.480015
+     ],
+     "from_landmark": "W0334",
+     "to_landmark": "W0242",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 161.17,
+     "start": [
+      12.953004,
+      77.480143
+     ],
+     "end": [
+      12.951609,
+      77.479717
+     ],
+     "from_landmark": "W0334",
+     "to_landmark": "W0242",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 118.95,
+     "start": [
+      12.949506,
+      77.484818
+     ],
+     "end": [
+      12.949182,
+      77.485863
+     ],
+     "from_landmark": "W0334",
+     "to_landmark": "W0242",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0371",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "130",
+     "kind": "S",
+     "street_id": "W0371",
+     "series": "S100227"
+    },
+    "section3_street_id": "W0371",
+    "note": ""
+   }
+  }
+ ]
+}

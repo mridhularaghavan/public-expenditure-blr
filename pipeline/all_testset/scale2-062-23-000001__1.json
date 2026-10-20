@@ -1,0 +1,142 @@
+{
+ "file": "062-23-000001__1",
+ "job_from_filename": "062-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "10215",
+    "W0203",
+    "W0082",
+    "W0197"
+   ],
+   "street_id": "10215",
+   "segment_no": "62/C-10215/S034359",
+   "ward_no": 62,
+   "ward_name": "Ramaswamy Palya",
+   "zone": "EAST",
+   "street_name": "NA, Vinayaka Lyt 1st Crs, Veera Anjaneya Temple Rd",
+   "significant_landmark": "Muddamma Garden and Surrounding Area",
+   "total_length_m": 815.23,
+   "job_no": "062-23-000001",
+   "work_name": "UPKEEPING OF ROAD SIDE DRAIN AND CULVERTS FOR MANSOON PREPAREDNESS AT 2ND CROSS ROAD MUDDAMMA GARDEN, RAMAKKKA BLOCK CROSS ROADS & SURROUNDINGS IN RAM",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022 - 2023",
+   "work_order_no": "EE/SJN/AE/WO/000066/2022-23",
+   "work_order_date": "2022-10-01",
+   "extension_days": null,
+   "dlp_from": "2022-11-28",
+   "dlp_to": "2023-11-28",
+   "contractor_name": "GANGADHARA.V",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 170.18,
+     "start": [
+      13.007736,
+      77.599785
+     ],
+     "end": [
+      13.008225,
+      77.600088
+     ],
+     "from_landmark": "2ND CROSS ANNAYAPPA BLOCK",
+     "to_landmark": "2ND CROSS ANNAYAPPA BLOCK",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 161.27,
+     "start": [
+      13.006309,
+      77.602011
+     ],
+     "end": [
+      13.007279,
+      77.602413
+     ],
+     "from_landmark": "2ND CROSS MUDDAMMA GARDEN",
+     "to_landmark": "2ND CROSS MUDDAMMA GARDEN",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 133.79,
+     "start": [
+      13.00632,
+      77.603084
+     ],
+     "end": [
+      13.006171,
+      77.603534
+     ],
+     "from_landmark": "1ST CROSS RAMAKKA BLOCK",
+     "to_landmark": "1ST CROSS RAMAKKA BLOCK",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 144.62,
+     "start": [
+      13.005988,
+      77.602936
+     ],
+     "end": [
+      13.005865,
+      77.603381
+     ],
+     "from_landmark": "4TH CROSS MUDDAMMA GARDEN",
+     "to_landmark": "4TH CROSS MUDDAMMA GARDEN",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 92.41,
+     "start": [
+      13.00598,
+      77.604114
+     ],
+     "end": [
+      13.00598,
+      77.604114
+     ],
+     "from_landmark": "2ND CROSS MUDDAMMA GARDEN EXT",
+     "to_landmark": "2ND CROSS MUDDAMMA GARDEN EXT",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 112.96,
+     "start": [
+      13.00656,
+      77.604285
+     ],
+     "end": [
+      13.006563,
+      77.604293
+     ],
+     "from_landmark": "2ND CROSS RAMAKKA BLOCK",
+     "to_landmark": "2ND CROSS RAMAKKA BLOCK",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "10215",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "10215",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

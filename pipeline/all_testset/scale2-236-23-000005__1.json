@@ -1,0 +1,74 @@
+{
+ "file": "236-23-000005__1",
+ "job_from_filename": "236-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0391",
+    "10407",
+    "W0422",
+    "W0426",
+    "W0399",
+    "W0411",
+    "W0413",
+    "W0420",
+    "W0395",
+    "W0409",
+    "W0401"
+   ],
+   "street_id": "W0422",
+   "segment_no": "188/S-W0422/S10686",
+   "ward_no": 188,
+   "ward_name": "Bilekhalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "SBI Officers Layout",
+   "total_length_m": 679.25,
+   "job_no": "236-23-000005",
+   "work_name": "Improvements of roads and drains at SBI Officers layout and surrounding areas in Ward No. 236 Devarachikkanahalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "205",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-20",
+   "contractor_name": "Santhosh",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 679.25,
+     "start": [
+      12.897638212463061,
+      77.61794149875641
+     ],
+     "end": [
+      12.896816592565393,
+      77.61500850319864
+     ],
+     "from_landmark": "KC Halli Main Road",
+     "to_landmark": "Anjaneya Swamy Temple",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0422",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "188",
+     "kind": "S",
+     "street_id": "W0422",
+     "series": "S10686"
+    },
+    "section3_street_id": "W0422",
+    "note": ""
+   }
+  }
+ ]
+}

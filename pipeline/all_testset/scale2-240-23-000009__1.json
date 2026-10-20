@@ -1,0 +1,101 @@
+{
+ "file": "240-23-000009__1",
+ "job_from_filename": "240-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0317",
+    "W0300",
+    "W0304",
+    "W0308",
+    "W0305",
+    "W0308"
+   ],
+   "street_id": "W0305",
+   "segment_no": "187/S-W0305/S5491",
+   "ward_no": 187,
+   "ward_name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "CAMLIN SCHOOL",
+   "total_length_m": 179.64,
+   "job_no": "240-23-000009",
+   "work_name": "Improvements to Roads and Drains at Camlin School Road and Achappa Layout Near Petrol Bunk in Ward No 240 Vinayaka Nagara",
+   "sanctioned_amount": 6615000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/ONLINE/W.O/185/2022-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2023-04-05",
+   "dlp_to": "2024-04-04",
+   "contractor_name": "BCHANDRASHEKAR",
+   "contractor_reg_no": "CBSC1CIVIL145862020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 96.73,
+     "start": [
+      12.892563342857555,
+      77.58750915527345
+     ],
+     "end": [
+      12.892827416405376,
+      77.58835941553116
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 1,
+     "length_m": 36.96,
+     "start": [
+      12.892037809522602,
+      77.58642420172693
+     ],
+     "end": [
+      12.891705755553142,
+      77.58643895387651
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Concrete Road and Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 45.95,
+     "start": [
+      12.892048267908203,
+      77.5865623354912
+     ],
+     "end": [
+      12.891635161345368,
+      77.5865730643725
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Concrete Road and Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0305",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0305",
+     "series": "S5491"
+    },
+    "section3_street_id": "W0305",
+    "note": ""
+   }
+  }
+ ]
+}

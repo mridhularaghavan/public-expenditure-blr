@@ -1,0 +1,201 @@
+{
+ "file": "093-23-000009__1",
+ "job_from_filename": "093-23-000009",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0633",
+    "W0637",
+    "W0556",
+    "W0574",
+    "W0641",
+    "W0643",
+    "W0554",
+    "W0637",
+    "W0556",
+    "W0552",
+    "W0641",
+    "W0099"
+   ],
+   "street_id": "W0556",
+   "segment_no": "81/S-W0556/S11834",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "7th A Crs",
+   "significant_landmark": "kallapa layout",
+   "total_length_m": 155.7,
+   "job_no": "093-23-000009",
+   "work_name": "Maintaince and Improvements of roads & drain in jagadhish nagar ward no 93 Hal Airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/135/282/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-26",
+   "dlp_to": "2024-05-26",
+   "contractor_name": "MAVINAKERECHIKKEGOWDADEVARAJEGOWDA",
+   "contractor_reg_no": "CBSC1CIVIL144972020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 45.93,
+     "start": [
+      12.968061320175574,
+      77.68717736005785
+     ],
+     "end": [
+      12.968054785675244,
+      77.6876011490822
+     ],
+     "from_landmark": "7th A cross",
+     "to_landmark": "bike garage",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 26.51,
+     "start": [
+      12.967836533265194,
+      77.687745988369
+     ],
+     "end": [
+      12.96780647453504,
+      77.68798872828484
+     ],
+     "from_landmark": "12th A cross kallappa layout",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "cc road"
+    },
+    {
+     "n": 1,
+     "length_m": 41.63,
+     "start": [
+      12.96803322182289,
+      77.68762059509756
+     ],
+     "end": [
+      12.96803322182289,
+      77.68800482153894
+     ],
+     "from_landmark": "7th A cross Kallappa layout",
+     "to_landmark": "12th cross kallappa layout",
+     "work_type": "Others",
+     "other_work": "new RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0556",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0556",
+     "series": "S11834"
+    },
+    "section3_street_id": "W0556",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0024",
+    "W0022",
+    "W0026",
+    "W0018",
+    "W0020",
+    "W0022",
+    "W0024"
+   ],
+   "street_id": "W0022",
+   "segment_no": "87/S-W0022/S11835",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "6th Crs",
+   "significant_landmark": "JAGADESH NAGAR",
+   "total_length_m": 259.28,
+   "job_no": "093-23-000009",
+   "work_name": "Maintaince and Improvements of roads & drain in jagadhish nagar ward no 93 Hal Airport",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/135/282/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-26",
+   "dlp_to": "2024-05-26",
+   "contractor_name": "MAVINAKERECHIKKEGOWDADEVARAJEGOWDA",
+   "contractor_reg_no": "CBSC1CIVIL144972020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 74.1,
+     "start": [
+      12.969048027757816,
+      77.66556411981584
+     ],
+     "end": [
+      12.96918525168115,
+      77.66489490866662
+     ],
+     "from_landmark": "7TH CROSS JAGADESH NAGAR",
+     "to_landmark": "END",
+     "work_type": "Routine Maintenance",
+     "other_work": "DESILT AND MISSING SLABS"
+    },
+    {
+     "n": 2,
+     "length_m": 74.33,
+     "start": [
+      12.969288496297382,
+      77.66561642289163
+     ],
+     "end": [
+      12.969410037372983,
+      77.66494184732439
+     ],
+     "from_landmark": "6TH CROSS JAGADESH NAGAR",
+     "to_landmark": "END",
+     "work_type": "Routine Maintenance",
+     "other_work": "DESILT AND MISSING SLAB"
+    },
+    {
+     "n": 3,
+     "length_m": 110.85,
+     "start": [
+      12.969796877390374,
+      77.66569554805757
+     ],
+     "end": [
+      12.968814093466401,
+      77.66552388668062
+     ],
+     "from_landmark": "5TH MAIN JAGADESH NAGAR",
+     "to_landmark": "END",
+     "work_type": "Routine Maintenance",
+     "other_work": "DESILT AND MISSING SLAB"
+    }
+   ],
+   "road": {
+    "road_key": "W0022",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0022",
+     "series": "S11835"
+    },
+    "section3_street_id": "W0022",
+    "note": ""
+   },
+   "job_no_as_read": "093-23-0000"
+  }
+ ]
+}

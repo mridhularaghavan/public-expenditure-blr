@@ -1,0 +1,116 @@
+{
+ "file": "179-23-000003__1",
+ "job_from_filename": "179-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0060",
+    "W0060",
+    "W0136",
+    "W0130",
+    "W0151",
+    "W0151"
+   ],
+   "street_id": "W0060",
+   "segment_no": "179/S-W0060/S5452",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Near Shalini ground",
+   "total_length_m": 274.16,
+   "job_no": "179-23-000003",
+   "work_name": "Improvements to drains and culverts at 9th A main road 5th Block Jayanagar and surrounding area in ward No. 179",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/JN/TEND/WO/PR/44/22-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 90,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2023-12-21",
+   "contractor_name": "BTRAVIKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL532021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 129.65,
+     "start": [
+      12.918551027015893,
+      77.58417785167696
+     ],
+     "end": [
+      12.919717010678648,
+      77.58427441120149
+     ],
+     "from_landmark": "42nd cross road",
+     "to_landmark": "46th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting work at cobble stone"
+    },
+    {
+     "n": 2,
+     "length_m": 130.82,
+     "start": [
+      12.919717010678648,
+      77.58427441120149
+     ],
+     "end": [
+      12.91854056973869,
+      77.58426904678345
+     ],
+     "from_landmark": "42nd cross road",
+     "to_landmark": "46th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting drain and kerb resetting"
+    },
+    {
+     "n": 3,
+     "length_m": 8.84,
+     "start": [
+      12.912169392231371,
+      77.57910043001176
+     ],
+     "end": [
+      12.912090960638457,
+      77.57908701896669
+     ],
+     "from_landmark": "5th A main road",
+     "to_landmark": "Masjid road",
+     "work_type": "Others",
+     "other_work": "Desilting and covering slab"
+    },
+    {
+     "n": 4,
+     "length_m": 4.85,
+     "start": [
+      12.911477886172442,
+      77.57893413305284
+     ],
+     "end": [
+      12.911471350189224,
+      77.57897838950157
+     ],
+     "from_landmark": "8th Cross road",
+     "to_landmark": "34th main road",
+     "work_type": "Others",
+     "other_work": "desilting precast covering slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0060",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "S",
+     "street_id": "W0060",
+     "series": "S5452"
+    },
+    "section3_street_id": "W0060",
+    "note": ""
+   }
+  }
+ ]
+}

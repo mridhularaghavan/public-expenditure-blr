@@ -1,0 +1,140 @@
+{
+ "file": "204-23-000008__1",
+ "job_from_filename": "204-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0078",
+    "W0076",
+    "W0110",
+    "W0131",
+    "W0127",
+    "W0076",
+    "W0074",
+    "W0131",
+    "W0076",
+    "W0074",
+    "W0127",
+    "W0114",
+    "W0129"
+   ],
+   "street_id": "W0127",
+   "segment_no": "181/S-W0127/S4202",
+   "ward_no": 181,
+   "ward_name": "Kumaraswamy Layout",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Minajnagar",
+   "total_length_m": 371.98,
+   "job_no": "204-23-000008",
+   "work_name": "Improvements to roads and drains in teachers colony and surrounding areas in Ward No-204 Kumaraswamy Layout (Old Ward No-181).",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/76/2022-23",
+   "work_order_date": "2023-03-06",
+   "extension_days": 0,
+   "dlp_from": "2023-05-19",
+   "dlp_to": "2024-05-18",
+   "contractor_name": "Jayanth",
+   "contractor_reg_no": "CBSC1Civil170422021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 168.42,
+     "start": [
+      12.910948470977905,
+      77.56138980388641
+     ],
+     "end": [
+      12.912454360145091,
+      77.56133615970613
+     ],
+     "from_landmark": "W0076",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete and Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 55.08,
+     "start": [
+      12.912530177241717,
+      77.56082251667976
+     ],
+     "end": [
+      12.912480503974113,
+      77.56132811307907
+     ],
+     "from_landmark": "W0131",
+     "to_landmark": "W0127",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete and Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 65.9,
+     "start": [
+      12.912705340790806,
+      77.56064414978029
+     ],
+     "end": [
+      12.912524948477172,
+      77.56109610199928
+     ],
+     "from_landmark": "W0131",
+     "to_landmark": "W00019",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 6,
+     "length_m": 52.11,
+     "start": [
+      12.912260895725332,
+      77.56077021360399
+     ],
+     "end": [
+      12.911798149140798,
+      77.56069511175157
+     ],
+     "from_landmark": "W0076",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 7,
+     "length_m": 30.47,
+     "start": [
+      12.910825594204525,
+      77.56078898906709
+     ],
+     "end": [
+      12.910846509404251,
+      77.56106927990915
+     ],
+     "from_landmark": "W0129",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    }
+   ],
+   "road": {
+    "road_key": "W0127",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "181",
+     "kind": "S",
+     "street_id": "W0127",
+     "series": "S4202"
+    },
+    "section3_street_id": "W0127",
+    "note": ""
+   }
+  }
+ ]
+}

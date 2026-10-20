@@ -1,0 +1,210 @@
+{
+ "file": "054-23-000006__1",
+ "job_from_filename": "054-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0845",
+    "W0851",
+    "W0855",
+    "W0861",
+    "W0877",
+    "W0887",
+    "W1241",
+    "W1156",
+    "W1162",
+    "W0843",
+    "W0837",
+    "W0831",
+    "W0827",
+    "W0863",
+    "W0871",
+    "W0883",
+    "W0889",
+    "W0856",
+    "W0946"
+   ],
+   "street_id": "W1162",
+   "segment_no": "54/S-W1162/S5264",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Sakethnagar Main road and Cross roads,BBMP office beside road Yellamma Temple road from sadaramangala Main road",
+   "total_length_m": 777.85,
+   "job_no": "054-23-000006",
+   "work_name": "Comprehensive development of roads and drains and other Civil Improvements works in Ward nO 54,82, 149 Under Manya Mukhya Manthrigala Nava Nagaraothana Yojane in Mahadevapura constituency Package No Amruth MDP-01 Go Sl.no 70 to 90 and sl.no 46to 53, 29 works.",
+   "sanctioned_amount": 16100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/07-01/185/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": 0,
+   "dlp_from": "2023-01-30",
+   "dlp_to": "2024-01-30",
+   "contractor_name": "RLOKESH",
+   "contractor_reg_no": "BBMPC1CIVIL2462021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 33.18,
+     "start": [
+      12.99845534354913,
+      77.71970987319948
+     ],
+     "end": [
+      12.99873759927585,
+      77.71980911493303
+     ],
+     "from_landmark": "6th Cross road",
+     "to_landmark": "ch 33 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 35.11,
+     "start": [
+      12.99839784697286,
+      77.71988958120347
+     ],
+     "end": [
+      12.998695783632884,
+      77.71999686956407
+     ],
+     "from_landmark": "5th Cross road",
+     "to_landmark": "ch 35 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 5,
+     "length_m": 28.06,
+     "start": [
+      12.99830114815546,
+      77.720165848732
+     ],
+     "end": [
+      12.998536361429462,
+      77.72025972604752
+     ],
+     "from_landmark": "4th Cross road",
+     "to_landmark": "CH 28 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 35.83,
+     "start": [
+      12.998193995367842,
+      77.72044211626054
+     ],
+     "end": [
+      12.998491932272554,
+      77.72056818008424
+     ],
+     "from_landmark": "3rd Cross road",
+     "to_landmark": "ch 36 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "NO"
+    },
+    {
+     "n": 7,
+     "length_m": 34.32,
+     "start": [
+      12.998084229049642,
+      77.7207237482071
+     ],
+     "end": [
+      12.998363871716982,
+      77.72085785865785
+     ],
+     "from_landmark": "2nd Cross road",
+     "to_landmark": "Ch 34 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 8,
+     "length_m": 34.38,
+     "start": [
+      12.997982303139281,
+      77.72100538015367
+     ],
+     "end": [
+      12.998267172886337,
+      77.72112876176836
+     ],
+     "from_landmark": "1st Cross road",
+     "to_landmark": "Ch 35 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 11,
+     "length_m": 28.92,
+     "start": [
+      12.994608270535165,
+      77.71683320403099
+     ],
+     "end": [
+      12.994603043493234,
+      77.71710008382799
+     ],
+     "from_landmark": "BBMP office beside road",
+     "to_landmark": "Ch 28 9 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "No"
+    },
+    {
+     "n": 1,
+     "length_m": 364.39,
+     "start": [
+      12.999158368791036,
+      77.72203266620637
+     ],
+     "end": [
+      12.999968544109315,
+      77.71879255771637
+     ],
+     "from_landmark": "Sakethnagar Main road",
+     "to_landmark": "CH 364",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain RHS L 66 Mts LHS 364 Mtrs"
+    },
+    {
+     "n": 9,
+     "length_m": 183.66,
+     "start": [
+      13.00110278511155,
+      77.73596405982973
+     ],
+     "end": [
+      13.001097558206384,
+      77.73765921592714
+     ],
+     "from_landmark": "Yellamma Temple road from sadaramangala Main road",
+     "to_landmark": "Ch LHS 176 RHS 182 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1162",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W1162",
+     "series": "S5264"
+    },
+    "section3_street_id": "W1162",
+    "note": ""
+   }
+  }
+ ]
+}

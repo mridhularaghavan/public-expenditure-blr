@@ -1,0 +1,929 @@
+{
+ "file": "052-23-000003__2",
+ "job_from_filename": "052-23-000003",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0717",
+    "W0721",
+    "W0539",
+    "W0535",
+    "W0548",
+    "W0529",
+    "W0533",
+    "W0531",
+    "W0527",
+    "W0556",
+    "W0554",
+    "W0541",
+    "W0544",
+    "W0344",
+    "W0204",
+    "W0172",
+    "W0177",
+    "W0541",
+    "W0537",
+    "W0531",
+    "W0752",
+    "W0697",
+    "W0548",
+    "W0527",
+    "W0740",
+    "W0689",
+    "W0687",
+    "W0685",
+    "W0734",
+    "W0752",
+    "W0697"
+   ],
+   "street_id": "W0740",
+   "segment_no": "52/S-W0740/S13496",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Crs",
+   "significant_landmark": "V B Layout Srinivasa Layout",
+   "total_length_m": 1466.82,
+   "job_no": "052-23-000003",
+   "work_name": "Improvements to roads and drains at K.R.Pura and Bhattarahalli Surrounding Layouts in Ward no. 52 K.R.Puram ( Nisarga Layout, K.R.Pura Extention, Pu College road, K.R.Inn Hotel road, Ravindra Layout,Krishna Theater roads, Muniyappa layout, Sri Krishnadevaraya Layout, Garuda royal app. Opposite, Srinivasa layout, Sharavathi layout, Bayyanna layout, RMS Colony, Basavanapura Cross roads Etc.., )",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/04(08)/102/2022-23",
+   "work_order_date": "2023-09-21",
+   "extension_days": 9,
+   "dlp_from": "2024-07-17",
+   "dlp_to": "2025-07-17",
+   "contractor_name": "SriPuttaswamyGowdaPSGConstructions",
+   "contractor_reg_no": "bbmp05",
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 44.07,
+     "start": [
+      13.017518644134851,
+      77.70929619669914
+     ],
+     "end": [
+      13.017127958531866,
+      77.70936459302904
+     ],
+     "from_landmark": "Gayathri Saw Mill road 2nd Cross",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 14,
+     "length_m": 42.95,
+     "start": [
+      13.017608802263455,
+      77.70907255136491
+     ],
+     "end": [
+      13.017225956650684,
+      77.70975485444069
+     ],
+     "from_landmark": "Gayathri saw mill road 3rd Cross",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 15,
+     "length_m": 80.3,
+     "start": [
+      13.013141362210494,
+      77.69637599587443
+     ],
+     "end": [
+      13.013848265808514,
+      77.69652754068375
+     ],
+     "from_landmark": "V B Layout 1st Cross",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 16,
+     "length_m": 88.62,
+     "start": [
+      13.013252428528487,
+      77.69582882523537
+     ],
+     "end": [
+      13.014029238032185,
+      77.69601188600063
+     ],
+     "from_landmark": "V B Layout 3rd Cross",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 17,
+     "length_m": 44.83,
+     "start": [
+      13.013746346375301,
+      77.69534602761269
+     ],
+     "end": [
+      13.013652266861316,
+      77.69574835896493
+     ],
+     "from_landmark": "V B Layout 1st main 1st Cross",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 18,
+     "length_m": 59.15,
+     "start": [
+      13.01441535522298,
+      77.69625127315523
+     ],
+     "end": [
+      13.014947163702473,
+      77.69623786211015
+     ],
+     "from_landmark": "V B Layout 1st Main",
+     "to_landmark": "Gangamma temple road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 26,
+     "length_m": 26.67,
+     "start": [
+      13.012873169513938,
+      77.69640784710647
+     ],
+     "end": [
+      13.012839849572792,
+      77.69665159285069
+     ],
+     "from_landmark": "V B Layout Cross road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 70,
+     "length_m": 17.17,
+     "start": [
+      13.021494717095056,
+      77.70735293626785
+     ],
+     "end": [
+      13.021442452336878,
+      77.70799800753595
+     ],
+     "from_landmark": "5th CRoss Srinivasa Layout",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drian Desilting and Missing Slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 132.53,
+     "start": [
+      13.022492971859638,
+      77.69177198410036
+     ],
+     "end": [
+      13.02130133743475,
+      77.69179612398149
+     ],
+     "from_landmark": "LVS Appartment OPP Road",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain with Slabs"
+    },
+    {
+     "n": 7,
+     "length_m": 68.38,
+     "start": [
+      13.014310822709549,
+      77.6962673664093
+     ],
+     "end": [
+      13.014236343266822,
+      77.69688293337823
+     ],
+     "from_landmark": "5th Cross End road V B Layout",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC Road Drian Desilting and Missing Slabs"
+    },
+    {
+     "n": 9,
+     "length_m": 35.99,
+     "start": [
+      13.013641813579769,
+      77.69560888409615
+     ],
+     "end": [
+      13.01332952159055,
+      77.69552171230318
+     ],
+     "from_landmark": "5th CRoss V B Layout",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC Road Drian Desilting and Missing Slabs"
+    },
+    {
+     "n": 1,
+     "length_m": 98.98,
+     "start": [
+      13.016343972186355,
+      77.70857602357866
+     ],
+     "end": [
+      13.015475051089389,
+      77.70877450704576
+     ],
+     "from_landmark": "Gayathri Saw mill End",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain with Slabs and CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 37.61,
+     "start": [
+      13.013728053139271,
+      77.69531652331352
+     ],
+     "end": [
+      13.013401387982753,
+      77.69526666931152
+     ],
+     "from_landmark": "4th Cross V B Layout",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC Road Drian Desilting and Missing Slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 91.85,
+     "start": [
+      13.01646679687744,
+      77.70706862211229
+     ],
+     "end": [
+      13.01668369990722,
+      77.70788669586183
+     ],
+     "from_landmark": "Gayathri Saw mill road Slum Area",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain with Slabs and CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 146.69,
+     "start": [
+      13.017012974023048,
+      77.7068942785263
+     ],
+     "end": [
+      13.017378833638666,
+      77.70819514989854
+     ],
+     "from_landmark": "1st Cross Gayathri Saw mill Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain with Slabs and CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 7.84,
+     "start": [
+      13.015450224727564,
+      77.70874701440336
+     ],
+     "end": [
+      13.015459371282216,
+      77.70881876349449
+     ],
+     "from_landmark": "GAyathri saw mill End road",
+     "to_landmark": "main",
+     "work_type": "Others",
+     "other_work": "2 Nos RCC Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0740",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0740",
+     "series": "S13496"
+    },
+    "section3_street_id": "W0740",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0553",
+    "W0558",
+    "W0541",
+    "W0549",
+    "W0551",
+    "W0706",
+    "W0702",
+    "W0675",
+    "W0750",
+    "W0725",
+    "W0729",
+    "W0691",
+    "W0719",
+    "W0711",
+    "W0693",
+    "W0709",
+    "W0715",
+    "W0705",
+    "W0699",
+    "W0695",
+    "W0702",
+    "W0673",
+    "W0675",
+    "W0669",
+    "W0663",
+    "W0683",
+    "W0667",
+    "W0706",
+    "W0702",
+    "W0673",
+    "W0706",
+    "W0702",
+    "W0667",
+    "W0706",
+    "W0702",
+    "W0694",
+    "W0663",
+    "W0706",
+    "W0659",
+    "W0665",
+    "W0706",
+    "W0671",
+    "W0706",
+    "W0659",
+    "W0677",
+    "W0660",
+    "W0633",
+    "10643",
+    "W0639",
+    "W0635",
+    "W0633",
+    "W0639",
+    "W0631",
+    "W0635",
+    "W0633",
+    "W0658",
+    "W0631",
+    "W0633",
+    "W0658",
+    "W0652",
+    "W0627",
+    "W0629",
+    "W0149",
+    "W0111",
+    "W0093",
+    "W0119",
+    "W0109",
+    "W0373",
+    "W0123",
+    "W0107",
+    "W0127",
+    "W0125",
+    "W0095",
+    "W0117",
+    "W0113",
+    "W0344",
+    "W0342",
+    "W0109",
+    "W0344",
+    "W0342",
+    "W0352",
+    "W0356",
+    "W0364",
+    "W0354",
+    "W0360",
+    "W0350",
+    "W0144",
+    "W0129",
+    "W0135",
+    "W0131",
+    "W0133",
+    "W0133",
+    "W0131"
+   ],
+   "street_id": "W0553",
+   "segment_no": "52/S-W0553/S13493",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Gangothri Layout, V B Layout, Ajith Layout; Vinayaka layout, Nisarga Layout, Bhatarahalli, Srinivasa Layout, Sharavathi Layout, Manjunatha Layout",
+   "total_length_m": 2843.64,
+   "job_no": "052-23-000003",
+   "work_name": "Improvements to roads and drains at K.R.Pura and Bhattarahalli Surrounding Layouts in Ward no. 52 K.R.Puram ( Nisarga Layout, K.R.Pura Extention, Pu College road, K.R.Inn Hotel road, Ravindra Layout,Krishna Theater roads, Muniyappa layout, Sri Krishnadevaraya Layout, Garuda royal app. Opposite, Srinivasa layout, Sharavathi layout, Bayyanna layout, RMS Colony, Basavanapura Cross roads Etc.., )",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/04(08)/102/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": 9,
+   "dlp_from": "2024-07-17",
+   "dlp_to": "2025-07-16",
+   "contractor_name": "SriPuttaswamyGowdaPSGConstructions",
+   "contractor_reg_no": "bbmp05",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 389.81,
+     "start": [
+      13.012456669927722,
+      77.6969124376774
+     ],
+     "end": [
+      13.015885992348739,
+      77.69762121140958
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Gangothri Road"
+    },
+    {
+     "n": 2,
+     "length_m": 207.98,
+     "start": [
+      13.01424810318032,
+      77.69692450761796
+     ],
+     "end": [
+      13.016060429847434,
+      77.6973992586136
+     ],
+     "from_landmark": "VB Layout main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "V B Layout 1st Main"
+    },
+    {
+     "n": 5,
+     "length_m": 36.86,
+     "start": [
+      13.014367008940992,
+      77.70609229803087
+     ],
+     "end": [
+      13.014039691297373,
+      77.7061459421115
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka layout 12th A Cross"
+    },
+    {
+     "n": 3,
+     "length_m": 297.76,
+     "start": [
+      13.014065171129461,
+      77.70663142204286
+     ],
+     "end": [
+      13.014406208629817,
+      77.70614594640199
+     ],
+     "from_landmark": "Vinayaka Layout main",
+     "to_landmark": "Basavanapura Main",
+     "work_type": "Asphalting",
+     "other_work": "Ajith Layout Main road"
+    },
+    {
+     "n": 4,
+     "length_m": 115.02,
+     "start": [
+      13.01390771879188,
+      77.70552165806293
+     ],
+     "end": [
+      13.014087384314267,
+      77.7065672166455
+     ],
+     "from_landmark": "Vinayaka Layuot main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka Layout 12th Cross"
+    },
+    {
+     "n": null,
+     "length_m": 39.13,
+     "start": [
+      13.014006371513016,
+      77.70595818758011
+     ],
+     "end": [
+      13.014352635720199,
+      77.70589381456377
+     ],
+     "from_landmark": "MAin",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka Layout 12th B Cross"
+    },
+    {
+     "n": 7,
+     "length_m": 42.48,
+     "start": [
+      13.013959331809813,
+      77.70568996667863
+     ],
+     "end": [
+      13.014335975849615,
+      77.70562425255777
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka Layout 12th C cross"
+    },
+    {
+     "n": 8,
+     "length_m": 44.99,
+     "start": [
+      13.013923398697207,
+      77.70551629364492
+     ],
+     "end": [
+      13.01431016938119,
+      77.70539425313474
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka layout 12th D Cross"
+    },
+    {
+     "n": 9,
+     "length_m": 43.15,
+     "start": [
+      13.014742019043345,
+      77.70544588565828
+     ],
+     "end": [
+      13.014361455651235,
+      77.70552366971971
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka Layout 12th F Cross"
+    },
+    {
+     "n": 10,
+     "length_m": 40.84,
+     "start": [
+      13.014757045568734,
+      77.7056846022606
+     ],
+     "end": [
+      13.01439297873552,
+      77.7057345584035
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka Layout 12th E Cross"
+    },
+    {
+     "n": 11,
+     "length_m": 41.79,
+     "start": [
+      13.01476651881252,
+      77.70592734217645
+     ],
+     "end": [
+      13.014393305399592,
+      77.70597277209164
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Vinayaka Layuot 12th G Cross"
+    },
+    {
+     "n": 12,
+     "length_m": 154.07,
+     "start": [
+      13.011788309129471,
+      77.70090892910959
+     ],
+     "end": [
+      13.012620656514988,
+      77.70159490406513
+     ],
+     "from_landmark": "Deepa Hospital",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Deepa Hospital Road"
+    },
+    {
+     "n": 13,
+     "length_m": 119.04,
+     "start": [
+      13.011754335707439,
+      77.70093239843845
+     ],
+     "end": [
+      13.01072794416649,
+      77.7012301236391
+     ],
+     "from_landmark": "MAIN",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Silicon city College road"
+    },
+    {
+     "n": 14,
+     "length_m": 28.67,
+     "start": [
+      13.010867758413745,
+      77.70088076591493
+     ],
+     "end": [
+      13.010946158891725,
+      77.70113289356233
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Towards Nisarga Layout"
+    },
+    {
+     "n": 15,
+     "length_m": 86.62,
+     "start": [
+      13.010876905137449,
+      77.7008566260338
+     ],
+     "end": [
+      13.011622688653109,
+      77.70062562078238
+     ],
+     "from_landmark": "7th Main turning",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "7th Main Nisarga Layout"
+    },
+    {
+     "n": 16,
+     "length_m": 122.65,
+     "start": [
+      13.010320261051504,
+      77.70077683031559
+     ],
+     "end": [
+      13.011328687535023,
+      77.70031817257404
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "6th Cross Nisarga Layout"
+    },
+    {
+     "n": 17,
+     "length_m": 386.35,
+     "start": [
+      13.022044803006086,
+      77.70604670047761
+     ],
+     "end": [
+      13.02235839062728,
+      77.70950943231584
+     ],
+     "from_landmark": "GCC Main road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Anjaneya Temple road Bhattarahalli"
+    },
+    {
+     "n": 18,
+     "length_m": 69.89,
+     "start": [
+      13.02217611787078,
+      77.70721144974233
+     ],
+     "end": [
+      13.021548941769995,
+      77.70716920495035
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "11th Cross Bhattarahalli"
+    },
+    {
+     "n": 20,
+     "length_m": 79.23,
+     "start": [
+      13.021432652693502,
+      77.70800471305849
+     ],
+     "end": [
+      13.021498636951467,
+      77.70727649331093
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "5th Cross Srinivasa Layout"
+    },
+    {
+     "n": 21,
+     "length_m": 71.98,
+     "start": [
+      13.021758653955384,
+      77.70721346139909
+     ],
+     "end": [
+      13.021652817921401,
+      77.70786792039873
+     ],
+     "from_landmark": "main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "5th A Cross Srinivasa Layout"
+    },
+    {
+     "n": 23,
+     "length_m": 48.82,
+     "start": [
+      13.020914577661328,
+      77.70746089518072
+     ],
+     "end": [
+      13.02091065779568,
+      77.70791150629522
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "4th Cross Srinivasa Layout"
+    },
+    {
+     "n": null,
+     "length_m": 46.27,
+     "start": [
+      13.020621894188247,
+      77.70744681358337
+     ],
+     "end": [
+      13.02062254749994,
+      77.707873955369
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "3rd Cross Srinivasa Layout"
+    },
+    {
+     "n": 26,
+     "length_m": 49.24,
+     "start": [
+      13.020080298188937,
+      77.70733349025251
+     ],
+     "end": [
+      13.020120803600163,
+      77.70778611302376
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "1st Cross Srinivasa Layout"
+    },
+    {
+     "n": 28,
+     "length_m": 32.05,
+     "start": [
+      13.020708457974663,
+      77.7068553864956
+     ],
+     "end": [
+      13.020701271548255,
+      77.7071511000395
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "1st Cross Sharavathi Layout"
+    },
+    {
+     "n": 29,
+     "length_m": 31.89,
+     "start": [
+      13.02042132741218,
+      77.70685639232399
+     ],
+     "end": [
+      13.020418714163203,
+      77.70715076476337
+     ],
+     "from_landmark": "Mian",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "2nd Cross Sharavathi Layout"
+    },
+    {
+     "n": 31,
+     "length_m": 83.05,
+     "start": [
+      13.021002121311556,
+      77.70665287971498
+     ],
+     "end": [
+      13.021070065615783,
+      77.70588945597412
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "1st main Sharavathi Layout"
+    },
+    {
+     "n": 32,
+     "length_m": 58.66,
+     "start": [
+      13.021439839098688,
+      77.70868934690954
+     ],
+     "end": [
+      13.021373201515328,
+      77.70922645926477
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Manjunatha Layout Main road"
+    },
+    {
+     "n": 34,
+     "length_m": 38.19,
+     "start": [
+      13.021040666640273,
+      77.70879730582237
+     ],
+     "end": [
+      13.021377938010806,
+      77.70886385813355
+     ],
+     "from_landmark": "Main",
+     "to_landmark": "end",
+     "work_type": "Asphalting",
+     "other_work": "Manjunatha layout 1st Cross"
+    },
+    {
+     "n": 35,
+     "length_m": 37.16,
+     "start": [
+      13.02140848023816,
+      77.70866688340904
+     ],
+     "end": [
+      13.021081171894506,
+      77.70859748125078
+     ],
+     "from_landmark": "Manjunatha Layout Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Manjunatha Layout 2nd Cross"
+    }
+   ],
+   "road": {
+    "road_key": "W0553",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0553",
+     "series": "S13493"
+    },
+    "section3_street_id": "W0553",
+    "note": ""
+   }
+  }
+ ]
+}

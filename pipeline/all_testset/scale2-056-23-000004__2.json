@@ -1,0 +1,188 @@
+{
+ "file": "056-23-000004__2",
+ "job_from_filename": "056-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0112",
+    "W0116",
+    "W0149",
+    "W0108",
+    "W0203",
+    "W0167",
+    "W0120",
+    "W0120",
+    "W0169",
+    "W0150",
+    "W0120",
+    "W0171",
+    "W0120",
+    "W0189",
+    "W0120",
+    "W0181",
+    "W0185",
+    "W0167",
+    "W0120",
+    "W0175",
+    "W0171",
+    "W0191",
+    "W0187",
+    "W0181",
+    "W0169",
+    "W0189",
+    "W0173",
+    "W0177",
+    "W0185",
+    "W0179"
+   ],
+   "street_id": "W0102",
+   "segment_no": "75/S-W0102/S3101",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Karnataka Layout and Surrounding area Shankarmutt",
+   "total_length_m": 1000.86,
+   "job_no": "056-23-000004",
+   "work_name": "REASPHALTING OF 1ST C CROSS BHAGYADABAGILU ROAD AND CONNECTING ROADS OF SATHYANARAYANA LAYOUT IN WARD NO.56 SHANKARMUTT",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/136/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2025-04-19",
+   "contractor_name": "RANGANATH",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 137.94,
+     "start": [
+      13.001358903330066,
+      77.5381869631869
+     ],
+     "end": [
+      13.000146253330065,
+      77.53819942474365
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 158.31,
+     "start": [
+      13.000344882712385,
+      77.53846764564516
+     ],
+     "end": [
+      12.999111326271962,
+      77.53819942474365
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 162.49,
+     "start": [
+      13.000261251961017,
+      77.53516316413881
+     ],
+     "end": [
+      12.99896333410021,
+      null
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 164.31,
+     "start": [
+      13.000188075030454,
+      77.53543138049403
+     ],
+     "end": [
+      12.9988813404948,
+      null
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of Road",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 73.3,
+     "start": [
+      13.00055395095331,
+      null
+     ],
+     "end": [
+      12.99990582095331,
+      null
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of Road",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 74.15,
+     "start": [
+      13.00063759796721,
+      null
+     ],
+     "end": [
+      12.99997899796721,
+      null
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of road",
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 230.36,
+     "start": [
+      13.000438967273974,
+      null
+     ],
+     "end": [
+      12.999832643917955,
+      null
+     ],
+     "from_landmark": null,
+     "to_landmark": "end",
+     "work_type": "Resurfacing of road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0102",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0102",
+     "series": "S3101"
+    },
+    "section3_street_id": "W0102",
+    "note": ""
+   }
+  }
+ ]
+}

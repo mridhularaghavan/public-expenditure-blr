@@ -1,0 +1,98 @@
+{
+ "file": "155-23-000005__WB-RH--56698285-Road History.pdf",
+ "job_from_filename": "155-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0047",
+    "W0095",
+    "W0091"
+   ],
+   "street_id": "W0091",
+   "segment_no": "131/S-W0091/S13708",
+   "ward_no": 131,
+   "ward_name": "Nayandahalli",
+   "zone": "West",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "ITI LAYOUT VINAYAKA LAYOUT GANGODANAHALLI",
+   "total_length_m": 491.38,
+   "job_no": "155-23-000005",
+   "work_name": "IMPROVEMENTS OF FOOTPATH IN WARD JURISDICITON ROAD IN WARD NO 155 NAYANDAHALLI",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/GRN/WO/170/2022-23",
+   "work_order_date": "2023-01-31",
+   "extension_days": 0,
+   "dlp_from": "2024-07-26",
+   "dlp_to": "2025-07-31",
+   "contractor_name": "RMANOHAR",
+   "contractor_reg_no": "CBSC1CIVIL140282020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 164.68,
+     "start": [
+      12.949476507705034,
+      77.52088844776155
+     ],
+     "end": [
+      12.94801266609107,
+      77.52065777778627
+     ],
+     "from_landmark": "ITI Layout 2nd Main road LHS",
+     "to_landmark": "1st cross to dead end",
+     "work_type": "Others",
+     "other_work": "NEW DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 184.9,
+     "start": [
+      12.945863940148095,
+      77.51850664615633
+     ],
+     "end": [
+      12.944206637655286,
+      77.51836717128755
+     ],
+     "from_landmark": "7th cross to 6th cross vinayakalayout LHS",
+     "to_landmark": "Vinayaka layout cross road",
+     "work_type": "Others",
+     "other_work": "NEW DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 141.8,
+     "start": [
+      12.946120115259928,
+      77.52560377120972
+     ],
+     "end": [
+      12.94492288645688,
+      77.52515316009523
+     ],
+     "from_landmark": "1st cross Gangodanahali RHS",
+     "to_landmark": "underpass",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0091",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "131",
+     "kind": "S",
+     "street_id": "W0091",
+     "series": "S13708"
+    },
+    "section3_street_id": "W0091",
+    "note": ""
+   }
+  }
+ ]
+}

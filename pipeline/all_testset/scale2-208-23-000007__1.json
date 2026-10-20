@@ -1,0 +1,172 @@
+{
+ "file": "208-23-000007__1",
+ "job_from_filename": "208-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0150",
+    "W0269",
+    "W0269",
+    "W0148",
+    "W0205",
+    "W0267",
+    "W0277",
+    "W0154",
+    "W0152",
+    "W0275",
+    "W0275",
+    "W0230",
+    "W0228"
+   ],
+   "street_id": "W0150",
+   "segment_no": "161/S-W0150/S5533",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": "3rd Crs Aanjeneya Hbcs",
+   "significant_landmark": "Anjaneya Nagar",
+   "total_length_m": 557.67,
+   "job_no": "208-23-000007",
+   "work_name": "Improvements to roads and drains T.G layout and surrounding area in Ward No-208 Deen Dayalu Ward (Old Ward No-161 and 183).",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/Wo/95/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-06-02",
+   "dlp_to": "2024-06-01",
+   "contractor_name": "ChethanM",
+   "contractor_reg_no": "CBSC2Civil85692022",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 75.52,
+     "start": [
+      12.927503602807727,
+      77.54459716379644
+     ],
+     "end": [
+      12.927620262594228,
+      77.54391085356475
+     ],
+     "from_landmark": "3rd main",
+     "to_landmark": "W0205",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R and R"
+    },
+    {
+     "n": 13,
+     "length_m": 12.5,
+     "start": [
+      12.927490531679785,
+      77.54463337361814
+     ],
+     "end": [
+      12.927454586074443,
+      77.54474267363548
+     ],
+     "from_landmark": "3rd Main",
+     "to_landmark": "w0205",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R and R"
+    },
+    {
+     "n": 16,
+     "length_m": 213.33,
+     "start": [
+      12.928090495746673,
+      77.54402518272401
+     ],
+     "end": [
+      12.927558501537582,
+      77.54591614007951
+     ],
+     "from_landmark": "ittamadu. Main Road",
+     "to_landmark": "w0205",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 19,
+     "length_m": 64.02,
+     "start": [
+      12.926927818973208,
+      77.54451099783182
+     ],
+     "end": [
+      12.927455893187458,
+      77.54474644549191
+     ],
+     "from_landmark": "W0150",
+     "to_landmark": "w0154",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 22,
+     "length_m": 82.55,
+     "start": [
+      12.926196731711153,
+      77.54404638893902
+     ],
+     "end": [
+      12.926924959657438,
+      77.54419458098711
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R R"
+    },
+    {
+     "n": 31,
+     "length_m": 107.25,
+     "start": [
+      12.925193923877153,
+      77.54378646612169
+     ],
+     "end": [
+      12.926127209277624,
+      77.54403457045555
+     ],
+     "from_landmark": "W0154",
+     "to_landmark": "W0182",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 33,
+     "length_m": 2.5,
+     "start": [
+      12.920952921275534,
+      77.54219055175783
+     ],
+     "end": [
+      12.920932660495378,
+      77.54218049347402
+     ],
+     "from_landmark": "ittamadu Main Road",
+     "to_landmark": "19th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and R R and New SSM Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0150",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0150",
+     "series": "S5533"
+    },
+    "section3_street_id": "W0150",
+    "note": ""
+   }
+  }
+ ]
+}

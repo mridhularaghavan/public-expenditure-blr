@@ -1,0 +1,120 @@
+{
+ "file": "011-23-000012__1",
+ "job_from_filename": "011-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0420",
+    "W0765",
+    "W0759",
+    "W0761",
+    "W0414",
+    "W0759",
+    "W0661",
+    "W0657",
+    "W0659",
+    "W0661"
+   ],
+   "street_id": "W0661",
+   "segment_no": "9/S-W0661/S5525",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Canara Bank Layout, GP Raja Rathnam Road",
+   "total_length_m": 335.18,
+   "job_no": "011-23-000012",
+   "work_name": "Improvements to Roads, Drains and Construction of Culverts in Somanna Garden and Surrounding Areas in Ward No 11, Byatarayanapura",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/206/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2024-06-25",
+   "contractor_name": "Sambashiva",
+   "contractor_reg_no": "CBSC1CIVIL157772020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 103.19,
+     "start": [
+      13.067143767693361,
+      77.57709145545961
+     ],
+     "end": [
+      13.067734249686085,
+      77.57635653018953
+     ],
+     "from_landmark": "12th Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 56.61,
+     "start": [
+      13.067551357184458,
+      77.57663816213609
+     ],
+     "end": [
+      13.067914529305057,
+      77.57690101861955
+     ],
+     "from_landmark": "4th Cross GP RajaRathnam Road",
+     "to_landmark": "12th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 126.2,
+     "start": [
+      13.069273154082355,
+      77.5796288251877
+     ],
+     "end": [
+      13.070182383409971,
+      77.5789314508433
+     ],
+     "from_landmark": "2nd Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 49.18,
+     "start": [
+      13.070192834302313,
+      77.57889389991762
+     ],
+     "end": [
+      13.0697643473535,
+      77.57878124713899
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0661",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0661",
+     "series": "S5525"
+    },
+    "section3_street_id": "W0661",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "file": "218-23-000012__1",
+ "job_from_filename": "218-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0024",
+    "W0103",
+    "W0175",
+    "W0177",
+    "W0172",
+    "W0175",
+    "W0177",
+    "W0171"
+   ],
+   "street_id": "W0175",
+   "segment_no": "184/S-W0175/S12070",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "3rd Crs",
+   "significant_landmark": "HMS LAYOUT AND GT LAYOUT",
+   "total_length_m": 390.48,
+   "job_no": "218-23-000012",
+   "work_name": "Improvements Roads, Drains and Culverts in Ward No 218 Subramanyapura",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/ONLINEWO/247/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 3,
+   "dlp_from": "2023-09-14",
+   "dlp_to": "2024-09-14",
+   "contractor_name": "PRAKASH",
+   "contractor_reg_no": "CBSC1CIVIL120002020",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 90.54,
+     "start": [
+      12.914012527578729,
+      77.53220468759538
+     ],
+     "end": [
+      12.91367265967166,
+      77.53296375274658
+     ],
+     "from_landmark": "GT LAYOUT MAIN ROAD",
+     "to_landmark": "CROSS ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 29.07,
+     "start": [
+      12.912375928641614,
+      77.53730893135072
+     ],
+     "end": [
+      12.912124947665083,
+      77.5372338294983
+     ],
+     "from_landmark": "1ST A CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 1,
+     "length_m": 61.18,
+     "start": [
+      12.915455653850815,
+      77.5438079237938
+     ],
+     "end": [
+      12.914927554261679,
+      77.54364967346193
+     ],
+     "from_landmark": "W0175",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 54.38,
+     "start": [
+      12.915352386939746,
+      77.5441311299801
+     ],
+     "end": [
+      12.91488572454355,
+      77.54398360848427
+     ],
+     "from_landmark": "W0172",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 80.11,
+     "start": [
+      12.915513169580258,
+      77.54372209310533
+     ],
+     "end": [
+      12.915306635762958,
+      77.54443019628526
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "MR SANNIDI APARTMENT ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 75.2,
+     "start": [
+      12.915487026068515,
+      77.54361480474473
+     ],
+     "end": [
+      12.914843894818413,
+      77.54340022802354
+     ],
+     "from_landmark": "W0172",
+     "to_landmark": "ESSAR PETROL BUNK ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "2 SIDE DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0175",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0175",
+     "series": "S12070"
+    },
+    "section3_street_id": "W0175",
+    "note": ""
+   }
+  }
+ ]
+}

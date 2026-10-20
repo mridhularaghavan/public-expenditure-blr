@@ -1,0 +1,276 @@
+{
+ "file": "053-23-000001__2",
+ "job_from_filename": "053-23-000001",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0130"
+   ],
+   "street_id": "W0130",
+   "segment_no": "53/S-W0130/S7568",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "1st Main Road Vinayaka Nagar",
+   "total_length_m": 139.21,
+   "job_no": "053-23-000001",
+   "work_name": "Improvements to Roads and Drains & Restoration of BWSSB Road Cut Portions at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Medahalli Surrounding Areas .\n2)Annapoorneshwari Layout,Friends layout,and Nagarajuna Layout and Seegehalli Surrounding Areas.",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 139.21,
+     "start": [
+      13.02867579001764,
+      77.71758288145067
+     ],
+     "end": [
+      13.02852292000119,
+      77.7188488841057
+     ],
+     "from_landmark": "Medahalli Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0130",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0130",
+     "series": "S7568"
+    },
+    "section3_street_id": "W0130",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0034",
+    "W0030",
+    "W0032",
+    "W0028",
+    "W0024",
+    "W0026",
+    "W0022",
+    "W0013",
+    "W0031",
+    "W0033",
+    "W0029",
+    "W0017",
+    "W0021",
+    "W0019",
+    "W0015",
+    "W0011",
+    "W0025",
+    "W0027"
+   ],
+   "street_id": "W0011",
+   "segment_no": "53/S-W0011/S7567",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "Karnashree Main Rd",
+   "significant_landmark": "Karunashree Layout Main Road",
+   "total_length_m": 502.62,
+   "job_no": "053-23-000001",
+   "work_name": "Improvements to Roads and Drains & Restoration of BWSSB Road Cut Portions at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Medahalli Surrounding Areas .\n2)Annapoorneshwari Layout,Friends layout,and Nagarajuna Layout and Seegehalli Surrounding Areas.",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 502.62,
+     "start": [
+      13.03000588583567,
+      77.71741926670076
+     ],
+     "end": [
+      13.031835082558862,
+      77.72080421447755
+     ],
+     "from_landmark": "Medahalli Main Road",
+     "to_landmark": "Appartment",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0011",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0011",
+     "series": "S7567"
+    },
+    "section3_street_id": "W0011",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0146",
+    "W0068",
+    "W0064",
+    "W0074",
+    "W0076",
+    "W0062",
+    "W0078",
+    "W0060",
+    "W0080",
+    "W0082",
+    "W0058",
+    "W0056",
+    "W0084",
+    "W0086",
+    "W0162",
+    "W0070",
+    "W0158",
+    "W0154",
+    "W0148",
+    "W0038",
+    "W0066",
+    "W0037",
+    "W0121"
+   ],
+   "street_id": "W0162",
+   "segment_no": "53/S-W0162/S7566",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Kanakappa Layout Main Road",
+   "total_length_m": 462.96,
+   "job_no": "053-23-000001",
+   "work_name": "Improvements to Roads and Drains & Restoration of BWSSB Road Cut Portions at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Medahalli Surrounding Areas .\n2)Annapoorneshwari Layout,Friends layout,and Nagarajuna Layout and Seegehalli Surrounding Areas.",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 462.96,
+     "start": [
+      13.028485029127818,
+      77.71901786327363
+     ],
+     "end": [
+      13.031165467469497,
+      77.72119916975498
+     ],
+     "from_landmark": "Medahalli Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0162",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0162",
+     "series": "S7566"
+    },
+    "section3_street_id": "W0162",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0178",
+    "W0155",
+    "W0157"
+   ],
+   "street_id": "W0178",
+   "segment_no": "53/S-W0178/S7569",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "2nd Main Road Manjunath Nagar",
+   "total_length_m": 189.03,
+   "job_no": "053-23-000001",
+   "work_name": "Improvements to Roads and Drains & Restoration of BWSSB Road Cut Portions at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Medahalli Surrounding Areas .\n2)Annapoorneshwari Layout,Friends layout,and Nagarajuna Layout and Seegehalli Surrounding Areas.",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 189.03,
+     "start": [
+      13.0224851321782,
+      77.71656900644304
+     ],
+     "end": [
+      13.022553076075724,
+      77.71831244230272
+     ],
+     "from_landmark": "RTO Office Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Desilting CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0178",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0178",
+     "series": "S7569"
+    },
+    "section3_street_id": "W0178",
+    "note": ""
+   }
+  }
+ ]
+}

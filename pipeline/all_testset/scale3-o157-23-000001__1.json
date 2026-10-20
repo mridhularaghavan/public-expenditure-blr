@@ -1,0 +1,182 @@
+{
+ "file": "o157-23-000001__1",
+ "job_from_filename": "o157-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0323",
+    "W0101",
+    "W0161",
+    "W0159",
+    "W0169",
+    "W0167",
+    "W0165",
+    "W0163"
+   ],
+   "street_id": "W0101",
+   "segment_no": "158/S-W0101/S12420",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "NTY Lyt main road and veerabadranagara",
+   "total_length_m": 1120.38,
+   "job_no": "157-23-000001",
+   "work_name": "Comprehensive development and improvements to roads drains footpaths in and surrounding area and driilling borewells for water supply in ward no 157 and 158 in vijayanagar assembly constituency-Package-04",
+   "sanctioned_amount": 119000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/60/22-23",
+   "work_order_date": "2022-12-23",
+   "extension_days": 0,
+   "dlp_from": "2023-11-28",
+   "dlp_to": "2024-11-28",
+   "contractor_name": "HSrinivasReddy",
+   "contractor_reg_no": "BBMPC1CIVIL22021",
+   "segments": [
+    {
+     "n": 29,
+     "length_m": 51.71,
+     "start": [
+      12.94318976994594,
+      77.54684954881668
+     ],
+     "end": [
+      12.942742765090367,
+      77.54671812057497
+     ],
+     "from_landmark": "21st main road",
+     "to_landmark": "50 feet road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 31,
+     "length_m": 66.41,
+     "start": [
+      12.94813552455709,
+      77.53121227025987
+     ],
+     "end": [
+      12.94761795018397,
+      77.53090649843217
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 27,
+     "length_m": 130.9,
+     "start": [
+      12.9469618316306,
+      77.53578543663026
+     ],
+     "end": [
+      12.945811659480682,
+      77.53552794456483
+     ],
+     "from_landmark": "6th cross road",
+     "to_landmark": "1st main",
+     "work_type": "Routine Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 28,
+     "length_m": 132.16,
+     "start": [
+      12.947029796182456,
+      77.53551185131074
+     ],
+     "end": [
+      12.945869168214243,
+      77.53524899482728
+     ],
+     "from_landmark": "7th cross road",
+     "to_landmark": "1st main",
+     "work_type": "Routine Maintenance",
+     "other_work": "drain and culverts"
+    },
+    {
+     "n": 23,
+     "length_m": 63.48,
+     "start": [
+      12.94649130730171,
+      77.53692805767061
+     ],
+     "end": [
+      12.94594236112867,
+      77.53676712512971
+     ],
+     "from_landmark": "2nd cross road",
+     "to_landmark": "1st main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 24,
+     "length_m": 103.69,
+     "start": [
+      12.946574956136223,
+      77.53667593002321
+     ],
+     "end": [
+      12.94568618583416,
+      77.5363862514496
+     ],
+     "from_landmark": "3rd cross road",
+     "to_landmark": "1st main",
+     "work_type": "Routine Maintenance",
+     "other_work": "culverts"
+    },
+    {
+     "n": 25,
+     "length_m": 43.14,
+     "start": [
+      12.94683635856308,
+      77.53639161586763
+     ],
+     "end": [
+      12.946459938981548,
+      77.53629505634308
+     ],
+     "from_landmark": "4th cross road",
+     "to_landmark": "1st main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    },
+    {
+     "n": null,
+     "length_m": 123.84,
+     "start": [
+      12.946893867060197,
+      77.53607511520386
+     ],
+     "end": [
+      12.945806431413352,
+      77.5358283519745
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "1st main",
+     "work_type": "Routine Maintenance",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0101",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0101",
+     "series": "S12420"
+    },
+    "section3_street_id": "W0101",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "file": "240-23-000002__2",
+ "job_from_filename": "240-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0190",
+    "W0194",
+    "W0117",
+    "W0184",
+    "W0188",
+    "W0182"
+   ],
+   "street_id": "W0117",
+   "segment_no": "187/S-W0117/S5385",
+   "ward_no": 187,
+   "ward_name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "street_name": "15th Main Rd",
+   "significant_landmark": "VINAYAKA NAGARA",
+   "total_length_m": 342.9,
+   "job_no": "240-23-000002",
+   "work_name": "CONSTRUCTION OF CC DRAINS AT 15TH MAIN ROAD IN WARD NO 240 VINAYAKA NAGARA",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/WO/121/2022-23",
+   "work_order_date": "2023-01-17",
+   "extension_days": 0,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2024-05-05",
+   "contractor_name": "SATISHG",
+   "contractor_reg_no": "CBSC1CIVIL110392017",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 342.9,
+     "start": [
+      12.899894548534222,
+      77.59214401245119
+     ],
+     "end": [
+      12.90295874060192,
+      77.5918221473694
+     ],
+     "from_landmark": "Puttenahalli main road",
+     "to_landmark": "udupi hote",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0117",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0117",
+     "series": "S5385"
+    },
+    "section3_street_id": "W0117",
+    "note": ""
+   }
+  }
+ ]
+}

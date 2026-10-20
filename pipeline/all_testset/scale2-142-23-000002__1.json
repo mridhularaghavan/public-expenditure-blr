@@ -1,0 +1,178 @@
+{
+ "file": "142-23-000002__1",
+ "job_from_filename": "142-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0182",
+    "W0177",
+    "W0200",
+    "W0204",
+    "W0198",
+    "W0184",
+    "W0190",
+    "W0192",
+    "W0186",
+    "W0339",
+    "W0028",
+    "W0025",
+    "W0023",
+    "W0027",
+    "W0024",
+    "W0028",
+    "W0031",
+    "W0031",
+    "W0031",
+    "W0007"
+   ],
+   "street_id": "W0007",
+   "segment_no": "143/S-W0007/S7593",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "V.V.PURAM SURROUNDING AREA",
+   "total_length_m": 1119.68,
+   "job_no": "142-23-000002",
+   "work_name": "Comprehensive Development and improvements to Roads, Drains, Footpaths and Parks in Basavanagudi and surrounding area in Chickpet Assembly Constituency, Ward No. 142 and 143 - Package 3",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/(CKP)/ONLINE WO/000072/22-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-04-24",
+   "dlp_to": "2026-04-23",
+   "contractor_name": "SHAMBUCONSTRUCTION",
+   "contractor_reg_no": "CBSC1CIVIL1807202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 399.99,
+     "start": [
+      12.948122454510399,
+      77.5752890110016
+     ],
+     "end": [
+      12.94452555160944,
+      77.5752890110016
+     ],
+     "from_landmark": "MMV Road",
+     "to_landmark": "V V puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    },
+    {
+     "n": 2,
+     "length_m": 74.89,
+     "start": [
+      12.949481735695393,
+      77.59235590696335
+     ],
+     "end": [
+      12.9499679383188,
+      77.592830657959
+     ],
+     "from_landmark": "Summer blue clothing Pvt ltd road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    },
+    {
+     "n": 3,
+     "length_m": 209.54,
+     "start": [
+      12.957085731536797,
+      77.56854459643365
+     ],
+     "end": [
+      12.955203378626788,
+      77.56863545626402
+     ],
+     "from_landmark": "Ranga rao road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Apshalting road"
+    },
+    {
+     "n": 4,
+     "length_m": 109.08,
+     "start": [
+      12.956309397465809,
+      77.5686076283455
+     ],
+     "end": [
+      12.956348606315304,
+      77.56961345672607
+     ],
+     "from_landmark": "Janani house road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    },
+    {
+     "n": 5,
+     "length_m": 118.63,
+     "start": [
+      12.95628325822938,
+      77.56913065910341
+     ],
+     "end": [
+      12.955218082011358,
+      77.56919234991075
+     ],
+     "from_landmark": "AShoka shishu vihar school road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    },
+    {
+     "n": 6,
+     "length_m": 121.69,
+     "start": [
+      12.955150119693144,
+      77.56920307874681
+     ],
+     "end": [
+      12.95405683869875,
+      77.56924264132977
+     ],
+     "from_landmark": "Sundar kamal road",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    },
+    {
+     "n": 7,
+     "length_m": 85.86,
+     "start": [
+      12.957002086231336,
+      77.56597101688386
+     ],
+     "end": [
+      12.956264960762258,
+      77.56573498249055
+     ],
+     "from_landmark": "2nd and 5th cross chamarajpet",
+     "to_landmark": "V V Puram",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting road"
+    }
+   ],
+   "road": {
+    "road_key": "W0007",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "W0007",
+     "series": "S7593"
+    },
+    "section3_street_id": "W0007",
+    "note": ""
+   }
+  }
+ ]
+}

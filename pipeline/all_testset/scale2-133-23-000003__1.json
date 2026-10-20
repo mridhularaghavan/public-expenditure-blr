@@ -1,0 +1,120 @@
+{
+ "file": "133-23-000003__1",
+ "job_from_filename": "133-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0182",
+    "W0299",
+    "W0180",
+    "W0295",
+    "W0261",
+    "W0273",
+    "W0255",
+    "W0291",
+    "W0287",
+    "W0277",
+    "W0271",
+    "W0265",
+    "W0259",
+    "W0289",
+    "W0283",
+    "W0267",
+    "W0178",
+    "W0279",
+    "W0277",
+    "W0271",
+    "W0241",
+    "W0188",
+    "W0235",
+    "W0243",
+    "W0237"
+   ],
+   "street_id": "W0178",
+   "segment_no": "94/S-W0178/S12664",
+   "ward_no": 94,
+   "ward_name": "Gandhi Nagara",
+   "zone": "West",
+   "street_name": "Hospital Rd",
+   "significant_landmark": "Venugopalaswamy Temple Street Surroundings",
+   "total_length_m": 474.99,
+   "job_no": "133-23-000003",
+   "work_name": "Comprehensive Development of CC Roads and Restoration works in Srinivas Nursing home road, Venugopalaswamy Temple road near UG RT Street Lodge, Killari road,Alankar Plaza Conservancy road and Surrounding Areas in Ward No-133",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE(GNR)/AE/WO/66/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "BNNaveenkumar",
+   "contractor_reg_no": "BBMPC1CIVIL1692021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 226.94,
+     "start": [
+      12.973590817102021,
+      77.57527942125404
+     ],
+     "end": [
+      12.972792085919508,
+      77.57720645728148
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road Works"
+    },
+    {
+     "n": 2,
+     "length_m": 160.15,
+     "start": [
+      12.973932631576758,
+      77.57549393360723
+     ],
+     "end": [
+      12.973782651880851,
+      77.57677385726006
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    },
+    {
+     "n": 3,
+     "length_m": 87.9,
+     "start": [
+      12.973535010860173,
+      77.57418183310143
+     ],
+     "end": [
+      12.97311646205068,
+      77.57485754701402
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0178",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "94",
+     "kind": "S",
+     "street_id": "W0178",
+     "series": "S12664"
+    },
+    "section3_street_id": "W0178",
+    "note": ""
+   }
+  }
+ ]
+}

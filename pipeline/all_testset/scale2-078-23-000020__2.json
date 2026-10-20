@@ -1,0 +1,120 @@
+{
+ "file": "078-23-000020__2",
+ "job_from_filename": "078-23-000020",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0045",
+    "W0041",
+    "W0055",
+    "W0051",
+    "W0057",
+    "W0061",
+    "W0065",
+    "W0018",
+    "W0033",
+    "W0027",
+    "W0037",
+    "W0031",
+    "W0029",
+    "W0012",
+    "W0071",
+    "W0046",
+    "W0137",
+    "W0135",
+    "W0133",
+    "W0131",
+    "W0066",
+    "W0135",
+    "W0068",
+    "W0066"
+   ],
+   "street_id": "W0066",
+   "segment_no": "61/S-W0066/S5434",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Urdu School",
+   "total_length_m": 505.08,
+   "job_no": "078-23-000020",
+   "work_name": "Improvements To Footpath At Urdu School Road And Surrounding Area In Ward No 78 S K Garden",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000173/2022-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "Sri.L.Gangadhar",
+   "contractor_reg_no": "13",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 350.42,
+     "start": [
+      13.010592571701121,
+      77.60448545379985
+     ],
+     "end": [
+      13.010293357367207,
+      77.60666218726978
+     ],
+     "from_landmark": "Urdhu School Road",
+     "to_landmark": "Compound",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 92.3,
+     "start": [
+      13.00786102183921,
+      77.61284741053485
+     ],
+     "end": [
+      13.008143718165421,
+      77.61204641909332
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 62.36,
+     "start": [
+      13.007984171870456,
+      77.61246214784242
+     ],
+     "end": [
+      13.007438326823317,
+      77.61233024615245
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0066",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0066",
+     "series": "S5434"
+    },
+    "section3_street_id": "W0066",
+    "note": ""
+   },
+   "job_no_as_read": "078-20000020"
+  }
+ ]
+}

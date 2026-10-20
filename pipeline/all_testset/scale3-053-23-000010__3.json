@@ -1,0 +1,119 @@
+{
+ "file": "053-23-000010__3",
+ "job_from_filename": "053-23-000010__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0207",
+    "W0232",
+    "W0234",
+    "W0232",
+    "W0234",
+    "W0278",
+    "W0276",
+    "W0219"
+   ],
+   "street_id": "W0219",
+   "segment_no": "43/S-W0219/S12646",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "JAI MARUTHINAGARA AND SURROUNDINGS",
+   "total_length_m": 271.32,
+   "job_no": "053-23-000010",
+   "work_name": "MAINTENANCE OF ROADS DRAINS AND CULVERTS IN WARD NO.54 JAI MARUTHINAGARA",
+   "sanctioned_amount": 225000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-08-24",
+   "dlp_to": "2025-08-23",
+   "contractor_name": "ESHWARARAJU",
+   "contractor_reg_no": "BBMP/PWD: 3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 84.31,
+     "start": [
+      13.012444043440881,
+      77.53116666986216
+     ],
+     "end": [
+      13.011901094138976,
+      77.53062352635776
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 58.92,
+     "start": [
+      13.012630477565473,
+      77.53054306065337
+     ],
+     "end": [
+      13.012273963064551,
+      77.53094538917519
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and drains"
+    },
+    {
+     "n": 4,
+     "length_m": 92.27,
+     "start": [
+      13.012646831429368,
+      77.53013067391853
+     ],
+     "end": [
+      13.012090799451883,
+      77.53076098860271
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 35.82,
+     "start": [
+      13.009709138965812,
+      77.53124060172004
+     ],
+     "end": [
+      13.009840789090587,
+      77.53150295344363
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0219",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0219",
+     "series": "S12646"
+    },
+    "section3_street_id": "W0219",
+    "note": ""
+   }
+  }
+ ]
+}

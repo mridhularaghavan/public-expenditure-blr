@@ -1,0 +1,92 @@
+{
+ "file": "068-23-000001__25",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0054",
+    "W0111",
+    "W0115",
+    "W0107",
+    "W0109",
+    "W0105",
+    "W0067",
+    "W0131",
+    "W0104",
+    "W0119",
+    "W0123",
+    "W0121",
+    "W0129"
+   ],
+   "street_id": "W0054",
+   "segment_no": "68/S-W0054/S12524",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "1st D Main, Balaga",
+   "significant_landmark": "MUNESHWARA BLOCK MAHALAKSHMILAYOUT",
+   "total_length_m": 344.41,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 37170000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-03-13",
+   "dlp_to": "2025-03-12",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 152.98,
+     "start": [
+      13.006985771971973,
+      77.53913116385085
+     ],
+     "end": [
+      13.006833677524101,
+      77.54053428457067
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS"
+    },
+    {
+     "n": 2,
+     "length_m": 191.43,
+     "start": [
+      13.00735178840503,
+      77.54141137129868
+     ],
+     "end": [
+      13.006854619844963,
+      77.54310115109027
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "IMPROVEMENTS TO ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0054",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0054",
+     "series": "S12524"
+    },
+    "section3_street_id": "W0054",
+    "note": ""
+   }
+  }
+ ]
+}

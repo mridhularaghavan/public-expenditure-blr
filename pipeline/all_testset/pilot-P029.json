@@ -1,0 +1,71 @@
+{
+ "file": "P029.pdf",
+ "job_from_filename": "032-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_id": [
+    "W0153",
+    "W0152",
+    "W0127",
+    "W0137",
+    "W0151",
+    "W0131",
+    "W0152"
+   ],
+   "segment_no": "32/S-W0152/S12853",
+   "total_length_m": 486.87,
+   "job_no": "032-23-000002",
+   "work_name": "Flood Preventation & Improvements Of Works Shampura Railway Gate & Surrounding Area In Ward No 32 Kavalbyrasandra",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2024-01-17",
+   "dlp_to": "2025-01-16",
+   "contractor_name": "SriSomannaN",
+   "contractor_reg_no": "27290",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 407.03,
+     "start": [
+      13.031766951097845,
+      77.61219707122845
+     ],
+     "end": [
+      13.029408070057917,
+      77.61501480665015
+     ],
+     "from_landmark": "Govindapura Main Road",
+     "to_landmark": "Railway Track",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 79.84,
+     "start": [
+      13.031803464310192,
+      77.61223451948821
+     ],
+     "end": [
+      13.031435904847175,
+      77.6128676134184
+     ],
+     "from_landmark": "Govindapura Main Road",
+     "to_landmark": "Ward Office",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P029.json"
+}

@@ -1,0 +1,119 @@
+{
+ "file": "040-23-000007__2",
+ "job_from_filename": "040-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2007",
+    "W1418",
+    "W2009",
+    "W0175",
+    "W1424",
+    "W2019",
+    "W1991",
+    "W"
+   ],
+   "street_id": "W2007",
+   "segment_no": "40/C-W2007/S044032",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "10th Crs Classic Ashirvad Apt, NA, 9th Crs Ashirwad Colony, 5th Crs, 2nd Main Rd 6th Crs Bank Avenue",
+   "significant_landmark": "Karnataka Bank Road",
+   "total_length_m": 606.63,
+   "job_no": "040-23-000007",
+   "work_name": "Improvements roads and Drains and other Allied Works at Andrahalli Karnataka Bank Back side &Surrounding Area in Ward No:40",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": null,
+   "work_order_no": "22/2022-23",
+   "work_order_date": "2022-06-02",
+   "extension_days": 180,
+   "dlp_from": "2022-09-01",
+   "dlp_to": "2024-08-31",
+   "contractor_name": "Gangadhariaha.B",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 99.79,
+     "start": [
+      13.002059,
+      77.490123
+     ],
+     "end": [
+      13.001171,
+      77.489965
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 111.97,
+     "start": [
+      13.003146,
+      77.490276
+     ],
+     "end": [
+      13.002143,
+      77.490142
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 128.9,
+     "start": [
+      13.000896,
+      77.490506
+     ],
+     "end": [
+      12.999804,
+      77.490093
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Deed End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 265.97,
+     "start": [
+      13.001811,
+      77.488409
+     ],
+     "end": [
+      13.000839,
+      77.490651
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Deed End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W2007",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "C",
+     "street_id": "W2007",
+     "series": "S044032"
+    },
+    "section3_street_id": "W2007",
+    "note": ""
+   }
+  }
+ ]
+}

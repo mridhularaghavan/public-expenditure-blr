@@ -1,0 +1,533 @@
+{
+ "file": "001-23-000001__2",
+ "job_from_filename": "001-23-000001__2",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0054",
+    "W0055",
+    "W0461",
+    "W0053",
+    "W0346",
+    "W0348",
+    "W0453",
+    "W"
+   ],
+   "street_id": "W0054",
+   "segment_no": "1/C-W0054/S023410",
+   "ward_no": 1,
+   "ward_name": "Kempegowda Ward",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 6th Crs, 1st Crs, Maheshwaramma Temple Behind Rd, East Park Reje Lyt, 6th Crs, Muthkurappa Lyt,",
+   "significant_landmark": "Surabhi Layout, Lake View Layout, Sapthagiri Layou",
+   "total_length_m": 1757.03,
+   "job_no": "001-23-000001",
+   "work_name": "Improvements to roads, drains and other developmental works at Yelahanka old town, Maruthinagara, Sapthagiri layout Gandinagara KHB colony, Nehru naga",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-34/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2022-12-21",
+   "dlp_to": "2025-12-20",
+   "contractor_name": "SATHYA CONSTRUCTIONS pro R Satheesh",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 139.29,
+     "start": [
+      13.118386,
+      77.595631
+     ],
+     "end": [
+      13.118039,
+      77.596865
+     ],
+     "from_landmark": "WO417",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 49.18,
+     "start": [
+      13.096577,
+      77.597467
+     ],
+     "end": [
+      13.096137,
+      77.597403
+     ],
+     "from_landmark": "WO403",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 46.21,
+     "start": [
+      13.096677,
+      77.596392
+     ],
+     "end": [
+      13.096277,
+      77.596297
+     ],
+     "from_landmark": "WO147",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 83.32,
+     "start": [
+      13.108403,
+      77.605319
+     ],
+     "end": [
+      13.10821,
+      77.606062
+     ],
+     "from_landmark": "WO172",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 81.27,
+     "start": [
+      13.108033,
+      77.605204
+     ],
+     "end": [
+      13.107868,
+      77.605934
+     ],
+     "from_landmark": "WO182",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 37.24,
+     "start": [
+      13.106783,
+      77.604673
+     ],
+     "end": [
+      13.106467,
+      77.604554
+     ],
+     "from_landmark": "WO161",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 108.72,
+     "start": [
+      13.098026,
+      77.596804
+     ],
+     "end": [
+      13.097819,
+      77.597784
+     ],
+     "from_landmark": "WO488",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 127.22,
+     "start": [
+      13.104287,
+      77.605645
+     ],
+     "end": [
+      13.103137,
+      77.605612
+     ],
+     "from_landmark": "WO251",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 101.78,
+     "start": [
+      13.104297,
+      77.605387
+     ],
+     "end": [
+      13.103379,
+      77.605335
+     ],
+     "from_landmark": "WO249",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 26.45,
+     "start": [
+      13.105533,
+      77.610012
+     ],
+     "end": [
+      13.105603,
+      77.610246
+     ],
+     "from_landmark": "WO350",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 27.66,
+     "start": [
+      13.105816,
+      77.609915
+     ],
+     "end": [
+      13.105876,
+      77.610163
+     ],
+     "from_landmark": "WO348",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 63.3,
+     "start": [
+      13.10537,
+      77.610446
+     ],
+     "end": [
+      13.105565,
+      77.610994
+     ],
+     "from_landmark": "WO352",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 71.48,
+     "start": [
+      13.105645,
+      77.610384
+     ],
+     "end": [
+      13.105824,
+      77.611017
+     ],
+     "from_landmark": "WO350",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 66.61,
+     "start": [
+      13.10592,
+      77.610316
+     ],
+     "end": [
+      13.106065,
+      77.610912
+     ],
+     "from_landmark": "WO348",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 58.37,
+     "start": [
+      13.106194,
+      77.61027
+     ],
+     "end": [
+      13.10633,
+      77.61079
+     ],
+     "from_landmark": "WO346",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 234.89,
+     "start": [
+      13.106568,
+      77.610691
+     ],
+     "end": [
+      13.104892,
+      77.610452
+     ],
+     "from_landmark": "WO279",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 30.05,
+     "start": [
+      13.114083,
+      77.599227
+     ],
+     "end": [
+      13.114045,
+      77.599502
+     ],
+     "from_landmark": "WO054",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 32.91,
+     "start": [
+      13.114363,
+      77.599252
+     ],
+     "end": [
+      13.114337,
+      77.599554
+     ],
+     "from_landmark": "WO053",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 66.06,
+     "start": [
+      13.090813,
+      77.600484
+     ],
+     "end": [
+      13.090218,
+      77.600538
+     ],
+     "from_landmark": "WO461",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 142.42,
+     "start": [
+      13.09162,
+      77.599776
+     ],
+     "end": [
+      13.090342,
+      77.599933
+     ],
+     "from_landmark": "WO453",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 162.6,
+     "start": [
+      13.091588,
+      77.599475
+     ],
+     "end": [
+      13.090121,
+      77.599562
+     ],
+     "from_landmark": "WO447",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0054",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "1",
+     "kind": "C",
+     "street_id": "W0054",
+     "series": "S023410"
+    },
+    "section3_street_id": "W0054",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0483",
+    "W0479",
+    "W0422",
+    "W0412",
+    "W0489",
+    "W0493",
+    "W0497",
+    "W"
+   ],
+   "street_id": "W0483",
+   "segment_no": "4/S-W0483/S025212",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 1st Crs, Rama Anjaneya Lyt, 1st Crs, 4th Crs Kanaka Lyt",
+   "significant_landmark": "Judicial Layout",
+   "total_length_m": 1207.72,
+   "job_no": "001-23-000001",
+   "work_name": "Improvements to roads, drains and other developmental works at Yelahanka old town, Maruthinagara, Sapthagiri layout Gandinagara KHB colony, Nehru naga",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-34/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2022-12-21",
+   "dlp_to": "2025-12-20",
+   "contractor_name": "SATHYA CONSTRUCTIONS pro R Satheesh",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 178.6,
+     "start": [
+      13.080381,
+      77.589908
+     ],
+     "end": [
+      13.078798,
+      77.589586
+     ],
+     "from_landmark": "WO497",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 182.57,
+     "start": [
+      13.080478,
+      77.58962
+     ],
+     "end": [
+      13.078858,
+      77.589302
+     ],
+     "from_landmark": "WO493",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 182.49,
+     "start": [
+      13.08053,
+      77.589314
+     ],
+     "end": [
+      13.07891,
+      77.588999
+     ],
+     "from_landmark": "WO489",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 188.73,
+     "start": [
+      13.080628,
+      77.589034
+     ],
+     "end": [
+      13.078959,
+      77.588673
+     ],
+     "from_landmark": "WO487",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 184.83,
+     "start": [
+      13.080751,
+      77.588689
+     ],
+     "end": [
+      13.079112,
+      77.588359
+     ],
+     "from_landmark": "WO483",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 190.5,
+     "start": [
+      13.08121,
+      77.588351
+     ],
+     "end": [
+      13.078634,
+      77.587838
+     ],
+     "from_landmark": "WO479",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0483",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0483",
+     "series": "S025212"
+    },
+    "section3_street_id": "W0483",
+    "note": ""
+   }
+  }
+ ]
+}

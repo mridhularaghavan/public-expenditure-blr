@@ -1,0 +1,105 @@
+{
+ "file": "317-23-000040__2",
+ "job_from_filename": "317-23-000040__2",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "RI-A73",
+   "segment_no": "RI-A73/S014607",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "EAST",
+   "street_name": "Murgeshpalya Wind tunnel Road-Yamalur Road - Doddanekundi main Road",
+   "significant_landmark": "NALA Wind Tunnel Road",
+   "total_length_m": 852.99,
+   "job_no": "317-23-000040",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of 12 Selected Arterial and sub arterial and other connecting roads of C V Raman Nagara constituency",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(RI-EAST)WO/06/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": "2022-12-28",
+   "dlp_to": "2025-12-27",
+   "contractor_name": "C R GIRISH (M/S RAM & Company",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 852.99,
+     "start": [
+      12.951783,
+      77.652353
+     ],
+     "end": [
+      12.959273,
+      77.654207
+     ],
+     "from_landmark": "Old Airport Road",
+     "to_landmark": "Ch 857 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "RI-A73",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "RI-A73",
+    "note": "segment_no not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "RI-S271",
+   "segment_no": "RI-S271/S014153",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "EAST",
+   "street_name": "Basavanagar Main Road - Namjoshi Road-G M Palya main Road",
+   "significant_landmark": "G M Palya main road",
+   "total_length_m": 2386.54,
+   "job_no": "317-23-000040",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of 12 Selected Arterial and sub arterial and other connecting roads of C V Raman Nagara constituency",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(RI-EAST)WO/06/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": "2022-12-28",
+   "dlp_to": "2025-12-27",
+   "contractor_name": "C R GIRISH (M/S RAM & Company",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 2386.54,
+     "start": [
+      12.971454,
+      77.658741
+     ],
+     "end": [
+      12.972686,
+      77.67809
+     ],
+     "from_landmark": "Suranjan Das Road",
+     "to_landmark": "Ch.2340 mtrs G M Paya Bus Stop",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "RI-S271",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "RI-S271",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

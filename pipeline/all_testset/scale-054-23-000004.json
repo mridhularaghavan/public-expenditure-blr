@@ -1,0 +1,415 @@
+{
+ "file": "S059",
+ "job_from_filename": "054-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0051",
+    "W0043",
+    "W0047",
+    "W0055",
+    "W0088",
+    "W0041",
+    "W0051",
+    "W0051",
+    "W0051",
+    "W0043",
+    "W0047",
+    "W0055",
+    "W0092",
+    "W0041",
+    "W0043",
+    "W0043",
+    "W0047",
+    "W0047",
+    "W0047",
+    "W0051",
+    "W0055",
+    "W0055",
+    "W0063",
+    "W0092",
+    "W01061",
+    "W1077",
+    "W1018",
+    "W1141",
+    "W1085",
+    "W1118",
+    "W1157",
+    "W1056",
+    "W1032"
+   ],
+   "street_id": "W1056",
+   "segment_no": "54/S-W1056/S12739",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": "Sai Gokulam Lyt",
+   "significant_landmark": "Kuvempu layout, Bellathur",
+   "total_length_m": 2386.43,
+   "job_no": "054-23-000004",
+   "work_name": "Restoration and Re construction of Deteriorated Road due to BWSSB works coming under 110 villages in Hoody Ward no 54 Doddanekundhi ward no 85 Varthur ward no 149 and Bellanduru in ward no 150 in Mahadevapura Assembly Constituency GO SI no 64 to 68 71 57 73 and 50 9works Package 21",
+   "sanctioned_amount": 105700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/19-P-21/135/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-02",
+   "dlp_to": "2026-03-01",
+   "contractor_name": "SRINIVASAREDDYM",
+   "contractor_reg_no": "CBSC1CIVIL136632020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 231.91,
+     "start": [
+      13.065413551066893,
+      77.65193760392322
+     ],
+     "end": [
+      13.065361251895812,
+      77.6540780067171
+     ],
+     "from_landmark": "2nd Main road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH 232",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road and Slab"
+    },
+    {
+     "n": 10,
+     "length_m": 67.16,
+     "start": [
+      13.066017166013316,
+      77.65349453631426
+     ],
+     "end": [
+      13.065413767662806,
+      77.65346771176874
+     ],
+     "from_landmark": "4th Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH 67",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 11,
+     "length_m": 78.46,
+     "start": [
+      13.065332244493263,
+      77.65346531541965
+     ],
+     "end": [
+      13.064626971591874,
+      77.65344385578327
+     ],
+     "from_landmark": "4th Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 68 to CH 145",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 208.23,
+     "start": [
+      13.064660441934542,
+      77.65198051926747
+     ],
+     "end": [
+      13.064576763000238,
+      77.65390098092212
+     ],
+     "from_landmark": "1st Main road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH207",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road and slab"
+    },
+    {
+     "n": 4,
+     "length_m": 75.62,
+     "start": [
+      13.06534633551218,
+      77.65277981755389
+     ],
+     "end": [
+      13.064666445238984,
+      77.65276372429982
+     ],
+     "from_landmark": "2nd Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH 76",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 5,
+     "length_m": 50.07,
+     "start": [
+      13.064577536372516,
+      77.65273690220965
+     ],
+     "end": [
+      13.06412776161627,
+      77.65271544453753
+     ],
+     "from_landmark": "2nd Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 77 to CH 76",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 5,
+     "length_m": 77.35,
+     "start": [
+      13.06456184656924,
+      77.65310168263568
+     ],
+     "end": [
+      13.063866264288327,
+      77.65309095379962
+     ],
+     "from_landmark": "3rd Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH 77",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 7,
+     "length_m": 76.29,
+     "start": [
+      13.065335875676018,
+      77.653160691234
+     ],
+     "end": [
+      13.064650755441358,
+      77.6531231403078
+     ],
+     "from_landmark": "3rd Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 77 to CH153",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 8,
+     "length_m": 83.18,
+     "start": [
+      13.065418470761673,
+      77.65315532681598
+     ],
+     "end": [
+      13.066166347681184,
+      77.65317142007007
+     ],
+     "from_landmark": "3rd Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 154 to CH 236",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 12,
+     "length_m": 80.82,
+     "start": [
+      13.064537963712665,
+      77.65343313284005
+     ],
+     "end": [
+      13.063811791469641,
+      77.65340094338542
+     ],
+     "from_landmark": "4th Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH 81",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 13,
+     "length_m": 77.9,
+     "start": [
+      13.065316376191356,
+      77.65378721684077
+     ],
+     "end": [
+      13.064616327496102,
+      77.65376039229527
+     ],
+     "from_landmark": "5th Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 00 to CH 77",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 14,
+     "length_m": 90.06,
+     "start": [
+      13.064527515206338,
+      77.65377112211348
+     ],
+     "end": [
+      13.063717754620113,
+      77.6537550273862
+     ],
+     "from_landmark": "5th Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 78 to CH 170",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 16,
+     "length_m": 60.46,
+     "start": [
+      13.065306481146274,
+      77.65414096464666
+     ],
+     "end": [
+      13.064763159921513,
+      77.65411950501027
+     ],
+     "from_landmark": "5th Cross road Kuvempu Nagara Byrathi",
+     "to_landmark": "CH 78 to CH CH170",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 17,
+     "length_m": 326.23,
+     "start": [
+      13.006417785334634,
+      77.75081344869194
+     ],
+     "end": [
+      13.009187610468398,
+      77.75110332123907
+     ],
+     "from_landmark": "SLS Silicon valley front road Vivek lyt",
+     "to_landmark": "CH 00 to CH 327",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 18,
+     "length_m": 92.98,
+     "start": [
+      13.005842819040387,
+      77.75192943965139
+     ],
+     "end": [
+      13.006637092589221,
+      77.75219768510647
+     ],
+     "from_landmark": "Yallappa house road Vivek lyt",
+     "to_landmark": "CH 00 to CH 91",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 19,
+     "length_m": 117.05,
+     "start": [
+      13.004457493817954,
+      77.7540858659671
+     ],
+     "end": [
+      13.003459417218936,
+      77.75374251178457
+     ],
+     "from_landmark": "New Cake House beside road Vevek lyt",
+     "to_landmark": "CH 00 to CH 117",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 22,
+     "length_m": 118.92,
+     "start": [
+      13.00040902997218,
+      77.75097402760495
+     ],
+     "end": [
+      13.001418847160716,
+      77.75133386451773
+     ],
+     "from_landmark": "MJR Gulmohar Avenue road",
+     "to_landmark": "CH 00 to CH 119",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 23,
+     "length_m": 67.36,
+     "start": [
+      12.998731120697597,
+      77.75152934431311
+     ],
+     "end": [
+      12.998963661658145,
+      77.7509552990392
+     ],
+     "from_landmark": "Anand nilaya beside road",
+     "to_landmark": "CH 00 to CH 66",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 24,
+     "length_m": 67.64,
+     "start": [
+      12.999250542921464,
+      77.75329666270414
+     ],
+     "end": [
+      12.998963661658145,
+      77.75352753723895
+     ],
+     "from_landmark": "SLN Builders beside road",
+     "to_landmark": "CH 00 to CH 69",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": null,
+     "length_m": 61.64,
+     "start": [
+      13.001872489650276,
+      77.75551771275654
+     ],
+     "end": [
+      13.00172094790393,
+      77.75606493348496
+     ],
+     "from_landmark": "VK Reddy nivas beside road",
+     "to_landmark": "CH 00 to CH 60",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": null,
+     "length_m": 43.89,
+     "start": [
+      13.004499709086877,
+      77.75418468900565
+     ],
+     "end": [
+      13.00430636475186,
+      77.75453340809729
+     ],
+     "from_landmark": "Vijaya sai Lumbini Apartment road",
+     "to_landmark": "CH 00 to CH 44",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1056",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W1056",
+     "series": "S12739"
+    },
+    "section3_street_id": "W1056",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "file": "053-23-000003__4",
+ "job_from_filename": "053-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0366",
+    "W0364",
+    "W0362",
+    "W0360",
+    "W0311"
+   ],
+   "street_id": "W0360",
+   "segment_no": "53/S-W0360/S12033",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Segehalli",
+   "total_length_m": 181.65,
+   "job_no": "053-23-000003",
+   "work_name": "Restoration of BWSSSB Road Cut Portions and Improvements to roads and drains @ Origin harmony Layout ,Samruddi Layout,Bhoo Samaratha Layout Surrounding areas in Ward no.53, Basavanapura.(Package-12) (GO Sl.No 25)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / NPW /04(12)/97/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-03-02",
+   "dlp_to": "2026-03-02",
+   "contractor_name": "Nageshgk",
+   "contractor_reg_no": "13298",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 181.65,
+     "start": [
+      13.015444998124766,
+      77.7272254228592
+     ],
+     "end": [
+      13.013934505296199,
+      77.72658705711366
+     ],
+     "from_landmark": "w0303",
+     "to_landmark": "w0311",
+     "work_type": "Others",
+     "other_work": "desilting of drain both side and asphalt Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0360",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0360",
+     "series": "S12033"
+    },
+    "section3_street_id": "W0360",
+    "note": ""
+   }
+  }
+ ]
+}

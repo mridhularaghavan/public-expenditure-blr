@@ -1,0 +1,195 @@
+{
+ "file": "209-23-000002__1",
+ "job_from_filename": "209-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0022",
+    "W0008",
+    "W0026",
+    "W0014",
+    "W0012",
+    "W0018",
+    "W0028",
+    "W0016",
+    "W0020",
+    "W0024",
+    "W0041",
+    "W0039",
+    "W0053",
+    "W0058",
+    "W0115",
+    "W0113",
+    "W0255",
+    "W0203",
+    "W0203",
+    "W0203",
+    "W0203"
+   ],
+   "street_id": "W0201",
+   "segment_no": "161/S-W0201/S13655",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": "2nd Crs 2nd Phase, 7th Block Anjaneya Nagar",
+   "significant_landmark": "Hosakerehalli",
+   "total_length_m": 892.84,
+   "job_no": "209-23-000002",
+   "work_name": "Footpath maintanance in ward No. 209 Hosakerehalli (Old Ward No.161)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/97/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 5,
+   "dlp_from": "2024-07-26",
+   "dlp_to": "2025-07-25",
+   "contractor_name": "CNBhalkrishna",
+   "contractor_reg_no": "CBSC2CIVIL83202021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 213.07,
+     "start": [
+      12.934078643197571,
+      77.5381422642703
+     ],
+     "end": [
+      12.932167595103744,
+      77.53801594684315
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "Smashana",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 130.07,
+     "start": [
+      12.932220669180191,
+      77.5390601134554
+     ],
+     "end": [
+      12.931058394775468,
+      77.53892478608546
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "4th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 35.82,
+     "start": [
+      12.929257610062153,
+      77.53714570251715
+     ],
+     "end": [
+      12.929217201197366,
+      77.53747357811798
+     ],
+     "from_landmark": "Hosakerehalli main road",
+     "to_landmark": "Water tank",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 10,
+     "length_m": 74.32,
+     "start": [
+      12.927106208744096,
+      77.5422165810314
+     ],
+     "end": [
+      12.92652859403194,
+      77.54256152086158
+     ],
+     "from_landmark": "Park",
+     "to_landmark": "2nd main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 19,
+     "length_m": 109.69,
+     "start": [
+      12.929248489364673,
+      77.54299649793471
+     ],
+     "end": [
+      12.929953880156681,
+      77.54228901467907
+     ],
+     "from_landmark": "Prestige apartment road",
+     "to_landmark": "Park road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 24,
+     "length_m": 110.29,
+     "start": [
+      12.929240262461658,
+      77.5430047215848
+     ],
+     "end": [
+      12.929950518607447,
+      77.54229472048404
+     ],
+     "from_landmark": "Prestige apartment road",
+     "to_landmark": "park road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 28,
+     "length_m": 108.72,
+     "start": [
+      12.929935396354052,
+      77.54230811763998
+     ],
+     "end": [
+      12.929236801701775,
+      77.54300995088214
+     ],
+     "from_landmark": "Prestige apartment",
+     "to_landmark": "park road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    },
+    {
+     "n": 37,
+     "length_m": 110.86,
+     "start": [
+      12.929239601067856,
+      77.54300720058998
+     ],
+     "end": [
+      12.929950836608972,
+      77.5422904280242
+     ],
+     "from_landmark": "Prestige apartment",
+     "to_landmark": "Nandhanavana Park",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0201",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0201",
+     "series": "S13655"
+    },
+    "section3_street_id": "W0201",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "file": "S018",
+ "job_from_filename": "149-22-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0384",
+    "W0305",
+    "W0303",
+    "W0301",
+    "W0299",
+    "W0299",
+    "W0301"
+   ],
+   "street_id": "W0384",
+   "segment_no": "149/S-W0384/S12212",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Subbayya Garden",
+   "total_length_m": 286.0,
+   "job_no": "149-22-000013",
+   "work_name": "Improvements to roads and Drains in jogi Colony Gunjurpalya in ward no 149 Varthur (Construction of Drains and Culverts in Subbayya garden in ward no.149)",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "15/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 8,
+   "dlp_from": "2023-08-29",
+   "dlp_to": "2025-08-28",
+   "contractor_name": "YRaghuramChowdaryprameelaengineersandinfraprojects",
+   "contractor_reg_no": "CBSC1CIVIL2952021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 99.77,
+     "start": [
+      12.940173963832574,
+      77.73629606788417
+     ],
+     "end": [
+      12.94026864538411,
+      77.7353805596702
+     ],
+     "from_landmark": "Subbayya Garden Main road both side",
+     "to_landmark": "CH 00 to CH 100",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 81.41,
+     "start": [
+      12.940309603095644,
+      77.73542164358356
+     ],
+     "end": [
+      12.94010278756461,
+      77.73556696232689
+     ],
+     "from_landmark": "Subbayya Garden Main road both side",
+     "to_landmark": "CH 101 to CH 180",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    },
+    {
+     "n": 3,
+     "length_m": 104.82,
+     "start": [
+      12.940284076456235,
+      77.73586912412767
+     ],
+     "end": [
+      12.941211300727781,
+      77.7360435069799
+     ],
+     "from_landmark": "Subbayya Garden 1st cross both side",
+     "to_landmark": "CH 00 to CH 105",
+     "work_type": "Others",
+     "other_work": "Drains and Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0384",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0384",
+     "series": "S12212"
+    },
+    "section3_street_id": "W0384",
+    "note": ""
+   }
+  }
+ ]
+}

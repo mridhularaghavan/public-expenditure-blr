@@ -1,0 +1,127 @@
+{
+ "file": "076-23-000003__2",
+ "job_from_filename": "076-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0019",
+    "W0042",
+    "W0040",
+    "W0075",
+    "W0010",
+    "W0011",
+    "W0009",
+    "W0019",
+    "W0013",
+    "W0007",
+    "W0010",
+    "W0011",
+    "W0009",
+    "W0019",
+    "W0013",
+    "W0007"
+   ],
+   "street_id": "W0075",
+   "segment_no": "48/S-W0075/S5555",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Anthony Church Road",
+   "total_length_m": 337.72,
+   "job_no": "076-23-000003",
+   "work_name": "Improvements to Roads and Drains in Hasam Layout and Surrounding area in ward no 76 Munneshwaranagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/0000102 /2022-23",
+   "work_order_date": "2023-02-01",
+   "extension_days": 0,
+   "dlp_from": "2023-03-21",
+   "dlp_to": "2024-03-20",
+   "contractor_name": "SriKrishnagowdaNPatil",
+   "contractor_reg_no": "BBMP/PWD): 17126",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 23.35,
+     "start": [
+      13.01821754966471,
+      77.60879485254927
+     ],
+     "end": [
+      13.018011308339931,
+      77.60875461352828
+     ],
+     "from_landmark": "Anthony Church Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 72.31,
+     "start": [
+      13.016335213274935,
+      77.60825262850983
+     ],
+     "end": [
+      13.0169826583262,
+      77.60831271868291
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "ROad"
+    },
+    {
+     "n": 1,
+     "length_m": 120.66,
+     "start": [
+      13.018447045431802,
+      77.60774058698954
+     ],
+     "end": [
+      13.01825907884486,
+      77.60883723444968
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 121.4,
+     "start": [
+      13.018405149132718,
+      77.6077201990456
+     ],
+     "end": [
+      13.018220315324022,
+      77.6088243577569
+     ],
+     "from_landmark": "NP Factory Road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S5555"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

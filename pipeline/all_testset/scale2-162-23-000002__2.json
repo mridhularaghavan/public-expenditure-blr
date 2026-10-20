@@ -1,0 +1,340 @@
+{
+ "file": "162-23-000002__2",
+ "job_from_filename": "162-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0004",
+    "W0001",
+    "W0005",
+    "W0006",
+    "W0001",
+    "W0005",
+    "W0106",
+    "W0098",
+    "W0135",
+    "W0135",
+    "W0139",
+    "W0140",
+    "W0159",
+    "W0155",
+    "W0165",
+    "W0140",
+    "W0136",
+    "W0130",
+    "W0158",
+    "W0128",
+    "W0162",
+    "W0169",
+    "W0154",
+    "W0179",
+    "W0181",
+    "W0240",
+    "W0220",
+    "W0242",
+    "W0224",
+    "W0230",
+    "W0157",
+    "W0267",
+    "W0226",
+    "W0224",
+    "W0269",
+    "W0203",
+    "W0220",
+    "W0275",
+    "W0269",
+    "W0161",
+    "W0226",
+    "W0224",
+    "W0269",
+    "W0271",
+    "W0267",
+    "W0263",
+    "W0190",
+    "W0186",
+    "W0219",
+    "W0213",
+    "W0207",
+    "W0217",
+    "W0203"
+   ],
+   "street_id": "W0004",
+   "segment_no": "162/S-W0004/S13958",
+   "ward_no": 162,
+   "ward_name": "Girinagara",
+   "zone": "South",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Girinagara Surrounding Road",
+   "total_length_m": 3276.74,
+   "job_no": "162-23-000002",
+   "work_name": "Comprehensive Developments to CC Roads and Drain Girinagara Sub-Division Basavanagudi Constituency. (Package-07)",
+   "sanctioned_amount": 11000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BG/WO/31/2022-23",
+   "work_order_date": "2022-12-15",
+   "extension_days": 0,
+   "dlp_from": "2023-04-06",
+   "dlp_to": "2024-04-05",
+   "contractor_name": "SatishS",
+   "contractor_reg_no": "CBSC1CIVIL16772",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 167.88,
+     "start": [
+      12.944645797748525,
+      77.54960417747499
+     ],
+     "end": [
+      12.944436673991094,
+      77.55113840103151
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "10th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 161.36,
+     "start": [
+      12.944316427751135,
+      77.54968464374544
+     ],
+     "end": [
+      12.944175269047603,
+      77.5511544942856
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "10th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 110.83,
+     "start": [
+      12.94193763151582,
+      77.55202889442445
+     ],
+     "end": [
+      12.940949509484513,
+      77.55189478397371
+     ],
+     "from_landmark": "80 Feet Road",
+     "to_landmark": "5th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 98.74,
+     "start": [
+      12.940897227786486,
+      77.55188941955568
+     ],
+     "end": [
+      12.940013665431678,
+      77.55179822444917
+     ],
+     "from_landmark": "80 Feet Road",
+     "to_landmark": "2nd Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 96.95,
+     "start": [
+      12.940865858762404,
+      77.55218446254732
+     ],
+     "end": [
+      12.939999798086456,
+      77.55209863185884
+     ],
+     "from_landmark": "80 Feet Road",
+     "to_landmark": "2nd Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 379.62,
+     "start": [
+      12.939412422986038,
+      77.53908991813661
+     ],
+     "end": [
+      12.939224207661667,
+      77.54258751869203
+     ],
+     "from_landmark": "14th Cross Road",
+     "to_landmark": "8th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 395.4,
+     "start": [
+      12.940761295320295,
+      77.54269480705263
+     ],
+     "end": [
+      12.937216568696567,
+      77.54240512847902
+     ],
+     "from_landmark": "80 Feet Road",
+     "to_landmark": "9th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 198.0,
+     "start": [
+      12.938021717514202,
+      77.54297375679018
+     ],
+     "end": [
+      12.937624371669294,
+      77.54475474357606
+     ],
+     "from_landmark": "7th Cross Road",
+     "to_landmark": "4th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 10,
+     "length_m": 406.53,
+     "start": [
+      12.937467524451005,
+      77.54089236259462
+     ],
+     "end": [
+      12.933985490806549,
+      77.5399374961853
+     ],
+     "from_landmark": "9th Main Road",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 12,
+     "length_m": 125.07,
+     "start": [
+      12.93555398044609,
+      77.54089623625946
+     ],
+     "end": [
+      12.93447695195448,
+      77.54055976867677
+     ],
+     "from_landmark": "4th Main Road",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 13,
+     "length_m": 183.48,
+     "start": [
+      12.935993155777924,
+      77.54146099090578
+     ],
+     "end": [
+      12.934424668899652,
+      77.54093527793886
+     ],
+     "from_landmark": "2nd Main Road",
+     "to_landmark": "5th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 21,
+     "length_m": 250.94,
+     "start": [
+      12.937467524451005,
+      77.5468683242798
+     ],
+     "end": [
+      12.93535530563721,
+      77.54605293273927
+     ],
+     "from_landmark": "9th Main Road",
+     "to_landmark": "2nd C Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 17,
+     "length_m": 203.78,
+     "start": [
+      12.935982699231385,
+      77.54039883613588
+     ],
+     "end": [
+      12.935878133741937,
+      77.54225492477418
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "1st E Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 18,
+     "length_m": 203.97,
+     "start": [
+      12.935574893574664,
+      77.54022717475893
+     ],
+     "end": [
+      12.935522610749944,
+      77.54209399223329
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "1st E Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 20,
+     "length_m": 294.19,
+     "start": [
+      12.937509350385534,
+      77.54655718803406
+     ],
+     "end": [
+      12.937477980935297,
+      77.5427158355714
+     ],
+     "from_landmark": "3rd C Cross Road",
+     "to_landmark": "80 Feet Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0004",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "162",
+     "kind": "S",
+     "street_id": "W0004",
+     "series": "S13958"
+    },
+    "section3_street_id": "W0004",
+    "note": ""
+   }
+  }
+ ]
+}

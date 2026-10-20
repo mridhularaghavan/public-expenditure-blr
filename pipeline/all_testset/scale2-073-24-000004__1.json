@@ -1,0 +1,119 @@
+{
+ "file": "073-24-000004__1",
+ "job_from_filename": "073-24-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0125",
+    "W0129",
+    "W0125",
+    "W0127",
+    "W0070",
+    "W0123",
+    "W0127",
+    "W0129"
+   ],
+   "street_id": "W0129",
+   "segment_no": "61/S-W0129/S13506",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "AK Colony",
+   "total_length_m": 119.95,
+   "job_no": "073-24-000034",
+   "work_name": "Improvements To CC Road Near Foot Ball Ground And Surrounding Area In Ward No 73 (Old Ward No 61) S.K Garden (Block No 54/2)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/WO/000034/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": null,
+   "dlp_from": "2024-06-05",
+   "dlp_to": "2025-06-04",
+   "contractor_name": "MFBuildersDevelopers",
+   "contractor_reg_no": "11634",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 14.95,
+     "start": [
+      13.007447561602117,
+      77.61138421860755
+     ],
+     "end": [
+      13.007579661339987,
+      77.61140997159738
+     ],
+     "from_landmark": "AK Colony",
+     "to_landmark": "AK Colony",
+     "work_type": "Concrete Road",
+     "other_work": "R"
+    },
+    {
+     "n": 1,
+     "length_m": 60.81,
+     "start": [
+      13.007666993536438,
+      77.61129893726044
+     ],
+     "end": [
+      13.007550097078111,
+      77.61184722997172
+     ],
+     "from_landmark": "AK Colony",
+     "to_landmark": "AK Colony",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 8,
+     "length_m": 14.94,
+     "start": [
+      13.007578577215545,
+      77.61154916196033
+     ],
+     "end": [
+      13.007446472703002,
+      77.61152394550304
+     ],
+     "from_landmark": "AK Colony",
+     "to_landmark": "AK Colony",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 11,
+     "length_m": 29.25,
+     "start": [
+      13.007595550004618,
+      77.61176630452474
+     ],
+     "end": [
+      13.007853125691007,
+      77.61182091048828
+     ],
+     "from_landmark": "AK Colony",
+     "to_landmark": "AK Colony",
+     "work_type": "Road",
+     "other_work": "R"
+    }
+   ],
+   "road": {
+    "road_key": "W0129",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0129",
+     "series": "S13506"
+    },
+    "section3_street_id": "W0129",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "file": "122-23-000006__1",
+ "job_from_filename": "122-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0226",
+    "W0338",
+    "W0379",
+    "W0379",
+    "W0226",
+    "W0381",
+    "W0226",
+    "W0381",
+    "W0385",
+    "W0383",
+    "W0381",
+    "W0379"
+   ],
+   "street_id": "W0338",
+   "segment_no": "58/S-W0338/S11829",
+   "ward_no": 58,
+   "ward_name": "New Tippasandra",
+   "zone": "East",
+   "street_name": "3rd Main",
+   "significant_landmark": "Near Ward Office Road",
+   "total_length_m": 363.61,
+   "job_no": "122-23-000006",
+   "work_name": "Maintenance of footpath and road maintenance in ward no 122",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/171/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-05-05",
+   "dlp_to": "2025-05-05",
+   "contractor_name": "SSunilkumar",
+   "contractor_reg_no": "926",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.02,
+     "start": [
+      12.972090750873162,
+      77.65108374225613
+     ],
+     "end": [
+      12.971579615491532,
+      77.65112545903048
+     ],
+     "from_landmark": "6th A Cross Road",
+     "to_landmark": "6th A Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 55.07,
+     "start": [
+      12.9720834904326,
+      77.651134398275
+     ],
+     "end": [
+      12.971589780116878,
+      77.65117462512069
+     ],
+     "from_landmark": "6th A Cross Road",
+     "to_landmark": "6th A Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 3,
+     "length_m": 52.68,
+     "start": [
+      12.971597040551918,
+      77.65136979979847
+     ],
+     "end": [
+      12.972068969560814,
+      77.65132659325911
+     ],
+     "from_landmark": "6th B Cross Road",
+     "to_landmark": "6th B Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 52.51,
+     "start": [
+      12.971595588456944,
+      77.65141300650149
+     ],
+     "end": [
+      12.972066065386349,
+      77.65137128980894
+     ],
+     "from_landmark": "6th B Cross Road",
+     "to_landmark": "6th B Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 5,
+     "length_m": 146.33,
+     "start": [
+      12.971618821935499,
+      77.65216688731529
+     ],
+     "end": [
+      12.971579615491532,
+      77.65081705313138
+     ],
+     "from_landmark": "4th Main road",
+     "to_landmark": "4th Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0338",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "58",
+     "kind": "S",
+     "street_id": "W0338",
+     "series": "S11829"
+    },
+    "section3_street_id": "W0338",
+    "note": ""
+   }
+  }
+ ]
+}

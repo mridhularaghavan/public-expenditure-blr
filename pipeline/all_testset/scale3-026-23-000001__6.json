@@ -1,0 +1,171 @@
+{
+ "file": "026-23-000001__6",
+ "job_from_filename": "026-23-000001__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0029",
+    "W0027",
+    "W0017",
+    "W0033",
+    "W0012",
+    "W0029",
+    "W0027",
+    "W0019",
+    "W0017",
+    "W0012",
+    "W0019",
+    "W0159",
+    "W0253"
+   ],
+   "street_id": "W0253",
+   "segment_no": "26/S-W0253/S11936",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "OM SHAKTHI TEMPLE VIJAYALAKHSMI LAYOUT",
+   "total_length_m": 330.49,
+   "job_no": "026-23-000001",
+   "work_name": "Construction of drain, Restoration and resurfacing to cauvery water supply and UGD Pipeline laying roads, and drains and at different layouts and surrounding area roads of Ramamurthy nagara Ward no 26 (consisting of 2 works) (Package no- 6) (1) Riches Garden, Manjunatha Nagara, Banjara Layout, Sankalpa Layout Extensions Balance Roads & Kalkere Village Surrounding area Balance roads. (Go No-13) (2) K.Channasandra Village and Extensions Balance Roads & Surrounding area Balance roads (Go No-14)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE / KPD/TND / NPW /04(6)/98/2022-23",
+   "work_order_date": "2022-09-29",
+   "extension_days": 9,
+   "dlp_from": "2023-04-19",
+   "dlp_to": "2026-04-19",
+   "contractor_name": "RANGANATHAB",
+   "contractor_reg_no": "15632",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 78.32,
+     "start": [
+      13.041234566522306,
+      77.66841706360596
+     ],
+     "end": [
+      13.041352556827539,
+      77.66770027245889
+     ],
+     "from_landmark": "12TH CROSS KANAKA GANAPATHI TEMPLE ROAD KANAKAGIRI I VIJAYALAKSHMI LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 26.76,
+     "start": [
+      13.04131469938023,
+      77.66815770997076
+     ],
+     "end": [
+      13.041554856517793,
+      77.66817380557917
+     ],
+     "from_landmark": "12TH A CROSS KANAKA GANAPATHI TEMPLE ROAD KANAKAGIRI I VIJAYALAKSHMI LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 28.13,
+     "start": [
+      13.041351245046652,
+      77.66787228119826
+     ],
+     "end": [
+      13.041602887941215,
+      77.66789910721224
+     ],
+     "from_landmark": "12TH B CROSS KANAKA GANAPATHI TEMPLE ROAD KANAKAGIRI I VIJAYALAKSHMI LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 95.37,
+     "start": [
+      13.041735525697911,
+      77.66700935519692
+     ],
+     "end": [
+      13.041374310009534,
+      77.66768241889062
+     ],
+     "from_landmark": "KANAKA GANAPATHI TEMPLE COMPOUND FRONT SIDE KANAKAGIRI I VIJAYALAKSHMI LAYOUT AND",
+     "to_landmark": "12TH C TO SATHISH HOME CROSS ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "2 CONCRETE ROAD LSHAPE"
+    },
+    {
+     "n": 8,
+     "length_m": 43.35,
+     "start": [
+      13.042096096380867,
+      77.66731744853189
+     ],
+     "end": [
+      13.04170766900063,
+      77.66728311126674
+     ],
+     "from_landmark": "12TH C CROSS KANAKA GANAPATHI TEMPLE ROAD KANAKAGIRI I VIJAYALAKSHMI LAYOUT",
+     "to_landmark": "12TH C CROSS KANAKA GANAPATHI TEMPLE ROAD KANAKAGIRI I VIJAYALAKSHMI LAYOUT",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 29.49,
+     "start": [
+      13.040460025331251,
+      77.67380960259112
+     ],
+     "end": [
+      13.040194807194952,
+      77.67380531049436
+     ],
+     "from_landmark": "7TH A CROSS ROAD SANKALPA LAYOUT KALKERE KHANE ROAD",
+     "to_landmark": "8TH CROSS ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 28.57,
+     "start": [
+      13.040908862799135,
+      77.68092221522775
+     ],
+     "end": [
+      13.03883176171684,
+      77.6809157769189
+     ],
+     "from_landmark": "KANAKAGARA VILLAGE K-CHANNASANDRA ANGANAVA DI LEFT SIDE TEMPLE NEAR VAIBHAVA GARDEN SHIVA TEMPLE",
+     "to_landmark": "KANAKAGARA VILLAGE K-CHANNASANDRA ANGANAVA DI LEFT SIDE TEMPLE NEAR VAIBHAVA GARDEN SHIVA TEMPLE",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0253",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0253",
+     "series": "S11936"
+    },
+    "section3_street_id": "W0253",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "file": "095-24-000001__1",
+ "job_from_filename": "095-24-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0633",
+    "W0600",
+    "W0631",
+    "W0635",
+    "W0629",
+    "W0406",
+    "W0492",
+    "W0556",
+    "W0552",
+    "W0629",
+    "W0328",
+    "W0340",
+    "W0355",
+    "W0334",
+    "W0340",
+    "W0355",
+    "W0396",
+    "W0428",
+    "W0421",
+    "W0434",
+    "W0411",
+    "W0406",
+    "W0398",
+    "W0414",
+    "W0436",
+    "W0400",
+    "W0404",
+    "W0408",
+    "W0430",
+    "W0763",
+    "W0622",
+    "W0709",
+    "W0229",
+    "W0711",
+    "W0715",
+    "W0810",
+    "W0802",
+    "W0812",
+    "W0537",
+    "W0820",
+    "W0707",
+    "W0535",
+    "W0798",
+    "W0501",
+    "W0706",
+    "W0708"
+   ],
+   "street_id": "W0328",
+   "segment_no": "81/S-W0328/S13308",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "Nagappa Reddy Lyt Main Rd",
+   "significant_landmark": "Vignan nagar",
+   "total_length_m": 2418.95,
+   "job_no": "095-24-000001",
+   "work_name": "Footpath Maintenance works in Ward No.95 Vignana nagara",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/EKPD/TND/NPW/08(10)/23/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-07-01",
+   "dlp_to": "2024-01-01",
+   "contractor_name": "PRAKASHNAIKH",
+   "contractor_reg_no": "CBSC1CIVIL117302019",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 53.5,
+     "start": [
+      12.967209219882994,
+      77.68693327903749
+     ],
+     "end": [
+      12.967264109867074,
+      77.6874214410782
+     ],
+     "from_landmark": "Kallappa layout main road",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 7,
+     "length_m": 40.26,
+     "start": [
+      12.976150899954371,
+      77.6818598806858
+     ],
+     "end": [
+      12.976029362172833,
+      77.68220990896226
+     ],
+     "from_landmark": "Vignan nagar 18th cross",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 277.97,
+     "start": [
+      12.972018582057851,
+      77.68432617187501
+     ],
+     "end": [
+      12.972175407519874,
+      77.68184244632722
+     ],
+     "from_landmark": "LN Reddy 1st main",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 9,
+     "length_m": 124.01,
+     "start": [
+      12.967266723675536,
+      77.68693327903749
+     ],
+     "end": [
+      12.968374975990216,
+      77.68694937229158
+     ],
+     "from_landmark": "Kallappa layout 7th cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 1,
+     "length_m": 175.74,
+     "start": [
+      12.98264589711707,
+      77.68109142780304
+     ],
+     "end": [
+      12.981830437976722,
+      77.68248081207277
+     ],
+     "from_landmark": "Nagappa reddy layout main road",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 3,
+     "length_m": 148.38,
+     "start": [
+      12.98197418898099,
+      77.68112629652025
+     ],
+     "end": [
+      12.981731119052494,
+      77.68247276544572
+     ],
+     "from_landmark": "Nagappa reddy layout 1st cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 5,
+     "length_m": 270.97,
+     "start": [
+      12.976801714160887,
+      77.68208384513856
+     ],
+     "end": [
+      12.974501640261007,
+      77.68125772472722
+     ],
+     "from_landmark": "Vignan nagar 2nd A cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 11,
+     "length_m": 48.86,
+     "start": [
+      12.966409393026987,
+      77.67831265926361
+     ],
+     "end": [
+      12.965970271306977,
+      77.67829656600954
+     ],
+     "from_landmark": "Shivashakthi colony 2nd cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 12,
+     "length_m": 240.65,
+     "start": [
+      12.966806692963083,
+      77.67357587814331
+     ],
+     "end": [
+      12.964642442261534,
+      77.67357587814331
+     ],
+     "from_landmark": "Bore well road",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 15,
+     "length_m": 237.17,
+     "start": [
+      12.964673812184154,
+      77.67377436161041
+     ],
+     "end": [
+      12.966806694868426,
+      77.67424106486452
+     ],
+     "from_landmark": "school road",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 17,
+     "length_m": 242.98,
+     "start": [
+      12.966869424473947,
+      77.67424106597902
+     ],
+     "end": [
+      12.964684267526634,
+      77.67423033597092
+     ],
+     "from_landmark": "Syed block 4th cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 18,
+     "length_m": 165.28,
+     "start": [
+      12.969044107073188,
+      77.67313599586488
+     ],
+     "end": [
+      12.967611746151743,
+      77.67272830094463
+     ],
+     "from_landmark": "LBS nagar 3rd main",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 19,
+     "length_m": 102.13,
+     "start": [
+      12.969995552473314,
+      77.67445564270021
+     ],
+     "end": [
+      12.969148658642334,
+      77.67409008627418
+     ],
+     "from_landmark": "LBS nagar 8th A cross",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    },
+    {
+     "n": 20,
+     "length_m": 82.75,
+     "start": [
+      12.968835003803072,
+      77.66750872135162
+     ],
+     "end": [
+      12.969577317976722,
+      77.66756236553194
+     ],
+     "from_landmark": "Jagadish nagar 11th main",
+     "to_landmark": "end",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilt and missing slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0328",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0328",
+     "series": "S13308"
+    },
+    "section3_street_id": "W0328",
+    "note": ""
+   },
+   "job_no_as_read": "095-24-00001"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "file": "043-23-000001__10",
+ "job_from_filename": "043-23-000001__10",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0245",
+    "W0292",
+    "W0262",
+    "W0267",
+    "W0261",
+    "W0273",
+    "W0253",
+    "W"
+   ],
+   "street_id": "W0245, W0292, W0262, W0267",
+   "segment_no": "43/C-W0245/S020836",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "WEST",
+   "street_name": "NA, 3rd Crs Lakshmi Sagar Lyt, Ambedkar Nagar Slum, Maheshwari Nagar Ambedkar Rd, Maheshwaramma Tem",
+   "significant_landmark": "Nandini Layout J.C.Nagara Kanteeravanagara and sur",
+   "total_length_m": 1921.35,
+   "job_no": "043-23-000001",
+   "work_name": "PACKAGE-1 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43",
+   "sanctioned_amount": 201900000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/75/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-02-28",
+   "dlp_to": "2026-02-28",
+   "contractor_name": "GOPAL KRISHNNA M/S KARTHIK ENTERPRISES",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 273.91,
+     "start": [
+      13.017805,
+      77.533693
+     ],
+     "end": [
+      13.019911,
+      77.53442
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 148.93,
+     "start": [
+      13.016499,
+      77.533199
+     ],
+     "end": [
+      13.017753,
+      77.533695
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 362.12,
+     "start": [
+      13.017901,
+      77.531902
+     ],
+     "end": [
+      13.017407,
+      77.535188
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 119.72,
+     "start": [
+      13.007949,
+      77.534823
+     ],
+     "end": [
+      13.007288,
+      77.535695
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 145.81,
+     "start": [
+      13.008208,
+      77.534952
+     ],
+     "end": [
+      13.007419,
+      77.536025
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 73.07,
+     "start": [
+      13.009707,
+      77.532906
+     ],
+     "end": [
+      13.009132,
+      77.532587
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 85.48,
+     "start": [
+      13.008429,
+      77.53237
+     ],
+     "end": [
+      13.009169,
+      77.532597
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 216.96,
+     "start": [
+      13.009777,
+      77.534075
+     ],
+     "end": [
+      13.0081,
+      77.533045
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 211.67,
+     "start": [
+      13.008019,
+      77.533206
+     ],
+     "end": [
+      13.009642,
+      77.534228
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 283.68,
+     "start": [
+      13.007896,
+      77.534285
+     ],
+     "end": [
+      13.009945,
+      77.532815
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0245",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "C",
+     "street_id": "W0245",
+     "series": "S020836"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "file": "113-23-000002__1",
+ "job_from_filename": "113-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0398",
+    "W0404",
+    "W0311",
+    "W0392",
+    "W0396",
+    "W0297",
+    "W0291",
+    "W"
+   ],
+   "street_id": "W0398",
+   "segment_no": "113/C-W0398/S123743",
+   "ward_no": 113,
+   "ward_name": "Konena Agrahara",
+   "zone": "EAST",
+   "street_name": "4th Crs, NA, 2nd Crs, Narayanaswamy Rd 4th Crs, Old Panchayathi Office Rd, Om Shakthi Lyt 8th Crs, K",
+   "significant_landmark": "KR Garden and Golf Avenue Road",
+   "total_length_m": 1237.25,
+   "job_no": "113-23-000002",
+   "work_name": "Maintenance of Road Side Drains and Culverts in Diamond District and KR Garden Surrounding Areas in Ward No.113",
+   "sanctioned_amount": 1067293,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/46/2022-23",
+   "work_order_date": "2022-09-20",
+   "extension_days": 0,
+   "dlp_from": "2022-11-06",
+   "dlp_to": "2023-05-05",
+   "contractor_name": "Tender",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 153.53,
+     "start": [
+      12.958321,
+      77.645293
+     ],
+     "end": [
+      12.957717,
+      77.646567
+     ],
+     "from_landmark": "Golf Avenue Road",
+     "to_landmark": "Deadend",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 279.24,
+     "start": [
+      12.960012,
+      77.646034
+     ],
+     "end": [
+      12.957727,
+      77.644939
+     ],
+     "from_landmark": "Old Airport Road",
+     "to_landmark": "Deadend",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 139.77,
+     "start": [
+      12.954078,
+      77.656733
+     ],
+     "end": [
+      12.952829,
+      77.656542
+     ],
+     "from_landmark": "Airport Wall Road",
+     "to_landmark": "Deadend",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 148.55,
+     "start": [
+      12.954141,
+      77.656465
+     ],
+     "end": [
+      12.952818,
+      77.656229
+     ],
+     "from_landmark": "Airport Wall Road",
+     "to_landmark": "13th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 157.2,
+     "start": [
+      12.954193,
+      77.656175
+     ],
+     "end": [
+      12.952792,
+      77.655934
+     ],
+     "from_landmark": "Airport Wall Road",
+     "to_landmark": "13th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 165.98,
+     "start": [
+      12.954238,
+      77.655877
+     ],
+     "end": [
+      12.952766,
+      77.65558
+     ],
+     "from_landmark": "Airport Wall Road",
+     "to_landmark": "13th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 192.98,
+     "start": [
+      12.95433,
+      77.655391
+     ],
+     "end": [
+      12.952758,
+      77.655303
+     ],
+     "from_landmark": "Airport Wall Road",
+     "to_landmark": "13th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0398",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "113",
+     "kind": "C",
+     "street_id": "W0398",
+     "series": "S123743"
+    },
+    "section3_street_id": "W0398",
+    "note": ""
+   }
+  }
+ ]
+}

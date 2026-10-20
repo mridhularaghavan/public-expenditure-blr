@@ -1,0 +1,184 @@
+{
+ "file": "172-23-000006__1",
+ "job_from_filename": "172-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0253",
+    "W0063",
+    "W0251",
+    "W0281",
+    "W0249",
+    "W0048",
+    "W0281",
+    "W0034",
+    "W0048",
+    "W0081",
+    "W0281",
+    "W0050",
+    "W0034",
+    "W0063",
+    "W0061",
+    "W0028",
+    "W0034",
+    "W0138",
+    "W0048",
+    "W0032",
+    "W0046",
+    "W0351",
+    "W0218",
+    "W0230",
+    "W0224"
+   ],
+   "street_id": "W0230",
+   "segment_no": "119/S-W0230/S12376",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": "D M St",
+   "significant_landmark": "Dharmarayaswamy temple",
+   "total_length_m": 427.65,
+   "job_no": "172-23-000006",
+   "work_name": "Providing CC road Drains at Porters colony and Gangammachari street in ward 172",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CKP ONLINEWO/149/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-09-11",
+   "dlp_to": "2024-09-10",
+   "contractor_name": "AVRAVINDRA",
+   "contractor_reg_no": "CBSCC1CIVIL169552021",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 51.65,
+     "start": [
+      12.96698639256136,
+      77.58329473435879
+     ],
+     "end": [
+      12.966806039509764,
+      77.58373394608498
+     ],
+     "from_landmark": "Ganigara B Lane",
+     "to_landmark": "Cross Road Nagarathpet",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 23.91,
+     "start": [
+      12.967009263410015,
+      77.5838251411915
+     ],
+     "end": [
+      12.966810613682977,
+      77.58374065160753
+     ],
+     "from_landmark": "Chikkannamma temple street",
+     "to_landmark": "Krishna singh lane",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 55.34,
+     "start": [
+      12.967475828263675,
+      77.58380234241487
+     ],
+     "end": [
+      12.967028866992896,
+      77.58383184671402
+     ],
+     "from_landmark": "Dasopanth galli",
+     "to_landmark": "Cross road Nagarapet",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 87.99,
+     "start": [
+      12.967418324519464,
+      77.5834831595421
+     ],
+     "end": [
+      12.96671520948139,
+      77.58311569690706
+     ],
+     "from_landmark": "Ganigara A Lane",
+     "to_landmark": "Chikkannamma temple street",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 57.42,
+     "start": [
+      12.961368595014847,
+      77.5779625028372
+     ],
+     "end": [
+      12.961417605079918,
+      77.57848620414735
+     ],
+     "from_landmark": "AM Road",
+     "to_landmark": "N R Road 1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 46.34,
+     "start": [
+      12.96043609500532,
+      77.57772848010063
+     ],
+     "end": [
+      12.960455699105944,
+      77.57815562188627
+     ],
+     "from_landmark": "Kalasaipalya main road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 53.35,
+     "start": [
+      12.961241822268462,
+      77.57805034518242
+     ],
+     "end": [
+      12.961258158966205,
+      77.57853649556637
+     ],
+     "from_landmark": "AM Road",
+     "to_landmark": "NR Road 1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0230",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0230",
+     "series": "S12376"
+    },
+    "section3_street_id": "W0230",
+    "note": ""
+   }
+  }
+ ]
+}

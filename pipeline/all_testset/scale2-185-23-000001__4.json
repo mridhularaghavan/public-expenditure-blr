@@ -1,0 +1,663 @@
+{
+ "file": "185-23-000001__4",
+ "job_from_filename": "185-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0078",
+    "W0038",
+    "W0063",
+    "W0018",
+    "W0034",
+    "W00325",
+    "W0319",
+    "W"
+   ],
+   "street_id": "W0078, W0038, W0063, W0018, W0004",
+   "segment_no": "185/C-W0078/S021956",
+   "ward_no": 185,
+   "ward_name": "Yelchenahalli",
+   "zone": "BOMMANAHALLI",
+   "street_name": "NA, Om Shakthi Lyt 6th Crs, 11th Crs Lakshmi Sagar Lyt, 10th Crs Lakshmi Sagar Lyt, Om Shakthi Lyt 7",
+   "significant_landmark": "PIPE LINE ROAD, RAJYOTHSAVA NAGAR, 108 GANAPATHI T",
+   "total_length_m": 6999.9,
+   "job_no": "185-23-000001",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER ALLIED WORKS AT WARD NO 185 YELACHENAHALLI",
+   "sanctioned_amount": 220000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BSD/ONLINEWO/83/2022-23",
+   "work_order_date": "2022-09-27",
+   "extension_days": null,
+   "dlp_from": "2023-01-27",
+   "dlp_to": "2026-01-27",
+   "contractor_name": "RAJENDRA H B",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.82,
+     "start": [
+      12.903294,
+      77.569074
+     ],
+     "end": [
+      12.902773,
+      77.569025
+     ],
+     "from_landmark": "W0124",
+     "to_landmark": "W0106",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 190.14,
+     "start": [
+      12.90274,
+      77.568987
+     ],
+     "end": [
+      12.901028,
+      77.568872
+     ],
+     "from_landmark": "W0171",
+     "to_landmark": "W0124",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 155.33,
+     "start": [
+      12.898666,
+      77.564128
+     ],
+     "end": [
+      12.897264,
+      77.56404
+     ],
+     "from_landmark": "W0292",
+     "to_landmark": "DEAD END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 106.59,
+     "start": [
+      12.898101,
+      77.563109
+     ],
+     "end": [
+      12.898276,
+      77.564067
+     ],
+     "from_landmark": "W0343",
+     "to_landmark": "W0349",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 39.37,
+     "start": [
+      12.897698,
+      77.564096
+     ],
+     "end": [
+      12.897677,
+      77.564458
+     ],
+     "from_landmark": "W0349",
+     "to_landmark": "AYYAPPA TEMPLE ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 105.2,
+     "start": [
+      12.897779,
+      77.563077
+     ],
+     "end": [
+      12.897735,
+      77.564045
+     ],
+     "from_landmark": "W0343",
+     "to_landmark": "W0349",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 68.66,
+     "start": [
+      12.898417,
+      77.563096
+     ],
+     "end": [
+      12.897798,
+      77.563061
+     ],
+     "from_landmark": "W0294",
+     "to_landmark": "W0343",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 368.64,
+     "start": [
+      12.896072,
+      77.560121
+     ],
+     "end": [
+      12.892814,
+      77.559514
+     ],
+     "from_landmark": "W0545",
+     "to_landmark": "KONANAKUNTE MAIN ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 77.56,
+     "start": [
+      12.900811,
+      77.568071
+     ],
+     "end": [
+      12.900121,
+      77.567941
+     ],
+     "from_landmark": "W0168",
+     "to_landmark": "W0223",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 76.48,
+     "start": [
+      12.90077,
+      77.568385
+     ],
+     "end": [
+      12.900091,
+      77.56825
+     ],
+     "from_landmark": "W0168",
+     "to_landmark": "W0223",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 85.65,
+     "start": [
+      12.900805,
+      77.568716
+     ],
+     "end": [
+      12.90005,
+      77.568542
+     ],
+     "from_landmark": "W0168",
+     "to_landmark": "W0223",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 347.52,
+     "start": [
+      12.900644,
+      77.56539
+     ],
+     "end": [
+      12.900023,
+      77.568525
+     ],
+     "from_landmark": "OM SHAKTHI TEMPLE",
+     "to_landmark": "2ND CROSS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 111.7,
+     "start": [
+      12.903083,
+      77.566312
+     ],
+     "end": [
+      12.902198,
+      77.565816
+     ],
+     "from_landmark": "5TH MAIN",
+     "to_landmark": "8TH MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 310.99,
+     "start": [
+      12.902906,
+      77.563455
+     ],
+     "end": [
+      12.903091,
+      77.566279
+     ],
+     "from_landmark": "PIPE LINE ROAD",
+     "to_landmark": "W0143",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 227.95,
+     "start": [
+      12.902003,
+      77.563717
+     ],
+     "end": [
+      12.902181,
+      77.565793
+     ],
+     "from_landmark": "W0199",
+     "to_landmark": "W0143",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 153.4,
+     "start": [
+      12.902139,
+      77.565544
+     ],
+     "end": [
+      12.900785,
+      77.565241
+     ],
+     "from_landmark": "W0150",
+     "to_landmark": "W0174",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 138.39,
+     "start": [
+      12.9021,
+      77.565251
+     ],
+     "end": [
+      12.900884,
+      77.564951
+     ],
+     "from_landmark": "W0150",
+     "to_landmark": "W0174",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 124.15,
+     "start": [
+      12.902055,
+      77.564956
+     ],
+     "end": [
+      12.900968,
+      77.564675
+     ],
+     "from_landmark": "W0150",
+     "to_landmark": "W0174",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 107.87,
+     "start": [
+      12.901998,
+      77.564632
+     ],
+     "end": [
+      12.901049,
+      77.564404
+     ],
+     "from_landmark": "W0150",
+     "to_landmark": "W0174",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 84.55,
+     "start": [
+      12.901935,
+      77.564299
+     ],
+     "end": [
+      12.901187,
+      77.564138
+     ],
+     "from_landmark": "W0150",
+     "to_landmark": "W0174",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 239.37,
+     "start": [
+      12.898753,
+      77.565035
+     ],
+     "end": [
+      12.900644,
+      77.565343
+     ],
+     "from_landmark": "W0292",
+     "to_landmark": "OM SHAKTHI TEMPLE",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 22,
+     "length_m": 34.41,
+     "start": [
+      12.899639,
+      77.564317
+     ],
+     "end": [
+      12.899744,
+      77.564615
+     ],
+     "from_landmark": "10TH MAIN",
+     "to_landmark": "11TH MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 23,
+     "length_m": 126.41,
+     "start": [
+      12.900408,
+      77.564089
+     ],
+     "end": [
+      12.899522,
+      77.564823
+     ],
+     "from_landmark": "7TH MAIN",
+     "to_landmark": "40FT ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 24,
+     "length_m": 333.88,
+     "start": [
+      12.899672,
+      77.564293
+     ],
+     "end": [
+      12.90202,
+      77.562361
+     ],
+     "from_landmark": "PIPE LINE ROAD",
+     "to_landmark": "8TH CROSS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 25,
+     "length_m": 126.04,
+     "start": [
+      12.900205,
+      77.56381
+     ],
+     "end": [
+      12.899411,
+      77.562981
+     ],
+     "from_landmark": "11TH MAIN",
+     "to_landmark": "13TH A MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 26,
+     "length_m": 110.12,
+     "start": [
+      12.899633,
+      77.56285
+     ],
+     "end": [
+      12.898675,
+      77.562971
+     ],
+     "from_landmark": "10TH MAIN",
+     "to_landmark": "W0259",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 27,
+     "length_m": 55.76,
+     "start": [
+      12.900754,
+      77.561913
+     ],
+     "end": [
+      12.900413,
+      77.561535
+     ],
+     "from_landmark": "6TH MAIN",
+     "to_landmark": "13TH A MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 28,
+     "length_m": 152.78,
+     "start": [
+      12.901477,
+      77.56236
+     ],
+     "end": [
+      12.9006,
+      77.561272
+     ],
+     "from_landmark": "12TH MAIN",
+     "to_landmark": "6TH MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 29,
+     "length_m": 373.89,
+     "start": [
+      12.900221,
+      77.560232
+     ],
+     "end": [
+      12.898654,
+      77.562973
+     ],
+     "from_landmark": "PIPE LINE ROAD",
+     "to_landmark": "13TH A MAIN",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 30,
+     "length_m": 366.77,
+     "start": [
+      12.898722,
+      77.56502
+     ],
+     "end": [
+      12.897625,
+      77.562337
+     ],
+     "from_landmark": "LAKE ROAD",
+     "to_landmark": "2ND CROSS PALCHINNAPPA LAYOUT",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 31,
+     "length_m": 263.03,
+     "start": [
+      12.898724,
+      77.564546
+     ],
+     "end": [
+      12.896349,
+      77.564445
+     ],
+     "from_landmark": "W0292",
+     "to_landmark": "W0314",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 32,
+     "length_m": 119.56,
+     "start": [
+      12.905734,
+      77.567217
+     ],
+     "end": [
+      12.905028,
+      77.566383
+     ],
+     "from_landmark": "W0078",
+     "to_landmark": "W0038",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 33,
+     "length_m": 102.22,
+     "start": [
+      12.905642,
+      77.567407
+     ],
+     "end": [
+      12.905016,
+      77.566715
+     ],
+     "from_landmark": "W0078",
+     "to_landmark": "W0038",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 34,
+     "length_m": 90.88,
+     "start": [
+      12.90552,
+      77.567672
+     ],
+     "end": [
+      12.904988,
+      77.567034
+     ],
+     "from_landmark": "W0078",
+     "to_landmark": "W0038",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 35,
+     "length_m": 76.94,
+     "start": [
+      12.905417,
+      77.567869
+     ],
+     "end": [
+      12.904959,
+      77.567336
+     ],
+     "from_landmark": "W0078",
+     "to_landmark": "W0038",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 36,
+     "length_m": 165.18,
+     "start": [
+      12.905102,
+      77.56606
+     ],
+     "end": [
+      12.904869,
+      77.567538
+     ],
+     "from_landmark": "PIPE LINE ROAD",
+     "to_landmark": "40FT ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 37,
+     "length_m": 371.56,
+     "start": [
+      12.90644,
+      77.567529
+     ],
+     "end": [
+      12.908652,
+      77.570105
+     ],
+     "from_landmark": "3RD MAIN",
+     "to_landmark": "OUTER RING ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 38,
+     "length_m": 953.14,
+     "start": [
+      12.900258,
+      77.560233
+     ],
+     "end": [
+      12.905885,
+      77.566883
+     ],
+     "from_landmark": "10TH MAIN",
+     "to_landmark": "GANA RESIDENCY APARTMENT",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0078",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "185",
+     "kind": "C",
+     "street_id": "W0078",
+     "series": "S021956"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "file": "133-23-000004__1",
+ "job_from_filename": "133-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0007",
+    "W0016",
+    "W0018",
+    "W0012",
+    "W0010",
+    "W0013",
+    "W0011",
+    "W0009",
+    "W0012",
+    "W0010",
+    "W0014"
+   ],
+   "street_id": "W0013",
+   "segment_no": "94/S-W0013/S12665",
+   "ward_no": 94,
+   "ward_name": "Gandhi Nagara",
+   "zone": "West",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "Jnanabodini School Surrounding Area",
+   "total_length_m": 403.17,
+   "job_no": "133-23-000004",
+   "work_name": "Comprehensive Development of CC Roads and Restoration Works in MLA Office road Jnanabodini School road New Krishna Bavan Conservancy and Surrounding Area in Ward No-133",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/AE/WO/67/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "SHPurushotham",
+   "contractor_reg_no": "CBSCIVIL116942019",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 209.45,
+     "start": [
+      12.992442889032658,
+      77.57282777815286
+     ],
+     "end": [
+      12.990559556930917,
+      77.57285995500585
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 4,
+     "length_m": 193.72,
+     "start": [
+      12.990946571172298,
+      77.57341461495227
+     ],
+     "end": [
+      12.992659006116371,
+      77.57360767607015
+     ],
+     "from_landmark": "Nataraja Theater Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Roads Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0013",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "94",
+     "kind": "S",
+     "street_id": "W0013",
+     "series": "S12665"
+    },
+    "section3_street_id": "W0013",
+    "note": ""
+   }
+  }
+ ]
+}

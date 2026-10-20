@@ -1,0 +1,169 @@
+{
+ "file": "131-23-000003__1",
+ "job_from_filename": "131-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0316",
+    "W0337",
+    "W0322",
+    "W0316",
+    "W0339",
+    "W0337",
+    "W0341",
+    "W0322",
+    "W0316",
+    "W0339",
+    "W0337",
+    "W0347",
+    "W0333",
+    "W0353",
+    "W0341",
+    "W0345",
+    "W0331",
+    "W0316",
+    "W0347",
+    "W0345",
+    "W0316",
+    "W0339",
+    "W0341",
+    "W0316",
+    "W0363",
+    "W0361"
+   ],
+   "street_id": "W0345",
+   "segment_no": "90/S-W0345/S12735",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": "E N O 3rd St",
+   "significant_landmark": "E No Streets at Halasuru Area",
+   "total_length_m": 522.03,
+   "job_no": "131-23-000003",
+   "work_name": "Improvement to Roads and Drains at E-3 and E-2 Streets Behind Market Area in Ward No.131 Ulsoor",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000132/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2025-05-24",
+   "contractor_name": "SMVARADARAJAPPAContractor",
+   "contractor_reg_no": "CBSC1CIVIL179092022",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 101.59,
+     "start": [
+      12.97380213913595,
+      77.62314867228271
+     ],
+     "end": [
+      12.974708125037157,
+      77.62309268116952
+     ],
+     "from_landmark": "Cross Road 2 From Old Madras Road",
+     "to_landmark": "Cross Road 2 B No3rd Street",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 3,
+     "length_m": 124.53,
+     "start": [
+      12.97470420444175,
+      77.62325562536718
+     ],
+     "end": [
+      12.973867155904498,
+      77.62326266616584
+     ],
+     "from_landmark": "Cross Road 1 From Old Madras Road",
+     "to_landmark": "Cross Road 1 to B No 3rd Street",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 4,
+     "length_m": 79.95,
+     "start": [
+      12.974656503859194,
+      77.62361638247967
+     ],
+     "end": [
+      12.974728381445845,
+      77.62288413941862
+     ],
+     "from_landmark": "B No 3rd Street",
+     "to_landmark": "B No 3rd Street",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 5,
+     "length_m": 111.01,
+     "start": [
+      12.9739423008922,
+      77.62340717017652
+     ],
+     "end": [
+      12.974928985145938,
+      77.62343868613245
+     ],
+     "from_landmark": "E 3 Street",
+     "to_landmark": "E 3 Street",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 6,
+     "length_m": 39.75,
+     "start": [
+      12.974726421148306,
+      77.62326568365098
+     ],
+     "end": [
+      12.974730341743356,
+      77.62326434254648
+     ],
+     "from_landmark": "E No 3rd Street",
+     "to_landmark": "E No 3rd Street",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 7,
+     "length_m": 65.2,
+     "start": [
+      12.974163815115103,
+      77.62378200888635
+     ],
+     "end": [
+      12.974444791574182,
+      77.62380078434946
+     ],
+     "from_landmark": "E 2 Street",
+     "to_landmark": "E 2 Street",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0345",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0345",
+     "series": "S12735"
+    },
+    "section3_street_id": "W0345",
+    "note": ""
+   }
+  }
+ ]
+}

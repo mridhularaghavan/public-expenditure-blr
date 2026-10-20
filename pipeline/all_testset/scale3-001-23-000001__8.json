@@ -1,0 +1,90 @@
+{
+ "file": "001-23-000001__8",
+ "job_from_filename": "001-23-000001__8",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0538",
+    "W0499",
+    "W0497",
+    "W0495",
+    "W0493",
+    "W0491",
+    "W0489",
+    "W0487",
+    "W0538",
+    "W0509",
+    "W0507"
+   ],
+   "street_id": "W0538",
+   "segment_no": "1/S-W0538/S4231",
+   "ward_no": 1,
+   "ward_name": "Kempegowda Ward",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Jakkur Main road",
+   "total_length_m": 121.49,
+   "job_no": "001-23-000001",
+   "work_name": "Improvements to roads and drains at surabhi layout in Kempegowda ward no-01 of Yelahanka Sub division.",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-06-06",
+   "dlp_to": "2024-06-05",
+   "contractor_name": null,
+   "contractor_reg_no": "L84352021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 111.3,
+     "start": [
+      13.089620277685258,
+      77.60296136140825
+     ],
+     "end": [
+      13.08974829099524,
+      77.6039806008339
+     ],
+     "from_landmark": "Jakkur Main road",
+     "to_landmark": "Jakkur Main road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 10.19,
+     "start": [
+      13.089805766337276,
+      77.60445132851602
+     ],
+     "end": [
+      13.089812297625297,
+      77.60454520583154
+     ],
+     "from_landmark": "Jakkur Main Road",
+     "to_landmark": "Jakkur Main Road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0538",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "1",
+     "kind": "S",
+     "street_id": "W0538",
+     "series": "S4231"
+    },
+    "section3_street_id": "W0538",
+    "note": ""
+   }
+  }
+ ]
+}

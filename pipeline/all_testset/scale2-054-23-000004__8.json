@@ -1,0 +1,177 @@
+{
+ "file": "054-23-000004__8",
+ "job_from_filename": "054-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1141",
+    "W1123",
+    "W1032",
+    "W1177",
+    "W1040",
+    "W1050",
+    "W1056",
+    "W1179",
+    "W0992",
+    "W1161",
+    "W0996",
+    "W1026",
+    "W1183",
+    "W0992",
+    "W1061",
+    "W1061",
+    "W1105",
+    "W1028"
+   ],
+   "street_id": "W1040",
+   "segment_no": "54/S-W1040/S11750",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": "Sai Colony",
+   "significant_landmark": "Sai colony ,Belathur",
+   "total_length_m": 848.57,
+   "job_no": "054-23-000004",
+   "work_name": "Restoration and Re construction of Deteriorated Road due to BWSSB works coming under 110 villages in Hoody Ward no 54 Doddanekundhi ward no 85 Varthur ward no 149 and Bellanduru in ward no 150 in Mahadevapura Assembly Constituency GO SI no 64 to 68 71 57 73 and 50 9works Package 21",
+   "sanctioned_amount": 105700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/19-P-12/135/2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": 0,
+   "dlp_from": "2022-11-23",
+   "dlp_to": "2025-11-22",
+   "contractor_name": "SRINIVASAREDDYM",
+   "contractor_reg_no": "CBSC1Civil136632020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 135.13,
+     "start": [
+      13.004467539490058,
+      77.75410205124444
+     ],
+     "end": [
+      13.003332029479736,
+      77.75369167326518
+     ],
+     "from_landmark": "W1123",
+     "to_landmark": "CH 134",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 46.08,
+     "start": [
+      13.004504013696707,
+      77.75417447088786
+     ],
+     "end": [
+      13.004294276717646,
+      77.75453746318136
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 44",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 29.81,
+     "start": [
+      13.00327323121519,
+      77.75588035582133
+     ],
+     "end": [
+      13.003332031227904,
+      77.75560945271083
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 29",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 66.27,
+     "start": [
+      13.00224483648542,
+      77.75563180443898
+     ],
+     "end": [
+      13.002087898890922,
+      77.75622189042224
+     ],
+     "from_landmark": "W1179",
+     "to_landmark": "CH 66",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 61.24,
+     "start": [
+      13.001872328422756,
+      77.75551557539531
+     ],
+     "end": [
+      13.001715390592679,
+      77.75605738161632
+     ],
+     "from_landmark": "W1179",
+     "to_landmark": "CH 60",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 12,
+     "length_m": 60.01,
+     "start": [
+      13.000779510709942,
+      77.75571942328044
+     ],
+     "end": [
+      13.00094952732928,
+      77.75519371031352
+     ],
+     "from_landmark": "CH 00",
+     "to_landmark": "CH 60",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 86,
+     "start": [
+      13.00633259417347,
+      77.75604888796124
+     ],
+     "end": [
+      13.007018040113685,
+      77.7564141154153
+     ],
+     "from_landmark": "W0992",
+     "to_landmark": "CH 86",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1040",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W1040",
+     "series": "S11750"
+    },
+    "section3_street_id": "W1040",
+    "note": ""
+   }
+  }
+ ]
+}

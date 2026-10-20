@@ -1,0 +1,118 @@
+{
+ "file": "113-23-000001__1",
+ "job_from_filename": "113-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0418",
+    "W0420",
+    "W0337",
+    "W0327",
+    "W0424",
+    "W0122",
+    "W"
+   ],
+   "street_id": "W0418",
+   "segment_no": "113/C-W0418/S122210",
+   "ward_no": 113,
+   "ward_name": "Konena Agrahara",
+   "zone": "EAST",
+   "street_name": "7th Crs Gramatana, Rama Anjaneya Lyl, NA, Lakshmi Sagar Lyt North Side, 2nd Crs, Rama Anjaneya Lyt,",
+   "significant_landmark": "Murugeshpalya Surrounding Area",
+   "total_length_m": 857.37,
+   "job_no": "113-23-000001",
+   "work_name": "Maintenance of Road Side Drains and Culverts at Murugeshpalya Surrounding Area in Ward No.113",
+   "sanctioned_amount": 1799075,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/40/2022-23",
+   "work_order_date": "2022-09-19",
+   "extension_days": null,
+   "dlp_from": "2022-11-06",
+   "dlp_to": "2023-11-05",
+   "contractor_name": "Rakesh C Gowda",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 343.85,
+     "start": [
+      12.956973,
+      77.654087
+     ],
+     "end": [
+      12.956766,
+      77.657019
+     ],
+     "from_landmark": "Wind Tunnel Road",
+     "to_landmark": "3rd Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 245.81,
+     "start": [
+      12.958892,
+      77.65545
+     ],
+     "end": [
+      12.956735,
+      77.654908
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Old Airport Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 128.91,
+     "start": [
+      12.955156,
+      77.659111
+     ],
+     "end": [
+      12.955575,
+      77.658009
+     ],
+     "from_landmark": "Kumaravyasa Road",
+     "to_landmark": "1st Main",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 138.8,
+     "start": [
+      12.955399,
+      77.659248
+     ],
+     "end": [
+      12.955846,
+      77.658062
+     ],
+     "from_landmark": "Kumaravyasa Road",
+     "to_landmark": "1st Main",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0418",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "113",
+     "kind": "C",
+     "street_id": "W0418",
+     "series": "S122210"
+    },
+    "section3_street_id": "W0418",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "file": "197-23-000009__1",
+ "job_from_filename": "197-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0028",
+    "W0030"
+   ],
+   "street_id": "W0028, W0030",
+   "segment_no": "179/S-W0028//S122754",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "SOUTH",
+   "street_name": "NA",
+   "significant_landmark": "Near udupi foods",
+   "total_length_m": 373.7,
+   "job_no": "197-23-000009",
+   "work_name": "Improvements to footpath in 8th block jayanagara in ward no 197( old ward no 179)",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022 - 2023",
+   "work_order_no": "EE/JN/TEND/W.O/PR/90/2022-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": null,
+   "dlp_from": "2023-04-24",
+   "dlp_to": "2024-04-23",
+   "contractor_name": "H.M Ravigowda",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 187.67,
+     "start": [
+      12.918034,
+      77.576083
+     ],
+     "end": [
+      12.917989,
+      77.577812
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "2nd main road",
+     "work_type": "Footpath Layering",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 186.03,
+     "start": [
+      12.918534,
+      77.57609
+     ],
+     "end": [
+      12.918482,
+      77.577804
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "2nd main",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0028",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "S",
+     "street_id": "W0028",
+     "series": "/S122754"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

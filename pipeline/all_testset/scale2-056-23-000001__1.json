@@ -1,0 +1,335 @@
+{
+ "file": "056-23-000001__1",
+ "job_from_filename": "056-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0222",
+    "W0303",
+    "W0200",
+    "W0236",
+    "W0226",
+    "W0211",
+    "W0218",
+    "W0293",
+    "W0291",
+    "W0244",
+    "W0246",
+    "W0423",
+    "W0444",
+    "W0460",
+    "W0431",
+    "W0425",
+    "W0454",
+    "W0452",
+    "W0462",
+    "W0468",
+    "W0466",
+    "W0482",
+    "W0478",
+    "W0199",
+    "W0244",
+    "W0234",
+    "W0232",
+    "W0228",
+    "W0216",
+    "W0210",
+    "W0214",
+    "W0212",
+    "W0425",
+    "W0274",
+    "W0284",
+    "W0195",
+    "W0286",
+    "W0290",
+    "W0182",
+    "W0169",
+    "W0166",
+    "W0176",
+    "W0174",
+    "W0178",
+    "W0380",
+    "W0376",
+    "W0369",
+    "W0185",
+    "W0165",
+    "W0175",
+    "W0136",
+    "W1007",
+    "W0288",
+    "W0343",
+    "W0292",
+    "W1007",
+    "W0347",
+    "W0345",
+    "W0432",
+    "W0434",
+    "W0308",
+    "W0112",
+    "W0282",
+    "W0123"
+   ],
+   "street_id": "W0303",
+   "segment_no": "56/S-W0303/S12683",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": "S A Narayanapura Dooravani Nagara Rd",
+   "significant_landmark": "A Narayanapura Pailayout Shakthi beedi V S R layout Nethravathi street",
+   "total_length_m": 2696.87,
+   "job_no": "056-23-000002",
+   "work_name": "Improvements to Roads and Drains, at Different Layout & surrounding area roads of Ward No-56 Narayanapura.",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/04(15)/105/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-17",
+   "dlp_to": "2024-06-18",
+   "contractor_name": "CRGirishRamCampany",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 308.87,
+     "start": [
+      12.998437049185403,
+      77.67671942710876
+     ],
+     "end": [
+      12.996215580709658,
+      77.67585039138795
+     ],
+     "from_landmark": "A Narayanapura main road",
+     "to_landmark": "A Narayanapura main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 235.3,
+     "start": [
+      12.995491639040965,
+      77.67545878887178
+     ],
+     "end": [
+      12.99614501609113,
+      77.6734632253647
+     ],
+     "from_landmark": "7th cross Shettappa road",
+     "to_landmark": "7th cross Shettappa road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 477.28,
+     "start": [
+      12.99130214453737,
+      77.67506450414658
+     ],
+     "end": [
+      12.987151783352083,
+      77.67501622438432
+     ],
+     "from_landmark": "Indhiraghandhi street 2nd main",
+     "to_landmark": "Indhiraghandhi street 2nd main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 127.34,
+     "start": [
+      12.99604308938451,
+      77.67281949520113
+     ],
+     "end": [
+      12.99714598063967,
+      77.67250299453737
+     ],
+     "from_landmark": "Uadaya nagara 2nd main",
+     "to_landmark": "Uadaya nagara 2nd main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 145.7,
+     "start": [
+      12.99122765818771,
+      77.67531126737596
+     ],
+     "end": [
+      12.99005678210669,
+      77.67495989799501
+     ],
+     "from_landmark": "Indhiraghandhi street 4th main",
+     "to_landmark": "Indhiraghandhi street 4th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 142.56,
+     "start": [
+      12.994770308780499,
+      77.67274104058744
+     ],
+     "end": [
+      12.993509935931318,
+      77.6728255301714
+     ],
+     "from_landmark": "Uadayanagara 1st main",
+     "to_landmark": "Uadayanagara 1st main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": null,
+     "length_m": 294.35,
+     "start": [
+      12.994613497576982,
+      77.67103850841524
+     ],
+     "end": [
+      12.991989508744716,
+      77.67072468996048
+     ],
+     "from_landmark": "Nethravathi street 1st cross",
+     "to_landmark": "Nethravathi street 1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road and Desilting"
+    },
+    {
+     "n": null,
+     "length_m": 267.99,
+     "start": [
+      12.98889243445872,
+      77.67129600048067
+     ],
+     "end": [
+      12.988450738861271,
+      77.67172247171403
+     ],
+     "from_landmark": "Shakthi beedi",
+     "to_landmark": "Shakthi beedi",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road and RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 167.55,
+     "start": [
+      12.995996046275035,
+      77.67199605703355
+     ],
+     "end": [
+      12.995632768629408,
+      77.67052620649338
+     ],
+     "from_landmark": "Chikkasubbana road 1st cross",
+     "to_landmark": "Chikkasubbana road 1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 14,
+     "length_m": 144.4,
+     "start": [
+      12.993649106497942,
+      77.6758396625519
+     ],
+     "end": [
+      12.992964360422615,
+      77.67577260732651
+     ],
+     "from_landmark": "Venkateshwara temple road",
+     "to_landmark": "Venkateshwara temple road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 17,
+     "length_m": 170.66,
+     "start": [
+      12.992943452115787,
+      77.67577797174455
+     ],
+     "end": [
+      12.99212541322966,
+      77.67563313245775
+     ],
+     "from_landmark": "Pattelamma temple road",
+     "to_landmark": "Pattelamma temple road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 11,
+     "length_m": 41.37,
+     "start": [
+      12.993667401214507,
+      77.66772329807283
+     ],
+     "end": [
+      12.993306733696308,
+      77.66781717538835
+     ],
+     "from_landmark": "Pai layout 11th cross",
+     "to_landmark": "Pai layout 11th cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 12,
+     "length_m": 127.8,
+     "start": [
+      12.99364387943582,
+      77.673932619423
+     ],
+     "end": [
+      12.993575927618169,
+      77.67511010169984
+     ],
+     "from_landmark": "V S R Layout 2nd main",
+     "to_landmark": "V S R Layout 2nd main",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 16,
+     "length_m": 45.7,
+     "start": [
+      12.992488696006935,
+      77.66917169094087
+     ],
+     "end": [
+      12.992078369377907,
+      77.669195830822
+     ],
+     "from_landmark": "Gangappa layout 1st cross",
+     "to_landmark": "Gangappa layout 1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0303",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0303",
+     "series": "S12683"
+    },
+    "section3_street_id": "W0303",
+    "note": ""
+   }
+  }
+ ]
+}

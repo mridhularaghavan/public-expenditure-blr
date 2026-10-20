@@ -1,0 +1,143 @@
+{
+ "file": "004-23-000001__2",
+ "job_from_filename": "004-23-000001__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0262",
+    "W0334",
+    "W0338",
+    "W0419",
+    "W0415",
+    "W0403",
+    "W0373",
+    "W0411",
+    "W0393",
+    "W0401",
+    "W0413",
+    "W0379",
+    "W0321",
+    "W0236",
+    "W0276",
+    "W0274"
+   ],
+   "street_id": "W0274",
+   "segment_no": "4/S-W0274/S13393",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "Yelahanka",
+   "street_name": "28th A Crs",
+   "significant_landmark": "Allalasandra Main Road Near Shanimahathma temple, Kanakanagara slam near Government School",
+   "total_length_m": 808.69,
+   "job_no": null,
+   "work_name": "Construction of Concrete roads and drains in Allalasandra Colony",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-15/2023-24",
+   "work_order_date": "2024-03-05",
+   "extension_days": 0,
+   "dlp_from": "2024-07-22",
+   "dlp_to": "2025-07-21",
+   "contractor_name": "RanganathR",
+   "contractor_reg_no": "CBSC1CIVIL174302021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 675.05,
+     "start": [
+      13.088115463178276,
+      77.58854985237123
+     ],
+     "end": [
+      13.089620277685258,
+      77.58366823196413
+     ],
+     "from_landmark": "Allalasandra Main Road Near Shanimahathma temple",
+     "to_landmark": "Allalasandra Main Road Near Shanimahathma temple",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 41.11,
+     "start": [
+      13.089609827616199,
+      77.581484913826
+     ],
+     "end": [
+      13.089240156138159,
+      77.58148223161699
+     ],
+     "from_landmark": "Kanakanagara slam near Government School",
+     "to_landmark": "Kanakanagara slam near Government School",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 55.76,
+     "start": [
+      13.091399395481655,
+      77.58188992738725
+     ],
+     "end": [
+      13.091190395525368,
+      77.58235797286034
+     ],
+     "from_landmark": "Kanakanagara slam near Government School",
+     "to_landmark": "Kanakanagara slam near Government School",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 31.76,
+     "start": [
+      13.089722165835337,
+      77.58068561553956
+     ],
+     "end": [
+      13.089669915507235,
+      77.58097395300865
+     ],
+     "from_landmark": "Kanakanagara slam near Government School",
+     "to_landmark": "Kanakanagara slam near Government School",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 5.01,
+     "start": [
+      13.089612440133495,
+      77.58159756660463
+     ],
+     "end": [
+      13.089604602581502,
+      77.58164316415788
+     ],
+     "from_landmark": "Kanakanagara slam near Government School",
+     "to_landmark": "Kanakanagara slam near Government School",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0274",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0274",
+     "series": "S13393"
+    },
+    "section3_street_id": "W0274",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "file": "054-23-000002__5",
+ "job_from_filename": "054-23-000002__5",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0524",
+    "W0514",
+    "W0543",
+    "W0525",
+    "W0527",
+    "W0519",
+    "W0462"
+   ],
+   "street_id": "W0524",
+   "segment_no": "54/C-W0524/S122146",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Mani Lyt 6th Crs, 1st Crs",
+   "significant_landmark": "Varanasi",
+   "total_length_m": 822.32,
+   "job_no": "054-23-000002",
+   "work_name": "Restoration and Re-construction of Deteriorated road due to BWSSB water supply, UGD works coming under 110 villages in Hoodi ward no 54 in Mahadevapu",
+   "sanctioned_amount": 140000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-07/WO/29/ 2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-07-29",
+   "dlp_to": "2025-07-28",
+   "contractor_name": "Sri BB Umeshia(SMLP Asphalt)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 127.02,
+     "start": [
+      13.032084,
+      77.69097
+     ],
+     "end": [
+      13.031102,
+      77.688448
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 127.02",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 82.64,
+     "start": [
+      13.029765,
+      77.690861
+     ],
+     "end": [
+      13.029633,
+      77.69161
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 82.50",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 138.97,
+     "start": [
+      13.02774,
+      77.690911
+     ],
+     "end": [
+      13.026505,
+      77.690676
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 138.97",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 114.2,
+     "start": [
+      13.028865,
+      77.691143
+     ],
+     "end": [
+      13.027852,
+      77.690934
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 114.20",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 76.12,
+     "start": [
+      13.02816,
+      77.688263
+     ],
+     "end": [
+      13.027583,
+      77.688078
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 76.12",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 245.79,
+     "start": [
+      13.02613,
+      77.683877
+     ],
+     "end": [
+      13.025538,
+      77.684123
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 245.79",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 36.58,
+     "start": [
+      13.027539,
+      77.683635
+     ],
+     "end": [
+      13.027572,
+      77.683297
+     ],
+     "from_landmark": "ch:00",
+     "to_landmark": "ch: 36.58",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0524",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "C",
+     "street_id": "W0524",
+     "series": "S122146"
+    },
+    "section3_street_id": "W0524",
+    "note": ""
+   }
+  }
+ ]
+}

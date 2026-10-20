@@ -1,0 +1,240 @@
+{
+ "file": "025-23-000003__2",
+ "job_from_filename": "025-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0198",
+    "W0210",
+    "W0149",
+    "W0224",
+    "W0185",
+    "W0187",
+    "W0208",
+    "W0159",
+    "W0210",
+    "W0163",
+    "W0159",
+    "W0169",
+    "W0161",
+    "W0157",
+    "W0210",
+    "W0220",
+    "W0222",
+    "W0216",
+    "W0218",
+    "W0204",
+    "W0202",
+    "W0173",
+    "W0206",
+    "W0163",
+    "W0177",
+    "W0206",
+    "W0147",
+    "W0118",
+    "W0137",
+    "W0139",
+    "W0172",
+    "W0170",
+    "W0168",
+    "W0133"
+   ],
+   "street_id": "W0003",
+   "segment_no": "51/S-W0003/S12163",
+   "ward_no": 51,
+   "ward_name": "Vijnanapura",
+   "zone": "Mahadevapura",
+   "street_name": "3rd B Main Rd",
+   "significant_landmark": "VIJINAPURA",
+   "total_length_m": 1350.35,
+   "job_no": "025-23-000003",
+   "work_name": "Improvements to Roads and Drains, at Different Layouts & surrounding area roads of Horamavu Ward No.25 & Vijinapura Ward No-51 (Consisting of 3 Works) (Package-1) (GO Sl.No 1, 2 & 15) 1)Dayananda Layout, Muni Nanjappa Layout, Krishna Reddy Layout, Dasappa Layout, Yarraiahnapalya, Muneshwara nagara, & Surrounding area Balance roads 2) BSV Reddy Layout, Santhosh reddy layout, Rama krishna reddy layout & Post office road, Sir MV Nagara & Surrounding area Balance roads 3) Lakshmanamurthy Nagara,Guru Murthy Reddy Layout,old Uco Bank Road Kuvempu Nagar, Nagappa Reddy Layout,Kumaran School, Akallappa Layout, Munikallappa Layout & Surrounding Area Balance roads in Ward No-51.",
+   "sanctioned_amount": 130000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND / NPW /04(1)/08/2022-23",
+   "work_order_date": "2022-09-23",
+   "extension_days": 9,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2026-06-22",
+   "contractor_name": "FUTUROINFRALLP",
+   "contractor_reg_no": "15632",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 124.0,
+     "start": [
+      13.01143271,
+      77.6715865
+     ],
+     "end": [
+      13.031805,
+      77.6719288
+     ],
+     "from_landmark": "12TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 31.97,
+     "start": [
+      13.01025346,
+      77.67698186
+     ],
+     "end": [
+      13.01025032,
+      77.6797695
+     ],
+     "from_landmark": "1ST MAIN GOVINDAR",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 137.19,
+     "start": [
+      13.01152379,
+      77.67777849
+     ],
+     "end": [
+      13.01029155,
+      77.67771572
+     ],
+     "from_landmark": "10TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 224.2,
+     "start": [
+      13.01029151,
+      77.6722883
+     ],
+     "end": [
+      13.01033396,
+      77.67929407
+     ],
+     "from_landmark": "ANAND REDDY LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 110.74,
+     "start": [
+      13.01028453,
+      77.67987303
+     ],
+     "end": [
+      13.01128033,
+      77.67988731
+     ],
+     "from_landmark": "4TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 118.41,
+     "start": [
+      13.0116462,
+      77.67878979
+     ],
+     "end": [
+      13.01058424,
+      77.6870878
+     ],
+     "from_landmark": "6TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 140.67,
+     "start": [
+      13.0115629,
+      77.67805158
+     ],
+     "end": [
+      13.0102997,
+      77.67798122
+     ],
+     "from_landmark": "9TH CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 11,
+     "length_m": 108.86,
+     "start": [
+      13.01057022,
+      77.67827472
+     ],
+     "end": [
+      13.0105712,
+      77.67927921
+     ],
+     "from_landmark": "CHELUVAYA GARDEN",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 12,
+     "length_m": 18.28,
+     "start": [
+      13.0108564,
+      77.67679515
+     ],
+     "end": [
+      13.01069598,
+      77.67675836
+     ],
+     "from_landmark": "LAKSHMAN LAKE",
+     "to_landmark": "AMURTHY NAGARA",
+     "work_type": null,
+     "other_work": "RETAINING WALL"
+    },
+    {
+     "n": 1,
+     "length_m": 336.03,
+     "start": [
+      13.00854079,
+      77.67507926
+     ],
+     "end": [
+      13.01126364,
+      77.6333819
+     ],
+     "from_landmark": "LAKSHAMANA MAIN ROAD",
+     "to_landmark": "OTHERS",
+     "work_type": null,
+     "other_work": "ASPHALT"
+    }
+   ],
+   "road": {
+    "road_key": "W0003",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "51",
+     "kind": "S",
+     "street_id": "W0003",
+     "series": "S12163"
+    },
+    "section3_street_id": "W0003",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "file": "040-23-000008__1",
+ "job_from_filename": "040-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1418",
+    "W2013",
+    "W2027",
+    "W2035",
+    "W1106",
+    "W2007",
+    "W1406",
+    "W"
+   ],
+   "street_id": "W1418",
+   "segment_no": "40/C-W1418/S043524",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "NA, 6th Crs, 2nd A Crs Anjanapa Lyt, 5th Crs Ashirwad Colony, 10th Crs Classic Ashirvad Apt, 2nd Mai",
+   "significant_landmark": "Raghavendra Layout",
+   "total_length_m": 539.29,
+   "job_no": "040-23-000008",
+   "work_name": "Improvements roads and Drains and other Allied Works at Raghavendra Layout & Surrounding Area in Ward No:40",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": null,
+   "work_order_no": "25/2022-23",
+   "work_order_date": "2022-06-02",
+   "extension_days": 180,
+   "dlp_from": "2022-09-01",
+   "dlp_to": "2024-08-31",
+   "contractor_name": "Madan.L.R",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 87.96,
+     "start": [
+      13.002004,
+      77.490394
+     ],
+     "end": [
+      13.001218,
+      77.490275
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Deed End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 25.55,
+     "start": [
+      13.003369,
+      77.49038
+     ],
+     "end": [
+      13.003178,
+      77.490278
+     ],
+     "from_landmark": "Cross Roads",
+     "to_landmark": "Cross Roads",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 211.02,
+     "start": [
+      13.003416,
+      77.492105
+     ],
+     "end": [
+      13.005253,
+      77.492628
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 214.76,
+     "start": [
+      13.003298,
+      77.492376
+     ],
+     "end": [
+      13.005167,
+      77.492912
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "SWD",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1418",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "C",
+     "street_id": "W1418",
+     "series": "S043524"
+    },
+    "section3_street_id": "W1418",
+    "note": ""
+   }
+  }
+ ]
+}

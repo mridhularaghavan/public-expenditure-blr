@@ -1,0 +1,176 @@
+{
+ "file": "078-23-000013__1",
+ "job_from_filename": "078-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0061",
+    "W0061",
+    "W0065",
+    "W0065",
+    "W0058",
+    "W0089",
+    "W0034",
+    "W0048",
+    "W0048",
+    "W0056",
+    "W0060",
+    "W0085",
+    "W0046",
+    "W0062",
+    "W0085",
+    "W0073",
+    "W0062"
+   ],
+   "street_id": "W0095",
+   "segment_no": "61/S-W0095/S4244",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "2nd Crs",
+   "significant_landmark": "BASAPPA LANE",
+   "total_length_m": 474.65,
+   "job_no": "078-23-000013",
+   "work_name": "IMPROVEMENTS TO CC ROAD AND DRAIN AT BHASAPPA LANE NEAR MADDURAMMA TEMPLE AND SURROUNDING AREA IN WARD NO.78 SK GARDEN",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/(PN)/TEND/WO/000155/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-03",
+   "dlp_to": "2024-04-02",
+   "contractor_name": "DEVANANDV",
+   "contractor_reg_no": "BBMPC1CIVIL3292022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 84.94,
+     "start": [
+      13.011446614692035,
+      77.60654211044313
+     ],
+     "end": [
+      13.010741010921906,
+      77.60624170303345
+     ],
+     "from_landmark": "I0206",
+     "to_landmark": "W0018",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 34.43,
+     "start": [
+      13.011509334929983,
+      77.60659575462341
+     ],
+     "end": [
+      13.011221867042435,
+      77.60647773742677
+     ],
+     "from_landmark": "I0206",
+     "to_landmark": "HALF RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 90.51,
+     "start": [
+      13.011362987683428,
+      77.60682106018068
+     ],
+     "end": [
+      13.010612956689101,
+      77.60649651288988
+     ],
+     "from_landmark": "I0206",
+     "to_landmark": "W0018",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 90.89,
+     "start": [
+      13.011352534305358,
+      77.6068425178528
+     ],
+     "end": [
+      13.010599889926942,
+      77.60651528835298
+     ],
+     "from_landmark": "I0206",
+     "to_landmark": "W0018",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 8,
+     "length_m": 32.72,
+     "start": [
+      13.009912577266274,
+      77.60770753026009
+     ],
+     "end": [
+      13.009622494164802,
+      77.60765656828882
+     ],
+     "from_landmark": "W0048",
+     "to_landmark": "W0085",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 9,
+     "length_m": 60.77,
+     "start": [
+      13.00995700437797,
+      77.60748356580736
+     ],
+     "end": [
+      13.009423878512242,
+      77.60736018419267
+     ],
+     "from_landmark": "W0048",
+     "to_landmark": "W0062",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 11,
+     "length_m": 80.39,
+     "start": [
+      13.009418651782388,
+      77.6073467731476
+     ],
+     "end": [
+      13.009468305711493,
+      77.60660648345947
+     ],
+     "from_landmark": "W0085",
+     "to_landmark": "W0075",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0095",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0095",
+     "series": "S4244"
+    },
+    "section3_street_id": "W0095",
+    "note": ""
+   }
+  }
+ ]
+}

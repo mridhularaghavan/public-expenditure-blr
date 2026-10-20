@@ -1,0 +1,101 @@
+{
+ "file": "083-23-000001__2",
+ "job_from_filename": "083-23-000001__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0028",
+    "W0013",
+    "W0018",
+    "W0017",
+    "W0023",
+    "W0031",
+    "W"
+   ],
+   "street_id": "W0028",
+   "segment_no": "83/S-W0028/S125519",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Dinnur Main road and 2nd and 4th Main roads",
+   "total_length_m": 553.14,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re-construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Kadugodi Ward no.83 & Hagad",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-04-04",
+   "extension_days": null,
+   "dlp_from": "2023-02-13",
+   "dlp_to": "2026-02-12",
+   "contractor_name": "Surya Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 227.4,
+     "start": [
+      12.991881,
+      77.750447
+     ],
+     "end": [
+      12.992007,
+      77.748355
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "CH:223 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 301.78,
+     "start": [
+      12.99253,
+      77.751511
+     ],
+     "end": [
+      12.992682,
+      77.748733
+     ],
+     "from_landmark": "W0018",
+     "to_landmark": "CH:297 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 23.96,
+     "start": [
+      12.99293,
+      77.751436
+     ],
+     "end": [
+      12.992923,
+      77.751056
+     ],
+     "from_landmark": "W0035",
+     "to_landmark": "CH:18.20 Mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0028",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "S",
+     "street_id": "W0028",
+     "series": "S125519"
+    },
+    "section3_street_id": "W0028",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "file": "WB-RH--80405964-Road History 219-23-000006.pdf",
+ "job_from_filename": "219-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0462",
+    "W0481",
+    "W0485",
+    "W0483",
+    "W0481",
+    "W0483",
+    "W0485",
+    "W1053",
+    "W1051"
+   ],
+   "street_id": "W0462",
+   "segment_no": "197/S-W0462/S12847",
+   "ward_no": 197,
+   "ward_name": "Vasanthpura",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "SHARADHANAGAR",
+   "total_length_m": 342.28,
+   "job_no": "219-23-000006",
+   "work_name": "PROVIDING OF CC ROADS AT FRIENDS COLONY AND SURROUNDING AREAS IN WARD NO 219 VASANTHAPURA",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/ONLINEWO/203/2022-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 3,
+   "dlp_from": "2024-01-24",
+   "dlp_to": "2025-01-24",
+   "contractor_name": "SRIKRISHNAMURTHYN",
+   "contractor_reg_no": "CBSC1CIVIL114192019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 136.43,
+     "start": [
+      12.891998590572785,
+      77.55535215139389
+     ],
+     "end": [
+      12.891619473740937,
+      77.55654841661455
+     ],
+     "from_landmark": "1st MAIN",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 58.82,
+     "start": [
+      12.891880933686409,
+      77.55568206310274
+     ],
+     "end": [
+      12.891418149396833,
+      77.55557209253311
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 53.1,
+     "start": [
+      12.891789422736556,
+      77.5559636950493
+     ],
+     "end": [
+      12.891326638277798,
+      77.55558429956436
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 45.61,
+     "start": [
+      12.891682224152756,
+      77.55625605583192
+     ],
+     "end": [
+      12.890129003382084,
+      77.55613267421724
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 6,
+     "length_m": 30.93,
+     "start": [
+      12.878693861011733,
+      77.55094125866891
+     ],
+     "end": [
+      12.87845984205249,
+      77.55109548568726
+     ],
+     "from_landmark": "W1051",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 23.39,
+     "start": [
+      12.878693861011733,
+      77.55090773105621
+     ],
+     "end": [
+      12.87857358313818,
+      77.55073070526123
+     ],
+     "from_landmark": "CROSS ROAD",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0462",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "197",
+     "kind": "S",
+     "street_id": "W0462",
+     "series": "S12847"
+    },
+    "section3_street_id": "W0462",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

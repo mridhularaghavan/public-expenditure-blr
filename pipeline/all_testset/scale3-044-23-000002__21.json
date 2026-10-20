@@ -1,0 +1,73 @@
+{
+ "file": "044-23-000002__21",
+ "job_from_filename": "044-23-000002__21",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0303",
+    "W0305",
+    "W0307",
+    "W0309",
+    "W0311",
+    "W0315",
+    "W0317",
+    "W0278",
+    "W0299",
+    "W0272"
+   ],
+   "street_id": "W0278",
+   "segment_no": "44/S-W0278/S12331",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Marappanapalya",
+   "total_length_m": 440.06,
+   "job_no": "044-23-000002",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68 IMPROVEMENTS TO ROADS AND DRAINS AT GAJANANA SLUM PARKT-2 IN WARD NO.44 MARAPPANAPALYA",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-08-07",
+   "dlp_to": "2026-08-06",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 440.06,
+     "start": [
+      13.018633773420246,
+      77.54645526750717
+     ],
+     "end": [
+      13.019229038953165,
+      77.54785000638277
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Drain Road Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0278",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0278",
+     "series": "S12331"
+    },
+    "section3_street_id": "W0278",
+    "note": ""
+   }
+  }
+ ]
+}

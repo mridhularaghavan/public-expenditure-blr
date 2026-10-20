@@ -1,0 +1,69 @@
+{
+ "file": "044-23-000002__3",
+ "job_from_filename": "044-23-000002__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0021",
+    "W0019",
+    "W0109",
+    "W0027",
+    "W0107",
+    "W"
+   ],
+   "street_id": "W0021",
+   "segment_no": "68/C-W0021/S034803",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "WEST",
+   "street_name": "8th Crs, NA, Subhash Chandra Bose Lyt",
+   "significant_landmark": "1st B main road J.C.Nagara",
+   "total_length_m": 491.16,
+   "job_no": "044-23-000002",
+   "work_name": "Package-2 Comprehensive Development of roads drains and other works in ward no.43 44 & 68 Providing ornamental grills to Rajeevgandhinagara play grou",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": "2023-02-24",
+   "dlp_to": "2026-02-24",
+   "contractor_name": "SRI C R GIRISH M/S RAM AND COMPANY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 491.16,
+     "start": [
+      13.010506,
+      77.53955
+     ],
+     "end": [
+      13.007092,
+      77.540213
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0021",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "C",
+     "street_id": "W0021",
+     "series": "S034803"
+    },
+    "section3_street_id": "W0021",
+    "note": ""
+   }
+  }
+ ]
+}

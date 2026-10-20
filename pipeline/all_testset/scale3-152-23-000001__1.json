@@ -1,0 +1,88 @@
+{
+ "file": "152-23-000001__1",
+ "job_from_filename": "152-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0207",
+    "W0290",
+    "W0286",
+    "W0288",
+    "W0033",
+    "W0088",
+    "W0096",
+    "W0092",
+    "W0090"
+   ],
+   "street_id": "W0033",
+   "segment_no": "152/S-W0033/S12920",
+   "ward_no": 152,
+   "ward_name": "Suddagunte Palya",
+   "zone": "South",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Maruthinagara S G Palya",
+   "total_length_m": 203.15,
+   "job_no": "152-23-000001",
+   "work_name": "Improvements to Drains, Culverts and Providing New Shoulder drains and Construction of Rainwater Harvesting pits at Tavarekere Park road and Balajinagar in Ward No.152 SG Palya",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "WW/BTM/AE/WO/54/22-23",
+   "work_order_date": "2023-08-17",
+   "extension_days": 30,
+   "dlp_from": "2023-12-16",
+   "dlp_to": "2024-12-15",
+   "contractor_name": "Rangasamaiah",
+   "contractor_reg_no": "18182",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 130.44,
+     "start": [
+      12.927225187634741,
+      77.61587619781496
+     ],
+     "end": [
+      12.926242235808166,
+      77.61651992797853
+     ],
+     "from_landmark": "Maruthinagara Main Road",
+     "to_landmark": "Hosur Main Road",
+     "work_type": "Others",
+     "other_work": "Construction of NEW RCC Drain and Culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 72.71,
+     "start": [
+      12.930895537369967,
+      77.60677814483644
+     ],
+     "end": [
+      12.93024198901663,
+      77.60679960250856
+     ],
+     "from_landmark": "Christ Collage road",
+     "to_landmark": "3rd cross Road",
+     "work_type": "Others",
+     "other_work": "Construction of NEW RCC Drain n Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0033",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "152",
+     "kind": "S",
+     "street_id": "W0033",
+     "series": "S12920"
+    },
+    "section3_street_id": "W0033",
+    "note": ""
+   }
+  }
+ ]
+}

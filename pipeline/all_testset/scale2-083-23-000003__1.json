@@ -1,0 +1,118 @@
+{
+ "file": "083-23-000003__1",
+ "job_from_filename": "083-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0503",
+    "W0446",
+    "W0452",
+    "W0454",
+    "W0422",
+    "W0487",
+    "W0477"
+   ],
+   "street_id": "W0503",
+   "segment_no": "83/C-W0503/S014527",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Mani Lyt 5th Crs, 14th Crs, Rama Anjaneya Lyt, 1st Crs, Mani Lyt 4th Crs, 2nd Crs, 3rd Crs, Purv",
+   "significant_landmark": "Ambedkar gutta",
+   "total_length_m": 814.02,
+   "job_no": "083-23-000003",
+   "work_name": "Comprehensive development of Roads drains and Other Civil Improvement Works in Ward No.83 under Manya Mukhya Manthrigaia Amurth Nagarothana Yojane in M",
+   "sanctioned_amount": 144500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/07-02/WO/186/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": null,
+   "dlp_from": "2023-01-16",
+   "dlp_to": "2026-01-15",
+   "contractor_name": "Venkataraju",
+   "contractor_reg_no": "0/7701",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 140.25,
+     "start": [
+      12.979575,
+      77.755068
+     ],
+     "end": [
+      12.978312,
+      77.75496
+     ],
+     "from_landmark": "Ch:140.00",
+     "to_landmark": "Ch:140.20",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 159.99,
+     "start": [
+      12.981055,
+      77.756189
+     ],
+     "end": [
+      12.979649,
+      77.755845
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:159.90",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 266.69,
+     "start": [
+      12.981871,
+      77.753584
+     ],
+     "end": [
+      12.98112,
+      77.755919
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:266.60",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 247.09,
+     "start": [
+      12.979897,
+      77.752465
+     ],
+     "end": [
+      12.981846,
+      77.753543
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:247.0",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0503",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "C",
+     "street_id": "W0503",
+     "series": "S014527"
+    },
+    "section3_street_id": "W0503",
+    "note": ""
+   }
+  }
+ ]
+}

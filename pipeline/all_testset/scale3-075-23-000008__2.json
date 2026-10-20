@@ -1,0 +1,111 @@
+{
+ "file": "075-23-000008__2",
+ "job_from_filename": "075-23-000008__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0141",
+    "W0051",
+    "W0047",
+    "W0045",
+    "W0043",
+    "W0041",
+    "W0048",
+    "W0037",
+    "W0039",
+    "W0035",
+    "W0051",
+    "W0047",
+    "W0045",
+    "W0043",
+    "W0041",
+    "W0048"
+   ],
+   "street_id": "W0048",
+   "segment_no": "31/S-W0048/S8675",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "1st Crs",
+   "significant_landmark": "Saukar Lane",
+   "total_length_m": 358.45,
+   "job_no": "075-2",
+   "work_name": "Improvements to drains in Rama Tent Road and surrounding area in Ward No.75 Kushalnagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/0000126/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": null,
+   "dlp_from": "2023-04-05",
+   "dlp_to": "2024-04-04",
+   "contractor_name": "SriPadmavathiB",
+   "contractor_reg_no": "11700",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 77.51,
+     "start": [
+      13.017375468788398,
+      77.61571546041615
+     ],
+     "end": [
+      13.016718872026484,
+      77.61547512211797
+     ],
+     "from_landmark": "Rama Tent Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 126.53,
+     "start": [
+      13.019762083848981,
+      77.6159517433842
+     ],
+     "end": [
+      13.019970708717644,
+      77.61480361354887
+     ],
+     "from_landmark": "Saukar Lane",
+     "to_landmark": "Saukar Lane",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 154.41,
+     "start": [
+      13.019793185814162,
+      77.61595713213003
+     ],
+     "end": [
+      13.020050115505734,
+      77.61455658074544
+     ],
+     "from_landmark": "Saukar Lane",
+     "to_landmark": "Saukar Lane",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0048",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0048",
+     "series": "S8675"
+    },
+    "section3_street_id": "W0048",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "file": "078-23-000004__1",
+ "job_from_filename": "078-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0206",
+    "W0045",
+    "W0014",
+    "W0051",
+    "W0018",
+    "W0055",
+    "W0051",
+    "W0057",
+    "W0061",
+    "W0065",
+    "W0018",
+    "I0206",
+    "W0273",
+    "W0071"
+   ],
+   "street_id": "W0071",
+   "segment_no": "61/S-W0071/S12869",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "8th Crs",
+   "significant_landmark": "Near Urdhu School",
+   "total_length_m": 304.19,
+   "job_no": "078-23-000004",
+   "work_name": "Improvements & Constructiuon of Road and Drain at Baidrahalli C Street & Surrounding area in Ward No 61 S K Garden New Ward 78",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "00093/22-23",
+   "work_order_date": "2023-01-20",
+   "extension_days": null,
+   "dlp_from": "2023-04-21",
+   "dlp_to": "2024-04-20",
+   "contractor_name": "Sudarshan",
+   "contractor_reg_no": "CBSC2CIVIL28492016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 93.23,
+     "start": [
+      13.011723628956608,
+      77.60606467723846
+     ],
+     "end": [
+      13.010997119189128,
+      77.60565966367723
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 109.5,
+     "start": [
+      13.010440475373045,
+      77.60642945766449
+     ],
+     "end": [
+      13.01103631941077,
+      77.60562479496004
+     ],
+     "from_landmark": "Modi Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "C C Road"
+    },
+    {
+     "n": 3,
+     "length_m": 101.46,
+     "start": [
+      13.011308107443703,
+      77.60711878538133
+     ],
+     "end": [
+      13.010466608913495,
+      77.60675668716432
+     ],
+     "from_landmark": "Urdu School Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0071",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0071",
+     "series": "S12869"
+    },
+    "section3_street_id": "W0071",
+    "note": ""
+   }
+  }
+ ]
+}

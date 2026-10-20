@@ -1,0 +1,100 @@
+{
+ "file": "240-23-000004__1",
+ "job_from_filename": "240-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0420",
+    "W0416",
+    "W0420",
+    "W0418",
+    "W0410"
+   ],
+   "street_id": "W0410",
+   "segment_no": "187/S-W0410/S5436",
+   "ward_no": 187,
+   "ward_name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "street_name": "3rd Crs",
+   "significant_landmark": "VENKATADRI LAYOUT",
+   "total_length_m": 399.95,
+   "job_no": "240-23-000004",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT VENKATADRI LAYOUT 1ST CROSS BEHIND APOLLO HOSPITAL IN WARD NO 240 VINAYAKA NAGARA",
+   "sanctioned_amount": 4065000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/ONLINE/W.O/101/2022-23",
+   "work_order_date": "2023-01-13",
+   "extension_days": 0,
+   "dlp_from": "2023-03-16",
+   "dlp_to": "2024-03-15",
+   "contractor_name": "VISHWESH",
+   "contractor_reg_no": "CBSC1CIVIL164862021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 53.33,
+     "start": [
+      12.896764955266129,
+      77.59698674082757
+     ],
+     "end": [
+      12.896605467844147,
+      77.59745076298714
+     ],
+     "from_landmark": "W0420",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 66.6,
+     "start": [
+      12.896486505848467,
+      77.59691163897514
+     ],
+     "end": [
+      12.89617145237786,
+      77.59722143411638
+     ],
+     "from_landmark": "W0420",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 280.02,
+     "start": [
+      12.898838282501139,
+      77.59873151779176
+     ],
+     "end": [
+      12.897567619928628,
+      77.60006725788118
+     ],
+     "from_landmark": "BG ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0410",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0410",
+     "series": "S5436"
+    },
+    "section3_street_id": "W0410",
+    "note": ""
+   }
+  }
+ ]
+}

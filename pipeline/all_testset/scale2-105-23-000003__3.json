@@ -1,0 +1,183 @@
+{
+ "file": "105-23-000003__3",
+ "job_from_filename": "105-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0233",
+    "W0241",
+    "W0243",
+    "W0237",
+    "W0075",
+    "W0063",
+    "W0073",
+    "W"
+   ],
+   "street_id": "W0233",
+   "segment_no": "105/S-W0233/S120237",
+   "ward_no": 105,
+   "ward_name": "Agrahara Dasarahalli",
+   "zone": "WEST",
+   "street_name": "NA, Chowdeshwari Temple Behind Rd, Om Shakthi Lyt 6th Crs, 14th Crs, Vinayaka Lyt 4th Crs",
+   "significant_landmark": "AD halli and MC layout surrounding area",
+   "total_length_m": 1096.75,
+   "job_no": "105-23-000003",
+   "work_name": "Comprehensive development of roads, drain and footpath in Agaraharaharadasarahalli ward no. 105 AD halli and Dr. Rajkumar ward no. 106 (Package GRN 3)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/92/2022-23",
+   "work_order_date": "2022-09-22",
+   "extension_days": null,
+   "dlp_from": "2023-01-18",
+   "dlp_to": "2025-01-17",
+   "contractor_name": "H B Rajendra",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 26.52,
+     "start": [
+      12.980563,
+      77.540034
+     ],
+     "end": [
+      12.98055,
+      77.540279
+     ],
+     "from_landmark": "1st A cross",
+     "to_landmark": "dead end road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 118.01,
+     "start": [
+      12.980304,
+      77.540287
+     ],
+     "end": [
+      12.981371,
+      77.540313
+     ],
+     "from_landmark": "6th main road",
+     "to_landmark": "dead end road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 106.64,
+     "start": [
+      12.981609,
+      77.540718
+     ],
+     "end": [
+      12.981695,
+      77.539739
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "dead end road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 196.29,
+     "start": [
+      12.98607,
+      77.540216
+     ],
+     "end": [
+      12.985302,
+      77.541847
+     ],
+     "from_landmark": "1st main",
+     "to_landmark": "7th D main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 160.12,
+     "start": [
+      12.97653,
+      77.545017
+     ],
+     "end": [
+      12.975097,
+      77.544806
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 161.45,
+     "start": [
+      12.976592,
+      77.544564
+     ],
+     "end": [
+      12.975144,
+      77.544379
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 164.25,
+     "start": [
+      12.976697,
+      77.543717
+     ],
+     "end": [
+      12.975225,
+      77.543515
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 163.47,
+     "start": [
+      12.976775,
+      77.542864
+     ],
+     "end": [
+      12.975312,
+      77.542657
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0233",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "105",
+     "kind": "S",
+     "street_id": "W0233",
+     "series": "S120237"
+    },
+    "section3_street_id": "W0233",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "file": "053-23-000010__1",
+ "job_from_filename": "053-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0059",
+    "W0041",
+    "W0027",
+    "W0055",
+    "W0037",
+    "I0178",
+    "W0179",
+    "W0176",
+    "W0204",
+    "W0117",
+    "W0153",
+    "W0141",
+    "W0172",
+    "W0143"
+   ],
+   "street_id": null,
+   "segment_no": "74/S-W0177/S12381",
+   "ward_no": 74,
+   "ward_name": "Shakthi Ganapathi Nagar",
+   "zone": "West",
+   "street_name": "1st B Crs",
+   "significant_landmark": "main road footpath",
+   "total_length_m": 500.39,
+   "job_no": "053-23-000010",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS, DRAINS AND OTHER WORKS IN MAHALAKSHMI LAYOUT CONSTITUENCY SUB EST CONSTRUCTION OF ANGANVADI KENDRA AT 2ND FLOOR ON EXISTING BLOCK IMPROVEMENTS TO OTHER ANGANWADI KENDRA AND FOOTPATH IMPROVEMENTS TO 8TH MAIN ROAD IN WARD NO.57 SHAKTHIGANAPATHI NAGAR",
+   "sanctioned_amount": 225000000,
+   "sanctioned_year": "2023",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 500.39,
+     "start": [
+      12.992113628638798,
+      77.53781585094765
+     ],
+     "end": [
+      12.992636995022636,
+      77.53412113402243
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "Improvements to footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0177",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "74",
+     "kind": "S",
+     "street_id": "W0177",
+     "series": "S12381"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

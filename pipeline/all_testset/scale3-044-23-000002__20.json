@@ -1,0 +1,91 @@
+{
+ "file": "044-23-000002__20",
+ "job_from_filename": "044-23-000002__20",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0034",
+    "W0024",
+    "W0018",
+    "W0014",
+    "W0016",
+    "W0020",
+    "W0029",
+    "W0010",
+    "W0007",
+    "W0012",
+    "W0029",
+    "W0010"
+   ],
+   "street_id": "W0029",
+   "segment_no": "44/S-W0029/S12486",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Gowthamnagara slum Marappanapalya",
+   "total_length_m": 574.4,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-10-18",
+   "dlp_to": "2026-10-18",
+   "contractor_name": "GIRISH",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 375.29,
+     "start": [
+      13.025194789473334,
+      77.54588394474099
+     ],
+     "end": [
+      13.022225060467266,
+      77.5443416854074
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 199.11,
+     "start": [
+      13.022937836651666,
+      77.5445341285518
+     ],
+     "end": [
+      13.023232193793561,
+      77.5427890285885
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0029",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0029",
+     "series": "S12486"
+    },
+    "section3_street_id": "W0029",
+    "note": ""
+   }
+  }
+ ]
+}

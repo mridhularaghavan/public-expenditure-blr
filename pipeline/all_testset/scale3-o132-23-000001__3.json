@@ -1,0 +1,148 @@
+{
+ "file": "o132-23-000001__3",
+ "job_from_filename": "o132-23-000001__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0150",
+    "W0105",
+    "W0079",
+    "W0091",
+    "W0087",
+    "W0003",
+    "W0093",
+    "W0036",
+    "W0013",
+    "W0024",
+    "W0040",
+    "W0026",
+    "W0022",
+    "W0042",
+    "W0032",
+    "W0034",
+    "W0152",
+    "W0150",
+    "W0109",
+    "W0105",
+    "W0111"
+   ],
+   "street_id": "W0093",
+   "segment_no": "133/S-W0093/S12425",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": "6th A Crs",
+   "significant_landmark": "RPC Lyt Surrounding area",
+   "total_length_m": 1110.74,
+   "job_no": "132-23-000001",
+   "work_name": "Comprehensive development and Improvements to roads drains footpaths and driilling borewells in ward no 132 and 133 in vijayanagar assembly constituency-Package-03",
+   "sanctioned_amount": 102000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/57/22-23",
+   "work_order_date": "2022-12-20",
+   "extension_days": 0,
+   "dlp_from": "2023-03-16",
+   "dlp_to": "2024-03-16",
+   "contractor_name": "R Lokesh",
+   "contractor_reg_no": "BBMPC1CIVIL2462021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 190.53,
+     "start": [
+      12.957496115909633,
+      77.53805190324785
+     ],
+     "end": [
+      12.958494627928333,
+      77.53665447235109
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "w0105",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 173.36,
+     "start": [
+      12.96314209975946,
+      77.53477156162263
+     ],
+     "end": [
+      12.964584941754994,
+      77.53537774085999
+     ],
+     "from_landmark": "W0038",
+     "to_landmark": "I0046",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 11,
+     "length_m": 112.87,
+     "start": [
+      12.96131239679504,
+      77.53908991813661
+     ],
+     "end": [
+      12.960392312508382,
+      77.53865003585817
+     ],
+     "from_landmark": "W0132",
+     "to_landmark": "W0150",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 3,
+     "length_m": 334.65,
+     "start": [
+      12.965290676641313,
+      77.5363862514496
+     ],
+     "end": [
+      12.962509546827123,
+      77.53520607948305
+     ],
+     "from_landmark": "w0018",
+     "to_landmark": "w0056",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains"
+    },
+    {
+     "n": 1,
+     "length_m": 299.33,
+     "start": [
+      12.958938990628265,
+      77.53605365753175
+     ],
+     "end": [
+      12.957276547284724,
+      77.53822624683382
+     ],
+     "from_landmark": "w0033",
+     "to_landmark": "w0109",
+     "work_type": "Routine Maintenance",
+     "other_work": "Desilting of drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0093",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "W0093",
+     "series": "S12425"
+    },
+    "section3_street_id": "W0093",
+    "note": ""
+   }
+  }
+ ]
+}

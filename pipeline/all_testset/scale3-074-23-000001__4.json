@@ -1,0 +1,194 @@
+{
+ "file": "074-23-000001__4",
+ "job_from_filename": "074-23-000001__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0253",
+    "W0210",
+    "W0210",
+    "W0212",
+    "W0216",
+    "W0212",
+    "W0222",
+    "W0210",
+    "W0220",
+    "W0218",
+    "W0426",
+    "W0435",
+    "W0283",
+    "W0302",
+    "W0295",
+    "W0283",
+    "W0301",
+    "W0297",
+    "W0302"
+   ],
+   "street_id": "W0253",
+   "segment_no": "32/S-W0253/S13709",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Bheemanna Layout",
+   "total_length_m": 1108.5,
+   "job_no": "074-23-000001",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Saukar Lane main road & 7th Cross, Karimariyamma Nagar Slum roads, M.M. Layout, Chinnanna Layout, Hanumanthappa Layout, Kavalbyrasandra Govt School, Rama Temple, Muneshwaranagar Slum & Dubai Layout, Doddannanagar Slum, Modi Road, Siddartha Layout, (Gundu Thopu) & surrounding area in ward no 31, Kushalanagar, 32 Kavalbyrasandra & 48 Muneshwaranagar Package No 02, (Govt SI No: 4,8,15,17,18,24,27,41,42,70)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/TEND/WO/000080/2022-23",
+   "work_order_date": "2022-12-14",
+   "extension_days": 0,
+   "dlp_from": "2024-01-12",
+   "dlp_to": "2025-01-11",
+   "contractor_name": "SathishKumarG",
+   "contractor_reg_no": "177",
+   "segments": [
+    {
+     "n": 12,
+     "length_m": 57.98,
+     "start": [
+      13.028532703851624,
+      77.6109932970922
+     ],
+     "end": [
+      13.028081602122459,
+      77.61072503695229
+     ],
+     "from_landmark": "Bheemanna Layout",
+     "to_landmark": "Bheemanna Layout",
+     "work_type": "Asphalting",
+     "other_work": "A"
+    },
+    {
+     "n": 1,
+     "length_m": 89.92,
+     "start": [
+      13.02806985193179,
+      77.60702502214718
+     ],
+     "end": [
+      13.02781506270764,
+      77.60781263393439
+     ],
+     "from_landmark": "10th Cross KHB Colony",
+     "to_landmark": "10th Cross KHB Colony",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 104.77,
+     "start": [
+      13.02804479076573,
+      77.60702073005048
+     ],
+     "end": [
+      13.027750321077695,
+      77.60793925275317
+     ],
+     "from_landmark": "10th Cross KHB Colony",
+     "to_landmark": "10th Cross KHB Colony",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 86.99,
+     "start": [
+      13.0277499075942,
+      77.60690487742275
+     ],
+     "end": [
+      13.027484675758158,
+      77.60766029799312
+     ],
+     "from_landmark": "9th Cross KHB Colony",
+     "to_landmark": "9th Cross KHB Colony",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 169.86,
+     "start": [
+      13.028039802975771,
+      77.60698477505846
+     ],
+     "end": [
+      13.026648664581538,
+      77.60633871461363
+     ],
+     "from_landmark": "KHB Main Road",
+     "to_landmark": "KHB Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 237.83,
+     "start": [
+      13.02549195950742,
+      77.60888374210062
+     ],
+     "end": [
+      13.024915544611988,
+      77.6109976319622
+     ],
+     "from_landmark": "1st A Main Chinnanna Layout",
+     "to_landmark": "1st A Main Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": null,
+     "length_m": 247.04,
+     "start": [
+      13.025372863973685,
+      77.60904157910944
+     ],
+     "end": [
+      13.024789734731753,
+      77.61124168302744
+     ],
+     "from_landmark": "1st A Main Chinnanna Layout",
+     "to_landmark": "1st A Main Chinnanna Layout",
+     "work_type": "Periodic Manintainance",
+     "other_work": "A"
+    },
+    {
+     "n": 11,
+     "length_m": 114.11,
+     "start": [
+      13.025038625560097,
+      77.61044445591297
+     ],
+     "end": [
+      13.025312213883655,
+      77.60942935947803
+     ],
+     "from_landmark": "1st A Main Chinnanna Layout",
+     "to_landmark": "1st A Main Chinnanna Layout",
+     "work_type": "Periodic Manintainance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0253",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0253",
+     "series": "S13709"
+    },
+    "section3_street_id": "W0253",
+    "note": ""
+   }
+  }
+ ]
+}

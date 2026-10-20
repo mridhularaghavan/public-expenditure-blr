@@ -1,0 +1,128 @@
+{
+ "file": "067-23-000001__15",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0170",
+    "W0176",
+    "W0175",
+    "W0171",
+    "W0174",
+    "W0170",
+    "W0176",
+    "W0155",
+    "W0172",
+    "W0174",
+    "W0170",
+    "W0159",
+    "W0166",
+    "W0174",
+    "W0170",
+    "W0160",
+    "W0161"
+   ],
+   "street_id": "W0176",
+   "segment_no": "67/S-W0176/S11780",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "West",
+   "street_name": "11th Crs",
+   "significant_landmark": "Nagapura genesha temple and surroundings",
+   "total_length_m": 1003.3,
+   "job_no": "067-23-000001",
+   "work_name": "Package-3 Comprehensive Development of roads drains and other works in ward no.67 & 102",
+   "sanctioned_amount": 21920000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2026-03-24",
+   "contractor_name": "SRINIVASRAJ",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 222.51,
+     "start": [
+      13.004182812292257,
+      77.55228099588152
+     ],
+     "end": [
+      13.00219410666946,
+      77.5525089820439
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development of roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 248.33,
+     "start": [
+      13.00172309510838,
+      77.55030958612468
+     ],
+     "end": [
+      13.003934224961142,
+      77.54998772330725
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development of roads and drains"
+    },
+    {
+     "n": 4,
+     "length_m": 205.95,
+     "start": [
+      13.003960392060375,
+      77.5503498189769
+     ],
+     "end": [
+      13.002128688450561,
+      77.55063144894211
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development of roads and drains"
+    },
+    {
+     "n": 5,
+     "length_m": 326.51,
+     "start": [
+      13.005098658204886,
+      77.55048392848414
+     ],
+     "end": [
+      13.00219410666946,
+      77.55092648985814
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development of roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0176",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "S",
+     "street_id": "W0176",
+     "series": "S11780"
+    },
+    "section3_street_id": "W0176",
+    "note": ""
+   }
+  }
+ ]
+}

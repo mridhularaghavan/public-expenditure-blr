@@ -1,0 +1,215 @@
+{
+ "file": "150-23-000002__3",
+ "job_from_filename": "150-23-000002__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1761",
+    "W1751",
+    "W1755",
+    "W1749",
+    "W1759",
+    "W1753",
+    "W1739",
+    "W"
+   ],
+   "street_id": "W1761, W1751, W1755, W1749, W1759, W1753, W1739, W",
+   "segment_no": "150/C-W1761/S105952",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Reliable silver oak Cross roads and 1st Main, Cros",
+   "total_length_m": 1400.54,
+   "job_no": "150-23-000002",
+   "work_name": "Restoration and Re construction of Deteriorated road due to BWSSB water Supply UGD works coming under 110 Villages in ward No 150 Bellanduru in Mahade",
+   "sanctioned_amount": 101400000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/12-P-10/36/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-06-27",
+   "dlp_to": "2025-06-26",
+   "contractor_name": "G R Girish Ram & Company",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 176.7,
+     "start": [
+      12.900223,
+      77.669323
+     ],
+     "end": [
+      12.899876,
+      77.670912
+     ],
+     "from_landmark": "WA1745",
+     "to_landmark": "WB1745",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 345.04,
+     "start": [
+      12.900208,
+      77.667797
+     ],
+     "end": [
+      12.899514,
+      77.670896
+     ],
+     "from_landmark": "W1739",
+     "to_landmark": "WB1745",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 304.53,
+     "start": [
+      12.900246,
+      77.667773
+     ],
+     "end": [
+      12.900616,
+      77.669813
+     ],
+     "from_landmark": "WB1168",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 81.78,
+     "start": [
+      12.896285,
+      77.669987
+     ],
+     "end": [
+      12.896932,
+      77.670351
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 80.97,
+     "start": [
+      12.896462,
+      77.669655
+     ],
+     "end": [
+      12.897109,
+      77.670003
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 79.06,
+     "start": [
+      12.896624,
+      77.669362
+     ],
+     "end": [
+      12.897256,
+      77.669702
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 78.7,
+     "start": [
+      12.896793,
+      77.669062
+     ],
+     "end": [
+      12.897441,
+      77.669362
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 80.97,
+     "start": [
+      12.896963,
+      77.668706
+     ],
+     "end": [
+      12.89761,
+      77.669054
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 80.22,
+     "start": [
+      12.897156,
+      77.66835
+     ],
+     "end": [
+      12.897795,
+      77.668698
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 92.57,
+     "start": [
+      12.898165,
+      77.66805
+     ],
+     "end": [
+      12.897333,
+      77.668137
+     ],
+     "from_landmark": "W1761",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1761",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W1761",
+     "series": "S105952"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "file": "083-23-000001__4",
+ "job_from_filename": "083-23-000001__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0034",
+    "W0023",
+    "W0028",
+    "W0015",
+    "W0013",
+    "W0018",
+    "W0014"
+   ],
+   "street_id": "W0034",
+   "segment_no": "83/C-W0034/S095748",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Dinnur village Kadugudi",
+   "total_length_m": 886.49,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Kadugudi ward no.83 and H",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "E/MD/E-PMT/10-09/WO/30/22-23.",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-12-04",
+   "dlp_to": "2025-12-03",
+   "contractor_name": "Sri Surya Prakash,(M/s Karthik Enterprises)",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 304.72,
+     "start": [
+      12.992542,
+      77.751542
+     ],
+     "end": [
+      12.992685,
+      77.748737
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:304.70",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 73.28,
+     "start": [
+      12.991817,
+      77.750614
+     ],
+     "end": [
+      12.991155,
+      77.7506
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:73.20",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 34.27,
+     "start": [
+      12.99302,
+      77.749203
+     ],
+     "end": [
+      12.99271,
+      77.749209
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:34.20",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 29.13,
+     "start": [
+      12.992625,
+      77.749237
+     ],
+     "end": [
+      12.992362,
+      77.749239
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:29.10",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 208.44,
+     "start": [
+      12.992014,
+      77.748356
+     ],
+     "end": [
+      12.991892,
+      77.750274
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:208.40",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 236.65,
+     "start": [
+      12.991387,
+      77.748384
+     ],
+     "end": [
+      12.991299,
+      77.750564
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:236.60",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "C",
+     "street_id": "W0034",
+     "series": "S095748"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

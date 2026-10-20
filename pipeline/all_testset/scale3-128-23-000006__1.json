@@ -1,0 +1,128 @@
+{
+ "file": "128-23-000006__1",
+ "job_from_filename": "128-23-000006__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0086",
+    "W0087",
+    "W0085"
+   ],
+   "street_id": "W0086",
+   "segment_no": "93/S-W0086/S13175",
+   "ward_no": 93,
+   "ward_name": "Vasanth Nagara",
+   "zone": "East",
+   "street_name": "7st Crs",
+   "significant_landmark": "Ibrahim street road",
+   "total_length_m": 213.74,
+   "job_no": "128-23-000006",
+   "work_name": "Comprehensive Development of Cros Roads and Footpath Shivaji Road Cross Road, Madhavananagara, Broadway Cross Road, New Marke Obedulla Road and Surrounding Area in Ward No-92 &",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000136/23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 180,
+   "dlp_from": "2023-09-12",
+   "dlp_to": "2024-08-13",
+   "contractor_name": "AbbuSambashivaReddy",
+   "contractor_reg_no": "BBMP/PWD: 283",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 213.74,
+     "start": [
+      12.987760147241925,
+      77.58056689373866
+     ],
+     "end": [
+      12.98709517190666,
+      77.58241699196627
+     ],
+     "from_landmark": "Ibrahim street road",
+     "to_landmark": "Ibrahim street road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0086",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "93",
+     "kind": "S",
+     "street_id": "W0086",
+     "series": "S13175"
+    },
+    "section3_street_id": "W0086",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0099",
+    "W0086",
+    "W0105",
+    "W0109",
+    "W0103",
+    "W0101"
+   ],
+   "street_id": "W0086",
+   "segment_no": "110/S-W0086/S13184",
+   "ward_no": 110,
+   "ward_name": "Sampangiram Nagara",
+   "zone": "East",
+   "street_name": "Ebrahim Saheb St",
+   "significant_landmark": "IBRAHIM STREET",
+   "total_length_m": 233.85,
+   "job_no": "128-23-000006",
+   "work_name": "Comprehensive Development of Cross Road & Footpath Shivaji Road Cross Road, Madhavananagara, Broadway Cross Road, New Market, Obedulla Road and Surrounding Area in Ward No 92 & 93 Package 05",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000136/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": null,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2023-08-14",
+   "contractor_name": "AbbuSambashivaReddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 233.85,
+     "start": [
+      12.982197656286141,
+      77.61044338345528
+     ],
+     "end": [
+      12.982821011391174,
+      77.60867178440095
+     ],
+     "from_landmark": "Kamaraj Road",
+     "to_landmark": "Narayanpillai Street",
+     "work_type": "Others",
+     "other_work": "CC Road and Drain Improvement s Sanitary Line SWD Line and HDPE Pipes"
+    }
+   ],
+   "road": {
+    "road_key": "W0086",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "110",
+     "kind": "S",
+     "street_id": "W0086",
+     "series": "S13184"
+    },
+    "section3_street_id": "W0086",
+    "note": ""
+   }
+  }
+ ]
+}

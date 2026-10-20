@@ -1,0 +1,176 @@
+{
+ "file": "159-23-000003__2",
+ "job_from_filename": "159-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0004",
+    "W0006",
+    "W0008",
+    "W0043",
+    "W0074",
+    "W0068",
+    "W0080",
+    "W0045",
+    "W0043",
+    "W0062",
+    "W0074",
+    "W0068",
+    "W0043",
+    "W0045",
+    "W0084",
+    "W0090",
+    "W0098"
+   ],
+   "street_id": "W0008",
+   "segment_no": "133/S-W0008/S13609",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "vijaynagar hampinagar cross roads",
+   "total_length_m": 1190.63,
+   "job_no": "159-23-000003",
+   "work_name": "Re asphalting to 1st stage vijayanagar and surrounding area in ward no 159 hampinagara",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(VJN)AE/TEN/WO/78/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 10,
+   "dlp_from": "2023-02-22",
+   "dlp_to": "2024-03-25",
+   "contractor_name": "Yogeshyadav",
+   "contractor_reg_no": "031270",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.62,
+     "start": [
+      12.968116209971685,
+      77.53738939762117
+     ],
+     "end": [
+      12.967948926745784,
+      77.53788292407991
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "1st cross to 4th cross",
+     "work_type": "Asphalting",
+     "other_work": "patch work"
+    },
+    {
+     "n": 2,
+     "length_m": 50.28,
+     "start": [
+      12.967704536205744,
+      77.53722310066225
+     ],
+     "end": [
+      12.967568618368373,
+      77.5376656651497
+     ],
+     "from_landmark": "3rd A main",
+     "to_landmark": "1st cross to 4th cross",
+     "work_type": "Asphalting",
+     "other_work": "patch work"
+    },
+    {
+     "n": 4,
+     "length_m": 49.72,
+     "start": [
+      12.967324227454798,
+      77.53706753253938
+     ],
+     "end": [
+      12.967180467981741,
+      77.53750205039978
+     ],
+     "from_landmark": "1st c main",
+     "to_landmark": "1st cross to 4th cross",
+     "work_type": "Asphalting",
+     "other_work": "patch work"
+    },
+    {
+     "n": 5,
+     "length_m": 108.98,
+     "start": [
+      12.964083084618283,
+      77.53980338573457
+     ],
+     "end": [
+      12.963131644352158,
+      77.53956198692322
+     ],
+     "from_landmark": "7th cross road",
+     "to_landmark": "7th cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting drain"
+    },
+    {
+     "n": 9,
+     "length_m": 320.77,
+     "start": [
+      12.964124906084997,
+      77.53974437713624
+     ],
+     "end": [
+      12.963921026368405,
+      77.54043638706207
+     ],
+     "from_landmark": "cross roads",
+     "to_landmark": "cross roads",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting drain"
+    },
+    {
+     "n": 12,
+     "length_m": 101.95,
+     "start": [
+      12.96407262925052,
+      77.53981947898866
+     ],
+     "end": [
+      12.963638731100483,
+      77.54036128520967
+     ],
+     "from_landmark": "5th B cross",
+     "to_landmark": "5th B cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting drain"
+    },
+    {
+     "n": 13,
+     "length_m": 502.31,
+     "start": [
+      12.962870259026836,
+      77.54018425941469
+     ],
+     "end": [
+      12.961965863683368,
+      77.5397390127182
+     ],
+     "from_landmark": "6th A main road",
+     "to_landmark": "6th C main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0008",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "W0008",
+     "series": "S13609"
+    },
+    "section3_street_id": "W0008",
+    "note": ""
+   }
+  }
+ ]
+}

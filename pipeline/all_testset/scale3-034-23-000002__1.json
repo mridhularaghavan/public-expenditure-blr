@@ -1,0 +1,83 @@
+{
+ "file": "034-23-000002__1",
+ "job_from_filename": "034-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0053",
+    "W0478",
+    "W0484",
+    "W0467"
+   ],
+   "street_id": "W0053",
+   "segment_no": "198/S-W0053/S4181",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Mylasandra and SWD Beside Road Balaji Nagara",
+   "total_length_m": 266.0,
+   "job_no": "034/23-000002",
+   "work_name": "Cement Concrete filling and Bad reaches and Road Cutting portion at Bundemutt ward Surrounding limit in ward No.34, Bandemutt",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/80/2022-23",
+   "work_order_date": "2023-01-06",
+   "extension_days": 0,
+   "dlp_from": "2023-03-09",
+   "dlp_to": "2024-03-08",
+   "contractor_name": "TRMadhusudhan",
+   "contractor_reg_no": "27128",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 80.89,
+     "start": [
+      12.92337086494835,
+      77.50459939226566
+     ],
+     "end": [
+      12.924057972763295,
+      77.50484414147908
+     ],
+     "from_landmark": "R1S180",
+     "to_landmark": "Road dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 4,
+     "length_m": 185.11,
+     "start": [
+      12.906757768858027,
+      77.48239270200034
+     ],
+     "end": [
+      12.90687883889787,
+      77.48068951569311
+     ],
+     "from_landmark": "W0484",
+     "to_landmark": "W0467",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0053",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0053",
+     "series": "S4181"
+    },
+    "section3_street_id": "W0053",
+    "note": ""
+   }
+  }
+ ]
+}

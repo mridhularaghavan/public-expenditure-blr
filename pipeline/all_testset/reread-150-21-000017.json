@@ -1,0 +1,154 @@
+{
+ "file": "WB-RH--61888115-150-21-000017 job code.pdf + WB-RH-L4-ifms356-40199501-4-road history 150-21-000017.pdf",
+ "job_from_filename": "150-21-000017",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Job Number Certificate",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "150-21-000017",
+   "work_name": "improvements to roads and drains at 3rd main and cross roads in Shubha Enclave, Haralur in Bellandur ward no 150",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2021",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": []
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0856",
+    "W0860",
+    "W1305",
+    "W0858",
+    "W0856",
+    "W0562",
+    "W0961",
+    "W0969",
+    "W0957",
+    "W0965",
+    "W0955",
+    "W0572",
+    "W0574",
+    "W0568",
+    "W0576",
+    "W0856",
+    "W0570"
+   ],
+   "street_id": "W0957",
+   "segment_no": "150/S-W0957/S12048",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "8th Crs",
+   "significant_landmark": "Shubha Enclave",
+   "total_length_m": 690.88,
+   "job_no": "150-21-000017",
+   "work_name": "Improvements to roads and drains at 3rd Main road and cross roads in Shubha enclave, Haraluru in Bellandur in Ward No-150",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2021",
+   "work_order_no": "EE/MD/E-PMT/21-01/WO/120/ 2021-22",
+   "work_order_date": "2021-11-24",
+   "extension_days": 0,
+   "dlp_from": "2022-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "SriAjayRADRconstructionContractor",
+   "contractor_reg_no": "Cbsc1civil113032018",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 99.84,
+     "start": [
+      12.909781456243405,
+      77.6660378853665
+     ],
+     "end": [
+      12.909261804640478,
+      77.66678905683918
+     ],
+     "from_landmark": "Shubha Enclave Bron apartment",
+     "to_landmark": "CH 00 to CH 100",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 98.39,
+     "start": [
+      12.909254518245293,
+      77.66675129624528
+     ],
+     "end": [
+      12.908411051362256,
+      77.6664770590228
+     ],
+     "from_landmark": "Shubha Enclave Bren apartment",
+     "to_landmark": "CH 101 to CH 198",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 3,
+     "length_m": 63.17,
+     "start": [
+      12.909720757711021,
+      77.66590311315296
+     ],
+     "end": [
+      12.91002711913112,
+      77.66541226833209
+     ],
+     "from_landmark": "Shubha Enclave 13th Main",
+     "to_landmark": "CH 00 to CH 63",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 4,
+     "length_m": 429.48,
+     "start": [
+      12.912576631403441,
+      77.66559229444402
+     ],
+     "end": [
+      12.909807618533867,
+      77.66600116406383
+     ],
+     "from_landmark": "Shubha Enclave 3rd gate Main road",
+     "to_landmark": "Ch 00 to CH 429",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W0957",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W0957",
+     "series": "S12048"
+    },
+    "section3_street_id": "W0957",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

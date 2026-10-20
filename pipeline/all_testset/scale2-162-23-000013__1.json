@@ -1,0 +1,81 @@
+{
+ "file": "162-23-000013__1",
+ "job_from_filename": "162-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0192",
+    "W0210"
+   ],
+   "street_id": "W0210",
+   "segment_no": "133/S-W0210/S5510",
+   "ward_no": 133,
+   "ward_name": "Hampinagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Sri Krishna Layout",
+   "total_length_m": 48.53,
+   "job_no": "162-23-000013",
+   "work_name": "CC Road to Sri Krishna Layout and surrounding area in ward no 162 Gali Anjaneya Temple",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/109/22-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2023-05-10",
+   "dlp_to": "2024-05-10",
+   "contractor_name": "MsSrinidhiEnterprisesPropBVNikil",
+   "contractor_reg_no": "SEBCC6REGN32815",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 16.82,
+     "start": [
+      12.952674710310959,
+      77.53700517117977
+     ],
+     "end": [
+      12.952684512666954,
+      77.5371600687504
+     ],
+     "from_landmark": "Venkateswara Slum",
+     "to_landmark": "Near Metro station",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 31.71,
+     "start": [
+      12.950718805828908,
+      77.53763079643251
+     ],
+     "end": [
+      12.950871070243853,
+      77.53787823021412
+     ],
+     "from_landmark": "Venkateshwara Slum",
+     "to_landmark": "Near Metro Station",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0210",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "133",
+     "kind": "S",
+     "street_id": "W0210",
+     "series": "S5510"
+    },
+    "section3_street_id": "W0210",
+    "note": ""
+   }
+  }
+ ]
+}

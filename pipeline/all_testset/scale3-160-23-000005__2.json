@@ -1,0 +1,151 @@
+{
+ "file": "160-23-000005__2",
+ "job_from_filename": "160-23-000005__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0012",
+    "W0029",
+    "W0008",
+    "W0156",
+    "W0149",
+    "W0103",
+    "W0166",
+    "W0166"
+   ],
+   "street_id": "W0166",
+   "segment_no": "134/S-W0166/S5540",
+   "ward_no": 134,
+   "ward_name": "Bapuji Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "shobha tent road ninth main road",
+   "total_length_m": 20.82,
+   "job_no": "160-23-000005",
+   "work_name": "Improvements to Culverts in Various Locations in Ward No160 Bapujinagara.",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/82/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-02-22",
+   "dlp_to": "2025-02-24",
+   "contractor_name": "NaveenDY",
+   "contractor_reg_no": "CBSC1CIVIL160582020",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 2.23,
+     "start": [
+      12.962185754905553,
+      77.54477486014366
+     ],
+     "end": [
+      12.962166477673943,
+      77.5447691604495
+     ],
+     "from_landmark": "9th Main road",
+     "to_landmark": "W0012",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 7,
+     "length_m": 2.83,
+     "start": [
+      12.96270493266686,
+      77.54405401647092
+     ],
+     "end": [
+      12.962679447566018,
+      77.54405468702318
+     ],
+     "from_landmark": "9th Main road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 8,
+     "length_m": 4.01,
+     "start": [
+      12.955213507625139,
+      77.54118740558626
+     ],
+     "end": [
+      12.955177566016202,
+      77.54118472337724
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 10,
+     "length_m": 3.88,
+     "start": [
+      12.956180334959294,
+      77.54063989967109
+     ],
+     "end": [
+      12.956176087331366,
+      77.54067543894054
+     ],
+     "from_landmark": "9th cross",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 11,
+     "length_m": 3.78,
+     "start": [
+      12.956493679004746,
+      77.5406549870968
+     ],
+     "end": [
+      12.956459698022,
+      77.54065431654453
+     ],
+     "from_landmark": "10th cross",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 12,
+     "length_m": 4.09,
+     "start": [
+      12.956506095131887,
+      77.540153414011
+     ],
+     "end": [
+      12.956542690029377,
+      77.54015676677228
+     ],
+     "from_landmark": "10th cross",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0166",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "134",
+     "kind": "S",
+     "street_id": "W0166",
+     "series": "S5540"
+    },
+    "section3_street_id": "W0166",
+    "note": ""
+   }
+  }
+ ]
+}

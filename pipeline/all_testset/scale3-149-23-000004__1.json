@@ -1,0 +1,201 @@
+{
+ "file": "149-23-000004__1",
+ "job_from_filename": "149-23-000004__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1209",
+    "W1173",
+    "W1175",
+    "W0989",
+    "W0496",
+    "W1209"
+   ],
+   "street_id": "W0496",
+   "segment_no": "149/S-W0496/S13100",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "5th Main Rd",
+   "significant_landmark": "Balagere road Ambedkar statue,Gunjur Balagere road ,Nirvigna the Convention center opp road Cross roads",
+   "total_length_m": 1101.95,
+   "job_no": "149-23-000004",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Varthur Ward no,149 and Ward no.150 Ballanduru in Mahadevapura Assembly Constituency (Package,05)",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/TND/12-P-05/34/2022-23",
+   "work_order_date": "2022-04-04",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "ANANDAKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL163982021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 658.45,
+     "start": [
+      12.922385100927029,
+      77.73083085882858
+     ],
+     "end": [
+      12.927647968095663,
+      77.72884462986308
+     ],
+     "from_landmark": "Gunjur Balagere road",
+     "to_landmark": "BDA Flats phase 2 Ch 659 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no 151+508 Tloo roads"
+    },
+    {
+     "n": 1,
+     "length_m": 70.13,
+     "start": [
+      12.921834138306291,
+      77.71871451339429
+     ],
+     "end": [
+      12.92245563280331,
+      77.71882176487875
+     ],
+     "from_landmark": "Balagere road Ambedkar statue",
+     "to_landmark": "Ch 70 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 2,
+     "length_m": 6.01,
+     "start": [
+      12.921768413245454,
+      77.71872746182001
+     ],
+     "end": [
+      12.921714339446295,
+      77.71872835556594
+     ],
+     "from_landmark": "Balagere road Ambedkar statue",
+     "to_landmark": "Ch 6 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 5,
+     "length_m": 99.09,
+     "start": [
+      12.939344054941142,
+      77.72978008299175
+     ],
+     "end": [
+      12.938456259816444,
+      77.7297264549616
+     ],
+     "from_landmark": "12 th Cross Balagere road",
+     "to_landmark": "Ch 99 Mtr",
+     "work_type": "Concrete Road",
+     "other_work": "NO"
+    },
+    {
+     "n": 6,
+     "length_m": 56.23,
+     "start": [
+      12.941447269950958,
+      77.76413760169194
+     ],
+     "end": [
+      12.941426339830384,
+      77.76361919737299
+     ],
+     "from_landmark": "Nirvigna the Convention center opp road",
+     "to_landmark": "Ch 55 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 4,
+     "length_m": 212.04,
+     "start": [
+      12.927971234399452,
+      77.72893403031561
+     ],
+     "end": [
+      12.929847016536241,
+      77.7292665790131
+     ],
+     "from_landmark": "BDA Flat Gunjur phase-2",
+     "to_landmark": "Ch 214 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0496",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0496",
+     "series": "S13100"
+    },
+    "section3_street_id": "W0496",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "P-3867",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Varthur Ward no.149 and Ward no.150 Ballanduru in Mahadevapura Assembly Constituency (Package.05) Sub work:- Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages Balagere Gunjur Main road in Ward no 149 Varthur under Mahadevapura Assembly Constituency (Sl.No.23)",
+   "sanctioned_amount": 1000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/12-P-03/W0/03/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "CC Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

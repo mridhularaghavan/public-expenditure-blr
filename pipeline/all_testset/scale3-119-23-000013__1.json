@@ -1,0 +1,81 @@
+{
+ "file": "119-23-000013__1",
+ "job_from_filename": "119-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0265",
+    "W0265"
+   ],
+   "street_id": "W0265",
+   "segment_no": "79/S-W0265/S10661",
+   "ward_no": 79,
+   "ward_name": "Sarvagna Nagara",
+   "zone": "East",
+   "street_name": "Kensington Rd",
+   "significant_landmark": "Old Madras Road",
+   "total_length_m": 102.23,
+   "job_no": "119-23-000013",
+   "work_name": "Providing CC Road to Kensington Cross Road in Ward No.119, New Bayyappanahalli",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/181/2022-23",
+   "work_order_date": "2023-03-29",
+   "extension_days": 33,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-29",
+   "contractor_name": "CharanKumarV",
+   "contractor_reg_no": "27717",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 31.32,
+     "start": [
+      12.982562260405304,
+      77.62416891753674
+     ],
+     "end": [
+      12.982564220641063,
+      77.6238799095154
+     ],
+     "from_landmark": "Old Madras Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 70.91,
+     "start": [
+      12.982563567229143,
+      77.62380883097649
+     ],
+     "end": [
+      12.981927143206923,
+      77.62385040521623
+     ],
+     "from_landmark": "Old Madras Road",
+     "to_landmark": "Kensington Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0265",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "79",
+     "kind": "S",
+     "street_id": "W0265",
+     "series": "S10661"
+    },
+    "section3_street_id": "W0265",
+    "note": ""
+   }
+  }
+ ]
+}

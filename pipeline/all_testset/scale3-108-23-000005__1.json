@@ -1,0 +1,85 @@
+{
+ "file": "108-23-000005__1",
+ "job_from_filename": "108-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0095",
+    "W0049",
+    "W0044",
+    "W0049",
+    "W0044",
+    "W0042"
+   ],
+   "street_id": "W0044",
+   "segment_no": "85/S-W0044/S12429",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "4th Rd",
+   "significant_landmark": "Ashraya Layout",
+   "total_length_m": 259.71,
+   "job_no": "108-23-0000",
+   "work_name": "mprovements of Road & Drains in Ashraya Layout & Surrounding area at Ward No-108, Doddanekkundi",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-44/WO/277/ 2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "SriManjunathaVContractor",
+   "contractor_reg_no": "CBSC2CIVIL79252021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 134.17,
+     "start": [
+      12.985795823978867,
+      77.70604409837894
+     ],
+     "end": [
+      12.985836359471408,
+      77.70480647386009
+     ],
+     "from_landmark": "4th cross Ashraya Layout",
+     "to_landmark": "CH 00 to CH 134",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 9,
+     "length_m": 125.54,
+     "start": [
+      12.985833984366653,
+      77.70538569138222
+     ],
+     "end": [
+      12.98602726038697,
+      77.70442722590788
+     ],
+     "from_landmark": "5th cross Ashraya Layout",
+     "to_landmark": "CH 00 to CH 128",
+     "work_type": "Others",
+     "other_work": "Asphalt road and both side drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0044",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0044",
+     "series": "S12429"
+    },
+    "section3_street_id": "W0044",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "file": "030-23-000001__1",
+ "job_from_filename": "030-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0314",
+    "W0328",
+    "W0315",
+    "W0236",
+    "W0246",
+    "W0181",
+    "W0294",
+    "W"
+   ],
+   "street_id": "W0314",
+   "segment_no": "30/C-W0314/S022956",
+   "ward_no": 30,
+   "ward_name": "Kadugondanahalli",
+   "zone": "EAST",
+   "street_name": "NA, R H B Colcny, 4th Crs, 2nd Main Rd, Vinayaka Lyt 3rd Crs, 1st Crs",
+   "significant_landmark": "B M LAYOUT SURROUDINGS",
+   "total_length_m": 1066.67,
+   "job_no": "030-23-000001",
+   "work_name": "Flood Preventive and Protective Work at Low Lying Area and Vulnerable Points B.M.Layout and surrounding Area in Ward No.30.K .G Halli",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SGN/WO/58/2022-23",
+   "work_order_date": "2022-10-01",
+   "extension_days": null,
+   "dlp_from": "2022-11-14",
+   "dlp_to": "2023-11-13",
+   "contractor_name": "B P SHANMUGAM",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 4.94,
+     "start": [
+      13.014451,
+      77.621298
+     ],
+     "end": [
+      13.01441,
+      77.621282
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 6.38,
+     "start": [
+      13.014587,
+      77.621043
+     ],
+     "end": [
+      13.014558,
+      77.621094
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 4.19,
+     "start": [
+      13.014681,
+      77.620796
+     ],
+     "end": [
+      13.01466,
+      77.620828
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 158.7,
+     "start": [
+      13.015152,
+      77.619984
+     ],
+     "end": [
+      13.014451,
+      77.62126
+     ],
+     "from_landmark": "W0241",
+     "to_landmark": "W0223",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 445.44,
+     "start": [
+      13.011164,
+      77.620322
+     ],
+     "end": [
+      13.014987,
+      77.621539
+     ],
+     "from_landmark": "W0230",
+     "to_landmark": "W0330 (LHS)",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 447.02,
+     "start": [
+      13.014982,
+      77.621569
+     ],
+     "end": [
+      13.011143,
+      77.620356
+     ],
+     "from_landmark": "W0230",
+     "to_landmark": "W0330 (RHS)",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0314",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "30",
+     "kind": "C",
+     "street_id": "W0314",
+     "series": "S022956"
+    },
+    "section3_street_id": "W0314",
+    "note": ""
+   }
+  }
+ ]
+}

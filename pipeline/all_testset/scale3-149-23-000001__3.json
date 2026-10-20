@@ -1,0 +1,584 @@
+{
+ "file": "149-23-000001__3",
+ "job_from_filename": "149-23-000001__3",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0538",
+    "W0520",
+    "W0555",
+    "W0520",
+    "W0561",
+    "W0548",
+    "W0571",
+    "W0671",
+    "W0591",
+    "W0595",
+    "W0665",
+    "W0661",
+    "W0599",
+    "W0625",
+    "W0632",
+    "W0576",
+    "W0745",
+    "W0743",
+    "W0308",
+    "W0389",
+    "W0375",
+    "W0367",
+    "W0347",
+    "W0345",
+    "W0339",
+    "W0333",
+    "W0329",
+    "W0391",
+    "W0373",
+    "W0365",
+    "W0357",
+    "W0341",
+    "W0335",
+    "W0331",
+    "W0327",
+    "W0325",
+    "W0323",
+    "W0321",
+    "W0322",
+    "W0314",
+    "W0308",
+    "W0367",
+    "W0330",
+    "W0363",
+    "W0367",
+    "W0359",
+    "W0365",
+    "W0357"
+   ],
+   "street_id": "W0743",
+   "segment_no": "149/S-W0743/S9651",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Ediga road and Cross roads, Mahduranagar and Divya Joythi school road",
+   "total_length_m": 2216.44,
+   "job_no": "149-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Varthur Ward no.149 & in Bellandur Ward no.150 in Mahadevapura Assembly Constituency (Package.06)",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/12-05/WO/57/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2025-12-29",
+   "contractor_name": "KPRAKASHKPJCONSTRUCTIONSPVTLTD",
+   "contractor_reg_no": "CBSC1CIVIL129882020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 166.48,
+     "start": [
+      12.9428577839602,
+      77.75035679340364
+     ],
+     "end": [
+      12.941383447155106,
+      77.75014221668245
+     ],
+     "from_landmark": "Vijaya House road",
+     "to_landmark": "ch 166 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 2,
+     "length_m": 61.65,
+     "start": [
+      12.942978030903737,
+      77.75094687938692
+     ],
+     "end": [
+      12.942423848855578,
+      77.75093078613283
+     ],
+     "from_landmark": "s munisawamy layout road",
+     "to_landmark": "Ch 62 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 3,
+     "length_m": 511.69,
+     "start": [
+      12.940980878498074,
+      77.75116145610811
+     ],
+     "end": [
+      12.939726114877674,
+      77.75560855865479
+     ],
+     "from_landmark": "Raj Bhavi road",
+     "to_landmark": "ch 510 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 4,
+     "length_m": 183.56,
+     "start": [
+      12.93478019345639,
+      77.75871992111206
+     ],
+     "end": [
+      12.934926585773669,
+      77.76040703058243
+     ],
+     "from_landmark": "Divya Jyoyhi School Road",
+     "to_landmark": "ch 183 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 6,
+     "length_m": 36.52,
+     "start": [
+      12.940160054677252,
+      77.76136994361879
+     ],
+     "end": [
+      12.94008163187782,
+      77.76169717311859
+     ],
+     "from_landmark": "Udupi Hotel road",
+     "to_landmark": "ch 36 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 7,
+     "length_m": 182.05,
+     "start": [
+      12.9418748937255,
+      77.76093006134035
+     ],
+     "end": [
+      12.940280302921838,
+      77.76131093502046
+     ],
+     "from_landmark": "Annapuranna Hotel road",
+     "to_landmark": "Ch 183 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    }
+   ],
+   "road": {
+    "road_key": "W0743",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0743",
+     "series": "S9651"
+    },
+    "section3_street_id": "W0743",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0650",
+    "W0640",
+    "W1015",
+    "W0356",
+    "W0337",
+    "W0330",
+    "W0343",
+    "W0337",
+    "W0326",
+    "W0343",
+    "W0337",
+    "W0329",
+    "W0538",
+    "W0548",
+    "W0535",
+    "W0538",
+    "W0533",
+    "W0543",
+    "W0548",
+    "W0547",
+    "W0549",
+    "W1025",
+    "W0386",
+    "W0337",
+    "W0368",
+    "W0337"
+   ],
+   "street_id": "M0094",
+   "segment_no": "149/S-M0094/S9650",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Adhishathi Temple road Shreedhar reddy house road and Cross roads",
+   "total_length_m": 1132.49,
+   "job_no": "149-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Varthur Ward no.149 & in Bellandur Ward no.150 in Mahadevapura Assembly Constituency (Package.06) GO SI no.26,27,28,29,30,30A, 30B , 30C (8 works)",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/12-05/WO/57/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2025-12-29",
+   "contractor_name": "KPRAKASHKPJCONSTRUCTIONSPVTLTD",
+   "contractor_reg_no": "CBSC1CIVIL129882020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 234.71,
+     "start": [
+      12.938826863732597,
+      77.74101734161378
+     ],
+     "end": [
+      12.936751254233757,
+      77.74063110351564
+     ],
+     "from_landmark": "Adhishathi Temple road",
+     "to_landmark": "Ch 234 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 5,
+     "length_m": 106.65,
+     "start": [
+      12.939752255850836,
+      77.7433079481125
+     ],
+     "end": [
+      12.939872504292058,
+      77.74233162403108
+     ],
+     "from_landmark": "3rd Cross road",
+     "to_landmark": "ch 106",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 7,
+     "length_m": 75.0,
+     "start": [
+      12.940876315104193,
+      77.74283587932588
+     ],
+     "end": [
+      12.940881543274928,
+      77.74352788925172
+     ],
+     "from_landmark": "7th Cross road",
+     "to_landmark": "Ch 76 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 8,
+     "length_m": 120.95,
+     "start": [
+      12.940980878498074,
+      77.74237453937532
+     ],
+     "end": [
+      12.940954737653723,
+      77.74349033832551
+     ],
+     "from_landmark": "6th Cross road",
+     "to_landmark": "ch 120 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    },
+    {
+     "n": 9,
+     "length_m": 72.43,
+     "start": [
+      12.941438342830713,
+      77.74940192699434
+     ],
+     "end": [
+      12.942039580391429,
+      77.74936974048616
+     ],
+     "from_landmark": "Jnanasagar school road",
+     "to_landmark": "ch 72 Mts",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 10,
+     "length_m": 113.52,
+     "start": [
+      12.941367762674146,
+      77.74966746568681
+     ],
+     "end": [
+      12.942355883047886,
+      77.74959504604341
+     ],
+     "from_landmark": "Samikhas enterprises road",
+     "to_landmark": "ch 113 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "No"
+    },
+    {
+     "n": 11,
+     "length_m": 41.38,
+     "start": [
+      12.941297182497593,
+      77.74986594915391
+     ],
+     "end": [
+      12.941668381720824,
+      77.74989277520406
+     ],
+     "from_landmark": "prominemt vista appt",
+     "to_landmark": "ch 41 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": "M0094",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "M0094",
+     "series": "S9650"
+    },
+    "section3_street_id": "M0094",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0304",
+    "W0300",
+    "W0290",
+    "W0286",
+    "W0284",
+    "W0308",
+    "W0443",
+    "W0284",
+    "W0443",
+    "W0274",
+    "W0335",
+    "W0320",
+    "W0334",
+    "W0354",
+    "W0371",
+    "W0320",
+    "W0371",
+    "W0375",
+    "W0389",
+    "W0318",
+    "W0334",
+    "W0389",
+    "W0407",
+    "W0308",
+    "W0399",
+    "W0650",
+    "W1015",
+    "W0644",
+    "W1035",
+    "W0706",
+    "W0392",
+    "W0382",
+    "W0388",
+    "W0370",
+    "W0455",
+    "W0491",
+    "W0487",
+    "W0453",
+    "W0457",
+    "W0451",
+    "W0423",
+    "W0425",
+    "W0392",
+    "W0374",
+    "W0390",
+    "W0380",
+    "W0378",
+    "W0372",
+    "W0465",
+    "W0457",
+    "W0362",
+    "W0461",
+    "W0453",
+    "W0457",
+    "W0374",
+    "W0483",
+    "W0485",
+    "W0489",
+    "W0501",
+    "W0465",
+    "W0457",
+    "W0374",
+    "W0362",
+    "W0483",
+    "W0467",
+    "W0348",
+    "W0362",
+    "W0469",
+    "W0330",
+    "W0363",
+    "W0330",
+    "W0340",
+    "W0338",
+    "W0336",
+    "W0359",
+    "W0336",
+    "W0359",
+    "W0338",
+    "W0359",
+    "W0340",
+    "W0467",
+    "W0348",
+    "W0362",
+    "W0469",
+    "W0330",
+    "W0363",
+    "W0330",
+    "W0340",
+    "W0338",
+    "W0336",
+    "W0359",
+    "W0336",
+    "W0359",
+    "W0338",
+    "W0359",
+    "W0340",
+    "W0353",
+    "W0359"
+   ],
+   "street_id": "W0443",
+   "segment_no": "149/S-W0443/S5548",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Varthur Cross roads",
+   "total_length_m": 2439.73,
+   "job_no": "149-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Varthur Ward no.149 & in",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/12-05/WO/57/2022-23",
+   "work_order_date": "2022-06-18",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2023-12-29",
+   "contractor_name": "KPRAKASHMDKPJCONSTRUCTIONSPRIVATELIMITED",
+   "contractor_reg_no": "CBSCIVIL129882020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 203.06,
+     "start": [
+      12.943657686450788,
+      77.74614036083223
+     ],
+     "end": [
+      12.94183306852316,
+      77.74607062339784
+     ],
+     "from_landmark": "Lakshmi Electrical road",
+     "to_landmark": "Ch 204 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 3,
+     "length_m": 77.43,
+     "start": [
+      12.943668142675493,
+      77.74612963199617
+     ],
+     "end": [
+      12.943631545887076,
+      77.74684309959413
+     ],
+     "from_landmark": "Varthur Collage compound road",
+     "to_landmark": "ch 77 Mtrrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 4,
+     "length_m": 346.67,
+     "start": [
+      12.942214723234253,
+      77.74300754070283
+     ],
+     "end": [
+      12.945100641315173,
+      77.74315237998964
+     ],
+     "from_landmark": "Gurukula school road",
+     "to_landmark": "ch 346 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 5,
+     "length_m": 203.95,
+     "start": [
+      12.939848977427678,
+      77.74432718753816
+     ],
+     "end": [
+      12.941676223951985,
+      77.7443791637422
+     ],
+     "from_landmark": "over head tank road",
+     "to_landmark": "ch 204 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    },
+    {
+     "n": 6,
+     "length_m": 24.14,
+     "start": [
+      12.941149486878329,
+      77.74435937404634
+     ],
+     "end": [
+      12.94112465309305,
+      77.74458065629005
+     ],
+     "from_landmark": "OHT Cross road",
+     "to_landmark": "ch 24 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "no"
+    }
+   ],
+   "road": {
+    "road_key": "W0443",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "S",
+     "street_id": "W0443",
+     "series": "S5548"
+    },
+    "section3_street_id": "W0443",
+    "note": ""
+   }
+  }
+ ]
+}

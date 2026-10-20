@@ -625,7 +625,7 @@ def dlp_status(sheet) -> str:
 
 def _load_tenders() -> dict:
     """Tender per job. contracts.json first; work_orders.json (WO-7 letters,
-    WO-4 text) only where contracts.json has none. Medium and low confidence
+    WO-4 text, name matches) only where contracts.json has none. Low confidence
     work-order tenders are kept out: a printed indent that KPPP does not hold
     is not a tender we can show."""
     out = {}

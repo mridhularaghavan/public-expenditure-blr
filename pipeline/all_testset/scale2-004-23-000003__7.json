@@ -1,0 +1,97 @@
+{
+ "file": "004-23-000003__7",
+ "job_from_filename": "004-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0837",
+    "W0837",
+    "W0845"
+   ],
+   "street_id": "W0847",
+   "segment_no": "3/S-W0847/S4137",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Ayyappa Layout Cross Roads",
+   "total_length_m": 52.7,
+   "job_no": "004-23-000003",
+   "work_name": "Improvements and regrading of road side drains in Chikkabettahalli in Attur ward no:04 Yelahanka Satellite Town sub Division",
+   "sanctioned_amount": 1700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-77/2022-23",
+   "work_order_date": "2023-01-12",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2024-06-14",
+   "contractor_name": "HEMANTHR",
+   "contractor_reg_no": "29952",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 36.93,
+     "start": [
+      13.092645554040871,
+      77.54780977964403
+     ],
+     "end": [
+      13.09231638069443,
+      77.54776418209076
+     ],
+     "from_landmark": "Ayyappa Layout Main C road",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 8.79,
+     "start": [
+      13.092081256606258,
+      77.54770517349245
+     ],
+     "end": [
+      13.092002881860338,
+      77.54769444465639
+     ],
+     "from_landmark": "Ayyappa Layout Main C road",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 6.98,
+     "start": [
+      13.092005494352268,
+      77.54798948764802
+     ],
+     "end": [
+      13.091945407030805,
+      77.54797071218492
+     ],
+     "from_landmark": "Ayyappa Layout main Cross road",
+     "to_landmark": "Culvert",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0847",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0847",
+     "series": "S4137"
+    },
+    "section3_street_id": "W0847",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "file": "003-23-000005__6",
+ "job_from_filename": "003-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0493",
+    "W0487",
+    "W0479",
+    "W0424",
+    "W0497",
+    "W0483",
+    "W0489",
+    "W"
+   ],
+   "street_id": "W00412",
+   "segment_no": "4/S-W0493/S050506",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 1st Crs, 4th Crs Kanaka Lyt",
+   "significant_landmark": "Judicial Layout 4th Cross, 6th cross, 3rd main and",
+   "total_length_m": 420.77,
+   "job_no": "003-23-000005",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 168.3,
+     "start": [
+      13.080793,
+      77.588743
+     ],
+     "end": [
+      13.080448,
+      77.590255
+     ],
+     "from_landmark": "W00412",
+     "to_landmark": "Kerb and Cobbal Stone",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 202.15,
+     "start": [
+      13.078519,
+      77.587835
+     ],
+     "end": [
+      13.078152,
+      77.589661
+     ],
+     "from_landmark": "W00424",
+     "to_landmark": "Kerb and Cobbal Stone",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "conflict",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0493",
+     "series": "S050506"
+    },
+    "section3_street_id": "W00412",
+    "note": "conflict W0493 vs W00412"
+   }
+  }
+ ]
+}

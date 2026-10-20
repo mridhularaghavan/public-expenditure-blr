@@ -1,0 +1,94 @@
+{
+ "file": "031-23-000005__3",
+ "job_from_filename": "031-23-000005__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0049",
+    "W0043",
+    "W0134",
+    "W0132",
+    "W0136",
+    "W0138",
+    "W0056",
+    "W0052",
+    "W0049",
+    "W0043",
+    "W0134",
+    "W0132",
+    "W0136",
+    "W0138",
+    "W0056",
+    "W0052"
+   ],
+   "street_id": "W0049",
+   "segment_no": "31/S-W0049/S13093",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "4th Crs, Anwar Lyt",
+   "significant_landmark": "Hanifia Mosque Road",
+   "total_length_m": 265.82,
+   "job_no": "031-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Ashoknagar Slum, Basavanagar Slum, Saukarlane Slum, Kushalnagar, BDA Layout, Anwar Layout P & T Colony, Sophia School & surrounding area in ward no 31, Kushalanagar Package No 01, (Govt Sl No: 1,2,3,5,6,7,9,10,11,12)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000075/2022-23",
+   "work_order_date": "2022-12-05",
+   "extension_days": 0,
+   "dlp_from": "2023-10-27",
+   "dlp_to": "2024-10-28",
+   "contractor_name": "SundeepConstructionsPropASandeepChowdry",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 132.31,
+     "start": [
+      13.019221984202192,
+      77.61575271627713
+     ],
+     "end": [
+      13.018114105714096,
+      77.6153074680111
+     ],
+     "from_landmark": "Hanifia Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 133.51,
+     "start": [
+      13.019228305421228,
+      77.61577074927669
+     ],
+     "end": [
+      13.018110178539024,
+      77.61532174887559
+     ],
+     "from_landmark": "Hanifia Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0049",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0049",
+     "series": "S13093"
+    },
+    "section3_street_id": "W0049",
+    "note": ""
+   }
+  }
+ ]
+}

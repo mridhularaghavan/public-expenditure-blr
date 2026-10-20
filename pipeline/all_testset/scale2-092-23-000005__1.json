@@ -1,0 +1,87 @@
+{
+ "file": "092-23-000005__1",
+ "job_from_filename": "092-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0636",
+    "W0632",
+    "W0660",
+    "W0640",
+    "W0656",
+    "W0662",
+    "W0737",
+    "W0638",
+    "W0725"
+   ],
+   "street_id": "W0737",
+   "segment_no": "81/S-W0737/S5270",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "6th Main Rd Vibhuthipura",
+   "significant_landmark": "VIBHUTHIPURA",
+   "total_length_m": 266.57,
+   "job_no": "092-23-000005",
+   "work_name": "Construction of CC Roads in Ward No.92 Vignan Nagara Ward Area.",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/LOA/09/125/271/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2024-05-06",
+   "contractor_name": "HARISHKUMARD",
+   "contractor_reg_no": "CBSC2CIVIL57572019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 142.16,
+     "start": [
+      12.966205515181922,
+      77.67658531665803
+     ],
+     "end": [
+      12.964950878612544,
+      77.67633318901063
+     ],
+     "from_landmark": "Balaji store",
+     "to_landmark": "lake",
+     "work_type": "Concrete Road",
+     "other_work": "road work"
+    },
+    {
+     "n": 2,
+     "length_m": 124.41,
+     "start": [
+      12.964841097611773,
+      77.67531394958496
+     ],
+     "end": [
+      12.965959816018499,
+      77.67529785633089
+     ],
+     "from_landmark": "Shifa clinic",
+     "to_landmark": "lake",
+     "work_type": "Concrete Road",
+     "other_work": "road work"
+    }
+   ],
+   "road": {
+    "road_key": "W0737",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0737",
+     "series": "S5270"
+    },
+    "section3_street_id": "W0737",
+    "note": ""
+   }
+  }
+ ]
+}

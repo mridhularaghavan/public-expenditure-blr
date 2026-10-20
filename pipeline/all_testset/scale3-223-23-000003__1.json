@@ -1,0 +1,159 @@
+{
+ "file": "223-23-000003__1",
+ "job_from_filename": "223-23-000003__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0028",
+    "W0049",
+    "W0030",
+    "W0026",
+    "W0053",
+    "I0381",
+    "I0454"
+   ],
+   "street_id": "W0053",
+   "segment_no": "194/S-W0053/S13153",
+   "ward_no": 194,
+   "ward_name": "Gottigere",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Chunchaghatta",
+   "total_length_m": 150.41,
+   "job_no": "223-23-000003",
+   "work_name": "Maintenance of Footpath at Chunchaghatta ward Limits in ward no 223 Chunchaghatta",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/259/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 1,
+   "dlp_from": "2024-04-15",
+   "dlp_to": "2026-04-14",
+   "contractor_name": "KJRaju",
+   "contractor_reg_no": "BBMPC1CIVIL232022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 150.41,
+     "start": [
+      12.87600139129465,
+      77.57752224005941
+     ],
+     "end": [
+      12.876034654889521,
+      77.5781049493463
+     ],
+     "from_landmark": "Starting Road",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0053",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "194",
+     "kind": "S",
+     "street_id": "W0053",
+     "series": "S13153"
+    },
+    "section3_street_id": "W0053",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0388",
+    "W0380",
+    "W0364"
+   ],
+   "street_id": "W0380",
+   "segment_no": "195/S-W0380/S13152",
+   "ward_no": 195,
+   "ward_name": "Konanakunte",
+   "zone": "Bommanahalli",
+   "street_name": "7th Crs",
+   "significant_landmark": "Chunchaghatta",
+   "total_length_m": 196.55,
+   "job_no": "223-23-000003",
+   "work_name": "Maintenance of Footpath at Chunchaghatta ward Limits in ward no 223 Chunchaghatta",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/259/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 1,
+   "dlp_from": "2024-04-15",
+   "dlp_to": "2026-04-14",
+   "contractor_name": "KJRaju",
+   "contractor_reg_no": "BBMPC1CIVIL232022",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 66.91,
+     "start": [
+      12.879990052090614,
+      77.57652471799625
+     ],
+     "end": [
+      12.879968668660556,
+      77.5771415607761
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 76.72,
+     "start": [
+      12.880232604599783,
+      77.57643694436524
+     ],
+     "end": [
+      12.880201717487788,
+      77.57714399741803
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 52.92,
+     "start": [
+      12.88133557110363,
+      77.57806179663002
+     ],
+     "end": [
+      12.88131181187324,
+      77.57854941943071
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0380",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "195",
+     "kind": "S",
+     "street_id": "W0380",
+     "series": "S13152"
+    },
+    "section3_street_id": "W0380",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,453 @@
+{
+ "file": "072-23-000005__1",
+ "job_from_filename": "072-23-000005__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0241",
+    "W0024",
+    "W0035",
+    "W0018",
+    "W0035",
+    "W0006",
+    "W0008",
+    "W0010",
+    "W0018",
+    "W0024",
+    "W0020",
+    "W0035",
+    "W0024",
+    "W0035",
+    "W0024",
+    "W0020",
+    "W0035",
+    "W0018",
+    "W0020",
+    "W0035",
+    "W0010",
+    "W0018",
+    "W0035",
+    "W0008",
+    "W0010",
+    "W0035",
+    "W0006",
+    "W0008",
+    "W0035",
+    "W0006",
+    "W0008",
+    "W0010",
+    "W0018",
+    "W0024",
+    "W0020",
+    "W0035",
+    "W0006",
+    "W0035",
+    "W0158",
+    "W0275",
+    "W0239",
+    "W0275"
+   ],
+   "street_id": "W0241",
+   "segment_no": "20/S-W0241/S12114",
+   "ward_no": 20,
+   "ward_name": "Ganga Nagara",
+   "zone": "East",
+   "street_name": "7th Crs Ganga Nagar",
+   "significant_landmark": "BBMP ward office",
+   "total_length_m": 861.6,
+   "job_no": "072-23-000005",
+   "work_name": "Construction Of RCC Drain and CC Road in Ward No.72 Ganganagar",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/HBL/93/2022-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-17",
+   "dlp_to": "2025-05-17",
+   "contractor_name": "MamathaRohanConstruction",
+   "contractor_reg_no": "CIVIL41",
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 99.6,
+     "start": [
+      13.025219735183908,
+      77.59147709299481
+     ],
+     "end": [
+      13.026102138236254,
+      77.59163456426782
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 1,
+     "length_m": 56.29,
+     "start": [
+      13.040290605237399,
+      77.59425132182173
+     ],
+     "end": [
+      13.040163892851378,
+      77.5947543979168
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete work"
+    },
+    {
+     "n": 3,
+     "length_m": 56.13,
+     "start": [
+      13.040633579584986,
+      77.59433344929141
+     ],
+     "end": [
+      13.040513223416774,
+      77.5948366817114
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete work"
+    },
+    {
+     "n": 4,
+     "length_m": 154.08,
+     "start": [
+      13.039717533594157,
+      77.59464456308805
+     ],
+     "end": [
+      13.041061241296903,
+      77.59498523459378
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Concrete Road",
+     "other_work": "concrete work"
+    },
+    {
+     "n": 5,
+     "length_m": 50.13,
+     "start": [
+      13.039722736046608,
+      77.59462520279648
+     ],
+     "end": [
+      13.040154710877534,
+      77.59475294766936
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 6,
+     "length_m": 17.93,
+     "start": [
+      13.040171571287674,
+      77.59475613489182
+     ],
+     "end": [
+      13.040328482872145,
+      77.59479422390991
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 7,
+     "length_m": 18.23,
+     "start": [
+      13.040345372137589,
+      77.59479757357218
+     ],
+     "end": [
+      13.040505016163785,
+      77.59483579894466
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 8,
+     "length_m": 17.56,
+     "start": [
+      13.040520755482559,
+      77.59483975218771
+     ],
+     "end": [
+      13.040674707653439,
+      77.59487576331371
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 9,
+     "length_m": 16.7,
+     "start": [
+      13.04069856940523,
+      77.59488311583286
+     ],
+     "end": [
+      13.04084486626691,
+      77.59491798596264
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 10,
+     "length_m": 24.55,
+     "start": [
+      13.040870181719308,
+      77.59492422346375
+     ],
+     "end": [
+      13.041085234763871,
+      77.59497545563254
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 11,
+     "length_m": 136.89,
+     "start": [
+      13.039712617147028,
+      77.59465967301233
+     ],
+     "end": [
+      13.040905506238222,
+      77.59496586489246
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 12,
+     "length_m": 16.15,
+     "start": [
+      13.040938093941115,
+      77.59497661787431
+     ],
+     "end": [
+      13.041079906653568,
+      77.59500864918719
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 14,
+     "length_m": 96.77,
+     "start": [
+      13.025267289756028,
+      77.59144312986058
+     ],
+     "end": [
+      13.026124745480132,
+      77.59159580796114
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    },
+    {
+     "n": 15,
+     "length_m": 100.59,
+     "start": [
+      13.025129341758214,
+      77.59150596233525
+     ],
+     "end": [
+      13.02602141136678,
+      77.59165993571305
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "intermediate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain disliting"
+    }
+   ],
+   "road": {
+    "road_key": "W0241",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "20",
+     "kind": "S",
+     "street_id": "W0241",
+     "series": "S12114"
+    },
+    "section3_street_id": "W0241",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0036",
+    "W0034",
+    "W0023",
+    "W0073",
+    "W0034",
+    "W0034"
+   ],
+   "street_id": "W0034",
+   "segment_no": "34/S-W0034/S12145",
+   "ward_no": 34,
+   "ward_name": "Gangenahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Gangenahalli Extension",
+   "total_length_m": 278.06,
+   "job_no": "073-23-000005",
+   "work_name": "Construction of RCC Drains and CC Roads in Ward No. 72, Ganganagar",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/H/AE/WO/93/2022-23",
+   "work_order_date": "2023-02-13",
+   "extension_days": 0,
+   "dlp_from": "2023-05-17",
+   "dlp_to": "2025-05-17",
+   "contractor_name": "MamathaRohanConstructions",
+   "contractor_reg_no": "41",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 30.81,
+     "start": [
+      13.02137661033375,
+      77.59039381880892
+     ],
+     "end": [
+      13.021317871465211,
+      77.59067173632
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 19,
+     "length_m": 41.09,
+     "start": [
+      13.021297277762592,
+      77.59113200560306
+     ],
+     "end": [
+      13.021337652965839,
+      77.5907550146128
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 57.2,
+     "start": [
+      13.021290487803507,
+      77.58975223268594
+     ],
+     "end": [
+      13.021751429116602,
+      77.58996863770851
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 66.96,
+     "start": [
+      13.02123397908775,
+      77.58754210533372
+     ],
+     "end": [
+      13.02068442008522,
+      77.58728965272215
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Intermediate End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 13,
+     "length_m": 42.22,
+     "start": [
+      13.021283016574483,
+      77.59114180282253
+     ],
+     "end": [
+      13.021324397782303,
+      77.59075441765036
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 17,
+     "length_m": 39.78,
+     "start": [
+      13.021349758336328,
+      77.59075926527508
+     ],
+     "end": [
+      13.021310497945318,
+      77.59112425252432
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "34",
+     "kind": "S",
+     "street_id": "W0034",
+     "series": "S12145"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "file": "173-23-000008__1",
+ "job_from_filename": "173-23-000008",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0019",
+    "W0021",
+    "W0011",
+    "W0010",
+    "W0009",
+    "W0039",
+    "W0019",
+    "W0015",
+    "W0017",
+    "W0008",
+    "W0006"
+   ],
+   "street_id": "W0006",
+   "segment_no": "145/S-W0006/S13335",
+   "ward_no": 145,
+   "ward_name": "Hombegowda Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "SUDHAMANAGARA",
+   "total_length_m": 346.84,
+   "job_no": "173-23-000008",
+   "work_name": "Construction and improvements of roads and drains in Someshwara area and surroundings in ward No 176 Someshwaranagara Construction and improvement of roads and drains in Mohammadan block and surrounding areas in ward No 175 Ashokastamba ward Construction and improvement of roads and drains in Ward No 173 sunkenahalli ward and ward No 174 V V Puram ward Construction and Improvements of roads and drains Chinnayanapalya and lakkasandra area in Ward No 177",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CKP/ONLINE WO/159/22-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2024-01-29",
+   "dlp_to": "2025-01-28",
+   "contractor_name": "RHEMANTHKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL184142023",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 92.21,
+     "start": [
+      12.957822854576376,
+      77.58808583021165
+     ],
+     "end": [
+      12.958614867325403,
+      77.58833795785904
+     ],
+     "from_landmark": "Nala Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 197.8,
+     "start": [
+      12.95811822596216,
+      77.58705317974092
+     ],
+     "end": [
+      12.957558849766894,
+      77.58878588676453
+     ],
+     "from_landmark": "Sudhamandigara Main road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 33.87,
+     "start": [
+      12.956898183039339,
+      77.59179867804052
+     ],
+     "end": [
+      12.95697006575541,
+      77.59149491786958
+     ],
+     "from_landmark": "Nala Road",
+     "to_landmark": "Sudhamandigara",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 22.96,
+     "start": [
+      12.957182119646918,
+      77.59163573384285
+     ],
+     "end": [
+      12.957231130536059,
+      77.59142987430097
+     ],
+     "from_landmark": "Nala Road",
+     "to_landmark": "Nala Road Middle",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0006",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "145",
+     "kind": "S",
+     "street_id": "W0006",
+     "series": "S13335"
+    },
+    "section3_street_id": "W0006",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0017",
+    "W0029",
+    "W0015",
+    "W0031",
+    "W0017",
+    "W0010",
+    "W0007",
+    "W0008",
+    "W0010",
+    "W0008",
+    "W0029",
+    "W0007",
+    "W0015",
+    "W0005",
+    "W0014",
+    "W0027",
+    "W0035",
+    "W0026",
+    "W0024",
+    "W0033",
+    "W0033",
+    "W0033"
+   ],
+   "street_id": "W0021",
+   "segment_no": "153/S-W0021/S13337",
+   "ward_no": 153,
+   "ward_name": "Jayanagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Khazi Road Ranoji Rao road Surrounding",
+   "total_length_m": 1458.55,
+   "job_no": "173-23-000008",
+   "work_name": "Construction and improvements of roads and drains in Someshwara area and surroundings in ward No 176 Someshwaranagara Construction and improvement of roads and drains in Mohammadan block and surrounding areas in ward No 175 Ashokastamba ward Construction and improvement of roads and drains in Ward No 173 sunkenahalli ward and ward No 174 V V Puram ward Construction and Improvements of roads and drains Chinnayanapalya and lakkasandra area in Ward No 177",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CKP/ONLINE WO/08/23-24",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2024-01-29",
+   "dlp_to": "2025-01-28",
+   "contractor_name": "RHEMANTHKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL184142023",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 107.55,
+     "start": [
+      12.94355573823685,
+      77.5788536667824
+     ],
+     "end": [
+      12.94258853515891,
+      77.5788536667824
+     ],
+     "from_landmark": "9th Cross road",
+     "to_landmark": "Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 231.15,
+     "start": [
+      12.94252841160046,
+      77.5778102874756
+     ],
+     "end": [
+      12.942551938212024,
+      77.57994264364244
+     ],
+     "from_landmark": "Rama Mandira Road",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 151.24,
+     "start": [
+      12.943542667949988,
+      77.57773518562318
+     ],
+     "end": [
+      12.94218335437593,
+      77.57778346538544
+     ],
+     "from_landmark": "9th Cross road",
+     "to_landmark": "Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 72.1,
+     "start": [
+      12.942894380862201,
+      77.57780492305756
+     ],
+     "end": [
+      12.942907451183032,
+      77.57847011089326
+     ],
+     "from_landmark": "Church Road",
+     "to_landmark": "Ram mandira Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 311.62,
+     "start": [
+      12.942068335194962,
+      77.57703781127931
+     ],
+     "end": [
+      12.942099704067763,
+      77.57991313934328
+     ],
+     "from_landmark": "KR Road",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 223.24,
+     "start": [
+      12.940531255593315,
+      77.57925868034364
+     ],
+     "end": [
+      12.938523627150266,
+      77.5792694091797
+     ],
+     "from_landmark": "9th Cross road",
+     "to_landmark": "Khazi Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 133.72,
+     "start": [
+      12.938144580903897,
+      77.57960468530656
+     ],
+     "end": [
+      12.939347070458952,
+      77.57962077856065
+     ],
+     "from_landmark": "Khazi Road Cross",
+     "to_landmark": "Khazi Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 11,
+     "length_m": 120.34,
+     "start": [
+      12.940541711949136,
+      77.57961809635164
+     ],
+     "end": [
+      12.939459476794937,
+      77.57961273193361
+     ],
+     "from_landmark": "Khazi Road",
+     "to_landmark": "Cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 12,
+     "length_m": 107.59,
+     "start": [
+      12.941603029784991,
+      77.57959127426149
+     ],
+     "end": [
+      12.940635819131886,
+      77.57961809635164
+     ],
+     "from_landmark": "Mohammden Block Cross road",
+     "to_landmark": "Khazi Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0021",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "153",
+     "kind": "S",
+     "street_id": "W0021",
+     "series": "S13337"
+    },
+    "section3_street_id": "W0021",
+    "note": ""
+   }
+  }
+ ]
+}

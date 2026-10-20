@@ -1,0 +1,99 @@
+{
+ "file": "095-23-000008__1",
+ "job_from_filename": "095-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0199",
+    "W0193",
+    "W0181",
+    "W0204"
+   ],
+   "street_id": "W0199",
+   "segment_no": "23/S-W0199/S1046",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": "1st Crs",
+   "significant_landmark": "AREBIC COLLEGE MAIN ROAD, GOVINDAPURA",
+   "total_length_m": 206.01,
+   "job_no": "095-23-000008",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT CHANNAIAH LAYOUT AND SURROUNDING AREA IN WARD NO.95 NAGAWARA/GOVINDAPURA",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/131/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": null,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2024-05-14",
+   "contractor_name": "SAMBASHIVAREDDYC",
+   "contractor_reg_no": "BBMP/PWD: BBMPC1CIVIL186202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 79.4,
+     "start": [
+      13.032238484753796,
+      77.6213359834199
+     ],
+     "end": [
+      13.032892129879148,
+      77.62163102513558
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "HALF ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 78.84,
+     "start": [
+      13.033603370446889,
+      77.62074292081614
+     ],
+     "end": [
+      13.033341913355164,
+      77.62141943033343
+     ],
+     "from_landmark": "W0193",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 47.77,
+     "start": [
+      13.033867911083833,
+      77.6207016427638
+     ],
+     "end": [
+      13.033716847179328,
+      77.62111440294672
+     ],
+     "from_landmark": "W0181",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0199",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0199",
+     "series": "S1046"
+    },
+    "section3_street_id": "W0199",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "file": "044-23-000002__16",
+ "job_from_filename": "044-23-000002__16",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0007",
+    "W0010",
+    "W0003"
+   ],
+   "street_id": "W0010",
+   "segment_no": "44/S-W0010/S12485",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Gowthamnagara slum Marappanapalya",
+   "total_length_m": 219.29,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-10-09",
+   "dlp_to": "2026-10-08",
+   "contractor_name": "GIRISH",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 219.29,
+     "start": [
+      13.023389093988706,
+      77.5425070582571
+     ],
+     "end": [
+      13.022872333768273,
+      77.54443152968646
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Improvements to roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0010",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0010",
+     "series": "S12485"
+    },
+    "section3_street_id": "W0010",
+    "note": ""
+   }
+  }
+ ]
+}

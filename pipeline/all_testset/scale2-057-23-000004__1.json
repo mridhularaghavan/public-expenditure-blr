@@ -1,0 +1,176 @@
+{
+ "file": "057-23-000004__1",
+ "job_from_filename": "057-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0082",
+    "W0035",
+    "I0084",
+    "I0088",
+    "W0090",
+    "I0086",
+    "W0025",
+    "I0084",
+    "I0088",
+    "W0090",
+    "I0086",
+    "I0253",
+    "W0035",
+    "I0088",
+    "I0253",
+    "W0108",
+    "W0077",
+    "W0104",
+    "W0114",
+    "W0122",
+    "W0112",
+    "W0106",
+    "W0116",
+    "W0124",
+    "W0128",
+    "W0110",
+    "W0118",
+    "W0126",
+    "I0086",
+    "I0253",
+    "I0086",
+    "W0069",
+    "W0124"
+   ],
+   "street_id": "W0077",
+   "segment_no": "74/S-W0077/S4164",
+   "ward_no": 74,
+   "ward_name": "Shakthi Ganapathi Nagar",
+   "zone": "West",
+   "street_name": "1st Crs",
+   "significant_landmark": "Kirloskar Colony and Shakthiganapathinagara Surroundings",
+   "total_length_m": 833.1,
+   "job_no": "057-23-000004",
+   "work_name": "DESILTING OF DRAINS AND OTHER ALLIED WORKS AT VULNERABLE POINTS IN WARD NO.57 OLD WARD NO.74 SHAKTHIGANAPATHINAGARA",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/98/2022-23",
+   "work_order_date": "2023-02-06",
+   "extension_days": 0,
+   "dlp_from": "2023-04-05",
+   "dlp_to": "2024-04-04",
+   "contractor_name": "VKCONSTRUCTIONS",
+   "contractor_reg_no": "16240",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 138.97,
+     "start": [
+      12.996111040526905,
+      77.53092527389528
+     ],
+     "end": [
+      12.997302796000573,
+      77.53131151199342
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 120.08,
+     "start": [
+      12.99635148288142,
+      77.5298845767975
+     ],
+     "end": [
+      12.997386427748792,
+      77.53020107746126
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 138.68,
+     "start": [
+      12.99653442799516,
+      77.53108620643617
+     ],
+     "end": [
+      12.996184218659463,
+      77.53231465816499
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 1,
+     "length_m": 193.08,
+     "start": [
+      12.993497521651632,
+      77.52880096435548
+     ],
+     "end": [
+      12.99519108502046,
+      77.52918720245363
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains and other allied works at Vulnerable points in ward no57 old ward no74 Shakthiganapathinagara"
+    },
+    {
+     "n": 5,
+     "length_m": 136.06,
+     "start": [
+      12.996811458910726,
+      77.53118813037874
+     ],
+     "end": [
+      12.996456022962917,
+      77.53238976001741
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 106.23,
+     "start": [
+      12.99418749330745,
+      77.52794802188875
+     ],
+     "end": [
+      12.993811145369236,
+      77.52884924411775
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0077",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "74",
+     "kind": "S",
+     "street_id": "W0077",
+     "series": "S4164"
+    },
+    "section3_street_id": "W0077",
+    "note": ""
+   }
+  }
+ ]
+}

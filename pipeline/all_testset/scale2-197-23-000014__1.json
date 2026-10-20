@@ -1,0 +1,86 @@
+{
+ "file": "197-23-000014__1",
+ "job_from_filename": "197-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0144",
+    "W0140",
+    "W0151",
+    "W0161",
+    "W0157",
+    "W0149",
+    "W0147"
+   ],
+   "street_id": "W0140",
+   "segment_no": "179/S-W0140/S11726",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "South",
+   "street_name": "8th Crs",
+   "significant_landmark": "R V Dentel college",
+   "total_length_m": 466.65,
+   "job_no": "197-23-000014",
+   "work_name": "improvements to footpath in shakambarinagara surrounding RR nagar slum in ward no 197(Old No 179)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/JN/TEND/W.O/PR/145/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 90,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "NagarajTR",
+   "contractor_reg_no": "CBSC1CIVIL123322020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 162.53,
+     "start": [
+      12.91153148122839,
+      77.58277505636217
+     ],
+     "end": [
+      12.91150664449657,
+      77.58427441120149
+     ],
+     "from_landmark": "27th Main",
+     "to_landmark": "28th main.",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting at 27th main"
+    },
+    {
+     "n": 2,
+     "length_m": 304.12,
+     "start": [
+      12.911476578975803,
+      77.57851570844652
+     ],
+     "end": [
+      12.911157622793693,
+      77.58130252361298
+     ],
+     "from_landmark": "31st main",
+     "to_landmark": "36th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting at 8th cross sarakki main road"
+    }
+   ],
+   "road": {
+    "road_key": "W0140",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "S",
+     "street_id": "W0140",
+     "series": "S11726"
+    },
+    "section3_street_id": "W0140",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "file": "082-24-000008__1",
+ "job_from_filename": "082-24-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0442",
+    "W0448",
+    "W0440",
+    "W0537",
+    "W0442",
+    "W0539",
+    "W0436",
+    "W0436"
+   ],
+   "street_id": "W0442CBSC2CIVIL94772023",
+   "segment_no": "27/S-W0442/S13140",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "2nd B Crs",
+   "significant_landmark": "PILLAREDDY NAGARA",
+   "total_length_m": 330.9,
+   "job_no": "082-24-000008",
+   "work_name": "Comprehensive Development of Roads and Drains at OMBR Layout 9th Cross and Surrounding in Banasawadi Ward No.82",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2024",
+   "work_order_no": "NO.EE/SGN/WO/55/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-05-09",
+   "dlp_to": "2025-05-08",
+   "contractor_name": "RAVIJEEVANENTERPRISES",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 52.16,
+     "start": [
+      13.00662756230913,
+      77.65379056334497
+     ],
+     "end": [
+      13.006785672617587,
+      77.65333727002144
+     ],
+     "from_landmark": "W0442",
+     "to_landmark": "W0537",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 60.11,
+     "start": [
+      13.006191125066872,
+      77.65331581234932
+     ],
+     "end": [
+      13.006392356705112,
+      77.65280082821847
+     ],
+     "from_landmark": "W0442",
+     "to_landmark": "W0537",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 5,
+     "length_m": 38.65,
+     "start": [
+      13.006826180201054,
+      77.65333592891695
+     ],
+     "end": [
+      13.007154160713897,
+      77.6534539461136
+     ],
+     "from_landmark": "W0442",
+     "to_landmark": "W0436",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 6,
+     "length_m": 39.84,
+     "start": [
+      13.006766072171597,
+      77.65330776572227
+     ],
+     "end": [
+      13.0068836748243,
+      77.65296041965486
+     ],
+     "from_landmark": "W0539",
+     "to_landmark": "W0537",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 8,
+     "length_m": 102.05,
+     "start": [
+      13.0072312556719,
+      77.65341505408288
+     ],
+     "end": [
+      13.00751872818536,
+      77.65252053737642
+     ],
+     "from_landmark": "W0539",
+     "to_landmark": "CROSS RD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 9,
+     "length_m": 38.09,
+     "start": [
+      13.007207735178781,
+      77.65349149703981
+     ],
+     "end": [
+      13.007096666153359,
+      77.65382409095766
+     ],
+     "from_landmark": "W0539",
+     "to_landmark": "CROSS ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0442",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0442",
+     "series": "S13140"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

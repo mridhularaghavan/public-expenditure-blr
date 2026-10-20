@@ -1,0 +1,564 @@
+{
+ "file": "025-23-000002__2",
+ "job_from_filename": "025-23-000002",
+ "n_sheets": 6,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1488",
+    "W1486",
+    "W1484",
+    "W1307",
+    "W1552",
+    "W1570",
+    "W1558",
+    "W1557",
+    "W1588",
+    "W1417",
+    "W1559",
+    "W1563",
+    "W1561",
+    "W1565",
+    "W1534",
+    "W1532",
+    "W1569",
+    "W1573",
+    "W1575",
+    "W1577",
+    "W1579",
+    "W1540",
+    "W1562",
+    "W1855",
+    "W1536",
+    "W1542",
+    "W1576",
+    "W1582",
+    "W1572",
+    "W1588",
+    "W1550",
+    "W1548",
+    "W1569",
+    "W1573",
+    "W1575",
+    "W1577",
+    "W1579",
+    "W1540",
+    "W1562",
+    "W1855",
+    "W1536",
+    "W1542",
+    "W1576",
+    "W1582",
+    "W1572",
+    "W1588",
+    "W1550",
+    "W1548",
+    "W1569",
+    "W1573",
+    "W1575",
+    "W1577",
+    "W1579",
+    "W1540",
+    "W1562",
+    "W1855",
+    "W1536",
+    "W1542",
+    "W1576",
+    "W1582",
+    "W1572",
+    "W1588",
+    "W1550",
+    "W1548",
+    "W1557",
+    "W1552"
+   ],
+   "street_id": null,
+   "segment_no": "25/S-W1542/S11949",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": "Horamavu Old Village Main Rd",
+   "significant_landmark": "munishamappa layout",
+   "total_length_m": 2004.23,
+   "job_no": "025-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 292.78,
+     "start": [
+      13.038477566125692,
+      77.66046524047853
+     ],
+     "end": [
+      13.035895850971748,
+      77.6602077484131
+     ],
+     "from_landmark": "Appratment",
+     "to_landmark": "Banjara layout main Road",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 92.65,
+     "start": [
+      13.02727251811852,
+      77.65798687934877
+     ],
+     "end": [
+      13.028056469880507,
+      77.65827655792238
+     ],
+     "from_landmark": "W1557",
+     "to_landmark": "W1557",
+     "work_type": "Others",
+     "other_work": "Desilting of drain Both Side"
+    },
+    {
+     "n": 1,
+     "length_m": 618.17,
+     "start": [
+      13.026530374830402,
+      77.66091585159303
+     ],
+     "end": [
+      13.030335142243253,
+      77.65769720077516
+     ],
+     "from_landmark": "Horamavu village Road",
+     "to_landmark": "vishwesharayya Road",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain And RCC drain For Missing Bits And Culverts 5Nos"
+    },
+    {
+     "n": 12,
+     "length_m": 114.08,
+     "start": [
+      13.027032105747601,
+      77.65810489654542
+     ],
+     "end": [
+      13.026875314945165,
+      77.6591455936432
+     ],
+     "from_landmark": "W1572",
+     "to_landmark": "W1572",
+     "work_type": "Others",
+     "other_work": "desilting of drain both side"
+    },
+    {
+     "n": 9,
+     "length_m": 110.0,
+     "start": [
+      13.028286428593224,
+      77.65784204006196
+     ],
+     "end": [
+      13.0278735480247,
+      77.65876471996307
+     ],
+     "from_landmark": "W1550",
+     "to_landmark": "W1550",
+     "work_type": "Others",
+     "other_work": "desilting of drain both side"
+    },
+    {
+     "n": 10,
+     "length_m": 54.31,
+     "start": [
+      13.027839576808027,
+      77.65815854072572
+     ],
+     "end": [
+      13.027996366999936,
+      77.65768378973009
+     ],
+     "from_landmark": "W1552",
+     "to_landmark": "W1552",
+     "work_type": "Others",
+     "other_work": "desilting of drain both side"
+    }
+   ],
+   "road": {
+    "road_key": "W1542",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W1542",
+     "series": "S11949"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "handwritten_table",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "025-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W1558",
+   "segment_no": "25/S-W1558/S12000",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs Patel Shamanna Lyt Rd",
+   "significant_landmark": "munishamappa layout",
+   "total_length_m": 220.91,
+   "job_no": "025-23-000002",
+   "work_name": "Construction of drain, Restoration and resurfacing to cauvery water supply and UGD Pipeline laying roads, and drains at different layouts and surrounding area roads of Horamavu Ward no 25 (consisting of 3 works) (Package no-2) (Go SI No 3, 4 & 5) (1) Jayaramappa Layout, Patel Shamanna Layout, Muniramaiah Layout, Hoysala nagara, & Surrounding area Balance roads (Go No-03) (2) Horamavu Agara ,Cauvery Nagara , Divya Unnathi Layout ,Anjanadri Layout, Balance Cross Roads & Surrounding area Balance roads (Go No-04) (3) Banjara Extension, Babsapalya, Prakruthi Township, Chalakere, Geddalahalli , HRBR Layout, Agara Lake Road & Surrounding area Balance roads (Go No-05)",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / NPW /04(02)/99/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2026-06-16",
+   "contractor_name": "SRIGOPALAKRISHNAKARTHIKENTERPRISENondFloorthCrossMahalakshmiPuramBangalore (BBMP/PWD): CBSC1CIVIL125462020",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 112.94,
+     "start": [
+      13.027064770485616,
+      77.65814378857614
+     ],
+     "end": [
+      13.026845263363372,
+      77.65916168689729
+     ],
+     "from_landmark": "W01572",
+     "to_landmark": "w01572",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 2,
+     "length_m": 107.97,
+     "start": [
+      13.027731130200548,
+      77.65820547938348
+     ],
+     "end": [
+      13.027331314586753,
+      77.65911206603052
+     ],
+     "from_landmark": "W01558",
+     "to_landmark": "w01558",
+     "work_type": "Others",
+     "other_work": "Desilting Both Side"
+    }
+   ],
+   "road": {
+    "road_key": "W1558",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W1558",
+     "series": "S12000"
+    },
+    "section3_street_id": "W1558",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "handwritten_table",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "025-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1417",
+    "W1322",
+    "W1324",
+    "W1326",
+    "W1559",
+    "W1563",
+    "W1561",
+    "W1565",
+    "W1534",
+    "W1532",
+    "W1569",
+    "W1573",
+    "W1575",
+    "W1577",
+    "W1579",
+    "W1566",
+    "W1562",
+    "W1855",
+    "W1536",
+    "W1542",
+    "W1576",
+    "W1861",
+    "W1845",
+    "W1851",
+    "W1582",
+    "W1552",
+    "W1570",
+    "W1558",
+    "W1557",
+    "W1550",
+    "W1548",
+    "W1557",
+    "W1552",
+    "W1570",
+    "W1558",
+    "W1572"
+   ],
+   "street_id": "W1542",
+   "segment_no": "25/S-W1542/S4293",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": "Horamavu Old Village Main Rd",
+   "significant_landmark": "Horamavu Old Village Road",
+   "total_length_m": 1480.21,
+   "job_no": "025-23-000002",
+   "work_name": "Construction of drain, Restoration and resurfacing to cauvery water supply and UGD Pipeline laying roads, and drains at different layouts and surrounding area roads of Horamavu Ward no 25 (consisting of 3 works) (Package no-2) (Go SI No 3, 4 & 5) (1) Jayaramappa Layout, Patel Shamanna Layout, Muniramaiah Layout, Hoysala nagara, & Surrounding area Balance roads (Go No-03) (2) Horamavu Agara ,Cauvery Nagara , Divya Unnathi Layout ,Anjanadri Layout, Balance Cross Roads & Surrounding area Balance roads (Go No-04) (3) Banjara Extension, Babsapalya, Prakruthi Township, Chalakere, Geddalahalli , HRBR Layout, Agara Lake Road & Surrounding area Balance roads (Go No-05)",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / NPW /04(02)/99/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-15",
+   "dlp_to": "2026-06-16",
+   "contractor_name": "SRIGOPALAKRISHNAKARTHIKENTERPRISENondFloorthCrossMahalakshmiPuramBangalore (BBMP/PWD): CBSC1CIVIL125462020",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 898.62,
+     "start": [
+      13.026535360119937,
+      77.66091585159303
+     ],
+     "end": [
+      13.032600728031706,
+      77.65837311744691
+     ],
+     "from_landmark": "Horamavu Village Gandhi Statute",
+     "to_landmark": "Horamavu Agara Lake Road",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 85.33,
+     "start": [
+      13.027324781646536,
+      77.65800833702089
+     ],
+     "end": [
+      13.028043404038138,
+      77.65828460454942
+     ],
+     "from_landmark": "Patel Muniswamanna Road",
+     "to_landmark": "3rd Cross",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 111.66,
+     "start": [
+      13.028296881256917,
+      77.65782594680788
+     ],
+     "end": [
+      13.027870934854347,
+      77.65875935554506
+     ],
+     "from_landmark": "Patel Muniswamappa Layout 3rd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 9,
+     "length_m": 56.88,
+     "start": [
+      13.027839576808027,
+      77.65817195177078
+     ],
+     "end": [
+      13.027998980168954,
+      77.65767306089403
+     ],
+     "from_landmark": "Patel Muniswamappa Layout 1st Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 101.38,
+     "start": [
+      13.027455440418306,
+      77.6580834388733
+     ],
+     "end": [
+      13.027181056917962,
+      77.65897393226625
+     ],
+     "from_landmark": "Patel Muniswamappa Layout 2nd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 12,
+     "length_m": 111.22,
+     "start": [
+      13.027742889473535,
+      77.65820145606996
+     ],
+     "end": [
+      13.027332621174773,
+      77.6591295003891
+     ],
+     "from_landmark": "Patel Muniswamappa Layout 2nd Cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 13,
+     "length_m": 115.12,
+     "start": [
+      13.02705693094888,
+      77.65813440084459
+     ],
+     "end": [
+      13.026843303477474,
+      77.65917342156173
+     ],
+     "from_landmark": "Patel Muniswamappa Layout 5th Cross",
+     "to_landmark": "OHT Road",
+     "work_type": "Others",
+     "other_work": "Aspahlting"
+    }
+   ],
+   "road": {
+    "road_key": "W1542",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W1542",
+     "series": "S4293"
+    },
+    "section3_street_id": "W1542",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "handwritten_table",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "025-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

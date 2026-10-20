@@ -1,0 +1,154 @@
+{
+ "file": "080-23-000004__1",
+ "job_from_filename": "080-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0104",
+    "W0092",
+    "W0035",
+    "W0031",
+    "W0104",
+    "W0031",
+    "W0018",
+    "W0104",
+    "W0092",
+    "W0035",
+    "W0029"
+   ],
+   "street_id": "W0031",
+   "segment_no": "78/S-W0031/S12452",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Jeremaiah Road Rayappa Road",
+   "total_length_m": 437.88,
+   "job_no": "080-23-000004",
+   "work_name": "Asphalting Work At Rayappa Road And Surrounding Area In Ward No 80 Pulikeshinagar",
+   "sanctioned_amount": 1600000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/WO/000190/2022-23",
+   "work_order_date": "2023-03-06",
+   "extension_days": 0,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2024-05-29",
+   "contractor_name": "MVSureshKumar",
+   "contractor_reg_no": "16049",
+   "segments": [
+    {
+     "n": 11,
+     "length_m": 29.75,
+     "start": [
+      12.997325592880761,
+      77.61616046258646
+     ],
+     "end": [
+      12.997438382401208,
+      77.61591151720941
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 41.3,
+     "start": [
+      12.997080696941168,
+      77.6153540863297
+     ],
+     "end": [
+      12.99741593255002,
+      77.61551826156811
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 18,
+     "length_m": 48.54,
+     "start": [
+      12.99725202884934,
+      77.61487604759091
+     ],
+     "end": [
+      12.997054647066532,
+      77.61527521872821
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 41.98,
+     "start": [
+      12.99706816467261,
+      77.61538091234372
+     ],
+     "end": [
+      12.997408622073277,
+      77.61554830665465
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Periodic Manintainance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 119.8,
+     "start": [
+      13.001192416375789,
+      77.61264262378154
+     ],
+     "end": [
+      13.001073362428517,
+      77.61374141729009
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "Bourdillon Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 10,
+     "length_m": 115.21,
+     "start": [
+      12.99780405570852,
+      77.61512557126731
+     ],
+     "end": [
+      12.997373643374075,
+      77.61608963501995
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0031",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0031",
+     "series": "S12452"
+    },
+    "section3_street_id": "W0031",
+    "note": ""
+   }
+  }
+ ]
+}

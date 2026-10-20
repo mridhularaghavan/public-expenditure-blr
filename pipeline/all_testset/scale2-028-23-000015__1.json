@@ -1,0 +1,102 @@
+{
+ "file": "028-23-000015__1",
+ "job_from_filename": "028-23-000015",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0202",
+    "W0589",
+    "W0587",
+    "W0402",
+    "W0595",
+    "W0404",
+    "W0408"
+   ],
+   "street_id": "W0313",
+   "segment_no": "40/S-W0313/S12464",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Venugopalanagara",
+   "total_length_m": 293.87,
+   "job_no": "028-23-000015",
+   "work_name": "Comprensive Development Roads and Drains in Brundavananagara and Balaji Enclave Sapthagiri Layout And Surrounding Area of Ward No 28 Doddabidarakallu at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "71/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2023-12-12",
+   "dlp_to": "2026-12-11",
+   "contractor_name": "SiddegowdaB",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 80.92,
+     "start": [
+      13.039073342720366,
+      77.4955388903618
+     ],
+     "end": [
+      13.03914912121946,
+      77.49628186225893
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 183.54,
+     "start": [
+      13.037416662146564,
+      77.49540746212007
+     ],
+     "end": [
+      13.03753686331851,
+      77.49709725379945
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 29.41,
+     "start": [
+      13.037220681849707,
+      77.4963663518429
+     ],
+     "end": [
+      13.03695676147133,
+      77.49638378620149
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0313",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W0313",
+     "series": "S12464"
+    },
+    "section3_street_id": "W0313",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "file": "001-23-000001__7",
+ "job_from_filename": "001-23-000001__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0538",
+    "W0499",
+    "W0509",
+    "W0495",
+    "W0505",
+    "W0491",
+    "W0501",
+    "W"
+   ],
+   "street_id": "W0538",
+   "segment_no": "1/S-W0538/5015824",
+   "ward_no": 1,
+   "ward_name": "Kempegowda Ward",
+   "zone": "YELAHANKA",
+   "street_name": "1st Main Rd, NA, Doddenakundi Indstrial Rd, I T P L Main Rd",
+   "significant_landmark": "Surabhi Layout Jakkur main road",
+   "total_length_m": 289.41,
+   "job_no": "001-23-000001",
+   "work_name": "Improvements to roads and drains at st",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-54/2022",
+   "work_order_date": "2023-01-02",
+   "extension_days": null,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2024-05-17",
+   "contractor_name": "NANDAN KUMAR M N",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 6.4,
+     "start": [
+      13.08997,
+      77.606132
+     ],
+     "end": [
+      13.089982,
+      77.60619
+     ],
+     "from_landmark": "WO538",
+     "to_landmark": "Culverts",
+     "work_type": "Others",
+     "other_work": "Tender"
+    },
+    {
+     "n": 2,
+     "length_m": 283.01,
+     "start": [
+      13.089622,
+      77.602987
+     ],
+     "end": [
+      13.089924,
+      77.605579
+     ],
+     "from_landmark": "WO538",
+     "to_landmark": "Drain",
+     "work_type": "Others",
+     "other_work": "Tender"
+    }
+   ],
+   "road": {
+    "road_key": "W0538",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "1",
+     "kind": "S",
+     "street_id": "W0538",
+     "series": "5015824"
+    },
+    "section3_street_id": "W0538",
+    "note": ""
+   }
+  }
+ ]
+}

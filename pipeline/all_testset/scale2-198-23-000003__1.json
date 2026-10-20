@@ -1,0 +1,135 @@
+{
+ "file": "198-23-000003__1",
+ "job_from_filename": "198-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0605",
+    "W0350",
+    "W0340",
+    "W0342",
+    "W0344",
+    "W0354",
+    "W0348",
+    "W"
+   ],
+   "street_id": "W0605, W0350, W0340, W0342, W0344",
+   "segment_no": "198/C-W0605/S114906",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": "NA, 1st Crs, Mariyappa Lyt, R H B Colcny, 7th Crs",
+   "significant_landmark": "Nanjappa Layout",
+   "total_length_m": 550.41,
+   "job_no": "198-23-000003",
+   "work_name": "Improvements to Roads, drains in Najappa Layout, RV Layout, Madikeswamy road, Hemmigepura, Thalaghattapura Surrounding areas and balance works in Indo",
+   "sanctioned_amount": 20000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/32/2022-23",
+   "work_order_date": "2022-06-28",
+   "extension_days": null,
+   "dlp_from": "2022-09-09",
+   "dlp_to": "2025-09-09",
+   "contractor_name": "Sri Ramalingu",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 56.11,
+     "start": [
+      12.910162,
+      77.506468
+     ],
+     "end": [
+      12.910046,
+      77.506971
+     ],
+     "from_landmark": "W0605",
+     "to_landmark": "W0603",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 62.5,
+     "start": [
+      12.909978,
+      77.506417
+     ],
+     "end": [
+      12.909847,
+      77.506977
+     ],
+     "from_landmark": "W0605",
+     "to_landmark": "W0603",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 89.52,
+     "start": [
+      12.909689,
+      77.506336
+     ],
+     "end": [
+      12.909491,
+      77.507136
+     ],
+     "from_landmark": "W0605",
+     "to_landmark": "W0603",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 166.51,
+     "start": [
+      12.909511,
+      77.505785
+     ],
+     "end": [
+      12.909146,
+      77.507274
+     ],
+     "from_landmark": "RIS190",
+     "to_landmark": "W0603",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 175.77,
+     "start": [
+      12.910662,
+      77.506588
+     ],
+     "end": [
+      12.909138,
+      77.506129
+     ],
+     "from_landmark": "W0603",
+     "to_landmark": "W0345",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0605",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "C",
+     "street_id": "W0605",
+     "series": "S114906"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

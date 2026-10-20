@@ -1,0 +1,221 @@
+{
+ "file": "060-23-000005__1",
+ "job_from_filename": "060-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0070",
+    "W0072",
+    "W0074",
+    "W0024",
+    "W0019",
+    "W0017",
+    "W0015",
+    "W0013",
+    "I0011",
+    "I0024",
+    "W0026",
+    "W0017",
+    "W0085",
+    "W0043",
+    "W0041",
+    "W0039",
+    "W0031",
+    "W0033",
+    "W0053",
+    "W0049",
+    "W0047",
+    "W0093",
+    "W0105",
+    "W0103",
+    "W0095",
+    "W0089",
+    "W0019",
+    "W0026",
+    "W0063",
+    "W0059",
+    "W0055",
+    "W0045",
+    "W0051",
+    "W0021",
+    "W0079",
+    "W0029",
+    "W0025",
+    "W0037",
+    "W0019",
+    "W0026",
+    "W0021",
+    "W0029",
+    "W0025",
+    "W0027",
+    "W0146",
+    "W0219",
+    "W0217"
+   ],
+   "street_id": "W0146",
+   "segment_no": "60/S-W0146/S11974",
+   "ward_no": 60,
+   "ward_name": "Sagayapura",
+   "zone": "East",
+   "street_name": "Kandaswamy Rd",
+   "significant_landmark": "New Bagalur Layout",
+   "total_length_m": 876.87,
+   "job_no": "060-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Pillanna Garden Slum, Old Bagalur Layout Slum, Giddappa Lane, 8th Main New Bagalur Layout, New Bagalur Layout, Charles Ground & Pillanna Garden Football Ground, Cleaveland Road, Boudilane Road, Standage Road & Wheeler Road 1st & 2nd Cross & surrounding area in ward no 60, Sagayapuram & 78, Pulikeshinagar Package No 04, (Govt SI No: 34,35,36,37,38,39,64,65,66,67)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/(PN)/AE/TEND/W.O/000069/2022-23",
+   "work_order_date": "2022-11-28",
+   "extension_days": 0,
+   "dlp_from": "2023-05-24",
+   "dlp_to": "2024-05-23",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 43.69,
+     "start": [
+      13.008738698872671,
+      77.61432826309391
+     ],
+     "end": [
+      13.008536104706792,
+      77.61467378212139
+     ],
+     "from_landmark": "2nd Main Pillanna Garden",
+     "to_landmark": "2nd Main Pillanna Garden",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 63.62,
+     "start": [
+      13.008544263847211,
+      77.6142037856149
+     ],
+     "end": [
+      13.0082476824158,
+      77.61470596862956
+     ],
+     "from_landmark": "2nd Main Pillanna Garden",
+     "to_landmark": "2nd Main Pillanna Garden",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 65.06,
+     "start": [
+      13.008362555541332,
+      77.61408575115334
+     ],
+     "end": [
+      13.008061796747748,
+      77.61460081062198
+     ],
+     "from_landmark": "2nd Main Pillanna Garden",
+     "to_landmark": "2nd Main Pillanna Garden",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 118.56,
+     "start": [
+      13.009047618609785,
+      77.61583551687545
+     ],
+     "end": [
+      13.008681316391522,
+      77.6168632099125
+     ],
+     "from_landmark": "Marimuthu Amman Temple Road",
+     "to_landmark": "Marimuthu Amman Temple Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 23.0,
+     "start": [
+      13.00882748996904,
+      77.6164082415587
+     ],
+     "end": [
+      13.008629073110688,
+      77.61634815130373
+     ],
+     "from_landmark": "Marimuthu Amman Temple Road Cross Road",
+     "to_landmark": "Marimuthu Amman Temple Road Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 374.62,
+     "start": [
+      13.008606168665668,
+      77.61637138378438
+     ],
+     "end": [
+      13.007441140942936,
+      77.61961449234616
+     ],
+     "from_landmark": "New Bagalur Layout",
+     "to_landmark": "New Bagalur Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 97.0,
+     "start": [
+      13.008645828960018,
+      77.61638726628718
+     ],
+     "end": [
+      13.00832082336256,
+      77.61721807618345
+     ],
+     "from_landmark": "New Bagalur Layout",
+     "to_landmark": "New Bagalur Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 91.32,
+     "start": [
+      13.00371475605811,
+      77.61363677110856
+     ],
+     "end": [
+      13.0038212767308
+     ],
+     "from_landmark": "Khandaswamy Modaliar Road",
+     "to_landmark": "Khandaswamy Modaliar Road",
+     "work_type": "Others",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0146",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0146",
+     "series": "S11974"
+    },
+    "section3_street_id": "W0146",
+    "note": ""
+   }
+  }
+ ]
+}

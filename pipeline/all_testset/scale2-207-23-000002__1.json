@@ -1,0 +1,170 @@
+{
+ "file": "207-23-000002__1",
+ "job_from_filename": "207-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0062",
+    "W0074",
+    "W0151",
+    "W0072",
+    "W0149",
+    "W0074",
+    "W0051",
+    "W0055",
+    "W0298",
+    "W0294",
+    "W0298"
+   ],
+   "street_id": "W0151",
+   "segment_no": "183/S-W0151/S12216",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Bhuvaneshwarinagar and Syndicate Bank Colony",
+   "total_length_m": 462.0,
+   "job_no": "207-23-000002",
+   "work_name": "Foot path maintenance in Ward No-207 Kamakya Layout (Old Ward No-183)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/Wo/87/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-11-03",
+   "dlp_to": "2024-11-03",
+   "contractor_name": "Shivakumaraswamy",
+   "contractor_reg_no": "CBSC2CIVIL80522021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 44.23,
+     "start": [
+      12.922566589099517,
+      77.54798144102098
+     ],
+     "end": [
+      12.922963958919905,
+      77.54799887537956
+     ],
+     "from_landmark": "10th Main",
+     "to_landmark": "12th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 5,
+     "length_m": 40.98,
+     "start": [
+      12.92259796042412,
+      77.54773736000062
+     ],
+     "end": [
+      12.92296526605642,
+      77.5477682054043
+     ],
+     "from_landmark": "10th Main",
+     "to_landmark": "12th Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 7,
+     "length_m": 105.78,
+     "start": [
+      12.92359007653134,
+      77.54939764738084
+     ],
+     "end": [
+      12.924434483182626,
+      77.54984691739084
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "2nd main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 9,
+     "length_m": 107.03,
+     "start": [
+      12.923407077809365,
+      77.54971951246263
+     ],
+     "end": [
+      12.92425671359862,
+      77.5501835346222
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "2nd Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 13,
+     "length_m": 53.08,
+     "start": [
+      12.921557476055968,
+      77.55474597215654
+     ],
+     "end": [
+      12.921434604500174,
+      77.55521535873415
+     ],
+     "from_landmark": "Dead end",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 16,
+     "length_m": 85.62,
+     "start": [
+      12.922059418804954,
+      77.55401104688646
+     ],
+     "end": [
+      12.921837204691577,
+      77.55476742982866
+     ],
+     "from_landmark": "7th A Main",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 19,
+     "length_m": 25.28,
+     "start": [
+      12.921795376130472,
+      77.55482375621797
+     ],
+     "end": [
+      12.921578390357316,
+      77.55475401878358
+     ],
+     "from_landmark": "W0290",
+     "to_landmark": "W0298",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0151",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0151",
+     "series": "S12216"
+    },
+    "section3_street_id": "W0151",
+    "note": ""
+   }
+  }
+ ]
+}

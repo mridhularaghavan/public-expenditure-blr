@@ -1,0 +1,928 @@
+{
+ "file": "185-23-000001__2",
+ "job_from_filename": "185-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0340",
+    "W0405",
+    "W0391",
+    "W0413",
+    "W0407",
+    "W"
+   ],
+   "street_id": "W0340, W0405, W0391, W0413",
+   "segment_no": null,
+   "ward_no": 185,
+   "ward_name": "Yelchenahalli",
+   "zone": "BOMMANAHALLI",
+   "street_name": "Mariyappa Lyt, 8th A Crs, NA, Chikkanna Lyt 1st Crs, Mani Lyt 2nd Main Rd, Chikkanna Lyt 2nd Crs, S",
+   "significant_landmark": "ILLIYASNAGAR, FAIZABAD, MANJUNATHNAGAR, KANAKANAGA",
+   "total_length_m": 5578.99,
+   "job_no": "185-23-000001",
+   "work_name": "Comprehensive Development of roads, drains and other allied works at Ward No 185 Yelechenahalli",
+   "sanctioned_amount": 220000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BSD/OnlineWO/83/2022-23",
+   "work_order_date": "2022-09-27",
+   "extension_days": null,
+   "dlp_from": "2023-02-24",
+   "dlp_to": "2026-02-24",
+   "contractor_name": "RAJENDRA H B",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 267.13,
+     "start": [
+      12.908479,
+      77.570175
+     ],
+     "end": [
+      12.906459,
+      77.569806
+     ],
+     "from_landmark": "OUTER RING ROAD",
+     "to_landmark": "W0029",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 123.67,
+     "start": [
+      12.907203,
+      77.570813
+     ],
+     "end": [
+      12.906094,
+      77.570671
+     ],
+     "from_landmark": "W0004",
+     "to_landmark": "W0037",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 85.64,
+     "start": [
+      12.906327,
+      77.569882
+     ],
+     "end": [
+      12.90623,
+      77.570664
+     ],
+     "from_landmark": "W0029",
+     "to_landmark": "W0031",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 77.27,
+     "start": [
+      12.90602,
+      77.569672
+     ],
+     "end": [
+      12.905937,
+      77.570379
+     ],
+     "from_landmark": "W0029",
+     "to_landmark": "W0037",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 42.58,
+     "start": [
+      12.905824,
+      77.569408
+     ],
+     "end": [
+      12.905511,
+      77.569636
+     ],
+     "from_landmark": "W0115",
+     "to_landmark": "ILLIYASNAGAR MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 6,
+     "length_m": 233.88,
+     "start": [
+      12.903556,
+      77.567327
+     ],
+     "end": [
+      12.903556,
+      77.569481
+     ],
+     "from_landmark": "W0175",
+     "to_landmark": "W0115",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 161.24,
+     "start": [
+      12.905002,
+      77.56766
+     ],
+     "end": [
+      12.903594,
+      77.567315
+     ],
+     "from_landmark": "W0104",
+     "to_landmark": "16TH CROSS",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 54.43,
+     "start": [
+      12.905023,
+      77.567706
+     ],
+     "end": [
+      12.90486,
+      77.568179
+     ],
+     "from_landmark": "W0115",
+     "to_landmark": "ILLIYASNAGAR MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 9,
+     "length_m": 183.39,
+     "start": [
+      12.903506,
+      77.567437
+     ],
+     "end": [
+      12.901915,
+      77.566963
+     ],
+     "from_landmark": "H NO 29",
+     "to_landmark": "7TH MAIN",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 10,
+     "length_m": 75.73,
+     "start": [
+      12.903169,
+      77.567372
+     ],
+     "end": [
+      12.903113,
+      77.568067
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "6TH MAIN",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 11,
+     "length_m": 91.51,
+     "start": [
+      12.903378,
+      77.566509
+     ],
+     "end": [
+      12.903015,
+      77.567267
+     ],
+     "from_landmark": "W0143",
+     "to_landmark": "W0151",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 12,
+     "length_m": 94.35,
+     "start": [
+      12.903123,
+      77.566388
+     ],
+     "end": [
+      12.902809,
+      77.567196
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 13,
+     "length_m": 86.19,
+     "start": [
+      12.902809,
+      77.566363
+     ],
+     "end": [
+      12.902535,
+      77.567106
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 14,
+     "length_m": 32.78,
+     "start": [
+      12.902294,
+      77.566773
+     ],
+     "end": [
+      12.902012,
+      77.566682
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 15,
+     "length_m": 32.88,
+     "start": [
+      12.902394,
+      77.566491
+     ],
+     "end": [
+      12.902114,
+      77.566389
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 16,
+     "length_m": 32.14,
+     "start": [
+      12.902483,
+      77.56622
+     ],
+     "end": [
+      12.902208,
+      77.566124
+     ],
+     "from_landmark": "W0160",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 17,
+     "length_m": 95.7,
+     "start": [
+      12.902245,
+      77.567025
+     ],
+     "end": [
+      12.901832,
+      77.566191
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 18,
+     "length_m": 33.32,
+     "start": [
+      12.902117,
+      77.567291
+     ],
+     "end": [
+      12.901832,
+      77.567192
+     ],
+     "from_landmark": "W0162",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 19,
+     "length_m": 34.15,
+     "start": [
+      12.902043,
+      77.56754
+     ],
+     "end": [
+      12.901748,
+      77.567449
+     ],
+     "from_landmark": "W0162",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 20,
+     "length_m": 34.51,
+     "start": [
+      12.901973,
+      77.567771
+     ],
+     "end": [
+      12.901675,
+      77.567677
+     ],
+     "from_landmark": "W0162",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 21,
+     "length_m": 87.81,
+     "start": [
+      12.902208,
+      77.567082
+     ],
+     "end": [
+      12.901981,
+      77.567857
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 22,
+     "length_m": 72.08,
+     "start": [
+      12.902147,
+      77.5684
+     ],
+     "end": [
+      12.901524,
+      77.568205
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 23,
+     "length_m": 162.04,
+     "start": [
+      12.902497,
+      77.56717
+     ],
+     "end": [
+      12.90211,
+      77.56861
+     ],
+     "from_landmark": "W0151",
+     "to_landmark": "W0158",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 24,
+     "length_m": 48.08,
+     "start": [
+      12.902086,
+      77.568641
+     ],
+     "end": [
+      12.901652,
+      77.56862
+     ],
+     "from_landmark": "W0164",
+     "to_landmark": "10TH MAIN",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 25,
+     "length_m": 27.42,
+     "start": [
+      12.901652,
+      77.568641
+     ],
+     "end": [
+      12.901636,
+      77.568893
+     ],
+     "from_landmark": "W0171",
+     "to_landmark": "W0158",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 26,
+     "length_m": 66.04,
+     "start": [
+      12.90161,
+      77.568931
+     ],
+     "end": [
+      12.901019,
+      77.568867
+     ],
+     "from_landmark": "1ST MAIN",
+     "to_landmark": "W0164",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 27,
+     "length_m": 34.5,
+     "start": [
+      12.897771,
+      77.569929
+     ],
+     "end": [
+      12.897722,
+      77.570243
+     ],
+     "from_landmark": "W0327",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 28,
+     "length_m": 98.55,
+     "start": [
+      12.89843,
+      77.570385
+     ],
+     "end": [
+      12.897552,
+      77.57024
+     ],
+     "from_landmark": "W0272",
+     "to_landmark": "W0254",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 29,
+     "length_m": 78.22,
+     "start": [
+      12.898762,
+      77.569797
+     ],
+     "end": [
+      12.898467,
+      77.570385
+     ],
+     "from_landmark": "W0327",
+     "to_landmark": "W0301",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 30,
+     "length_m": 49.23,
+     "start": [
+      12.898574,
+      77.569846
+     ],
+     "end": [
+      12.898132,
+      77.569792
+     ],
+     "from_landmark": "W0252",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 31,
+     "length_m": 43.18,
+     "start": [
+      12.899202,
+      77.569832
+     ],
+     "end": [
+      12.898812,
+      77.569808
+     ],
+     "from_landmark": "W0254",
+     "to_landmark": "W0242",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 32,
+     "length_m": 340.44,
+     "start": [
+      12.899876,
+      77.569382
+     ],
+     "end": [
+      12.899489,
+      77.572493
+     ],
+     "from_landmark": "KANAKAPURA MAIN ROAD",
+     "to_landmark": "W0293",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 33,
+     "length_m": 117.15,
+     "start": [
+      12.89985,
+      77.569336
+     ],
+     "end": [
+      12.898828,
+      77.569056
+     ],
+     "from_landmark": "Y V ANNAIAH ROAD",
+     "to_landmark": "W0252",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 34,
+     "length_m": 99.1,
+     "start": [
+      12.900148,
+      77.560762
+     ],
+     "end": [
+      12.89955,
+      77.561442
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "1ST CROSS",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 35,
+     "length_m": 189.84,
+     "start": [
+      12.899012,
+      77.562926
+     ],
+     "end": [
+      12.899501,
+      77.561497
+     ],
+     "from_landmark": "13TH A MAIN",
+     "to_landmark": "2ND CROSS",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 36,
+     "length_m": 120.93,
+     "start": [
+      12.900721,
+      77.561908
+     ],
+     "end": [
+      12.899891,
+      77.562632
+     ],
+     "from_landmark": "W0247",
+     "to_landmark": "W0257",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 37,
+     "length_m": 129.72,
+     "start": [
+      12.89984,
+      77.561872
+     ],
+     "end": [
+      12.899535,
+      77.562882
+     ],
+     "from_landmark": "2ND CROSS",
+     "to_landmark": "13TH MAIN",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 38,
+     "length_m": 96.15,
+     "start": [
+      12.900476,
+      77.561172
+     ],
+     "end": [
+      12.899886,
+      77.561822
+     ],
+     "from_landmark": "1ST CROSS",
+     "to_landmark": "2ND CROSS",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 39,
+     "length_m": 121.83,
+     "start": [
+      12.897603,
+      77.561989
+     ],
+     "end": [
+      12.897568,
+      77.563111
+     ],
+     "from_landmark": "4TH MAIN",
+     "to_landmark": "W0345",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 40,
+     "length_m": 34.58,
+     "start": [
+      12.897919,
+      77.562095
+     ],
+     "end": [
+      12.89762,
+      77.562003
+     ],
+     "from_landmark": "W0304",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 41,
+     "length_m": 77.84,
+     "start": [
+      12.898311,
+      77.562782
+     ],
+     "end": [
+      12.897612,
+      77.562712
+     ],
+     "from_landmark": "W0292",
+     "to_landmark": "W0304",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 42,
+     "length_m": 65.75,
+     "start": [
+      12.898401,
+      77.563097
+     ],
+     "end": [
+      12.897808,
+      77.563058
+     ],
+     "from_landmark": "W0292",
+     "to_landmark": "W0343",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 43,
+     "length_m": 103.52,
+     "start": [
+      12.897731,
+      77.564031
+     ],
+     "end": [
+      12.897789,
+      77.563079
+     ],
+     "from_landmark": "W0349",
+     "to_landmark": "W0343",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 44,
+     "length_m": 114.59,
+     "start": [
+      12.897747,
+      77.563145
+     ],
+     "end": [
+      12.896716,
+      77.563043
+     ],
+     "from_landmark": "W0314",
+     "to_landmark": "3RD MAIN",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 45,
+     "length_m": 185.59,
+     "start": [
+      12.896394,
+      77.56413
+     ],
+     "end": [
+      12.896679,
+      77.562475
+     ],
+     "from_landmark": "W0318",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 46,
+     "length_m": 202.85,
+     "start": [
+      12.896114,
+      77.564076
+     ],
+     "end": [
+      12.896415,
+      77.562252
+     ],
+     "from_landmark": "BIKASIPURA MAIN ROAD",
+     "to_landmark": "W0318",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 47,
+     "length_m": 48.63,
+     "start": [
+      12.896365,
+      77.564154
+     ],
+     "end": [
+      12.895931,
+      77.564089
+     ],
+     "from_landmark": "W0314",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 48,
+     "length_m": 52.29,
+     "start": [
+      12.896281,
+      77.564642
+     ],
+     "end": [
+      12.896376,
+      77.56417
+     ],
+     "from_landmark": "8TH MAIN",
+     "to_landmark": "W0318",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 49,
+     "length_m": 97.14,
+     "start": [
+      12.896091,
+      77.56531
+     ],
+     "end": [
+      12.895231,
+      77.565155
+     ],
+     "from_landmark": "W0340",
+     "to_landmark": "BIKASIPURA MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 50,
+     "length_m": 87.65,
+     "start": [
+      12.89511,
+      77.56372
+     ],
+     "end": [
+      12.895042,
+      77.564524
+     ],
+     "from_landmark": "W0391",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 51,
+     "length_m": 230.42,
+     "start": [
+      12.896237,
+      77.564669
+     ],
+     "end": [
+      12.894159,
+      77.56454
+     ],
+     "from_landmark": "W0314",
+     "to_landmark": "BIKASIPURA MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 52,
+     "length_m": 100.38,
+     "start": [
+      12.894897,
+      77.56565
+     ],
+     "end": [
+      12.89399,
+      77.565643
+     ],
+     "from_landmark": "W0340",
+     "to_landmark": "BIKASIPURA MAIN ROAD",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 53,
+     "length_m": 90.58,
+     "start": [
+      12.894776,
+      77.566174
+     ],
+     "end": [
+      12.893957,
+      77.566162
+     ],
+     "from_landmark": "W0314",
+     "to_landmark": "DEAD END",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 54,
+     "length_m": 72.0,
+     "start": [
+      12.89485,
+      77.567329
+     ],
+     "end": [
+      12.894622,
+      77.567951
+     ],
+     "from_landmark": "W0411",
+     "to_landmark": "W0413",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    },
+    {
+     "n": 55,
+     "length_m": 160.38,
+     "start": [
+      12.895065,
+      77.568427
+     ],
+     "end": [
+      12.894238,
+      77.567305
+     ],
+     "from_landmark": "W0411",
+     "to_landmark": "W0314",
+     "work_type": "Others",
+     "other_work": "ROAD AND DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

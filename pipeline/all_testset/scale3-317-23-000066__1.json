@@ -1,0 +1,138 @@
+{
+ "file": "317-23-000066__1",
+ "job_from_filename": "317-23-000066__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0516",
+    "W0508",
+    "W0454",
+    "W0658",
+    "W0456",
+    "W0446",
+    "W0642",
+    "W0530",
+    "W0652",
+    "W0270",
+    "W0304",
+    "W0518",
+    "W0514",
+    "W0282",
+    "W0532",
+    "W0534",
+    "W0650",
+    "W0654",
+    "W0302",
+    "W0284",
+    "W0452",
+    "W0520",
+    "W0290",
+    "W0298",
+    "W0292",
+    "W0294",
+    "W0622",
+    "W0547",
+    "W0549",
+    "W0343",
+    "W0349",
+    "W0330",
+    "W0305",
+    "W0335",
+    "W0333",
+    "W0331",
+    "W0337",
+    "W0339",
+    "W0599",
+    "W0583",
+    "W0439",
+    "W0735",
+    "W0755",
+    "W0589",
+    "W0593",
+    "W0591",
+    "W0757",
+    "W0759"
+   ],
+   "street_id": "RI- A08",
+   "segment_no": "RI/Z-1/12693",
+   "ward_no": 22,
+   "ward_name": "Vishwanatha Nagenahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Hennur Main Road, Shampura Main Road, 1st Main Road.",
+   "total_length_m": 2905.5,
+   "job_no": "317-23-000066",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of 09 selected Arterial, Sub Arterial and other connecting road of Sarvagna Nagar Assembly constituency, Amrutha Nagarottana-RI-EAST-2022-23-Package No.6",
+   "sanctioned_amount": 157500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(RI-East)/Wo/11/2022-23",
+   "work_order_date": "2022-12-21",
+   "extension_days": 6,
+   "dlp_from": "2023-09-08",
+   "dlp_to": "2026-09-07",
+   "contractor_name": "INFRACONSTRUCTORSPopAnandPramod",
+   "contractor_reg_no": "BBMP/C1)CIVIL:1512021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 1651.27,
+     "start": [
+      13.027741797088302,
+      77.63275411788003
+     ],
+     "end": [
+      13.039336535598308,
+      77.64143891905437
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "Agara Main Road",
+     "work_type": "Asphalting & Footpath Work",
+     "other_work": "Asphalt Road & Footpath Work"
+    },
+    {
+     "n": 2,
+     "length_m": 583.01,
+     "start": [
+      13.028800396851171,
+      77.61584977331833
+     ],
+     "end": [
+      13.028432832850113,
+      77.62054402799774
+     ],
+     "from_landmark": "Railway Track",
+     "to_landmark": "Tannery Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 671.22,
+     "start": [
+      13.028432832328502,
+      77.62054402799774
+     ],
+     "end": [
+      13.028432832850113,
+      77.62054402799774
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "ORR",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "RI- A08",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "RI- A08",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "file": "053-23-000001__3",
+ "job_from_filename": "053-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0026",
+    "W0028",
+    "W0021",
+    "W0023",
+    "W0035",
+    "W0038",
+    "W0037",
+    "W0023",
+    "W0035",
+    "W0044",
+    "W0046",
+    "W0050",
+    "W0027",
+    "W0044",
+    "W0046",
+    "W0034",
+    "W0021",
+    "W0015",
+    "W0024"
+   ],
+   "street_id": "W0026",
+   "segment_no": "53/S-W0026/S12677",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": "1st Main Rd Ashrama Rd",
+   "significant_landmark": "First Cross Karunashree Layout(Ashrama Road),Second Cross Karunashree Layout,Connecting Road(Karunashree to Kanakappa Layout),Sai Enclave Appartment Road,Karunashree LAyout & Surround area road of Ward No-53",
+   "total_length_m": 1054.0,
+   "job_no": "053-23-000001",
+   "work_name": "Improvements to Roads and Drains & Restoration of BWSSB Road Cut Portions at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Medahalli Surrounding Areas . 2)Annapoorneshwari Layout,Friends layout,and Nagarajuna Layout and Seegehalli Surrounding Areas.",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/04(13)/94//2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-06-21",
+   "contractor_name": "VHRangaswamy",
+   "contractor_reg_no": "CBSC1CIVIL36632015",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 224.1,
+     "start": [
+      13.030048466035726,
+      77.71748696703285
+     ],
+     "end": [
+      13.029757953958292,
+      77.71953403105887
+     ],
+     "from_landmark": "Karunashree Layout Main Road",
+     "to_landmark": "Srinivas Nilaya",
+     "work_type": "Others",
+     "other_work": "RCC Drain Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 186.13,
+     "start": [
+      13.030428905001026,
+      77.7176299948311
+     ],
+     "end": [
+      13.030176159895733,
+      77.71932843225122
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting Culverts, asphalt and Missing Slabs"
+    },
+    {
+     "n": 6,
+     "length_m": 281.26,
+     "start": [
+      13.031113925895093,
+      77.71855034065912
+     ],
+     "end": [
+      13.030525327238843,
+      77.72107535858181
+     ],
+     "from_landmark": "W0021",
+     "to_landmark": "W0037",
+     "work_type": "Others",
+     "other_work": "Desilting Missing Slabs and CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 34.84,
+     "start": [
+      13.030233619947609,
+      77.71916755532034
+     ],
+     "end": [
+      13.03054156215998,
+      77.71922714963014
+     ],
+     "from_landmark": "W0028",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 82.35,
+     "start": [
+      13.031833819465282,
+      77.71916506303408
+     ],
+     "end": [
+      13.032574436075297,
+      77.71916187346996
+     ],
+     "from_landmark": "W0022",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 72.64,
+     "start": [
+      13.032035263020356,
+      77.71918651138839
+     ],
+     "end": [
+      13.032043978313865,
+      77.71985694725086
+     ],
+     "from_landmark": "W0027",
+     "to_landmark": "W0031",
+     "work_type": "Others",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 11,
+     "length_m": 73.44,
+     "start": [
+      13.032277734601697,
+      77.71918353019358
+     ],
+     "end": [
+      13.032273376949147,
+      77.71986141532433
+     ],
+     "from_landmark": "W0027",
+     "to_landmark": "W0031",
+     "work_type": "Others",
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 59.64,
+     "start": [
+      13.031328918791601,
+      77.71797561236362
+     ],
+     "end": [
+      13.031245397043211,
+      77.71851941029729
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "W0021",
+     "work_type": "Others",
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 39.6,
+     "start": [
+      13.031578232075491,
+      77.71760854373133
+     ],
+     "end": [
+      13.031450407591072,
+      77.71794972106899
+     ],
+     "from_landmark": "W0011",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0026",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0026",
+     "series": "S12677"
+    },
+    "section3_street_id": "W0026",
+    "note": ""
+   }
+  }
+ ]
+}

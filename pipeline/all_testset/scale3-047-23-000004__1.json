@@ -1,0 +1,102 @@
+{
+ "file": "047-23-000004__1",
+ "job_from_filename": "047-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0150",
+    "W0225",
+    "W0182",
+    "W0283",
+    "W0145",
+    "W0143",
+    "W"
+   ],
+   "street_id": "W0150",
+   "segment_no": "47/C-W0150/S123712",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "EAST",
+   "street_name": "NA",
+   "significant_landmark": "Near English School",
+   "total_length_m": 382.29,
+   "job_no": "047-23-000004",
+   "work_name": "Flood Prevention & Improvements of Works E Block & Doddannanagar & Surrounding area in Ward No 47 DJ Halli",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(PN)/TEND/WO/65/2022-23",
+   "work_order_date": "2022-11-14",
+   "extension_days": null,
+   "dlp_from": "2023-02-01",
+   "dlp_to": "2024-02-01",
+   "contractor_name": "M/S LKN Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 147.66,
+     "start": [
+      13.014634,
+      77.607882
+     ],
+     "end": [
+      13.013346,
+      77.607523
+     ],
+     "from_landmark": "Srinivasa Nagar Main road",
+     "to_landmark": "1st Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 114.64,
+     "start": [
+      13.014272,
+      77.607957
+     ],
+     "end": [
+      13.013284,
+      77.607639
+     ],
+     "from_landmark": "Srinivasa Nagar Main road",
+     "to_landmark": "2nd Cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 119.99,
+     "start": [
+      13.014227,
+      77.60816
+     ],
+     "end": [
+      13.013205,
+      77.607789
+     ],
+     "from_landmark": "Srinivasa Nagar Main road",
+     "to_landmark": "3rd Cross",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0150",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "C",
+     "street_id": "W0150",
+     "series": "S123712"
+    },
+    "section3_street_id": "W0150",
+    "note": ""
+   }
+  }
+ ]
+}

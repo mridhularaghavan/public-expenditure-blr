@@ -1,0 +1,101 @@
+{
+ "file": "001-23-000013__1",
+ "job_from_filename": "001-23-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0496",
+    "W0429",
+    "W0427",
+    "W0425",
+    "W0425",
+    "W0431"
+   ],
+   "street_id": "W0496",
+   "segment_no": "1/S-W0496/S11848",
+   "ward_no": 1,
+   "ward_name": "Kempegowda Ward",
+   "zone": "Yelahanka",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "KHB Colony second main first cross and left side",
+   "total_length_m": 170.42,
+   "job_no": "001-23-000013",
+   "work_name": "Maintenance and repairs to footpath in Kempegowda ward no -01 of yelahanka Sub division",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-106/2022-23",
+   "work_order_date": "2022-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-09-04",
+   "dlp_to": "2024-09-03",
+   "contractor_name": "SREEMANOJAVAENTERPMahendraG",
+   "contractor_reg_no": "CBSCCIVIL161522020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 116.17,
+     "start": [
+      13.096506776802519,
+      77.59846597909927
+     ],
+     "end": [
+      13.096404891458453,
+      77.59953349828722
+     ],
+     "from_landmark": "KHB Colony",
+     "to_landmark": "2nd Main",
+     "work_type": "Others",
+     "other_work": "New Kerb stone Layed"
+    },
+    {
+     "n": 2,
+     "length_m": 31.76,
+     "start": [
+      13.096828107226907,
+      77.59869664907457
+     ],
+     "end": [
+      13.096545963462074,
+      77.59865105152132
+     ],
+     "from_landmark": "KHB Colony",
+     "to_landmark": "1st Cross",
+     "work_type": "Others",
+     "other_work": "New Kerb Stone layed"
+    },
+    {
+     "n": 3,
+     "length_m": 22.49,
+     "start": [
+      13.096318680749787,
+      77.59962201118469
+     ],
+     "end": [
+      13.09611752231223,
+      77.59960055351257
+     ],
+     "from_landmark": "KHB Colony",
+     "to_landmark": "1st cross left side",
+     "work_type": "Others",
+     "other_work": "New Kerb Stora layed"
+    }
+   ],
+   "road": {
+    "road_key": "W0496",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "1",
+     "kind": "S",
+     "street_id": "W0496",
+     "series": "S11848"
+    },
+    "section3_street_id": "W0496",
+    "note": ""
+   }
+  }
+ ]
+}

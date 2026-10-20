@@ -1,0 +1,134 @@
+{
+ "file": "068-23-000001__34",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0032",
+    "W0065",
+    "W0067",
+    "W0069",
+    "W0071",
+    "W0083",
+    "W0073",
+    "W0063",
+    "W0091",
+    "W0085",
+    "W0079",
+    "W0061",
+    "W0087",
+    "W0075",
+    "W0042",
+    "W0073",
+    "W0079",
+    "W0075",
+    "W0077",
+    "W0044",
+    "W0046",
+    "W0032",
+    "W0055"
+   ],
+   "street_id": "W0032",
+   "segment_no": "75/S-W0032/S3143",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": "16th Main Rd J C Nagar Geleyara Balaga",
+   "significant_landmark": "Kurubarahalli Main road and surroundings Kurubarahalli",
+   "total_length_m": 851.25,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 37170000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-03-15",
+   "dlp_to": "2025-03-14",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 354.85,
+     "start": [
+      13.000966885541327,
+      77.53516852855684
+     ],
+     "end": [
+      13.002613356092288,
+      77.53236293792726
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development and Improvement Work"
+    },
+    {
+     "n": 2,
+     "length_m": 141.25,
+     "start": [
+      13.00199135739037,
+      77.53265261650087
+     ],
+     "end": [
+      13.001212550094706,
+      77.53368258476259
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements and Development works"
+    },
+    {
+     "n": 3,
+     "length_m": 139.98,
+     "start": [
+      13.001766601173411,
+      77.53246486186983
+     ],
+     "end": [
+      13.000966885541327,
+      77.53346264362335
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements and Development works"
+    },
+    {
+     "n": 4,
+     "length_m": 215.17,
+     "start": [
+      13.001970449843885,
+      77.53178358078004
+     ],
+     "end": [
+      13.003507149816166,
+      77.53299057483675
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements and Development works"
+    }
+   ],
+   "road": {
+    "road_key": "W0032",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0032",
+     "series": "S3143"
+    },
+    "section3_street_id": "W0032",
+    "note": ""
+   }
+  }
+ ]
+}

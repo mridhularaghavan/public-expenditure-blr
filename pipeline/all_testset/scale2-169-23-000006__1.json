@@ -1,0 +1,142 @@
+{
+ "file": "169-23-000006__1",
+ "job_from_filename": "169-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0061",
+    "W0048",
+    "W0050",
+    "W0052",
+    "W0092",
+    "W0058",
+    "W0052",
+    "W0056",
+    "W0019",
+    "W0013",
+    "W0052",
+    "W0056",
+    "W0013",
+    "W0056",
+    "W0019"
+   ],
+   "street_id": "W0019",
+   "segment_no": "136/S-W0019/S12914",
+   "ward_no": 136,
+   "ward_name": "Jagajivanram Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vinayaka Nagar",
+   "total_length_m": 305.52,
+   "job_no": "169-23-000006",
+   "work_name": "Construction of new CC Roads and Drains in Vinayaka Nagar, 4th cross Mysore road cross roads and surroundings in JJR Nagar Ward No 169",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/70/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2024-01-31",
+   "dlp_to": "2025-01-30",
+   "contractor_name": "SRISOMASHEKARG",
+   "contractor_reg_no": "CBSC1CIVIL105842016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 82.36,
+     "start": [
+      12.96006557721341,
+      77.55018755793571
+     ],
+     "end": [
+      12.959325846921292,
+      77.5502110272646
+     ],
+     "from_landmark": "W0048",
+     "to_landmark": "W0052",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 47.15,
+     "start": [
+      12.958964755605631,
+      77.54715197940378
+     ],
+     "end": [
+      12.95896997814812,
+      77.54758704350486
+     ],
+     "from_landmark": "Pipeline Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 3,
+     "length_m": 25.88,
+     "start": [
+      12.959250348470967,
+      77.5485782191749
+     ],
+     "end": [
+      12.959017945485273,
+      77.54856481196069
+     ],
+     "from_landmark": "W0052",
+     "to_landmark": "W0056",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 4,
+     "length_m": 25.33,
+     "start": [
+      12.959264710446096,
+      77.54803120483524
+     ],
+     "end": [
+      12.959037530014902,
+      77.54801377545674
+     ],
+     "from_landmark": "W0052",
+     "to_landmark": "W0056",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 5,
+     "length_m": 124.8,
+     "start": [
+      12.959045325773221,
+      77.54760074131836
+     ],
+     "end": [
+      12.958993100359066,
+      77.5487510802974
+     ],
+     "from_landmark": "W0019",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0019",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "136",
+     "kind": "S",
+     "street_id": "W0019",
+     "series": "S12914"
+    },
+    "section3_street_id": "W0019",
+    "note": ""
+   }
+  }
+ ]
+}

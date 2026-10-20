@@ -1,0 +1,98 @@
+{
+ "file": "158-23-000011__1",
+ "job_from_filename": "158-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0260",
+    "W0264",
+    "W0227"
+   ],
+   "street_id": "W0216",
+   "segment_no": "124/S-W0216/S12084",
+   "ward_no": 124,
+   "ward_name": "Hosahalli",
+   "zone": "South",
+   "street_name": "9th Main Rd",
+   "significant_landmark": "Padarayanapura road Gas Bunk road",
+   "total_length_m": 464.31,
+   "job_no": "158-23-000011",
+   "work_name": "Improvements to drains, culverts near Padarayanapura Main Road Gas Bunk Opposite & surrounding area in Ward No. 124 Hosahalli.",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)AE/TND/WO/144/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2025-03-24",
+   "contractor_name": "HarishBN",
+   "contractor_reg_no": "CIVIL32618",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 174.35,
+     "start": [
+      12.965515465851528,
+      77.54605569149483
+     ],
+     "end": [
+      12.965962429840655,
+      77.54759788513184
+     ],
+     "from_landmark": "W0237",
+     "to_landmark": "W0241",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Work"
+    },
+    {
+     "n": 2,
+     "length_m": 197.74,
+     "start": [
+      12.965690592188533,
+      77.54778295755388
+     ],
+     "end": [
+      12.96519135111166,
+      77.54603147506715
+     ],
+     "from_landmark": "W0237",
+     "to_landmark": "w0241",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Work"
+    },
+    {
+     "n": 4,
+     "length_m": 92.22,
+     "start": [
+      12.965227944732462,
+      77.54449993371965
+     ],
+     "end": [
+      12.965983340416983,
+      77.5448513031006
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "3rd cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Darin work"
+    }
+   ],
+   "road": {
+    "road_key": "W0216",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "124",
+     "kind": "S",
+     "street_id": "W0216",
+     "series": "S12084"
+    },
+    "section3_street_id": "W0216",
+    "note": ""
+   }
+  }
+ ]
+}

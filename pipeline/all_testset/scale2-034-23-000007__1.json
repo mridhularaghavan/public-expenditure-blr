@@ -1,0 +1,82 @@
+{
+ "file": "034-23-000007__1",
+ "job_from_filename": "034-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0447",
+    "W0445",
+    "W0449",
+    "W0449"
+   ],
+   "street_id": "W0449",
+   "segment_no": "198/S-W0449/S12130",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Balaji Layout beside Vrushabhavathi River",
+   "total_length_m": 282.45,
+   "job_no": "034-23-000007",
+   "work_name": "Improvements of Roads and Drain in Mylasandra Village and Surrounding area in ward No.34, Bandemutt",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/135/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-10-23",
+   "dlp_to": "2024-10-22",
+   "contractor_name": "Ramlingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 80.37,
+     "start": [
+      12.9068045894468,
+      77.47898429981184
+     ],
+     "end": [
+      12.907194068039225,
+      77.47936576777714
+     ],
+     "from_landmark": "Vidya nanatheshwara Nilaya Road",
+     "to_landmark": "East to West",
+     "work_type": "Concrete Road",
+     "other_work": "W0455 Vidya nanatheshwara Nilaya Road Onside RCC Drain and CC Road of Length 80m"
+    },
+    {
+     "n": 3,
+     "length_m": 202.08,
+     "start": [
+      12.90676071535504,
+      77.47894644544384
+     ],
+     "end": [
+      12.906470361068752,
+      77.47878551236491
+     ],
+     "from_landmark": "Uniworth Swrenity Apartment rd",
+     "to_landmark": "Balaji lyt main rd",
+     "work_type": "Others",
+     "other_work": "W0449 RHS side RCC drain of Length 205m and 30m CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0449",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W0449",
+     "series": "S12130"
+    },
+    "section3_street_id": "W0449",
+    "note": ""
+   }
+  }
+ ]
+}

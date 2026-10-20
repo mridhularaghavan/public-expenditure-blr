@@ -1,0 +1,105 @@
+{
+ "file": "076-24-000014__1",
+ "job_from_filename": "076-24-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0468",
+    "W0343",
+    "W0563",
+    "W0561",
+    "W0468",
+    "W0343",
+    "W0563",
+    "W0343",
+    "W0563",
+    "W0561"
+   ],
+   "street_id": "W0561",
+   "segment_no": "24/S-W0561/S13225",
+   "ward_no": 24,
+   "ward_name": "HBR Layout",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "HENNUR BANDE",
+   "total_length_m": 195.19,
+   "job_no": "076-24-000014",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS AND DRAINS HENNUR BANDE SURROUNDING IN WARD NO.76, HENNUR",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "NO.EE/SGN/WO/52/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-05-09",
+   "dlp_to": "2025-03-08",
+   "contractor_name": "VIJAYM",
+   "contractor_reg_no": "BBMPC3CIVIL302021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 77.3,
+     "start": [
+      13.035447706377063,
+      77.64176085591319
+     ],
+     "end": [
+      13.035072727623213,
+      77.64141753315926
+     ],
+     "from_landmark": "W0343",
+     "to_landmark": "W0561",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 40.19,
+     "start": [
+      13.035273935805675,
+      77.64178767800333
+     ],
+     "end": [
+      13.035219714136245,
+      77.64142088592054
+     ],
+     "from_landmark": "W0343",
+     "to_landmark": "W0563",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 77.7,
+     "start": [
+      13.035034837775237,
+      77.64168038964272
+     ],
+     "end": [
+      13.035334036919359,
+      77.64124855399133
+     ],
+     "from_landmark": "W0343",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0561",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "24",
+     "kind": "S",
+     "street_id": "W0561",
+     "series": "S13225"
+    },
+    "section3_street_id": "W0561",
+    "note": ""
+   }
+  }
+ ]
+}

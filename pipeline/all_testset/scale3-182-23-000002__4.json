@@ -1,0 +1,570 @@
+{
+ "file": "182-23-000002__4",
+ "job_from_filename": "182-23-000002__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0216",
+    "W0218",
+    "W0223",
+    "W0225",
+    "W0244",
+    "W0243",
+    "W0108",
+    "W0098",
+    "W0101",
+    "W0108",
+    "W0109",
+    "W0033",
+    "W0035",
+    "W0127",
+    "W0124",
+    "W0041",
+    "W0045",
+    "W0139",
+    "W0145",
+    "W0002",
+    "W0071",
+    "W0069",
+    "W0075",
+    "W0069",
+    "W0002",
+    "W0068",
+    "W0060",
+    "W0066",
+    "W0065",
+    "W0072",
+    "W0071",
+    "W0069",
+    "W0065",
+    "W0075",
+    "W0063",
+    "W0360",
+    "I0699",
+    "W0702",
+    "W0694",
+    "W0684",
+    "W0708",
+    "W0712",
+    "W0690",
+    "W0682",
+    "W0680",
+    "W0678",
+    "W0346",
+    "W0358",
+    "W0354",
+    "W0360",
+    "W0068",
+    "W0068",
+    "W0068",
+    "W0340",
+    "W0334",
+    "W0324",
+    "W0365",
+    "W0369",
+    "W0363",
+    "W0367",
+    "W0318",
+    "W0320",
+    "W0387",
+    "I0241",
+    "W0308",
+    "W0304",
+    "W0387",
+    "I0319",
+    "W0381",
+    "W0142",
+    "W0239",
+    "W0243",
+    "W0189",
+    "W0079",
+    "W0073",
+    "W0230",
+    "W0232",
+    "W0202",
+    "W0199",
+    "W0193",
+    "W0191",
+    "W0195",
+    "W0189",
+    "I0699",
+    "W0680",
+    "W0158",
+    "W0346",
+    "W0358",
+    "W0354",
+    "W0360",
+    "W0109"
+   ],
+   "street_id": "W0073",
+   "segment_no": "182/S-W0073/S12857",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": "20th Main Rd Revenue Layout Padmanabha Nagar South",
+   "significant_landmark": "CJV Road",
+   "total_length_m": 4059.65,
+   "job_no": "182-23-000002",
+   "work_name": "Comprehensive development of Roads, Drains, drilling of borewells, Improvements to BBMP building and Improvements to ground in ward no. 161, 181, 182, 183, 165, 166 and 180 under Chief Minster Amrutha Nagarothana Yojane. (Compising of 9 Works in G.O. SI No. 65, 66, 67, 68, 69, 91, 92, 93 and 94) PACKAGE NO. CMANY-PN.05.",
+   "sanctioned_amount": 1065000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/45/2022-23",
+   "work_order_date": "2022-10-28",
+   "extension_days": 5,
+   "dlp_from": "2024-02-19",
+   "dlp_to": "2027-02-18",
+   "contractor_name": "ANANDAKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL163982021",
+   "segments": [
+    {
+     "n": 12,
+     "length_m": 387.18,
+     "start": [
+      12.913207432032866,
+      77.55299153926445
+     ],
+     "end": [
+      12.912888608786593,
+      77.55287151039056
+     ],
+     "from_landmark": "MUNREDY LAYOUT",
+     "to_landmark": "18TH MAN RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 13,
+     "length_m": 101.11,
+     "start": [
+      12.911992618917202,
+      77.55476248618429
+     ],
+     "end": [
+      12.911846593761718,
+      77.55568326914388
+     ],
+     "from_landmark": "TELCOME LAYOUT",
+     "to_landmark": "1ST MAN RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 19,
+     "length_m": 25.76,
+     "start": [
+      12.911557167627302,
+      77.55565430224352
+     ],
+     "end": [
+      12.911782985680901,
+      77.55570727587157
+     ],
+     "from_landmark": "TELECOME LAYOUT",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 21,
+     "length_m": 146.08,
+     "start": [
+      12.917866827707762,
+      77.55721817009338
+     ],
+     "end": [
+      12.919131151903976,
+      77.5557574781245
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "12TH MAN",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 22,
+     "length_m": 233.44,
+     "start": [
+      12.918411033495566,
+      77.55743529225039
+     ],
+     "end": [
+      12.918074793892622,
+      77.55595296594265
+     ],
+     "from_landmark": "12TH MAN RD",
+     "to_landmark": "WARD OFFCE ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 23,
+     "length_m": 280.48,
+     "start": [
+      12.91801671569689,
+      77.55975727684167
+     ],
+     "end": [
+      12.91729721891568,
+      77.56223295576241
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "PUTLNGA RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 24,
+     "length_m": 120.07,
+     "start": [
+      12.919758213541343,
+      77.55533115264244
+     ],
+     "end": [
+      12.919878350857456,
+      77.55423021302414
+     ],
+     "from_landmark": "6TH CROSS RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 25,
+     "length_m": 93.02,
+     "start": [
+      12.919802032075554,
+      77.55450198470618
+     ],
+     "end": [
+      12.918999804893161,
+      77.55425851136106
+     ],
+     "from_landmark": "6TH CROSS RD",
+     "to_landmark": "10TH CROSS RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 26,
+     "length_m": 92.72,
+     "start": [
+      12.919878833853971,
+      77.55417608532409
+     ],
+     "end": [
+      12.919076442596621,
+      77.55394367369551
+     ],
+     "from_landmark": "22ND MAN RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 28,
+     "length_m": 296.34,
+     "start": [
+      12.919112757139564,
+      77.55247686198662
+     ],
+     "end": [
+      12.91837533600705,
+      77.55510343782888
+     ],
+     "from_landmark": "11TH CROSS RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 8,
+     "length_m": 90.83,
+     "start": [
+      12.904400176550471,
+      77.54829850143878
+     ],
+     "end": [
+      12.904318012427725,
+      77.54913222221991
+     ],
+     "from_landmark": "1ST CROSS RD",
+     "to_landmark": "8TH CROSS RD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 9,
+     "length_m": 423.42,
+     "start": [
+      12.904429526297278,
+      77.5482564244115
+     ],
+     "end": [
+      12.908050355057059,
+      77.54940503124872
+     ],
+     "from_landmark": "8TH CROSS RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 11,
+     "length_m": 108.69,
+     "start": [
+      12.904292645925008,
+      77.54932026567532
+     ],
+     "end": [
+      12.904101397504942,
+      77.55030369759425
+     ],
+     "from_landmark": "1ST CROSS RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE"
+    },
+    {
+     "n": 30,
+     "length_m": 33.74,
+     "start": [
+      12.919143885530104,
+      77.55360283861035
+     ],
+     "end": [
+      12.91905926681184,
+      77.55390168043076
+     ],
+     "from_landmark": "22ND MAN RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 31,
+     "length_m": 25.96,
+     "start": [
+      12.919040142434838,
+      77.55397061013366
+     ],
+     "end": [
+      12.918973805472593,
+      77.55420024078887
+     ],
+     "from_landmark": "22ND MAN RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 32,
+     "length_m": 28.56,
+     "start": [
+      12.91894865717225,
+      77.55428511679796
+     ],
+     "end": [
+      12.918877619173742,
+      77.55453835435367
+     ],
+     "from_landmark": "22ND MAN RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 33,
+     "length_m": 82.3,
+     "start": [
+      12.905892707365656,
+      77.55597686635699
+     ],
+     "end": [
+      12.90595253529688,
+      77.55673373811612
+     ],
+     "from_landmark": "1ST MAN",
+     "to_landmark": "1ST MAN RD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 34,
+     "length_m": 249.51,
+     "start": [
+      12.907327165763476,
+      77.55482259866483
+     ],
+     "end": [
+      12.906639362576584,
+      77.55693169710965
+     ],
+     "from_landmark": "GOWDAN PALYA",
+     "to_landmark": "SAMRUDH LAYT",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 35,
+     "length_m": 136.42,
+     "start": [
+      12.906873897254247,
+      77.5570950508609
+     ],
+     "end": [
+      12.907699013600812,
+      77.55802094936372
+     ],
+     "from_landmark": "AYYAPA TEMPLE RD",
+     "to_landmark": "SRNVASA THETER RD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 36,
+     "length_m": 105.52,
+     "start": [
+      12.9077263344288,
+      77.55805756154133
+     ],
+     "end": [
+      12.908542428182615,
+      77.55844017860001
+     ],
+     "from_landmark": "GOWDAN PALYA RD",
+     "to_landmark": "RAJ STAUE",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 37,
+     "length_m": 46.32,
+     "start": [
+      12.914252003433248,
+      77.55735656623985
+     ],
+     "end": [
+      12.913835796308781,
+      77.55736193065788
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "DEAD END RD",
+     "work_type": "Concrete Road",
+     "other_work": "CONRETE"
+    },
+    {
+     "n": 39,
+     "length_m": 29.82,
+     "start": [
+      12.916834808445092,
+      77.5550629254628
+     ],
+     "end": [
+      12.916575369454916,
+      77.55499318175029
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "16TH CROSS RD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTE"
+    },
+    {
+     "n": 40,
+     "length_m": 115.66,
+     "start": [
+      12.91586407766565,
+      77.55369590448292
+     ],
+     "end": [
+      12.914882169149177,
+      77.55334385440231
+     ],
+     "from_landmark": "DEAD END",
+     "to_landmark": "20 TH MAN RD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE"
+    },
+    {
+     "n": 38,
+     "length_m": 203.6,
+     "start": [
+      12.913178902133861,
+      77.5572907717869
+     ],
+     "end": [
+      12.913595364416075,
+      77.55890042260516
+     ],
+     "from_landmark": "MUNESWARA NAGAR",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRTEE"
+    },
+    {
+     "n": 10,
+     "length_m": 423.93,
+     "start": [
+      12.908050523837392,
+      77.54941682517938
+     ],
+     "end": [
+      12.904422781059363,
+      77.54827561230287
+     ],
+     "from_landmark": "8TH CROSS RD",
+     "to_landmark": "DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 6,
+     "length_m": 100.88,
+     "start": [
+      12.904414545494056,
+      77.54828841984222
+     ],
+     "end": [
+      12.90432408490942,
+      77.54921431841923
+     ],
+     "from_landmark": "1ST CROSS RD",
+     "to_landmark": "DOREERE LAE",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 44.9,
+     "start": [
+      12.917572844869495,
+      77.55796167254859
+     ],
+     "end": [
+      12.917971791236171,
+      77.5580255761804
+     ],
+     "from_landmark": "CJV RD",
+     "to_landmark": "11TH CROSS RD",
+     "work_type": "Others",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0073",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0073",
+     "series": "S12857"
+    },
+    "section3_street_id": "W0073",
+    "note": ""
+   }
+  }
+ ]
+}

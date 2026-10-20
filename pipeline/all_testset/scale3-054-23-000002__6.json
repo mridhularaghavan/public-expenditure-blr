@@ -1,0 +1,227 @@
+{
+ "file": "054-23-000002__6",
+ "job_from_filename": "054-23-000002__6",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1149",
+    "W1004",
+    "W1153",
+    "W1004",
+    "W1177",
+    "W1040",
+    "W1185",
+    "W1059",
+    "W1105",
+    "W1101",
+    "W1123",
+    "W1028",
+    "W1024",
+    "W1123",
+    "W1022",
+    "W1119",
+    "W1010",
+    "W1022",
+    "W1119"
+   ],
+   "street_id": "W1185",
+   "segment_no": "54/S-W1185/S5539",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "Mahadevapura",
+   "street_name": "Maruthi Lyt",
+   "significant_landmark": "Belathur and Kumbena Agrahara",
+   "total_length_m": 761.24,
+   "job_no": "054-23-000002",
+   "work_name": "Restoration and Re- construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Hoodi Ward no.54 in Mahadevapura Assembly Constituency (Package.07) GO Sl no.31, 33 (3 works)(Package Est cost 1400.00 Lakhs)",
+   "sanctioned_amount": 140000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-pmt/10-7/WO/29/ 2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": 0,
+   "dlp_from": "2022-12-22",
+   "dlp_to": "2025-12-21",
+   "contractor_name": "SriBBUmesha",
+   "contractor_reg_no": "14752",
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 81.23,
+     "start": [
+      13.00669523646203,
+      77.5565466788794
+     ],
+     "end": [
+      13.006003282948418,
+      77.55541421366713
+     ],
+     "from_landmark": "W1004",
+     "to_landmark": "W0992",
+     "work_type": "Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 71.18,
+     "start": [
+      13.00654599173651,
+      77.55583153111556
+     ],
+     "end": [
+      13.00594513557486,
+      77.5556049873017
+     ],
+     "from_landmark": "W1004",
+     "to_landmark": "W0992",
+     "work_type": "Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 130.27,
+     "start": [
+      13.00302091538449,
+      77.5702886207631
+     ],
+     "end": [
+      13.003280643600352,
+      77.5585639847255
+     ],
+     "from_landmark": "RI A78",
+     "to_landmark": "CH 131",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 13,
+     "length_m": 137.44,
+     "start": [
+      13.005804358759828,
+      77.5809039780779
+     ],
+     "end": [
+      13.004773208072242,
+      77.573908945902
+     ],
+     "from_landmark": "W1183",
+     "to_landmark": "CH 138",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 93.39,
+     "start": [
+      13.000973582043782,
+      77.74946003932905
+     ],
+     "end": [
+      13.000182759701973,
+      77.74916990419447
+     ],
+     "from_landmark": "RI A80",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Road Drain and Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 125.19,
+     "start": [
+      13.004477763856501,
+      77.75349786627604
+     ],
+     "end": [
+      13.005450967146354,
+      77.75381782140207
+     ],
+     "from_landmark": "RI A03",
+     "to_landmark": "CH 125",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 61.2,
+     "start": [
+      13.005572328345481,
+      77.75501074399587
+     ],
+     "end": [
+      13.005658580510158,
+      77.75445432067671
+     ],
+     "from_landmark": "W1123",
+     "to_landmark": "CH 61",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    },
+    {
+     "n": null,
+     "length_m": 61.34,
+     "start": [
+      13.006126375017363,
+      77.75479683196694
+     ],
+     "end": [
+      13.005604986108716,
+      77.75461201986519
+     ],
+     "from_landmark": "W1022",
+     "to_landmark": "CH 61",
+     "work_type": "Others",
+     "other_work": "CC Road and CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W1185",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W1185",
+     "series": "S5539"
+    },
+    "section3_street_id": "W1185",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Certificate/Letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "054-23-000002",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Hoodi Ward no.54 in Mahadevapura Assembly Constituency (Package.07) GO Sl no.31, 32, 33 (3 works) Job No.054-23-000002 Est Cost.1418.00 Lakhs",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MD/E-PMT/10-07/WO/29/ 2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

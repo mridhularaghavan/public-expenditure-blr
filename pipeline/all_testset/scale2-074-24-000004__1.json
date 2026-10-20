@@ -1,0 +1,68 @@
+{
+ "file": "074-24-000004__1",
+ "job_from_filename": "074-24-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0173",
+    "W0072",
+    "W0062",
+    "W0070",
+    "W0068"
+   ],
+   "street_id": "W0173",
+   "segment_no": "60/S-W0173/S13550",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Pillanna Garden",
+   "total_length_m": 93.46,
+   "job_no": "074-24-000004",
+   "work_name": "Improvements To Drains & CC Road Backside Of Holy Ghost Church And Surrounding Area In Ward No 74 (Old Ward No 60) Sagayapuram (Block No 30-2)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/TEND/WO/000019/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-10",
+   "dlp_to": "2025-05-09",
+   "contractor_name": "SreeSaiMuralidharan",
+   "contractor_reg_no": "BBMP/PWDY/2/PN/AGG/PN/TEND",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 93.46,
+     "start": [
+      13.008079191293511,
+      77.61590880440114
+     ],
+     "end": [
+      13.007648926531663,
+      77.61539535341532
+     ],
+     "from_landmark": "6th Cross Pillanna Garden",
+     "to_landmark": "6th Cross Pillanna Garden",
+     "work_type": "Concrete Road",
+     "other_work": "R"
+    }
+   ],
+   "road": {
+    "road_key": "W0173",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0173",
+     "series": "S13550"
+    },
+    "section3_street_id": "W0173",
+    "note": ""
+   }
+  }
+ ]
+}

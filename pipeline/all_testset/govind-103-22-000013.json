@@ -1,0 +1,115 @@
+{
+ "file": "103-22-000013__WB-RH--57676004-Road historty.pdf",
+ "job_from_filename": "103-22-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0309",
+    "W0321",
+    "W0358",
+    "W0385"
+   ],
+   "street_id": "W0316",
+   "segment_no": "103/S-W0316/S12667",
+   "ward_no": 103,
+   "ward_name": "Kaveripura",
+   "zone": "West",
+   "street_name": "6th Crs",
+   "significant_landmark": "Kaveripura and Pattegarapalay",
+   "total_length_m": 405.96,
+   "job_no": "103-22-000013",
+   "work_name": "Improvements of drains and asphalting to cross roads and main road in ward no. 103 Kaveripura",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/88/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-02-02",
+   "dlp_to": "2025-02-01",
+   "contractor_name": "Chinmyconstruitonrnagaraj",
+   "contractor_reg_no": "CBSC1CIVIL17445",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 101.89,
+     "start": [
+      12.97605419247712,
+      77.52232611179352
+     ],
+     "end": [
+      12.975139390155867,
+      77.52227246761323
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "6th cross Kaveripura",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting work"
+    },
+    {
+     "n": 2,
+     "length_m": 140.09,
+     "start": [
+      12.97639397533925,
+      77.5233292579651
+     ],
+     "end": [
+      12.975144617607262,
+      77.52316296100618
+     ],
+     "from_landmark": "5th main road",
+     "to_landmark": "6th cross Pattegarapalya",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting and Drain work"
+    },
+    {
+     "n": 5,
+     "length_m": 59.91,
+     "start": [
+      12.975140697018725,
+      77.52827793359758
+     ],
+     "end": [
+      12.975084501909565,
+      77.52882778644563
+     ],
+     "from_landmark": "1st cross road",
+     "to_landmark": "10th A Cross road Pattegarapalaya",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 4,
+     "length_m": 104.07,
+     "start": [
+      12.976216242823117,
+      77.52884387969972
+     ],
+     "end": [
+      12.975290986201749,
+      77.52869904041292
+     ],
+     "from_landmark": "10th main road",
+     "to_landmark": "10th A cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0316",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "103",
+     "kind": "S",
+     "street_id": "W0316",
+     "series": "S12667"
+    },
+    "section3_street_id": "W0316",
+    "note": ""
+   }
+  }
+ ]
+}

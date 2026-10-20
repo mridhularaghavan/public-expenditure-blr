@@ -1,0 +1,198 @@
+{
+ "file": "149-23-000006__1",
+ "job_from_filename": "149-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0741",
+    "W0743",
+    "W0735",
+    "W0574",
+    "W1121",
+    "W0716",
+    "W0701"
+   ],
+   "street_id": "W0741",
+   "segment_no": "149/C-W0741/S014821",
+   "ward_no": 149,
+   "ward_name": "Varthuru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "3rd Main Rd, 2nd Main Rd, 4th Main Rd, NA, Madhura Nagar Rd, Sardar Rd",
+   "significant_landmark": "Opp Churuch main road and Cross roadsMuthsandra M",
+   "total_length_m": 952.67,
+   "job_no": "149-23-000006",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages Madhuranagaa Phase 2 roads in ward No 149 Varthur Mahadevapura Assembly Constituency (RCC drains with Covering slab and CC roads and Culverts)",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": "2022-11-21",
+   "dlp_to": "2023-11-27",
+   "contractor_name": "H Srinivasa Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 131.25,
+     "start": [
+      12.942258,
+      77.762759
+     ],
+     "end": [
+      12.942041,
+      77.764401
+     ],
+     "from_landmark": "W0518",
+     "to_landmark": "CH:201 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 56.99,
+     "start": [
+      12.938279,
+      77.761265
+     ],
+     "end": [
+      12.938201,
+      77.761684
+     ],
+     "from_landmark": "W0743",
+     "to_landmark": "CH:60 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 139.24,
+     "start": [
+      12.938729,
+      77.759742
+     ],
+     "end": [
+      12.939058,
+      77.761453
+     ],
+     "from_landmark": "W0723",
+     "to_landmark": "CH:177 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 51.51,
+     "start": [
+      12.941963,
+      77.760032
+     ],
+     "end": [
+      12.941505,
+      77.760109
+     ],
+     "from_landmark": "W0494",
+     "to_landmark": "CH:43 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 64.22,
+     "start": [
+      12.942057,
+      77.759763
+     ],
+     "end": [
+      12.941484,
+      77.759857
+     ],
+     "from_landmark": "W0494",
+     "to_landmark": "CH:64 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 93.84,
+     "start": [
+      12.942355,
+      77.759238
+     ],
+     "end": [
+      12.941529,
+      77.759433
+     ],
+     "from_landmark": "W0494",
+     "to_landmark": "CH:87 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 115.24,
+     "start": [
+      12.94253,
+      77.758944
+     ],
+     "end": [
+      12.9415,
+      77.759092
+     ],
+     "from_landmark": "W0494",
+     "to_landmark": "CH:105 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 55.42,
+     "start": [
+      12.94188,
+      77.758531
+     ],
+     "end": [
+      12.94144,
+      77.758768
+     ],
+     "from_landmark": "W0494",
+     "to_landmark": "CH:57 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 154.85,
+     "start": [
+      12.942011,
+      77.757367
+     ],
+     "end": [
+      12.943193,
+      77.758129
+     ],
+     "from_landmark": "W0518",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0741",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "149",
+     "kind": "C",
+     "street_id": "W0741",
+     "series": "S014821"
+    },
+    "section3_street_id": "W0741",
+    "note": ""
+   }
+  }
+ ]
+}

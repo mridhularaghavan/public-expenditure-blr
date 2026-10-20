@@ -1,0 +1,123 @@
+{
+ "file": "006-23-000011__1",
+ "job_from_filename": "006-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0166",
+    "W0317",
+    "W0311",
+    "W0307",
+    "W0305",
+    "W0299",
+    "W0319",
+    "W0313",
+    "W0166",
+    "W0283",
+    "W0678",
+    "W0951"
+   ],
+   "street_id": "W0678",
+   "segment_no": "5/S-W0678/S11907",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kattigenahalli and Agrahara Surrounding area",
+   "total_length_m": 318.07,
+   "job_no": "006-23-000011",
+   "work_name": "Improvements to Roads and drains at Agrahara and Agrahara layout kattigenahalli in ward no. 06 Kogilu",
+   "sanctioned_amount": 8000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/195/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 2,
+   "dlp_from": "2023-09-20",
+   "dlp_to": "2024-09-19",
+   "contractor_name": "Vasanth R",
+   "contractor_reg_no": "PWD16724",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 102.28,
+     "start": [
+      13.119551547373273,
+      77.62736921640693
+     ],
+     "end": [
+      13.11940958636653,
+      77.62828100415568
+     ],
+     "from_landmark": "Om Circle",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 4,
+     "length_m": 51.08,
+     "start": [
+      13.12003797204437,
+      77.62708817119291
+     ],
+     "end": [
+      13.119578687034933,
+      77.62707958962842
+     ],
+     "from_landmark": "Kattigenahalli OTH",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting to Road"
+    },
+    {
+     "n": 6,
+     "length_m": 70.68,
+     "start": [
+      13.118285237897894,
+      77.62583470406754
+     ],
+     "end": [
+      13.117649947009255,
+      77.62581324639542
+     ],
+     "from_landmark": "Aswathkatte",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 94.03,
+     "start": [
+      13.091114538571127,
+      77.61882649783148
+     ],
+     "end": [
+      13.091428767725633,
+      77.61931457244994
+     ],
+     "from_landmark": "Agrahara Raju House",
+     "to_landmark": "Govt School",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain with Covering Slab"
+    }
+   ],
+   "road": {
+    "road_key": "W0678",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W0678",
+     "series": "S11907"
+    },
+    "section3_street_id": "W0678",
+    "note": ""
+   }
+  }
+ ]
+}

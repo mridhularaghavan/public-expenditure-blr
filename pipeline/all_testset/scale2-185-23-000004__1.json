@@ -1,0 +1,90 @@
+{
+ "file": "185-23-000004__1",
+ "job_from_filename": "185-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0390",
+    "W0410",
+    "W0398",
+    "W0408",
+    "W0394",
+    "W0406",
+    "W0392",
+    "W0467",
+    "W0404",
+    "W0396",
+    "W0415"
+   ],
+   "street_id": "W0415",
+   "segment_no": "148/S-W0415/S11909",
+   "ward_no": 148,
+   "ward_name": "Ejipura",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Bethany School Rd",
+   "total_length_m": 537.89,
+   "job_no": "185-23-000004",
+   "work_name": "Improvements to Drains and Road in Friend colony Srinivasgllu surrounding area In ward 185 Ejipura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(BTM)/Ae/WO/97/22-23",
+   "work_order_date": "2023-02-14",
+   "extension_days": 0,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2024-05-11",
+   "contractor_name": "RSHIVAKUMAR",
+   "contractor_reg_no": "CBSC2CIVIL91022022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 464.96,
+     "start": [
+      12.931726848402162,
+      77.63342857360841
+     ],
+     "end": [
+      12.934905672590745,
+      77.6355528831482
+     ],
+     "from_landmark": "Bethany School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of Drains and Construction of Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 72.93,
+     "start": [
+      12.935572279433694,
+      77.63511300086977
+     ],
+     "end": [
+      12.934926585773669,
+      77.63523101806642
+     ],
+     "from_landmark": "7th cross Rd",
+     "to_landmark": "Bethany School Rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0415",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "148",
+     "kind": "S",
+     "street_id": "W0415",
+     "series": "S11909"
+    },
+    "section3_street_id": "W0415",
+    "note": ""
+   }
+  }
+ ]
+}

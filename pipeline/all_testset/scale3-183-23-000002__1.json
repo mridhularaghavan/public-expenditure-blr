@@ -1,0 +1,62 @@
+{
+ "file": "183-23-000002__1",
+ "job_from_filename": "183-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0034",
+   "segment_no": "116/S-W0034/S12918",
+   "ward_no": 116,
+   "ward_name": "Nilasandra",
+   "zone": "East",
+   "street_name": "L R Nagar Main Rd",
+   "significant_landmark": "Masjeed street",
+   "total_length_m": 314.52,
+   "job_no": "183-23-000002",
+   "work_name": "Improvements to footpath in ward no-183 neelasandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SN/AE/WO/102/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 1,
+   "dlp_from": "2023-03-28",
+   "dlp_to": "2023-06-07",
+   "contractor_name": "Devanandav",
+   "contractor_reg_no": "BBMPC1CIVIL3292022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 314.52,
+     "start": [
+      12.949365412884104,
+      77.609493881464
+     ],
+     "end": [
+      12.949639228853357,
+      77.61211507022381
+     ],
+     "from_landmark": "Masjeed street",
+     "to_landmark": "Muthu mariyamma temple",
+     "work_type": "Footpath Layering",
+     "other_work": "Foot path work"
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "116",
+     "kind": "S",
+     "street_id": "W0034",
+     "series": "S12918"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

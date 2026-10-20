@@ -1,0 +1,93 @@
+{
+ "file": "138-23-000003__1",
+ "job_from_filename": "138-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0020",
+    "W0075",
+    "W0010",
+    "W0077",
+    "W0089",
+    "W0069",
+    "W0101",
+    "W0091",
+    "W0097",
+    "W0067",
+    "W0012",
+    "W0020",
+    "W0075",
+    "W0010"
+   ],
+   "street_id": "W0020",
+   "segment_no": "109/S-W0020/S4270",
+   "ward_no": 109,
+   "ward_name": "Chickpete",
+   "zone": "West",
+   "street_name": "28th Crs Kilari Rd",
+   "significant_landmark": "Sourastrapete surroundings",
+   "total_length_m": 179.37,
+   "job_no": "138-23-000003",
+   "work_name": "Improvements to Concreting of Roads In Sourastrpete ,Akkipete and Surrounding Areas in Chickpete Ward no-138",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/AE/WO/81/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-11",
+   "dlp_to": "2024-05-10",
+   "contractor_name": "MsShakthiContractors",
+   "contractor_reg_no": "43565251",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 137.54,
+     "start": [
+      12.972329168311296,
+      77.5785654132292
+     ],
+     "end": [
+      12.97192282518869,
+      77.57976131968007
+     ],
+     "from_landmark": "Akkipete Main Road",
+     "to_landmark": "Daed Sourastrapet Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "Drain and Concrete Work"
+    },
+    {
+     "n": 3,
+     "length_m": 41.83,
+     "start": [
+      12.972240226316984,
+      77.57874953630507
+     ],
+     "end": [
+      12.971880970068145,
+      77.57863512982583
+     ],
+     "from_landmark": "Akkipete Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Drain And Concrete Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0020",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "109",
+     "kind": "S",
+     "street_id": "W0020",
+     "series": "S4270"
+    },
+    "section3_street_id": "W0020",
+    "note": ""
+   }
+  }
+ ]
+}

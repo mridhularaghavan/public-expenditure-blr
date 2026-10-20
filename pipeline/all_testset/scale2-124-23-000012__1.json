@@ -1,0 +1,124 @@
+{
+ "file": "124-23-000012__1",
+ "job_from_filename": "124-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0264",
+    "W0261",
+    "W0264",
+    "W0261",
+    "W0257",
+    "W0260",
+    "W0259",
+    "W0261",
+    "W0257",
+    "W0263",
+    "W0260",
+    "W0259"
+   ],
+   "street_id": "W0260",
+   "segment_no": "88/S-W0260/S5346",
+   "ward_no": 88,
+   "ward_name": "Jeevanbhima Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "KPWD QUARTERS",
+   "total_length_m": 877.91,
+   "job_no": "124-23-000012",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAIN AT KPWD QUARTERS SURROUNDING AREA IN WARD NO 124 JEEVANBHIMANAAGARA",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/123/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": null,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2025-05-11",
+   "contractor_name": "SANTOSHN",
+   "contractor_reg_no": "CBSC1CIVIL11912020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 129.09,
+     "start": [
+      12.966644636486809,
+      77.65528053045274
+     ],
+     "end": [
+      12.966346661400149,
+      77.65444099903108
+     ],
+     "from_landmark": "ROAD NUMBER J4",
+     "to_landmark": "KPWD QUATERS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "LEFT SIDE DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 116.03,
+     "start": [
+      12.966649864116722,
+      77.6552188396454
+     ],
+     "end": [
+      12.966398937756944,
+      77.65445709228517
+     ],
+     "from_landmark": "ROAD NUMBER J4",
+     "to_landmark": "KPWDA QUARTERS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RIGHT SIDE DRAIN WORK"
+    },
+    {
+     "n": 2,
+     "length_m": 250.19,
+     "start": [
+      12.966746575250326,
+      77.65450537204744
+     ],
+     "end": [
+      12.966344047582018,
+      77.65666296815873
+     ],
+     "from_landmark": "ROAD NO J2 LEFT SIDE DRAIN",
+     "to_landmark": "KPWD QUARTERS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "LEFT SIDE DRAIN WOK"
+    },
+    {
+     "n": 1,
+     "length_m": 253.51,
+     "start": [
+      12.966798851523116,
+      77.65452951192857
+     ],
+     "end": [
+      12.966398937756944,
+      77.65666886901856
+     ],
+     "from_landmark": "Road No J2",
+     "to_landmark": "KPWD QUATERS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RIGHT SIDE DRAIN WOK"
+    }
+   ],
+   "road": {
+    "road_key": "W0260",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "88",
+     "kind": "S",
+     "street_id": "W0260",
+     "series": "S5346"
+    },
+    "section3_street_id": "W0260",
+    "note": ""
+   },
+   "job_no_as_read": "124-23-00"
+  }
+ ]
+}

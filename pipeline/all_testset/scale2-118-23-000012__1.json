@@ -1,0 +1,413 @@
+{
+ "file": "118-23-000012__1",
+ "job_from_filename": "118-23-000012",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0005",
+    "W0028",
+    "W0011",
+    "W0007",
+    "W0016",
+    "W0018",
+    "W0020",
+    "W0016",
+    "W0018",
+    "W0020",
+    "W0005",
+    "W0028",
+    "W0011",
+    "W0007",
+    "W0016",
+    "W0020"
+   ],
+   "street_id": "W0016",
+   "segment_no": "50/S-W0016/S11927",
+   "ward_no": 50,
+   "ward_name": "Benniganahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Chikkanasawadi",
+   "total_length_m": 229.12,
+   "job_no": "118-23-000012",
+   "work_name": "Maintenance of Footpath and Road Maintenance in ward no -118 Lal Bhadur Nagara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/80/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-10",
+   "dlp_to": "2025-05-10",
+   "contractor_name": "PUNEETHKN",
+   "contractor_reg_no": "26867",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 23.53,
+     "start": [
+      13.005701167794681,
+      77.64631750355977
+     ],
+     "end": [
+      13.00565322863059,
+      77.64652906328591
+     ],
+     "from_landmark": "5th cr",
+     "to_landmark": "5th cr",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 6,
+     "length_m": 45.78,
+     "start": [
+      13.006515476552778,
+      77.64727605400083
+     ],
+     "end": [
+      13.00691692284972,
+      77.64736991659993
+     ],
+     "from_landmark": "2nd Cr",
+     "to_landmark": "Chikkabansawadi",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 7,
+     "length_m": 20.23,
+     "start": [
+      13.0069183747382,
+      77.64734533355485
+     ],
+     "end": [
+      13.006740518853467,
+      77.64730585167345
+     ],
+     "from_landmark": "2nd Rd",
+     "to_landmark": "Chikkabansawadi",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 1,
+     "length_m": 60.85,
+     "start": [
+      13.005741910286057,
+      77.64633174141086
+     ],
+     "end": [
+      13.005389536018235,
+      77.64647111260525
+     ],
+     "from_landmark": "5th Cr",
+     "to_landmark": "Chakkabanasawadi",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 78.73,
+     "start": [
+      13.006842150840235,
+      77.64678957948797
+     ],
+     "end": [
+      13.006540158656017,
+      77.64725814778521
+     ],
+     "from_landmark": "2nd c cr rd",
+     "to_landmark": "Chikkabanasawadi",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0016",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "50",
+     "kind": "S",
+     "street_id": "W0016",
+     "series": "S11927"
+    },
+    "section3_street_id": "W0016",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0348",
+    "W0352",
+    "W0350",
+    "W0397",
+    "W0389",
+    "W0352",
+    "W0350",
+    "W0397",
+    "W0352",
+    "W0350",
+    "W0397",
+    "W0389",
+    "W0399"
+   ],
+   "street_id": "W0348",
+   "segment_no": "50/S-W0348/S11926",
+   "ward_no": 50,
+   "ward_name": "Benniganahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Mudamma Road",
+   "total_length_m": 141.5,
+   "job_no": "118-23-000012",
+   "work_name": "Maintenance of Footpath and Road Maintenance in ward no -118 Lal Bhadur Nagara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/80/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-06-10",
+   "dlp_to": "2025-05-09",
+   "contractor_name": "PUNEETHKN",
+   "contractor_reg_no": "26867",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 70.51,
+     "start": [
+      12.995243210091438,
+      77.64354376213716
+     ],
+     "end": [
+      12.995149559139639,
+      77.64306029502414
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Mudamma road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 19.28,
+     "start": [
+      12.99524756596177,
+      77.64308711292126
+     ],
+     "end": [
+      12.995216348969029,
+      77.64326217421704
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Cr Rd",
+     "work_type": "Concrete Road",
+     "other_work": "CC Rd"
+    },
+    {
+     "n": 3,
+     "length_m": 27.12,
+     "start": [
+      12.995268356358503,
+      77.64307139476796
+     ],
+     "end": [
+      12.995314118407459,
+      77.6428255683219
+     ],
+     "from_landmark": "Cr Rd",
+     "to_landmark": "CR Rd",
+     "work_type": "Concrete Road",
+     "other_work": "CC Rd"
+    },
+    {
+     "n": 6,
+     "length_m": 24.59,
+     "start": [
+      12.995117398425984,
+      77.64311730137945
+     ],
+     "end": [
+      12.9948967014213,
+      77.64310240254316
+     ],
+     "from_landmark": "CR Road",
+     "to_landmark": "Cr Rd",
+     "work_type": "Concrete Road",
+     "other_work": "CC Rd"
+    }
+   ],
+   "road": {
+    "road_key": "W0348",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "50",
+     "kind": "S",
+     "street_id": "W0348",
+     "series": "S11926"
+    },
+    "section3_street_id": "W0348",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0311",
+    "W0309",
+    "W0318",
+    "W0313",
+    "W0315",
+    "W0311",
+    "W0309",
+    "W0318",
+    "W0313",
+    "W0315",
+    "W0318",
+    "W0313",
+    "W0313",
+    "W0311",
+    "W0318",
+    "W0311",
+    "W0314"
+   ],
+   "street_id": "W0311",
+   "segment_no": "50/S-W0311/S11925",
+   "ward_no": 50,
+   "ward_name": "Benniganahalli",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Sanjayanagara",
+   "total_length_m": 290.22,
+   "job_no": "118-23-000012",
+   "work_name": "Maintenance of Footpath and Road Maintenance in ward no -118 Lal Bhadur Nagara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CVR/WO/80/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-10",
+   "dlp_to": "2025-05-10",
+   "contractor_name": "PUNEETHKN",
+   "contractor_reg_no": "26867",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 65.77,
+     "start": [
+      12.99365520460402,
+      77.63985926646274
+     ],
+     "end": [
+      12.993704571366123,
+      77.63925437376636
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Sanjayanagara",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 64.13,
+     "start": [
+      12.99370166751428,
+      77.63977285322042
+     ],
+     "end": [
+      12.993748130256327,
+      77.63918285948309
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Sajayanagara",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 29.46,
+     "start": [
+      12.9937214112914,
+      77.63962000693441
+     ],
+     "end": [
+      12.993985670970948,
+      77.63963937543383
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 5,
+     "length_m": 29.98,
+     "start": [
+      12.993735933769434,
+      77.63957382053778
+     ],
+     "end": [
+      12.994004546464291,
+      77.6395976587413
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 6,
+     "length_m": 49.92,
+     "start": [
+      12.99373302979832,
+      77.63945757313243
+     ],
+     "end": [
+      12.994180233492504,
+      77.63949779997813
+     ],
+     "from_landmark": "2nd Cr Rd",
+     "to_landmark": "2nd Cr Rd Sanjayanagara",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 7,
+     "length_m": 50.96,
+     "start": [
+      12.993738837660755,
+      77.63942330575573
+     ],
+     "end": [
+      12.994196205045524,
+      77.63945310342835
+     ],
+     "from_landmark": "2nd Cr Rd",
+     "to_landmark": "Sanjayanagara",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0311",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "50",
+     "kind": "S",
+     "street_id": "W0311",
+     "series": "S11925"
+    },
+    "section3_street_id": "W0311",
+    "note": ""
+   }
+  }
+ ]
+}

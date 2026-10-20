@@ -1,0 +1,103 @@
+{
+ "file": "044-23-000002__23",
+ "job_from_filename": "044-23-000002__23",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0128",
+    "W0136",
+    "W0133",
+    "W0134",
+    "W0130",
+    "W0131",
+    "W0136",
+    "W0134"
+   ],
+   "street_id": "W0128",
+   "segment_no": "44/S-W0128/S5333",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": "Kanteerava Studio A Main Rd",
+   "significant_landmark": "KANVA HOSTPITAL ROAD AND SURROUNDINGS",
+   "total_length_m": 420.31,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-03-08",
+   "dlp_to": "2026-03-07",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 112.04,
+     "start": [
+      13.019138872168988,
+      77.53834158182146
+     ],
+     "end": [
+      13.018877545783212,
+      77.53921464085579
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Resurfacing",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAINS"
+    },
+    {
+     "n": 2,
+     "length_m": 148.94,
+     "start": [
+      13.018805680978817,
+      77.53917574882509
+     ],
+     "end": [
+      13.01746768517808,
+      77.53911137580873
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Resurfacing",
+     "other_work": "IMPROVEMENTS TO ROAD AND DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 159.33,
+     "start": [
+      13.017561763243933,
+      77.53802776336671
+     ],
+     "end": [
+      13.01883704016875,
+      77.53869831562042
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Resurfacing",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAINS"
+    }
+   ],
+   "road": {
+    "road_key": "W0128",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0128",
+     "series": "S5333"
+    },
+    "section3_street_id": "W0128",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "file": "029-23-000016__2",
+ "job_from_filename": "029-23-000016",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1635",
+    "W1629",
+    "W1871",
+    "W1344",
+    "W1330",
+    "W1338",
+    "W1629",
+    "W1627",
+    "W1050"
+   ],
+   "street_id": "W1050",
+   "segment_no": "40/S-W1050/S12501",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Acharaya College surrounding",
+   "total_length_m": 172.66,
+   "job_no": "029-23-000016",
+   "work_name": "Comprenshive Development of Road , drains in Kempegowdanagara and Thulasi nagara and Surrounding area of Ward No 29 Vidyamanayanagara at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "78",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2023-12-21",
+   "dlp_to": "2026-12-20",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 111.61,
+     "start": [
+      13.00401415418151,
+      77.48373448848726
+     ],
+     "end": [
+      13.00501770615877,
+      77.48375594615938
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 61.05,
+     "start": [
+      13.006925489087376,
+      77.48376667499544
+     ],
+     "end": [
+      13.007184214683436,
+      77.48329058289528
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Aphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W1050",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1050",
+     "series": "S12501"
+    },
+    "section3_street_id": "W1050",
+    "note": ""
+   }
+  }
+ ]
+}

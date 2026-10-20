@@ -1,0 +1,326 @@
+{
+ "file": "054-23-000001__2",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0457",
+    "W0400",
+    "W0402",
+    "W0461",
+    "W0356",
+    "W0348",
+    "W0407"
+   ],
+   "street_id": "W0457",
+   "segment_no": "54/S-W0457/S060534",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Mani Lyt 2nd Main Rd, 8th A Crs, Chowdeshwari Temple Behind Rd, Ambedkar Nagar Slum, V S T Oppos",
+   "significant_landmark": "Vinay Gaden road and Cross, sri sai essel apprt and",
+   "total_length_m": 2069.48,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re-construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Hoodi Ward no.54 Doddanekun",
+   "sanctioned_amount": 106700000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MO/E-PMY/10- 08/WO/193/2022-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": null,
+   "dlp_from": "2022-07-01",
+   "dlp_to": "2025-07-30",
+   "contractor_name": "Ranganih",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 79.07,
+     "start": [
+      13.063694,
+      77.66727
+     ],
+     "end": [
+      13.063639,
+      77.667997
+     ],
+     "from_landmark": "W0235",
+     "to_landmark": "W0243",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 61.02,
+     "start": [
+      13.063189,
+      77.667039
+     ],
+     "end": [
+      13.063694,
+      77.667267
+     ],
+     "from_landmark": "W0244",
+     "to_landmark": "CH:61 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 79.21,
+     "start": [
+      13.063195,
+      77.667042
+     ],
+     "end": [
+      13.062536,
+      77.666755
+     ],
+     "from_landmark": "W0256",
+     "to_landmark": "CH:80 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 103.33,
+     "start": [
+      13.062568,
+      77.666543
+     ],
+     "end": [
+      13.062408,
+      77.667482
+     ],
+     "from_landmark": "W0243",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 187.18,
+     "start": [
+      13.06206,
+      77.66735
+     ],
+     "end": [
+      13.063628,
+      77.667999
+     ],
+     "from_landmark": "W0259",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 143.2,
+     "start": [
+      13.060408,
+      77.668652
+     ],
+     "end": [
+      13.060366,
+      77.669972
+     ],
+     "from_landmark": "W0259",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 165.99,
+     "start": [
+      13.060188,
+      77.668642
+     ],
+     "end": [
+      13.06012,
+      77.670171
+     ],
+     "from_landmark": "W0344",
+     "to_landmark": "W0356",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 65.86,
+     "start": [
+      13.055646,
+      77.673713
+     ],
+     "end": [
+      13.056223,
+      77.67386
+     ],
+     "from_landmark": "W0344",
+     "to_landmark": "W0356",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 65.51,
+     "start": [
+      13.055771,
+      77.673107
+     ],
+     "end": [
+      13.056346,
+      77.673251
+     ],
+     "from_landmark": "W0344",
+     "to_landmark": "W0356",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 67.47,
+     "start": [
+      13.056291,
+      77.673597
+     ],
+     "end": [
+      13.055698,
+      77.673453
+     ],
+     "from_landmark": "W0344",
+     "to_landmark": "W0356",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 65.02,
+     "start": [
+      13.056437,
+      77.672836
+     ],
+     "end": [
+      13.055868,
+      77.672688
+     ],
+     "from_landmark": "W0391",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 297.32,
+     "start": [
+      13.054629,
+      77.673664
+     ],
+     "end": [
+      13.055928,
+      77.672337
+     ],
+     "from_landmark": "W0340",
+     "to_landmark": "W0379",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 302.21,
+     "start": [
+      13.056961,
+      77.672587
+     ],
+     "end": [
+      13.054508,
+      77.671657
+     ],
+     "from_landmark": "W0340",
+     "to_landmark": "W0379",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 68.33,
+     "start": [
+      13.052713,
+      77.674218
+     ],
+     "end": [
+      13.052587,
+      77.674835
+     ],
+     "from_landmark": "W0461",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 50.42,
+     "start": [
+      13.052415,
+      77.67417
+     ],
+     "end": [
+      13.052326,
+      77.674626
+     ],
+     "from_landmark": "W0461",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 103.5,
+     "start": [
+      13.053068,
+      77.674224
+     ],
+     "end": [
+      13.052138,
+      77.674122
+     ],
+     "from_landmark": "W0396",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 164.84,
+     "start": [
+      13.053094,
+      77.673403
+     ],
+     "end": [
+      13.051605,
+      77.67336
+     ],
+     "from_landmark": "W0396",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0457",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "S",
+     "street_id": "W0457",
+     "series": "S060534"
+    },
+    "section3_street_id": "W0457",
+    "note": ""
+   }
+  }
+ ]
+}

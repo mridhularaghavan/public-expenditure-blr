@@ -1,0 +1,135 @@
+{
+ "file": "WB-RH--25973772-history (1).pdf + WB-RH-L4-ifms221-61483443-4-ROAD HISTORY.pdf + WB-RH--89426324-A;;.pdf",
+ "job_from_filename": "002-24-000014",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0747",
+    "W0375",
+    "W0379",
+    "W0749",
+    "W0735",
+    "W0276",
+    "W0733",
+    "W0731",
+    "W0729",
+    "W0725",
+    "W0408",
+    "W0402",
+    "W0363",
+    "W0365",
+    "W0270"
+   ],
+   "street_id": "W0276",
+   "segment_no": "3/S-W0276/S13287",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": "6th Crs",
+   "significant_landmark": "Rellance fresh Mart, SFS th phase Park, SFS st main road",
+   "total_length_m": 671.48,
+   "job_no": "002-24-000014",
+   "work_name": "improvements to roads and development of Footpath in ward No:02",
+   "sanctioned_amount": 16000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-16/WO-58/2023-24",
+   "work_order_date": "2023-03-12",
+   "extension_days": 0,
+   "dlp_from": "2024-06-13",
+   "dlp_to": "2025-06-12",
+   "contractor_name": "HVONKARAPPA",
+   "contractor_reg_no": "CBSC2CIVIL29872020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 208.66,
+     "start": [
+      13.102648556472607,
+      77.571759223938
+     ],
+     "end": [
+      13.10275827636677,
+      77.57368236780167
+     ],
+     "from_landmark": "Rellance fresh Mart",
+     "to_landmark": "Up to Link Road",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath"
+    },
+    {
+     "n": 5,
+     "length_m": 315.96,
+     "start": [
+      13.099218478930581,
+      77.57099211215974
+     ],
+     "end": [
+      13.101047162927811,
+      77.57209181785585
+     ],
+     "from_landmark": "SFS 4th phase Park",
+     "to_landmark": "4th Main road",
+     "work_type": "Others",
+     "other_work": "RCC Drain and Footpath"
+    },
+    {
+     "n": 8,
+     "length_m": 146.86,
+     "start": [
+      13.104192467628568,
+      77.57013380527496
+     ],
+     "end": [
+      13.104087973101215,
+      77.57148563861848
+     ],
+     "from_landmark": "SFS 407 1st main road",
+     "to_landmark": "6th cross Nandini Parlar",
+     "work_type": "Others",
+     "other_work": "Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0276",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0276",
+     "series": "S13287"
+    },
+    "section3_street_id": "W0276",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "handwritten signature/note",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": []
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

@@ -1,0 +1,85 @@
+{
+ "file": "181-23-000012__1",
+ "job_from_filename": "181-23-000012",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0052",
+    "W0023",
+    "W0021",
+    "W0052",
+    "W0023",
+    "W0021"
+   ],
+   "street_id": "W0018",
+   "segment_no": "111/S-W0018/S12872",
+   "ward_no": 111,
+   "ward_name": "Shantala Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "ML Subbaraju road",
+   "total_length_m": 269.95,
+   "job_no": "181-23-000012",
+   "work_name": "Improvement to Footpath in ward No-181 Shanthalanagar",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SN/AE/WO/95/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 1,
+   "dlp_from": "2023-03-25",
+   "dlp_to": "2023-06-22",
+   "contractor_name": "Nirajangowdank",
+   "contractor_reg_no": "REGEN2622",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 141.53,
+     "start": [
+      12.969310713487689,
+      77.59550683200361
+     ],
+     "end": [
+      12.969040186388485,
+      77.59677149355412
+     ],
+     "from_landmark": "St Marks road",
+     "to_landmark": "Lavelle road",
+     "work_type": "Footpath Layering",
+     "other_work": "footpath work"
+    },
+    {
+     "n": 5,
+     "length_m": 128.42,
+     "start": [
+      12.969261704977056,
+      77.5954967737198
+     ],
+     "end": [
+      12.968986603691434,
+      77.5966427475214
+     ],
+     "from_landmark": "St marks road",
+     "to_landmark": "Lavelle road",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath work"
+    }
+   ],
+   "road": {
+    "road_key": "W0018",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "111",
+     "kind": "S",
+     "street_id": "W0018",
+     "series": "S12872"
+    },
+    "section3_street_id": "W0018",
+    "note": ""
+   }
+  }
+ ]
+}

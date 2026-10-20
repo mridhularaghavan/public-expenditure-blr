@@ -1,0 +1,99 @@
+{
+ "file": "o048-23-000005__1",
+ "job_from_filename": "o048-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0102",
+    "W0132",
+    "W0134",
+    "W0130",
+    "W0063",
+    "W0159",
+    "W0119",
+    "W0153",
+    "W0145",
+    "W0117",
+    "W0161",
+    "W0151",
+    "W0163",
+    "W0147",
+    "W0123",
+    "W0121",
+    "W0157",
+    "W0100",
+    "W0102",
+    "W0123"
+   ],
+   "street_id": "W0123",
+   "segment_no": "48/S-W0123/S12094",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "8th Crs Sr Block",
+   "significant_landmark": "SR Block",
+   "total_length_m": 443.27,
+   "job_no": "042",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at D.J. Halli, S.R Block Slum, Vishweshwaralah Layout & Muneshwara Temple Back side, SR Block Amudha Gully Slum, Velangana Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams town, Srinivasnagar Slum, Thippu Mohalla Zanda Galli & surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 05, (Govt Sl No: 25,26,28,57,43,44,58,61,40,45)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000073 /2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": null,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2024-05-01",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 404.32,
+     "start": [
+      13.011970584215284,
+      77.61335722519429
+     ],
+     "end": [
+      13.013489065432735,
+      77.61041552832833
+     ],
+     "from_landmark": "Shampura Main Road",
+     "to_landmark": "MUneshwara nagar Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 2,
+     "length_m": 38.95,
+     "start": [
+      13.013104023630595,
+      77.61155133502517
+     ],
+     "end": [
+      13.0134325074869,
+      77.61167608560365
+     ],
+     "from_landmark": "SR Block Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0123",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0123",
+     "series": "S12094"
+    },
+    "section3_street_id": "W0123",
+    "note": ""
+   }
+  }
+ ]
+}

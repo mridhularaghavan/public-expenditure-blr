@@ -1,0 +1,67 @@
+{
+ "file": "162-23-000006__2",
+ "job_from_filename": "162-23-000006__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0042",
+    "W0036",
+    "W0051",
+    "W0033"
+   ],
+   "street_id": "W0036",
+   "segment_no": "157/S-W0036/S5506",
+   "ward_no": 157,
+   "ward_name": "Gali Anjaneya Temple",
+   "zone": "South",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Roshan Nagara",
+   "total_length_m": 95.98,
+   "job_no": "162-23-000006",
+   "work_name": "CC road to roshan nagar and surrounding area in ward no.162 Gali AnjaneyaTemple",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/83/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-02",
+   "dlp_to": "2025-05-02",
+   "contractor_name": "NAVEENDY",
+   "contractor_reg_no": "CBSCICIVIL182232022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 95.98,
+     "start": [
+      12.950765204008123,
+      77.54173591732979
+     ],
+     "end": [
+      12.95041100923813,
+      77.54245072603227
+     ],
+     "from_landmark": "FCI Lyt",
+     "to_landmark": "Lake side",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0036",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "157",
+     "kind": "S",
+     "street_id": "W0036",
+     "series": "S5506"
+    },
+    "section3_street_id": "W0036",
+    "note": ""
+   }
+  }
+ ]
+}

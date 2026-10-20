@@ -1,0 +1,326 @@
+{
+ "file": "128-23-000006__3",
+ "job_from_filename": "128-23-000006__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0139",
+    "W0139",
+    "W0139",
+    "W0225",
+    "W0252",
+    "W0227",
+    "W0239",
+    "W0243",
+    "W0241",
+    "W0115",
+    "W0138",
+    "W0146",
+    "W0142",
+    "W0134",
+    "W0132",
+    "W0222",
+    "W0232",
+    "W0213",
+    "W0053",
+    "W0034",
+    "W0063",
+    "W0065",
+    "W0059",
+    "W0057",
+    "W0047",
+    "W0061",
+    "W0079",
+    "W0152",
+    "I0125",
+    "W0115",
+    "W0107",
+    "W0152",
+    "I0125",
+    "W0107",
+    "W0152",
+    "W0146",
+    "W0053",
+    "W0045",
+    "W0028",
+    "W0039",
+    "W0061",
+    "W0055",
+    "W0030",
+    "W0034",
+    "W0039",
+    "W0052",
+    "W0042",
+    "W0041",
+    "W0039",
+    "W0052",
+    "W0064",
+    "W0062"
+   ],
+   "street_id": "W0034",
+   "segment_no": "92/S-W0034/S11944",
+   "ward_no": 92,
+   "ward_name": "Shivaji Nagara",
+   "zone": "East",
+   "street_name": "Noha St",
+   "significant_landmark": "Shivajinagar",
+   "total_length_m": 1125.74,
+   "job_no": "128-23-000006",
+   "work_name": "Comprehensive Developments of roads, drain and footpath Shivaji road, cross roads, Madhavanagar, Broadway cross road, New market, Obedullah road & surroundign areas in ward No. 92& 93 (Package-05)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/AE/WO/000136/22-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 180,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2024-03-13",
+   "contractor_name": "AbbuSambashivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 10.14,
+     "start": [
+      12.990225202103721,
+      77.60693524714463
+     ],
+     "end": [
+      12.990135232215877,
+      77.60692016076565
+     ],
+     "from_landmark": "Rainbow School",
+     "to_landmark": "Rainbow School",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 6,
+     "length_m": 2.66,
+     "start": [
+      12.990135014064787,
+      77.60692009910669
+     ],
+     "end": [
+      12.99011125963294
+     ],
+     "from_landmark": "Rainbow School",
+     "to_landmark": "Rainbow School",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 7,
+     "length_m": 6.01,
+     "start": [
+      12.990111147519482,
+      77.606917152468
+     ],
+     "end": [
+      12.990057996972576
+     ],
+     "from_landmark": "Rainbow School",
+     "to_landmark": "Rainbow School",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 13,
+     "length_m": 33.86,
+     "start": [
+      12.988560093042242
+     ],
+     "end": [
+      12.988492408335727
+     ],
+     "from_landmark": "Gully road",
+     "to_landmark": "Gully road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 14,
+     "length_m": 54.31,
+     "start": [
+      12.988155308070613
+     ],
+     "end": [
+      12.988384540058519
+     ],
+     "from_landmark": "gully road",
+     "to_landmark": "gully road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 20,
+     "length_m": 150.82,
+     "start": [
+      12.988415634447517
+     ],
+     "end": [
+      12.987059243441493
+     ],
+     "from_landmark": "New Market road",
+     "to_landmark": "New Market road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 26,
+     "length_m": 59.27,
+     "start": [
+      12.990048062563488
+     ],
+     "end": [
+      12.98951596256341
+     ],
+     "from_landmark": "Cooks B street",
+     "to_landmark": "Cooks B street",
+     "work_type": "Concrete Road",
+     "other_work": "CC"
+    },
+    {
+     "n": 34,
+     "length_m": 135.7,
+     "start": [
+      12.986080039746287
+     ],
+     "end": [
+      12.98594226176146
+     ],
+     "from_landmark": "Noha street",
+     "to_landmark": "Noha street",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 29,
+     "length_m": 109.48,
+     "start": [
+      12.987253404663509
+     ],
+     "end": [
+      12.987156033200545
+     ],
+     "from_landmark": "Obebumptech road",
+     "to_landmark": "Obebumptech road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 30,
+     "length_m": 101.65,
+     "start": [
+      12.987197833429729
+     ],
+     "end": [
+      12.987109940969583
+     ],
+     "from_landmark": "Obebumptech road",
+     "to_landmark": "Obebumptech road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 31,
+     "length_m": 84.0,
+     "start": [
+      12.987119066545462
+     ],
+     "end": [
+      12.987033569612807
+     ],
+     "from_landmark": "Obebumptech road",
+     "to_landmark": "Obebumptech road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 32,
+     "length_m": 81.47,
+     "start": [
+      12.987083442847036
+     ],
+     "end": [
+      12.986990821135443
+     ],
+     "from_landmark": "Obebumptech road",
+     "to_landmark": "Obebumptech road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 33,
+     "length_m": 29.16,
+     "start": [
+      12.987520679983822
+     ],
+     "end": [
+      12.987466056988694
+     ],
+     "from_landmark": "Boti market",
+     "to_landmark": "Boti market",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 15,
+     "length_m": 174.9,
+     "start": [
+      12.986574843281234
+     ],
+     "end": [
+      12.986555839461605
+     ],
+     "from_landmark": "Nala road",
+     "to_landmark": "Nala road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 18,
+     "length_m": 50.49,
+     "start": [
+      12.986143080783808
+     ],
+     "end": [
+      12.985696489921496
+     ],
+     "from_landmark": "Nala road",
+     "to_landmark": "Nala road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    },
+    {
+     "n": 19,
+     "length_m": 41.82,
+     "start": [
+      12.985694782001532
+     ],
+     "end": [
+      12.985318861139255
+     ],
+     "from_landmark": "Nala road",
+     "to_landmark": "Nala road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0034",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "92",
+     "kind": "S",
+     "street_id": "W0034",
+     "series": "S11944"
+    },
+    "section3_street_id": "W0034",
+    "note": ""
+   }
+  }
+ ]
+}

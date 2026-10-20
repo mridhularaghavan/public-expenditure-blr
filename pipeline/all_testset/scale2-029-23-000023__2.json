@@ -1,0 +1,102 @@
+{
+ "file": "029-23-000023__2",
+ "job_from_filename": "029-23-000023",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1601",
+    "W1623",
+    "W1635",
+    "W1869",
+    "W1635",
+    "W1641",
+    "W1052"
+   ],
+   "street_id": "W1627",
+   "segment_no": "40/S-W1627/S12509",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Lingadheeranhalli Lake Surrounding",
+   "total_length_m": 650.2,
+   "job_no": "029-23-000023",
+   "work_name": "Comprershive Development of Road drains in Raghavendranagara and Doddanna Layout and Surrounding areas of Ward No 29 Vidyamanyanagara at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "74/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2023-12-21",
+   "dlp_to": "2026-12-21",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 331.62,
+     "start": [
+      13.00734885810405,
+      77.48278498649599
+     ],
+     "end": [
+      13.004380032976764,
+      77.48282790184022
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 96.49,
+     "start": [
+      13.00501770615877,
+      77.48336970806123
+     ],
+     "end": [
+      13.00415005208273,
+      77.48335361480714
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 222.09,
+     "start": [
+      13.00699343724983,
+      77.48411536216736
+     ],
+     "end": [
+      13.004996798867326,
+      77.48406171798707
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W1627",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1627",
+     "series": "S12509"
+    },
+    "section3_street_id": "W1627",
+    "note": ""
+   }
+  }
+ ]
+}

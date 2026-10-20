@@ -1,0 +1,106 @@
+{
+ "file": "199-23-000015__1",
+ "job_from_filename": "199-23-000015__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0010",
+    "W0051",
+    "W0047",
+    "W0031",
+    "W0045",
+    "W0041",
+    "W0057",
+    "W0047",
+    "W0010",
+    "W0047",
+    "W0045"
+   ],
+   "street_id": "W0041",
+   "segment_no": "178/S-W0041/S11921",
+   "ward_no": 178,
+   "ward_name": "Sarakki",
+   "zone": "South",
+   "street_name": "3rd D Main Sarakki Village",
+   "significant_landmark": "Agarabhathi factory road",
+   "total_length_m": 394.41,
+   "job_no": "199-23-000015",
+   "work_name": "Improvements to drains and footpaths in SBI Colony in Ward No. 199 (old No. 178)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/JN/TEND/WO/PR/128/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 90,
+   "dlp_from": "2023-04-26",
+   "dlp_to": "2024-04-25",
+   "contractor_name": "Dhananjayay",
+   "contractor_reg_no": "CBSC1CIVIL133112020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 208.36,
+     "start": [
+      12.910315785669699,
+      77.57527291774751
+     ],
+     "end": [
+      12.91010924755707,
+      77.57718265056612
+     ],
+     "from_landmark": "3rd main road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting work at 10th Cross road"
+    },
+    {
+     "n": 3,
+     "length_m": 87.57,
+     "start": [
+      12.911026902929345,
+      77.57625997066499
+     ],
+     "end": [
+      12.91024781111982,
+      77.57614195346834
+     ],
+     "from_landmark": "10th cross road",
+     "to_landmark": "9th cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain desilting work at 3rd B main road in sbi colony"
+    },
+    {
+     "n": 5,
+     "length_m": 98.48,
+     "start": [
+      12.91020075180523,
+      77.57613658905031
+     ],
+     "end": [
+      12.909327538471631,
+      77.57600247859956
+     ],
+     "from_landmark": "10th Cross",
+     "to_landmark": "13th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain desilting work at cross road in SBI Colony"
+    }
+   ],
+   "road": {
+    "road_key": "W0041",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "178",
+     "kind": "S",
+     "street_id": "W0041",
+     "series": "S11921"
+    },
+    "section3_street_id": "W0041",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "file": "155-23-000001__WB-RH--44074606-Road History.pdf",
+ "job_from_filename": "155-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0053",
+    "W0018",
+    "W0090",
+    "W0070",
+    "W0053",
+    "W0122",
+    "W0079",
+    "W0081",
+    "W0087",
+    "W0116",
+    "W0123",
+    "W0077"
+   ],
+   "street_id": "W0123",
+   "segment_no": "131/S-W0123/S12798",
+   "ward_no": 131,
+   "ward_name": "Nayandahalli",
+   "zone": "West",
+   "street_name": "4th Main Metro Layout",
+   "significant_landmark": "ITI LAYOUT ST STAGE METRO LAYOUT AZIZ SAITINDUSTRIAL AREA",
+   "total_length_m": 495.96,
+   "job_no": "155-23-000001",
+   "work_name": "Flood control works and Desilting of dat Flood afferains cted areas in ward Jurisdiction Nayandahalli in ward No 155 (old ward 131",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/124/2022-23",
+   "work_order_date": "2022-11-29",
+   "extension_days": 0,
+   "dlp_from": "2023-12-28",
+   "dlp_to": "2024-12-31",
+   "contractor_name": "SAMPANNASATHISH",
+   "contractor_reg_no": "BBMPC1CIVIL2092021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 32.24,
+     "start": [
+      12.949722223133064,
+      77.52208203077318
+     ],
+     "end": [
+      12.949437297773894,
+      77.52202704548837
+     ],
+     "from_landmark": "6th main road ITI Layout 1st stage",
+     "to_landmark": "Bright star school road",
+     "work_type": "Others",
+     "other_work": "NEW RCC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 61.64,
+     "start": [
+      12.949727451118271,
+      77.52205654978754
+     ],
+     "end": [
+      12.94918635406844,
+      77.52193316817285
+     ],
+     "from_landmark": "6TH MAIN ROAD ITI LAYOUT 1ST STAGE",
+     "to_landmark": "BRIGHT STAR SCHOOL ROAD",
+     "work_type": "Others",
+     "other_work": "NEW RCC DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 238.39,
+     "start": [
+      12.948990304122715,
+      77.52448529005052
+     ],
+     "end": [
+      12.948093700405252,
+      77.52648353576662
+     ],
+     "from_landmark": "5TH CROSS ROAD",
+     "to_landmark": "1ST MAIN TO SWD",
+     "work_type": "Others",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 5,
+     "length_m": 163.69,
+     "start": [
+      12.946888639015565,
+      77.52405881881715
+     ],
+     "end": [
+      12.94543001027635,
+      77.52385497093202
+     ],
+     "from_landmark": "4TH MAIN METRO LAYOUT",
+     "to_landmark": "1ST CROSS TO SWD",
+     "work_type": "Others",
+     "other_work": "DRAIN DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0123",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "131",
+     "kind": "S",
+     "street_id": "W0123",
+     "series": "S12798"
+    },
+    "section3_street_id": "W0123",
+    "note": ""
+   }
+  }
+ ]
+}

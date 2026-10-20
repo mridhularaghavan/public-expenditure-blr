@@ -1,0 +1,83 @@
+{
+ "file": "074-23-000002__1",
+ "job_from_filename": "074-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0145",
+    "W0143",
+    "W0188",
+    "W0145"
+   ],
+   "street_id": "W0145",
+   "segment_no": "32/S-W0145/S12354",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "3rd Main",
+   "significant_landmark": "Muniveerappa Layout",
+   "total_length_m": 349.43,
+   "job_no": "074-23-000002",
+   "work_name": "Improvements To Roads & Drain In Muniswamappa Layout And Surrounding Area In Ward No 74 Kavalbyrasandra",
+   "sanctioned_amount": 1200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000170/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-22",
+   "dlp_to": "2024-05-21",
+   "contractor_name": "SriGOVIJayanaGowda",
+   "contractor_reg_no": "956",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 254.98,
+     "start": [
+      13.027466970585365,
+      77.61275887979059
+     ],
+     "end": [
+      13.029434242549359,
+      77.61396770383018
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 94.45,
+     "start": [
+      13.029493762639975,
+      77.61394087781616
+     ],
+     "end": [
+      13.028756626700204,
+      77.6135077480645
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0145",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0145",
+     "series": "S12354"
+    },
+    "section3_street_id": "W0145",
+    "note": ""
+   }
+  }
+ ]
+}

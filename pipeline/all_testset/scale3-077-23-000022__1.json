@@ -1,0 +1,108 @@
+{
+ "file": "077-23-000022__1",
+ "job_from_filename": "077-23-000022__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0094",
+    "W0046",
+    "W0056",
+    "W0096",
+    "W0055",
+    "W0094",
+    "W0106",
+    "W0055",
+    "W0022",
+    "W0040",
+    "W0034",
+    "W0028",
+    "W0025"
+   ],
+   "street_id": "W0025",
+   "segment_no": "47/S-W0025/S8677",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": "5th Crs",
+   "significant_landmark": "Modi Garden",
+   "total_length_m": 631.07,
+   "job_no": null,
+   "work_name": "Improvements To Footpath At New Military Road From K B Sandra Road To D J Halli In Ward No 77 D J Halli",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000219/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2024-05-30",
+   "contractor_name": "SriPadmavathiB",
+   "contractor_reg_no": "11700",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 208.37,
+     "start": [
+      13.016325644206315,
+      77.60328653430794
+     ],
+     "end": [
+      13.01462640460246,
+      77.60247647225046
+     ],
+     "from_landmark": "Modi Garden Main Road",
+     "to_landmark": "Modi Garden Main Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 152.37,
+     "start": [
+      13.014840895956002,
+      77.60253975645213
+     ],
+     "end": [
+      13.013524705161982,
+      77.60216386582455
+     ],
+     "from_landmark": "Modi Garden Main Road",
+     "to_landmark": "Modi Garden Main Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 270.33,
+     "start": [
+      13.018936042758737,
+      77.60516842373181
+     ],
+     "end": [
+      13.017070731544175,
+      77.60416734046412
+     ],
+     "from_landmark": "KB Sandra Road",
+     "to_landmark": "KB Sandra Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0025",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0025",
+     "series": "S8677"
+    },
+    "section3_street_id": "W0025",
+    "note": ""
+   }
+  }
+ ]
+}

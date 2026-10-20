@@ -1,0 +1,98 @@
+{
+ "file": "078-23-000002__6",
+ "job_from_filename": "078-23-000002__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0205",
+    "W0201",
+    "W0199",
+    "W0142",
+    "W0144",
+    "W0148",
+    "W0247",
+    "W0245",
+    "W0146",
+    "W0205",
+    "W0201",
+    "W0199",
+    "W0142",
+    "W0144",
+    "W0148",
+    "W0150",
+    "W0247",
+    "W0245",
+    "W0146"
+   ],
+   "street_id": "W0146",
+   "segment_no": "61/S-W0146/S5432",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "NC Colony",
+   "total_length_m": 314.01,
+   "job_no": "078-23-000002",
+   "work_name": "Improvements & Construction Of Road & Drain At N.C Colony & Surrounding Area In Ward No 61 S.K Garden (New Ward No 78)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000078/2022-23",
+   "work_order_date": "2022-12-13",
+   "extension_days": null,
+   "dlp_from": "2023-02-23",
+   "dlp_to": "2024-02-22",
+   "contractor_name": "Sri.L.Gangadhar",
+   "contractor_reg_no": "13",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 157.55,
+     "start": [
+      13.001918503407426,
+      77.61198210886522
+     ],
+     "end": [
+      13.001721434976174,
+      77.61083181332141
+     ],
+     "from_landmark": "Dhoddy Signal",
+     "to_landmark": "Bore Bank Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 156.46,
+     "start": [
+      13.001906281122853,
+      77.61191665741316
+     ],
+     "end": [
+      13.001624312381487,
+      77.61077923431758
+     ],
+     "from_landmark": "Bore Bank Road",
+     "to_landmark": "Dhoddy Signal",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0146",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0146",
+     "series": "S5432"
+    },
+    "section3_street_id": "W0146",
+    "note": ""
+   }
+  }
+ ]
+}

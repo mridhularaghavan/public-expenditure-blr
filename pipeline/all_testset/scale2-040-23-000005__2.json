@@ -1,0 +1,135 @@
+{
+ "file": "040-23-000005__2",
+ "job_from_filename": "040-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1993",
+    "W1999",
+    "W1995",
+    "W1418",
+    "W2001",
+    "W2007",
+    "W1406",
+    "W"
+   ],
+   "street_id": "W1993",
+   "segment_no": "40/C-W1993/S045011",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "2nd Main Rd 7th Crs Bank Avenue Horamavu, 2nd Main Rd 8th Crs Bank Avonuo Horamavu, 1st Main Rd 7th",
+   "significant_landmark": "Doddanna Layout",
+   "total_length_m": 315.71,
+   "job_no": "040-23-000005",
+   "work_name": "Improvements roads and Drains and other Allied Works at Doddanna Layout & Surrounding Area in Ward No:40",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": null,
+   "work_order_no": "24/2022-23",
+   "work_order_date": "2022-06-02",
+   "extension_days": 180,
+   "dlp_from": "2022-09-01",
+   "dlp_to": "2024-08-31",
+   "contractor_name": "T Ramesh",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 20.11,
+     "start": [
+      13.003311,
+      77.490276
+     ],
+     "end": [
+      13.003436,
+      77.490142
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 85.88,
+     "start": [
+      13.002974,
+      77.489962
+     ],
+     "end": [
+      13.002206,
+      77.489849
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 65.03,
+     "start": [
+      13.002835,
+      77.489672
+     ],
+     "end": [
+      13.002253,
+      77.489595
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 71.24,
+     "start": [
+      13.002177,
+      77.489619
+     ],
+     "end": [
+      13.001544,
+      77.489495
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 73.45,
+     "start": [
+      13.002111,
+      77.48986
+     ],
+     "end": [
+      13.001461,
+      77.489726
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W1993",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "C",
+     "street_id": "W1993",
+     "series": "S045011"
+    },
+    "section3_street_id": "W1993",
+    "note": ""
+   }
+  }
+ ]
+}

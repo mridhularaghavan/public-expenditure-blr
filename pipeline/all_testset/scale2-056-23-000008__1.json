@@ -1,0 +1,164 @@
+{
+ "file": "056-23-000008__1",
+ "job_from_filename": "056-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0114",
+    "W0092",
+    "W0102",
+    "W0098",
+    "W0157",
+    "W0110",
+    "W0100",
+    "W0108",
+    "W0094",
+    "W0104",
+    "W0096",
+    "W0106",
+    "W0245",
+    "W0158",
+    "W0247",
+    "W0210",
+    "W0199",
+    "W0299",
+    "W0245",
+    "W0190",
+    "W0176",
+    "W0243",
+    "W0247",
+    "W0180",
+    "W0167",
+    "W0120",
+    "W0175",
+    "W0171",
+    "W0191",
+    "W0187",
+    "W0181",
+    "W0169",
+    "W0189",
+    "W0173",
+    "W0177",
+    "W0185",
+    "W0179"
+   ],
+   "street_id": "W0120",
+   "segment_no": "75/S-W0120/S12719",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "SHANKARMUTT AND SURROUNDING",
+   "total_length_m": 1035.55,
+   "job_no": "056-23-000008",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS IN WARD NO.56 SHANKARMUTT",
+   "sanctioned_amount": 20000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2024-01-05",
+   "dlp_to": "2026-01-05",
+   "contractor_name": "VENKATAREDDY",
+   "contractor_reg_no": "BBMP/PWD: 3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 189.15,
+     "start": [
+      12.999931011509931,
+      77.53967597752334
+     ],
+     "end": [
+      13.001527225264427,
+      77.54027947030606
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development works"
+    },
+    {
+     "n": 2,
+     "length_m": 331.72,
+     "start": [
+      12.999512232171227,
+      77.53166290068765
+     ],
+     "end": [
+      12.998491694963633,
+      77.53453954961853
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development works"
+    },
+    {
+     "n": 3,
+     "length_m": 156.24,
+     "start": [
+      12.999732108454081,
+      77.53685899547527
+     ],
+     "end": [
+      12.997391410487763,
+      77.53829731994072
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development works"
+    },
+    {
+     "n": 4,
+     "length_m": 132.42,
+     "start": [
+      12.999190462936397,
+      77.53246352682271
+     ],
+     "end": [
+      12.998084879338792,
+      77.53202096544877
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development works"
+    },
+    {
+     "n": 5,
+     "length_m": 226.02,
+     "start": [
+      13.000427614031489,
+      77.53463678562963
+     ],
+     "end": [
+      12.999822490540957,
+      77.53662831181258
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Development works"
+    }
+   ],
+   "road": {
+    "road_key": "W0120",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0120",
+     "series": "S12719"
+    },
+    "section3_street_id": "W0120",
+    "note": ""
+   }
+  }
+ ]
+}

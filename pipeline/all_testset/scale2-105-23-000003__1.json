@@ -1,0 +1,151 @@
+{
+ "file": "105-23-000003__1",
+ "job_from_filename": "105-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0036",
+    "W0060",
+    "W0029",
+    "W0050",
+    "W0027",
+    "W0053",
+    "W0045",
+    "W"
+   ],
+   "street_id": "W0036",
+   "segment_no": "106/C-W0036/S122857",
+   "ward_no": 106,
+   "ward_name": "Dr Raj Kumar Ward",
+   "zone": "WEST",
+   "street_name": "NA, 3rd Crs",
+   "significant_landmark": "Indusrial town surrounding area",
+   "total_length_m": 640.39,
+   "job_no": "105-23-000003",
+   "work_name": "Comprehensive development of roads, drain and footpath in Agaraharaharadasarahalli ward no. 105 AD halli and Dr. Rajkumar ward no. 106 (Package GRN 3)",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/92/2022-23.",
+   "work_order_date": "2022-09-22",
+   "extension_days": null,
+   "dlp_from": "2023-01-18",
+   "dlp_to": "2025-01-17",
+   "contractor_name": "H B Rajendra",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 104.96,
+     "start": [
+      12.982918,
+      77.544578
+     ],
+     "end": [
+      12.981969,
+      77.544572
+     ],
+     "from_landmark": "5th main road",
+     "to_landmark": "4th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 76.4,
+     "start": [
+      12.981927,
+      77.544562
+     ],
+     "end": [
+      12.981237,
+      77.544532
+     ],
+     "from_landmark": "1st cross road",
+     "to_landmark": "6th cross",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 116.58,
+     "start": [
+      12.98075,
+      77.544554
+     ],
+     "end": [
+      12.979697,
+      77.544522
+     ],
+     "from_landmark": "1st main Basaveshwara nagara",
+     "to_landmark": "4th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 102.95,
+     "start": [
+      12.983334,
+      77.547478
+     ],
+     "end": [
+      12.982403,
+      77.547462
+     ],
+     "from_landmark": "5th main road",
+     "to_landmark": "Magadi main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 122.09,
+     "start": [
+      12.982967,
+      77.545904
+     ],
+     "end": [
+      12.981864,
+      77.5459
+     ],
+     "from_landmark": "Tank bund road",
+     "to_landmark": "5th main road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 117.41,
+     "start": [
+      12.982791,
+      77.546992
+     ],
+     "end": [
+      12.982946,
+      77.545922
+     ],
+     "from_landmark": "Tank bund road",
+     "to_landmark": "1st main Basaveshwara nagara",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0036",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "106",
+     "kind": "C",
+     "street_id": "W0036",
+     "series": "S122857"
+    },
+    "section3_street_id": "W0036",
+    "note": ""
+   }
+  }
+ ]
+}

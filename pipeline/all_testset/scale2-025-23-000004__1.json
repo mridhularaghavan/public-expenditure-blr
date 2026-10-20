@@ -1,0 +1,381 @@
+{
+ "file": "025-23-000004__1",
+ "job_from_filename": "025-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0204",
+    "W0206",
+    "W0299",
+    "W0293",
+    "W0200",
+    "W0297",
+    "W0313",
+    "W0317",
+    "W0289",
+    "W0309",
+    "W0311",
+    "W0315",
+    "W0319",
+    "W0295",
+    "W0307",
+    "W0317",
+    "W0315",
+    "W0313",
+    "W0311",
+    "W0309",
+    "W0307",
+    "W0299",
+    "W0182",
+    "W0297",
+    "W0297",
+    "W0289",
+    "W0182",
+    "W0301",
+    "W0313",
+    "W0317",
+    "W0309",
+    "W0311",
+    "W0315",
+    "W0307",
+    "W0307",
+    "W0176",
+    "W0170",
+    "W0303",
+    "W0301",
+    "W0305",
+    "W0160",
+    "W0158",
+    "W0158",
+    "W0160",
+    "W0305",
+    "W0164"
+   ],
+   "street_id": "W0204",
+   "segment_no": "25/S-W0204/S12971",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "B D S NAGARA",
+   "total_length_m": 2509.61,
+   "job_no": "025-23-000004",
+   "work_name": "Construction of drain, Restoration and Resurfacing to Cauvery water supply U.G.D. Pipeline Laying Roads and Drains &Improvements to Roads and Drains, and at Different Layouts & surounding area roads of Horamavu Ward No-25 & Ramamurthynagara in Ward No.26(Consisting of 2Works) (Package-4) (GO SI.No 8 &9) 1) Kothnur Gym Road, uttanallappa Layout and K.R.C Road, Doddagubbi Main Road & Cross Roads, Vaibhava Layout, Shetty Layout, Patel Ramareddy Layout and Kyalasanahalli Village Extension Balance Roads &BDS Nagara Surrounding area Balance roads 2) Akshyanagara Ist Block and 2nd Block, P&T Layout ,Kowdenahalli, roads and Surrounding area Balance roads.",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE / KPD / NPW /04(04)/125/2022-23",
+   "work_order_date": "2022-12-01",
+   "extension_days": 0,
+   "dlp_from": "2024-02-06",
+   "dlp_to": "2027-02-06",
+   "contractor_name": "SriMSVConsrtuctionCompanyPropMSVenkateshNothcrossndmainPrakashnagara",
+   "contractor_reg_no": "13769",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 80.06,
+     "start": [
+      13.066229301642815,
+      77.64243274927139
+     ],
+     "end": [
+      13.06602289312283,
+      77.64314085245132
+     ],
+     "from_landmark": "w0204",
+     "to_landmark": "w0204",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 4,
+     "length_m": 90.91,
+     "start": [
+      13.065936671791214,
+      77.6432776451111
+     ],
+     "end": [
+      13.065704135322537,
+      77.64408230781557
+     ],
+     "from_landmark": "w0206",
+     "to_landmark": "w0206",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 6,
+     "length_m": 446.39,
+     "start": [
+      13.066695303648242,
+      77.64101922512056
+     ],
+     "end": [
+      13.065751165187802,
+      77.64495134353638
+     ],
+     "from_landmark": "w0200",
+     "to_landmark": "w0200",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 8,
+     "length_m": 89.02,
+     "start": [
+      13.065907931340657,
+      77.64457046985628
+     ],
+     "end": [
+      13.066649956446794,
+      77.64487892389297
+     ],
+     "from_landmark": "w0317",
+     "to_landmark": "w0317",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 9,
+     "length_m": 95.72,
+     "start": [
+      13.065986314379758,
+      77.6442673802376
+     ],
+     "end": [
+      13.066772756161239,
+      77.64462679624559
+     ],
+     "from_landmark": "w0315",
+     "to_landmark": "w0315",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 10,
+     "length_m": 93.75,
+     "start": [
+      13.06606992292737,
+      77.64401257038118
+     ],
+     "end": [
+      13.066861589959135,
+      77.64431029558183
+     ],
+     "from_landmark": "w0313",
+     "to_landmark": "w0313",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 11,
+     "length_m": 96.31,
+     "start": [
+      13.066169208040876,
+      77.64365047216415
+     ],
+     "end": [
+      13.06669843895683,
+      77.64395087957384
+     ],
+     "from_landmark": "w0311",
+     "to_landmark": "w0311",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 12,
+     "length_m": 93.53,
+     "start": [
+      13.066265880349881,
+      77.64329373836519
+     ],
+     "end": [
+      13.06706015950944,
+      77.64357805252075
+     ],
+     "from_landmark": "w0309",
+     "to_landmark": "w0309",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 13,
+     "length_m": 96.06,
+     "start": [
+      13.066404356834655,
+      77.6429182291031
+     ],
+     "end": [
+      13.067198635548682,
+      77.64326691627504
+     ],
+     "from_landmark": "w0307",
+     "to_landmark": "w0307",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 16,
+     "length_m": 167.44,
+     "start": [
+      13.06651931838565,
+      77.64256417751314
+     ],
+     "end": [
+      13.067935431281349,
+      77.64308989048006
+     ],
+     "from_landmark": "w0299",
+     "to_landmark": "w0299",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 17,
+     "length_m": 139.47,
+     "start": [
+      13.066644730925677,
+      77.64219939708711
+     ],
+     "end": [
+      13.067830921382196,
+      77.64261782169343
+     ],
+     "from_landmark": "w0297",
+     "to_landmark": "w0297",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 19,
+     "length_m": 62.38,
+     "start": [
+      13.06691907063486,
+      77.64138400554658
+     ],
+     "end": [
+      13.067449459874776,
+      77.64157176017763
+     ],
+     "from_landmark": "w0289",
+     "to_landmark": "w0289",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 21,
+     "length_m": 236.5,
+     "start": [
+      13.067355400782358,
+      77.64292895793916
+     ],
+     "end": [
+      13.066712662691584,
+      77.64501035213472
+     ],
+     "from_landmark": "w0182",
+     "to_landmark": "w0182",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 22,
+     "length_m": 136.58,
+     "start": [
+      13.067522616921886,
+      77.64341175556183
+     ],
+     "end": [
+      13.067203861058069,
+      77.64462947845459
+     ],
+     "from_landmark": "w0176",
+     "to_landmark": "w0176",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 25,
+     "length_m": 195.34,
+     "start": [
+      13.06796678424247,
+      77.64317572116853
+     ],
+     "end": [
+      13.067517391419242,
+      77.64491915702821
+     ],
+     "from_landmark": "w0170",
+     "to_landmark": "w0170",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 27,
+     "length_m": 129.37,
+     "start": [
+      13.068431852698039,
+      77.64365315437318
+     ],
+     "end": [
+      13.06814967643627,
+      77.64481186866762
+     ],
+     "from_landmark": "w0160",
+     "to_landmark": "w0160",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 28,
+     "length_m": 160.37,
+     "start": [
+      13.06872447959175,
+      77.64373898506166
+     ],
+     "end": [
+      13.068379597859096,
+      77.64517664909364
+     ],
+     "from_landmark": "w0185",
+     "to_landmark": "w0185",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 29,
+     "length_m": 100.41,
+     "start": [
+      13.067961558749216,
+      77.64341711997987
+     ],
+     "end": [
+      13.06882898911257,
+      77.6436746120453
+     ],
+     "from_landmark": "w0158",
+     "to_landmark": "w0158",
+     "work_type": "Others",
+     "other_work": "Asphalt Road and desilting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0204",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W0204",
+     "series": "S12971"
+    },
+    "section3_street_id": "W0204",
+    "note": ""
+   }
+  }
+ ]
+}

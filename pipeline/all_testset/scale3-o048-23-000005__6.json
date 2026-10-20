@@ -1,0 +1,148 @@
+{
+ "file": "o048-23-000005__6",
+ "job_from_filename": "o048-23-000005__6",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0139",
+    "W0201",
+    "W0146",
+    "W0203",
+    "W0139",
+    "W0205",
+    "W0201",
+    "W0203",
+    "W0139",
+    "W0205",
+    "W0277",
+    "W0273",
+    "W0267",
+    "W0261",
+    "W0259",
+    "W0257",
+    "W0268",
+    "W0271",
+    "W0265",
+    "W0263",
+    "W0255"
+   ],
+   "street_id": "W0182",
+   "segment_no": "61/S-W0182/S11980",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": "5th Crs",
+   "significant_landmark": "Masjid Street",
+   "total_length_m": 628.46,
+   "job_no": "048-23-00004",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at D.J. Halli, S.R Block Slum, Vishweshwaralah Layout & Muneshwara Temple Back side, SR Block Amudha Gully Slum, Velangana Church upto ITI Layout, Modi Garden, Old KEB road, 2nd Main, S.K. Garden upto Naval Mess Compound, Williams town, Srinivasnagar Slum, Thippu Mohalla Zanda Galli & surrounding area in ward no 32, Kavalbyrasandra & 48, Muneshwaranagar Package No 05, (Govt SI No: 25,20,28,57,43,44,58,61,40,46)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/W.O/000073/2022-23",
+   "work_order_date": "2022-12-03",
+   "extension_days": null,
+   "dlp_from": "2023-05-30",
+   "dlp_to": "2024-05-29",
+   "contractor_name": "SriAbbuSambasivaRoddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 122.64,
+     "start": [
+      13.003112766405103,
+      77.61160177135513
+     ],
+     "end": [
+      13.002012540798194,
+      77.61152306474887
+     ],
+     "from_landmark": "Masjid Street",
+     "to_landmark": "Masjid Street",
+     "work_type": "Periodic Manintainance",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 81.87,
+     "start": [
+      13.003058395343466,
+      77.61211001244214
+     ],
+     "end": [
+      13.003142435546469,
+      77.61135673796107
+     ],
+     "from_landmark": "Masjid Street",
+     "to_landmark": "Masjid Street",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 127.87,
+     "start": [
+      13.002127984137529,
+      77.61206349062694
+     ],
+     "end": [
+      13.003073264627258,
+      77.61190578931823
+     ],
+     "from_landmark": "Masjid Street",
+     "to_landmark": "Masjid Street",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 15,
+     "length_m": 146.46,
+     "start": [
+      13.000489606769117,
+      77.60849940995931
+     ],
+     "end": [
+      13.000890630692659,
+      77.60721176128774
+     ],
+     "from_landmark": "1st Main Williams Town",
+     "to_landmark": "1st Main Williams Town",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 16,
+     "length_m": 149.62,
+     "start": [
+      13.000548089452538,
+      77.60855520803567
+     ],
+     "end": [
+      13.000963733946577,
+      77.60724180645613
+     ],
+     "from_landmark": "1st Main Williams Town",
+     "to_landmark": "1st Main Williams Town",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0182",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0182",
+     "series": "S11980"
+    },
+    "section3_street_id": "W0182",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "file": "003-23-000004__3",
+ "job_from_filename": "003-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0074",
+    "W0115",
+    "W0076",
+    "W0103",
+    "W0072",
+    "W0109",
+    "W0105",
+    "W"
+   ],
+   "street_id": "W0074",
+   "segment_no": "4/S-W0074/S025013",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Om Shakthi Lyt 2nd Crs, Veera Anjaneya Temple Rd",
+   "significant_landmark": "B Sector and 4th B Cross",
+   "total_length_m": 524.38,
+   "job_no": "003-23-000004",
+   "work_name": "Improvements to roads, drains and other developmental works at Akshaya, Tirumala Nagar, Attur layout, Santhosh nagara, Muneshwara layout, Sri Sai layo",
+   "sanctioned_amount": 213500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-33/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2023-03-13",
+   "dlp_to": "2026-03-12",
+   "contractor_name": "K VENKATARAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.0,
+     "start": [
+      13.096729,
+      77.582602
+     ],
+     "end": [
+      13.096452,
+      77.583056
+     ],
+     "from_landmark": "WO072",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 86.96,
+     "start": [
+      13.096367,
+      77.58273
+     ],
+     "end": [
+      13.095644,
+      77.582417
+     ],
+     "from_landmark": "WO103",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 96.08,
+     "start": [
+      13.096745,
+      77.581868
+     ],
+     "end": [
+      13.096287,
+      77.582619
+     ],
+     "from_landmark": "WO074",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 122.34,
+     "start": [
+      13.099039,
+      77.582287
+     ],
+     "end": [
+      13.099677,
+      77.583208
+     ],
+     "from_landmark": "WO115",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 161.0,
+     "start": [
+      13.09973,
+      77.583349
+     ],
+     "end": [
+      13.098817,
+      77.584487
+     ],
+     "from_landmark": "WO121",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0074",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0074",
+     "series": "S025013"
+    },
+    "section3_street_id": "W0074",
+    "note": ""
+   }
+  }
+ ]
+}

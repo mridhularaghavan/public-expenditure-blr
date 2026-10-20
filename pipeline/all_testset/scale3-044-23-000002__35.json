@@ -1,0 +1,90 @@
+{
+ "file": "044-23-000002__35",
+ "job_from_filename": "044-23-000002__35",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0264",
+    "W0291",
+    "W0273",
+    "W0266",
+    "I0615",
+    "W0151",
+    "W0157",
+    "W0148",
+    "W0155",
+    "W0153",
+    "W0147"
+   ],
+   "street_id": "W0148",
+   "segment_no": "73/S-W0148/S13200",
+   "ward_no": 73,
+   "ward_name": "Kottegepalya",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Maruthi Markandeshwara Layout and surroundings",
+   "total_length_m": 238.11,
+   "job_no": "044-23-000002",
+   "work_name": "Maintenance and Improvements of culverts drains at selected roads of Rajeevigandhi Nagara Surrounding Areas in ward no.44, Veera Sindhura Lakshmana",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RRND/Wo/000133/2022-23",
+   "work_order_date": "2023-03-25",
+   "extension_days": 7,
+   "dlp_from": "2023-12-20",
+   "dlp_to": "2024-12-19",
+   "contractor_name": "Somashekar G",
+   "contractor_reg_no": "BBMPC1CIVIL122021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 140.4,
+     "start": [
+      12.995796197956818,
+      77.51293516152715
+     ],
+     "end": [
+      12.994550121241938,
+      77.51274083553568
+     ],
+     "from_landmark": "Maruthi Fastners",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 97.71,
+     "start": [
+      12.998718586994814,
+      77.51303976784244
+     ],
+     "end": [
+      12.99850997786819,
+      77.51391577725657
+     ],
+     "from_landmark": "Shree Lakshmi Nivasa",
+     "to_landmark": "Electric Pole",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Improvements to CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0148",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "73",
+     "kind": "S",
+     "street_id": "W0148",
+     "series": "S13200"
+    },
+    "section3_street_id": "W0148",
+    "note": ""
+   }
+  }
+ ]
+}

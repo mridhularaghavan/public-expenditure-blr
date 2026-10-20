@@ -1,0 +1,103 @@
+{
+ "file": "068-23-000001__13",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0090",
+    "W0147",
+    "W0278",
+    "W0285",
+    "W0301",
+    "W0287",
+    "W0069",
+    "W0060",
+    "W0067"
+   ],
+   "street_id": "W0067",
+   "segment_no": "102/S-W0067/S4277",
+   "ward_no": 102,
+   "ward_name": "Vrishabhavathi Nagar",
+   "zone": "West",
+   "street_name": "2nd Crs",
+   "significant_landmark": "CHENNIGAPPA LAYOUT AND SURROUNDING ROADS",
+   "total_length_m": 524.39,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-02-14",
+   "dlp_to": "2026-02-13",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 180.72,
+     "start": [
+      12.989587646056583,
+      77.524391412735
+     ],
+     "end": [
+      12.991140104028855,
+      77.52488493919374
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROAD AND DRAIN"
+    },
+    {
+     "n": 1,
+     "length_m": 230.87,
+     "start": [
+      12.98497725912926,
+      77.5276690721512
+     ],
+     "end": [
+      12.98561498214767,
+      77.52904236316682
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Road",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 112.8,
+     "start": [
+      12.991270781866548,
+      77.5275805592537
+     ],
+     "end": [
+      12.990369103386884,
+      77.52741962671281
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Others",
+     "other_work": "IMPROVEMENTS TO ROADS AND DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0067",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "102",
+     "kind": "S",
+     "street_id": "W0067",
+     "series": "S4277"
+    },
+    "section3_street_id": "W0067",
+    "note": ""
+   }
+  }
+ ]
+}

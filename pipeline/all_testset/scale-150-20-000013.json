@@ -1,0 +1,101 @@
+{
+ "file": "S084",
+ "job_from_filename": "150-20-000013",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0942",
+    "W1105",
+    "W0650",
+    "W1103",
+    "W0654",
+    "W1069"
+   ],
+   "street_id": "W0942",
+   "segment_no": "150/C-W0942/S022953",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 1st Crs",
+   "significant_landmark": "Muneshwara Temple and Vishriruthe Housee",
+   "total_length_m": 214.59,
+   "job_no": "150-20-000013",
+   "work_name": "Improvements to roads drains concrete road at Dharani Vasanth house road, Kaikondarahalli in ward no:150 Bellandur",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2019",
+   "work_order_no": "EE/MD/E-PMT/05-04/WO/453/2019-20",
+   "work_order_date": "2019-11-16",
+   "extension_days": null,
+   "dlp_from": "2023-01-10",
+   "dlp_to": "2024-01-09",
+   "contractor_name": "KRISHNAMURTHY P A",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 125.18,
+     "start": [
+      12.909645,
+      77.679531
+     ],
+     "end": [
+      12.910766,
+      77.679669
+     ],
+     "from_landmark": "W0650",
+     "to_landmark": "W0942",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 19.99,
+     "start": [
+      12.909655,
+      77.679342
+     ],
+     "end": [
+      12.909645,
+      77.679526
+     ],
+     "from_landmark": "W1105",
+     "to_landmark": "W1103",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 69.42,
+     "start": [
+      12.909038,
+      77.679321
+     ],
+     "end": [
+      12.909665,
+      77.679321
+     ],
+     "from_landmark": "W1069",
+     "to_landmark": "W0650",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0942",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W0942",
+     "series": "S022953"
+    },
+    "section3_street_id": "W0942",
+    "note": ""
+   }
+  }
+ ]
+}

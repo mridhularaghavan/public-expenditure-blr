@@ -1,0 +1,149 @@
+{
+ "file": "087-23-000010__1",
+ "job_from_filename": "087-23-000010",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0995",
+    "W0979",
+    "W0963",
+    "W0955",
+    "W0937",
+    "W0933",
+    "W0917",
+    "W0915",
+    "W0919",
+    "W0898"
+   ],
+   "street_id": "W0898",
+   "segment_no": "26/S-W0898/S5441",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "11th Crs",
+   "significant_landmark": "ACI Layout Main Road",
+   "total_length_m": 311.06,
+   "job_no": "087-23-000010",
+   "work_name": "Improvements to Drains and Roads in ACL Layout Surrounding Area in Ward-87 Medahalli",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/09/66/232/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2023-06-23",
+   "contractor_name": "BhaskarC",
+   "contractor_reg_no": "CBSC1CIVIL11524201",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 311.06,
+     "start": [
+      13.014791671906353,
+      77.67861574888231
+     ],
+     "end": [
+      13.014846551374948,
+      77.68148303031923
+     ],
+     "from_landmark": "9th Main ACI Layout Main Road",
+     "to_landmark": "Ramamurthy Nagar Main Road",
+     "work_type": "Others",
+     "other_work": "Missing Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0898",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0898",
+     "series": "S5441"
+    },
+    "section3_street_id": "W0898",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0995",
+    "W0912",
+    "W0979",
+    "W0912"
+   ],
+   "street_id": "W0979",
+   "segment_no": "26/S-W0979/S5324",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "ACL Layout 1st cross, 2nd cross",
+   "total_length_m": 114.13,
+   "job_no": "087-23-000010",
+   "work_name": "Improvements to Drains and Roads in ACL Layout Surrounding Area in ward No-87 Medahalli",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/09/66/232/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-03-23",
+   "dlp_to": "2023-06-23",
+   "contractor_name": "SriCBhaskar",
+   "contractor_reg_no": "cbsc1civil115242001",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.17,
+     "start": [
+      13.014776015709685,
+      77.68107981064661
+     ],
+     "end": [
+      13.014262232416604,
+      77.68109912557316
+     ],
+     "from_landmark": "9th cross ACL Layout",
+     "to_landmark": "Ramamurthy nagar Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 56.96,
+     "start": [
+      13.014753041675133,
+      77.68077721324153
+     ],
+     "end": [
+      13.01424134689467,
+      77.68080082010111
+     ],
+     "from_landmark": "9th Cross ACL Layout",
+     "to_landmark": "Ramamurthy Nagar Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0979",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0979",
+     "series": "S5324"
+    },
+    "section3_street_id": "W0979",
+    "note": ""
+   }
+  }
+ ]
+}

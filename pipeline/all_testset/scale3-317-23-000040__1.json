@@ -1,0 +1,73 @@
+{
+ "file": "317-23-000040__1",
+ "job_from_filename": "317-23-000040__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "RI-A13",
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "EAST",
+   "street_name": "C M H Rd",
+   "significant_landmark": "B channasandra main road and 100 Feet CMH Road",
+   "total_length_m": 2117.39,
+   "job_no": "317-23-000040",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of 12 Selected Arterial and sub arterial and other connecting roads of C V Raman Nagara constituency",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(RI-EAST)WO/06/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": null,
+   "dlp_from": "2023-11-01",
+   "dlp_to": "2026-01-10",
+   "contractor_name": "C R GIRISH (M/S RAM & Company",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 1242.42,
+     "start": [
+      13.005823,
+      77.652916
+     ],
+     "end": [
+      13.01226,
+      77.6621
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "CH: 1240 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 874.97,
+     "start": [
+      12.983952,
+      77.640547
+     ],
+     "end": [
+      12.976054,
+      77.640977
+     ],
+     "from_landmark": "Old Madars road",
+     "to_landmark": "CH: 837 Mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "RI-A13",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "RI-A13",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

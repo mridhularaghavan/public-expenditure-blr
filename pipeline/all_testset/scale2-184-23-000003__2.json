@@ -1,0 +1,137 @@
+{
+ "file": "184-23-000003__2",
+ "job_from_filename": "184-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0140",
+    "I0136",
+    "W0127",
+    "W0096",
+    "W0130",
+    "W0092",
+    "W0084",
+    "W0090",
+    "W0094",
+    "W0118",
+    "W0128",
+    "W0080",
+    "W0115",
+    "W0103",
+    "W0101",
+    "I0105",
+    "W0116",
+    "W0128",
+    "W0121",
+    "W0125",
+    "W0111",
+    "W0131",
+    "W0127",
+    "I0136",
+    "W0128",
+    "W0131"
+   ],
+   "street_id": "W0101",
+   "segment_no": "115/S-W0101/S12355",
+   "ward_no": 115,
+   "ward_name": "Vannarpete",
+   "zone": "East",
+   "street_name": "Mariamma Koil St",
+   "significant_landmark": "Central street",
+   "total_length_m": 385.46,
+   "job_no": "184-23-000003",
+   "work_name": "Improvements to Roads and Drains at central street Surrounding areas in ward no 184 vannarpete",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SN/AE/WO/79/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-17",
+   "dlp_to": "2024-06-16",
+   "contractor_name": "NandishgowdaGR",
+   "contractor_reg_no": "CBSC1CIVIL112662018",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 62.61,
+     "start": [
+      12.954563290443405,
+      77.61337369680406
+     ],
+     "end": [
+      12.954024817844171,
+      77.61320471763611
+     ],
+     "from_landmark": "central street",
+     "to_landmark": "dedend",
+     "work_type": "Concrete Road",
+     "other_work": "road work"
+    },
+    {
+     "n": 1,
+     "length_m": 115.51,
+     "start": [
+      12.955559318139553,
+      77.61281311511995
+     ],
+     "end": [
+      12.954578974093897,
+      77.61258244514467
+     ],
+     "from_landmark": "Mariyamma Temple Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Road Works"
+    },
+    {
+     "n": 2,
+     "length_m": 142.97,
+     "start": [
+      12.954806386915054,
+      77.61267364025116
+     ],
+     "end": [
+      12.954456118805265,
+      77.61393427848816
+     ],
+     "from_landmark": "Central Street",
+     "to_landmark": "Bazer Street",
+     "work_type": "Road",
+     "other_work": "Road Work"
+    },
+    {
+     "n": 3,
+     "length_m": 64.37,
+     "start": [
+      12.95451362554365,
+      77.61363923549654
+     ],
+     "end": [
+      12.953954241252154,
+      77.61348634958267
+     ],
+     "from_landmark": "Central Street",
+     "to_landmark": "dedend",
+     "work_type": "Road",
+     "other_work": "road work"
+    }
+   ],
+   "road": {
+    "road_key": "W0101",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "115",
+     "kind": "S",
+     "street_id": "W0101",
+     "series": "S12355"
+    },
+    "section3_street_id": "W0101",
+    "note": ""
+   }
+  }
+ ]
+}

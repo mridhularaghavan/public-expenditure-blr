@@ -1,0 +1,113 @@
+{
+ "file": "218-23-000010__1",
+ "job_from_filename": "218-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1179",
+    "W0884",
+    "W1049",
+    "W1081",
+    "W1053",
+    "W1057",
+    "W0894",
+    "W1067",
+    "W1047",
+    "W1059",
+    "W1061",
+    "W1063",
+    "W1065",
+    "W1069",
+    "W1055",
+    "W1051",
+    "W0860",
+    "W0125"
+   ],
+   "street_id": "W0125",
+   "segment_no": "184/S-W0125/S12014",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "THURAHALLI KABBALAMU TEMPLE AND AGS PARK AND RAJAGARDENIA",
+   "total_length_m": 411.69,
+   "job_no": "218-23-000010",
+   "work_name": "Improvements Roads, Drains at Turahalli and Gubbalala Surrounding area in Ward No 218 Subramanyapura",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BSD/ONLINEWO/250/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 3,
+   "dlp_from": "2023-09-14",
+   "dlp_to": "2024-09-14",
+   "contractor_name": "PRAKASH",
+   "contractor_reg_no": "CBSC1CIVIL120002020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 252.44,
+     "start": [
+      12.896801558922395,
+      77.53588065505029
+     ],
+     "end": [
+      12.897337540418901,
+      77.53759860992433
+     ],
+     "from_landmark": "KABBALAMMA TEMPLE",
+     "to_landmark": "THURAHALLI MAIN ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN R AND R"
+    },
+    {
+     "n": 3,
+     "length_m": 19.57,
+     "start": [
+      12.899248762652691,
+      77.53641575574876
+     ],
+     "end": [
+      12.899327198273804,
+      77.53656059503557
+     ],
+     "from_landmark": "TEMPLE",
+     "to_landmark": "4TH CROSS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 139.68,
+     "start": [
+      12.912799458467973,
+      77.53794729709627
+     ],
+     "end": [
+      12.91159161225309,
+      77.5375932455063
+     ],
+     "from_landmark": "GARMENT FACTORY ROAD",
+     "to_landmark": "1ST CROSS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN FLAGGINIG COURSE"
+    }
+   ],
+   "road": {
+    "road_key": "W0125",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0125",
+     "series": "S12014"
+    },
+    "section3_street_id": "W0125",
+    "note": ""
+   }
+  }
+ ]
+}

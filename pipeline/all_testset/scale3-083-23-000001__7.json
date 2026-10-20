@@ -1,0 +1,215 @@
+{
+ "file": "083-23-000001__7",
+ "job_from_filename": "083-23-000001__7",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0547",
+    "W0536",
+    "W0610",
+    "W0604",
+    "W0606",
+    "W0600",
+    "W0621",
+    "W"
+   ],
+   "street_id": "I0547",
+   "segment_no": "83/C-I0547/S033904",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 1st Crs, 2nd Crs, 6th Crs, 3rd Crs, Pattanduru Agrahara Rd",
+   "significant_landmark": "Papareddy layout, kenchareddy Layout, Rudrappa Layo",
+   "total_length_m": 1056.24,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply, UGD works coming under 110 villages in Kadugudi Ward no.83 and Haga",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09/WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-09-21",
+   "dlp_to": "2025-09-20",
+   "contractor_name": "Surya Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 59.66,
+     "start": [
+      12.978705,
+      77.769628
+     ],
+     "end": [
+      12.978705,
+      77.770177
+     ],
+     "from_landmark": "W0695",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 96.7,
+     "start": [
+      12.978937,
+      77.769518
+     ],
+     "end": [
+      12.978966,
+      77.770408
+     ],
+     "from_landmark": "W0695",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 109.56,
+     "start": [
+      12.983076,
+      77.769921
+     ],
+     "end": [
+      12.982297,
+      77.770039
+     ],
+     "from_landmark": "W0600",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 45.96,
+     "start": [
+      12.982522,
+      77.769469
+     ],
+     "end": [
+      12.98251,
+      77.769892
+     ],
+     "from_landmark": "W0621",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 48.59,
+     "start": [
+      12.982788,
+      77.769466
+     ],
+     "end": [
+      12.982771,
+      77.769913
+     ],
+     "from_landmark": "W0621",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 87.11,
+     "start": [
+      12.98306,
+      77.769463
+     ],
+     "end": [
+      12.982273,
+      77.769451
+     ],
+     "from_landmark": "W0600",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 231.12,
+     "start": [
+      12.980971,
+      77.768832
+     ],
+     "end": [
+      12.982949,
+      77.769093
+     ],
+     "from_landmark": "W0518",
+     "to_landmark": "CH:216 mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 149.54,
+     "start": [
+      12.980423,
+      77.767558
+     ],
+     "end": [
+      12.980381,
+      77.768894
+     ],
+     "from_landmark": "W0695",
+     "to_landmark": "CH:150 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 133.07,
+     "start": [
+      12.979887,
+      77.766847
+     ],
+     "end": [
+      12.980391,
+      77.767609
+     ],
+     "from_landmark": "W0596",
+     "to_landmark": "CH:145 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 94.93,
+     "start": [
+      12.982324,
+      77.758041
+     ],
+     "end": [
+      12.981479,
+      77.757889
+     ],
+     "from_landmark": "RI-A79",
+     "to_landmark": "CH:94 mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "I0547",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "C",
+     "street_id": "I0547",
+     "series": "S033904"
+    },
+    "section3_street_id": "I0547",
+    "note": ""
+   }
+  }
+ ]
+}

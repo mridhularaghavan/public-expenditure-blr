@@ -1,0 +1,133 @@
+{
+ "file": "208-23-000011__1",
+ "job_from_filename": "208-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0353",
+    "W0357",
+    "W0224",
+    "W0345",
+    "W0335",
+    "W0355",
+    "W0317"
+   ],
+   "street_id": "W0317",
+   "segment_no": "161/S-W0317/S12343",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": "4th Crs T G Lyt",
+   "significant_landmark": "TG layout Ittamadu",
+   "total_length_m": 451.55,
+   "job_no": "208-23-000011",
+   "work_name": "Improvements to roads and drains in TG Layout Maruthi Nagar and Surrounding area in ward No.208Deen Dayalu ward (Old Ward No.161 & 183)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/138/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 84,
+   "dlp_from": "2023-10-12",
+   "dlp_to": "2024-10-11",
+   "contractor_name": "CheluvrajuD",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 74.26,
+     "start": [
+      12.918097899915574,
+      77.53910817572073
+     ],
+     "end": [
+      12.918752789627188,
+      77.53924225125284
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Cross Roadd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 11,
+     "length_m": 42.28,
+     "start": [
+      12.917586823300224,
+      77.5392788173591
+     ],
+     "end": [
+      12.917956462518978,
+      77.53937023242027
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 2,
+     "length_m": 90.9,
+     "start": [
+      12.921766105820359,
+      77.54250643073904
+     ],
+     "end": [
+      12.921003067299017,
+      77.54220658910938
+     ],
+     "from_landmark": "19th cross",
+     "to_landmark": "23rd Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 2,
+     "length_m": 94.05,
+     "start": [
+      12.919957814217042,
+      77.53963593323738
+     ],
+     "end": [
+      12.91913534300902
+     ],
+     "from_landmark": "50 feet road",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 14,
+     "length_m": 150.06,
+     "start": [
+      12.921353596236441,
+      77.54005280751213
+     ],
+     "end": [
+      12.920034533828234,
+      77.53976380714214
+     ],
+     "from_landmark": "50 feet road",
+     "to_landmark": "SLV Mart",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0317",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0317",
+     "series": "S12343"
+    },
+    "section3_street_id": "W0317",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "file": "047-23-000001__1",
+ "job_from_filename": "047-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0169",
+    "10173",
+    "W0171",
+    "10206",
+    "W0167",
+    "W0165",
+    "W0055",
+    "W"
+   ],
+   "street_id": "W0169",
+   "segment_no": "47/C-W0169/5021115",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "EAST",
+   "street_name": "NA",
+   "significant_landmark": "Near Masjid",
+   "total_length_m": 476.17,
+   "job_no": "047-23-000001",
+   "work_name": "Flood Prevention & Improvements of Workjs DJ Halli Main Road & Surroundings area in War dNo 47 DJ Halli",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE(PN)/TEND/WO/000054/2022-23",
+   "work_order_date": "2022-10-10",
+   "extension_days": null,
+   "dlp_from": "2022-12-14",
+   "dlp_to": "2023-12-15",
+   "contractor_name": "K Narayana Swamy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 41.52,
+     "start": [
+      13.013211,
+      77.602742
+     ],
+     "end": [
+      13.012847,
+      77.602549
+     ],
+     "from_landmark": "Bangaragiri Main Road",
+     "to_landmark": "6th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 110.39,
+     "start": [
+      13.014363,
+      77.602597
+     ],
+     "end": [
+      13.013394,
+      77.602351
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "5th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 110.49,
+     "start": [
+      13.014323,
+      77.602788
+     ],
+     "end": [
+      13.013349,
+      77.602562
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "4th Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 100.97,
+     "start": [
+      13.014168,
+      77.603185
+     ],
+     "end": [
+      13.013296,
+      77.602988
+     ],
+     "from_landmark": "Modi Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 112.8,
+     "start": [
+      13.013445,
+      77.601945
+     ],
+     "end": [
+      13.013219,
+      77.602959
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "3rd Cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0169",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "C",
+     "street_id": "W0169",
+     "series": "5021115"
+    },
+    "section3_street_id": "W0169",
+    "note": ""
+   }
+  }
+ ]
+}

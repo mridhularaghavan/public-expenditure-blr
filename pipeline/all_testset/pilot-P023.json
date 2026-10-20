@@ -1,0 +1,68 @@
+{
+ "file": "P023.pdf",
+ "job_from_filename": "107-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "ward_no": 82,
+   "ward_name": "Garudachar Palya",
+   "zone": "Mahadevapura",
+   "street_id": [
+    "W0316",
+    "W0289",
+    "W0303",
+    "W0310"
+   ],
+   "segment_no": "82/S-W0316/S13123",
+   "total_length_m": 259.4,
+   "job_no": "107-23-000007",
+   "work_name": "Improvements to roads, drains and culverts at chikkanna layout and surrounding areas in ward no-107 Garudacharpalya",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/MD/E-PMT/16-30/WO/312/ 2023-24",
+   "work_order_date": "2023-12-26",
+   "extension_days": 0,
+   "dlp_from": "2024-04-22",
+   "dlp_to": "2025-04-21",
+   "contractor_name": "SriKrishnamurthyPAContractor",
+   "contractor_reg_no": "SC1CIVIL148682020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 93.48,
+     "start": [
+      12.991686615994913,
+      77.6921490316604
+     ],
+     "end": [
+      12.991937453802018,
+      77.69132551811325
+     ],
+     "from_landmark": "Chikkanna layout 2nd cross LHS",
+     "to_landmark": "CH 00 to CH 92",
+     "work_type": "Others",
+     "other_work": "Asphalt road CC Drain and Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 72.44,
+     "start": [
+      12.992236750260261,
+      77.6921269398661
+     ],
+     "end": [
+      12.992430103997265,
+      77.69148851568299
+     ],
+     "from_landmark": "Chikkanna layout 4th cross",
+     "to_landmark": "CH 00 to CH 72",
+     "work_type": "Others",
+     "other_work": "Desilt of Drain and Slabs"
+    }
+   ]
+  }
+ ],
+ "_converted_from": "extracted/P023.json"
+}

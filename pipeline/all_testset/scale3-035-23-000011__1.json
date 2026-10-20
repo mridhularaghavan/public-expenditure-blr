@@ -1,0 +1,88 @@
+{
+ "file": "035-23-000011__1",
+ "job_from_filename": "035-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2230",
+    "W2849",
+    "W1964",
+    "W1976",
+    "W1978",
+    "W1998",
+    "W1994",
+    "W1968",
+    "W2455"
+   ],
+   "street_id": "W2465",
+   "segment_no": "198/S-W2465/S12343",
+   "ward_no": 198,
+   "ward_name": "Hemmigepura",
+   "zone": "RR Nagara",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Cococola Factory Road Beside and road Cross road",
+   "total_length_m": 596.37,
+   "job_no": "035-23-000011",
+   "work_name": "Comprehensive Development of roads drains in MM Colony and Surrounding areas of Ward No.35, Hemmigepura at RR Nagara Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(Proj)/RRN/WO./102/2022-23",
+   "work_order_date": "2023-11-24",
+   "extension_days": 0,
+   "dlp_from": "2023-11-06",
+   "dlp_to": "2024-11-05",
+   "contractor_name": "Ramalingu",
+   "contractor_reg_no": "12548",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 392.28,
+     "start": [
+      12.863208842930222,
+      77.52596498259189
+     ],
+     "end": [
+      12.86012733566033,
+      77.52715707003453
+     ],
+     "from_landmark": "W2230",
+     "to_landmark": "Road dead end",
+     "work_type": "Asphalting",
+     "other_work": "W2849 392Mtrs"
+    },
+    {
+     "n": 5,
+     "length_m": 204.09,
+     "start": [
+      12.87466761583366,
+      77.53803133440317
+     ],
+     "end": [
+      12.87302810103966,
+      77.53718495294098
+     ],
+     "from_landmark": "R1S192",
+     "to_landmark": "W2465 204Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road at W2465 Total length 204 Mtrs"
+    }
+   ],
+   "road": {
+    "road_key": "W2465",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "198",
+     "kind": "S",
+     "street_id": "W2465",
+     "series": "S12343"
+    },
+    "section3_street_id": "W2465",
+    "note": ""
+   }
+  }
+ ]
+}

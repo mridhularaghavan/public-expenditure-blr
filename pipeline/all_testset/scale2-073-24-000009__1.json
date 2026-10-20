@@ -1,0 +1,67 @@
+{
+ "file": "073-24-000009__1",
+ "job_from_filename": "073-24-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0137",
+    "W0135",
+    "W0133",
+    "W0131",
+    "W0066"
+   ],
+   "street_id": "W0066",
+   "segment_no": "61/S-W0066/S13147",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "AK Colony",
+   "total_length_m": 91.57,
+   "job_no": "073-24-000009",
+   "work_name": "Improvements To CC Road In A.K Colony 5th Cross And Surrounding Area In Ward No 73 (Old Ward No 61) S.K Garden (Block No 32)",
+   "sanctioned_amount": 1268000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/TEND/WO/000012/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-28",
+   "dlp_to": "2025-03-27",
+   "contractor_name": "LGangadhar",
+   "contractor_reg_no": "13",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 91.57,
+     "start": [
+      13.007867103527659,
+      77.61283156653337
+     ],
+     "end": [
+      13.00814279931877,
+      77.61203537042994
+     ],
+     "from_landmark": "Tannery Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0066",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0066",
+     "series": "S13147"
+    },
+    "section3_street_id": "W0066",
+    "note": ""
+   }
+  }
+ ]
+}

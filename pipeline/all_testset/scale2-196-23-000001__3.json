@@ -1,0 +1,390 @@
+{
+ "file": "196-23-000001__3",
+ "job_from_filename": "196-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0711",
+    "W0709",
+    "W0713",
+    "W0703",
+    "W0529",
+    "W0547",
+    "W0543",
+    "W0541",
+    "W0707",
+    "W0713",
+    "W0529",
+    "W0539",
+    "W0422",
+    "W0531",
+    "W0537",
+    "W0535",
+    "W0529",
+    "W0412",
+    "W0531",
+    "W0668",
+    "W0819",
+    "W0662",
+    "W0672",
+    "W0654",
+    "W0811",
+    "W0062",
+    "W0805",
+    "W0811",
+    "W1185",
+    "W1183",
+    "W1183",
+    "W0872",
+    "W1327",
+    "W0978",
+    "W0907",
+    "W1325",
+    "W0839",
+    "W0566",
+    "W0685",
+    "W0725",
+    "W0697",
+    "W0689",
+    "W0701",
+    "W0612",
+    "W0691",
+    "W0725",
+    "W0612",
+    "W0697",
+    "W0612",
+    "W0691",
+    "W0689",
+    "W0612",
+    "W1323",
+    "W1042",
+    "W1044"
+   ],
+   "street_id": "W1183",
+   "segment_no": "196/S-W1183/S3090",
+   "ward_no": 196,
+   "ward_name": "Anjanapura",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Anjanapura",
+   "total_length_m": 2202.29,
+   "job_no": "196-23-000001",
+   "work_name": "Comprehensive Development of roads, drains and other allied works at ward no 196 Anjanapura.",
+   "sanctioned_amount": 160000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/77/2022-23",
+   "work_order_date": "2022-09-05",
+   "extension_days": 1,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2026-05-05",
+   "contractor_name": "MsNandiCinstructionYogesh",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 335.21,
+     "start": [
+      12.869395688213626,
+      77.5662660598755
+     ],
+     "end": [
+      12.868787738865182,
+      77.56399154663086
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 128.62,
+     "start": [
+      12.869645404615774,
+      77.56526157259943
+     ],
+     "end": [
+      12.870442926538521,
+      77.56459772586824
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 39.6,
+     "start": [
+      12.870340948466886,
+      77.56477475166322
+     ],
+     "end": [
+      12.870656034426158,
+      77.56484583020212
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 121.22,
+     "start": [
+      12.862705549433668,
+      77.56192356348039
+     ],
+     "end": [
+      12.86169358013473,
+      77.56150782108308
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 68.99,
+     "start": [
+      12.86254604033192,
+      77.56185114383699
+     ],
+     "end": [
+      12.86275784747775,
+      77.56125301122667
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 19,
+     "length_m": 213.98,
+     "start": [
+      12.861690965221687,
+      77.56146222352982
+     ],
+     "end": [
+      12.859884053799542,
+      77.56078630685806
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 20,
+     "length_m": 32.03,
+     "start": [
+      12.859779456502652,
+      77.56072193384172
+     ],
+     "end": [
+      12.859894513526827,
+      77.56045103073122
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 31 mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 16,
+     "length_m": 40.01,
+     "start": [
+      12.860999319767021,
+      77.566085010767
+     ],
+     "end": [
+      12.860796663365319,
+      77.56583690643312
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 17,
+     "length_m": 233.74,
+     "start": [
+      12.863348814618266,
+      77.56932914257051
+     ],
+     "end": [
+      12.862841524325598,
+      77.57141053676607
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 14,
+     "length_m": 38.36,
+     "start": [
+      12.861181056659026,
+      77.56580203771593
+     ],
+     "end": [
+      12.861505306326523,
+      77.5659227371216
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chianage upto 37 mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 15,
+     "length_m": 54.62,
+     "start": [
+      12.861296113040602,
+      77.56541848182678
+     ],
+     "end": [
+      12.860830657353798,
+      77.5652575492859
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Road"
+    },
+    {
+     "n": 18,
+     "length_m": 159.37,
+     "start": [
+      12.867969292898742,
+      77.569597363472
+     ],
+     "end": [
+      12.86852886966298,
+      77.5682455301285
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath Layering"
+    },
+    {
+     "n": 1,
+     "length_m": 250.43,
+     "start": [
+      12.866944270541241,
+      77.56159096956254
+     ],
+     "end": [
+      12.866185960489238,
+      77.56376624107362
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 250 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 110.4,
+     "start": [
+      12.86632716322433,
+      77.5634390115738
+     ],
+     "end": [
+      12.867278972179783,
+      77.56372869014741
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 110 mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 113.99,
+     "start": [
+      12.866489284785134,
+      77.5629723072052
+     ],
+     "end": [
+      12.86747770106636,
+      77.56325125694276
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 114 mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 93.62,
+     "start": [
+      12.866606953594276,
+      77.56267726421358
+     ],
+     "end": [
+      12.867417559446253,
+      77.56291061639787
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 93 mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 137.39,
+     "start": [
+      12.866716777766346,
+      77.56232857704164
+     ],
+     "end": [
+      12.86790392169998,
+      77.56267994642258
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 137 mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 30.71,
+     "start": [
+      12.85963563514828,
+      77.56449714303017
+     ],
+     "end": [
+      12.859367604222458,
+      77.56442874670029
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainageupto 29 mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W1183",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "196",
+     "kind": "S",
+     "street_id": "W1183",
+     "series": "S3090"
+    },
+    "section3_street_id": "W1183",
+    "note": ""
+   }
+  }
+ ]
+}

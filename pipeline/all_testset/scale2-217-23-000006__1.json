@@ -1,0 +1,159 @@
+{
+ "file": "217-23-000006__1",
+ "job_from_filename": "217-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0632",
+    "W0621",
+    "W0640",
+    "W0642",
+    "W0619",
+    "W0638",
+    "W0657",
+    "W0630",
+    "W0636",
+    "W0621",
+    "W0619",
+    "W0632",
+    "W0640",
+    "W0655",
+    "W0619",
+    "W0657"
+   ],
+   "street_id": "W0621",
+   "segment_no": "184/S-W0621/S12923",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": "41st Main Rd Mestri Munivenkatappas House Rd",
+   "significant_landmark": "VAISHNAVI LAYOUT",
+   "total_length_m": 458.4,
+   "job_no": "217-23-000006",
+   "work_name": "PROVIDING CC ROAD AND CC DRAIN IN VAISHNAVI LAYOUT IN WARD NO 217 UTTARAHALLI",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BSD/ONLINEWO/190/2022-23",
+   "work_order_date": "2023-02-24",
+   "extension_days": 3,
+   "dlp_from": "2023-12-20",
+   "dlp_to": "2024-12-20",
+   "contractor_name": "SRIVRAGHURAM",
+   "contractor_reg_no": "BBMPC1CIVIL232022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 52.76,
+     "start": [
+      12.903306466511006,
+      77.54370063543321
+     ],
+     "end": [
+      12.903011030243192,
+      77.54408150911333
+     ],
+     "from_landmark": "W0621",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 24.97,
+     "start": [
+      12.902909065432597,
+      77.54317492246628
+     ],
+     "end": [
+      12.902804486096466,
+      77.54337877035142
+     ],
+     "from_landmark": "W0641",
+     "to_landmark": "DEAD END",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 31.98,
+     "start": [
+      12.903026717133447,
+      77.5430327653885
+     ],
+     "end": [
+      12.902796642644507,
+      77.54285573959352
+     ],
+     "from_landmark": "W0638",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 5,
+     "length_m": 216.07,
+     "start": [
+      12.903999302407327,
+      77.54422903060915
+     ],
+     "end": [
+      12.902360023430184,
+      77.54318565130234
+     ],
+     "from_landmark": "SUBRAMANYAPURA MAIN ROAD",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN R AND R"
+    },
+    {
+     "n": 7,
+     "length_m": 84.38,
+     "start": [
+      12.902770497802834,
+      77.54113912582399
+     ],
+     "end": [
+      12.902111646890294,
+      77.54075288772584
+     ],
+     "from_landmark": "W0644",
+     "to_landmark": "APPROACH",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 48.24,
+     "start": [
+      12.902791413676393,
+      77.54287719726564
+     ],
+     "end": [
+      12.90259009832074,
+      77.54327148199083
+     ],
+     "from_landmark": "W0641",
+     "to_landmark": "BBMP PU COLLEGE ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN R AND R"
+    }
+   ],
+   "road": {
+    "road_key": "W0621",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W0621",
+     "series": "S12923"
+    },
+    "section3_street_id": "W0621",
+    "note": ""
+   }
+  }
+ ]
+}

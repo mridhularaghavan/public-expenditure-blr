@@ -1,0 +1,240 @@
+{
+ "file": "026-23-000002__4",
+ "job_from_filename": "026-23-000002__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0862",
+    "W0995",
+    "W0619",
+    "W0621",
+    "W1021",
+    "W0999",
+    "W0977",
+    "W0884",
+    "W0967",
+    "W0965",
+    "W0998",
+    "W0888",
+    "W0953",
+    "W0890",
+    "W0921",
+    "W0892",
+    "W0921",
+    "W0900"
+   ],
+   "street_id": "W0997",
+   "segment_no": "26/S-W0997/S11954",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Adithya layout",
+   "total_length_m": 1221.0,
+   "job_no": "026-23-000002",
+   "work_name": "Improvements to Roads and Drains, Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26 (Consisting of 3 Works) (Package-5) (GO Sl.No 10, 11 & 12) 1) P&T Layout ,Kowdenahalli,Shanthi Layout ,New Manjunatha Layout roads and Surrounding area Balance roads2) Sir.M.V Nagara ,New Manjunatha Layout ,Adithya layout, Priyadarshini Layout, Gangoosa layout, Chandravada Layout, Vinayaka Layout & Surrounding roads in Ward No-26.,3) N.R.I Layout,M.R Riches Garden and Extensions Balance Roads & Surrounding Area roads in Ward No-26.",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/NPW/04(05)/06/2022-2023",
+   "work_order_date": "2022-07-12",
+   "extension_days": 0,
+   "dlp_from": "2023-03-24",
+   "dlp_to": "2026-03-24",
+   "contractor_name": "SRIMUNIVENKATAPPAVENKATACHALAPATHI",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 238.06,
+     "start": [
+      13.014493754579128,
+      77.67846554517747
+     ],
+     "end": [
+      13.014922337287787,
+      77.67633318901063
+     ],
+     "from_landmark": "w0862",
+     "to_landmark": "w0862",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 15,
+     "length_m": 54.06,
+     "start": [
+      13.014760312204555,
+      77.68108606338502
+     ],
+     "end": [
+      13.014274236319421,
+      77.68109679222108
+     ],
+     "from_landmark": "w0995",
+     "to_landmark": "w0995",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 3,
+     "length_m": 18.27,
+     "start": [
+      13.020189728115351,
+      77.67883736640216
+     ],
+     "end": [
+      13.020155755844858,
+      77.6790023222566
+     ],
+     "from_landmark": "w0619",
+     "to_landmark": "w0619",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 19.92,
+     "start": [
+      13.020182868330345,
+      77.6790475845337
+     ],
+     "end": [
+      13.020359262741728,
+      77.67907977104188
+     ],
+     "from_landmark": "w0621",
+     "to_landmark": "w0621",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 124.23,
+     "start": [
+      13.016210694260998,
+      77.68050938844682
+     ],
+     "end": [
+      13.016155815094429,
+      77.68165469169618
+     ],
+     "from_landmark": "w0884",
+     "to_landmark": "w0884",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 6,
+     "length_m": 48.29,
+     "start": [
+      13.016181948032404,
+      77.68045306205751
+     ],
+     "end": [
+      13.015748140905249,
+      77.68047451972963
+     ],
+     "from_landmark": "w0967",
+     "to_landmark": "w0967",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 7,
+     "length_m": 21.82,
+     "start": [
+      13.016012083886302,
+      77.6800037920475
+     ],
+     "end": [
+      13.016208080967619,
+      77.68001317977907
+     ],
+     "from_landmark": "w0953",
+     "to_landmark": "w0953",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 196.18,
+     "start": [
+      13.015468517836524,
+      77.67867475748064
+     ],
+     "end": [
+      13.015502490749567,
+      77.68048524856569
+     ],
+     "from_landmark": "w0890",
+     "to_landmark": "w0890",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 9,
+     "length_m": 214.75,
+     "start": [
+      13.015225480707473,
+      77.67865329980852
+     ],
+     "end": [
+      13.015209800884511,
+      77.68063545227052
+     ],
+     "from_landmark": "w0892",
+     "to_landmark": "w0892",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 17.18,
+     "start": [
+      13.015183667844033,
+      77.67943114042284
+     ],
+     "end": [
+      13.01502948284917,
+      77.67942041158678
+     ],
+     "from_landmark": "w0921",
+     "to_landmark": "w0921",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 131.37,
+     "start": [
+      13.014397062036299,
+      77.67944991588594
+     ],
+     "end": [
+      13.014376155535604,
+      77.68066227436067
+     ],
+     "from_landmark": "w0900",
+     "to_landmark": "w0900",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0997",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0997",
+     "series": "S11954"
+    },
+    "section3_street_id": "W0997",
+    "note": ""
+   }
+  }
+ ]
+}

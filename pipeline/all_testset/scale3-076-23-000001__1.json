@@ -1,0 +1,123 @@
+{
+ "file": "076-23-000001__1",
+ "job_from_filename": "076-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0122",
+    "W0187",
+    "W0159",
+    "W0149",
+    "W0165",
+    "W0191",
+    "W0155",
+    "W0179",
+    "W0189",
+    "W0122",
+    "W0175",
+    "W0143",
+    "W0187",
+    "W0159",
+    "W0149",
+    "W0165",
+    "W0193",
+    "W0191",
+    "W0155",
+    "W0145",
+    "W0179",
+    "W0189",
+    "W0102",
+    "W0119",
+    "W0145",
+    "W0117",
+    "W0123",
+    "W0121"
+   ],
+   "street_id": "W0102",
+   "segment_no": "48/S-W0102/S11942",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "4th Crs, Mailk Sab Rd",
+   "significant_landmark": "Shivraj Road",
+   "total_length_m": 560.17,
+   "job_no": "076-23-000030",
+   "work_name": "Improvements To Drain And Footpath In SHampura Main Road From Muneshwara Temple To SWD Drain IN Ward No 76 Muneshwaranagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/WO/000145/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-29",
+   "contractor_name": "BVMuniraju",
+   "contractor_reg_no": "BBMP/PWD: 234",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 158.55,
+     "start": [
+      13.011084249097827,
+      77.61293198000638
+     ],
+     "end": [
+      13.011621555793868,
+      77.61157638187517
+     ],
+     "from_landmark": "Shampura Road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 242.63,
+     "start": [
+      13.0108024517083,
+      77.61343453423194
+     ],
+     "end": [
+      13.011664117927737,
+      77.61138183857666
+     ],
+     "from_landmark": "Shampura Road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 158.99,
+     "start": [
+      13.012979467021164,
+      77.61183073942179
+     ],
+     "end": [
+      13.013461462656169,
+      77.61044907181379
+     ],
+     "from_landmark": "Muneshwaranagar Road",
+     "to_landmark": "SR Block Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0102",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0102",
+     "series": "S11942"
+    },
+    "section3_street_id": "W0102",
+    "note": ""
+   }
+  }
+ ]
+}

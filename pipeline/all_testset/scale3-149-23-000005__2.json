@@ -1,0 +1,181 @@
+{
+ "file": "149-23-000005__2",
+ "job_from_filename": "149-23-000005__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0967",
+    "W0584",
+    "W0971",
+    "W0969",
+    "W0586",
+    "W0842",
+    "W0685"
+   ],
+   "street_id": "W0967",
+   "segment_no": "150/C-W0967/S092837",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA",
+   "significant_landmark": "Balaji Layout, Ave Road, and Cross roads",
+   "total_length_m": 994.55,
+   "job_no": "149-23-000005",
+   "work_name": "Restoration and Re-construction of Deteriorated road due to BWSSB water supply ,UGD works coming under 110 villages in Varthur Ward no.149 and",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/12-P-01/31/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-07-07",
+   "dlp_to": "2025-07-06",
+   "contractor_name": "H B RAJENDRA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 231.17,
+     "start": [
+      12.919099,
+      77.66846
+     ],
+     "end": [
+      12.921112,
+      77.669031
+     ],
+     "from_landmark": "M0120",
+     "to_landmark": "CH:230 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 89.17,
+     "start": [
+      12.908859,
+      77.663792
+     ],
+     "end": [
+      12.90876,
+      77.664608
+     ],
+     "from_landmark": "M0158",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 89.84,
+     "start": [
+      12.908349,
+      77.663728
+     ],
+     "end": [
+      12.908266,
+      77.664551
+     ],
+     "from_landmark": "M0158",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 89.75,
+     "start": [
+      12.907659,
+      77.66365
+     ],
+     "end": [
+      12.90756,
+      77.664471
+     ],
+     "from_landmark": "M0158",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 77.23,
+     "start": [
+      12.914327,
+      77.668171
+     ],
+     "end": [
+      12.914066,
+      77.668831
+     ],
+     "from_landmark": "W0969",
+     "to_landmark": "CH:60 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 74.38,
+     "start": [
+      12.914236,
+      77.667492
+     ],
+     "end": [
+      12.914848,
+      77.667776
+     ],
+     "from_landmark": "W0584",
+     "to_landmark": "CH:66 Mtrs",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 83.34,
+     "start": [
+      12.912998,
+      77.666044
+     ],
+     "end": [
+      12.912406,
+      77.665897
+     ],
+     "from_landmark": "M0158",
+     "to_landmark": "W0957",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 259.77,
+     "start": [
+      12.912173,
+      77.666259
+     ],
+     "end": [
+      12.914151,
+      77.667534
+     ],
+     "from_landmark": "W0584",
+     "to_landmark": "CH:250 Mtrs",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0967",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "C",
+     "street_id": "W0967",
+     "series": "S092837"
+    },
+    "section3_street_id": "W0967",
+    "note": ""
+   }
+  }
+ ]
+}

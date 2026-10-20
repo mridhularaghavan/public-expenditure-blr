@@ -1,0 +1,113 @@
+{
+ "file": "053-23-000001__1",
+ "job_from_filename": "053-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0269",
+    "W0268"
+   ],
+   "street_id": "W0269",
+   "segment_no": "53/S-W0269/S12221",
+   "ward_no": 53,
+   "ward_name": "Basavanapura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Third Main Domanic Layout,second Main Friends Layout",
+   "total_length_m": 315.35,
+   "job_no": "053-23-000001",
+   "work_name": "Improvements to Roads and Drains & Restoration of BWSSB Road Cut Portions at Different Layouts & Surrounding area roads of Ward No-53 Basavanapura 1)Medahalli Surrounding Areas . 2)Annapoorneshwari Layout,Friends layout,and Nagarajana Layout and Seegehalli Surrounding Areas.",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04(13)/94/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2022-09-22",
+   "dlp_to": "2023-07-21",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 70.15,
+     "start": [
+      13.018455503088271,
+      77.71863967180253
+     ],
+     "end": [
+      13.019082687019289,
+      77.71856993436815
+     ],
+     "from_landmark": "W0252",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain and CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 245.2,
+     "start": [
+      13.017627095213095,
+      77.72003978490831
+     ],
+     "end": [
+      13.01772378649584,
+      77.72230088710786
+     ],
+     "from_landmark": "W0277",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "Desilting Culvert and Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0269",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "53",
+     "kind": "S",
+     "street_id": "W0269",
+     "series": "S12221"
+    },
+    "section3_street_id": "W0269",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Handwritten notes / additional page",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "053-23-000001",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

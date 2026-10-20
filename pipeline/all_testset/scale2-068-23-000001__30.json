@@ -1,0 +1,91 @@
+{
+ "file": "068-23-000001__30",
+ "job_from_filename": "068-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0142",
+    "W0201",
+    "W0207",
+    "W0311",
+    "W0140",
+    "W0203",
+    "W0283",
+    "W0279",
+    "W0212",
+    "W0281",
+    "W0277",
+    "W0267",
+    "W0269"
+   ],
+   "street_id": "W0212",
+   "segment_no": "75/S-W0212/S12438",
+   "ward_no": 75,
+   "ward_name": "Shankar Mutt",
+   "zone": "West",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "SHANKARMUTT",
+   "total_length_m": 496.16,
+   "job_no": "068-23-000001",
+   "work_name": "PACKAGE-4 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.68 74 75 & 102",
+   "sanctioned_amount": 371700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/79/2022-23",
+   "work_order_date": "2022-10-19",
+   "extension_days": 0,
+   "dlp_from": "2023-11-10",
+   "dlp_to": "2026-11-10",
+   "contractor_name": "NIJAGUNAGOWDA",
+   "contractor_reg_no": "BBMP/PWD: 3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 214.15,
+     "start": [
+      12.99950198324155,
+      77.53775552437399
+     ],
+     "end": [
+      12.998743122609744,
+      77.5394989479685
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "IMPROVEMENTS TO CC DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 282.01,
+     "start": [
+      12.997018443171552,
+      77.53421165904581
+     ],
+     "end": [
+      12.997332456930765,
+      77.53677985611002
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Desilting of drains and Improvements to drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0212",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "75",
+     "kind": "S",
+     "street_id": "W0212",
+     "series": "S12438"
+    },
+    "section3_street_id": "W0212",
+    "note": ""
+   }
+  }
+ ]
+}

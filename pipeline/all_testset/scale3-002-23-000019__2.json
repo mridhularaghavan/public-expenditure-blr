@@ -1,0 +1,81 @@
+{
+ "file": "002-23-000019__2",
+ "job_from_filename": "002-23-000019__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0197",
+    "W0043"
+   ],
+   "street_id": "W0197",
+   "segment_no": "2/S-W0197/S12338",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "KEB Layout nd Cross and ISRO Layout",
+   "total_length_m": 172.43,
+   "job_no": "002-23-000019",
+   "work_name": "Construction of CC Road at Harohalli village in Chowdeshwari Ward No:02 of Yelahanka Sub Division",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-19/WO-01/2023-24",
+   "work_order_date": "2023-10-20",
+   "extension_days": null,
+   "dlp_from": "2023-11-24",
+   "dlp_to": "2024-11-23",
+   "contractor_name": "AkshayKumarHBAkshayconstructions",
+   "contractor_reg_no": "CBSC2CIVIL86942022",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 93.13,
+     "start": [
+      13.127749625764519,
+      77.58179605007173
+     ],
+     "end": [
+      13.128585500304471,
+      77.58174240589143
+     ],
+     "from_landmark": "KEB Layout 2nd Cross",
+     "to_landmark": "KEB Layout 2nd Cross",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 79.3,
+     "start": [
+      13.137560523918287,
+      77.58018940687181
+     ],
+     "end": [
+      13.136910133057379,
+      77.57988899946214
+     ],
+     "from_landmark": "ISRO Layout 1st main road",
+     "to_landmark": "ISRO Layout 1st main road",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0197",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0197",
+     "series": "S12338"
+    },
+    "section3_street_id": "W0197",
+    "note": ""
+   }
+  }
+ ]
+}

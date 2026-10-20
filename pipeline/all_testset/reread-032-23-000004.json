@@ -1,0 +1,134 @@
+{
+ "file": "WB-RH--25435894-RH 032-23-004.pdf",
+ "job_from_filename": "032-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0894",
+    "W0904",
+    "W0906",
+    "W1237",
+    "W1219",
+    "W1225",
+    "W1245",
+    "W1217",
+    "W1251",
+    "W1227",
+    "W1249",
+    "W1243",
+    "W1223",
+    "W0904",
+    "W0898",
+    "W0906",
+    "W0904",
+    "W1251",
+    "W0601",
+    "W0404",
+    "W0398",
+    "W0396"
+   ],
+   "street_id": "W0601",
+   "segment_no": "130/S-W0601/S12761",
+   "ward_no": 130,
+   "ward_name": "Ullalu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Jnanabharathi Layout and Surrounding area",
+   "total_length_m": 619.0,
+   "job_no": "032-23-000004",
+   "work_name": "Maintenance of Footpath, Construction of Culverts and Drains in Jnanabharathi Layout and Surrounding area in ward No.32, Ullal",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KEN/Online W.O/106/2022-23",
+   "work_order_date": "2023-02-09",
+   "extension_days": 0,
+   "dlp_from": "2024-01-08",
+   "dlp_to": "2024-04-07",
+   "contractor_name": "MSathish",
+   "contractor_reg_no": "12069",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 266.13,
+     "start": [
+      12.938979913900804,
+      77.48856395218006
+     ],
+     "end": [
+      12.938163274829387,
+      77.48646587890309
+     ],
+     "from_landmark": "W0894",
+     "to_landmark": "W1217",
+     "work_type": "Others",
+     "other_work": "Desilting of Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 116.09,
+     "start": [
+      12.938601600250092,
+      77.4884149447015
+     ],
+     "end": [
+      12.938142422029827,
+      77.4893537132761
+     ],
+     "from_landmark": "W0904",
+     "to_landmark": "W1261",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 65.26,
+     "start": [
+      12.93853223543759,
+      77.48837590377528
+     ],
+     "end": [
+      12.937950996998381,
+      77.48829245775251
+     ],
+     "from_landmark": "W0904",
+     "to_landmark": "Road dead end",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 171.52,
+     "start": [
+      12.951274382483833,
+      77.4849459529124
+     ],
+     "end": [
+      12.949764041583682,
+      77.48463005062538
+     ],
+     "from_landmark": "W0398",
+     "to_landmark": "RIA49",
+     "work_type": "Others",
+     "other_work": "Desilting of Drain Pointing and fixing cobble stone"
+    }
+   ],
+   "road": {
+    "road_key": "W0601",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "130",
+     "kind": "S",
+     "street_id": "W0601",
+     "series": "S12761"
+    },
+    "section3_street_id": "W0601",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

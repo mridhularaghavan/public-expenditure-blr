@@ -1,0 +1,117 @@
+{
+ "file": "238-23-000006__1",
+ "job_from_filename": "238-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0053",
+    "W0053",
+    "W0055",
+    "W0050",
+    "W0055",
+    "W0050"
+   ],
+   "street_id": "W0053",
+   "segment_no": "193/S-W0053/S3190",
+   "ward_no": 193,
+   "ward_name": "Arakere",
+   "zone": "Bommanahalli",
+   "street_name": "4th Main",
+   "significant_landmark": "NEAR BRUNDAVAN LAYOUT",
+   "total_length_m": 895.35,
+   "job_no": "238-23-000006",
+   "work_name": "IMPROVEMENTS TO DRAINS AND COVERING SLABS AND CULVERTS 3RD AND 4TH MAIN ROAD AT BRUNDAVAN LAYOUT IN WARD NO.238, ARAKERE",
+   "sanctioned_amount": 8500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/BD/ONLINE/WO/139/2022-23",
+   "work_order_date": "2023-02-14",
+   "extension_days": 0,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2024-05-11",
+   "contractor_name": "GRNANDISHGOWDA",
+   "contractor_reg_no": "CBSC1CIVIL184372023",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 224.56,
+     "start": [
+      12.889031296053636,
+      77.59418606751798
+     ],
+     "end": [
+      12.887105179447788,
+      77.59356319884571
+     ],
+     "from_landmark": "W0034",
+     "to_landmark": "W0050",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 225.07,
+     "start": [
+      12.889019675490289,
+      77.59415626510693
+     ],
+     "end": [
+      12.887090653661701,
+      77.59352743611612
+     ],
+     "from_landmark": "W0034",
+     "to_landmark": "W0050",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 223.11,
+     "start": [
+      12.888990624059625,
+      77.59448409064636
+     ],
+     "end": [
+      12.887081938221588,
+      77.59384930117338
+     ],
+     "from_landmark": "W0050",
+     "to_landmark": "W0055 HALF ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 5,
+     "length_m": 222.61,
+     "start": [
+      12.888990624059625,
+      77.594454288399
+     ],
+     "end": [
+      12.887084843315126,
+      77.59382545940822
+     ],
+     "from_landmark": "W0050",
+     "to_landmark": "W0055 HALF ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0053",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "193",
+     "kind": "S",
+     "street_id": "W0053",
+     "series": "S3190"
+    },
+    "section3_street_id": "W0053",
+    "note": ""
+   }
+  }
+ ]
+}

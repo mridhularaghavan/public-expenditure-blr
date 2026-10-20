@@ -1,0 +1,87 @@
+{
+ "file": "067-23-000001__4",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0175",
+    "W0170",
+    "W0171",
+    "W0165",
+    "W0159",
+    "W0163",
+    "W0167",
+    "W"
+   ],
+   "street_id": "W0175",
+   "segment_no": "67/C-W0175/S045300",
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "10th Cross 1st B Main Road",
+   "total_length_m": 469.74,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.67 & 102",
+   "sanctioned_amount": 219200000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-02-20",
+   "dlp_to": "2026-02-20",
+   "contractor_name": "SRINIVASA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.62,
+     "start": [
+      13.004212,
+      77.552886
+     ],
+     "end": [
+      13.00242,
+      77.552497
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 267.12,
+     "start": [
+      13.002965,
+      77.550221
+     ],
+     "end": [
+      13.003304,
+      77.552659
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0175",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "67",
+     "kind": "C",
+     "street_id": "W0175",
+     "series": "S045300"
+    },
+    "section3_street_id": "W0175",
+    "note": ""
+   }
+  }
+ ]
+}

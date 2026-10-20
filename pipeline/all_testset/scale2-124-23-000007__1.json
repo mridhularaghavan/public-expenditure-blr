@@ -1,0 +1,115 @@
+{
+ "file": "124-23-000007__1",
+ "job_from_filename": "124-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0197",
+    "W0201",
+    "W0201",
+    "W0171"
+   ],
+   "street_id": "W0197",
+   "segment_no": "113/S-W0197/S12252",
+   "ward_no": 113,
+   "ward_name": "Konena Agrahara",
+   "zone": "East",
+   "street_name": "1st Crs, S R Lyt",
+   "significant_landmark": "S R Layout",
+   "total_length_m": 227.03,
+   "job_no": "124-23-000007",
+   "work_name": "Improvements to roads and drains in SR Layout in ward No 124 jeevanbhimanagara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CR/WO/90/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-12",
+   "dlp_to": "2025-05-11",
+   "contractor_name": "GVANANTHANARAYANA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 43.43,
+     "start": [
+      12.954832526306477,
+      77.65105471014978
+     ],
+     "end": [
+      12.954473109433904,
+      77.65089780092241
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "cross",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road work"
+    },
+    {
+     "n": 3,
+     "length_m": 51.55,
+     "start": [
+      12.954404493426539,
+      77.65089310705662
+     ],
+     "end": [
+      12.95397907375904,
+      77.65070401132108
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 26.22,
+     "start": [
+      12.954541071936845,
+      77.65061080455781
+     ],
+     "end": [
+      12.954453504862302,
+      77.6508354395628
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    },
+    {
+     "n": 7,
+     "length_m": 105.83,
+     "start": [
+      12.955112217623023,
+      77.65011191368104
+     ],
+     "end": [
+      12.954239161445454,
+      77.64972299337389
+     ],
+     "from_landmark": "main road",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0197",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "113",
+     "kind": "S",
+     "street_id": "W0197",
+     "series": "S12252"
+    },
+    "section3_street_id": "W0197",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "file": "014-23-000011__1",
+ "job_from_filename": "014-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0A23",
+    "W0A27",
+    "W0014",
+    "W0015",
+    "W0045",
+    "W0107",
+    "W0017",
+    "W0021",
+    "W0031",
+    "W0019",
+    "W0023",
+    "W0025",
+    "W0027",
+    "W0029",
+    "W0049",
+    "W0047",
+    "W0043",
+    "W0039",
+    "W0035",
+    "W0033",
+    "W0051",
+    "W0025"
+   ],
+   "street_id": "W0014",
+   "segment_no": "10/S-W0014/S1027",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": "1st Main, Nanjappa Layout",
+   "significant_landmark": "Nanjappa Circle",
+   "total_length_m": 717.89,
+   "job_no": "014-23-000011",
+   "work_name": "Improvements to Roads and Drains at Nanjappa Layout Main Road, Cross Roads, Rammanna Garden and Surrounding areas in Ward No 14 (Vidyaranyanapura)",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/189/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2026-05-05",
+   "contractor_name": "GopiReddy",
+   "contractor_reg_no": "BBMP/PWD: 214",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 602.75,
+     "start": [
+      13.069085037251556,
+      77.55483448505403
+     ],
+     "end": [
+      13.067762989924013,
+      77.560231089592
+     ],
+     "from_landmark": "Ramachandrapura Main Road",
+     "to_landmark": "Vidyaranyanapura Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Desilting and Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 115.14,
+     "start": [
+      13.068687901249023,
+      77.5561970472336
+     ],
+     "end": [
+      13.06768460744904,
+      77.55593419075014
+     ],
+     "from_landmark": "8th Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0014",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0014",
+     "series": "S1027"
+    },
+    "section3_street_id": "W0014",
+    "note": ""
+   }
+  }
+ ]
+}

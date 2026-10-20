@@ -1,0 +1,81 @@
+{
+ "file": "083-23-000001__10",
+ "job_from_filename": "083-23-000001__10",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0668",
+    "W0666",
+    "W0664",
+    "W1179",
+    "W0642",
+    "W1175",
+    "W0646",
+    "W"
+   ],
+   "street_id": "W0668",
+   "segment_no": null,
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 4th Crs",
+   "significant_landmark": "Ramagondanhalli Beside road and Yellamma Devi Temp",
+   "total_length_m": 472.16,
+   "job_no": "083-23-000001",
+   "work_name": "Restoration and Reconstruction of Deteriorated road Due to BWSSB water supply, UGD works coming under 110 Villages in Kadugudi ward No 83 and Hagaduru",
+   "sanctioned_amount": 146100000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-09WO/30/2022-23",
+   "work_order_date": "2022-06-04",
+   "extension_days": null,
+   "dlp_from": "2022-09-16",
+   "dlp_to": "2025-09-15",
+   "contractor_name": "Surya Prakash M/s Karthik Enterprises",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 264.14,
+     "start": [
+      12.954999,
+      77.739025
+     ],
+     "end": [
+      12.956936,
+      77.739759
+     ],
+     "from_landmark": "RI-A41",
+     "to_landmark": "CH:276 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 208.02,
+     "start": [
+      12.955082,
+      77.738875
+     ],
+     "end": [
+      12.956949,
+      77.738651
+     ],
+     "from_landmark": "RI-A41",
+     "to_landmark": "CH:205 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0668",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0668",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

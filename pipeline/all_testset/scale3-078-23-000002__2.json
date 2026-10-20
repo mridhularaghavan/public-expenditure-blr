@@ -1,0 +1,156 @@
+{
+ "file": "078-23-000002__2",
+ "job_from_filename": "078-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0013",
+    "W0037",
+    "W0045",
+    "W0036",
+    "W0013",
+    "W0037",
+    "W0036",
+    "W0007",
+    "W0007",
+    "W0016",
+    "W0008",
+    "W0014",
+    "W0012"
+   ],
+   "street_id": "W0046",
+   "segment_no": "78/S-W0046/S5441",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": "Standard Rd",
+   "significant_landmark": "MDM Road",
+   "total_length_m": 1524.61,
+   "job_no": "078-23-000002",
+   "work_name": "Flood Prevention & Improvements Of Works At Stephens Road & MDM Road Surrounding Area In Ward No 78 Pulikeshinagar",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000174/2022-23",
+   "work_order_date": "2023-02-27",
+   "extension_days": 0,
+   "dlp_from": "2023-04-10",
+   "dlp_to": "2024-04-09",
+   "contractor_name": "SriPVishwanath",
+   "contractor_reg_no": "6",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 482.94,
+     "start": [
+      13.000235023409207,
+      77.61379117085451
+     ],
+     "end": [
+      12.999763140917233,
+      77.6182209704913
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 479.95,
+     "start": [
+      12.999706746691622,
+      77.61819521758336
+     ],
+     "end": [
+      13.000175947344266,
+      77.61379269484928
+     ],
+     "from_landmark": "Moore Road",
+     "to_landmark": "Kenchappa Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRain"
+    },
+    {
+     "n": 4,
+     "length_m": 211.88,
+     "start": [
+      12.999882554246255,
+      77.6128084512375
+     ],
+     "end": [
+      12.999698750953433,
+      77.6147549468291
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Bourdillon Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 210.64,
+     "start": [
+      12.999807362031909,
+      77.61280630518912
+     ],
+     "end": [
+      12.999631913336922,
+      77.61474207053887
+     ],
+     "from_landmark": "Bourdillon Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 70.82,
+     "start": [
+      13.000706439012063,
+      77.61486899384104
+     ],
+     "end": [
+      13.001341392713584,
+      77.6149204998207
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 68.38,
+     "start": [
+      13.00069719218475,
+      77.61497740160905
+     ],
+     "end": [
+      13.001309170610083,
+      77.61503963799426
+     ],
+     "from_landmark": "MM Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0046",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0046",
+     "series": "S5441"
+    },
+    "section3_street_id": "W0046",
+    "note": ""
+   }
+  }
+ ]
+}

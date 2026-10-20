@@ -1,0 +1,101 @@
+{
+ "file": "S037",
+ "job_from_filename": "052-21-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0022",
+    "W0680",
+    "W0645",
+    "W0454",
+    "W0452",
+    "W0447"
+   ],
+   "street_id": "W0022",
+   "segment_no": "52/S-W0022/S12211",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Margondanahalli rd Cross, Muniyappa Garden, Jai bhuvaneshwari Layout",
+   "total_length_m": 192.39,
+   "job_no": "EE/KPD/TND/NPW/21/5/281/2020",
+   "work_name": "Improvements of CC Drains and CC roads at 3rd cross margondanahalli road in K.R.Pura Ward No.52",
+   "sanctioned_amount": 2300000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "052-21-000006",
+   "work_order_date": "2020-12-01",
+   "extension_days": null,
+   "dlp_from": "2022-06-23",
+   "dlp_to": "2024-06-23",
+   "contractor_name": "SathisKumarVenkatesan",
+   "contractor_reg_no": "BB",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 81.95,
+     "start": [
+      13.023909336900424,
+      77.69544124603273
+     ],
+     "end": [
+      13.023901497263818,
+      77.69619762897493
+     ],
+     "from_landmark": "Margondanahalli rd Cross",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 40.46,
+     "start": [
+      13.015375092301667,
+      77.70339533686638
+     ],
+     "end": [
+      13.015507064025952,
+      77.70374335348606
+     ],
+     "from_landmark": "Jai Bhuvaneshwari Layout 4th Cross",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 69.98,
+     "start": [
+      13.014702819407622,
+      77.69396334886552
+     ],
+     "end": [
+      13.015306493110304,
+      77.69386678934099
+     ],
+     "from_landmark": "Muniyappa Garden towards Kalway",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "CC road"
+    }
+   ],
+   "road": {
+    "road_key": "W0022",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0022",
+     "series": "S12211"
+    },
+    "section3_street_id": "W0022",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "file": "045-23-000005__1",
+ "job_from_filename": "045-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0298",
+    "W0669",
+    "W0441",
+    "W0324",
+    "W0326",
+    "W0351",
+    "W0326",
+    "W0324"
+   ],
+   "street_id": "W0441",
+   "segment_no": "73/S-W0441/S11824",
+   "ward_no": 73,
+   "ward_name": "Kottegepalya",
+   "zone": "RR Nagara",
+   "street_name": "3rd Crs",
+   "significant_landmark": "P and T layout, Sajjepalya, Malagala",
+   "total_length_m": 384.25,
+   "job_no": "045-23-000005",
+   "work_name": "Maintenance and Improvements of Road, culverts and drains at P&T Layout (Indestrial Area) in Ward No.45, Vijayanagara Krishnadevaraya",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RRND/Wo.No/000148/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-04-29",
+   "dlp_to": "2024-04-28",
+   "contractor_name": "GirishBK",
+   "contractor_reg_no": "CBSC1Civil164452021",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 78.41,
+     "start": [
+      12.991816361096081,
+      77.51044660806657
+     ],
+     "end": [
+      12.991802639956576,
+      77.51117013394833
+     ],
+     "from_landmark": "Tempto Temparature Building",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Construction of CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 30.3,
+     "start": [
+      12.972528917886189,
+      77.51696236431599
+     ],
+     "end": [
+      12.972765462434813,
+      77.51710116863251
+     ],
+     "from_landmark": "Bramhagiri Appartment",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Construction of CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 88.49,
+     "start": [
+      12.987099511358448,
+      77.51735866069795
+     ],
+     "end": [
+      12.986315430134109,
+      77.51721918582918
+     ],
+     "from_landmark": "Sajjepalya sleepwell Roto Pack",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Construction of CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 55.13,
+     "start": [
+      12.992842830864603,
+      77.51239925622941
+     ],
+     "end": [
+      12.992952599500246,
+      77.51289546489716
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 30.45,
+     "start": [
+      12.99254096686641,
+      77.51248240470888
+     ],
+     "end": [
+      12.992603691883254,
+      77.5127559900284
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 101.47,
+     "start": [
+      12.99309242376346,
+      77.5123053789139
+     ],
+     "end": [
+      12.992201206083182,
+      77.51250654459001
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0441",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "73",
+     "kind": "S",
+     "street_id": "W0441",
+     "series": "S11824"
+    },
+    "section3_street_id": "W0441",
+    "note": ""
+   }
+  }
+ ]
+}

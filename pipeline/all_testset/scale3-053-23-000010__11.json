@@ -1,0 +1,136 @@
+{
+ "file": "053-23-000010__11",
+ "job_from_filename": "053-23-000010__11",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0111",
+    "W0062",
+    "W0073",
+    "W0092",
+    "W0090",
+    "W0075",
+    "W0082",
+    "W0084",
+    "W0060"
+   ],
+   "street_id": "W0075",
+   "segment_no": "68/S-W0075/S12437",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "Mahalakshmipuram and surroundings",
+   "total_length_m": 517.11,
+   "job_no": "053-23-000010",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 4TH CROSS SRIRAMANAGARA AND SURROUNDING AREA IN WARD NO.52 MAHALAKSHMI LAYOUT",
+   "sanctioned_amount": 225000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MLP/WO/159/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-11-02",
+   "dlp_to": "2026-11-02",
+   "contractor_name": "ESHWARARAJU",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 121.17,
+     "start": [
+      13.004968537244277,
+      77.54094734275664
+     ],
+     "end": [
+      13.005158247860098,
+      77.53984764479702
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 93.29,
+     "start": [
+      13.005923630595438,
+      77.54018291856521
+     ],
+     "end": [
+      13.005799337833198,
+      77.54103451393635
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 4,
+     "length_m": 102.76,
+     "start": [
+      13.009015832168727,
+      77.54518657647739
+     ],
+     "end": [
+      13.009791015431357,
+      77.54467025487439
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 6,
+     "length_m": 69.07,
+     "start": [
+      13.010794560471306,
+      77.54428938128864
+     ],
+     "end": [
+      13.01027450318625,
+      77.54463806600754
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    },
+    {
+     "n": 3,
+     "length_m": 130.82,
+     "start": [
+      13.006390446223685,
+      77.53901583005432
+     ],
+     "end": [
+      13.006235080553555,
+      77.54021275740674
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Others",
+     "other_work": "Improvements to roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S12437"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

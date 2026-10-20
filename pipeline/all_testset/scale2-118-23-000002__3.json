@@ -1,0 +1,470 @@
+{
+ "file": "118-23-000002__3",
+ "job_from_filename": "118-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0155",
+    "W0153",
+    "W0082",
+    "W0099",
+    "W0093",
+    "W0107",
+    "W0101",
+    "W"
+   ],
+   "street_id": "W0155",
+   "segment_no": "118/C-W0155/S034241",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "SOUTH",
+   "street_name": "NA, 15th Crs, Subhash Chandra Bose Lyt, Om Shakthi Lyt 1st Crs, 3rd Crs, Om Shakthi Lyt 2nd Crs, Vee",
+   "significant_landmark": "Passport office",
+   "total_length_m": 2384.31,
+   "job_no": "118-23-000002",
+   "work_name": "Comprehensive development and improvments to roads, drains, footpaths, parks and buildings in vinobhanagara nagar Gurappa garden shambu palya, naray",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/CKP/ONLINE WO NO.000081/22-23",
+   "work_order_date": "2022-11-02",
+   "extension_days": null,
+   "dlp_from": "2023-03-03",
+   "dlp_to": "2026-03-03",
+   "contractor_name": "Sri K Lakshmi Narayana Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 108.65,
+     "start": [
+      12.959835,
+      77.58337
+     ],
+     "end": [
+      12.959501,
+      77.584311
+     ],
+     "from_landmark": "Lalbagh road",
+     "to_landmark": "Double road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 51.73,
+     "start": [
+      12.956576,
+      77.584996
+     ],
+     "end": [
+      12.957023,
+      77.585133
+     ],
+     "from_landmark": "Lalbagh road",
+     "to_landmark": "Double road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 48.94,
+     "start": [
+      12.956529,
+      77.585321
+     ],
+     "end": [
+      12.956963,
+      77.585408
+     ],
+     "from_landmark": "4th cross road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 109.09,
+     "start": [
+      12.957067,
+      77.584957
+     ],
+     "end": [
+      12.956889,
+      77.585945
+     ],
+     "from_landmark": "Vinobhanagara road",
+     "to_landmark": "SGN Layout",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 162.59,
+     "start": [
+      12.957627,
+      77.584421
+     ],
+     "end": [
+      12.95799,
+      77.58548
+     ],
+     "from_landmark": "Vinobhanagara road",
+     "to_landmark": "SGN Layout",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 50.62,
+     "start": [
+      12.956333,
+      77.583827
+     ],
+     "end": [
+      12.956687,
+      77.584091
+     ],
+     "from_landmark": "Vinobhanagar",
+     "to_landmark": "Masjid road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 102.34,
+     "start": [
+      12.959474,
+      77.585008
+     ],
+     "end": [
+      12.958588,
+      77.584737
+     ],
+     "from_landmark": "Vinobhanagar",
+     "to_landmark": "Masjid road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 45.44,
+     "start": [
+      12.960414,
+      77.591307
+     ],
+     "end": [
+      12.960276,
+      77.591701
+     ],
+     "from_landmark": "Sindhi colony",
+     "to_landmark": "behind Nala road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 44.42,
+     "start": [
+      12.96009,
+      77.591211
+     ],
+     "end": [
+      12.959964,
+      77.5916
+     ],
+     "from_landmark": "4th corss road",
+     "to_landmark": "Deepak collection",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 64.05,
+     "start": [
+      12.960343,
+      77.590612
+     ],
+     "end": [
+      12.96014,
+      77.591165
+     ],
+     "from_landmark": "4th cross road",
+     "to_landmark": "Akil enterprises road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 43.47,
+     "start": [
+      12.960215,
+      77.590553
+     ],
+     "end": [
+      12.960587,
+      77.590685
+     ],
+     "from_landmark": "4th cross road",
+     "to_landmark": "Bakery road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 147.6,
+     "start": [
+      12.960806,
+      77.589963
+     ],
+     "end": [
+      12.960443,
+      77.591272
+     ],
+     "from_landmark": "CKC garden 2nd main road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 22.81,
+     "start": [
+      12.960634,
+      77.591358
+     ],
+     "end": [
+      12.960835,
+      77.591404
+     ],
+     "from_landmark": "RR MR layout",
+     "to_landmark": "2nd cross dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 64.53,
+     "start": [
+      12.960814,
+      77.590781
+     ],
+     "end": [
+      12.960652,
+      77.591353
+     ],
+     "from_landmark": "Arch opp road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 80.89,
+     "start": [
+      12.959941,
+      77.591125
+     ],
+     "end": [
+      12.960634,
+      77.591363
+     ],
+     "from_landmark": "Arch road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 72.76,
+     "start": [
+      12.960976,
+      77.593448
+     ],
+     "end": [
+      12.961596,
+      77.593673
+     ],
+     "from_landmark": "Maria statue",
+     "to_landmark": "beside road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 94.43,
+     "start": [
+      12.960181,
+      77.593118
+     ],
+     "end": [
+      12.960973,
+      77.593442
+     ],
+     "from_landmark": "Ambedkar statue road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 190.07,
+     "start": [
+      12.960587,
+      77.591913
+     ],
+     "end": [
+      12.960009,
+      77.593563
+     ],
+     "from_landmark": "My school road",
+     "to_landmark": "surrounding",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 26.02,
+     "start": [
+      12.960066,
+      77.592648
+     ],
+     "end": [
+      12.960286,
+      77.592734
+     ],
+     "from_landmark": "Karnataka ambedkar prachara road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 195.62,
+     "start": [
+      12.958427,
+      77.592066
+     ],
+     "end": [
+      12.960045,
+      77.592646
+     ],
+     "from_landmark": "Maria statue opp road",
+     "to_landmark": "surrounding",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 72.03,
+     "start": [
+      12.960009,
+      77.592249
+     ],
+     "end": [
+      12.960315,
+      77.591817
+     ],
+     "from_landmark": "Phoenix hospital",
+     "to_landmark": "surroundings",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 22,
+     "length_m": 173.28,
+     "start": [
+      12.958503,
+      77.591809
+     ],
+     "end": [
+      12.960009,
+      77.592246
+     ],
+     "from_landmark": "1st cross srinivasa colony road",
+     "to_landmark": "surroundings",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 23,
+     "length_m": 58.8,
+     "start": [
+      12.958961,
+      77.589781
+     ],
+     "end": [
+      12.959476,
+      77.589915
+     ],
+     "from_landmark": "Masjid road",
+     "to_landmark": "Vinobhanagara road",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 24,
+     "length_m": 51.92,
+     "start": [
+      12.958985,
+      77.587529
+     ],
+     "end": [
+      12.959439,
+      77.587647
+     ],
+     "from_landmark": "Masjid road",
+     "to_landmark": "CKC garden",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 25,
+     "length_m": 73.04,
+     "start": [
+      12.958025,
+      77.590758
+     ],
+     "end": [
+      12.959049,
+      77.590922
+     ],
+     "from_landmark": "SGN Layout road",
+     "to_landmark": "surrounding",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 26,
+     "length_m": 229.17,
+     "start": [
+      12.959551,
+      77.587266
+     ],
+     "end": [
+      12.960949,
+      77.589315
+     ],
+     "from_landmark": "Bachhe gowda houses",
+     "to_landmark": "surrounding",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0155",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "C",
+     "street_id": "W0155",
+     "series": "S034241"
+    },
+    "section3_street_id": "W0155",
+    "note": ""
+   }
+  }
+ ]
+}

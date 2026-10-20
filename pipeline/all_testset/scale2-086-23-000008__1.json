@@ -1,0 +1,183 @@
+{
+ "file": "086-23-000008__1",
+ "job_from_filename": "086-23-000008",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0288",
+    "W0292",
+    "W0280",
+    "W0296",
+    "W0294",
+    "W0290",
+    "W0317",
+    "W0301",
+    "W0315"
+   ],
+   "street_id": "W0317",
+   "segment_no": "52/S-W0317/S8610",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Fifth Cross Papanna Layout",
+   "total_length_m": 184.5,
+   "job_no": "086-23-000008",
+   "work_name": "Improvements to Roads & Drains at Papanna Layout surrounding areas in ward no. 86",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/50/168/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-16",
+   "dlp_to": "2024-05-18",
+   "contractor_name": "SriBMRaghupathy",
+   "contractor_reg_no": "bbmpc1civil332021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 184.5,
+     "start": [
+      13.017827010931732,
+      77.69933715462686
+     ],
+     "end": [
+      13.019468143022662,
+      77.69957453012468
+     ],
+     "from_landmark": "5th cross Papanna Layout",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting."
+    }
+   ],
+   "road": {
+    "road_key": "W0317",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0317",
+     "series": "S8610"
+    },
+    "section3_street_id": "W0317",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0242",
+    "W0255",
+    "W0259",
+    "W0267",
+    "W0265",
+    "W0263",
+    "W0247",
+    "W0280",
+    "W0282",
+    "W0317",
+    "W0313",
+    "W0299",
+    "W0301",
+    "W0297",
+    "W0293",
+    "W0305",
+    "W0307",
+    "W0309",
+    "W0317",
+    "W0313",
+    "W0301",
+    "W0305",
+    "W0307"
+   ],
+   "street_id": "W0301",
+   "segment_no": "52/S-W0301/S8609",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Papanna Layout Main road, Gregory Layout, Church road first Cross",
+   "total_length_m": 463.99,
+   "job_no": "086-23-000008",
+   "work_name": "Improvements to Roads & Drains at Papanna Layout surrounding areas in ward no. 86",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/LOA/09/50/168/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-16",
+   "dlp_to": "2024-05-18",
+   "contractor_name": "SriBMRaghupathy",
+   "contractor_reg_no": "bbmpc1civil332021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 184.13,
+     "start": [
+      13.021422199740122,
+      77.69693188369276
+     ],
+     "end": [
+      13.021330083069481,
+      77.69861832261086
+     ],
+     "from_landmark": "Church",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 185.56,
+     "start": [
+      13.018924584552986,
+      77.69778013229372
+     ],
+     "end": [
+      13.018546967510401,
+      77.69944846630098
+     ],
+     "from_landmark": "Papanna Layout",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 94.3,
+     "start": [
+      13.019296974498564,
+      77.69867330789567
+     ],
+     "end": [
+      13.019155858374518,
+      77.69953161478044
+     ],
+     "from_landmark": "Gregory Layout main",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0301",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0301",
+     "series": "S8609"
+    },
+    "section3_street_id": "W0301",
+    "note": ""
+   }
+  }
+ ]
+}

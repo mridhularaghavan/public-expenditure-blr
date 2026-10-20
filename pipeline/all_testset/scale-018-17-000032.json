@@ -1,0 +1,83 @@
+{
+ "file": "S002",
+ "job_from_filename": "018-17-000032",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0330",
+    "W0347",
+    "W0335",
+    "W0328"
+   ],
+   "street_id": "W0330",
+   "segment_no": "18/C-W0330/S104303",
+   "ward_no": 18,
+   "ward_name": "Radhakrishna Temple",
+   "zone": "EAST",
+   "street_name": "NA, R H B Colcny 2nd Main Rd, R H B Colcny, 4th Crs",
+   "significant_landmark": "Near AECS Community Hall",
+   "total_length_m": 210.63,
+   "job_no": "018-17-000032",
+   "work_name": "Providing Asphalting and Development of AECS Community Hall and Santhali Road in Radhakrishna Temple Ward No.18",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2016-17",
+   "work_order_no": "0200/2016-17",
+   "work_order_date": "2016-12-27",
+   "extension_days": null,
+   "dlp_from": "2018-02-28",
+   "dlp_to": "2020-02-28",
+   "contractor_name": "N Dileep Kumar",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 137.3,
+     "start": [
+      13.029202,
+      77.577998
+     ],
+     "end": [
+      13.027969,
+      77.577998
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 73.33,
+     "start": [
+      13.029087,
+      77.578019
+     ],
+     "end": [
+      13.029077,
+      77.578695
+     ],
+     "from_landmark": "Start",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0330",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "18",
+     "kind": "C",
+     "street_id": "W0330",
+     "series": "S104303"
+    },
+    "section3_street_id": "W0330",
+    "note": ""
+   }
+  }
+ ]
+}

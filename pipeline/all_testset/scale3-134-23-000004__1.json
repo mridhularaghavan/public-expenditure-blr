@@ -1,0 +1,141 @@
+{
+ "file": "134-23-000004__1",
+ "job_from_filename": "134-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0164",
+    "W0096",
+    "W0098",
+    "I0153",
+    "I0172",
+    "W0168",
+    "W0094",
+    "W0158",
+    "W0156",
+    "W0152",
+    "W0154",
+    "W0160",
+    "W0162",
+    "W0164",
+    "W0100"
+   ],
+   "street_id": "W0100",
+   "segment_no": "134/S-W0100/S11728",
+   "ward_no": 134,
+   "ward_name": "Bapuji Nagara",
+   "zone": "South",
+   "street_name": "14th Crs",
+   "significant_landmark": "sixth cross third main road",
+   "total_length_m": 608.12,
+   "job_no": "134-23-000004",
+   "work_name": "Improvements to drains, culverts at 6th cross, 3rd Main road, Railway parallel road and Shamanna garden in Ward No.134 Bapujinagar.",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/58/2022-23",
+   "work_order_date": "2022-12-20",
+   "extension_days": 0,
+   "dlp_from": "2022-12-20",
+   "dlp_to": "2024-12-21",
+   "contractor_name": "Mvindokumar",
+   "contractor_reg_no": "CBSC2CIVIL71022020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 105.9,
+     "start": [
+      12.956474074592185,
+      77.53910332918169
+     ],
+     "end": [
+      12.956408726539198,
+      77.54007831215858
+     ],
+     "from_landmark": "I0153",
+     "to_landmark": "4th Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Works"
+    },
+    {
+     "n": 3,
+     "length_m": 66.2,
+     "start": [
+      12.957254329020229,
+      77.53920324146749
+     ],
+     "end": [
+      12.957180485950438,
+      77.53980942070484
+     ],
+     "from_landmark": "I0153",
+     "to_landmark": "W0093",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Works"
+    },
+    {
+     "n": 4,
+     "length_m": 64.61,
+     "start": [
+      12.95753467109461,
+      77.53925487399104
+     ],
+     "end": [
+      12.957466709408589,
+      77.53984697163106
+     ],
+     "from_landmark": "I0153",
+     "to_landmark": "W0093",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Works"
+    },
+    {
+     "n": 1,
+     "length_m": 309.92,
+     "start": [
+      12.954208447587076,
+      77.53887802362443
+     ],
+     "end": [
+      12.956983145548518,
+      77.53914020955563
+     ],
+     "from_landmark": "3RD CROSS",
+     "to_landmark": "14th cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drains Works"
+    },
+    {
+     "n": 5,
+     "length_m": 61.49,
+     "start": [
+      12.957832003252879,
+      77.53932863473894
+     ],
+     "end": [
+      12.957734635178605,
+      77.53988720476627
+     ],
+     "from_landmark": "I0153",
+     "to_landmark": "W0093",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Works"
+    }
+   ],
+   "road": {
+    "road_key": "W0100",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "134",
+     "kind": "S",
+     "street_id": "W0100",
+     "series": "S11728"
+    },
+    "section3_street_id": "W0100",
+    "note": ""
+   }
+  }
+ ]
+}

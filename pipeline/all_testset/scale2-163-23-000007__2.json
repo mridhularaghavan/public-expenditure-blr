@@ -1,0 +1,140 @@
+{
+ "file": "163-23-000007__2",
+ "job_from_filename": "163-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "I0170",
+    "W0203",
+    "W0197",
+    "I0170",
+    "W0197",
+    "I0170",
+    "W0193",
+    "W0183",
+    "W0134",
+    "W0126",
+    "W0124",
+    "W0153",
+    "W0157"
+   ],
+   "street_id": "W0157",
+   "segment_no": "158/S-W0157/S4214",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Avalahalli",
+   "total_length_m": 376.35,
+   "job_no": "163-23-000007",
+   "work_name": "Drains and culverts works",
+   "sanctioned_amount": 3700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/124/22-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-06-03",
+   "dlp_to": "2024-06-03",
+   "contractor_name": "NDShankar",
+   "contractor_reg_no": "CBSCICIVIL153152020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 49.45,
+     "start": [
+      12.946216834366316,
+      77.54205778241158
+     ],
+     "end": [
+      12.945781598091953,
+      77.54196390509605
+     ],
+     "from_landmark": "Avalahalli",
+     "to_landmark": "1st B cross",
+     "work_type": "Road",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 57.23,
+     "start": [
+      12.946462553008374,
+      77.541144490242
+     ],
+     "end": [
+      12.945958045321802,
+      77.54103988409044
+     ],
+     "from_landmark": "Avalahalli",
+     "to_landmark": "3rd cross",
+     "work_type": "Road",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 3,
+     "length_m": 61.23,
+     "start": [
+      12.946530517696383,
+      77.54085481166841
+     ],
+     "end": [
+      12.945992027736917,
+      77.54073679447175
+     ],
+     "from_landmark": "Avalahalli",
+     "to_landmark": "2nd cross",
+     "work_type": "Road",
+     "other_work": "Culverts"
+    },
+    {
+     "n": 4,
+     "length_m": 123.7,
+     "start": [
+      12.946287413150003,
+      77.53472328186035
+     ],
+     "end": [
+      12.945194746777052,
+      77.53450870513917
+     ],
+     "from_landmark": "8th cross",
+     "to_landmark": "Near SWD",
+     "work_type": "Road",
+     "other_work": "drain culverts"
+    },
+    {
+     "n": 6,
+     "length_m": 84.74,
+     "start": [
+      12.947113444836225,
+      77.53524899482728
+     ],
+     "end": [
+      12.946376290108436,
+      77.53505051136018
+     ],
+     "from_landmark": "Near SWD",
+     "to_landmark": "7TH CROSS",
+     "work_type": "Routine Maintenance",
+     "other_work": "Drains works"
+    }
+   ],
+   "road": {
+    "road_key": "W0157",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0157",
+     "series": "S4214"
+    },
+    "section3_street_id": "W0157",
+    "note": ""
+   }
+  }
+ ]
+}

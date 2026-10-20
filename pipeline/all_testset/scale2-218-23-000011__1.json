@@ -1,0 +1,129 @@
+{
+ "file": "218-23-000011__1",
+ "job_from_filename": "218-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1029",
+    "W0874",
+    "W0876",
+    "W1031",
+    "W1035",
+    "W1029",
+    "W0874",
+    "W0876",
+    "W1031",
+    "W1035",
+    "W1029",
+    "W1087",
+    "W0878",
+    "W1083",
+    "W1027",
+    "W1073",
+    "W1025",
+    "W1087",
+    "W1089"
+   ],
+   "street_id": "W1029",
+   "segment_no": "184/S-W1029/S12004",
+   "ward_no": 184,
+   "ward_name": "Uttarahalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "THURAHALLI PARK",
+   "total_length_m": 364.1,
+   "job_no": "184-22-000014",
+   "work_name": "Improvements to Roads and Drains at Economically Backward Classes areas in Uttarahalli Ward No 184",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/ONLINEWO/131/2022-23",
+   "work_order_date": "2023-01-13",
+   "extension_days": 3,
+   "dlp_from": "2023-09-14",
+   "dlp_to": "2024-09-14",
+   "contractor_name": "PRAKASH",
+   "contractor_reg_no": "CBSC1CIVIL120002020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 100.73,
+     "start": [
+      12.898487935851838,
+      77.5388538837433
+     ],
+     "end": [
+      12.897598994390833,
+      77.53881633281709
+     ],
+     "from_landmark": "THURAHALLI MAIN ROAD",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 99.44,
+     "start": [
+      12.898461790559812,
+      77.5388753414154
+     ],
+     "end": [
+      12.897588536237198,
+      77.53882706165315
+     ],
+     "from_landmark": "THURAHALLI MAIN ROAD",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 4,
+     "length_m": 92.43,
+     "start": [
+      12.897865677160745,
+      77.5380063056946
+     ],
+     "end": [
+      12.897562390851217,
+      77.538800239563
+     ],
+     "from_landmark": "GOVT SCHOOL ROAD",
+     "to_landmark": "W1081",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 5,
+     "length_m": 71.5,
+     "start": [
+      12.897520558227946,
+      77.53881633281709
+     ],
+     "end": [
+      12.896898297131068,
+      77.53865003585817
+     ],
+     "from_landmark": "THURAHALLI MAIN ROAD",
+     "to_landmark": "APPROACH",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W1029",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "184",
+     "kind": "S",
+     "street_id": "W1029",
+     "series": "S12004"
+    },
+    "section3_street_id": "W1029",
+    "note": ""
+   }
+  }
+ ]
+}

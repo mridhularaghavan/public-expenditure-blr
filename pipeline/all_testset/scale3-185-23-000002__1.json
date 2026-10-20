@@ -1,0 +1,85 @@
+{
+ "file": "185-23-000002__1",
+ "job_from_filename": "185-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0268",
+    "W0291",
+    "W0416",
+    "W0221",
+    "W0202",
+    "W0195"
+   ],
+   "street_id": "W0291",
+   "segment_no": "148/S-W0291/S12523",
+   "ward_no": 148,
+   "ward_name": "Ejipura",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "EJIPURA",
+   "total_length_m": 264.93,
+   "job_no": "185-23-000002",
+   "work_name": "Providing RCC drain and Culvert in 20th C cross road and surrounding area in ward 185 Ejipura",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BTM/AE/MWO/26/2023-24",
+   "work_order_date": "2023-10-26",
+   "extension_days": 8,
+   "dlp_from": "2023-11-29",
+   "dlp_to": "2024-11-28",
+   "contractor_name": "MsROYALCONSTRUCTIONPropSriGangadharG",
+   "contractor_reg_no": "CBSC1CIVIL174902021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 96.82,
+     "start": [
+      12.930941939237979,
+      77.63325959444047
+     ],
+     "end": [
+      12.930091672653278,
+      63341750949621
+     ],
+     "from_landmark": "7th main",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 2,
+     "length_m": 168.11,
+     "start": [
+      12.942300987574296,
+      77.6267471909523
+     ],
+     "end": [
+      12.94370473945853,
+      77.62726217508317
+     ],
+     "from_landmark": "cross road",
+     "to_landmark": "cross road",
+     "work_type": "Others",
+     "other_work": "desilting and cc patch work"
+    }
+   ],
+   "road": {
+    "road_key": "W0291",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "148",
+     "kind": "S",
+     "street_id": "W0291",
+     "series": "S12523"
+    },
+    "section3_street_id": "W0291",
+    "note": ""
+   }
+  }
+ ]
+}

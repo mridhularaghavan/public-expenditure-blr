@@ -1,0 +1,66 @@
+{
+ "file": "195-23-000017__1",
+ "job_from_filename": "195-23-000017",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0018",
+    "W0016",
+    "W0007"
+   ],
+   "street_id": "W0007",
+   "segment_no": "171/S-W0007/S13568",
+   "ward_no": 171,
+   "ward_name": "Gurappanapalya",
+   "zone": "South",
+   "street_name": "B Crs",
+   "significant_landmark": "BISMILLA NAGARA",
+   "total_length_m": 30.15,
+   "job_no": "195-23-000017",
+   "work_name": "Improvements of roads and other Development works in 8th Cross in Bismillah Nagar in ward no195 Tilak Naga",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/N/TEND/W.O/PR/10/2022-23",
+   "work_order_date": "2023-12-29",
+   "extension_days": 90,
+   "dlp_from": "2024-03-28",
+   "dlp_to": "2025-03-27",
+   "contractor_name": "Doddanna",
+   "contractor_reg_no": "CIVIL28997",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 30.15,
+     "start": [
+      12.926485359891496,
+      77.6026676595211
+     ],
+     "end": [
+      12.926229164614185,
+      77.60257646441461
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "8th B cross",
+     "work_type": "Road",
+     "other_work": "road work at bismilla nagar"
+    }
+   ],
+   "road": {
+    "road_key": "W0007",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "171",
+     "kind": "S",
+     "street_id": "W0007",
+     "series": "S13568"
+    },
+    "section3_street_id": "W0007",
+    "note": ""
+   }
+  }
+ ]
+}

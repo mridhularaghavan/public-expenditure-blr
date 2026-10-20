@@ -1,0 +1,124 @@
+{
+ "file": "074-23-000007__1",
+ "job_from_filename": "074-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0310",
+    "W0301",
+    "W0312",
+    "W0310",
+    "W030299",
+    "W0283",
+    "W0304",
+    "W0285",
+    "W0289",
+    "W0283",
+    "W0304",
+    "W0285",
+    "W0289"
+   ],
+   "street_id": "W0304",
+   "segment_no": "32/S-W0304/S11940",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Chinnanna Layout",
+   "total_length_m": 698.24,
+   "job_no": "074-23-000049",
+   "work_name": "Improvements To Drain And Footpath In Hanumanthappa Layout And Surrounding Area In Ward No 74 Kavalbyrasandra",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TEND/WO/000144/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": null,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-29",
+   "contractor_name": "BVMuniraju",
+   "contractor_reg_no": "234",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 137.79,
+     "start": [
+      13.022942438795376,
+      77.61060978759824
+     ],
+     "end": [
+      13.024120550942358,
+      77.61100403612349
+     ],
+     "from_landmark": "AMC Road",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 136.49,
+     "start": [
+      13.022970626718267,
+      77.61055716166007
+     ],
+     "end": [
+      13.02413554305374,
+      77.61095397549789
+     ],
+     "from_landmark": "AMC Road",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 211.63,
+     "start": [
+      13.025140947851996,
+      77.60874452669505
+     ],
+     "end": [
+      13.0246328899851,
+      77.61062709749591
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 212.33,
+     "start": [
+      13.02511160866416,
+      77.60872492617753
+     ],
+     "end": [
+      13.024595567966948,
+      77.61061195049267
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Chinnanna Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0304",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0304",
+     "series": "S11940"
+    },
+    "section3_street_id": "W0304",
+    "note": ""
+   }
+  }
+ ]
+}

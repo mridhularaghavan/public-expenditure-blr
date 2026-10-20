@@ -1,0 +1,113 @@
+{
+ "file": "026-23-000001__8",
+ "job_from_filename": "026-23-000001__8",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0169",
+    "W0158",
+    "W0160",
+    "W0419",
+    "W0385",
+    "W0421",
+    "W0171",
+    "W0298",
+    "W0306",
+    "W0304",
+    "W0308",
+    "W0296",
+    "W0300",
+    "W0292",
+    "W0348",
+    "W0294",
+    "W0168",
+    "W0402"
+   ],
+   "street_id": "W0402",
+   "segment_no": "26/S-W0402/S7570",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "19th Main Rd",
+   "significant_landmark": "kalkere",
+   "total_length_m": 429.84,
+   "job_no": "026-23-000001",
+   "work_name": "Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26 (Consisting of 2 Works) (Package-6) (GO Sl.No 13 & 14)1) Riches Garden, Manjunatha Nagara, Banjara Layout, Sankalpa Layout Extensions Balance Roads & Kalkere Village Surrounding area Balance roads2) K.Channasandra Village and Extensions Balance Roads & Surrounding area Balance roads",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/NPW/04(6)/98/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-07-11",
+   "dlp_to": "2026-07-11",
+   "contractor_name": "SriRangantha",
+   "contractor_reg_no": "15632",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 45.0,
+     "start": [
+      13.04037986531719,
+      77.67572164535524
+     ],
+     "end": [
+      13.04077704681897,
+      77.67564252018929
+     ],
+     "from_landmark": "Dasappa layout 6th A Cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Rcc drain"
+    },
+    {
+     "n": 2,
+     "length_m": 326.94,
+     "start": [
+      13.034719959635774,
+      77.67384409904481
+     ],
+     "end": [
+      13.037191938059774,
+      77.67493307590486
+     ],
+     "from_landmark": "Kalkere kanakadasa Road",
+     "to_landmark": "deadend",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 57.9,
+     "start": [
+      13.033920350335993,
+      77.67953574657442
+     ],
+     "end": [
+      13.033894219269532,
+      77.68006950616838
+     ],
+     "from_landmark": "1st Riches Garden",
+     "to_landmark": "Revanna house",
+     "work_type": "Others",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0402",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0402",
+     "series": "S7570"
+    },
+    "section3_street_id": "W0402",
+    "note": ""
+   }
+  }
+ ]
+}

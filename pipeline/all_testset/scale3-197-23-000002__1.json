@@ -1,0 +1,81 @@
+{
+ "file": "197-23-000002__1",
+ "job_from_filename": "197-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0093",
+    "W0112"
+   ],
+   "street_id": "W0093, W0112",
+   "segment_no": "179/C-W0093/S032356",
+   "ward_no": 179,
+   "ward_name": "Shakambari Nagara",
+   "zone": "SOUTH",
+   "street_name": "15th crs, NA",
+   "significant_landmark": "Oppsite LIC Building",
+   "total_length_m": 455.09,
+   "job_no": "197-23-000002",
+   "work_name": "Improvements to Drains and Footpath in LIC Colonyin ward No 197(Old Ward No 179)",
+   "sanctioned_amount": 20000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/JN/TEND/W.O/PR/72/2022-23",
+   "work_order_date": "2023-01-25",
+   "extension_days": null,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "VISHWAS.B.G",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 88.86,
+     "start": [
+      12.914272,
+      77.584811
+     ],
+     "end": [
+      12.914294,
+      77.585629
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "3rd cross",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 366.24,
+     "start": [
+      12.915621,
+      77.585193
+     ],
+     "end": [
+      12.912311,
+      77.58517
+     ],
+     "from_landmark": "26th Main",
+     "to_landmark": "24th Main road",
+     "work_type": "Drain Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0093",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "179",
+     "kind": "C",
+     "street_id": "W0093",
+     "series": "S032356"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

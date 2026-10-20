@@ -1,0 +1,170 @@
+{
+ "file": "132-23-000009__1",
+ "job_from_filename": "132-23-000009__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0096",
+    "W0033",
+    "W0102",
+    "W0069",
+    "W0047",
+    "W0053",
+    "W0055",
+    "W0104",
+    "W0102",
+    "W0045",
+    "W0071",
+    "W0059",
+    "W0031",
+    "W0033",
+    "W0102"
+   ],
+   "street_id": "W0096",
+   "segment_no": "77/S-W0096/S12173",
+   "ward_no": 77,
+   "ward_name": "Dattatreya Temple",
+   "zone": "West",
+   "street_name": "3rd Crs Malleshwara",
+   "significant_landmark": "Dattathreya temple Surroundings",
+   "total_length_m": 682.56,
+   "job_no": "132-23-000009",
+   "work_name": "Comprehencive Development Works and Allied in Lakshmipura Slum ,Himalaya Slum Muneshwara Block Slum,Vivekenanda Block Slums and Surrounding Slums Connecting Roads in Ward no-77 and 94 PKG 2",
+   "sanctioned_amount": 22400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(GNR)/Online WO/100/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-07-20",
+   "dlp_to": "2024-07-19",
+   "contractor_name": "AishwaryainfrastructureanddevelopersRchandru",
+   "contractor_reg_no": "CBSC1CIVIL159032020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 210.79,
+     "start": [
+      12.996237478913152,
+      77.57317626293865
+     ],
+     "end": [
+      12.994343075732305,
+      77.57324779832864
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 2,
+     "length_m": 288.32,
+     "start": [
+      12.994970671013519,
+      77.57379623435362
+     ],
+     "end": [
+      12.99477309492785,
+      77.57640726855587
+     ],
+     "from_landmark": "Cross road",
+     "to_landmark": "Cross road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 4,
+     "length_m": 183.45,
+     "start": [
+      12.994912560547867,
+      77.57196016523872
+     ],
+     "end": [
+      12.994935804544248,
+      77.5736531642286
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    }
+   ],
+   "road": {
+    "road_key": "W0096",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "77",
+     "kind": "S",
+     "street_id": "W0096",
+     "series": "S12173"
+    },
+    "section3_street_id": "W0096",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0007",
+    "W0004",
+    "W0006",
+    "W0003"
+   ],
+   "street_id": "W0004",
+   "segment_no": "94/S-W0004/S12175",
+   "ward_no": 94,
+   "ward_name": "Gandhi Nagara",
+   "zone": "West",
+   "street_name": "B St Siruru Park Rd",
+   "significant_landmark": "Gandhinagar Surroundings",
+   "total_length_m": 173.01,
+   "job_no": "132-23-000009",
+   "work_name": "Comprehencive Development Works and Allied in Lakshmipura Slum ,Himalaya Slum Muneshwara Block Slum,Vivekenanda Block Slums and Surrounding Slums Connecting Roads in Ward no-77 and 94 PKG 2",
+   "sanctioned_amount": 22400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(GNR)/Online WO/100/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-07-20",
+   "dlp_to": "2024-07-19",
+   "contractor_name": "AishwaryainfrastructureanddevelopersRchandru",
+   "contractor_reg_no": "CBSC1CIVIL159032020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 173.01,
+     "start": [
+      12.992841501846154,
+      77.57166837956605
+     ],
+     "end": [
+      12.993364501186832,
+      77.57283678733349
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    }
+   ],
+   "road": {
+    "road_key": "W0004",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "94",
+     "kind": "S",
+     "street_id": "W0004",
+     "series": "S12175"
+    },
+    "section3_street_id": "W0004",
+    "note": ""
+   }
+  }
+ ]
+}

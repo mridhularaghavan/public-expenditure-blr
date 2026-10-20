@@ -1,0 +1,168 @@
+{
+ "file": "094-23-000009__1",
+ "job_from_filename": "094-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0439",
+    "W0439",
+    "W0439",
+    "W0380",
+    "W0439",
+    "W0382",
+    "W0382",
+    "W0380",
+    "W0439"
+   ],
+   "street_id": "W0439",
+   "segment_no": "24/S-W0439/S12066",
+   "ward_no": 24,
+   "ward_name": "HBR Layout",
+   "zone": "East",
+   "street_name": "C M R Layout",
+   "significant_landmark": "FOREST ROAD",
+   "total_length_m": 393.7,
+   "job_no": "094-23-000009",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 1ST CROSS 5TH BLOCK (FOREST ROAD) IN WARD NO.94, HENNUR",
+   "sanctioned_amount": 6300000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/126/2022-23",
+   "work_order_date": "2023-03-17",
+   "extension_days": 0,
+   "dlp_from": "2023-05-29",
+   "dlp_to": "2024-05-28",
+   "contractor_name": "CSURESH",
+   "contractor_reg_no": "CBSC1CIVIL143452020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 39.18,
+     "start": [
+      13.02992226509099,
+      77.6271227002144
+     ],
+     "end": [
+      13.030264587335646,
+      77.62720853090288
+     ],
+     "from_landmark": "W0558",
+     "to_landmark": "KEB ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN AND FOOTPATH LAYING"
+    },
+    {
+     "n": 2,
+     "length_m": 71.72,
+     "start": [
+      13.030674850776276,
+      77.62733459472658
+     ],
+     "end": [
+      13.031294164363846,
+      77.6275196671486
+     ],
+     "from_landmark": "5TH MAIN",
+     "to_landmark": "W0496",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK AND FOOTPATH LAYING"
+    },
+    {
+     "n": 4,
+     "length_m": 28.62,
+     "start": [
+      13.031359492711031,
+      77.6275357604027
+     ],
+     "end": [
+      13.031607740273069,
+      77.62760549783708
+     ],
+     "from_landmark": "W0496",
+     "to_landmark": "W0494",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN AND FOOTPATH"
+    },
+    {
+     "n": 5,
+     "length_m": 154.74,
+     "start": [
+      13.031680907928065,
+      77.62766987085344
+     ],
+     "end": [
+      13.033016213832886,
+      77.62807220220567
+     ],
+     "from_landmark": "W0494",
+     "to_landmark": "W0382",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN AND FOOTPATH"
+    },
+    {
+     "n": 7,
+     "length_m": 45.34,
+     "start": [
+      13.03305802368621,
+      77.62810438871385
+     ],
+     "end": [
+      13.0329456596894,
+      77.6285067206607
+     ],
+     "from_landmark": "W0439",
+     "to_landmark": "W0441 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING WORK"
+    },
+    {
+     "n": 8,
+     "length_m": 44.93,
+     "start": [
+      13.033018826948927,
+      77.6280963420868
+     ],
+     "end": [
+      13.03289339734791,
+      77.628490626812
+     ],
+     "from_landmark": "W0439",
+     "to_landmark": "W0441 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILITNG"
+    },
+    {
+     "n": 9,
+     "length_m": 9.17,
+     "start": [
+      13.03271047906584,
+      77.62798100709917
+     ],
+     "end": [
+      13.032726157781028,
+      77.6278978586197
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "KARNATAKA BANK OPP",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0439",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "24",
+     "kind": "S",
+     "street_id": "W0439",
+     "series": "S12066"
+    },
+    "section3_street_id": "W0439",
+    "note": ""
+   }
+  }
+ ]
+}

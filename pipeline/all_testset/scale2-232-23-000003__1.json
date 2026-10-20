@@ -1,0 +1,105 @@
+{
+ "file": "232-23-000003__1",
+ "job_from_filename": "232-23-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0111",
+    "W0113",
+    "W0150",
+    "W0123",
+    "W0113",
+    "W0158",
+    "W0065",
+    "W0062",
+    "W0041",
+    "W0214"
+   ],
+   "street_id": "W0062",
+   "segment_no": "174/S-W0062/S11959",
+   "ward_no": 174,
+   "ward_name": "HSR Layout",
+   "zone": "Bommanahalli",
+   "street_name": "17th Crs",
+   "significant_landmark": "OPP ASHA HOTEL ROAD",
+   "total_length_m": 621.04,
+   "job_no": "232-23-000003",
+   "work_name": "Repairs and Maintenance of footpath at ward No. 232 HSR-Singsandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BH/WO/204/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-06-02",
+   "dlp_to": "2024-06-01",
+   "contractor_name": "SANTHOSHKUMARC",
+   "contractor_reg_no": "CBSC2CIVIL8423",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 101.49,
+     "start": [
+      12.910645200534143,
+      77.63395428657533
+     ],
+     "end": [
+      12.910718403778402,
+      77.63302087783815
+     ],
+     "from_landmark": "3rd main road",
+     "to_landmark": "opp park 3rd main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 198.26,
+     "start": [
+      12.910059573808326,
+      77.63254880905153
+     ],
+     "end": [
+      12.909923624550752,
+      77.63437271118165
+     ],
+     "from_landmark": "SOUTH IN HOTEL BEHIND",
+     "to_landmark": "22ND CROSS ROAD",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath"
+    },
+    {
+     "n": 1,
+     "length_m": 321.29,
+     "start": [
+      12.912443902612706,
+      77.6324361562729
+     ],
+     "end": [
+      12.911643900088903,
+      77.62958765029909
+     ],
+     "from_landmark": "ASHA HOTEL OPP",
+     "to_landmark": "GUNDOTUPU",
+     "work_type": "Others",
+     "other_work": "DESILT WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0062",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "174",
+     "kind": "S",
+     "street_id": "W0062",
+     "series": "S11959"
+    },
+    "section3_street_id": "W0062",
+    "note": ""
+   }
+  }
+ ]
+}

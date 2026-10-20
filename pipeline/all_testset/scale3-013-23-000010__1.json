@@ -1,0 +1,123 @@
+{
+ "file": "013-23-000010__1",
+ "job_from_filename": "013-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0296",
+    "W0349",
+    "W0361",
+    "W0359",
+    "W0290",
+    "W0349",
+    "W0361",
+    "W0286",
+    "W0284",
+    "W0361",
+    "W0369",
+    "W0276",
+    "W0357"
+   ],
+   "street_id": "W0357",
+   "segment_no": "10/S-W0357/S1040",
+   "ward_no": 10,
+   "ward_name": "Dodda Bommasandra",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Ramachandrapura Main Road",
+   "total_length_m": 285.24,
+   "job_no": "013-23-000010",
+   "work_name": "Improvements to Roads and Drains at Hanuman Layout Yelagamma Layout Anjaneya Temple and Surrounding Areas in Ward No 13(Doddabommasandra)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/182/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-05-26",
+   "dlp_to": "2024-05-25",
+   "contractor_name": "SriChowdeshwariConstructionsPropSharathJN",
+   "contractor_reg_no": "BBMP/PWD): CBSC1CIVIL183562022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 100.59,
+     "start": [
+      13.058760286850152,
+      77.55435392261747
+     ],
+     "end": [
+      13.058666145805221,
+      77.55527749657462
+     ],
+     "from_landmark": "6th A Cross Yelagamma Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 91.45,
+     "start": [
+      13.059320313089627,
+      77.55444556477245
+     ],
+     "end": [
+      13.05921135377732,
+      77.5552824139851
+     ],
+     "from_landmark": "6th D Cross Yelagamma Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 58.14,
+     "start": [
+      13.059465011010952,
+      77.55534052848135
+     ],
+     "end": [
+      13.059447577483343,
+      77.55587697028433
+     ],
+     "from_landmark": "6th F Cross Yelagamma Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 35.06,
+     "start": [
+      13.060472853090422,
+      77.55520910035216
+     ],
+     "end": [
+      13.060160794999208,
+      77.55516260862011
+     ],
+     "from_landmark": "6th I Cross Yelagamma Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0357",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "10",
+     "kind": "S",
+     "street_id": "W0357",
+     "series": "S1040"
+    },
+    "section3_street_id": "W0357",
+    "note": ""
+   }
+  }
+ ]
+}

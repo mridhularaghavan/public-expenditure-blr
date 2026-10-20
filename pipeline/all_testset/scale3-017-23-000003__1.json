@@ -1,0 +1,152 @@
+{
+ "file": "017-23-000003__1",
+ "job_from_filename": "017-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1041",
+    "W0882",
+    "W0874",
+    "W1037",
+    "W0870",
+    "W1037",
+    "W1035",
+    "W0874",
+    "W0870"
+   ],
+   "street_id": "W1035",
+   "segment_no": "12/S-W1035/S12741",
+   "ward_no": 12,
+   "ward_name": "Shettihalli",
+   "zone": "Dasarahalli",
+   "street_name": "Adarsha Nagara",
+   "significant_landmark": "Janatha colony surrounding areas",
+   "total_length_m": 518.26,
+   "job_no": "017-23-000003",
+   "work_name": "Construction of CC Roads and Drains In Janatha Colony In Ward no.17 (SCP Works)",
+   "sanctioned_amount": 7500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/DD/WO/148/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 0,
+   "dlp_from": "2023-11-14",
+   "dlp_to": "2024-11-14",
+   "contractor_name": "ShankarappaM",
+   "contractor_reg_no": "BBMPC1CIVIL182021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 95.16,
+     "start": [
+      13.065837700729073,
+      77.51764304437249
+     ],
+     "end": [
+      13.066615976052272,
+      77.51800849277981
+     ],
+     "from_landmark": "W1041",
+     "to_landmark": "W1041",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 107.34,
+     "start": [
+      13.06486116401179,
+      77.51737482686751
+     ],
+     "end": [
+      13.065047558642341,
+      77.5183471207952
+     ],
+     "from_landmark": "W0882",
+     "to_landmark": "W0882",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 3,
+     "length_m": 44.38,
+     "start": [
+      13.06577521924552,
+      77.51711026196824
+     ],
+     "end": [
+      13.065631336107524,
+      77.51749247406393
+     ],
+     "from_landmark": "W0874",
+     "to_landmark": "W0874",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 46.31,
+     "start": [
+      13.0659957455443,
+      77.51719575687348
+     ],
+     "end": [
+      13.065819161839174,
+      77.5175829980757
+     ],
+     "from_landmark": "W0870",
+     "to_landmark": "W0870",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 92.37,
+     "start": [
+      13.065979073682312,
+      77.51733258669854
+     ],
+     "end": [
+      13.066731188099595,
+      77.51769468236819
+     ],
+     "from_landmark": "W1037",
+     "to_landmark": "W1037",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 132.7,
+     "start": [
+      13.065106553463053,
+      77.51682505627534
+     ],
+     "end": [
+      13.0662314581526,
+      77.51723409027252
+     ],
+     "from_landmark": "W1035",
+     "to_landmark": "W1035",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W1035",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "12",
+     "kind": "S",
+     "street_id": "W1035",
+     "series": "S12741"
+    },
+    "section3_street_id": "W1035",
+    "note": ""
+   }
+  }
+ ]
+}

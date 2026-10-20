@@ -1,0 +1,62 @@
+{
+ "file": "013-23-000012__1",
+ "job_from_filename": "013-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "W0905",
+   "segment_no": "9/S-W0905/S11745",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "SWD",
+   "total_length_m": 110.31,
+   "job_no": "013-23-000012",
+   "work_name": "Improvements to Roads and Drains at Chikkavenkatappa Layout, Deshbandunagara and Surrounding area in Ward No. 13, (Doddabommasandra).",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/160/2022-23",
+   "work_order_date": "2023-03-13",
+   "extension_days": 46,
+   "dlp_from": "2023-07-28",
+   "dlp_to": "2025-07-25",
+   "contractor_name": "KVSubbareddy",
+   "contractor_reg_no": "CBSC1CIVIL177972021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 110.31,
+     "start": [
+      13.056334562412367,
+      77.5674730539322
+     ],
+     "end": [
+      13.057264742262062,
+      77.56782710552217
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Construction of RCC Drain and CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0905",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0905",
+     "series": "S11745"
+    },
+    "section3_street_id": "W0905",
+    "note": ""
+   }
+  }
+ ]
+}

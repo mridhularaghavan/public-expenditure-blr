@@ -1,0 +1,98 @@
+{
+ "file": "067-23-000001__13",
+ "job_from_filename": "067-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0009",
+    "W0013",
+    "W0026",
+    "W0011",
+    "W0028",
+    "W0005",
+    "W0057",
+    "W"
+   ],
+   "street_id": "W0009, W0013, W0026, W0011, 140000 14/",
+   "segment_no": null,
+   "ward_no": 67,
+   "ward_name": "Nagapura",
+   "zone": "WEST",
+   "street_name": "NA",
+   "significant_landmark": "13th 14th cross and surroundings Nagapura",
+   "total_length_m": 273.8,
+   "job_no": "067-23-000001",
+   "work_name": "PACKAGE-3 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.67 & 102",
+   "sanctioned_amount": 219200000,
+   "sanctioned_year": null,
+   "work_order_no": "EE/MLP/WO/77/2022-23",
+   "work_order_date": "2022-10-15",
+   "extension_days": null,
+   "dlp_from": "2023-02-13",
+   "dlp_to": "2025-02-13",
+   "contractor_name": "SRINIVASA RAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 64.22,
+     "start": [
+      13.007688,
+      77.548212
+     ],
+     "end": [
+      13.007088,
+      77.548188
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 47.73,
+     "start": [
+      13.007144,
+      77.547937
+     ],
+     "end": [
+      13.007049,
+      77.548366
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 161.85,
+     "start": [
+      13.00768,
+      77.548034
+     ],
+     "end": [
+      13.007112,
+      77.547184
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "file": "169-23-000007__1",
+ "job_from_filename": "169-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0020",
+    "W0025",
+    "W0026",
+    "W0016",
+    "W0007",
+    "W0009",
+    "W0048",
+    "I0034",
+    "W0006",
+    "W0002",
+    "W0008",
+    "W0031",
+    "W0013",
+    "W0048",
+    "W0021",
+    "W0017"
+   ],
+   "street_id": "W0007",
+   "segment_no": "136/S-W0007/S12915",
+   "ward_no": 136,
+   "ward_name": "Jagajivanram Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vinayaka Nagar",
+   "total_length_m": 249.98,
+   "job_no": "169-23-000007",
+   "work_name": "Improvements to CC Road, Drains, footpaths to 1st main, 5th main and surrounding areas in JJR Nagar Ward no.169",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/72/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-12-05",
+   "dlp_to": "2024-12-04",
+   "contractor_name": "SRISOMASHEKARG",
+   "contractor_reg_no": "CBSC1CIVIL105842016",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 45.01,
+     "start": [
+      12.961685147373512,
+      77.54918982489035
+     ],
+     "end": [
+      12.961294766276954,
+      77.54907988573385
+     ],
+     "from_landmark": "W0016",
+     "to_landmark": "W0025",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 87.35,
+     "start": [
+      12.961027484694725,
+      77.54731625318529
+     ],
+     "end": [
+      12.960253776795676,
+      77.54717677831651
+     ],
+     "from_landmark": "Vinayaka Nagar Main Road",
+     "to_landmark": "W0043",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 3,
+     "length_m": 117.62,
+     "start": [
+      12.960102604604087,
+      77.54813985000688
+     ],
+     "end": [
+      12.96005951882115,
+      77.54922315291489
+     ],
+     "from_landmark": "W0013",
+     "to_landmark": "W0031",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0007",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "136",
+     "kind": "S",
+     "street_id": "W0007",
+     "series": "S12915"
+    },
+    "section3_street_id": "W0007",
+    "note": ""
+   }
+  }
+ ]
+}

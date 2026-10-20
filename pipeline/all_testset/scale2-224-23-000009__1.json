@@ -1,0 +1,135 @@
+{
+ "file": "224-23-000009__1",
+ "job_from_filename": "224-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0877",
+    "W0869",
+    "W0889",
+    "W0885",
+    "W0891",
+    "W0841",
+    "W0875",
+    "W0873",
+    "W0978",
+    "W0859",
+    "W0974",
+    "W0889",
+    "W0978",
+    "W0859",
+    "I0899",
+    "W0268",
+    "W0889",
+    "I0899",
+    "W0889",
+    "W0891",
+    "W1020",
+    "W0895",
+    "W0881",
+    "W0978",
+    "W0859"
+   ],
+   "street_id": "W0889",
+   "segment_no": "196/S-W0889/S12147",
+   "ward_no": 196,
+   "ward_name": "Anjanapura",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Anjanapura",
+   "total_length_m": 511.55,
+   "job_no": "224-23-000009",
+   "work_name": "Re asphalting of Damaged Roads in ward no 224 Anjanapura",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/264/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-05-25",
+   "dlp_to": "2024-05-24",
+   "contractor_name": "MsLRInfrastructurespropsriVraghuram",
+   "contractor_reg_no": "BBMPC1CIVIL232022",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 176.7,
+     "start": [
+      12.863646912559231,
+      77.56768763065338
+     ],
+     "end": [
+      12.86335142951402,
+      77.56927818059923
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 129.9,
+     "start": [
+      12.863361889096794,
+      77.56928086280824
+     ],
+     "end": [
+      12.863877023008286,
+      77.57002919912338
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 63.45,
+     "start": [
+      12.863955469704027,
+      77.56975024938585
+     ],
+     "end": [
+      12.864522900072949,
+      77.56978243589403
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 141.5,
+     "start": [
+      12.863335740139064,
+      77.56928086280824
+     ],
+     "end": [
+      12.862143344771443,
+      77.56882488727571
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "End of the Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0889",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "196",
+     "kind": "S",
+     "street_id": "W0889",
+     "series": "S12147"
+    },
+    "section3_street_id": "W0889",
+    "note": ""
+   }
+  }
+ ]
+}

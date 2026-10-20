@@ -1,0 +1,447 @@
+{
+ "file": "100-23-000010__1",
+ "job_from_filename": "100-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0287",
+    "W0389",
+    "W0389",
+    "W0286",
+    "W0281",
+    "W0288",
+    "W0273",
+    "W0286",
+    "W0281",
+    "W0271",
+    "W0275",
+    "W0277",
+    "W0277",
+    "W0273",
+    "W0273",
+    "W0286",
+    "W0290",
+    "W0288",
+    "W0271",
+    "W0290",
+    "W0216",
+    "W0217",
+    "W0224",
+    "W0218",
+    "W0271",
+    "W0271",
+    "W0273",
+    "W0273",
+    "W0290",
+    "W0288",
+    "W0273",
+    "W0290",
+    "W0290",
+    "W0288",
+    "W0271",
+    "W0290",
+    "W0216",
+    "W0217",
+    "W0224",
+    "W0218",
+    "W0271",
+    "W0271",
+    "W0273",
+    "W0273",
+    "W0290",
+    "W0288",
+    "W0273",
+    "W0290",
+    "W0288",
+    "W0273",
+    "W0277",
+    "W0273",
+    "W0286",
+    "W0271",
+    "W0275",
+    "W0277",
+    "W0273",
+    "W0286",
+    "W0271",
+    "W0275",
+    "W0277",
+    "W0286",
+    "W0281",
+    "W0288"
+   ],
+   "street_id": "W0217",
+   "segment_no": "27/S-W0217/S12391",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "CHOWDESHWARI LAYOUT SURROUNDINGS",
+   "total_length_m": 1379.93,
+   "job_no": "100-23-000010",
+   "work_name": "IMPROVEMENTS OF ROADS AND DRAINS IN CHOWDESHWARI LAYOUT AND ANNAYYA REDDY LAYOUT SURROUNDING AREA IN WARD NO.100, BANASAWADI",
+   "sanctioned_amount": 5800000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/123/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 5,
+   "dlp_from": "2022-11-22",
+   "dlp_to": "2024-12-21",
+   "contractor_name": "GMNANDAKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL362021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 57.9,
+     "start": [
+      13.01482956487406,
+      77.6567678153515
+     ],
+     "end": [
+      13.015330012835191,
+      77.65691533684732
+     ],
+     "from_landmark": "B Main Road",
+     "to_landmark": "Dead End Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 5,
+     "length_m": 110.27,
+     "start": [
+      13.014728952498787,
+      77.65672624111177
+     ],
+     "end": [
+      13.013756799652434,
+      77.65652507543565
+     ],
+     "from_landmark": "BM ROAD",
+     "to_landmark": "W0336",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 6,
+     "length_m": 10.61,
+     "start": [
+      13.013686240023269,
+      77.65651702880861
+     ],
+     "end": [
+      13.013592160486448,
+      77.65650093555452
+     ],
+     "from_landmark": "W0336",
+     "to_landmark": "END ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 7,
+     "length_m": 75.76,
+     "start": [
+      13.014965456848557,
+      77.65597924590112
+     ],
+     "end": [
+      13.01564360895385,
+      77.65604630112648
+     ],
+     "from_landmark": "BMR",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 9,
+     "length_m": 124.87,
+     "start": [
+      13.015630542456835,
+      77.65601947903635
+     ],
+     "end": [
+      13.01566582199722,
+      77.65486747026445
+     ],
+     "from_landmark": "W0281",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 12,
+     "length_m": 33.58,
+     "start": [
+      13.015666320869808,
+      77.65580222010614
+     ],
+     "end": [
+      13.015965044563723,
+      77.65581294894218
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 15,
+     "length_m": 45.95,
+     "start": [
+      13.01567366189439,
+      77.65551120042802
+     ],
+     "end": [
+      13.016086562795472,
+      77.6555272936821
+     ],
+     "from_landmark": "BM ROAD",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 16,
+     "length_m": 71.97,
+     "start": [
+      13.015618782608932,
+      77.65550851821901
+     ],
+     "end": [
+      13.014979830033806,
+      77.65540391206743
+     ],
+     "from_landmark": "BM ROAD",
+     "to_landmark": "BM ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 21,
+     "length_m": 55.25,
+     "start": [
+      13.01568150179133,
+      77.65522152185441
+     ],
+     "end": [
+      13.016178028091886,
+      77.65524029731752
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 27,
+     "length_m": 26.38,
+     "start": [
+      13.015313679693131,
+      77.65543542802335
+     ],
+     "end": [
+      13.015320212950092,
+      77.65519201755525
+     ],
+     "from_landmark": "W0273",
+     "to_landmark": "DEAD END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 28,
+     "length_m": 95.36,
+     "start": [
+      13.012042456311967,
+      77.64715880155563
+     ],
+     "end": [
+      13.012899629464014,
+      77.64718696475029
+     ],
+     "from_landmark": "BM ROAD",
+     "to_landmark": "W0210",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT"
+    },
+    {
+     "n": 23,
+     "length_m": 54.39,
+     "start": [
+      13.015689341688013,
+      77.6552376151085
+     ],
+     "end": [
+      13.016178028091886,
+      77.65525907278062
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "DEAD END ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 24,
+     "length_m": 54.23,
+     "start": [
+      13.015684115090254,
+      77.65520542860031
+     ],
+     "end": [
+      13.016171494857545,
+      77.65522420406343
+     ],
+     "from_landmark": "DEAD END ROAD LHS",
+     "to_landmark": "W0286",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 17,
+     "length_m": 44.78,
+     "start": [
+      13.016078722911345,
+      77.65554606914522
+     ],
+     "end": [
+      13.015676275193403,
+      77.65552997589113
+     ],
+     "from_landmark": "BM ROAD",
+     "to_landmark": "END ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRIAN"
+    },
+    {
+     "n": 18,
+     "length_m": 71.52,
+     "start": [
+      13.015612249359846,
+      77.6555246114731
+     ],
+     "end": [
+      13.014977216727452,
+      77.65542134642601
+     ],
+     "from_landmark": "BM ROAD",
+     "to_landmark": "W0286 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 19,
+     "length_m": 71.95,
+     "start": [
+      13.015616169309308,
+      77.6554910838604
+     ],
+     "end": [
+      13.014977216727452,
+      77.65538915991783
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "BM ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 20,
+     "length_m": 45.36,
+     "start": [
+      13.01567366189439,
+      77.65549644827844
+     ],
+     "end": [
+      13.016081336206083,
+      77.65551120042802
+     ],
+     "from_landmark": "W0286 LHS",
+     "to_landmark": "DEAD END ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 14,
+     "length_m": 5.6,
+     "start": [
+      13.01566625537332,
+      77.65581496059896
+     ],
+     "end": [
+      13.01571286137658,
+      77.65581630170347
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "6 MTR",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 10,
+     "length_m": 124.0,
+     "start": [
+      13.015646222253181,
+      77.65601813793184
+     ],
+     "end": [
+      13.01568150179133,
+      77.65487417578699
+     ],
+     "from_landmark": "W0281",
+     "to_landmark": "DEAD END LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 11,
+     "length_m": 124.89,
+     "start": [
+      13.015612249359846,
+      77.65601545572282
+     ],
+     "end": [
+      13.01565275501364,
+      77.65486344695093
+     ],
+     "from_landmark": "W0281",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 75.31,
+     "start": [
+      13.014966763501793,
+      77.65599993624687
+     ],
+     "end": [
+      13.015640995654504,
+      77.65606507658958
+     ],
+     "from_landmark": "BMR",
+     "to_landmark": "W0286",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0217",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0217",
+     "series": "S12391"
+    },
+    "section3_street_id": "W0217",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,753 @@
+{
+ "file": "084-23-000001__1",
+ "job_from_filename": "084-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0284",
+    "W0629",
+    "W01017",
+    "W0625",
+    "W0623",
+    "W0589",
+    "W0587"
+   ],
+   "street_id": "W0284",
+   "segment_no": "84-C-W0284/S104434",
+   "ward_no": 84,
+   "ward_name": "Hagadur",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, 1st Crs, Pattanduru Agrahara Rd, 7th Crs, 2nd Crs, 2nd A Crs, Maheshwari Nagar, 2nd Main Rd, 3rd",
+   "significant_landmark": "Nagodanahalli, Kempegowda lyt Hagadur, Ganehpurapura",
+   "total_length_m": 4058.35,
+   "job_no": "084-22-000001",
+   "work_name": "Restoration and Reconstruction of Deteriorated roads due to BWSSB works coming under 110 villages in Hagaduru ward no-84 in Mahadevapura Assembly Go S",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/TND/19-P-15/W/O_21 2022-23",
+   "work_order_date": "2022-08-23",
+   "extension_days": null,
+   "dlp_from": "2022-02-27",
+   "dlp_to": "2026-01-26",
+   "contractor_name": "V Prakash Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 79.24,
+     "start": [
+      12.973287,
+      77.75535
+     ],
+     "end": [
+      12.972586,
+      77.755232
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 79.20",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 95.84,
+     "start": [
+      12.976618,
+      77.756467
+     ],
+     "end": [
+      12.97579,
+      77.756213
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:95.80",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 97.44,
+     "start": [
+      12.976614,
+      77.756716
+     ],
+     "end": [
+      12.97577,
+      77.756459
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:97.40",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 4,
+     "length_m": 61.5,
+     "start": [
+      12.975699,
+      77.755458
+     ],
+     "end": [
+      12.975196,
+      77.755218
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:61.50",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 5,
+     "length_m": 62.2,
+     "start": [
+      12.975831,
+      77.755164
+     ],
+     "end": [
+      12.975318,
+      77.754929
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:62.20",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 6,
+     "length_m": 56.14,
+     "start": [
+      12.962583,
+      77.760155
+     ],
+     "end": [
+      12.962105,
+      77.760548
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:56.10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 7,
+     "length_m": 53.74,
+     "start": [
+      12.962796,
+      77.761001
+     ],
+     "end": [
+      12.962664,
+      77.760476
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:53.70",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 8,
+     "length_m": 297.61,
+     "start": [
+      12.965021,
+      77.756718
+     ],
+     "end": [
+      12.962354,
+      77.756565
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 297 60",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 9,
+     "length_m": 19.34,
+     "start": [
+      12.965621,
+      77.758848
+     ],
+     "end": [
+      12.965579,
+      77.75902
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 19 30",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 10,
+     "length_m": 111.86,
+     "start": [
+      12.966338,
+      77.759014
+     ],
+     "end": [
+      12.965437,
+      77.758657
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 114 80",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 11,
+     "length_m": 15.53,
+     "start": [
+      12.965895,
+      77.758704
+     ],
+     "end": [
+      12.965849,
+      77.75884
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 15 50",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 12,
+     "length_m": 90.03,
+     "start": [
+      12.966383,
+      77.758798
+     ],
+     "end": [
+      12.965607,
+      77.75884
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:90 0",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 13,
+     "length_m": 47.72,
+     "start": [
+      12.967523,
+      77.770259
+     ],
+     "end": [
+      12.967154,
+      77.770033
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:47 70",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 14,
+     "length_m": 119.88,
+     "start": [
+      12.96681,
+      77.770426
+     ],
+     "end": [
+      12.965904,
+      77.76982
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 119 80",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 15,
+     "length_m": 152.21,
+     "start": [
+      12.967769,
+      77.769468
+     ],
+     "end": [
+      12.966295,
+      77.77113
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 252 20",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 16,
+     "length_m": 60.44,
+     "start": [
+      12.972963,
+      77.756065
+     ],
+     "end": [
+      12.972434,
+      77.755924
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:60.40",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 17,
+     "length_m": 92.92,
+     "start": [
+      12.972354,
+      77.75591
+     ],
+     "end": [
+      12.971528,
+      77.755759
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:92.90",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 18,
+     "length_m": 124.29,
+     "start": [
+      12.972426,
+      77.755578
+     ],
+     "end": [
+      12.971323,
+      77.755358
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:124 20",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 19,
+     "length_m": 79.48,
+     "start": [
+      12.973215,
+      77.755747
+     ],
+     "end": [
+      12.972514,
+      77.755586
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:79.40",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 20,
+     "length_m": 112.14,
+     "start": [
+      12.97251,
+      77.755227
+     ],
+     "end": [
+      12.971521,
+      77.755
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 112 10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 21,
+     "length_m": 123.77,
+     "start": [
+      12.972669,
+      77.754872
+     ],
+     "end": [
+      12.973745,
+      77.755182
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:123.70",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 22,
+     "length_m": 127.99,
+     "start": [
+      12.972728,
+      77.754172
+     ],
+     "end": [
+      12.971589,
+      77.753968
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 127 90",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 23,
+     "length_m": 173.09,
+     "start": [
+      12.972792,
+      77.753831
+     ],
+     "end": [
+      12.971253,
+      77.753545
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:173.0",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 24,
+     "length_m": 87.67,
+     "start": [
+      12.973743,
+      77.753704
+     ],
+     "end": [
+      12.972975,
+      77.753507
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:87.60",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 25,
+     "length_m": 147.57,
+     "start": [
+      12.971123,
+      77.728816
+     ],
+     "end": [
+      12.969799,
+      77.728653
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:147.50",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 26,
+     "length_m": 90.95,
+     "start": [
+      12.970604,
+      77.73375
+     ],
+     "end": [
+      12.969791,
+      77.733627
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:90.90",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 27,
+     "length_m": 102.69,
+     "start": [
+      12.969083,
+      77.742988
+     ],
+     "end": [
+      12.969996,
+      77.743157
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:102.60",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 28,
+     "length_m": 71.19,
+     "start": [
+      12.96818,
+      77.75915
+     ],
+     "end": [
+      12.967543,
+      77.759056
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:71.10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 29,
+     "length_m": 107.79,
+     "start": [
+      12.969982,
+      77.766
+     ],
+     "end": [
+      12.96968,
+      77.767544
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:107.70",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 30,
+     "length_m": 54.12,
+     "start": [
+      12.954547,
+      77.730999
+     ],
+     "end": [
+      12.954068,
+      77.7311
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:54.10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 31,
+     "length_m": 110.39,
+     "start": [
+      12.954607,
+      77.730804
+     ],
+     "end": [
+      12.954605,
+      77.731816
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:110 30",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 32,
+     "length_m": 92.12,
+     "start": [
+      12.963903,
+      77.762891
+     ],
+     "end": [
+      12.96307,
+      77.762879
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:92.10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 33,
+     "length_m": 88.89,
+     "start": [
+      12.96501,
+      77.763144
+     ],
+     "end": [
+      12.964954,
+      77.763961
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:88 80",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 34,
+     "length_m": 55.09,
+     "start": [
+      12.966457,
+      77.76254
+     ],
+     "end": [
+      12.965932,
+      77.76256
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:55.0",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 35,
+     "length_m": 103.1,
+     "start": [
+      12.966459,
+      77.761513
+     ],
+     "end": [
+      12.966499,
+      77.762459
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 103 10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 36,
+     "length_m": 25.6,
+     "start": [
+      12.970615,
+      77.766109
+     ],
+     "end": [
+      12.970439,
+      77.765956
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:25.60",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 37,
+     "length_m": 37.23,
+     "start": [
+      12.970836,
+      77.765953
+     ],
+     "end": [
+      12.970563,
+      77.765752
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:37.20",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 38,
+     "length_m": 47.39,
+     "start": [
+      12.971034,
+      77.765794
+     ],
+     "end": [
+      12.970681,
+      77.765546
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:47.30",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 39,
+     "length_m": 157.24,
+     "start": [
+      12.969949,
+      77.766418
+     ],
+     "end": [
+      12.970768,
+      77.765265
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 157 24",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 40,
+     "length_m": 50.05,
+     "start": [
+      12.970351,
+      77.766907
+     ],
+     "end": [
+      12.970363,
+      77.766488
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:50.0",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 41,
+     "length_m": 63.11,
+     "start": [
+      12.975939,
+      77.769649
+     ],
+     "end": [
+      12.975323,
+      77.769649
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:63.10",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 42,
+     "length_m": 97.35,
+     "start": [
+      12.974452,
+      77.77035
+     ],
+     "end": [
+      12.973573,
+      77.770308
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH 97.30",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 43,
+     "length_m": 42.46,
+     "start": [
+      12.975564,
+      77.769356
+     ],
+     "end": [
+      12.975396,
+      77.769005
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:42.40",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 44,
+     "length_m": 55.95,
+     "start": [
+      12.975365,
+      77.768985
+     ],
+     "end": [
+      12.97485,
+      77.768963
+     ],
+     "from_landmark": "CH:00",
+     "to_landmark": "CH:55.90",
+     "work_type": "Others",
+     "other_work": "Roads and Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0284",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "W0284",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

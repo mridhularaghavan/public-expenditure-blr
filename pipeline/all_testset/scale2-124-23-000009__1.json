@@ -1,0 +1,107 @@
+{
+ "file": "124-23-000009__1",
+ "job_from_filename": "124-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0206",
+    "W0141",
+    "W0136",
+    "W0140",
+    "W0204",
+    "W0146",
+    "W0144",
+    "W0208",
+    "W0135",
+    "W0138",
+    "W0140",
+    "W0129"
+   ],
+   "street_id": "W0141",
+   "segment_no": "88/S-W0141/S5326",
+   "ward_no": 88,
+   "ward_name": "Jeevanbhima Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "KODIHALLI",
+   "total_length_m": 324.98,
+   "job_no": "124-23-000009",
+   "work_name": "Maintenance of Footpath and road maintenance in ward no 124",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CVR/W.O/116/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": null,
+   "dlp_from": "2023-05-18",
+   "dlp_to": "2025-05-17",
+   "contractor_name": "LAKSHMANGOWDA",
+   "contractor_reg_no": "BBMP/PWD): CBSC1CIVIL120412020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 197.87,
+     "start": [
+      12.960235883915454,
+      77.64559769610226
+     ],
+     "end": [
+      12.961984004015047,
+      77.64593912215649
+     ],
+     "from_landmark": "16th Main",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 58.97,
+     "start": [
+      12.961397321591352,
+      77.64537694252876
+     ],
+     "end": [
+      12.961924606761078,
+      77.64543547286853
+     ],
+     "from_landmark": "15 Cross",
+     "to_landmark": "ROAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 68.14,
+     "start": [
+      12.96136593364016,
+      77.64474238948873
+     ],
+     "end": [
+      12.960757891717867,
+      77.64466434947232
+     ],
+     "from_landmark": "5TH A CROSS",
+     "to_landmark": "ROAD WND",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0141",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "88",
+     "kind": "S",
+     "street_id": "W0141",
+     "series": "S5326"
+    },
+    "section3_street_id": "W0141",
+    "note": ""
+   }
+  }
+ ]
+}

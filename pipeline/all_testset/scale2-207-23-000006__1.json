@@ -1,0 +1,234 @@
+{
+ "file": "207-23-000006__1",
+ "job_from_filename": "207-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0047",
+    "W0190",
+    "W0190",
+    "W0048",
+    "W0050",
+    "W0060",
+    "W0141",
+    "W0050",
+    "W0141",
+    "W0022",
+    "W0062",
+    "W0060",
+    "W0032",
+    "W0050",
+    "W0062",
+    "W0035",
+    "W0032",
+    "W0072",
+    "W0141",
+    "W0062",
+    "W0035",
+    "W0010",
+    "W0024",
+    "W0032",
+    "W0037",
+    "W0035",
+    "W0010"
+   ],
+   "street_id": "W0047",
+   "segment_no": "183/S-W0047/S8601",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "6th Crs Dr Vishnuvardhana Rd",
+   "significant_landmark": "Bhuvaneshwari Nagar, Ittamadu",
+   "total_length_m": 1027.71,
+   "job_no": "207-23-000006",
+   "work_name": "Improvements to roads and drains in BDA layout and Surrounding areas in Ward No-207 Kamakya Layout (Old Ward No-183).",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/101/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-07-04",
+   "dlp_to": "2023-07-03",
+   "contractor_name": "BCsukumar",
+   "contractor_reg_no": "CBSCIVIL114852019",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 149.25,
+     "start": [
+      12.924294620358761,
+      77.5489403307438
+     ],
+     "end": [
+      12.92546188432818,
+      77.54962027072908
+     ],
+     "from_landmark": "ORR",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 5,
+     "length_m": 27.93,
+     "start": [
+      12.9244828469446,
+      77.54911199212077
+     ],
+     "end": [
+      12.92435866969936,
+      77.54933595657349
+     ],
+     "from_landmark": "W0047",
+     "to_landmark": "80ft Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 8,
+     "length_m": 145.39,
+     "start": [
+      12.92356131959821,
+      77.54756804555656
+     ],
+     "end": [
+      12.923454788203387,
+      77.54890479147436
+     ],
+     "from_landmark": "80ft Road",
+     "to_landmark": "Deadend",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 12,
+     "length_m": 171.98,
+     "start": [
+      12.923152186508853,
+      77.54886187613012
+     ],
+     "end": [
+      12.923251855574009,
+      77.54728507250549
+     ],
+     "from_landmark": "W0141",
+     "to_landmark": "80ft Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 14,
+     "length_m": 30.65,
+     "start": [
+      12.923491387951513,
+      77.5472800433636
+     ],
+     "end": [
+      12.923481584448076,
+      77.54756268113852
+     ],
+     "from_landmark": "W0141",
+     "to_landmark": "Deadend",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 18,
+     "length_m": 155.5,
+     "start": [
+      12.924275013414581,
+      77.54731692373753
+     ],
+     "end": [
+      12.922880302168164,
+      77.54723545163871
+     ],
+     "from_landmark": "W0022",
+     "to_landmark": "W0062",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 20,
+     "length_m": 173.25,
+     "start": [
+      12.924416836942804,
+      77.5470860861242
+     ],
+     "end": [
+      12.922873112914752,
+      77.54693135619165
+     ],
+     "from_landmark": "W0032",
+     "to_landmark": "W0062",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 22,
+     "length_m": 28.87,
+     "start": [
+      12.922855466564588,
+      77.54726998507977
+     ],
+     "end": [
+      12.922599267562555,
+      77.54722706973553
+     ],
+     "from_landmark": "W0062",
+     "to_landmark": "W0072",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 24,
+     "length_m": 115.72,
+     "start": [
+      12.925239346461652,
+      77.54781045019628
+     ],
+     "end": [
+      12.924435953702554,
+      77.5471323542297
+     ],
+     "from_landmark": "W0010",
+     "to_landmark": "W0032",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 26,
+     "length_m": 29.17,
+     "start": [
+      12.92542005637428,
+      77.5475697219372
+     ],
+     "end": [
+      12.925249476677214,
+      77.54777424037458
+     ],
+     "from_landmark": "KEB road",
+     "to_landmark": "W0035",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0047",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0047",
+     "series": "S8601"
+    },
+    "section3_street_id": "W0047",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "file": "056-23-000002__3",
+ "job_from_filename": "056-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0074",
+    "W0083",
+    "W0068",
+    "W0070",
+    "W00423",
+    "W0444",
+    "W0460",
+    "W0425",
+    "W0454",
+    "W0452",
+    "W0462"
+   ],
+   "street_id": "W0425",
+   "segment_no": "56/S-W0425/S5405",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "Mahadevapura",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "rd Main road Darghamahall Shree Ayyappa Swamy Temple road",
+   "total_length_m": 345.38,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of Compound wall around Hanuman Park and Improvements of roads and drains in ward no 56 A Narayanapura (Package 16) 5th and Part Bill",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NPW/04(16)/02/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 0,
+   "dlp_from": "2023-04-03",
+   "dlp_to": "2024-04-02",
+   "contractor_name": "KALLURiDASARADHARAMIREDDY",
+   "contractor_reg_no": "BBMPC1CIVIL14520",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 77.34,
+     "start": [
+      13.000310907723039,
+      77.67332375049592
+     ],
+     "end": [
+      12.999639247363483,
+      77.67350882291795
+     ],
+     "from_landmark": "3rd Main road Darghamahall",
+     "to_landmark": "Ch 77 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain with Covering slab"
+    },
+    {
+     "n": 2,
+     "length_m": 268.04,
+     "start": [
+      12.991236805635362,
+      77.67533808946611
+     ],
+     "end": [
+      12.989002204840371,
+      77.67498135566711
+     ],
+     "from_landmark": "Shree Ayyappa Swamy Temple road",
+     "to_landmark": "Ch 268 Mtrs",
+     "work_type": "Others",
+     "other_work": "Desilting of road"
+    }
+   ],
+   "road": {
+    "road_key": "W0425",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "S",
+     "street_id": "W0425",
+     "series": "S5405"
+    },
+    "section3_street_id": "W0425",
+    "note": ""
+   }
+  }
+ ]
+}

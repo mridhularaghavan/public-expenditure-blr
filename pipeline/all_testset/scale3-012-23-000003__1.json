@@ -1,0 +1,138 @@
+{
+ "file": "012-23-000003__1",
+ "job_from_filename": "012-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0296",
+    "W0405",
+    "W0296",
+    "W0403",
+    "W0296",
+    "W0397",
+    "W0280",
+    "W0274",
+    "W0375",
+    "W0383",
+    "W0288"
+   ],
+   "street_id": "W0383",
+   "segment_no": "8/S-W0383/S1038",
+   "ward_no": 8,
+   "ward_name": "Kodigehalli",
+   "zone": "Yelahanka",
+   "street_name": "2nd Crs",
+   "significant_landmark": "D Enclave",
+   "total_length_m": 497.3,
+   "job_no": "012-23-000003",
+   "work_name": "Improvements to roads and drains in Ward No 12 Kodigehalli",
+   "sanctioned_amount": 1400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/125/2022-23",
+   "work_order_date": "2022-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-04-28",
+   "dlp_to": "2024-04-27",
+   "contractor_name": "SriChowdeshwariConstructionsPropSharathJN",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 120.74,
+     "start": [
+      13.058032921857013,
+      77.5828903913498
+     ],
+     "end": [
+      13.057024359040977,
+      77.58247733116151
+     ],
+     "from_landmark": "2nd Cross D Enclave",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 104.4,
+     "start": [
+      13.058090404587784,
+      77.58258461952211
+     ],
+     "end": [
+      13.057207259339172,
+      77.58225739002229
+     ],
+     "from_landmark": "3rd Cross D Enclave",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 120.2,
+     "start": [
+      13.05810608169385,
+      77.58228421211244
+     ],
+     "end": [
+      13.05710274489964,
+      77.58187115192415
+     ],
+     "from_landmark": "4th Cross D enclave",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 108.2,
+     "start": [
+      13.058260239850556,
+      77.58157610893251
+     ],
+     "end": [
+      13.058743616497836,
+      77.58111208677293
+     ],
+     "from_landmark": "BB Nagar Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 43.76,
+     "start": [
+      13.05818708005938,
+      77.58092433214189
+     ],
+     "end": [
+      13.058048598966733,
+      77.58130252361298
+     ],
+     "from_landmark": "8th Main BB Nagar",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0383",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "8",
+     "kind": "S",
+     "street_id": "W0383",
+     "series": "S1038"
+    },
+    "section3_street_id": "W0383",
+    "note": ""
+   }
+  }
+ ]
+}

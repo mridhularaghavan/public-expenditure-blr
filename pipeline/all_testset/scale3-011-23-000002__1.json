@@ -1,0 +1,659 @@
+{
+ "file": "011-23-000002__1",
+ "job_from_filename": "011-23-000002__1",
+ "n_sheets": 5,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0249",
+    "W0723",
+    "W0614",
+    "W0751",
+    "W0585",
+    "W0616",
+    "W0091"
+   ],
+   "street_id": null,
+   "segment_no": "11/C-W0749/S11608",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Cauveramma Street",
+   "significant_landmark": "Devappa Garden",
+   "total_length_m": 321.27,
+   "job_no": "011-23-000002",
+   "work_name": "Package No 05 (Conststs of 3 works)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/79/2022-23",
+   "work_order_date": "2022-11-22",
+   "extension_days": null,
+   "dlp_from": "2023-04-12",
+   "dlp_to": "2026-04-11",
+   "contractor_name": "Sri Gopi Reddy K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 37.57,
+     "start": [
+      13.061027,
+      77.5494
+     ],
+     "end": [
+      13.060696,
+      77.549331
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 26.41,
+     "start": [
+      13.061094,
+      77.549155
+     ],
+     "end": [
+      13.061042,
+      77.549393
+     ],
+     "from_landmark": "Adishakthi temple road",
+     "to_landmark": "Cross Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 132.83,
+     "start": [
+      13.059989,
+      77.549528
+     ],
+     "end": [
+      13.061166,
+      77.54976
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0749",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "C",
+     "street_id": "W0749",
+     "series": "S11608"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0014",
+    "W0063",
+    "W0055",
+    "W0042",
+    "W0012",
+    "W0052",
+    "W0045",
+    "W"
+   ],
+   "street_id": null,
+   "segment_no": "11/C-W0014/S014119",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Om Shakthi Lyt 6th Crs, Om Shakthi Lyt 5th Crs",
+   "significant_landmark": "Sivgapura Paradise",
+   "total_length_m": 448.48,
+   "job_no": "011-27-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "BBMP/EE/BTP/WO/79/2022-23",
+   "work_order_date": "2022-11-22",
+   "extension_days": null,
+   "dlp_from": "2023-04-12",
+   "dlp_to": "2026-04-11",
+   "contractor_name": "Sri Gopi Reddy K",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 147.57,
+     "start": [
+      13.064872,
+      77.540591
+     ],
+     "end": [
+      13.09477,
+      77.541947
+     ],
+     "from_landmark": "4th Main Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 149.23,
+     "start": [
+      13.095165,
+      77.540591
+     ],
+     "end": [
+      13.085058,
+      77.541962
+     ],
+     "from_landmark": "5th Main Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 151.68,
+     "start": [
+      13.085449,
+      77.540603
+     ],
+     "end": [
+      13.085347,
+      77.541998
+     ],
+     "from_landmark": "6th Main Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0014",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "C",
+     "street_id": "W0014",
+     "series": "S014119"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0301",
+    "W0308",
+    "W0306",
+    "W0321",
+    "W0323",
+    "W0325",
+    "W0327"
+   ],
+   "street_id": null,
+   "segment_no": "11/C-W0303/S014659",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "YELAHANKA",
+   "street_name": "Bimd Behind Rd, NA, 8th Crs",
+   "significant_landmark": "Balaji Layout",
+   "total_length_m": 457.29,
+   "job_no": "011-23-000002",
+   "work_name": "Package No 05 (Consists of 3 works)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/79/2022-23",
+   "work_order_date": "2022-11-22",
+   "extension_days": null,
+   "dlp_from": "2023-04-12",
+   "dlp_to": "2026-04-05",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 71.02,
+     "start": [
+      13.081735,
+      77.53723
+     ],
+     "end": [
+      13.082377,
+      77.537235
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 154.87,
+     "start": [
+      13.082454,
+      77.536936
+     ],
+     "end": [
+      13.080991,
+      77.535918
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 131.38,
+     "start": [
+      13.082279,
+      77.536619
+     ],
+     "end": [
+      13.081088,
+      77.536611
+     ],
+     "from_landmark": "4th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0303",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "C",
+     "street_id": "W0303",
+     "series": "S014659"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0371",
+    "W0232",
+    "W0265",
+    "W0367",
+    "W0385",
+    "W0379",
+    "W0373",
+    "W"
+   ],
+   "street_id": null,
+   "segment_no": "11/C-W0371/S015635",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "YELAHANKA",
+   "street_name": "Dr Ambedkar Govt Ashraya Colony, Garudacharapalya, NA, Chikka Muniswammappa",
+   "significant_landmark": "Varadharaja Nagara",
+   "total_length_m": 802.64,
+   "job_no": "011-23-000002",
+   "work_name": "Package No 05 (Consists of 3 works)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/79/2022-23",
+   "work_order_date": "2022-11-22",
+   "extension_days": null,
+   "dlp_from": "2023-04-12",
+   "dlp_to": "2026-04-11",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 21.51,
+     "start": [
+      13.078861,
+      77.53959
+     ],
+     "end": [
+      13.078672,
+      77.539644
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 62.39,
+     "start": [
+      13.077507,
+      77.541286
+     ],
+     "end": [
+      13.078338,
+      77.542459
+     ],
+     "from_landmark": "1st A Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 46.2,
+     "start": [
+      13.077622,
+      77.54201
+     ],
+     "end": [
+      13.078383,
+      77.542178
+     ],
+     "from_landmark": "2nd A Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 63.63,
+     "start": [
+      13.077691,
+      77.541703
+     ],
+     "end": [
+      13.079425,
+      77.541877
+     ],
+     "from_landmark": "3rd A Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 54.58,
+     "start": [
+      13.077751,
+      77.541182
+     ],
+     "end": [
+      13.078498,
+      77.54156
+     ],
+     "from_landmark": "4th A Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 60.61,
+     "start": [
+      13.077816,
+      77.541131
+     ],
+     "end": [
+      13.078353,
+      77.541249
+     ],
+     "from_landmark": "5th A Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 67.5,
+     "start": [
+      13.077905,
+      77.540009
+     ],
+     "end": [
+      13.078503,
+      77.540937
+     ],
+     "from_landmark": "6th A Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 61.34,
+     "start": [
+      13.078602,
+      77.536149
+     ],
+     "end": [
+      13.078488,
+      77.53919
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "W0387",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 83.27,
+     "start": [
+      13.078607,
+      77.539056
+     ],
+     "end": [
+      13.079339,
+      77.540135
+     ],
+     "from_landmark": "4th Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 33.97,
+     "start": [
+      13.078921,
+      77.539096
+     ],
+     "end": [
+      13.079393,
+      77.539818
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 52.61,
+     "start": [
+      13.078965,
+      77.539415
+     ],
+     "end": [
+      13.079418,
+      77.539563
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 39.4,
+     "start": [
+      13.079373,
+      77.539766
+     ],
+     "end": [
+      13.070015,
+      77.53873
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0371",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "C",
+     "street_id": "W0371",
+     "series": "S015635"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0145",
+    "W0288",
+    "W0774",
+    "W0272",
+    "W0197",
+    "W0341"
+   ],
+   "street_id": null,
+   "segment_no": "11/C-W0303/S014659",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Chikkanna Lyt, Ambedkar Nagar Slum",
+   "significant_landmark": "Simhadri Layout",
+   "total_length_m": 361.35,
+   "job_no": "011-23-000002",
+   "work_name": "Package No 05 (Consists of 3 works)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/792022-23",
+   "work_order_date": "2022-11-22",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.76,
+     "start": [
+      13.080003,
+      77.532258
+     ],
+     "end": [
+      13.080525,
+      77.532355
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 52.09,
+     "start": [
+      13.080027,
+      77.531995
+     ],
+     "end": [
+      13.07955,
+      77.531977
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 128.69,
+     "start": [
+      13.079891,
+      77.531491
+     ],
+     "end": [
+      13.078726,
+      77.532514
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 59.46,
+     "start": [
+      13.079335,
+      77.533073
+     ],
+     "end": [
+      13.078798,
+      77.535078
+     ],
+     "from_landmark": "4th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 161.39,
+     "start": [
+      13.079341,
+      77.531967
+     ],
+     "end": [
+      13.078786,
+      77.533367
+     ],
+     "from_landmark": "5th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0303",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "C",
+     "street_id": "W0303",
+     "series": "S014659"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

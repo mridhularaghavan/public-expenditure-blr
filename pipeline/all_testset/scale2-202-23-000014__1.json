@@ -1,0 +1,90 @@
+{
+ "file": "202-23-000014__1",
+ "job_from_filename": "202-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0136",
+    "W0144",
+    "W0150",
+    "W0148",
+    "W0146",
+    "W0159",
+    "W0136",
+    "W0153",
+    "W0151",
+    "W0149",
+    "W0157"
+   ],
+   "street_id": "W0159",
+   "segment_no": "165/S-W0159/S11876",
+   "ward_no": 165,
+   "ward_name": "Ganesh Mandiara Ward",
+   "zone": "South",
+   "street_name": "7th A Main Rd",
+   "significant_landmark": "Post Office",
+   "total_length_m": 561.49,
+   "job_no": "202-23-000014",
+   "work_name": "Improvements to footpath at 22nd cross, 13th main and surrounding area in Ward No. 202 Ganesha Mandira (Old Ward No. 165)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/142/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-19",
+   "dlp_to": "2024-06-18",
+   "contractor_name": "SHIVAKUMAR",
+   "contractor_reg_no": "CBSC1CIVIL182612022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 260.59,
+     "start": [
+      12.926446146345683,
+      77.5692915916443
+     ],
+     "end": [
+      12.924176978670552,
+      77.56869077682497
+     ],
+     "from_landmark": "9th Main",
+     "to_landmark": "24th cross",
+     "work_type": "Others",
+     "other_work": "Drain and Footpath"
+    },
+    {
+     "n": 2,
+     "length_m": 300.9,
+     "start": [
+      12.925677559604248,
+      77.5659763813019
+     ],
+     "end": [
+      12.92513379612668,
+      77.568696141243
+     ],
+     "from_landmark": "18th Main",
+     "to_landmark": "13th Main",
+     "work_type": "Others",
+     "other_work": "Drain and Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0159",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "165",
+     "kind": "S",
+     "street_id": "W0159",
+     "series": "S11876"
+    },
+    "section3_street_id": "W0159",
+    "note": ""
+   }
+  }
+ ]
+}

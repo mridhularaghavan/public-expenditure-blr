@@ -1,0 +1,104 @@
+{
+ "file": "002-23-000014__2",
+ "job_from_filename": "002-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0436",
+    "W0471",
+    "W0481",
+    "W0471",
+    "W0481",
+    "W0475",
+    "W0436",
+    "W0471",
+    "W0481"
+   ],
+   "street_id": "W0436",
+   "segment_no": "2/S-W0436/S1048",
+   "ward_no": 2,
+   "ward_name": "Chowdeshwari Ward",
+   "zone": "Yelahanka",
+   "street_name": "4th Crs",
+   "significant_landmark": "Venugopalswamy temple",
+   "total_length_m": 59.5,
+   "job_no": "002-23-000014",
+   "work_name": "Construction of CC Road and drain at kotebheedhi and surrounding areas in Chowdeshwari ward no -02 of yelahanka Sub division.",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-12/WO-109/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-06-07",
+   "dlp_to": "2024-06-06",
+   "contractor_name": "AMOHITHKUMAR",
+   "contractor_reg_no": "31121",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 32.98,
+     "start": [
+      13.103111600217485,
+      77.59337179362775
+     ],
+     "end": [
+      13.103163847693953,
+      77.59367153048517
+     ],
+     "from_landmark": "Venugopalaswamy temple",
+     "to_landmark": "Kottebheedhi street",
+     "work_type": "Concrete Road",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 25.07,
+     "start": [
+      13.103075680070981,
+      77.59309954941274
+     ],
+     "end": [
+      13.103114865685088,
+      77.59332753717901
+     ],
+     "from_landmark": "Venugopalaswamy temple road",
+     "to_landmark": "Kottebheedhi street",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 1.45,
+     "start": [
+      13.103110947123964,
+      77.59336642920972
+     ],
+     "end": [
+      13.10311029403043,
+      77.59337984025478
+     ],
+     "from_landmark": "Venugopalaswamy temple Road",
+     "to_landmark": "Kottebheedhi road",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0436",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "2",
+     "kind": "S",
+     "street_id": "W0436",
+     "series": "S1048"
+    },
+    "section3_street_id": "W0436",
+    "note": ""
+   }
+  }
+ ]
+}

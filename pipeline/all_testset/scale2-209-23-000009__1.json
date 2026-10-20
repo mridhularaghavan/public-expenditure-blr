@@ -1,0 +1,200 @@
+{
+ "file": "209-23-000009__1",
+ "job_from_filename": "209-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0106",
+    "W0217",
+    "W0133",
+    "W0219",
+    "W0112",
+    "W0217",
+    "W0221",
+    "W0106",
+    "W0108",
+    "W0110",
+    "W0112",
+    "W0096",
+    "W0094",
+    "W0092",
+    "W0217",
+    "W0089",
+    "W0110",
+    "W0217",
+    "W0221",
+    "W0219",
+    "W0083",
+    "W0087",
+    "W0036",
+    "W0023",
+    "W0089"
+   ],
+   "street_id": "W0089",
+   "segment_no": "161/S-W0089/S12680",
+   "ward_no": 161,
+   "ward_name": "Hosakerehalli",
+   "zone": "South",
+   "street_name": "8th Main Rd",
+   "significant_landmark": "Venkatappa layout",
+   "total_length_m": 1159.46,
+   "job_no": "209-23-000009",
+   "work_name": "Improvements to roads and drains in Venkatappa Layout Surrounding Areas New Ward No-209 Hosakerehalli Ward (Old Ward No-161)",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/125/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 5,
+   "dlp_from": "2023-12-18",
+   "dlp_to": "2025-12-17",
+   "contractor_name": "ManjunathS",
+   "contractor_reg_no": "CBSC1CIVIL122762020",
+   "segments": [
+    {
+     "n": 14,
+     "length_m": 174.59,
+     "start": [
+      12.928381087858492,
+      77.53705723328021
+     ],
+     "end": [
+      12.928158838220687,
+      77.5386466376863
+     ],
+     "from_landmark": "15th Main Road",
+     "to_landmark": "2nd main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 16,
+     "length_m": 170.52,
+     "start": [
+      12.927504222494926,
+      77.5368694332345
+     ],
+     "end": [
+      12.92722967783145,
+      77.53841739617756
+     ],
+     "from_landmark": "15th Main",
+     "to_landmark": "2nd Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 17,
+     "length_m": 110.39,
+     "start": [
+      12.928419914277292,
+      77.53704474632946
+     ],
+     "end": [
+      12.927449788558523,
+      77.53682983920021
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "CC Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 18,
+     "length_m": 194.46,
+     "start": [
+      12.929396300848731,
+      77.53583861156568
+     ],
+     "end": [
+      12.931142059304365,
+      77.53594344513678
+     ],
+     "from_landmark": "Venkatappa Layout Main Road",
+     "to_landmark": "Hosakerehalli Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 15,
+     "length_m": 170.16,
+     "start": [
+      12.92781935750283,
+      77.53694026729389
+     ],
+     "end": [
+      12.927524608595808,
+      77.53848091704846
+     ],
+     "from_landmark": "15th Main",
+     "to_landmark": "2nd main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 2,
+     "length_m": 74.0,
+     "start": [
+      12.931899103036283,
+      77.53531491885104
+     ],
+     "end": [
+      12.931234739893814,
+      77.5352746961914
+     ],
+     "from_landmark": "10th Main",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 8,
+     "length_m": 195.81,
+     "start": [
+      12.929405979587177,
+      77.53549831803407
+     ],
+     "end": [
+      12.93116243877136,
+      77.53561168330006
+     ],
+     "from_landmark": "Venkatappa Layout Main Road",
+     "to_landmark": "Hosakerehalli Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 10,
+     "length_m": 69.53,
+     "start": [
+      12.931201157790232,
+      77.53594910028262
+     ],
+     "end": [
+      12.931823331037187,
+      77.536013356297
+     ],
+     "from_landmark": "Venkatappa Layout Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0089",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "161",
+     "kind": "S",
+     "street_id": "W0089",
+     "series": "S12680"
+    },
+    "section3_street_id": "W0089",
+    "note": ""
+   }
+  }
+ ]
+}

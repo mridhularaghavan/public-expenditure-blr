@@ -1,0 +1,173 @@
+{
+ "file": "S044",
+ "job_from_filename": "087-22-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0044",
+    "W0036",
+    "W0034",
+    "W00352",
+    "W00325",
+    "W00340",
+    "W00352",
+    "W00350",
+    "W00329",
+    "W00340",
+    "W0185",
+    "W0172",
+    "W0173",
+    "W0323",
+    "W0340"
+   ],
+   "street_id": "W0325",
+   "segment_no": "87/S-W0325/S12611",
+   "ward_no": 87,
+   "ward_name": "HAL Airport",
+   "zone": "Mahadevapura",
+   "street_name": "8th Crs",
+   "significant_landmark": "Ramesh nagar",
+   "total_length_m": 712.35,
+   "job_no": "087-21-000001",
+   "work_name": "Improvements to roads & drains in ward no 87 HAL Airport",
+   "sanctioned_amount": 3635000,
+   "sanctioned_year": "2021",
+   "work_order_no": "EE/KPD/TND/NPW/17/4/70/2021-22",
+   "work_order_date": "2022-06-03",
+   "extension_days": 0,
+   "dlp_from": "2023-06-26",
+   "dlp_to": "2024-06-26",
+   "contractor_name": "NAGESHGK",
+   "contractor_reg_no": "BBMPC1CIVIL348202",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 53.07,
+     "start": [
+      12.967888809308985,
+      77.66335129737855
+     ],
+     "end": [
+      12.968056092575315,
+      77.66289263963701
+     ],
+     "from_landmark": "13th cross jagadesh nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "desilt and missing sla"
+    },
+    {
+     "n": 7,
+     "length_m": 50.62,
+     "start": [
+      12.968275651691703,
+      77.66349077224731
+     ],
+     "end": [
+      12.96844293469793,
+      77.66305625438692
+     ],
+     "from_landmark": "11th cross jagadesh nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "desilt and missing sla"
+    },
+    {
+     "n": 6,
+     "length_m": 47.61,
+     "start": [
+      12.968607603797349,
+      77.66315013170244
+     ],
+     "end": [
+      12.968469072657491,
+      77.66356587409975
+     ],
+     "from_landmark": "10th cross jagadesh nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "desilt and missing sl"
+    },
+    {
+     "n": 2,
+     "length_m": 95.55,
+     "start": [
+      12.96222202223558,
+      77.67987906932832
+     ],
+     "end": [
+      12.962995724017249,
+      77.68026262521745
+     ],
+     "from_landmark": "8th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "desilt and missing s"
+    },
+    {
+     "n": 1,
+     "length_m": 93.1,
+     "start": [
+      12.962120081618828,
+      77.68018484115602
+     ],
+     "end": [
+      12.962896397571724,
+      77.68050670623781
+     ],
+     "from_landmark": "6th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Concrete Road",
+     "other_work": "desilt sla"
+    },
+    {
+     "n": 4,
+     "length_m": 76.29,
+     "start": [
+      12.964391517770071,
+      77.6703840494156
+     ],
+     "end": [
+      12.965060659564871,
+      77.67022848129274
+     ],
+     "from_landmark": "1st main Islampura",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC dra"
+    },
+    {
+     "n": 3,
+     "length_m": 144.81,
+     "start": [
+      12.963006179430254,
+      77.68018484115602
+     ],
+     "end": [
+      12.964219004359407,
+      77.68067166209221
+     ],
+     "from_landmark": "9th cross Ramesh nagar",
+     "to_landmark": "end",
+     "work_type": "Periodic Maintenan ce",
+     "other_work": "desilt ar missing"
+    }
+   ],
+   "road": {
+    "road_key": "W0325",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "87",
+     "kind": "S",
+     "street_id": "W0325",
+     "series": "S12611"
+    },
+    "section3_street_id": "W0325",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "file": "054-23-000001__4",
+ "job_from_filename": "054-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0168",
+    "W0174",
+    "W0147",
+    "W0192",
+    "W0200",
+    "W0065",
+    "W0071",
+    "W"
+   ],
+   "street_id": "W0168",
+   "segment_no": "54/C-W0168/S074634",
+   "ward_no": 54,
+   "ward_name": "Hoodi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Kaveri Nagar Near Society Mahadevapura Post Whitefield Rd, Om Shakthi Lyt 5th Crs",
+   "significant_landmark": "BYRATHI",
+   "total_length_m": 788.88,
+   "job_no": "054-23-000001",
+   "work_name": "Restoration and Re - construction of Deteriorated Road due to BWSSB water supply ,UGD works coming under 110 villages in Hoodi ward no.54 and Dodd",
+   "sanctioned_amount": 106700000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/10-08/WO/103-1/22-23",
+   "work_order_date": "2022-07-01",
+   "extension_days": null,
+   "dlp_from": "2022-08-24",
+   "dlp_to": "2025-08-23",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 280.93,
+     "start": [
+      13.065439,
+      77.655192
+     ],
+     "end": [
+      13.067969,
+      77.655399
+     ],
+     "from_landmark": "W0086",
+     "to_landmark": "W0080",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 201.73,
+     "start": [
+      13.06549,
+      77.654892
+     ],
+     "end": [
+      13.067309,
+      77.655019
+     ],
+     "from_landmark": "W0086",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 226.51,
+     "start": [
+      13.064626,
+      77.655892
+     ],
+     "end": [
+      13.065406,
+      77.654516
+     ],
+     "from_landmark": "GAVI GUDI MN ROAD",
+     "to_landmark": "RO PLANT",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 25.82,
+     "start": [
+      13.054819,
+      77.648991
+     ],
+     "end": [
+      13.055051,
+      77.649019
+     ],
+     "from_landmark": "CHRUCH ROAD",
+     "to_landmark": "CROSS ROAD",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 53.89,
+     "start": [
+      13.053862,
+      77.648739
+     ],
+     "end": [
+      13.053623,
+      77.648881
+     ],
+     "from_landmark": "11TH CROSS",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0168",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "54",
+     "kind": "C",
+     "street_id": "W0168",
+     "series": "S074634"
+    },
+    "section3_street_id": "W0168",
+    "note": ""
+   }
+  }
+ ]
+}

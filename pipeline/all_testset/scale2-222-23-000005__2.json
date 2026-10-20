@@ -1,0 +1,102 @@
+{
+ "file": "222-23-000005__2",
+ "job_from_filename": "222-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0587",
+    "W0506",
+    "W0591",
+    "W0506",
+    "W0587",
+    "W0591",
+    "W0506"
+   ],
+   "street_id": "W0587",
+   "segment_no": "195/S-W0587/S12432",
+   "ward_no": 195,
+   "ward_name": "Konanakunte",
+   "zone": "Bommanahalli",
+   "street_name": "2nd Crs",
+   "significant_landmark": "Sucity layout",
+   "total_length_m": 473.09,
+   "job_no": "222-23-000005",
+   "work_name": "Improvements to road and drain at Suncity Layout and Nataraja Layout in ward no 222 RBI Layout",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/WO/231/2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2025-05-14",
+   "contractor_name": "KJRaju",
+   "contractor_reg_no": "BBMPC1CIVIL3692022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 158.52,
+     "start": [
+      12.885928103035907,
+      77.58557918452269
+     ],
+     "end": [
+      12.884559593308532,
+      77.58598878774725
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 150 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 208.27,
+     "start": [
+      12.886322498572568,
+      77.58606680715967
+     ],
+     "end": [
+      12.884512075457062,
+      77.5865593061736
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chainage upto 204 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 3,
+     "length_m": 106.3,
+     "start": [
+      12.885186827911612,
+      77.58549628873332
+     ],
+     "end": [
+      12.885486189211504,
+      77.58642764825152
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Chaincage upto 105 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0587",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "195",
+     "kind": "S",
+     "street_id": "W0587",
+     "series": "S12432"
+    },
+    "section3_street_id": "W0587",
+    "note": ""
+   }
+  }
+ ]
+}

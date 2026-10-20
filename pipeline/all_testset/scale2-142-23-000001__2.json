@@ -1,0 +1,212 @@
+{
+ "file": "142-23-000001__2",
+ "job_from_filename": "142-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0043",
+    "W0003",
+    "W0030",
+    "W0016",
+    "W0010",
+    "W0048",
+    "W0026",
+    "W0041",
+    "W0039",
+    "W0016",
+    "W0045",
+    "W0026",
+    "W0040",
+    "W0015",
+    "W0042",
+    "W0040",
+    "W0041",
+    "W0045",
+    "W0018",
+    "W0032",
+    "W0073"
+   ],
+   "street_id": "W0043",
+   "segment_no": "100/S-W0043/S13575",
+   "ward_no": 100,
+   "ward_name": "Basaveshwara Nagar",
+   "zone": "West",
+   "street_name": "2nd F Crs",
+   "significant_landmark": "Basaveshwaranagar",
+   "total_length_m": 1521.15,
+   "job_no": "142-23-000001",
+   "work_name": "Comprehensive development of roads, drains footpath and building in ward no. 97, 99, and 108 in Rajajinagar Constituency pkg RNR 2022-23 [3]",
+   "sanctioned_amount": 49000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "27/22-23",
+   "work_order_date": "2022-12-21",
+   "extension_days": 0,
+   "dlp_from": "2022-12-21",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "VenkataramanegowdaStarInfratech",
+   "contractor_reg_no": "cbscicivil129402020",
+   "segments": [
+    {
+     "n": 14,
+     "length_m": 103.24,
+     "start": [
+      12.995572657888578,
+      77.5424373149872
+     ],
+     "end": [
+      12.996497838983199,
+      77.54251778125764
+     ],
+     "from_landmark": "3rd cross road",
+     "to_landmark": "dead end road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalti"
+    },
+    {
+     "n": 1,
+     "length_m": 420.52,
+     "start": [
+      12.993392980324415,
+      77.5395941734314
+     ],
+     "end": [
+      12.996957814741316,
+      77.54088163375856
+     ],
+     "from_landmark": "2nd cross road",
+     "to_landmark": "dead end road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 2,
+     "length_m": 257.17,
+     "start": [
+      12.995172790416168,
+      77.54035860300066
+     ],
+     "end": [
+      12.995073476826432,
+      77.54272967576982
+     ],
+     "from_landmark": "15th main road",
+     "to_landmark": "and cross road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 3,
+     "length_m": 138.76,
+     "start": [
+      12.9948565549002,
+      77.54021644592287
+     ],
+     "end": [
+      12.99480689804706,
+      77.54149585962297
+     ],
+     "from_landmark": "14th A main",
+     "to_landmark": "and surrounding roads",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 4,
+     "length_m": 149.5,
+     "start": [
+      12.994075111691195,
+      77.54052355885507
+     ],
+     "end": [
+      12.993907845935599,
+      77.54189148545265
+     ],
+     "from_landmark": "13th main",
+     "to_landmark": "dead end road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 5,
+     "length_m": 76.71,
+     "start": [
+      12.993698763582643,
+      77.54019767045975
+     ],
+     "end": [
+      12.994359985921829,
+      77.54039883613588
+     ],
+     "from_landmark": "3rd cross road",
+     "to_landmark": "and other corss road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 8,
+     "length_m": 98.4,
+     "start": [
+      12.99579741971451,
+      77.54205107688904
+     ],
+     "end": [
+      12.996675556990784,
+      77.54216372966768
+     ],
+     "from_landmark": "2nd C cross",
+     "to_landmark": "and other road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 9,
+     "length_m": 93.02,
+     "start": [
+      12.99415090394961,
+      77.54245340824129
+     ],
+     "end": [
+      12.994987230782083,
+      77.5424748659134
+     ],
+     "from_landmark": "2nd E cross",
+     "to_landmark": "dead end road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    },
+    {
+     "n": 10,
+     "length_m": 183.83,
+     "start": [
+      12.994225389422402,
+      77.54261165857316
+     ],
+     "end": [
+      12.99386472271471,
+      77.5442558526993
+     ],
+     "from_landmark": "14th main road",
+     "to_landmark": "dead end road",
+     "work_type": "Road",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0043",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "100",
+     "kind": "S",
+     "street_id": "W0043",
+     "series": "S13575"
+    },
+    "section3_street_id": "W0043",
+    "note": ""
+   }
+  }
+ ]
+}

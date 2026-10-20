@@ -1,0 +1,150 @@
+{
+ "file": "148-23-000003__3",
+ "job_from_filename": "148-23-000003__3",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0036",
+    "W0025",
+    "W0034",
+    "W0035",
+    "W0260",
+    "W0251",
+    "W0257"
+   ],
+   "street_id": "W0036",
+   "segment_no": "148/C-W0036/S013704",
+   "ward_no": 148,
+   "ward_name": "Ejipura",
+   "zone": "SOUTH",
+   "street_name": "NA, Ambedkar Nagar Slum, Maheshwaramma Temple Behind Rd, Mahadevapura Village Rd, 2nd Main Rd, 3rd C",
+   "significant_landmark": "Ejipura",
+   "total_length_m": 497.73,
+   "job_no": "148-23-000003",
+   "work_name": "comprehensive development and improvements to footpath construction of RCC Drain culvert providing cobble stone pavers at 2nd cross RA Road 1st cross",
+   "sanctioned_amount": 19850000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BTM/Ae/W,O/64/2022-23",
+   "work_order_date": "2022-11-10",
+   "extension_days": 730,
+   "dlp_from": "2023-01-27",
+   "dlp_to": "2025-01-26",
+   "contractor_name": "K Ramachandra Raju",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 38.16,
+     "start": [
+      12.941004,
+      77.63022
+     ],
+     "end": [
+      12.941017,
+      77.629869
+     ],
+     "from_landmark": "27th cross gully",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 55.47,
+     "start": [
+      12.94126,
+      77.629872
+     ],
+     "end": [
+      12.940763,
+      77.629847
+     ],
+     "from_landmark": "gully road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 63.02,
+     "start": [
+      12.941223,
+      77.630462
+     ],
+     "end": [
+      12.94126,
+      77.629882
+     ],
+     "from_landmark": "gully road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 182.86,
+     "start": [
+      12.946992,
+      77.625312
+     ],
+     "end": [
+      12.946752,
+      77.626972
+     ],
+     "from_landmark": "10th cross RA Road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 85.97,
+     "start": [
+      12.948681,
+      77.623373
+     ],
+     "end": [
+      12.948004,
+      77.622984
+     ],
+     "from_landmark": "1st cross RA Road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 72.25,
+     "start": [
+      12.94855,
+      77.622544
+     ],
+     "end": [
+      12.949029,
+      77.622997
+     ],
+     "from_landmark": "2nd cross RA Road",
+     "to_landmark": "dead end",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0036",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "148",
+     "kind": "C",
+     "street_id": "W0036",
+     "series": "S013704"
+    },
+    "section3_street_id": "W0036",
+    "note": ""
+   }
+  }
+ ]
+}

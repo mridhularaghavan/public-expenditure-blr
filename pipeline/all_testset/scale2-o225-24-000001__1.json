@@ -1,0 +1,196 @@
+{
+ "file": "o225-24-000001__1",
+ "job_from_filename": "o225-24-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0301",
+    "W0316",
+    "W0318",
+    "W0336",
+    "W0316",
+    "W0318",
+    "W0336",
+    "W0338",
+    "W0411",
+    "W0348",
+    "W0345",
+    "W0340",
+    "W0342",
+    "W0274",
+    "W0413",
+    "W0344",
+    "W0342",
+    "W0413",
+    "W0338",
+    "W0340",
+    "W0411",
+    "W0274"
+   ],
+   "street_id": "W0274",
+   "segment_no": "191/S-W0274/S13098",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "AECS Layout A Block & Surrounding area in Kudlu village",
+   "total_length_m": 758.08,
+   "job_no": "225-24-000001",
+   "work_name": "Modified Estimate for Improvments of roads and drains at AECS Layout A Block & Surrounding area Kudlu Village in Ward No 191 Singasandra (New Ward No 243 Kudlu)",
+   "sanctioned_amount": 9900000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BSD/Online WO/30/2023-24",
+   "work_order_date": "2024-02-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-06",
+   "dlp_to": "2025-05-05",
+   "contractor_name": "KSatish",
+   "contractor_reg_no": "CBSC1CIVIL130242020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 25.73,
+     "start": [
+      12.885446945866882,
+      77.65123073012917
+     ],
+     "end": [
+      12.885389036067629,
+      77.65146050604842
+     ],
+     "from_landmark": "W0316",
+     "to_landmark": "W0301",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 34.71,
+     "start": [
+      12.885520386829398,
+      77.65116244553838
+     ],
+     "end": [
+      12.885259139600226,
+      77.65133768330317
+     ],
+     "from_landmark": "W0318",
+     "to_landmark": "W0336",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 101.79,
+     "start": [
+      12.884893862408441,
+      77.6513734459843
+     ],
+     "end": [
+      12.885261350628841,
+      77.65223354106297
+     ],
+     "from_landmark": "13th Main",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 55.62,
+     "start": [
+      12.883996510986185,
+      77.65325412171593
+     ],
+     "end": [
+      12.884242084627212,
+      77.6537011566063
+     ],
+     "from_landmark": "13th MAIN",
+     "to_landmark": "END",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALTING"
+    },
+    {
+     "n": 6,
+     "length_m": 226.24,
+     "start": [
+      12.884457383022855,
+      77.65193492173468
+     ],
+     "end": [
+      12.885331692198363,
+      77.65381962082076
+     ],
+     "from_landmark": "W0352",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 150.98,
+     "start": [
+      12.884243795546542,
+      77.65219777821814
+     ],
+     "end": [
+      12.884950906963926,
+      77.65306681393895
+     ],
+     "from_landmark": "W0352",
+     "to_landmark": "W0342",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 30.43,
+     "start": [
+      12.88505156298175,
+      77.65245079996761
+     ],
+     "end": [
+      12.885251852717804,
+      77.6522594690306
+     ],
+     "from_landmark": "W0340",
+     "to_landmark": "W0338",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALTING"
+    },
+    {
+     "n": null,
+     "length_m": 132.58,
+     "start": [
+      12.885520685116065,
+      77.65240699055198
+     ],
+     "end": [
+      12.885280337675521,
+      77.6536050438847
+     ],
+     "from_landmark": "W0303",
+     "to_landmark": "W0342",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0274",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W0274",
+     "series": "S13098"
+    },
+    "section3_street_id": "W0274",
+    "note": ""
+   }
+  }
+ ]
+}

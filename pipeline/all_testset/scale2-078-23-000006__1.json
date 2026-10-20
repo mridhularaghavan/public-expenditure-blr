@@ -1,0 +1,206 @@
+{
+ "file": "078-23-000006__1",
+ "job_from_filename": "078-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0019",
+    "W0015",
+    "W0013",
+    "W0011",
+    "W0007",
+    "W0005",
+    "W0010",
+    "W0019",
+    "W0012",
+    "W0010",
+    "W0017",
+    "W0046",
+    "W0019",
+    "W0027",
+    "W0012",
+    "W0010",
+    "W0046",
+    "W0033",
+    "W0031",
+    "W0012",
+    "W0010",
+    "W0029",
+    "W0012",
+    "W0010",
+    "W0025",
+    "W0023",
+    "W0012",
+    "W0010",
+    "W0037",
+    "W0012",
+    "W0010"
+   ],
+   "street_id": "W0025",
+   "segment_no": "61/S-W0025/S9641",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Tank mohalla",
+   "total_length_m": 423.76,
+   "job_no": "078-23-000021",
+   "work_name": "Improvements Roads and Drain at Tank Mohalla and Surrounding area in Ward No 78 S K Garden",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/000151/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": null,
+   "dlp_from": "2023-04-26",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "NarayanaSwamy",
+   "contractor_reg_no": "122",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 53.83,
+     "start": [
+      13.011396604612546,
+      77.6043695287117
+     ],
+     "end": [
+      13.011353227588863,
+      77.6038746822086
+     ],
+     "from_landmark": "Tank Mohalla cross Road",
+     "to_landmark": "Tank Mohalla cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 86.4,
+     "start": [
+      13.010619404664997,
+      77.6044273605574
+     ],
+     "end": [
+      13.011394611375637,
+      77.60437356492649
+     ],
+     "from_landmark": "Tank Mohalla Main Road",
+     "to_landmark": "Tank Mohalla Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 1,
+     "length_m": 88.58,
+     "start": [
+      13.010604874529985,
+      77.6044671579029
+     ],
+     "end": [
+      13.011400194930452,
+      77.60442017811863
+     ],
+     "from_landmark": "Tank Mohalla Main Road",
+     "to_landmark": "Tank Mohalla Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 6,
+     "length_m": 31.59,
+     "start": [
+      13.011411910940096,
+      77.60480349163839
+     ],
+     "end": [
+      13.011127864397762,
+      77.60480992696155
+     ],
+     "from_landmark": "2nd cross Road",
+     "to_landmark": "2nd cross",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 7,
+     "length_m": 33.45,
+     "start": [
+      13.0114066894997,
+      77.60467371230772
+     ],
+     "end": [
+      13.011105934258724,
+      77.60467907509066
+     ],
+     "from_landmark": "3rd cross Road",
+     "to_landmark": "3rd cross",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 9,
+     "length_m": 29.86,
+     "start": [
+      13.011448434861205,
+      77.60463326452543
+     ],
+     "end": [
+      13.011716816655527,
+      77.60462468408092
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "6th cross",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 35.19,
+     "start": [
+      13.01140387504155,
+      77.60453531374742
+     ],
+     "end": [
+      13.011087805812716,
+      77.604552262589
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "4th cros",
+     "work_type": "Road",
+     "other_work": "R"
+    },
+    {
+     "n": 5,
+     "length_m": 29.67,
+     "start": [
+      13.011417132380345,
+      77.6049429239947
+     ],
+     "end": [
+      13.011150838768245,
+      77.60496008488373
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "1st cross",
+     "work_type": "Road",
+     "other_work": "Roa"
+    }
+   ],
+   "road": {
+    "road_key": "W0025",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0025",
+     "series": "S9641"
+    },
+    "section3_street_id": "W0025",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "file": "149-23-000001__WB-RH--14784123-Road History.pdf",
+ "job_from_filename": "149-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0045",
+    "W0061",
+    "W0051",
+    "W0032",
+    "W0034"
+   ],
+   "street_id": "W0045",
+   "segment_no": "103/S-W0045/S12669",
+   "ward_no": 103,
+   "ward_name": "Kaveripura",
+   "zone": "West",
+   "street_name": "6th Main Rd Kaveripura",
+   "significant_landmark": "Pete chennappa",
+   "total_length_m": 443.14,
+   "job_no": "149-23-000001",
+   "work_name": "Flood control work and Desilting of drains at flood Effected area in ward Jurisdiction Kaveripura ward no. 149",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/117/2022-23",
+   "work_order_date": "2022-11-23",
+   "extension_days": 0,
+   "dlp_from": "2023-02-20",
+   "dlp_to": "2024-02-19",
+   "contractor_name": "Chinmyconstrutionrnagaraj",
+   "contractor_reg_no": "CBSC1CIVIL17445",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 199.14,
+     "start": [
+      12.984339534474074,
+      77.52519607543947
+     ],
+     "end": [
+      12.982572714995829,
+      77.5248956680298
+     ],
+     "from_landmark": "Market road",
+     "to_landmark": "4th cross Pete Chennappa",
+     "work_type": "Drainage Maintenance",
+     "other_work": "New Drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 244.0,
+     "start": [
+      12.984276807370403,
+      77.52562522888184
+     ],
+     "end": [
+      12.982384532299342,
+      77.5256359577179
+     ],
+     "from_landmark": "Market road",
+     "to_landmark": "Beside Ganesh Bhavana road Pete Chennappa",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0045",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "103",
+     "kind": "S",
+     "street_id": "W0045",
+     "series": "S12669"
+    },
+    "section3_street_id": "W0045",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "file": "012-23-000002__1",
+ "job_from_filename": "012-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0272",
+    "W0335",
+    "W0337",
+    "W0333",
+    "W0384",
+    "W0390",
+    "W0374",
+    "W0370",
+    "W0362",
+    "W0358",
+    "W0342",
+    "W0338",
+    "W0450",
+    "W0434",
+    "W0466",
+    "W0474",
+    "W0624",
+    "W0384",
+    "W0362",
+    "W0374",
+    "W0406",
+    "W0390",
+    "W0410",
+    "W0370",
+    "W0358",
+    "W0380",
+    "W0398",
+    "W0366",
+    "W0354",
+    "W0461",
+    "W0477",
+    "W0483",
+    "W0473",
+    "W0459",
+    "W0475",
+    "W0455",
+    "W0469",
+    "W0471",
+    "W0378",
+    "W0469",
+    "W0624",
+    "W0466",
+    "W0450",
+    "W0434",
+    "W0474",
+    "W0466",
+    "W0450",
+    "W0434"
+   ],
+   "street_id": "W0015",
+   "segment_no": "8/S-W0015/S3091",
+   "ward_no": 8,
+   "ward_name": "Kodigehalli",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "NTI layout, LKR Nagar and Bhadrappa Layout",
+   "total_length_m": 2062.04,
+   "job_no": "012-23-000002",
+   "work_name": "Improvements to Roads Drains and other allied works in TataNagar, LKR Nagar, Devinagar, Bhadrappa Layout and Surrounding areas in Ward No 08, New Ward No 12",
+   "sanctioned_amount": 30000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/108/2022-23",
+   "work_order_date": "2023-01-20",
+   "extension_days": 0,
+   "dlp_from": "2023-06-06",
+   "dlp_to": "2026-06-05",
+   "contractor_name": "KRConstructionsPropCMahesh",
+   "contractor_reg_no": "BBMPC1CIVIL293202",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 83.72,
+     "start": [
+      13.056475657333996,
+      77.57717996835709
+     ],
+     "end": [
+      13.056501786014355,
+      77.57776737213136
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "NTI Layout cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 14,
+     "length_m": 117.01,
+     "start": [
+      13.051443221987535,
+      77.57801413536073
+     ],
+     "end": [
+      13.051082638573506,
+      77.57902801036836
+     ],
+     "from_landmark": "7th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and CC Drain"
+    },
+    {
+     "n": 15,
+     "length_m": 128.02,
+     "start": [
+      13.05169406231313,
+      77.57811069488527
+     ],
+     "end": [
+      13.051307350038215,
+      77.57922381162645
+     ],
+     "from_landmark": "8th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and CC Road"
+    },
+    {
+     "n": 16,
+     "length_m": 123.41,
+     "start": [
+      13.051942289468041,
+      77.57825016975404
+     ],
+     "end": [
+      13.051592158461556,
+      77.57933109998704
+     ],
+     "from_landmark": "9th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and CC Drain"
+    },
+    {
+     "n": 17,
+     "length_m": 116.8,
+     "start": [
+      13.052203580940727,
+      77.57839500904085
+     ],
+     "end": [
+      13.051853450304408,
+      77.57941156625749
+     ],
+     "from_landmark": "10th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and CC Drain"
+    },
+    {
+     "n": 18,
+     "length_m": 296.37,
+     "start": [
+      13.052075548153638,
+      77.57864713668823
+     ],
+     "end": [
+      13.049514878484027,
+      77.57790684700014
+     ],
+     "from_landmark": "6th Main Road",
+     "to_landmark": "10th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 386.74,
+     "start": [
+      13.053894130093228,
+      77.5755250453949
+     ],
+     "end": [
+      13.051667933124419,
+      77.57717728614809
+     ],
+     "from_landmark": "Indian Overseas Bank Road",
+     "to_landmark": "2nd Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 148.63,
+     "start": [
+      13.052681743620433,
+      77.57504761219026
+     ],
+     "end": [
+      13.052153935582187,
+      77.57630825042726
+     ],
+     "from_landmark": "5th Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 102.44,
+     "start": [
+      13.053350647237501,
+      77.57659256458284
+     ],
+     "end": [
+      13.054160645287613,
+      77.57704317569734
+     ],
+     "from_landmark": "8th Main 3rd Cross Road",
+     "to_landmark": "Indian Overseas Bank Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 58.85,
+     "start": [
+      13.049514878484027,
+      77.57785856723787
+     ],
+     "end": [
+      13.049598492606489,
+      77.57732212543489
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "6th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 80.12,
+     "start": [
+      13.050215145886115,
+      77.57725238800049
+     ],
+     "end": [
+      13.050068821518284,
+      77.57797658443452
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC drain"
+    },
+    {
+     "n": 8,
+     "length_m": 78.41,
+     "start": [
+      13.050518246086783,
+      77.57734358310701
+     ],
+     "end": [
+      13.050371921898373,
+      77.57805168628694
+     ],
+     "from_landmark": "4th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC drain"
+    },
+    {
+     "n": 9,
+     "length_m": 68.26,
+     "start": [
+      13.050769087351087,
+      77.57752597332002
+     ],
+     "end": [
+      13.050643666750759,
+      77.57814288139345
+     ],
+     "from_landmark": "5th Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC drain"
+    },
+    {
+     "n": 10,
+     "length_m": 64.5,
+     "start": [
+      13.04977094664472,
+      77.5780087709427
+     ],
+     "end": [
+      13.04966120317976,
+      77.57859349250795
+     ],
+     "from_landmark": "2nd Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 67.82,
+     "start": [
+      13.050058369774419,
+      77.57807850837709
+     ],
+     "end": [
+      13.049927722938712,
+      77.57869005203247
+     ],
+     "from_landmark": "3rd Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC drain"
+    },
+    {
+     "n": 12,
+     "length_m": 69.77,
+     "start": [
+      13.050340566703879,
+      77.57814288139345
+     ],
+     "end": [
+      13.050199468279414,
+      77.57877051830293
+     ],
+     "from_landmark": "4th Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC drain"
+    },
+    {
+     "n": 13,
+     "length_m": 71.17,
+     "start": [
+      13.050633215031194,
+      77.57819652557374
+     ],
+     "end": [
+      13.050481665047798,
+      77.57883489131927
+     ],
+     "from_landmark": "5th Cross Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0015",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "8",
+     "kind": "S",
+     "street_id": "W0015",
+     "series": "S3091"
+    },
+    "section3_street_id": "W0015",
+    "note": ""
+   }
+  }
+ ]
+}

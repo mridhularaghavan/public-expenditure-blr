@@ -1,0 +1,196 @@
+{
+ "file": "029-23-000017__1",
+ "job_from_filename": "029-23-000017",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2279",
+    "W2277",
+    "W2275",
+    "W1147",
+    "W1149",
+    "W0734",
+    "W0732",
+    "W0909",
+    "W0915",
+    "W0917",
+    "W0608",
+    "W0917",
+    "W0612",
+    "W0610",
+    "W1489",
+    "W1132",
+    "W1130",
+    "W1733",
+    "W1124",
+    "W1126",
+    "W1126"
+   ],
+   "street_id": "W1124",
+   "segment_no": "40/S-W1124/S12502",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "Chethan Circle",
+   "total_length_m": 895.66,
+   "job_no": "023-23-000017",
+   "work_name": "Comprenshive development of road drainin chethan Circle and Kadamba Nagara and Surrounding areas of Ward No:29 Vidyamanyanagara at RR Nagar Zone",
+   "sanctioned_amount": 9999000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "76/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 90,
+   "dlp_from": "2023-12-21",
+   "dlp_to": "2026-12-20",
+   "contractor_name": "BSiddegowda",
+   "contractor_reg_no": "202222",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 145.8,
+     "start": [
+      13.017910635759673,
+      77.48766124248506
+     ],
+     "end": [
+      13.017757759099744,
+      77.48877838253976
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 2,
+     "length_m": 134.28,
+     "start": [
+      13.02392893599086,
+      77.48506620526315
+     ],
+     "end": [
+      13.024285639165848,
+      77.48388200998308
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 3,
+     "length_m": 98.93,
+     "start": [
+      13.024089648473945,
+      77.48472154140474
+     ],
+     "end": [
+      13.024978138368574,
+      77.484769821167
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 4,
+     "length_m": 189.89,
+     "start": [
+      13.012413549930592,
+      77.49545574188234
+     ],
+     "end": [
+      13.014117437443478,
+      77.49533772468568
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 5,
+     "length_m": 49.5,
+     "start": [
+      13.008704222109808,
+      77.49285969883205
+     ],
+     "end": [
+      13.008675475010863,
+      77.49331567436458
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 6,
+     "length_m": 101.28,
+     "start": [
+      13.00875354951046,
+      77.49280303716661
+     ],
+     "end": [
+      13.008790790058082,
+      77.49186895787717
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 7,
+     "length_m": 127.27,
+     "start": [
+      13.009328490675195,
+      77.4917569756508
+     ],
+     "end": [
+      13.009022726676244,
+      77.49283790588379
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 8,
+     "length_m": 48.71,
+     "start": [
+      13.009017499937942,
+      77.4928915500641
+     ],
+     "end": [
+      13.008979606081972,
+      77.49333947896959
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W1124",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1124",
+     "series": "S12502"
+    },
+    "section3_street_id": "W1124",
+    "note": ""
+   }
+  }
+ ]
+}

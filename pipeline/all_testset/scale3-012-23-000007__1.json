@@ -1,0 +1,116 @@
+{
+ "file": "012-23-000007__1",
+ "job_from_filename": "012-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0113",
+    "W0540",
+    "W0544",
+    "W0536",
+    "W0548",
+    "W0542",
+    "W0546",
+    "W0532",
+    "W0552",
+    "W0538",
+    "W0554",
+    "W0550",
+    "W0515",
+    "W0513",
+    "W0523",
+    "W0531",
+    "W0517",
+    "W0521",
+    "W0519",
+    "W0525",
+    "W0647"
+   ],
+   "street_id": "W0113",
+   "segment_no": "8/S-W0113/S12132",
+   "ward_no": 8,
+   "ward_name": "Kodigehalli",
+   "zone": "Yelahanka",
+   "street_name": "20th D Crs",
+   "significant_landmark": "Jalageerama Temple raod and Sahakarnagar Indoor Stadium",
+   "total_length_m": 602.53,
+   "job_no": "012-23-000007",
+   "work_name": "Improvements to Roads and Drains in various cross roads of Devinagara, Lottegolahalli and Surrounding areas in Ward No 12 Kodigehalli",
+   "sanctioned_amount": 7500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/188/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-10-26",
+   "dlp_to": "2026-10-25",
+   "contractor_name": "AbbuSambasivaReddy",
+   "contractor_reg_no": "CBSC1CIVIL131332020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 128.57,
+     "start": [
+      13.059535307017374,
+      77.5786390900612
+     ],
+     "end": [
+      13.060622244323257,
+      77.57903873920442
+     ],
+     "from_landmark": "Kodigehalli Main Road",
+     "to_landmark": "Indoor Stadium Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 400.16,
+     "start": [
+      13.048778027807137,
+      77.56747841835022
+     ],
+     "end": [
+      13.046421136072537,
+      77.56503760814668
+     ],
+     "from_landmark": "Jalageramma Temple road",
+     "to_landmark": "Devi Nagara Circle",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 73.8,
+     "start": [
+      13.048386085062912,
+      77.57441997528078
+     ],
+     "end": [
+      13.049049774411703,
+      77.5744253396988
+     ],
+     "from_landmark": "1st Main Road Bhadrappa Layout",
+     "to_landmark": "2nd Main Road Bhadrappa Layout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0113",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "8",
+     "kind": "S",
+     "street_id": "W0113",
+     "series": "S12132"
+    },
+    "section3_street_id": "W0113",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "file": "153-23-000005__2",
+ "job_from_filename": "153-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0235",
+    "W0237",
+    "W0240",
+    "W0279",
+    "W0281"
+   ],
+   "street_id": "127/S-W0283/S110201",
+   "segment_no": null,
+   "ward_no": 127,
+   "ward_name": "Mudalapalya",
+   "zone": "WEST",
+   "street_name": "NA, Ambedkar Nagar Slum",
+   "significant_landmark": "BYRAVESHWARANAGARA",
+   "total_length_m": 507.55,
+   "job_no": "153-23-000005",
+   "work_name": "IMPROVEMENTS OF FOOTPATH IN WARD",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "153-23-000005",
+   "work_order_date": "2022-12-14",
+   "extension_days": null,
+   "dlp_from": "2023-02-13",
+   "dlp_to": "2024-02-29",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 148.49,
+     "start": [
+      12.963175,
+      77.52159
+     ],
+     "end": [
+      12.96185,
+      77.521367
+     ],
+     "from_landmark": "6TH MAIN ROAD LHS",
+     "to_landmark": "BYRAVESHWARANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 27.82,
+     "start": [
+      12.963207,
+      77.521638
+     ],
+     "end": [
+      12.96316,
+      77.52189
+     ],
+     "from_landmark": "6TH MAIN ROAD RHS",
+     "to_landmark": "BYRAVESHWARANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 175.08,
+     "start": [
+      12.963374,
+      77.521959
+     ],
+     "end": [
+      12.961825,
+      77.521627
+     ],
+     "from_landmark": "5TH MAIN",
+     "to_landmark": "BYRAVESHWARANAGAR",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 156.15,
+     "start": [
+      12.963175,
+      77.522222
+     ],
+     "end": [
+      12.961801,
+      77.521893
+     ],
+     "from_landmark": "CROSS ROAD",
+     "to_landmark": "BYRAVESHWARANAGAR",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "file": "317-23-000044__1",
+ "job_from_filename": "317-23-000044__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0633",
+    "W0797",
+    "I0920",
+    "W0792",
+    "W0688",
+    "W0692",
+    "I0920",
+    "W0682",
+    "W0636",
+    "W0676",
+    "W0656",
+    "W0924",
+    "W0880",
+    "W0868",
+    "W0630",
+    "W0892",
+    "W0368",
+    "W0894",
+    "W0654",
+    "W0658",
+    "W0644",
+    "W0934",
+    "W0932",
+    "W0902",
+    "W0874",
+    "W0850",
+    "W0848",
+    "W0690",
+    "W0680",
+    "W0632",
+    "W0876",
+    "W0664",
+    "W1035",
+    "W1025",
+    "W1039",
+    "W1061"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-7/13682",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Godrej Apartment,Mariyannapalya road",
+   "total_length_m": 1935.46,
+   "job_no": "317-23-000044",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of 03 selected Arterial, Sub Arterial and other connecting road in ward no 6,7 and 11 of Byatarayanapura Assembly constituency, Amrutha Nagarottana-RI-YNK-2022-23-Package No.01",
+   "sanctioned_amount": 100170000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RI/YNK/W.O/15/2022-23",
+   "work_order_date": "2022-11-11",
+   "extension_days": 0,
+   "dlp_from": "2023-10-15",
+   "dlp_to": "2026-10-14",
+   "contractor_name": "CGCINFRAPROJECTSPVTLTD",
+   "contractor_reg_no": "CBSC1CIVIL124102020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 486.97,
+     "start": [
+      13.0558522456529,
+      77.59371693567765
+     ],
+     "end": [
+      13.055813961298924,
+      77.59797211840196
+     ],
+     "from_landmark": "Godrej Apartment",
+     "to_landmark": "Ch 486 Mtrs Police station junction Amarathahalli",
+     "work_type": "Asphalting",
+     "other_work": "R and R works and other Civil works"
+    },
+    {
+     "n": 2,
+     "length_m": 961.52,
+     "start": [
+      13.056326337708272,
+      77.61155505417828
+     ],
+     "end": [
+      13.04783904305912,
+      77.6122450299848
+     ],
+     "from_landmark": "Mariyannapalya road",
+     "to_landmark": "Ch 961 Mtrs",
+     "work_type": "Asphalting",
+     "other_work": "R and R work and other Civil works"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

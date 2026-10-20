@@ -1,0 +1,166 @@
+{
+ "file": "124-23-000010__1",
+ "job_from_filename": "124-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0296",
+    "W0296",
+    "W0165",
+    "W0302",
+    "W0304",
+    "W0304",
+    "W0155"
+   ],
+   "street_id": "W0302",
+   "segment_no": "113/S-W0302/S10701",
+   "ward_no": 113,
+   "ward_name": "Konena Agrahara",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Rustumbag Road",
+   "total_length_m": 747.93,
+   "job_no": "124-23-000010",
+   "work_name": "Improvement to roads and drains at Rustumbagh and surrounding area in ward no 124",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/93/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-05-15",
+   "dlp_to": "2025-05-14",
+   "contractor_name": "NAGARAJUT",
+   "contractor_reg_no": "CBSC2CIVIL75112021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 121.73,
+     "start": [
+      12.955190635692778,
+      77.64861524105072
+     ],
+     "end": [
+      12.95481945661109,
+      77.6496720314026
+     ],
+     "from_landmark": "1st Cross road LHS",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to Drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 122.33,
+     "start": [
+      12.955151426660986,
+      77.64860719442369
+     ],
+     "end": [
+      12.954764563883062,
+      77.64966398477556
+     ],
+     "from_landmark": "1st Cross road RHS",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to drain"
+    },
+    {
+     "n": 4,
+     "length_m": 101.72,
+     "start": [
+      12.954531923139443,
+      77.6485387980938
+     ],
+     "end": [
+      12.954213021991755,
+      77.6494185626507
+     ],
+     "from_landmark": "3rd Cross Road LHS",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to Drain work"
+    },
+    {
+     "n": 5,
+     "length_m": 101.79,
+     "start": [
+      12.954473109433904,
+      77.6485186815262
+     ],
+     "end": [
+      12.954159436103094,
+      77.6494011282921
+     ],
+     "from_landmark": "3rd Cross Road RHS",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to drain work"
+    },
+    {
+     "n": 6,
+     "length_m": 70.36,
+     "start": [
+      12.954239161445454,
+      77.64841675758363
+     ],
+     "end": [
+      12.954033966660184,
+      77.64903098344804
+     ],
+     "from_landmark": "4th cross road LHS",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to drain"
+    },
+    {
+     "n": 7,
+     "length_m": 69.53,
+     "start": [
+      12.954186882535321,
+      77.64839529991151
+     ],
+     "end": [
+      12.953985608628848,
+      77.64900282025339
+     ],
+     "from_landmark": "3rd Cross Road RHS",
+     "to_landmark": "Cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to drain work"
+    },
+    {
+     "n": 8,
+     "length_m": 160.47,
+     "start": [
+      12.95406664100037,
+      77.64827191829681
+     ],
+     "end": [
+      12.955462484810122,
+      77.64848649501802
+     ],
+     "from_landmark": "Rustumbhag Main Road RHS",
+     "to_landmark": "4th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and Improvement to drain work"
+    }
+   ],
+   "road": {
+    "road_key": "W0302",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "113",
+     "kind": "S",
+     "street_id": "W0302",
+     "series": "S10701"
+    },
+    "section3_street_id": "W0302",
+    "note": ""
+   }
+  }
+ ]
+}

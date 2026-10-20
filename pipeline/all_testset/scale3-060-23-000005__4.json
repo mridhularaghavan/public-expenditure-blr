@@ -1,0 +1,400 @@
+{
+ "file": "060-23-000005__4",
+ "job_from_filename": "060-23-000005__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0104",
+    "W0092",
+    "W0035",
+    "W0029",
+    "W0104",
+    "W0184",
+    "W0191",
+    "W0236",
+    "W0195",
+    "W0238",
+    "W0201",
+    "W0205",
+    "W0205",
+    "W0201",
+    "W0201",
+    "W0132",
+    "W0093",
+    "W0124",
+    "W0124",
+    "W0188",
+    "W0104",
+    "W0092",
+    "W0104",
+    "W0092",
+    "W0104",
+    "W0092",
+    "W0104",
+    "W0031",
+    "W0104",
+    "W0031",
+    "W0191",
+    "W0240",
+    "W0197",
+    "W0197"
+   ],
+   "street_id": "W0201",
+   "segment_no": "78/S-W0201/S11997",
+   "ward_no": 78,
+   "ward_name": "Pulikeshi Nagar",
+   "zone": "East",
+   "street_name": "2nd Crs Prominent Rd",
+   "significant_landmark": "Wheelers Road",
+   "total_length_m": 2261.8,
+   "job_no": "060-23-0000",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Pillanna Garden & Pillanna Garden Football Ground, Cleaveland Road, Boudilano Road, Standage Road & Wheeler Road 1st & 2nd Cross & surrounding area in ward no 60, Sagayapuram & 78, Pulikeshinagar Package No 04, (Govt Sl No: 34,37,38,39,64,65,66,67)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/(PN)/AE/TEND/W.O/000069/2022-23",
+   "work_order_date": "2022-11-28",
+   "extension_days": null,
+   "dlp_from": "2023-05-20",
+   "dlp_to": "2024-05-19",
+   "contractor_name": "Sri.Abbu Sambasiva Reddy",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 9,
+     "length_m": 131.7,
+     "start": [
+      12.997824628830763,
+      77.61508132682891
+     ],
+     "end": [
+      12.997330051754375,
+      77.61618383261563
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Stephens Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 10,
+     "length_m": 51.29,
+     "start": [
+      12.9973661020684,
+      77.61472774857717
+     ],
+     "end": [
+      12.997139478618255,
+      77.61513979620938
+     ],
+     "from_landmark": "Mosque Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 14,
+     "length_m": 61.58,
+     "start": [
+      12.995043385078048,
+      77.61678765882193
+     ],
+     "end": [
+      12.995206714436554,
+      77.61733070039729
+     ],
+     "from_landmark": "Assaye Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 15,
+     "length_m": 170.1,
+     "start": [
+      12.994355823967943,
+      77.61585690680845
+     ],
+     "end": [
+      12.99466390991163,
+      77.61737418610453
+     ],
+     "from_landmark": "Assaye Road",
+     "to_landmark": "Wheelers Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 16,
+     "length_m": 95.07,
+     "start": [
+      12.99423442687786,
+      77.61699169240121
+     ],
+     "end": [
+      12.994487161923807,
+      77.61782866403773
+     ],
+     "from_landmark": "Assaye Road",
+     "to_landmark": "Dead End",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 29,
+     "length_m": 231.92,
+     "start": [
+      12.989927021677488,
+      77.61795313654714
+     ],
+     "end": [
+      12.991574452444636,
+      77.61926562723903
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Asphalting",
+     "other_work": "Road"
+    },
+    {
+     "n": 30,
+     "length_m": 46.0,
+     "start": [
+      12.991279698904425,
+      77.6193161798871
+     ],
+     "end": [
+      12.990891191877054,
+      77.61917024646924
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 31,
+     "length_m": 235.56,
+     "start": [
+      12.989628389924858,
+      77.6183096698442
+     ],
+     "end": [
+      12.991478658533298,
+      77.61932710408354
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 27,
+     "length_m": 235.01,
+     "start": [
+      12.989940369837097,
+      77.61793669177658
+     ],
+     "end": [
+      12.991615547103272,
+      77.6192586754962
+     ],
+     "from_landmark": "Assaye Road",
+     "to_landmark": "Promenade Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 28,
+     "length_m": 230.79,
+     "start": [
+      12.989899848968568,
+      77.61797409741308
+     ],
+     "end": [
+      12.99154176410879,
+      77.61927662732869
+     ],
+     "from_landmark": "Promenade Road",
+     "to_landmark": "Assaye Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 149.49,
+     "start": [
+      12.998824451417702,
+      77.61147476108104
+     ],
+     "end": [
+      12.99143380003654,
+      77.61124421455919
+     ],
+     "from_landmark": "Muneshwara Temple Road",
+     "to_landmark": "Muneshwara Temple Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 89.5,
+     "start": [
+      12.998668521984053,
+      77.61190929138941
+     ],
+     "end": [
+      12.99917114633298,
+      77.61126418439386
+     ],
+     "from_landmark": "Muneshwara Temple Road",
+     "to_landmark": "Muneshwara Temple Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 13,
+     "length_m": 161.51,
+     "start": [
+      12.995613919470802,
+      77.61667422693621
+     ],
+     "end": [
+      12.994402969035951,
+      77.61587281242262
+     ],
+     "from_landmark": "Sindhi Colony",
+     "to_landmark": "2nd Cross Wheelers Road",
+     "work_type": "Drain Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 18.77,
+     "start": [
+      12.997408101208123,
+      77.61596023367223
+     ],
+     "end": [
+      12.997481205487809,
+      77.61580410627897
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 57.45,
+     "start": [
+      12.997405183722375,
+      77.61596139430985
+     ],
+     "end": [
+      12.996916428844441,
+      77.61578970782031
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 57.89,
+     "start": [
+      12.997395784563183,
+      77.61598500125129
+     ],
+     "end": [
+      12.996904728611304,
+      77.61580761764368
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 53.56,
+     "start": [
+      12.996862904616673,
+      77.61579378371333
+     ],
+     "end": [
+      12.99703000042854,
+      77.61533023022429
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": null,
+     "length_m": 46.23,
+     "start": [
+      12.996916166449163,
+      77.61579056464076
+     ],
+     "end": [
+      12.99705297614441,
+      77.61538817443089
+     ],
+     "from_landmark": "Jeremiah Road",
+     "to_landmark": "Jeremiah Road",
+     "work_type": "Periodic Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": null,
+     "length_m": 94.48,
+     "start": [
+      12.993938403540513,
+      77.61633229339313
+     ],
+     "end": [
+      12.993971823077663,
+      77.6172036023767
+     ],
+     "from_landmark": "Wheelers Road",
+     "to_landmark": "Wheelers Road",
+     "work_type": "Others",
+     "other_work": "Road"
+    },
+    {
+     "n": null,
+     "length_m": 43.9,
+     "start": [
+      12.993923782461726,
+      77.61696753345356
+     ],
+     "end": [
+      12.99352901340711,
+      77.61696753345356
+     ],
+     "from_landmark": "Wheelers Road",
+     "to_landmark": "Wheelers Road",
+     "work_type": "Others",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0201",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "78",
+     "kind": "S",
+     "street_id": "W0201",
+     "series": "S11997"
+    },
+    "section3_street_id": "W0201",
+    "note": ""
+   }
+  }
+ ]
+}

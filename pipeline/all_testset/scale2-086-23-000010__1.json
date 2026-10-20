@@ -1,0 +1,67 @@
+{
+ "file": "086-23-000010__1",
+ "job_from_filename": "086-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0310",
+    "W0306",
+    "W0319",
+    "W0321"
+   ],
+   "street_id": "W0306",
+   "segment_no": "52/S-W0306/S12296",
+   "ward_no": 52,
+   "ward_name": "K R Pura",
+   "zone": "Mahadevapura",
+   "street_name": "5th A Crs",
+   "significant_landmark": "BOSCO Layout th Main",
+   "total_length_m": 253.61,
+   "job_no": "086-23-000010",
+   "work_name": "Improvements to roads and drains at Bhattarahalli Surrounding Areas in ward no. 86, K R Pura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/KPD/TND/NPW/(09)/54/297/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-24",
+   "dlp_to": "2024-06-24",
+   "contractor_name": "DevarajDK",
+   "contractor_reg_no": "bbmpc1civil672021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 253.61,
+     "start": [
+      13.020121456913193,
+      77.7020136639476
+     ],
+     "end": [
+      13.019835305641154,
+      77.70433612167835
+     ],
+     "from_landmark": "5th cross Bosco layout",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    }
+   ],
+   "road": {
+    "road_key": "W0306",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "52",
+     "kind": "S",
+     "street_id": "W0306",
+     "series": "S12296"
+    },
+    "section3_street_id": "W0306",
+    "note": ""
+   }
+  }
+ ]
+}

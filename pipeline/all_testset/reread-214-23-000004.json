@@ -1,0 +1,136 @@
+{
+ "file": "WB-RH--08029676-13248.pdf + WB-RH-L4-ifms428-44920637-4-RH.pdf",
+ "job_from_filename": "214-23-000004",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0190",
+    "W0186",
+    "W0219",
+    "W0201",
+    "W0213",
+    "W0207",
+    "W0217",
+    "W0203"
+   ],
+   "street_id": "W0190",
+   "segment_no": "162/S-W0190/S13248",
+   "ward_no": 162,
+   "ward_name": "Girinagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Cake of the Day Bakery",
+   "total_length_m": 297.71,
+   "job_no": "214-23-000004",
+   "work_name": "Maintenance of Roads and Drains in Girinagara Ward No 214",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BG/WO/07/2023-24",
+   "work_order_date": "2023-11-15",
+   "extension_days": 0,
+   "dlp_from": "2023-11-15",
+   "dlp_to": "2024-11-15",
+   "contractor_name": "KCSREEDHAR",
+   "contractor_reg_no": "CBSC1CIVIL186872024",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 297.71,
+     "start": [
+      12.937530263350158,
+      77.54649817943574
+     ],
+     "end": [
+      12.937477980935297,
+      77.549244761467
+     ],
+     "from_landmark": "80 ft Road",
+     "to_landmark": "Bridge",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0190",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "162",
+     "kind": "S",
+     "street_id": "W0190",
+     "series": "S13248"
+    },
+    "section3_street_id": "W0190",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0190",
+    "W0186",
+    "W0219",
+    "W0201",
+    "W0213",
+    "W0207",
+    "W0217",
+    "W0203"
+   ],
+   "street_id": "W0190",
+   "segment_no": "162/S-W0190/S13248",
+   "ward_no": 162,
+   "ward_name": "Girinagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Cake of the Day Bakery",
+   "total_length_m": 297.71,
+   "job_no": "214-23-000004",
+   "work_name": "Maintenance of Roads and Drains in Girinagara Ward No 214",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/BG/WO/07/2023-24",
+   "work_order_date": "2023-11-15",
+   "extension_days": 0,
+   "dlp_from": "2023-11-15",
+   "dlp_to": "2024-11-11",
+   "contractor_name": "KCSREEDHAR",
+   "contractor_reg_no": "CBSC1CIVIL186872024",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 297.71,
+     "start": [
+      12.937530263350158,
+      77.54649817943574
+     ],
+     "end": [
+      12.937477980935297,
+      77.549244761467
+     ],
+     "from_landmark": "80 ft Road",
+     "to_landmark": "Bridge",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0190",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "162",
+     "kind": "S",
+     "street_id": "W0190",
+     "series": "S13248"
+    },
+    "section3_street_id": "W0190",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

@@ -1,0 +1,142 @@
+{
+ "file": "044-23-000002__1",
+ "job_from_filename": "044-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0218",
+    "W0214",
+    "W0209",
+    "W0207",
+    "W0210",
+    "W0126",
+    "W0137",
+    "W0129",
+    "W0130",
+    "W0131",
+    "W0133",
+    "W0128",
+    "W0173",
+    "W0170",
+    "W0166",
+    "W0150"
+   ],
+   "street_id": "W0150",
+   "segment_no": "44/S-W0150/S13189",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "MARAPPANAPALYA AND SURROUNDINGS",
+   "total_length_m": 511.41,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2024-01-22",
+   "dlp_to": "2027-01-22",
+   "contractor_name": "GIRISH",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 95.27,
+     "start": [
+      13.01255488,
+      77.54021577
+     ],
+     "end": [
+      13.01388893,
+      77.54041693
+     ],
+     "from_landmark": "Others",
+     "to_landmark": "Others",
+     "work_type": "comprehensive development works",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 184.76,
+     "start": [
+      13.01897291,
+      77.539794
+     ],
+     "end": [
+      13.01812253,
+      77.54125914
+     ],
+     "from_landmark": "Others",
+     "to_landmark": "Others",
+     "work_type": "comprehensive development works",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 166.41,
+     "start": [
+      13.01892958,
+      77.53810957
+     ],
+     "end": [
+      13.01882819,
+      77.53963674
+     ],
+     "from_landmark": "Others",
+     "to_landmark": "Others",
+     "work_type": "comprehensive development works",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 48.92,
+     "start": [
+      13.01595211,
+      77.5415143
+     ],
+     "end": [
+      13.0163217,
+      77.54173558
+     ],
+     "from_landmark": "Others",
+     "to_landmark": "Others",
+     "work_type": "comprehensive development works",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 16.05,
+     "start": [
+      13.01761163,
+      77.54170829
+     ],
+     "end": [
+      13.0176286,
+      77.54181956
+     ],
+     "from_landmark": "Others",
+     "to_landmark": "Others",
+     "work_type": "comprehensive development works",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0150",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0150",
+     "series": "S13189"
+    },
+    "section3_street_id": "W0150",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "file": "118-23-000007__1",
+ "job_from_filename": "118-23-000007",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0087",
+    "W0068",
+    "W0075"
+   ],
+   "street_id": "W0075",
+   "segment_no": "62/S-W0075/S13170",
+   "ward_no": 62,
+   "ward_name": "Ramaswamy Palya",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Ramaswamypalya",
+   "total_length_m": 175.55,
+   "job_no": "062-20-000019",
+   "work_name": "Missing and replacement of UGD line in kempaiah block and MV block in Ramaswamypalya in ward No.62",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/SJN/WO/000149/23",
+   "work_order_date": "2023-03-29",
+   "extension_days": 180,
+   "dlp_from": "2023-12-20",
+   "dlp_to": "2024-12-20",
+   "contractor_name": "Rohith",
+   "contractor_reg_no": "283",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 110.71,
+     "start": [
+      13.007335584000069,
+      77.59723794773164
+     ],
+     "end": [
+      13.006463855265888,
+      77.59674421168441
+     ],
+     "from_landmark": "3rd cross road",
+     "to_landmark": "3rd cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 64.84,
+     "start": [
+      13.006820595998253,
+      77.59607898807144
+     ],
+     "end": [
+      13.007286744912165,
+      77.59643862293115
+     ],
+     "from_landmark": "2nd cross road",
+     "to_landmark": "MV Block",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "62",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S13170"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

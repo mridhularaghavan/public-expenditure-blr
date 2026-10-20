@@ -1,0 +1,140 @@
+{
+ "file": "074-23-000010__1",
+ "job_from_filename": "074-23-000010",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0314",
+    "W0301",
+    "W0312",
+    "W0310",
+    "W0299",
+    "W0162",
+    "W0121",
+    "W0158",
+    "W0156",
+    "W0134",
+    "W0121",
+    "W0150",
+    "W0118"
+   ],
+   "street_id": "W0118",
+   "segment_no": "32/S-W0118/S12353",
+   "ward_no": 32,
+   "ward_name": "Kaval Bairasandra",
+   "zone": "East",
+   "street_name": "2nd Main",
+   "significant_landmark": "Muniveerappa Layout",
+   "total_length_m": 695.78,
+   "job_no": "074-23-000010",
+   "work_name": "Improvements To Drain And Footpath From KPTCL Office To Kaverinagar And Surrounding Area",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "Sri.B.V.Maharsh",
+   "contractor_reg_no": "EE(BMT-PWG) 234",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 81.43,
+     "start": [
+      13.023240389893605,
+      77.6113325831147
+     ],
+     "end": [
+      13.02302318825703,
+      77.6120504472041
+     ],
+     "from_landmark": "Shampura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 135.44,
+     "start": [
+      13.02297920426759,
+      77.61055882383215
+     ],
+     "end": [
+      13.024134670720857,
+      77.61095399362944
+     ],
+     "from_landmark": "AMC Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 261.31,
+     "start": [
+      13.028966800494736,
+      77.61066596495816
+     ],
+     "end": [
+      13.031044211084595,
+      77.61178839527028
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Railway Gate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 134.97,
+     "start": [
+      13.029002703213747,
+      77.61060328971013
+     ],
+     "end": [
+      13.03007899380644,
+      77.61117901947826
+     ],
+     "from_landmark": "LR Bande Road",
+     "to_landmark": "Railway Gate",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 82.63,
+     "start": [
+      13.032522947058427,
+      77.61229828431075
+     ],
+     "end": [
+      13.03275267073814,
+      77.61157290886786
+     ],
+     "from_landmark": "Govindapura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0118",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0118",
+     "series": "S12353"
+    },
+    "section3_street_id": "W0118",
+    "note": ""
+   }
+  }
+ ]
+}

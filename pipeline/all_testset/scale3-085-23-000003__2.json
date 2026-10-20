@@ -1,0 +1,182 @@
+{
+ "file": "085-23-000003__2",
+ "job_from_filename": "085-23-000003__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0295",
+    "W0291",
+    "W0619",
+    "W0299",
+    "W0184",
+    "W0168",
+    "W0178"
+   ],
+   "street_id": "W0295",
+   "segment_no": "85/C-W0295/S073625",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "MAHADEVAPURA",
+   "street_name": "NA, Maheshwari Nagar Main Rd, Chowdeshwari Temple Rd, Purva Parkridge G C Palya Gosala Rd, S Krishna",
+   "significant_landmark": "Doddanekundhi,AECS lyt, Chinappanahalli,Vinayaka I",
+   "total_length_m": 1336.32,
+   "job_no": "085-23-000003",
+   "work_name": "Compressive development of Roads drains and Other Civil Improvement Works in Ward No 85 under Manya Mukhya Manthrigala Amurtn Nagarothana Yojane in M",
+   "sanctioned_amount": 134500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/ E-PMT/07-05/WO/188/2022-23",
+   "work_order_date": "2022-09-26",
+   "extension_days": null,
+   "dlp_from": "2023-01-21",
+   "dlp_to": "2026-01-20",
+   "contractor_name": "R Lokesh",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 114.68,
+     "start": [
+      12.966869,
+      77.717401
+     ],
+     "end": [
+      12.965856,
+      77.717178
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch 114.60",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 115.76,
+     "start": [
+      12.980161,
+      77.709062
+     ],
+     "end": [
+      12.980512,
+      77.710067
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch 115.70",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 230.4,
+     "start": [
+      12.972087,
+      77.698045
+     ],
+     "end": [
+      12.970011,
+      77.697926
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch 230 40",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 69.75,
+     "start": [
+      12.972887,
+      77.698446
+     ],
+     "end": [
+      12.972258,
+      77.698407
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:69.70",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 98.02,
+     "start": [
+      12.9731,
+      77.698224
+     ],
+     "end": [
+      12.972217,
+      77.698148
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch:98.0",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 112.32,
+     "start": [
+      12.973199,
+      77.698041
+     ],
+     "end": [
+      12.972188,
+      77.697946
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch 112.30",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 104.52,
+     "start": [
+      12.973827,
+      77.694873
+     ],
+     "end": [
+      12.972888,
+      77.694777
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch 104.50",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 490.87,
+     "start": [
+      12.972265,
+      77.698792
+     ],
+     "end": [
+      12.972099,
+      77.694479
+     ],
+     "from_landmark": "Ch:00",
+     "to_landmark": "Ch 490.80",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0295",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "C",
+     "street_id": "W0295",
+     "series": "S073625"
+    },
+    "section3_street_id": "W0295",
+    "note": ""
+   }
+  }
+ ]
+}

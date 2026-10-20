@@ -1,0 +1,432 @@
+{
+ "file": "101-23-000004__1",
+ "job_from_filename": "101-23-000004",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0089",
+    "W0089",
+    "W0089",
+    "W0085",
+    "W0089"
+   ],
+   "street_id": "W0089",
+   "segment_no": "28/S-W0089/S11810",
+   "ward_no": 28,
+   "ward_name": "Kammanahalli",
+   "zone": "East",
+   "street_name": "4th Crs",
+   "significant_landmark": "MUNNE GOWDA ROAD AND SURROUNDINGS",
+   "total_length_m": 219.67,
+   "job_no": "101-23-000004",
+   "work_name": "IMRPROVEMENTS TO ROAD AND DRAINS AT MUNNE GOWDA ROAD, INDRA STREET AND ITC CROSS ROADS AND SURROUNDING AREA IN WARD NO.101, KAMMANAHALLI",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/125/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2024-06-11",
+   "contractor_name": "KSVENKATACHALA",
+   "contractor_reg_no": "CBSC1CIVIL119992020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 27.37,
+     "start": [
+      13.00707314564748,
+      77.63404011726381
+     ],
+     "end": [
+      13.007318804154473,
+      77.6340562105179
+     ],
+     "from_landmark": "W0052",
+     "to_landmark": "W0050",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 3,
+     "length_m": 47.67,
+     "start": [
+      13.007814040511336,
+      77.63406291604043
+     ],
+     "end": [
+      13.007385445516002,
+      77.63405486941339
+     ],
+     "from_landmark": "W0044",
+     "to_landmark": "W0050 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 47.23,
+     "start": [
+      13.007810120438506,
+      77.63408973813057
+     ],
+     "end": [
+      13.007385445516002,
+      77.63408169150352
+     ],
+     "from_landmark": "W0044",
+     "to_landmark": "W0050",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 1,
+     "length_m": 70.02,
+     "start": [
+      13.007141093769492,
+      77.63352513313295
+     ],
+     "end": [
+      13.00776830632456,
+      77.63358280062675
+     ],
+     "from_landmark": "W0052",
+     "to_landmark": "W0044 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    },
+    {
+     "n": 5,
+     "length_m": 27.38,
+     "start": [
+      13.007070532257808,
+      77.63406157493593
+     ],
+     "end": [
+      13.00731619076737,
+      77.63407900929452
+     ],
+     "from_landmark": "W0052",
+     "to_landmark": "W0050 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0089",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "28",
+     "kind": "S",
+     "street_id": "W0089",
+     "series": "S11810"
+    },
+    "section3_street_id": "W0089",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0085",
+    "W0085"
+   ],
+   "street_id": "W0089",
+   "segment_no": "28/S-W0089/S11813",
+   "ward_no": 28,
+   "ward_name": "Kammanahalli",
+   "zone": "East",
+   "street_name": "4th Crs",
+   "significant_landmark": "MUNNE GOWDA ROAD",
+   "total_length_m": 6.61,
+   "job_no": "101-23-000004",
+   "work_name": "IMRPROVEMENTS TO ROAD AND DRAINS AT MUNNE GOWDA ROAD, INDRA STREET AND ITC CROSS ROADS AND SURROUNDING AREA IN WARD NO.101, KAMMANAHALLI",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/125/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2024-06-11",
+   "contractor_name": "KSVENKATACHALA",
+   "contractor_reg_no": "CBSC1CIVIL119992020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 3.2,
+     "start": [
+      13.007774839780332,
+      77.63358145952226
+     ],
+     "end": [
+      13.007774839780332,
+      77.63361096382143
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0085",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    },
+    {
+     "n": 4,
+     "length_m": 3.41,
+     "start": [
+      13.007139787075012,
+      77.63351909816267
+     ],
+     "end": [
+      13.007139787075012,
+      77.63355061411858
+     ],
+     "from_landmark": "CULVERTS",
+     "to_landmark": "CULVERTS W0085",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERTS"
+    }
+   ],
+   "road": {
+    "road_key": "W0089",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "28",
+     "kind": "S",
+     "street_id": "W0089",
+     "series": "S11813"
+    },
+    "section3_street_id": "W0089",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0077",
+    "W0077",
+    "W00385",
+    "I0148",
+    "W00381",
+    "W00387",
+    "W00387",
+    "W00397",
+    "W00391",
+    "W0071",
+    "W0073",
+    "W0077",
+    "W0077",
+    "W0079",
+    "W0083",
+    "W0085",
+    "W0095",
+    "W0071",
+    "W0071",
+    "W0073",
+    "W0073",
+    "I0148",
+    "W00391",
+    "W0077",
+    "W0071",
+    "W0073",
+    "W0073",
+    "W0071",
+    "W0073"
+   ],
+   "street_id": "W0077",
+   "segment_no": "27/S-W0077/S11812",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "8th Main 3rd Crs",
+   "significant_landmark": "NEAR KULLAPPA CIRCLE",
+   "total_length_m": 638.44,
+   "job_no": "101-23-000004",
+   "work_name": "IMRPOVEMENTS TO ROAD AND DRAINS AT MUNNE GOWDA ROAD, INDRA STREET AND ITC CROSS ROADS AND SURROUNDING AREA IN WARD NO.101, KAMMANAHALLI",
+   "sanctioned_amount": 5100000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/125/2022-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-06-12",
+   "dlp_to": "2024-06-11",
+   "contractor_name": "KSVENKATACHALA",
+   "contractor_reg_no": "CBSC1CIVIL119992020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 97.17,
+     "start": [
+      13.011458374737858,
+      77.6404854655266
+     ],
+     "end": [
+      13.01232992324812,
+      77.64041975140572
+     ],
+     "from_landmark": "W0075",
+     "to_landmark": "I0148",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD WORK"
+    },
+    {
+     "n": 5,
+     "length_m": 97.46,
+     "start": [
+      13.012326003246688,
+      77.64040499925615
+     ],
+     "end": [
+      13.011451841379143,
+      77.640470713377
+     ],
+     "from_landmark": "I0148",
+     "to_landmark": "W0075 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING WORK"
+    },
+    {
+     "n": 6,
+     "length_m": 247.89,
+     "start": [
+      13.01142701461442,
+      77.63966873288157
+     ],
+     "end": [
+      13.011768055743826,
+      77.64190301299097
+     ],
+     "from_landmark": "SAMFIGE ROAD",
+     "to_landmark": "ARALIMARA ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 8,
+     "length_m": 3.57,
+     "start": [
+      13.01273564306128,
+      77.63976193964483
+     ],
+     "end": [
+      13.01273825639126,
+      77.63979479670525
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0071",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 9,
+     "length_m": 5.45,
+     "start": [
+      13.012657896481832,
+      77.63975456357002
+     ],
+     "end": [
+      13.012659856479939,
+      77.63980485498907
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0071",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 10,
+     "length_m": 3.78,
+     "start": [
+      13.0127441363836,
+      77.64005564153196
+     ],
+     "end": [
+      13.01274609638102,
+      77.64009051024915
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0073",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 11,
+     "length_m": 3.49,
+     "start": [
+      13.01267292313354,
+      77.64006435871126
+     ],
+     "end": [
+      13.012673576466213,
+      77.64009654521944
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0073",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 12,
+     "length_m": 3.51,
+     "start": [
+      13.011446614692035,
+      77.64047004282476
+     ],
+     "end": [
+      13.01145380138678,
+      77.64050155878068
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT W0077",
+     "work_type": "Drainage Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 88.26,
+     "start": [
+      13.012710163092555,
+      77.6395305991173
+     ],
+     "end": [
+      13.012740216388732,
+      77.64034464955331
+     ],
+     "from_landmark": "W0075",
+     "to_landmark": "I0309",
+     "work_type": "Drainage Maintenance",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 87.86,
+     "start": [
+      13.012661816478023,
+      77.63953596353532
+     ],
+     "end": [
+      13.0126997097713,
+      77.64034599065782
+     ],
+     "from_landmark": "I0309",
+     "to_landmark": "W0075 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0077",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0077",
+     "series": "S11812"
+    },
+    "section3_street_id": "W0077",
+    "note": ""
+   }
+  }
+ ]
+}

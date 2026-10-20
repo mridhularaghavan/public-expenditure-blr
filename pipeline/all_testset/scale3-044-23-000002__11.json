@@ -1,0 +1,146 @@
+{
+ "file": "044-23-000002__11",
+ "job_from_filename": "044-23-000002__11",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0289",
+    "W0270",
+    "W0308",
+    "W0316",
+    "W0310",
+    "W0272",
+    "W0277",
+    "W0288",
+    "W0296",
+    "W0289",
+    "W0265",
+    "W0263",
+    "W0316",
+    "W0267",
+    "W0285",
+    "W0259",
+    "W0281",
+    "W0283",
+    "W0287",
+    "W0291",
+    "W0293",
+    "W0166",
+    "W0184",
+    "W0190",
+    "W0217",
+    "W0252",
+    "W0250",
+    "W0243",
+    "W0245",
+    "W0246",
+    "W0244",
+    "W0161",
+    "W0165",
+    "W0163",
+    "W0166"
+   ],
+   "street_id": "W0166",
+   "segment_no": "44/S-W0166/S4213",
+   "ward_no": 44,
+   "ward_name": "Marappana Palya",
+   "zone": "West",
+   "street_name": "2nd Crs",
+   "significant_landmark": "MARAPPANAPALYA AND SURROUNDINGS",
+   "total_length_m": 1395.74,
+   "job_no": "044-23-000002",
+   "work_name": "PACKAGE-2 COMPREHENSIVE DEVELOPMENT OF ROADS DRAINS AND OTHER WORKS IN WARD NO.43 44 & 68 IMPROVEMENTS OF CULVERTS IN WARD NO.44 MARAPPANAPALYA",
+   "sanctioned_amount": 360700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/84/2022-23",
+   "work_order_date": "2022-11-18",
+   "extension_days": 0,
+   "dlp_from": "2023-05-31",
+   "dlp_to": "2026-05-31",
+   "contractor_name": "RAMANDCOMPANY",
+   "contractor_reg_no": "3877",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 621.27,
+     "start": [
+      13.019819626109836,
+      77.54403591156007
+     ],
+     "end": [
+      13.014781218672859,
+      77.5464177131653
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "IMPROVEMENTS OF CULVERTS"
+    },
+    {
+     "n": 2,
+     "length_m": 344.2,
+     "start": [
+      13.0139135987565,
+      77.54408955574037
+     ],
+     "end": [
+      13.014979830033806,
+      77.54707217216493
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "IMPROVEMENTS OF CULVERTS"
+    },
+    {
+     "n": 3,
+     "length_m": 289.75,
+     "start": [
+      13.01694502860639,
+      77.5428879261017
+     ],
+     "end": [
+      13.014843938067195,
+      77.54141807556154
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "IMPROVEMENTS TO CULVERTS"
+    },
+    {
+     "n": 4,
+     "length_m": 140.52,
+     "start": [
+      13.016121842270937,
+      77.54139930009843
+     ],
+     "end": [
+      13.016155815094429,
+      77.54091382026674
+     ],
+     "from_landmark": "ST",
+     "to_landmark": "END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "IMPROVEMENTS OF CULVERTS"
+    }
+   ],
+   "road": {
+    "road_key": "W0166",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "44",
+     "kind": "S",
+     "street_id": "W0166",
+     "series": "S4213"
+    },
+    "section3_street_id": "W0166",
+    "note": ""
+   }
+  }
+ ]
+}

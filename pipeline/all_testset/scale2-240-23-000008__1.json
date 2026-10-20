@@ -1,0 +1,132 @@
+{
+ "file": "240-23-000008__1",
+ "job_from_filename": "240-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0346",
+    "W0366",
+    "W0336",
+    "W0353",
+    "W0349"
+   ],
+   "street_id": "W0349",
+   "segment_no": "187/S-W0349/S12366",
+   "ward_no": 187,
+   "ward_name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Vinayakanagara",
+   "total_length_m": 312.8,
+   "job_no": "240-23-000008",
+   "work_name": "Construction of CC drain from BG road to Doresani Palyal Ward Office and Anthappa layout Main road from Mohanraju house to borewell and Basavaraju house road at Krishnmaraju Layout in Ward No 240",
+   "sanctioned_amount": 5200000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/Online W.O/179/2022-23",
+   "work_order_date": "2023-03-16",
+   "extension_days": 180,
+   "dlp_from": "2023-08-26",
+   "dlp_to": "2024-08-25",
+   "contractor_name": "MadalahD",
+   "contractor_reg_no": "31659",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 35.19,
+     "start": [
+      12.900694103178079,
+      77.59474977853473
+     ],
+     "end": [
+      12.90074199557714,
+      77.59442880750898
+     ],
+     "from_landmark": "W0367",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 35.78,
+     "start": [
+      12.900138893281374,
+      77.59468406440106
+     ],
+     "end": [
+      12.900181117353094,
+      77.59435683489103
+     ],
+     "from_landmark": "W0367",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 118.77,
+     "start": [
+      12.901097304159292,
+      77.59764298807227
+     ],
+     "end": [
+      12.901469993200061,
+      77.59661659603468
+     ],
+     "from_landmark": "W0339",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 43.54,
+     "start": [
+      12.900185284405866,
+      77.59983703496461
+     ],
+     "end": [
+      12.900564941009153,
+      77.5999353826012
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 79.52,
+     "start": [
+      12.900706789571801,
+      77.59962201118469
+     ],
+     "end": [
+      12.901407476244874,
+      77.59976863866542
+     ],
+     "from_landmark": "W0330",
+     "to_landmark": "W0326",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0349",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0349",
+     "series": "S12366"
+    },
+    "section3_street_id": "W0349",
+    "note": ""
+   }
+  }
+ ]
+}

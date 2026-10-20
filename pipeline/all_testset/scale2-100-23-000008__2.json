@@ -1,0 +1,67 @@
+{
+ "file": "100-23-000008__2",
+ "job_from_filename": "100-23-000008",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0310",
+    "W0308",
+    "W0323",
+    "W0314"
+   ],
+   "street_id": "W0323",
+   "segment_no": "27/S-W0323/S12086",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "AK COLONY, DODDA BANASAWADI",
+   "total_length_m": 127.88,
+   "job_no": "100-23-000008",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT AK COLONY IN WARD NO.100, BANASAWADI",
+   "sanctioned_amount": 1400000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "NO.EE/SGN/WO/120/2022-23",
+   "work_order_date": "2023-03-13",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "GCSCONSTRUCTIONS",
+   "contractor_reg_no": "CBSC1CIVIL111812017",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 127.88,
+     "start": [
+      13.014510741103019,
+      77.65147045254709
+     ],
+     "end": [
+      13.015659288749369,
+      77.65149325132371
+     ],
+     "from_landmark": "M0028",
+     "to_landmark": "W0304",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0323",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0323",
+     "series": "S12086"
+    },
+    "section3_street_id": "W0323",
+    "note": ""
+   }
+  }
+ ]
+}

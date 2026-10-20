@@ -1,0 +1,247 @@
+{
+ "file": "165-23-000002__2",
+ "job_from_filename": "165-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0003",
+    "W0021",
+    "W0019",
+    "W0009",
+    "W0009",
+    "W0024",
+    "W0024",
+    "W0108",
+    "W0058",
+    "W0054",
+    "W0090",
+    "W0096",
+    "W0104",
+    "W0093",
+    "W0058",
+    "W0093",
+    "W0110",
+    "W0093",
+    "W0086",
+    "W0107",
+    "W0105",
+    "W0052",
+    "W0052",
+    "W0171"
+   ],
+   "street_id": "W0086",
+   "segment_no": "166/S-W0086/S12077",
+   "ward_no": 166,
+   "ward_name": "Karisandra",
+   "zone": "South",
+   "street_name": "22nd Rd",
+   "significant_landmark": "K R Road & Cremetorium",
+   "total_length_m": 1964.33,
+   "job_no": "165-23-000002",
+   "work_name": "Comprehensive development of roads and drains in Ward No. 165 and 166 under Chief Minister Amrutha Nagarothana Yojane. (Comprising of 8 Works in G.O. Sl.No. 75, 76, 77, 78, 79, 80, 81 and 82) Package No. CMANY-PN-03",
+   "sanctioned_amount": 120000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/WO/48/2022-23",
+   "work_order_date": "2022-11-25",
+   "extension_days": 0,
+   "dlp_from": "2023-08-17",
+   "dlp_to": "2026-08-16",
+   "contractor_name": "SATISHS",
+   "contractor_reg_no": "BBMPC1CIVIL2562021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 98.56,
+     "start": [
+      12.927005592349659,
+      77.57194966077806
+     ],
+     "end": [
+      12.927021277733578,
+      77.57104039192201
+     ],
+     "from_landmark": "3rd Main",
+     "to_landmark": "5th Main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 56.45,
+     "start": [
+      12.926963764654413,
+      77.57164925336839
+     ],
+     "end": [
+      12.926456603291827,
+      77.57167339324954
+     ],
+     "from_landmark": "17th D Cross",
+     "to_landmark": "17th E Cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 56.11,
+     "start": [
+      12.92652718766689,
+      77.5707855820656
+     ],
+     "end": [
+      12.926438303635772,
+      77.57129520177843
+     ],
+     "from_landmark": "3rd Main",
+     "to_landmark": "cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 57.41,
+     "start": [
+      12.926558558493863,
+      77.5707855820656
+     ],
+     "end": [
+      12.926461831764753,
+      77.57130593061449
+     ],
+     "from_landmark": "8th main",
+     "to_landmark": "9th main",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 300.0,
+     "start": [
+      12.927178131518477,
+      77.57622241973877
+     ],
+     "end": [
+      12.924480232687436,
+      77.57620096206666
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "12th cross",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 353.54,
+     "start": [
+      12.926430460925632,
+      77.5736850500107
+     ],
+     "end": [
+      12.926372947710352,
+      77.5769466161728
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 10,
+     "length_m": 342.51,
+     "start": [
+      12.924485461201748,
+      77.57366359233858
+     ],
+     "end": [
+      12.924422719022884,
+      77.5768232345812
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "Kanakapura Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 16,
+     "length_m": 315.4,
+     "start": [
+      12.924537746338745,
+      77.5706058740616
+     ],
+     "end": [
+      12.924061951188488,
+      77.57345974445344
+     ],
+     "from_landmark": "9th Main",
+     "to_landmark": "K R Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 11,
+     "length_m": 100.0,
+     "start": [
+      12.927272243742113,
+      77.57704317569734
+     ],
+     "end": [
+      12.927267015286183,
+      77.57796585559846
+     ],
+     "from_landmark": "Kanakapura Main Road",
+     "to_landmark": "2nd Main",
+     "work_type": "Others",
+     "other_work": "Footpath and Desilting"
+    },
+    {
+     "n": 13,
+     "length_m": 114.57,
+     "start": [
+      12.927256558373982,
+      77.57813215255739
+     ],
+     "end": [
+      12.927230416091549,
+      77.57918894290924
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "3rd main",
+     "work_type": "Others",
+     "other_work": "Footpath and Desilting"
+    },
+    {
+     "n": 15,
+     "length_m": 169.78,
+     "start": [
+      12.916590279885758,
+      77.57106721401216
+     ],
+     "end": [
+      12.918117049643925,
+      77.57108330726625
+     ],
+     "from_landmark": "Subramanyapura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Asphalt and RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0086",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "166",
+     "kind": "S",
+     "street_id": "W0086",
+     "series": "S12077"
+    },
+    "section3_street_id": "W0086",
+    "note": ""
+   }
+  }
+ ]
+}

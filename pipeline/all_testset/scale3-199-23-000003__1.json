@@ -1,0 +1,67 @@
+{
+ "file": "199-23-000003__1",
+ "job_from_filename": "199-23-000003__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0137",
+    "W0215",
+    "W0200",
+    "W0198"
+   ],
+   "street_id": "W0198",
+   "segment_no": "178/S-W0198/S12051",
+   "ward_no": 178,
+   "ward_name": "Sarakki",
+   "zone": "South",
+   "street_name": "16th Crs J P Nagar 5th Phase",
+   "significant_landmark": "outer ring road",
+   "total_length_m": 347.75,
+   "job_no": "199-23-000003",
+   "work_name": "Improvements to footpath in 5th phase j p nagara in ward no.199( old ward no 178)",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/JN/TEND/WO/PR/75/22-23",
+   "work_order_date": "2023-02-04",
+   "extension_days": 90,
+   "dlp_from": "2023-04-21",
+   "dlp_to": "2024-04-22",
+   "contractor_name": "GirishV",
+   "contractor_reg_no": "CBSC2CIVIL93032023",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 347.75,
+     "start": [
+      12.90587125696557,
+      77.59020477533342
+     ],
+     "end": [
+      12.905813739017422,
+      77.59341269731523
+     ],
+     "from_landmark": "12th main to",
+     "to_landmark": "18th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain desilting and maintenance"
+    }
+   ],
+   "road": {
+    "road_key": "W0198",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "178",
+     "kind": "S",
+     "street_id": "W0198",
+     "series": "S12051"
+    },
+    "section3_street_id": "W0198",
+    "note": ""
+   }
+  }
+ ]
+}

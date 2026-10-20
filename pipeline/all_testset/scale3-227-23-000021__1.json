@@ -1,0 +1,83 @@
+{
+ "file": "227-23-000021__1",
+ "job_from_filename": "227-23-000021__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1098",
+    "W1349",
+    "W1337",
+    "W1104"
+   ],
+   "street_id": "W1337",
+   "segment_no": "192/S-W1337/S12905",
+   "ward_no": 192,
+   "ward_name": "Begur",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Vishwapriya Layout, Begur Church Road near",
+   "total_length_m": 61.58,
+   "job_no": "227-23-000002",
+   "work_name": "Modifies estimate for Footpath Maintenance in Ward No 227 Begur",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/Online WO/04/2023-24",
+   "work_order_date": "2023-10-25",
+   "extension_days": 0,
+   "dlp_from": "2022-02-22",
+   "dlp_to": "2025-01-22",
+   "contractor_name": "VBConstructions",
+   "contractor_reg_no": "1486842020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 24.65,
+     "start": [
+      12.874309504117335,
+      77.62625676760959
+     ],
+     "end": [
+      12.874330401366496,
+      77.62648311305105
+     ],
+     "from_landmark": "W1323",
+     "to_landmark": "Mother Theresa Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 36.93,
+     "start": [
+      12.873707248791666,
+      77.62667745376349
+     ],
+     "end": [
+      12.873987553916361,
+      77.6267461184125
+     ],
+     "from_landmark": "Joseph House",
+     "to_landmark": "End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1337",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "192",
+     "kind": "S",
+     "street_id": "W1337",
+     "series": "S12905"
+    },
+    "section3_street_id": "W1337",
+    "note": ""
+   }
+  }
+ ]
+}

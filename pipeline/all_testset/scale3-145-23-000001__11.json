@@ -1,0 +1,195 @@
+{
+ "file": "145-23-000001__11",
+ "job_from_filename": "145-23-000001__11",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0081",
+    "W0050",
+    "W0093",
+    "W0087",
+    "W0048",
+    "W0046",
+    "W0079",
+    "W0054",
+    "W0056",
+    "W0050",
+    "W0069",
+    "W0058",
+    "W0055",
+    "W0075",
+    "W0083",
+    "W0065",
+    "W0076",
+    "W0067",
+    "W0061",
+    "W0080",
+    "W0060",
+    "W0049",
+    "W0058",
+    "W0062",
+    "W0060",
+    "W0053",
+    "W0049",
+    "W0057",
+    "W0059",
+    "W0069",
+    "W0058",
+    "W0062",
+    "W0045",
+    "W0064",
+    "W0072",
+    "W0045"
+   ],
+   "street_id": "W0046022752RNSINFRASTRUCTURE",
+   "segment_no": "99/S-W0046/S4289",
+   "ward_no": 99,
+   "ward_name": "Rajajinagar",
+   "zone": "West",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "shivanagara",
+   "total_length_m": 2031.68,
+   "job_no": "145-23-000001",
+   "work_name": "Comprehensive Development of Roads Drains and Building In Rajajinagar Constituency Pkg RNR 2022-23(2)Ward No 97, 99, 101 & 107",
+   "sanctioned_amount": 475000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RNR/WO/29/2022-23",
+   "work_order_date": "2022-12-22",
+   "extension_days": 12,
+   "dlp_from": "2022-12-12",
+   "dlp_to": "2022-12-23",
+   "contractor_name": "Naveenramashetty RNS",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 218.12,
+     "start": [
+      12.996949840750219,
+      77.54834493045745
+     ],
+     "end": [
+      12.996604085173752,
+      77.55030621583003
+     ],
+     "from_landmark": "3rd main to",
+     "to_landmark": "WOC road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 336.16,
+     "start": [
+      12.997326605594791,
+      77.5490013537556
+     ],
+     "end": [
+      12.997326605594791,
+      77.54899464829614
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "3rd main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 195.12,
+     "start": [
+      12.99741331157755,
+      77.54838779400923
+     ],
+     "end": [
+      12.995705857525843,
+      77.54802569919845
+     ],
+     "from_landmark": "40feet road",
+     "to_landmark": "40feet road",
+     "work_type": "Asphalting",
+     "other_work": "asphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 701.04,
+     "start": [
+      12.994596609341414,
+      77.54579947940407
+     ],
+     "end": [
+      12.994524647096986,
+      77.54575924664731
+     ],
+     "from_landmark": "Basaveshwaranagara",
+     "to_landmark": "thimmiah road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 109.23,
+     "start": [
+      12.996406055151752,
+      77.54686563887941
+     ],
+     "end": [
+      12.995437841171924,
+      77.5467047078524
+     ],
+     "from_landmark": "11th cross road",
+     "to_landmark": "To 10th cross road",
+     "work_type": "Others",
+     "other_work": "RCC drain workl"
+    },
+    {
+     "n": 5,
+     "length_m": 408.78,
+     "start": [
+      12.996067663426647,
+      77.5462675107979
+     ],
+     "end": [
+      12.996105181714057,
+      77.54778829222465
+     ],
+     "from_landmark": "9th cross road",
+     "to_landmark": "9th cross road",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 6,
+     "length_m": 63.23,
+     "start": [
+      12.996007634976857,
+      77.54640094773173
+     ],
+     "end": [
+      12.995445023707406,
+      77.54632048221825
+     ],
+     "from_landmark": "11th cross",
+     "to_landmark": "11th cross",
+     "work_type": "Others",
+     "other_work": "RCC dr"
+    }
+   ],
+   "road": {
+    "road_key": "W0046",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "99",
+     "kind": "S",
+     "street_id": "W0046",
+     "series": "S4289"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

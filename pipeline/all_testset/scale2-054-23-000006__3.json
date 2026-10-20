@@ -1,0 +1,110 @@
+{
+ "file": "054-23-000006__3",
+ "job_from_filename": "054-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0225",
+    "W0296",
+    "W0290",
+    "W0302",
+    "W0294",
+    "W0310",
+    "W0227",
+    "W0304",
+    "W0302",
+    "W0294",
+    "W0306",
+    "W0308",
+    "W0263",
+    "W0320",
+    "W0318"
+   ],
+   "street_id": "W0318",
+   "segment_no": "43/S-W0318/S12358",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Jai Maruthi nagara and Surrounding",
+   "total_length_m": 267.89,
+   "job_no": "054-23-000006",
+   "work_name": "IMPROVEMENTS TO ROADS DRAINS 12TH CROSS 14TH CROSS J.C.NAGARA NEAR SANDEEP BAR IN WARD NO.54",
+   "sanctioned_amount": 5000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/107/2023-24",
+   "work_order_date": "2023-09-15",
+   "extension_days": 0,
+   "dlp_from": "2023-10-09",
+   "dlp_to": "2025-10-09",
+   "contractor_name": "RAVIKUMAR",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 90.84,
+     "start": [
+      13.008612600222563,
+      77.5305340089008
+     ],
+     "end": [
+      13.008972390808824,
+      77.53127999303493
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Roads and Drains"
+    },
+    {
+     "n": 2,
+     "length_m": 113.81,
+     "start": [
+      13.008848966845779,
+      77.53136716265094
+     ],
+     "end": [
+      13.007923322275364,
+      77.53095142317841
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Roads and drains"
+    },
+    {
+     "n": 5,
+     "length_m": 63.24,
+     "start": [
+      13.006313289239191,
+      77.53268781970054
+     ],
+     "end": [
+      13.006264226391249,
+      77.5323056076048
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Road",
+     "other_work": "Roads and drains"
+    }
+   ],
+   "road": {
+    "road_key": "W0318",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0318",
+     "series": "S12358"
+    },
+    "section3_street_id": "W0318",
+    "note": ""
+   }
+  }
+ ]
+}

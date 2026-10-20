@@ -1,0 +1,153 @@
+{
+ "file": "153-23-000004__WB-RH--15006456-38 Road History.pdf",
+ "job_from_filename": "153-23-000004",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0245",
+    "W0241",
+    "W0231",
+    "W0237",
+    "W0190",
+    "W0243",
+    "W0212",
+    "W0239",
+    "W0235",
+    "W0279",
+    "W0233",
+    "W0241",
+    "W0212",
+    "W0239",
+    "W0190",
+    "W0208",
+    "W0202",
+    "W0237",
+    "W0235",
+    "W0190",
+    "W0202",
+    "W0241",
+    "W0237",
+    "W0239",
+    "W0235",
+    "W0202"
+   ],
+   "street_id": "W0235",
+   "segment_no": "127/S-W0235/S1055",
+   "ward_no": 127,
+   "ward_name": "Mudalapalya",
+   "zone": "West",
+   "street_name": "8th Main Rd",
+   "significant_landmark": "Byraveshwaranagara",
+   "total_length_m": 706.21,
+   "job_no": "153-23-000004",
+   "work_name": "improvements of CC Road and drain in ward Jurisdiction 153 Nagarbhavi",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/GRN/WO/161/22-23",
+   "work_order_date": "2023-01-21",
+   "extension_days": 0,
+   "dlp_from": "2023-04-12",
+   "dlp_to": "2024-04-30",
+   "contractor_name": "NAGARAJAMJ",
+   "contractor_reg_no": "CBSC1CIVIL153052020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 202.17,
+     "start": [
+      12.966378027215548,
+      77.5234365463257
+     ],
+     "end": [
+      12.96650087662112,
+      77.52157509326936
+     ],
+     "from_landmark": "Nagarbhavi main road",
+     "to_landmark": "4th cross road Byraveshwaranagra",
+     "work_type": "Others",
+     "other_work": "CC Drain Culverts"
+    },
+    {
+     "n": 2,
+     "length_m": 192.18,
+     "start": [
+      12.965105094698487,
+      77.5232568383217
+     ],
+     "end": [
+      12.965274993656584,
+      77.5214919447899
+     ],
+     "from_landmark": "Nagarbhavi main road",
+     "to_landmark": "Byraveshwaranagara 2nd B Main road",
+     "work_type": "Others",
+     "other_work": "Culverts and New CC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 130.89,
+     "start": [
+      12.96525931068886,
+      77.52207934856416
+     ],
+     "end": [
+      12.966430303565765,
+      77.52220273017885
+     ],
+     "from_landmark": "2nd a main road",
+     "to_landmark": "1st main road Byraveshwaranagara",
+     "work_type": "Others",
+     "other_work": "CC DRAIN AND CULVERTS"
+    },
+    {
+     "n": 4,
+     "length_m": 130.89,
+     "start": [
+      12.965295904299674,
+      77.52176821231843
+     ],
+     "end": [
+      12.96646689700436,
+      77.52189159393312
+     ],
+     "from_landmark": "2nd A main Byraveshwaranagara",
+     "to_landmark": "1st main road Byraveshwaranagara",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 50.08,
+     "start": [
+      12.965881401340804,
+      77.5218164920807
+     ],
+     "end": [
+      12.965855526310941,
+      77.52227783203126
+     ],
+     "from_landmark": "8th main road",
+     "to_landmark": "LHS Cross road",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0235",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "127",
+     "kind": "S",
+     "street_id": "W0235",
+     "series": "S1055"
+    },
+    "section3_street_id": "W0235",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "file": "056-23-000002__2",
+ "job_from_filename": "056-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0200",
+    "W0224",
+    "W0202",
+    "W0203",
+    "W0393",
+    "W0318",
+    "W0322",
+    "W"
+   ],
+   "street_id": "W0200, W0224, W0202, W0203",
+   "segment_no": "56/C-W0200/S051749",
+   "ward_no": 56,
+   "ward_name": "A Narayanapura",
+   "zone": "MAHADEVAPURA",
+   "street_name": "Kaveri Nagar Near Society Mahadevapura Post Whitefield Rd, NA, 1st Crs, R H B Colcny, 2nd Crs, Chikka",
+   "significant_landmark": "Vivekanandha road,Neharu street 1st and 3rd Cross,",
+   "total_length_m": 1252.26,
+   "job_no": "056-23-000002",
+   "work_name": "Construction of compound wall around Hanuman Park and Improvements of roads and Drains in ward no 56 A Narayapura (Package-16) (GO SL.NO 31)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/NPW/04/16/92/2022 2-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "KALLURI DASARADHA RAMI REDDYY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 465.97,
+     "start": [
+      12.993781,
+      77.672505
+     ],
+     "end": [
+      12.989624,
+      77.671818
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "W0364",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 228.74,
+     "start": [
+      12.992112,
+      77.67225
+     ],
+     "end": [
+      12.991921,
+      77.674348
+     ],
+     "from_landmark": "W0367",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 224.36,
+     "start": [
+      12.99849,
+      77.673923
+     ],
+     "end": [
+      12.996549,
+      77.673326
+     ],
+     "from_landmark": "W0200",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 78.29,
+     "start": [
+      12.997937,
+      77.673843
+     ],
+     "end": [
+      12.997842,
+      77.674553
+     ],
+     "from_landmark": "W0203",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 47.57,
+     "start": [
+      12.996811,
+      77.673478
+     ],
+     "end": [
+      12.996871,
+      77.673912
+     ],
+     "from_landmark": "W0203",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 29.04,
+     "start": [
+      12.991457,
+      77.674067
+     ],
+     "end": [
+      12.991323,
+      77.674296
+     ],
+     "from_landmark": "W0341",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 115.71,
+     "start": [
+      12.991252,
+      77.670746
+     ],
+     "end": [
+      12.9912,
+      77.671811
+     ],
+     "from_landmark": "W0169",
+     "to_landmark": "W0189",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 62.58,
+     "start": [
+      12.992257,
+      77.6737
+     ],
+     "end": [
+      12.991692,
+      77.673672
+     ],
+     "from_landmark": "W0316",
+     "to_landmark": "W0322",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0200",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "56",
+     "kind": "C",
+     "street_id": "W0200",
+     "series": "S051749"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

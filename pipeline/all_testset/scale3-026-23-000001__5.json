@@ -1,0 +1,392 @@
+{
+ "file": "026-23-000001__5",
+ "job_from_filename": "026-23-000001__5",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0535",
+    "W0486",
+    "W0490",
+    "W0026",
+    "W0545",
+    "W0547",
+    "W0484",
+    "W0195",
+    "W0205",
+    "W0213",
+    "W0215",
+    "W0407",
+    "W0127"
+   ],
+   "street_id": "W0470",
+   "segment_no": "26/S-W0470/S11842",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Crs",
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 731.08,
+   "job_no": null,
+   "work_name": "Construction of drain, Restoration and resurfacing to cauvery water supply and UGD Pipeline laying roads, and drains and at different layouts and surrounding area roads of Ramamurthy nagara Ward no 26 (consisting of 2 works) (Package no- 6) (1) Riches Garden, Manjunatha Nagara, Banjara Layout, Sankalpa Layout Extensions Balance Roads & Kalkere Village Surrounding area Balance roads. (Go No-1(2) K.Channasandra Village and Extensions Balance Roads & Surrounding area Balance roads (Go No-14) 7th and part bill",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 408.34,
+     "start": [
+      13.022559123216885,
+      77.6725682947405
+     ],
+     "end": [
+      13.025931158675286,
+      77.67264395823472
+     ],
+     "from_landmark": "MANJUNATHA NAGARA MAIN ROAD FROM HORAMAVU MAIN ROAD TO PUNYA BHOOMI LAYOUT",
+     "to_landmark": "MANJUNATHA NAGARA MAIN ROAD FROM HORAMAVU MAIN ROAD TO PUNYA BHOOMI LAYOUT",
+     "work_type": "Others",
+     "other_work": "DESILTING BOTH SIDE"
+    },
+    {
+     "n": 2,
+     "length_m": 203.6,
+     "start": [
+      13.027507753790296,
+      77.672721244282
+     ],
+     "end": [
+      13.029318589016913,
+      77.67299944222168
+     ],
+     "from_landmark": "5TH C CROSS PUNYA BHOOMI LAYOUT",
+     "to_landmark": "5TH C CROSS PUNYA BHOOMI LAYOUT",
+     "work_type": "Others",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 3,
+     "length_m": 119.14,
+     "start": [
+      13.027220824797741,
+      77.67294364178426
+     ],
+     "end": [
+      13.02726468222165,
+      77.67184484819387
+     ],
+     "from_landmark": "2ND CROSS MANJUNATHA NAGARA",
+     "to_landmark": "2ND CROSS MANJUNATHA NAGARA",
+     "work_type": "Others",
+     "other_work": "DESILTING BOTH SIDE"
+    }
+   ],
+   "road": {
+    "road_key": "W0470",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0470",
+     "series": "S11842"
+    },
+    "section3_street_id": "W0470",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0127",
+    "W0407"
+   ],
+   "street_id": "W0127",
+   "segment_no": "26/S-W0127/S12021",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "Kanak Ganapati Rd",
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 103.6,
+   "job_no": "026-23-000001",
+   "work_name": "Construction of drain, Restoration and resurfacing to cauvery water supply and UGD Pipeline laying roads, and drains and at different layouts and surrounding area roads of Ramamurthy nagara Ward no 26 (consisting of 2 works) (Package no- 6) (1) Riches Garden, Manjunatha Nagara, Banjara Layout, Sankalpa Layout Extensions Balance Roads & Kalkere Village Surrounding area Balance roads. (Go No-13) (2) K.Channasandra Village and Extensions Balance Roads & Surrounding area Balance roads (Go No-14)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND / NPW /04(6)/98/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 9,
+   "dlp_from": "2023-05-04",
+   "dlp_to": "2026-04-06",
+   "contractor_name": "RANGANATHAB",
+   "contractor_reg_no": "15632",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 19.45,
+     "start": [
+      13.039236432256297,
+      77.66757607376596
+     ],
+     "end": [
+      13.039065188178657,
+      77.6675395897449
+     ],
+     "from_landmark": "2ND A CROSS OM SHAKTHI TEMPLE ROAD",
+     "to_landmark": "2ND A CROSS OM SHAKTHI TEMPLE ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 84.15,
+     "start": [
+      13.034360076628905,
+      77.67435423960883
+     ],
+     "end": [
+      13.033627966913896,
+      77.67455006842593
+     ],
+     "from_landmark": "KALKERE VILLAGE MAIN ROAD",
+     "to_landmark": "KALKERE VILLAGE MAIN ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0127",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0127",
+     "series": "S12021"
+    },
+    "section3_street_id": "W0127",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0026",
+    "W0545",
+    "W0547",
+    "W0484",
+    "W0492",
+    "W0447",
+    "W0352",
+    "W0115",
+    "W0106"
+   ],
+   "street_id": "W0547",
+   "segment_no": "26/S-W0547/S11843",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "6th D Main Rd",
+   "significant_landmark": "KALKERE SURROUNDING AREAS",
+   "total_length_m": 587.72,
+   "job_no": "026-23-000001",
+   "work_name": "Construction of drain, Restoration and resurfacing to cauvery water supply and UGD Pipeline laying roads, and drains and at different layouts and surrounding area roads of Ramamurthy nagara Ward no 26 (consisting of 2 works) (Package no- 6) (1) Riches Garden, Manjunatha Nagara, Banjara Layout, Sankalpa Layout Extensions Balance Roads & Kalkere Village Surrounding area Balance roads. (Go No-13) (2) K.Channasandra Village and Extensions Balance Roads & Surrounding area Balance roads (Go No-14)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD/TND / NPW /04(6)/98/2022-23",
+   "work_order_date": "2022-09-21",
+   "extension_days": 9,
+   "dlp_from": "2023-04-30",
+   "dlp_to": "2026-04-30",
+   "contractor_name": "RANGANATHAB",
+   "contractor_reg_no": "1563",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 40.53,
+     "start": [
+      13.04363953111312,
+      77.67411736642909
+     ],
+     "end": [
+      13.043604029921188,
+      77.67374395021305
+     ],
+     "from_landmark": "9TH A CROSS VINAYAKA LAYOUT FROM 9TH CROSS TO DEAD END",
+     "to_landmark": "9TH A CROSS VINAYAKA LAYOUT FROM 9TH CROSS TO DEAD END",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC DRAIN"
+    },
+    {
+     "n": 1,
+     "length_m": 240.44,
+     "start": [
+      13.026596112632797,
+      77.67433072631721
+     ],
+     "end": [
+      13.025029771654108,
+      77.67333392369056
+     ],
+     "from_landmark": "MANJUNATHA NAGARA 3RD MAIN PARALLEL ROAD 2ND CROSS FROM INDUSTRIAL TO DEAD END RAJAKALUVE",
+     "to_landmark": "MANJUNATHA NAGARA 3RD MAIN PARALLEL ROAD 2ND CROSS FROM INDUSTRIAL TO DEAD END RAJAKALUVE",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN BOTH SIDE AND C C ROAD AND CULVERT 1NOS"
+    },
+    {
+     "n": 2,
+     "length_m": 142.76,
+     "start": [
+      13.034121714045964,
+      77.6751087323847
+     ],
+     "end": [
+      13.034019383224338,
+      77.67641784186748
+     ],
+     "from_landmark": "KALKERE VILLAGE MRP LEFT SIDE ANNAPPA KRISHNAPPA LAYOUT",
+     "to_landmark": "KALKERE VILLAGE MRP LEFT SIDE ANNAPPA KRISHNAPPA LAYOUT",
+     "work_type": "Others",
+     "other_work": "RCC DRAIN AND CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0547",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0547",
+     "series": "S11843"
+    },
+    "section3_street_id": "W0547",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0195",
+    "W0205",
+    "W0213",
+    "W0215",
+    "W0187",
+    "W0189",
+    "W0197",
+    "W0201",
+    "W0209",
+    "W0194",
+    "W0215",
+    "W0197",
+    "W0201"
+   ],
+   "street_id": null,
+   "segment_no": "26/S-W0194/S11847",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "KALKERE VIILAGE",
+   "total_length_m": 383.75,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 211.2,
+     "start": [
+      13.037454607938855,
+      77.67710601160363
+     ],
+     "end": [
+      13.037294411624197,
+      77.67885499918019
+     ],
+     "from_landmark": "RAJARAM LAYOUT MAIN ROAD",
+     "to_landmark": "RAJARAM LAYOUT MAIN ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 2,
+     "length_m": 91.31,
+     "start": [
+      13.037260271695915,
+      77.67887420736045
+     ],
+     "end": [
+      13.036457272944988,
+      77.67879888680594
+     ],
+     "from_landmark": "RAJARAM LAYOUT 3RD CROSS ROAD",
+     "to_landmark": "RAJARAM LAYOUT 3RD CROSS ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 41.75,
+     "start": [
+      13.037130667430434,
+      77.67798191734545
+     ],
+     "end": [
+      13.036756850926974,
+      77.67801840136649
+     ],
+     "from_landmark": "RAJARAM LAYOUT 6TH CROSS ROAD",
+     "to_landmark": "RAJARAM LAYOUT 6TH CROSS ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 39.49,
+     "start": [
+      13.037161184850936,
+      77.67828936136114
+     ],
+     "end": [
+      13.036806163524867,
+      77.67830009197485
+     ],
+     "from_landmark": "RAJARAM LAYOUT 4TH CROSS ROAD",
+     "to_landmark": "RAJARAM LAYOUT 4TH CROSS ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0194",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0194",
+     "series": "S11847"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  }
+ ]
+}

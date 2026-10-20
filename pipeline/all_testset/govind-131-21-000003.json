@@ -1,0 +1,144 @@
+{
+ "file": "131-21-000003__WB-RH--38430729-Road History.pdf",
+ "job_from_filename": "131-21-000003",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0070",
+    "W0078",
+    "W0047",
+    "W0132",
+    "W0045",
+    "W0109",
+    "W0136",
+    "W0134",
+    "W0103",
+    "W0093",
+    "W0140",
+    "W0144",
+    "W0099",
+    "W0099",
+    "W0103",
+    "W0093",
+    "W0097"
+   ],
+   "street_id": "W0130",
+   "segment_no": "131/S-W0130/S11734",
+   "ward_no": 131,
+   "ward_name": "Nayandahalli",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Vinayaka layout",
+   "total_length_m": 611.69,
+   "job_no": "131-21-000003",
+   "work_name": "Resurfacing of Bad roads In ITI Layout stage 1 2 and 3 Surrounding area In Nayandahalli ward In",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2021-22",
+   "work_order_no": "EE/GRN/WO/88/2021-22",
+   "work_order_date": "2021-10-12",
+   "extension_days": 0,
+   "dlp_from": "2022-01-11",
+   "dlp_to": "2023-01-31",
+   "contractor_name": "AJAYR",
+   "contractor_reg_no": "CBSC1CIVIL113032018",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 209.32,
+     "start": [
+      12.947996982027222,
+      77.52065777778627
+     ],
+     "end": [
+      12.949858150712576,
+      77.52094745635988
+     ],
+     "from_landmark": "ITI layout 3rd Main",
+     "to_landmark": "1st Main ITI Layout",
+     "work_type": "Others",
+     "other_work": "Asphalting and Drain Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 102.74,
+     "start": [
+      12.945971115482015,
+      77.51964658498765
+     ],
+     "end": [
+      12.946530517696383,
+      77.52001941204072
+     ],
+     "from_landmark": "10th cross Vinayaka layout main road",
+     "to_landmark": "swasthinilaya",
+     "work_type": "Others",
+     "other_work": "Asphalting and Drain Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 113.51,
+     "start": [
+      12.946930463369638,
+      77.51868903636934
+     ],
+     "end": [
+      12.945910992739403,
+      77.51863539218904
+     ],
+     "from_landmark": "Vinayaka layout 10th cross road",
+     "to_landmark": "Dead end",
+     "work_type": "Others",
+     "other_work": "Asphalting and Drain Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 106.07,
+     "start": [
+      12.945837799815763,
+      77.51881778240204
+     ],
+     "end": [
+      12.94489151793932,
+      77.51869440078737
+     ],
+     "from_landmark": "Vinayaka layout Byraveshwara Condiments",
+     "to_landmark": "Cross road",
+     "work_type": "Others",
+     "other_work": "Asphalting and Drain Desilting"
+    },
+    {
+     "n": 10,
+     "length_m": 80.05,
+     "start": [
+      12.946342307745711,
+      77.51867026090623
+     ],
+     "end": [
+      12.946146255562644,
+      77.51938104629518
+     ],
+     "from_landmark": "Vinayaka layout 10th cross",
+     "to_landmark": "Swasthi Nilaya",
+     "work_type": "Others",
+     "other_work": "Asphalting and Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0130",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "131",
+     "kind": "S",
+     "street_id": "W0130",
+     "series": "S11734"
+    },
+    "section3_street_id": "W0130",
+    "note": ""
+   }
+  }
+ ]
+}

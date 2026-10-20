@@ -1,0 +1,515 @@
+{
+ "file": "003-23-000004__8",
+ "job_from_filename": "003-23-000004",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0211",
+    "W0709",
+    "W0703",
+    "W0697",
+    "W0705",
+    "W0699",
+    "W0695"
+   ],
+   "street_id": "W0211",
+   "segment_no": "3/S-W0211/S014914",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 9th Crs Lakshmi Sagar Lyt, 1st Main Rd, Own Use Rd, 2nd Crs, 4th Crs, S Krishnappa Lyt, R H B Co",
+   "significant_landmark": "Atturu Layout, Muneshwara Layout and Akshayanagara",
+   "total_length_m": 4359.58,
+   "job_no": "003-23-000004",
+   "work_name": "Improvements to roads, drains and other developmental works at Akshaya, Tirumala Nagar, Atturu layout, Santhosh nagara, Muneshwara layout, Sri Sai layo",
+   "sanctioned_amount": 213500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-33/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2023-03-13",
+   "dlp_to": "2026-03-12",
+   "contractor_name": "K VENKATARAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 262.6,
+     "start": [
+      13.100092,
+      77.564961
+     ],
+     "end": [
+      13.097814,
+      77.564284
+     ],
+     "from_landmark": "WO649",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 104.75,
+     "start": [
+      13.098972,
+      77.566646
+     ],
+     "end": [
+      13.098028,
+      77.566714
+     ],
+     "from_landmark": "WO689",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 111.78,
+     "start": [
+      13.102784,
+      77.563858
+     ],
+     "end": [
+      13.01795,
+      77.563646
+     ],
+     "from_landmark": "WO617",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 231.21,
+     "start": [
+      13.100001,
+      77.563678
+     ],
+     "end": [
+      13.098036,
+      77.562958
+     ],
+     "from_landmark": "WO631",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 75.75,
+     "start": [
+      13.100067,
+      77.563755
+     ],
+     "end": [
+      13.099882,
+      77.564427
+     ],
+     "from_landmark": "WO630",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 31.5,
+     "start": [
+      13.106878,
+      77.562844
+     ],
+     "end": [
+      13.106617,
+      77.562729
+     ],
+     "from_landmark": "WO217",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 7,
+     "length_m": 27.93,
+     "start": [
+      13.106946,
+      77.562556
+     ],
+     "end": [
+      13.106707,
+      77.562473
+     ],
+     "from_landmark": "WO207",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 8,
+     "length_m": 39.76,
+     "start": [
+      13.107039,
+      77.5623
+     ],
+     "end": [
+      13.106701,
+      77.562174
+     ],
+     "from_landmark": "WO203",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 9,
+     "length_m": 218.49,
+     "start": [
+      13.100742,
+      77.567029
+     ],
+     "end": [
+      13.100802,
+      77.569043
+     ],
+     "from_landmark": "WO372",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 10,
+     "length_m": 191.64,
+     "start": [
+      13.099994,
+      77.567231
+     ],
+     "end": [
+      13.100054,
+      77.568997
+     ],
+     "from_landmark": "WO374",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 11,
+     "length_m": 220.75,
+     "start": [
+      13.099262,
+      77.567202
+     ],
+     "end": [
+      13.099335,
+      77.569237
+     ],
+     "from_landmark": "WO380",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 12,
+     "length_m": 202.37,
+     "start": [
+      13.098708,
+      77.567169
+     ],
+     "end": [
+      13.098768,
+      77.569034
+     ],
+     "from_landmark": "WO384",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 13,
+     "length_m": 323.54,
+     "start": [
+      13.101155,
+      77.569092
+     ],
+     "end": [
+      13.098236,
+      77.568923
+     ],
+     "from_landmark": "WO709",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 14,
+     "length_m": 321.63,
+     "start": [
+      13.101163,
+      77.568834
+     ],
+     "end": [
+      13.098262,
+      77.568644
+     ],
+     "from_landmark": "WO705",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 15,
+     "length_m": 325.9,
+     "start": [
+      13.101165,
+      77.568549
+     ],
+     "end": [
+      13.098226,
+      77.568347
+     ],
+     "from_landmark": "WO703",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 16,
+     "length_m": 328.91,
+     "start": [
+      13.10122,
+      77.568265
+     ],
+     "end": [
+      13.098256,
+      77.568061
+     ],
+     "from_landmark": "WO699",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 17,
+     "length_m": 395.25,
+     "start": [
+      13.098144,
+      77.567782
+     ],
+     "end": [
+      13.101708,
+      77.568027
+     ],
+     "from_landmark": "WO697",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 18,
+     "length_m": 441.25,
+     "start": [
+      13.102079,
+      77.567714
+     ],
+     "end": [
+      13.098097,
+      77.567489
+     ],
+     "from_landmark": "WO695",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 19,
+     "length_m": 363.71,
+     "start": [
+      13.10136,
+      77.567444
+     ],
+     "end": [
+      13.098083,
+      77.567198
+     ],
+     "from_landmark": "WO693",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 20,
+     "length_m": 99.47,
+     "start": [
+      13.104039,
+      77.563644
+     ],
+     "end": [
+      13.103152,
+      77.56349
+     ],
+     "from_landmark": "WO239",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 21,
+     "length_m": 41.39,
+     "start": [
+      13.103451,
+      77.561601
+     ],
+     "end": [
+      13.103085,
+      77.561521
+     ],
+     "from_landmark": "WO211",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0211",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0211",
+     "series": "S014914"
+    },
+    "section3_street_id": "W0211",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0074",
+    "W0115",
+    "W0076",
+    "W0103",
+    "W0072",
+    "W0109",
+    "W0105"
+   ],
+   "street_id": "W0074",
+   "segment_no": "4/S-W0074/S025013",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Om Shakthi Lyt 2nd Crs, Veera Anjaneya Temple Rd",
+   "significant_landmark": "B Sector and 4th B Cross",
+   "total_length_m": 524.38,
+   "job_no": "003-23-000004",
+   "work_name": "Improvements to roads, drains and other developmental works at Akshaya, Tirumala Nagar, Atturu layout, Santhosh nagara, Muneshwara layout, Sri Sai layo",
+   "sanctioned_amount": 213500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-33/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2023-03-13",
+   "dlp_to": "2026-03-12",
+   "contractor_name": "K VENKATARAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.0,
+     "start": [
+      13.096729,
+      77.582602
+     ],
+     "end": [
+      13.096452,
+      77.583056
+     ],
+     "from_landmark": "WO072",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 86.95,
+     "start": [
+      13.096367,
+      77.58273
+     ],
+     "end": [
+      13.095644,
+      77.582417
+     ],
+     "from_landmark": "WO103",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 96.08,
+     "start": [
+      13.096745,
+      77.581868
+     ],
+     "end": [
+      13.096287,
+      77.582619
+     ],
+     "from_landmark": "WO074",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 122.34,
+     "start": [
+      13.099039,
+      77.582287
+     ],
+     "end": [
+      13.099677,
+      77.583208
+     ],
+     "from_landmark": "WO115",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 161.0,
+     "start": [
+      13.09973,
+      77.583349
+     ],
+     "end": [
+      13.098817,
+      77.584487
+     ],
+     "from_landmark": "WO121",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0074",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0074",
+     "series": "S025013"
+    },
+    "section3_street_id": "W0074",
+    "note": ""
+   }
+  }
+ ]
+}

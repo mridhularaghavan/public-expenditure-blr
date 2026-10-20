@@ -1,0 +1,184 @@
+{
+ "file": "122-23-000009__1",
+ "job_from_filename": "122-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0080",
+    "W0377",
+    "W0318",
+    "W0377",
+    "W0377",
+    "W0342",
+    "W0377",
+    "W0377",
+    "W0377"
+   ],
+   "street_id": "W0171",
+   "segment_no": "58/S-W0171/S5352",
+   "ward_no": 58,
+   "ward_name": "New Tippasandra",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Vishveshwaraiah park road",
+   "total_length_m": 239.28,
+   "job_no": "122-23-000009",
+   "work_name": "Improvement to road and drains at Byrasandra and Kaveri Layout in ward no 122, New Tippasandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/122/2022-23",
+   "work_order_date": "2023-02-23",
+   "extension_days": 0,
+   "dlp_from": "2023-04-27",
+   "dlp_to": "2025-04-26",
+   "contractor_name": "MADHUSUDANMR",
+   "contractor_reg_no": "BBMP/PWD: CBSC2CIVIL57952019",
+   "segments": [
+    {
+     "n": 13,
+     "length_m": 30.57,
+     "start": [
+      12.977151950819966,
+      77.66608446836473
+     ],
+     "end": [
+      12.977167630469053,
+      77.66580283641817
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "dead end",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 1,
+     "length_m": 13.81,
+     "start": [
+      12.972303481573844,
+      77.65070736408235
+     ],
+     "end": [
+      12.972180635033569,
+      77.65072613954545
+     ],
+     "from_landmark": "Tippasandra main Road",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work left side"
+    },
+    {
+     "n": 2,
+     "length_m": 60.28,
+     "start": [
+      12.972117904861948,
+      77.65073150396348
+     ],
+     "end": [
+      12.971579470238156,
+      77.65079587697984
+     ],
+     "from_landmark": "2nd main road",
+     "to_landmark": "4th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Left Side drain work"
+    },
+    {
+     "n": 3,
+     "length_m": 26.93,
+     "start": [
+      12.971506284859506,
+      77.65080392360689
+     ],
+     "end": [
+      12.971265818463749,
+      77.65083342790604
+     ],
+     "from_landmark": "4th main road",
+     "to_landmark": "5th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Left Side drain work"
+    },
+    {
+     "n": 4,
+     "length_m": 25.78,
+     "start": [
+      12.971195246760015,
+      77.65084683895113
+     ],
+     "end": [
+      12.97096523514218,
+      77.65087634325029
+     ],
+     "from_landmark": "5th main",
+     "to_landmark": "6th 7th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Left Side drain work"
+    },
+    {
+     "n": 5,
+     "length_m": 27.96,
+     "start": [
+      12.970899890893772,
+      77.65088707208635
+     ],
+     "end": [
+      12.970648968820377,
+      77.65090316534044
+     ],
+     "from_landmark": "7th crs road 5th main road",
+     "to_landmark": "6th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Left Side drain work"
+    },
+    {
+     "n": 6,
+     "length_m": 25.82,
+     "start": [
+      12.970581010715279,
+      77.6509165763855
+     ],
+     "end": [
+      12.970353612305505,
+      77.65096485614778
+     ],
+     "from_landmark": "6th main road",
+     "to_landmark": "7th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Left Side drain work"
+    },
+    {
+     "n": 7,
+     "length_m": 28.13,
+     "start": [
+      12.97028826789643,
+      77.65097826719284
+     ],
+     "end": [
+      12.970039958985424,
+      77.65102788805962
+     ],
+     "from_landmark": "7th main road",
+     "to_landmark": "8th main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Left drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0171",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "58",
+     "kind": "S",
+     "street_id": "W0171",
+     "series": "S5352"
+    },
+    "section3_street_id": "W0171",
+    "note": ""
+   }
+  }
+ ]
+}

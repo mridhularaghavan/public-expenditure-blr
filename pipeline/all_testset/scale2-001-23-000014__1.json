@@ -1,0 +1,57 @@
+{
+ "file": "001-23-000014__1",
+ "job_from_filename": "001-23-000014",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "R1-S50",
+   "segment_no": "R1-S50/S043643",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "YELAHANKA",
+   "street_name": "Jakkuru Main Rd, 7th Crs, Gampige Halli Rd",
+   "significant_landmark": "Raitharasanthe",
+   "total_length_m": 151.16,
+   "job_no": "001-23-000014",
+   "work_name": "Providing footpath railings at Raitharas",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022 - 2023",
+   "work_order_no": "BBMP/EE/YNK.D/EW4T-09/W.O/85/2022",
+   "work_order_date": "2023-01-31",
+   "extension_days": null,
+   "dlp_from": "2023-02-13",
+   "dlp_to": "2024-02-12",
+   "contractor_name": "SRI.RANGANATH",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 151.16,
+     "start": [
+      13.073527,
+      77.592026
+     ],
+     "end": [
+      13.075345,
+      77.594207
+     ],
+     "from_landmark": "Ballary Main road",
+     "to_landmark": "Ch: 152 Mtrs",
+     "work_type": "Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "R1-S50",
+    "road_key_method": "section3",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": null,
+    "section3_street_id": "R1-S50",
+    "note": "segment_no not read"
+   }
+  }
+ ]
+}

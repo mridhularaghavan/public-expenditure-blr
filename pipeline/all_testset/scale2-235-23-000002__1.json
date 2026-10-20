@@ -1,0 +1,75 @@
+{
+ "file": "235-23-000002__1",
+ "job_from_filename": "235-23-000002",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0009",
+    "W0029",
+    "W0032",
+    "W0026",
+    "W0005",
+    "W0040",
+    "W0027",
+    "W0012",
+    "W0042",
+    "W0036",
+    "W0028",
+    "W0024"
+   ],
+   "street_id": "W0027",
+   "segment_no": "175/S-W0027/S11660",
+   "ward_no": 175,
+   "ward_name": "Bommanahalli",
+   "zone": "Bommanahalli",
+   "street_name": "1st Main Rd",
+   "significant_landmark": "Roopena Agrahara",
+   "total_length_m": 605.8,
+   "job_no": "235-23-000002",
+   "work_name": "Footpath Maintenance in ward No. 235 Bommanahalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "98",
+   "work_order_date": "2023-01-13",
+   "extension_days": 4,
+   "dlp_from": "2023-09-02",
+   "dlp_to": "2024-02-02",
+   "contractor_name": "ManjeshM",
+   "contractor_reg_no": "0",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 605.8,
+     "start": [
+      12.912130176438,
+      77.6220989227295
+     ],
+     "end": [
+      12.91188965277068,
+      77.62274265289308
+     ],
+     "from_landmark": "Starting",
+     "to_landmark": "Ending",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0027",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "175",
+     "kind": "S",
+     "street_id": "W0027",
+     "series": "S11660"
+    },
+    "section3_street_id": "W0027",
+    "note": ""
+   }
+  }
+ ]
+}

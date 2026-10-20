@@ -1,0 +1,97 @@
+{
+ "file": "020-23-000002__1",
+ "job_from_filename": "020-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0066",
+    "W0064",
+    "W0068"
+   ],
+   "street_id": "W0066",
+   "segment_no": "13/S-W0066/S13328",
+   "ward_no": 13,
+   "ward_name": "Mallasandra",
+   "zone": "Dasarahalli",
+   "street_name": null,
+   "significant_landmark": "Near Ashwathkatte",
+   "total_length_m": 120.55,
+   "job_no": "020-23-000002",
+   "work_name": "Construction of Concrete road and Concrete wall behind Ashwathkatte in ward no 20 Mallasandra",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/DD/WO168/2022-23",
+   "work_order_date": "2023-03-29",
+   "extension_days": 0,
+   "dlp_from": "2024-01-19",
+   "dlp_to": "2025-01-19",
+   "contractor_name": "JalshankarBC",
+   "contractor_reg_no": "CBSC2CIVIL91072022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 40.32,
+     "start": [
+      13.056705282082962,
+      77.51150842623771
+     ],
+     "end": [
+      13.056769868336108,
+      77.51114213964598
+     ],
+     "from_landmark": "W0066",
+     "to_landmark": "W0066",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 60.07,
+     "start": [
+      13.056841562469764,
+      77.5115712924203
+     ],
+     "end": [
+      13.056771253403666,
+      77.51212114140009
+     ],
+     "from_landmark": "W0064",
+     "to_landmark": "W0064",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 20.16,
+     "start": [
+      13.05648695729532,
+      77.51266344959771
+     ],
+     "end": [
+      13.056511483744222,
+      77.51247904902523
+     ],
+     "from_landmark": "W0068",
+     "to_landmark": "W0068",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0066",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "13",
+     "kind": "S",
+     "street_id": "W0066",
+     "series": "S13328"
+    },
+    "section3_street_id": "W0066",
+    "note": ""
+   }
+  }
+ ]
+}

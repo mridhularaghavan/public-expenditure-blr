@@ -1,0 +1,209 @@
+{
+ "file": "027-23-000001__1",
+ "job_from_filename": "027-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0157",
+    "W0144",
+    "W0157",
+    "W0155",
+    "W0153",
+    "W0151",
+    "W0144",
+    "W0159",
+    "W0144",
+    "W0157",
+    "W0155",
+    "W0153",
+    "W0151",
+    "W0099",
+    "W0135",
+    "W0133",
+    "W0159",
+    "W0037",
+    "W0035",
+    "W0099",
+    "W0207",
+    "W0209",
+    "W0037",
+    "W0091",
+    "W0101",
+    "W0416",
+    "W0053",
+    "W0055",
+    "I0105",
+    "W0075",
+    "W0097",
+    "W0087",
+    "W0081",
+    "W0093"
+   ],
+   "street_id": "W0075",
+   "segment_no": "27/S-W0075/S12022",
+   "ward_no": 27,
+   "ward_name": "Banasavadi",
+   "zone": "East",
+   "street_name": "4th Crs",
+   "significant_landmark": "HRBR LAYOUT",
+   "total_length_m": 2064.8,
+   "job_no": "027-23-000001",
+   "work_name": "FLOOD PREVENTIVE AND PROTECTIVE WORKS AT LOW LAYING AREAS AND VULNERABLE POINTS AT HRBR LAYOUT AND SURROUNDING AREA IN WARD NO.27, BANASAWADI",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.EE/SGN/WO/64/2022-23",
+   "work_order_date": "2022-11-03",
+   "extension_days": 0,
+   "dlp_from": "2023-02-02",
+   "dlp_to": "2024-02-01",
+   "contractor_name": "MALAYANP",
+   "contractor_reg_no": "CBSCICIVIL1796992021",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 152.45,
+     "start": [
+      13.017446778936385,
+      77.64641582965852
+     ],
+     "end": [
+      13.016077416263963,
+      77.64634609222412
+     ],
+     "from_landmark": "W0144",
+     "to_landmark": "W0162 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 2,
+     "length_m": 182.87,
+     "start": [
+      13.017323954730742,
+      77.64508813619615
+     ],
+     "end": [
+      13.017590509312479,
+      77.6467537879944
+     ],
+     "from_landmark": "W0135",
+     "to_landmark": "W0159",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 3,
+     "length_m": 49.11,
+     "start": [
+      13.017600962427494,
+      77.646861076355
+     ],
+     "end": [
+      13.017668907664323,
+      77.64730900526048
+     ],
+     "from_landmark": "W0159",
+     "to_landmark": "W0161",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 4,
+     "length_m": 241.78,
+     "start": [
+      13.017279528939254,
+      77.64509350061418
+     ],
+     "end": [
+      13.017616642099188,
+      77.64729827642442
+     ],
+     "from_landmark": "W0135",
+     "to_landmark": "W0161",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 6,
+     "length_m": 600.03,
+     "start": [
+      13.014708046026081,
+      77.646861076355
+     ],
+     "end": [
+      13.015492037546045,
+      77.64138132333755
+     ],
+     "from_landmark": "W0031",
+     "to_landmark": "W0161 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 8,
+     "length_m": 594.25,
+     "start": [
+      13.015424091712454,
+      77.64140009880067
+     ],
+     "end": [
+      13.014634873357704,
+      77.64682352542879
+     ],
+     "from_landmark": "W0161",
+     "to_landmark": "W0031 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 9,
+     "length_m": 93.98,
+     "start": [
+      13.008566693344925,
+      77.64719367027284
+     ],
+     "end": [
+      13.009272303301945,
+      77.64671623706819
+     ],
+     "from_landmark": "I0611",
+     "to_landmark": "UPTO 94 MTRS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 11,
+     "length_m": 150.33,
+     "start": [
+      13.012356056589416,
+      77.64048814773561
+     ],
+     "end": [
+      13.012361283257352,
+      77.64187484979631
+     ],
+     "from_landmark": "W0077",
+     "to_landmark": "W0105",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0075",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "27",
+     "kind": "S",
+     "street_id": "W0075",
+     "series": "S12022"
+    },
+    "section3_street_id": "W0075",
+    "note": ""
+   }
+  }
+ ]
+}

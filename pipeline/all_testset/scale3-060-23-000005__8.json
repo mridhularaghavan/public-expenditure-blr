@@ -1,0 +1,141 @@
+{
+ "file": "060-23-000005__8",
+ "job_from_filename": "060-23-000005__8",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0110",
+    "W0124",
+    "W0187",
+    "W0112",
+    "W0122",
+    "W0118",
+    "W0116",
+    "W0187",
+    "W0191",
+    "W0122",
+    "W0187",
+    "W0191",
+    "W0118",
+    "W0239",
+    "W0239"
+   ],
+   "street_id": "W0118",
+   "segment_no": "60/S-W0118/S11991",
+   "ward_no": 60,
+   "ward_name": "Sagayarapura",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Giddappa Block, Viviani Road",
+   "total_length_m": 738.09,
+   "job_no": "060-23-000005",
+   "work_name": "Comprehensive development of Road, Drain, Footpath, CC Drain, Asphalting at Pillanna Garden Slum, Old Bagalur Layout Slum, Giddappa Lane, 8th Main New Bagalur Layout, New Bagalur Layout, Charles Ground & Pillanna Garden Football Ground, Cleveland Road, Boudilano Road, Standage Road & Wheeler Road 1st & 2nd Cross & surrounding area in ward no 60, Sagayapuram & 78, Pulikeshinagar Package No 04, (Govt Sl No; 34,35,36,37,38,39,64,65,66,67)",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(PN)/AE/TEND/W.O/000080/2022-23",
+   "work_order_date": "2022-11-28",
+   "extension_days": 0,
+   "dlp_from": "2023-08-28",
+   "dlp_to": "2024-05-25",
+   "contractor_name": "SriAbbuSambasivaReddy",
+   "contractor_reg_no": "13133",
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 136.68,
+     "start": [
+      13.00479524058607,
+      77.61253889347687
+     ],
+     "end": [
+      13.005517054759496,
+      77.61305556472306
+     ],
+     "from_landmark": "Giddappa Block",
+     "to_landmark": "Giddappa Block",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 8,
+     "length_m": 51.37,
+     "start": [
+      13.004941867748991,
+      77.61256678584452
+     ],
+     "end": [
+      13.004889651978443,
+      77.61303785068706
+     ],
+     "from_landmark": "Giddappa Block",
+     "to_landmark": "Giddappa Block",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 9,
+     "length_m": 52.21,
+     "start": [
+      13.005079276508951,
+      77.61258073185259
+     ],
+     "end": [
+      13.00500565231805,
+      77.61305662532446
+     ],
+     "from_landmark": "Giddappa Block",
+     "to_landmark": "Giddappa Block",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 378.19,
+     "start": [
+      13.004070157075297,
+      77.61952356158073
+     ],
+     "end": [
+      13.005365109059754,
+      77.61629585570827
+     ],
+     "from_landmark": "John Armstrong Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 119.64,
+     "start": [
+      13.00396773976962,
+      77.61953082897075
+     ],
+     "end": [
+      13.004349960360257,
+      77.61849856398509
+     ],
+     "from_landmark": "Dead End",
+     "to_landmark": "Cookson Road",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0118",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "60",
+     "kind": "S",
+     "street_id": "W0118",
+     "series": "S11991"
+    },
+    "section3_street_id": "W0118",
+    "note": ""
+   }
+  }
+ ]
+}

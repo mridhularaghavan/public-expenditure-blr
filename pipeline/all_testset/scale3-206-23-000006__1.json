@@ -1,0 +1,98 @@
+{
+ "file": "206-23-000006__1",
+ "job_from_filename": "206-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0088",
+    "W0178",
+    "W0088"
+   ],
+   "street_id": "W0178",
+   "segment_no": "182/S-W0178/S12854",
+   "ward_no": 182,
+   "ward_name": "Padmanabha Nagara",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Padmanabhanagar",
+   "total_length_m": 236.64,
+   "job_no": "206-23-000006",
+   "work_name": "Filling of Patches and Road Cutting in Concrete Road formed due to BWSSB and other agency Road Cutting in Ward No-206 Padmanabha Nagar (Old Ward No-182).",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/109/2022-23",
+   "work_order_date": "2023-03-09",
+   "extension_days": 0,
+   "dlp_from": "2024-02-26",
+   "dlp_to": "2025-02-25",
+   "contractor_name": "VRaghuram",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 83.25,
+     "start": [
+      12.917345584391665,
+      77.55181981839556
+     ],
+     "end": [
+      12.917151576523555,
+      77.55256164573396
+     ],
+     "from_landmark": "Chikkalsandra main Road",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE"
+    },
+    {
+     "n": 5,
+     "length_m": 68.05,
+     "start": [
+      12.9158265881816,
+      77.55917884751776
+     ],
+     "end": [
+      12.915800442171863,
+      77.55980604560776
+     ],
+     "from_landmark": "Puttalingaiah Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE"
+    },
+    {
+     "n": 3,
+     "length_m": 85.34,
+     "start": [
+      12.917339063866642,
+      77.55181464952435
+     ],
+     "end": [
+      12.917140575483456,
+      77.55257522340179
+     ],
+     "from_landmark": "Chikkalsandra Main Road",
+     "to_landmark": "SWD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Kerb RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0178",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "182",
+     "kind": "S",
+     "street_id": "W0178",
+     "series": "S12854"
+    },
+    "section3_street_id": "W0178",
+    "note": ""
+   }
+  }
+ ]
+}

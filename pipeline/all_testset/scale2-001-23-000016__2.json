@@ -1,0 +1,200 @@
+{
+ "file": "001-23-000016__2",
+ "job_from_filename": "001-23-000016",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0655",
+    "W0360",
+    "W0657",
+    "W0368",
+    "W0683",
+    "W0370",
+    "W0679",
+    "W"
+   ],
+   "street_id": null,
+   "segment_no": "5/C-W0655/S121010",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "YELAHANKA",
+   "street_name": "NA, S Krishnappa Lyt",
+   "significant_landmark": "Srinivaspura",
+   "total_length_m": 366.68,
+   "job_no": "001-23-000016",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 28.96,
+     "start": [
+      13.104749,
+      77.62452
+     ],
+     "end": [
+      13.10457,
+      77.624775
+     ],
+     "from_landmark": "maiN Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 83.33,
+     "start": [
+      13.105477,
+      77.624716
+     ],
+     "end": [
+      13.104751,
+      77.624512
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 83.33,
+     "start": [
+      13.105477,
+      77.624716
+     ],
+     "end": [
+      13.104751,
+      77.624512
+     ],
+     "from_landmark": "main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 29.99,
+     "start": [
+      13.105848,
+      77.624662
+     ],
+     "end": [
+      13.105632,
+      77.624499
+     ],
+     "from_landmark": "MaiN Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 19.06,
+     "start": [
+      13.10601,
+      77.62393
+     ],
+     "end": [
+      13.105841,
+      77.623901
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": 27.44,
+     "start": [
+      13.106044,
+      77.62407
+     ],
+     "end": [
+      13.105266,
+      77.624182
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 6,
+     "length_m": 177.91,
+     "start": [
+      13.10605,
+      77.623155
+     ],
+     "end": [
+      13.105875,
+      77.624657
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0655",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "C",
+     "street_id": "W0655",
+     "series": "S121010"
+    },
+    "section3_street_id": null,
+    "note": "section 3 street id not read"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "001-23-000016",
+   "work_name": "RCC Drain and Concrete Road Asphalting Road (W0683)",
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": "BBMP/EE/YNK D/EPMT-13/WD/95/2022",
+   "work_order_date": "2023-02-03",
+   "extension_days": null,
+   "dlp_from": "2023-02-03",
+   "dlp_to": "2024-02-02",
+   "contractor_name": "K Shankar Reddy",
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

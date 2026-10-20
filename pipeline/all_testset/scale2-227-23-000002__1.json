@@ -1,0 +1,167 @@
+{
+ "file": "227-23-000002__1",
+ "job_from_filename": "227-23-000002",
+ "n_sheets": 4,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Map / Drawing",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "227-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Map / Drawing",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "227-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Map / Drawing",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "227-23-000002",
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": "Road History Data Sheet",
+   "header_street_ids": [
+    "I1083",
+    "W0928",
+    "W0932",
+    "W0926",
+    "W1071"
+   ],
+   "street_id": "W1071",
+   "segment_no": "192/S-W1071/S11709",
+   "ward_no": 192,
+   "ward_name": "Begur",
+   "zone": "Bommanahalli",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "MICO Layout, Yakshi Brahmalingeshwara Condiment Road & Sharadha Condiments road near park",
+   "total_length_m": 104.13,
+   "job_no": "227-23-000002",
+   "work_name": "Improvements to Roads and Drains at MICO Layout in Ward No 227 Begur",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BSD/OnlineWO/198/2022-23",
+   "work_order_date": "2023-02-15",
+   "extension_days": 0,
+   "dlp_from": "2023-05-23",
+   "dlp_to": "2023-05-22",
+   "contractor_name": "VBConstructions",
+   "contractor_reg_no": "CBSC1CIVIL148642020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 104.13,
+     "start": [
+      12.890446096262993,
+      77.63023462162892
+     ],
+     "end": [
+      12.889580367237205,
+      77.63059219337269
+     ],
+     "from_landmark": "W0468",
+     "to_landmark": "W0932",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1071",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "192",
+     "kind": "S",
+     "street_id": "W1071",
+     "series": "S11709"
+    },
+    "section3_street_id": "W1071",
+    "note": ""
+   }
+  }
+ ]
+}

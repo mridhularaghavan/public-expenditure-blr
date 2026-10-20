@@ -1,0 +1,844 @@
+{
+ "file": "040-23-000010__1",
+ "job_from_filename": "040-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2193",
+    "W1524",
+    "W1516",
+    "W1520",
+    "W2095",
+    "W1480",
+    "W2093",
+    "W2091",
+    "W1468",
+    "W2083",
+    "W2079",
+    "W1478",
+    "W1474",
+    "W2103",
+    "W2101",
+    "W1551",
+    "W1545",
+    "W1551",
+    "W1547",
+    "W1016",
+    "W1014",
+    "W1541",
+    "W1537",
+    "W1535",
+    "W1539",
+    "W1008",
+    "W1531",
+    "W1010",
+    "W1533",
+    "W1012",
+    "W1008",
+    "W1012",
+    "W1535",
+    "W1008",
+    "W1012",
+    "W1537",
+    "W1539",
+    "W1565",
+    "W1543",
+    "W1565",
+    "W1543",
+    "W1549",
+    "W1563",
+    "W1553",
+    "W1585",
+    "W1034",
+    "W1032",
+    "W1291",
+    "W0828",
+    "W1334",
+    "W1068",
+    "W2321",
+    "W1064",
+    "W2321",
+    "W1653",
+    "W1062",
+    "W1673",
+    "W1665",
+    "W1663",
+    "W1060",
+    "W1651",
+    "W1062",
+    "W1058",
+    "W1981",
+    "W1408",
+    "W1981",
+    "W1392",
+    "W1981",
+    "W1396",
+    "W1981",
+    "W1398",
+    "W1985",
+    "W1394",
+    "W1689",
+    "W1683",
+    "W1687",
+    "W1691",
+    "W1685",
+    "W1106",
+    "W1384",
+    "W1685",
+    "W1687",
+    "W1539",
+    "W1537",
+    "W1556",
+    "W1554",
+    "W2249",
+    "W2237",
+    "W1556",
+    "W2245",
+    "W2249",
+    "W1006",
+    "W1257",
+    "W1271",
+    "W1565",
+    "W1543",
+    "W1549",
+    "W1563",
+    "W1553",
+    "W1034",
+    "W1032",
+    "W2237",
+    "W1554",
+    "W2237",
+    "W1556",
+    "W1554",
+    "W2175",
+    "W2167",
+    "W2169"
+   ],
+   "street_id": "W1683",
+   "segment_no": "40/S-W1683/S13571",
+   "ward_no": 40,
+   "ward_name": "Dodda Bidarakallu",
+   "zone": "RR Nagara",
+   "street_name": "9th Crs",
+   "significant_landmark": "Hoshalli, Srichakranagar Vidyamanayanagar Surrounding",
+   "total_length_m": 5537.34,
+   "job_no": "040-23-000010",
+   "work_name": "Improvements of Roads and Drains at D Group Layout, Kempegowda Nagara part, Gollarahatti and Nataka Chennappa Badavane and Surrounding area in Ward No-40 Doddabidarakallu",
+   "sanctioned_amount": 200000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "58/2022-23",
+   "work_order_date": "2022-09-28",
+   "extension_days": 180,
+   "dlp_from": "2023-03-15",
+   "dlp_to": "2026-03-14",
+   "contractor_name": "Hanumanthegowda",
+   "contractor_reg_no": "8142021",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 176.05,
+     "start": [
+      12.988343581822793,
+      77.47727036476137
+     ],
+     "end": [
+      12.989671280403403,
+      77.47815549373628
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "SWD",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 11,
+     "length_m": 30.15,
+     "start": [
+      12.99291731672979,
+      77.4751178920269
+     ],
+     "end": [
+      12.992649428864706,
+      77.47507497668266
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 12,
+     "length_m": 37.42,
+     "start": [
+      12.994678835590484,
+      77.47553229331972
+     ],
+     "end": [
+      12.994348225065563,
+      77.47546792030336
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Deedend",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 13,
+     "length_m": 148.88,
+     "start": [
+      12.994380894109362,
+      77.47512459754945
+     ],
+     "end": [
+      12.993110718521043,
+      77.47469007968904
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 14,
+     "length_m": 147.78,
+     "start": [
+      12.994454072751891,
+      77.47483491897584
+     ],
+     "end": [
+      12.993189124609714,
+      77.47441649436952
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 15,
+     "length_m": 66.1,
+     "start": [
+      12.994258058482359,
+      77.47559130191804
+     ],
+     "end": [
+      12.993825551978013,
+      77.47573077678682
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 16,
+     "length_m": 273.31,
+     "start": [
+      13.008388983854088,
+      77.47764587402345
+     ],
+     "end": [
+      13.006580521206166,
+      77.47632622718812
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 17,
+     "length_m": 256.62,
+     "start": [
+      13.007861081380339,
+      77.47759759426118
+     ],
+     "end": [
+      13.005995120067487,
+      77.47739374637605
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 18,
+     "length_m": 151.04,
+     "start": [
+      13.008447784802653,
+      77.4776378273964
+     ],
+     "end": [
+      13.008774456485247,
+      77.47628465294838
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 19,
+     "length_m": 189.18,
+     "start": [
+      13.009345477552968,
+      77.47612774372102
+     ],
+     "end": [
+      13.007699051682847,
+      77.47568786144258
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 20,
+     "length_m": 209.04,
+     "start": [
+      13.009434331971597,
+      77.47645497322084
+     ],
+     "end": [
+      13.007610196642496,
+      77.47598826885225
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 21,
+     "length_m": 167.34,
+     "start": [
+      13.008974379342753,
+      77.47665882110597
+     ],
+     "end": [
+      13.007531795109868,
+      77.47621893882753
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 22,
+     "length_m": 129.4,
+     "start": [
+      13.008592827082849,
+      77.47685194015504
+     ],
+     "end": [
+      13.007463847094888,
+      77.47656226158144
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 25,
+     "length_m": 48.78,
+     "start": [
+      13.007312270686691,
+      77.47686803340913
+     ],
+     "end": [
+      13.006888901607576,
+      77.47675001621248
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 26,
+     "length_m": 129.61,
+     "start": [
+      13.009632947615797,
+      77.47781217098238
+     ],
+     "end": [
+      13.008467385115745,
+      77.47781753540039
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 27,
+     "length_m": 236.56,
+     "start": [
+      13.009648627791458,
+      77.47897088527681
+     ],
+     "end": [
+      13.008430797863394,
+      77.47771561145784
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 28,
+     "length_m": 144.98,
+     "start": [
+      13.00818906052469,
+      77.47994855046272
+     ],
+     "end": [
+      13.008437331301698,
+      77.48108714818956
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Deed end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 29,
+     "length_m": 102.01,
+     "start": [
+      13.011449228035602,
+      77.47918009757997
+     ],
+     "end": [
+      13.012348216587315,
+      77.479367852211
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 30,
+     "length_m": 30.4,
+     "start": [
+      13.004888342264625,
+      77.48710267245771
+     ],
+     "end": [
+      13.00484652765815,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Deed end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 31,
+     "length_m": 86.46,
+     "start": [
+      13.004924930039502,
+      77.48617596924305
+     ],
+     "end": [
+      13.005043186917836,
+      77.48695917427541
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 32,
+     "length_m": 15.69,
+     "start": [
+      13.00544271181087,
+      77.48489353805782
+     ],
+     "end": [
+      13.005461495671849,
+      77.48475003987552
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 33,
+     "length_m": 86.17,
+     "start": [
+      13.005932398434956,
+      77.48500853776933
+     ],
+     "end": [
+      13.00583962265779,
+      77.4844117462635
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Deed End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 34,
+     "length_m": 235.7,
+     "start": [
+      13.005661911213075,
+      77.48643010854722
+     ],
+     "end": [
+      13.00614800398029,
+      77.48439431190492
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 35,
+     "length_m": 95.38,
+     "start": [
+      13.005947425494195,
+      77.48631477355958
+     ],
+     "end": [
+      13.00606241513473,
+      77.48544238507749
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 36,
+     "length_m": 111.27,
+     "start": [
+      13.003210525647805,
+      77.48914919793607
+     ],
+     "end": [
+      13.003152376815517,
+      77.48812392354013
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 37,
+     "length_m": 62.21,
+     "start": [
+      13.00406576925852,
+      77.48847261071205
+     ],
+     "end": [
+      13.004035061555774,
+      77.48789928853513
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 38,
+     "length_m": 122.31,
+     "start": [
+      13.003726677606698,
+      77.48798176646233
+     ],
+     "end": [
+      13.00383121458153,
+      77.48910561203957
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 39,
+     "length_m": 116.74,
+     "start": [
+      13.003531977373651,
+      77.48912371695042
+     ],
+     "end": [
+      13.003442467483692,
+      77.4880501627922
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 40,
+     "length_m": 42.65,
+     "start": [
+      13.004905329446496,
+      77.48867176473142
+     ],
+     "end": [
+      13.004897815885434,
+      77.48906537890434
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 41,
+     "length_m": 292.46,
+     "start": [
+      13.00458649291595,
+      77.4875083565712
+     ],
+     "end": [
+      13.005433238210875,
+      77.48953610658647
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 42,
+     "length_m": 54.36,
+     "start": [
+      13.005391423696242,
+      77.4880474805832
+     ],
+     "end": [
+      13.004902716033975,
+      77.48803406953813
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 43,
+     "length_m": 66.59,
+     "start": [
+      13.005388810288848,
+      77.48832106590272
+     ],
+     "end": [
+      13.004790339269604,
+      77.48834252357484
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 23,
+     "length_m": 126.03,
+     "start": [
+      13.008509199111833,
+      77.47714161872864
+     ],
+     "end": [
+      13.007406352606129,
+      77.47687339782716
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 24,
+     "length_m": 46.73,
+     "start": [
+      13.007406352606129,
+      77.47655153274538
+     ],
+     "end": [
+      13.00701434373024,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Deed end",
+     "work_type": "Concrete Road",
+     "other_work": "Asphalting Road"
+    },
+    {
+     "n": 3,
+     "length_m": 87.4,
+     "start": [
+      12.986971444927553,
+      77.47607946395874
+     ],
+     "end": [
+      12.98620827217458,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 4,
+     "length_m": 135.58,
+     "start": [
+      12.986521905096543,
+      77.47465789318086
+     ],
+     "end": [
+      12.98620043134645,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 1,
+     "length_m": 174.95,
+     "start": [
+      13.009711348484185,
+      77.47893869876863
+     ],
+     "end": [
+      13.009690441588377,
+      77.47732400894166
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 2,
+     "length_m": 244.01,
+     "start": [
+      13.008760082940267,
+      77.47893869876863
+     ],
+     "end": [
+      13.008467385115745,
+      77.48106837272645
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 5,
+     "length_m": 133.46,
+     "start": [
+      12.986770197545633,
+      77.47471421957017
+     ],
+     "end": [
+      12.986409520011689,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 6,
+     "length_m": 91.63,
+     "start": [
+      12.986780651959103,
+      77.47469812631608
+     ],
+     "end": [
+      12.985980888058577,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 7,
+     "length_m": 139.09,
+     "start": [
+      12.990314218504158,
+      77.47492074966432
+     ],
+     "end": [
+      12.99109044464325,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 8,
+     "length_m": 104.76,
+     "start": [
+      12.990314216513037,
+      77.47530698776247
+     ],
+     "end": [
+      12.991090442690087,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 9,
+     "length_m": 191.06,
+     "start": [
+      12.988254719853387,
+      77.47361183166504
+     ],
+     "end": [
+      12.989786277584296,
+      null
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W1683",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "40",
+     "kind": "S",
+     "street_id": "W1683",
+     "series": "S13571"
+    },
+    "section3_street_id": "W1683",
+    "note": ""
+   }
+  }
+ ]
+}

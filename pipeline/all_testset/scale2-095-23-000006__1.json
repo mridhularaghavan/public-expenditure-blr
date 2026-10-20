@@ -1,0 +1,233 @@
+{
+ "file": "095-23-000006__1",
+ "job_from_filename": "095-23-000006",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0398",
+    "W0420",
+    "W0305",
+    "W0428",
+    "W0426",
+    "W0424",
+    "W0410",
+    "W0412",
+    "W0422",
+    "W0267",
+    "W0265",
+    "W0372",
+    "W0301",
+    "W0261",
+    "W0315",
+    "W0291",
+    "W0263",
+    "W0249",
+    "W0285",
+    "W0297",
+    "W0289",
+    "W0313",
+    "W0317",
+    "W0319",
+    "W0321",
+    "W0293",
+    "W0370",
+    "W0164",
+    "W0141",
+    "W0154",
+    "W0168",
+    "W0160",
+    "W0156",
+    "W0410",
+    "W0370",
+    "W0267",
+    "W0265",
+    "W0372",
+    "W0301",
+    "W0261",
+    "W0315",
+    "W0291",
+    "W0263",
+    "W0249",
+    "W0297",
+    "W0289",
+    "W0313",
+    "W0317",
+    "W0319",
+    "W0321",
+    "W0293",
+    "W0372",
+    "W0301",
+    "W0291",
+    "W0249",
+    "W0297",
+    "W0289",
+    "W0293"
+   ],
+   "street_id": "W0372",
+   "segment_no": "23/S-W0372/S12797",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": "Haji Ibrahim Saheb Street",
+   "significant_landmark": "GOVINDAPURA MAIN ROAD",
+   "total_length_m": 1811.25,
+   "job_no": "095-23-000006",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT 10TH CROSS RASHADNAGAR AND SURROUNDING AREA IN WARD NO.95, GOVINDAPURA",
+   "sanctioned_amount": 6300000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/SGN/WO/119/2022-23",
+   "work_order_date": "2023-03-10",
+   "extension_days": 0,
+   "dlp_from": "2023-09-29",
+   "dlp_to": "2024-09-28",
+   "contractor_name": "PARAVIND",
+   "contractor_reg_no": "CBSC1CIVIL147052020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 177.73,
+     "start": [
+      13.030220163864959,
+      77.61683978140354
+     ],
+     "end": [
+      13.028818207298464,
+      77.6160552352667
+     ],
+     "from_landmark": "W0398",
+     "to_landmark": "RAILWAY TRACK",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 458.18,
+     "start": [
+      13.031921315785064,
+      77.61629998683931
+     ],
+     "end": [
+      13.030541580561193,
+      77.6202777028084
+     ],
+     "from_landmark": "W0239",
+     "to_landmark": "W0285",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 143.47,
+     "start": [
+      13.031923928912672,
+      77.61757671833038
+     ],
+     "end": [
+      13.031620805927325,
+      77.61886283755302
+     ],
+     "from_landmark": "W0261",
+     "to_landmark": "W0251",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 124.24,
+     "start": [
+      13.034760462652475,
+      77.61712074279787
+     ],
+     "end": [
+      13.03369823618315,
+      77.61676535010339
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "W0224",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 3,
+     "length_m": 31.16,
+     "start": [
+      13.02937546311913,
+      77.61636570096016
+     ],
+     "end": [
+      13.029498934637688,
+      77.61610753834248
+     ],
+     "from_landmark": "W0305",
+     "to_landmark": "HALF ROAD",
+     "work_type": "Asphalting",
+     "other_work": "ASPHALT ROAD"
+    },
+    {
+     "n": 10,
+     "length_m": 145.72,
+     "start": [
+      13.031633871580908,
+      77.6188950240612
+     ],
+     "end": [
+      13.03193960767768,
+      77.61758744716644
+     ],
+     "from_landmark": "W0261",
+     "to_landmark": "W0251",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 11,
+     "length_m": 457.71,
+     "start": [
+      13.031906943582786,
+      77.61629730463028
+     ],
+     "end": [
+      13.030519368851708,
+      77.62026831507683
+     ],
+     "from_landmark": "W0239",
+     "to_landmark": "W0285 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 12,
+     "length_m": 273.04,
+     "start": [
+      13.03193176829529,
+      77.61631071567537
+     ],
+     "end": [
+      13.031146522235737,
+      77.61869117617609
+     ],
+     "from_landmark": "W0239",
+     "to_landmark": "10TH CROSS RD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0372",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0372",
+     "series": "S12797"
+    },
+    "section3_street_id": "W0372",
+    "note": ""
+   }
+  }
+ ]
+}

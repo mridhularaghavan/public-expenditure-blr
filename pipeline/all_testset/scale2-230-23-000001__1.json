@@ -1,0 +1,109 @@
+{
+ "file": "230-23-000001__1",
+ "job_from_filename": "230-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0044",
+    "W0046",
+    "W0042",
+    "W0058",
+    "W0043",
+    "W0050",
+    "W0125",
+    "W0123",
+    "W0174",
+    "W0044",
+    "W0043",
+    "W0047",
+    "W0045",
+    "W0034"
+   ],
+   "street_id": "W0043",
+   "segment_no": "174/S-W0043/S11960",
+   "ward_no": 174,
+   "ward_name": "HSR Layout",
+   "zone": "Bommanahalli",
+   "street_name": "4th Crs",
+   "significant_landmark": "HSR Layout seven sector",
+   "total_length_m": 526.59,
+   "job_no": "230-23-000001",
+   "work_name": "Repairs and Maintenance of footpath at ward No. 230 agara",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BH/WO/207/2022-23",
+   "work_order_date": "2023-03-29",
+   "extension_days": 0,
+   "dlp_from": "2023-06-08",
+   "dlp_to": "2024-06-07",
+   "contractor_name": "SANTHOSHKUMARC",
+   "contractor_reg_no": "CBSC2CIVIL8423",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 96.79,
+     "start": [
+      12.912582464881162,
+      77.62926042079927
+     ],
+     "end": [
+      12.911819064259154,
+      77.62968957424165
+     ],
+     "from_landmark": "16th b cross road",
+     "to_landmark": "17th cross road connecting",
+     "work_type": "Drainage Maintenance",
+     "other_work": "drain work"
+    },
+    {
+     "n": 2,
+     "length_m": 142.48,
+     "start": [
+      12.90840726243554,
+      77.63460069894792
+     ],
+     "end": [
+      12.908493538457838,
+      77.63328909873964
+     ],
+     "from_landmark": "25th cross 7th sector",
+     "to_landmark": "connecting 9th main road 7th sec",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath work"
+    },
+    {
+     "n": 1,
+     "length_m": 287.32,
+     "start": [
+      12.912888347352734,
+      77.63186752796173
+     ],
+     "end": [
+      12.912595536789318,
+      77.62923359870912
+     ],
+     "from_landmark": "16th B cross road 6th sector",
+     "to_landmark": "2nd cross road 6th sector",
+     "work_type": "Others",
+     "other_work": "desilt"
+    }
+   ],
+   "road": {
+    "road_key": "W0043",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "174",
+     "kind": "S",
+     "street_id": "W0043",
+     "series": "S11960"
+    },
+    "section3_street_id": "W0043",
+    "note": ""
+   }
+  }
+ ]
+}

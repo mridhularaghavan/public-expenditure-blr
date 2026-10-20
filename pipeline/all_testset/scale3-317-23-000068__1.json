@@ -1,0 +1,79 @@
+{
+ "file": "317-23-000068__1",
+ "job_from_filename": "317-23-000068__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0237",
+    "W0253",
+    "W0273",
+    "W0269",
+    "W0265",
+    "W0189",
+    "W0193",
+    "W0257",
+    "W0255",
+    "W0205",
+    "W0261",
+    "W0181",
+    "W0191",
+    "W0207",
+    "W0209",
+    "W0219",
+    "W0233",
+    "W0249",
+    "W0251",
+    "W0213",
+    "W0183"
+   ],
+   "street_id": null,
+   "segment_no": "RI/Z-1/13339",
+   "ward_no": null,
+   "ward_name": null,
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Ganganagar fifth Main road",
+   "total_length_m": 667.7,
+   "job_no": "317-23-000068",
+   "work_name": "Improvements to Drains, Footpath and Asphalting of 07 selected Arterial, Sub Arterial and other connecting road of Hebbala and Sarvagna Nagar Assembly constituency, Amrutha Nagarottana-RI-EAST-2022-23-Package No.01",
+   "sanctioned_amount": 200000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/RI/EAST/WO/09/2022-23",
+   "work_order_date": "2022-12-21",
+   "extension_days": 0,
+   "dlp_from": "2023-09-18",
+   "dlp_to": "2024-09-17",
+   "contractor_name": "INFRACONSTRUCTORSS",
+   "contractor_reg_no": "BBMPC1CIVIL1512021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 667.7,
+     "start": [
+      13.025433432247125,
+      77.58541235107462
+     ],
+     "end": [
+      13.024841083895334,
+      77.59144353428339
+     ],
+     "from_landmark": "Bellary road",
+     "to_landmark": "Ch 667 Mtrs",
+     "work_type": "Concrete Road",
+     "other_work": "CC road and other Civil works"
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

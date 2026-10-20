@@ -1,0 +1,119 @@
+{
+ "file": "004-23-000002__1",
+ "job_from_filename": "004-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0056",
+    "W0085",
+    "W0058",
+    "W0180",
+    "W0107",
+    "W0072",
+    "W0109",
+    "W"
+   ],
+   "street_id": "W0056",
+   "segment_no": "4/S-W0056/S120321",
+   "ward_no": 4,
+   "ward_name": "Yelahanka Satellite Town",
+   "zone": "YELAHANKA",
+   "street_name": "NA, Subhash Chandra Bose Lyt",
+   "significant_landmark": "Vishveshwaraiah Park, Major akshay girish kumar Ro",
+   "total_length_m": 1208.29,
+   "job_no": "004-23-000002",
+   "work_name": "Improvements to roads, drains and other developmental works at 407,707,208 SFS, Major Akshay Girish Kumar Road, Yelahanka 4th & 5th phase and surround",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-36/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2023-02-07",
+   "dlp_to": "2026-02-06",
+   "contractor_name": "MOHAN KUMAR S R",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 229.9,
+     "start": [
+      13.097255,
+      77.583478
+     ],
+     "end": [
+      13.095342,
+      77.582669
+     ],
+     "from_landmark": "WO109",
+     "to_landmark": "WO105",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 725.69,
+     "start": [
+      13.098991,
+      77.587468
+     ],
+     "end": [
+      13.092924,
+      77.59001
+     ],
+     "from_landmark": "WO143",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 130.62,
+     "start": [
+      13.098703,
+      77.578693
+     ],
+     "end": [
+      13.099037,
+      77.579849
+     ],
+     "from_landmark": "WO056",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": 122.08,
+     "start": [
+      13.099419,
+      77.579849
+     ],
+     "end": [
+      13.098442,
+      77.580373
+     ],
+     "from_landmark": "WO085",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0056",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "4",
+     "kind": "S",
+     "street_id": "W0056",
+     "series": "S120321"
+    },
+    "section3_street_id": "W0056",
+    "note": ""
+   }
+  }
+ ]
+}

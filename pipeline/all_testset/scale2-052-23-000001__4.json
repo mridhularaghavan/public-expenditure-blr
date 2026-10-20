@@ -1,0 +1,94 @@
+{
+ "file": "052-23-000001__4",
+ "job_from_filename": "052-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0054",
+    "W0062",
+    "W0056",
+    "W0111",
+    "W0060",
+    "W0070",
+    "W0066",
+    "W0058",
+    "W0068",
+    "W0054",
+    "W0056",
+    "W0044",
+    "W0046",
+    "W0103",
+    "W0060"
+   ],
+   "street_id": "W0103",
+   "segment_no": "68/S-W0103/S1066",
+   "ward_no": 68,
+   "ward_name": "Mahalakshmipura",
+   "zone": "West",
+   "street_name": "4th Crs G Balaga",
+   "significant_landmark": "Mahalakshmipuram",
+   "total_length_m": 378.98,
+   "job_no": "052-23-000001",
+   "work_name": "MAINTENANCE OF ROADS AND FOOTPATHS IN WARD NO.52 MAHALAKSHMIPURAM",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/101/2022-23",
+   "work_order_date": "2023-09-02",
+   "extension_days": 0,
+   "dlp_from": "2023-04-10",
+   "dlp_to": "2024-04-09",
+   "contractor_name": "RANGARAJU",
+   "contractor_reg_no": "11318",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 191.13,
+     "start": [
+      13.005174510788514,
+      77.5398623943329
+     ],
+     "end": [
+      13.006820953416469,
+      77.54035055637361
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Maintenance of roads and footpath"
+    },
+    {
+     "n": 2,
+     "length_m": 187.85,
+     "start": [
+      13.006423717465195,
+      77.53897190093996
+     ],
+     "end": [
+      13.008091058833761,
+      77.53925085067749
+     ],
+     "from_landmark": "st",
+     "to_landmark": "end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Maintenance of roads and footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0103",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "68",
+     "kind": "S",
+     "street_id": "W0103",
+     "series": "S1066"
+    },
+    "section3_street_id": "W0103",
+    "note": ""
+   }
+  }
+ ]
+}

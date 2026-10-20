@@ -1,0 +1,435 @@
+{
+ "file": "049-23-000002__1",
+ "job_from_filename": "049-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0227",
+    "W0095",
+    "W0286",
+    "W0218",
+    "W0227",
+    "W0095",
+    "W0218",
+    "W0227",
+    "W0223",
+    "W0282",
+    "W0227",
+    "W0223",
+    "W0282",
+    "W0227",
+    "W0225",
+    "W0284",
+    "W0221",
+    "W0225",
+    "W0223",
+    "W0282",
+    "W0221",
+    "W0223",
+    "W0282",
+    "W0151",
+    "W0227",
+    "W0225",
+    "W0231",
+    "W0141",
+    "W0325",
+    "W0206",
+    "W0208",
+    "W0151",
+    "W0227",
+    "W0225",
+    "W0231",
+    "W0141",
+    "W0325",
+    "W0206",
+    "W0208",
+    "W0218",
+    "W0151",
+    "W0153",
+    "W0218",
+    "W0323",
+    "W0321",
+    "W0320",
+    "W0324",
+    "W0323",
+    "W0321",
+    "W0320",
+    "W0324",
+    "W0320",
+    "W0322",
+    "W0320",
+    "W0322",
+    "W0323",
+    "W0229",
+    "W0321",
+    "W0320",
+    "W0322",
+    "W0323",
+    "W0229",
+    "W0321",
+    "W0320",
+    "W0322",
+    "W0095",
+    "W0288",
+    "W0288"
+   ],
+   "street_id": "W0288",
+   "segment_no": "49/S-W0288/S12028",
+   "ward_no": 49,
+   "ward_name": "Lingarajapura",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Janakiram Layout, LINGARAJAPURA",
+   "total_length_m": 2323.7,
+   "job_no": "049-23-000002",
+   "work_name": "FLOOD PREVENTIVE AND PROTECTIVE WORKS AT LOW LAYING AREAS AND VULNERABLE",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "NO.E/SGN/WO/60/2022-23",
+   "work_order_date": "2022-11-03",
+   "extension_days": 0,
+   "dlp_from": "2023-03-08",
+   "dlp_to": "2024-03-07",
+   "contractor_name": "MALAYANP",
+   "contractor_reg_no": "CBSC1CIVIL176992021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 145.92,
+     "start": [
+      13.009834176461498,
+      77.6325434446335
+     ],
+     "end": [
+      13.009175608722849,
+      77.63148397207262
+     ],
+     "from_landmark": "TANK BUND ROAD",
+     "to_landmark": "W0206 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 2,
+     "length_m": 140.7,
+     "start": [
+      13.009146861678545,
+      77.63152688741685
+     ],
+     "end": [
+      13.009792362688811,
+      77.63254612684251
+     ],
+     "from_landmark": "TANK BUND ROAD",
+     "to_landmark": "W0206 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 3,
+     "length_m": 93.54,
+     "start": [
+      13.008795363458292,
+      77.63012677431108
+     ],
+     "end": [
+      13.008464771740755,
+      77.63092070817947
+     ],
+     "from_landmark": "W0221",
+     "to_landmark": "W0227 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 4,
+     "length_m": 92.98,
+     "start": [
+      13.00844386473985,
+      77.63090193271638
+     ],
+     "end": [
+      13.008754856196429,
+      77.63010531663896
+     ],
+     "from_landmark": "W0221",
+     "to_landmark": "W0227 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 7,
+     "length_m": 62.98,
+     "start": [
+      13.00889859161182,
+      77.63054117560387
+     ],
+     "end": [
+      13.00865685472908,
+      77.6310668885708
+     ],
+     "from_landmark": "W0223",
+     "to_landmark": "W0227 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 8,
+     "length_m": 191.54,
+     "start": [
+      13.00851181248634,
+      77.6298961043358
+     ],
+     "end": [
+      13.009094594316728,
+      77.63104408979417
+     ],
+     "from_landmark": "W0225",
+     "to_landmark": "W0278 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 9,
+     "length_m": 183.23,
+     "start": [
+      13.008503972362703,
+      77.62990951538087
+     ],
+     "end": [
+      13.009065847263036,
+      77.631014585495
+     ],
+     "from_landmark": "W0225",
+     "to_landmark": "W0278 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 13,
+     "length_m": 320.85,
+     "start": [
+      13.010082445591575,
+      77.62989073991776
+     ],
+     "end": [
+      13.008564079970977,
+      77.63240665197374
+     ],
+     "from_landmark": "W0139",
+     "to_landmark": "TANK BUND ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 14,
+     "length_m": 320.82,
+     "start": [
+      13.010053698652396,
+      77.62988537549974
+     ],
+     "end": [
+      13.008535332855798,
+      77.63240128755571
+     ],
+     "from_landmark": "W0139",
+     "to_landmark": "TANK BUND ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 16,
+     "length_m": 37.65,
+     "start": [
+      13.01012687267284,
+      77.63143971562386
+     ],
+     "end": [
+      13.00990996390651,
+      77.63170659542085
+     ],
+     "from_landmark": "W0153",
+     "to_landmark": "W0151 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 17,
+     "length_m": 68.5,
+     "start": [
+      13.010113805885059,
+      77.63142362236978
+     ],
+     "end": [
+      13.009719188569655,
+      77.63190910220148
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "W0151 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 20,
+     "length_m": 119.17,
+     "start": [
+      13.007919882454077,
+      77.63123586773874
+     ],
+     "end": [
+      13.008706508810715,
+      77.63196408748628
+     ],
+     "from_landmark": "W0320",
+     "to_landmark": "DEAD END LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 21,
+     "length_m": 118.7,
+     "start": [
+      13.008693441948088,
+      77.63197883963585
+     ],
+     "end": [
+      13.007910735621293,
+      77.6312492787838
+     ],
+     "from_landmark": "W0320",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 22,
+     "length_m": 60.74,
+     "start": [
+      13.007757852794967,
+      77.63145446777345
+     ],
+     "end": [
+      13.008118499311125,
+      77.63187557458879
+     ],
+     "from_landmark": "W0320",
+     "to_landmark": "DEAD END LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 23,
+     "length_m": 60.49,
+     "start": [
+      13.00810412572813,
+      77.63188898563385
+     ],
+     "end": [
+      13.00775001264749,
+      77.63146519660951
+     ],
+     "from_landmark": "W0320",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 24,
+     "length_m": 95.64,
+     "start": [
+      13.008179913701841,
+      77.63076782226564
+     ],
+     "end": [
+      13.007709505214908,
+      77.63150408864023
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "TANK BUND ROAD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 25,
+     "length_m": 95.28,
+     "start": [
+      13.008152473231272,
+      77.63075441122055
+     ],
+     "end": [
+      13.007696438299751,
+      77.63149470090868
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "TANK BUND ROAD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 29,
+     "length_m": 31.42,
+     "start": [
+      13.009741402143836,
+      77.63231679797174
+     ],
+     "end": [
+      13.009460465618085,
+      77.6323476433754
+     ],
+     "from_landmark": "W0227",
+     "to_landmark": "W0095 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 30,
+     "length_m": 39.99,
+     "start": [
+      13.009184755508969,
+      77.6319667696953
+     ],
+     "end": [
+      13.00897045928827,
+      77.63226315379144
+     ],
+     "from_landmark": "W0231",
+     "to_landmark": "SWD LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 31,
+     "length_m": 43.56,
+     "start": [
+      13.009172995355314,
+      77.63195872306825
+     ],
+     "end": [
+      13.008941712220189,
+      77.63228327035905
+     ],
+     "from_landmark": "W0231",
+     "to_landmark": "SWD RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0288",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "49",
+     "kind": "S",
+     "street_id": "W0288",
+     "series": "S12028"
+    },
+    "section3_street_id": "W0288",
+    "note": ""
+   }
+  }
+ ]
+}

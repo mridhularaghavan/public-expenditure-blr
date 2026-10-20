@@ -1,0 +1,123 @@
+{
+ "file": "075-23-000010__1",
+ "job_from_filename": "075-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0129",
+    "W0127",
+    "W0116",
+    "W0118",
+    "W0127",
+    "W0110",
+    "W0120",
+    "W0118",
+    "W0116",
+    "W0127",
+    "W0125",
+    "W0110"
+   ],
+   "street_id": "W0110",
+   "segment_no": "31/S-W0110/S11755",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "Ashoknagar",
+   "total_length_m": 225.11,
+   "job_no": "075-23-000010",
+   "work_name": "Improvements to Roads and Drains in AMC Cross roads and Surrounding area in ward no 75 kushalnagar",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/0000130/2022-23",
+   "work_order_date": "2023-02-08",
+   "extension_days": 0,
+   "dlp_from": "2023-07-25",
+   "dlp_to": "2024-07-24",
+   "contractor_name": "SriChowdeshwariConstructionsPropSriSharathJN",
+   "contractor_reg_no": "18356",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 35.3,
+     "start": [
+      13.016896455490565,
+      77.61387774483042
+     ],
+     "end": [
+      13.016786807646168,
+      77.61418356134901
+     ],
+     "from_landmark": "4th Main Ashoknagar",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 17.23,
+     "start": [
+      13.017261057479253,
+      77.6140774749786
+     ],
+     "end": [
+      13.01720858324094,
+      77.61422716416531
+     ],
+     "from_landmark": "4th Main Ashoknagar",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Road"
+    },
+    {
+     "n": 1,
+     "length_m": 130.81,
+     "start": [
+      13.01665004178286,
+      77.61377184497006
+     ],
+     "end": [
+      13.017741281560044,
+      77.61422223038174
+     ],
+     "from_landmark": "Sophia School Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 41.77,
+     "start": [
+      13.017671029113558,
+      77.61374253502483
+     ],
+     "end": [
+      13.017583833233143,
+      77.6141175627086
+     ],
+     "from_landmark": "4th Main Ashoknagar",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0110",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0110",
+     "series": "S11755"
+    },
+    "section3_street_id": "W0110",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "file": "008-23-000009__1",
+ "job_from_filename": "008-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W2145",
+    "W2343",
+    "W1268",
+    "W2151",
+    "W2149",
+    "W2181"
+   ],
+   "street_id": "W2123",
+   "segment_no": "5/S-W2123/S5300",
+   "ward_no": 5,
+   "ward_name": "Jakkuru",
+   "zone": "Yelahanka",
+   "street_name": "11th Crs",
+   "significant_landmark": "Royal Enclave",
+   "total_length_m": 318.68,
+   "job_no": "008-23-000009",
+   "work_name": "IMPROVEMENTS TO ROADS, DRAIN AT SAMPIGEHALLI AND ROYAL ENCLAVE IN WARD NO.08 JAKKUR",
+   "sanctioned_amount": null,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "BBMP/EE/BTP/WO/157/2022-23",
+   "work_order_date": "2023-03-10",
+   "extension_days": 0,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2024-03-09",
+   "contractor_name": "ASMani",
+   "contractor_reg_no": "BBMPC1Civil292",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 78.24,
+     "start": [
+      13.065681142813123,
+      77.61610257681241
+     ],
+     "end": [
+      13.064983009360688,
+      77.61601245432757
+     ],
+     "from_landmark": "Mithun Appt",
+     "to_landmark": "Royal enclave Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain Covering Slab"
+    },
+    {
+     "n": 2,
+     "length_m": 181.3,
+     "start": [
+      13.064677647920231,
+      77.61513108064155
+     ],
+     "end": [
+      13.064711057910678,
+      77.61680447933333
+     ],
+     "from_landmark": "lake",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs"
+    },
+    {
+     "n": 3,
+     "length_m": 59.14,
+     "start": [
+      13.064109403936566,
+      77.61673156301617
+     ],
+     "end": [
+      13.064075993864709,
+      77.6172764904789
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W2123",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "5",
+     "kind": "S",
+     "street_id": "W2123",
+     "series": "S5300"
+    },
+    "section3_street_id": "W2123",
+    "note": ""
+   }
+  }
+ ]
+}

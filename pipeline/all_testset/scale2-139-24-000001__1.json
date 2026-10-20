@@ -1,0 +1,127 @@
+{
+ "file": "139-24-000001__1",
+ "job_from_filename": "139-24-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0072",
+    "W0131",
+    "W0125",
+    "W0129",
+    "W0127",
+    "W0075",
+    "W0093",
+    "W0066",
+    "W0058",
+    "W0045",
+    "W0167",
+    "W0140",
+    "W0015",
+    "W0136",
+    "W0122",
+    "W0132"
+   ],
+   "street_id": "W0015",
+   "segment_no": "127/S-W0015/S13705",
+   "ward_no": 127,
+   "ward_name": "Mudalapalya",
+   "zone": "West",
+   "street_name": "2nd A Crs",
+   "significant_landmark": "SVG NAGARA AND PANCHASHEELANAGARA",
+   "total_length_m": 541.49,
+   "job_no": "139-24-000001",
+   "work_name": "MAINTENANCE OF ROAD DRAINS AND FOOTPATH WORK IN WARD NO 139 MUDALAPALYA",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/GRN/WO/04/2023-24",
+   "work_order_date": "2024-02-23",
+   "extension_days": null,
+   "dlp_from": "2024-08-02",
+   "dlp_to": "2025-08-31",
+   "contractor_name": "MANOJNAIKBM",
+   "contractor_reg_no": "CBSC1CIVIL135852020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 84.86,
+     "start": [
+      12.971638279901823,
+      77.52599269151689
+     ],
+     "end": [
+      12.971529808733555,
+      77.5267678499222
+     ],
+     "from_landmark": "SVG NAGARA",
+     "to_landmark": "1ST CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 4,
+     "length_m": 218.42,
+     "start": [
+      12.973372505288394,
+      77.52290010452272
+     ],
+     "end": [
+      12.971636973020555,
+      77.52384424209596
+     ],
+     "from_landmark": "SVGNAGARA 3RD CROSS ROAD",
+     "to_landmark": "NEAR TENT ROAD",
+     "work_type": "Others",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 6,
+     "length_m": 132.11,
+     "start": [
+      12.969743294856283,
+      77.51953393220903
+     ],
+     "end": [
+      12.969585160968885,
+      77.52074226737024
+     ],
+     "from_landmark": "SVG NAGARA",
+     "to_landmark": "10TH F CROSS ROAD",
+     "work_type": "Others",
+     "other_work": "DRAIN WORK"
+    },
+    {
+     "n": 7,
+     "length_m": 106.1,
+     "start": [
+      12.971072399672403,
+      77.51872926950456
+     ],
+     "end": [
+      12.9701758754727,
+      77.5183939933777
+     ],
+     "from_landmark": "PANCHASHEELANAGARA",
+     "to_landmark": "NEAR BDA APARTMENT",
+     "work_type": "Others",
+     "other_work": "DRAIN WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0015",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "127",
+     "kind": "S",
+     "street_id": "W0015",
+     "series": "S13705"
+    },
+    "section3_street_id": "W0015",
+    "note": ""
+   },
+   "job_no_as_read": "139-24-00001"
+  }
+ ]
+}

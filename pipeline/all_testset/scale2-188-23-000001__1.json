@@ -1,0 +1,89 @@
+{
+ "file": "188-23-000001__1",
+ "job_from_filename": "188-23-000001",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0117",
+    "W0115",
+    "W0072",
+    "W0070",
+    "W0074",
+    "W0076",
+    "W0145",
+    "W0059",
+    "W0116",
+    "W0124"
+   ],
+   "street_id": "W0169",
+   "segment_no": "146/S-W0169/S12677",
+   "ward_no": 146,
+   "ward_name": "Lakkasandra",
+   "zone": "South",
+   "street_name": "Mahalingeshwara Rd",
+   "significant_landmark": "Laljinagara Lakkasandra",
+   "total_length_m": 265.59,
+   "job_no": "188-23-000001",
+   "work_name": "Maintenance of footpaths and other improvements Works in Ward No 188 Lakkasandra",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(BTM)/Aee/WO/13/22-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-05-19",
+   "dlp_to": "2024-05-18",
+   "contractor_name": "kcsreedhar",
+   "contractor_reg_no": "CBSC1CIVIL11443",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 144.91,
+     "start": [
+      12.939794081402171,
+      77.60111331939699
+     ],
+     "end": [
+      12.941069757348375,
+      77.6013869047165
+     ],
+     "from_landmark": "2nd Main Laljinagara from from Adugodi Signal",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 120.68,
+     "start": [
+      12.941812155919378,
+      77.60649919509889
+     ],
+     "end": [
+      12.940915526382042,
+      77.60709732770921
+     ],
+     "from_landmark": "3rd A cross Adugodi from B G Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0169",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "146",
+     "kind": "S",
+     "street_id": "W0169",
+     "series": "S12677"
+    },
+    "section3_street_id": "W0169",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "file": "062-23-000002__2",
+ "job_from_filename": "062-23-000002__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0049",
+    "W0088",
+    "W0084"
+   ],
+   "street_id": "W0049, W0088, W0084",
+   "segment_no": "66/C/W0049/S114916",
+   "ward_no": 66,
+   "ward_name": "Subramanya Nagar",
+   "zone": "WEST",
+   "street_name": "4th Cross road",
+   "significant_landmark": "B block",
+   "total_length_m": 328.6,
+   "job_no": "062-23-000002",
+   "work_name": "Improvements to roads and drains in E block & surrounding area in ward no. 62 Subramanya Nagar",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "98/22-23.",
+   "work_order_date": "2023-01-18",
+   "extension_days": null,
+   "dlp_from": "2023-03-10",
+   "dlp_to": "2024-03-09",
+   "contractor_name": "Nischal K Lakshman",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 78.0,
+     "start": [
+      13.0069,
+      77.5231
+     ],
+     "end": [
+      13.0069,
+      77.5231
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "B Block",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 176.6,
+     "start": [
+      13.0068,
+      77.5232
+     ],
+     "end": [
+      13.0068,
+      77.5232
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "B block",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": 73.0,
+     "start": [
+      13.009,
+      77.5391
+     ],
+     "end": [
+      13.009,
+      77.5391
+     ],
+     "from_landmark": "15th main",
+     "to_landmark": "A Block",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "file": "207-23-000009__1",
+ "job_from_filename": "207-23-000009",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0161",
+    "W0202",
+    "W0216",
+    "W0163",
+    "W0204",
+    "W0212",
+    "W0202",
+    "W0216",
+    "W0165",
+    "W0204",
+    "W0200",
+    "W0169",
+    "W0167",
+    "W0206",
+    "W0169",
+    "W0200",
+    "W0206",
+    "W0169",
+    "W0214"
+   ],
+   "street_id": "W0163",
+   "segment_no": "183/S-W0163/S5362",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "4th Crss Bhuvaneshwari Nagar",
+   "significant_landmark": "Bhuvaneshwarinagar",
+   "total_length_m": 1167.07,
+   "job_no": "207-23-000009",
+   "work_name": "Improvements to roads and drains In Bhuvaneshwari nagar park surrounding areas in Ward No-207 Kamakya Layout (Old Ward No-183).",
+   "sanctioned_amount": 6500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/Wo/126/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-05-26",
+   "dlp_to": "2024-05-25",
+   "contractor_name": "KSSirinivasan",
+   "contractor_reg_no": "CBSC1CIVIL157372020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 273.47,
+     "start": [
+      12.922718217131909,
+      77.54918843507768
+     ],
+     "end": [
+      12.920276471759344,
+      77.54894703626634
+     ],
+     "from_landmark": "80 feet road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    },
+    {
+     "n": 4,
+     "length_m": 254.69,
+     "start": [
+      12.922603188977833,
+      77.54943519830705
+     ],
+     "end": [
+      12.920333986378838,
+      77.54927158355714
+     ],
+     "from_landmark": "80 feet road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    },
+    {
+     "n": 6,
+     "length_m": 214.1,
+     "start": [
+      12.922503846438508,
+      77.5496229529381
+     ],
+     "end": [
+      12.920605873491734,
+      77.5496417284012
+     ],
+     "from_landmark": "80 feet road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    },
+    {
+     "n": 14,
+     "length_m": 45.38,
+     "start": [
+      12.921903868946346,
+      77.54989519715309
+     ],
+     "end": [
+      12.921868576107805,
+      77.55031228065492
+     ],
+     "from_landmark": "W0169",
+     "to_landmark": "W0167",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    },
+    {
+     "n": 16,
+     "length_m": 28.64,
+     "start": [
+      12.921634597533513,
+      77.54992201924325
+     ],
+     "end": [
+      12.921633943961778,
+      77.55018621683122
+     ],
+     "from_landmark": "W0169",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    },
+    {
+     "n": 18,
+     "length_m": 176.53,
+     "start": [
+      12.922062033087458,
+      77.55046248435976
+     ],
+     "end": [
+      12.92069214530224,
+      77.54999041557313
+     ],
+     "from_landmark": "80 feet road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    },
+    {
+     "n": 20,
+     "length_m": 174.26,
+     "start": [
+      12.92069214530224,
+      77.55061805248262
+     ],
+     "end": [
+      12.920565351873485,
+      77.55220592021944
+     ],
+     "from_landmark": "W0171",
+     "to_landmark": "W0077",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting R and R"
+    }
+   ],
+   "road": {
+    "road_key": "W0163",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0163",
+     "series": "S5362"
+    },
+    "section3_street_id": "W0163",
+    "note": ""
+   }
+  }
+ ]
+}

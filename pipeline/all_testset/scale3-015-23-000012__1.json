@@ -1,0 +1,167 @@
+{
+ "file": "015-23-000012__1",
+ "job_from_filename": "015-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0151",
+    "W0143",
+    "W0133",
+    "W0107",
+    "W0111",
+    "W0306",
+    "W0423",
+    "W0309"
+   ],
+   "street_id": "CBSC1CIVIL120422020",
+   "segment_no": "11/S-W0151/S12044",
+   "ward_no": 11,
+   "ward_name": "Kuvempu Nagar",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Shopes",
+   "total_length_m": 380.76,
+   "job_no": "015-23-000012",
+   "work_name": "Improvements to Roads and Drains at Maruthi Layout, Vinayakanagara, Seenappa Garden and Surrounding areas in Ward No. 15 (Kuvempunagara).",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/173/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 94,
+   "dlp_from": "2023-08-30",
+   "dlp_to": "2024-08-30",
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 70.04,
+     "start": [
+      13.081962870793696,
+      77.54703462123872
+     ],
+     "end": [
+      13.081372422855145,
+      77.54680931568147
+     ],
+     "from_landmark": "Singapura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 81.16,
+     "start": [
+      13.082156202997263,
+      77.54651427268983
+     ],
+     "end": [
+      13.081471701810958,
+      77.54625409841539
+     ],
+     "from_landmark": "Singapura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 52.65,
+     "start": [
+      13.082012510157732,
+      77.54555940628053
+     ],
+     "end": [
+      13.082451426204834,
+      77.54574179649354
+     ],
+     "from_landmark": "Singapura Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 45.38,
+     "start": [
+      13.084410863313156,
+      77.54432559013368
+     ],
+     "end": [
+      13.08481842427511,
+      77.54430413246156
+     ],
+     "from_landmark": "New Sai Garden Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 34.32,
+     "start": [
+      13.084447439324448,
+      77.54491567611696
+     ],
+     "end": [
+      13.084755722632531,
+      77.54493176937105
+     ],
+     "from_landmark": "New Sai Garden Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 50.72,
+     "start": [
+      13.080988369676037,
+      77.54812359809877
+     ],
+     "end": [
+      13.080909991402716,
+      77.54858493804933
+     ],
+     "from_landmark": "Yelahanka Main Road",
+     "to_landmark": "Ganesh Layout Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    },
+    {
+     "n": 10,
+     "length_m": 46.49,
+     "start": [
+      13.078427999863026,
+      77.53513634204866
+     ],
+     "end": [
+      13.078825120187982,
+      77.5352704524994
+     ],
+     "from_landmark": "Abbigere Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0151",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "11",
+     "kind": "S",
+     "street_id": "W0151",
+     "series": "S12044"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

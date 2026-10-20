@@ -1,0 +1,119 @@
+{
+ "file": "148-23-000003__4",
+ "job_from_filename": "148-23-000003__4",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0101",
+    "W0118",
+    "W0136",
+    "W0094",
+    "W0099",
+    "W0088",
+    "W0080",
+    "W0097",
+    "W0095"
+   ],
+   "street_id": "W0101",
+   "segment_no": "151/S-W0101/S12213",
+   "ward_no": 151,
+   "ward_name": "Koramangala",
+   "zone": "South",
+   "street_name": "17th F Main",
+   "significant_landmark": "SIXTH BLOCK",
+   "total_length_m": 850.22,
+   "job_no": "148-23-000003",
+   "work_name": "Comprehensive Development and Improvements to footpath, Construction of RCC Drains, Culvert, Providing Cobble stone pavers at 2nd, 2nd A main road, 8th Block Koramangala, CAR Quatress in Adugodi, 7th A, 7th Cross ST Bed 1st Main road Indiragandhi Colony, JJ Church road, Sadappa house road, Rangappa Garden, Nadugadda, MM Garden, Sreenivagillu, Ayyappa Temple backside, NGV in Ejipura. 100 feet road to 17th E main road 6th block Koramangala Mestripalya, Yellamma Temple, Teachers Colony, 1st & 2nd main road, BBMP play ground at Jakkasandra and Construction of Additional Floor to Samudhaya Bhavana beside Karumariyamma temple rajendranagar, Kempegowda Samudhaya Bhavana, Auditorium construction, CAR Quatress, Gandhi colony Building, Samudhaya Bhavana in Jakkasandra Extenction, Mestripalya multy purpose building and other development works in ward No. 147, 148, 151 and 173 (Package 04)",
+   "sanctioned_amount": 198500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/BTM/AE/MWO/15/2023-24",
+   "work_order_date": "2023-11-10",
+   "extension_days": 0,
+   "dlp_from": "2023-10-06",
+   "dlp_to": "2025-10-06",
+   "contractor_name": "KRAMACHANDRARAJU",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 304.45,
+     "start": [
+      12.935776182347535,
+      77.62208551168443
+     ],
+     "end": [
+      12.937891011714024,
+      77.62386649847032
+     ],
+     "from_landmark": "5th cross",
+     "to_landmark": "6th cross",
+     "work_type": "Others",
+     "other_work": "Footpath and drain"
+    },
+    {
+     "n": 2,
+     "length_m": 215.23,
+     "start": [
+      12.938531469480317,
+      77.62385308742523
+     ],
+     "end": [
+      12.939809765982137,
+      77.62534439563753
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "80feet road",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 3,
+     "length_m": 164.78,
+     "start": [
+      12.938795494448067,
+      77.62370288372041
+     ],
+     "end": [
+      12.939773168627388,
+      77.62484550476076
+     ],
+     "from_landmark": "6th c cross",
+     "to_landmark": "6th d cross",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 165.76,
+     "start": [
+      12.939009851146988,
+      77.6234856247902
+     ],
+     "end": [
+      12.93997837515426,
+      77.62464836239816
+     ],
+     "from_landmark": "6th c cross",
+     "to_landmark": "6th d cross",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0101",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "151",
+     "kind": "S",
+     "street_id": "W0101",
+     "series": "S12213"
+    },
+    "section3_street_id": "W0101",
+    "note": ""
+   }
+  }
+ ]
+}

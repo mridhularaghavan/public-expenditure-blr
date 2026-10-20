@@ -1,0 +1,98 @@
+{
+ "file": "014-23-000006__1",
+ "job_from_filename": "014-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0148",
+    "W0243",
+    "W0148"
+   ],
+   "street_id": "W0148",
+   "segment_no": "9/S-W0148/S12461",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "Sapthagiri Layout 4th Crs",
+   "significant_landmark": "Ravishankar Vidyamandira",
+   "total_length_m": 221.89,
+   "job_no": "014-23-000006",
+   "work_name": "Improvements to Roads and Drains at Annapurneshwari Layout, Sapthagiri Layout and Surrounding areas in Ward No. 14 (Vidyaranyapura)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/170/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 5,
+   "dlp_from": "2023-11-16",
+   "dlp_to": "2024-11-15",
+   "contractor_name": "BPShanmugam",
+   "contractor_reg_no": "BBMPC1CIVIL92021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 97.11,
+     "start": [
+      13.076520768340302,
+      77.56195843219759
+     ],
+     "end": [
+      13.076207249418376,
+      77.56279528141022
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Providing Covering Slabs"
+    },
+    {
+     "n": 2,
+     "length_m": 63.66,
+     "start": [
+      13.076405811448538,
+      77.56216228008272
+     ],
+     "end": [
+      13.075893730097976,
+      77.56189942359924
+     ],
+     "from_landmark": "Annapurneshwari Layout Main Road",
+     "to_landmark": "Sapthagiri Layout 2nd Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of RCC Drain and Providing Covering Slabs"
+    },
+    {
+     "n": 4,
+     "length_m": 61.12,
+     "start": [
+      13.076311755769963,
+      77.56243586540224
+     ],
+     "end": [
+      13.075810124878574,
+      77.56220519542696
+     ],
+     "from_landmark": "Main Road",
+     "to_landmark": "3rd Cross Sapthagiri Layout",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Construction of New RCC Drain and Providing Covering Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0148",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0148",
+     "series": "S12461"
+    },
+    "section3_street_id": "W0148",
+    "note": ""
+   }
+  }
+ ]
+}

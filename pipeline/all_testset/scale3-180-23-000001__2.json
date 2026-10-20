@@ -1,0 +1,96 @@
+{
+ "file": "180-23-000001__2",
+ "job_from_filename": "180-23-000001__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0011",
+    "W0027",
+    "W0014",
+    "W0016",
+    "W0019",
+    "W0005",
+    "W0003",
+    "I0021",
+    "W0017",
+    "W0009",
+    "W0007",
+    "W0015",
+    "W0073",
+    "W0069",
+    "W0042",
+    "W0075",
+    "W0040"
+   ],
+   "street_id": "W0069",
+   "segment_no": "112/S-W0069/S13533",
+   "ward_no": 112,
+   "ward_name": "Domlur",
+   "zone": "East",
+   "street_name": "5th Crs, 11th Main",
+   "significant_landmark": "Domlur",
+   "total_length_m": 905.85,
+   "job_no": "180-23-000001",
+   "work_name": "Comprehensive development of roads, drains and footpath in Ward No 89,112, 114 and 115 of Domlur sub division (Total 15 No of Works ) Package- 02 Rs. 2500.00 Lakhs",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/SN/AE/WO/65/2022-23",
+   "work_order_date": "2022-12-30",
+   "extension_days": 0,
+   "dlp_from": "2022-12-30",
+   "dlp_to": "2024-12-27",
+   "contractor_name": "SriLokeshRRamaiahlokesh",
+   "contractor_reg_no": "BBMPC1CIVIL2462021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 597.12,
+     "start": [
+      12.968474300249087,
+      77.62911558151247
+     ],
+     "end": [
+      12.970293495449795,
+      77.63241469860078
+     ],
+     "from_landmark": "1st Main road",
+     "to_landmark": "1st cross road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 308.73,
+     "start": [
+      12.971929714252154,
+      77.63869643211365
+     ],
+     "end": [
+      12.97062283108984,
+      77.64016628265382
+     ],
+     "from_landmark": "5th Cross",
+     "to_landmark": "11th Main Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    }
+   ],
+   "road": {
+    "road_key": "W0069",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "112",
+     "kind": "S",
+     "street_id": "W0069",
+     "series": "S13533"
+    },
+    "section3_street_id": "W0069",
+    "note": ""
+   }
+  }
+ ]
+}

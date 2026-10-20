@@ -1,0 +1,114 @@
+{
+ "file": "078-23-000011__1",
+ "job_from_filename": "078-23-000011",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0239",
+    "W0243",
+    "W0129",
+    "W0125",
+    "W0119",
+    "W0127",
+    "W0137",
+    "W0135",
+    "W0133",
+    "W0131",
+    "W0123",
+    "W0121",
+    "W0137",
+    "W0135",
+    "W0133",
+    "W0131",
+    "W0066",
+    "W0137"
+   ],
+   "street_id": "W0137",
+   "segment_no": "61/S-W0137/S9645",
+   "ward_no": 61,
+   "ward_name": "S K Garden",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "D J Halli Main road",
+   "total_length_m": 385.11,
+   "job_no": "078-23-000011",
+   "work_name": "Improvements Roads and Drain at D.J.Halli Main road and Surrounding area in Ward No 78 S K Garden",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000152/2022-23",
+   "work_order_date": "2023-02-16",
+   "extension_days": 0,
+   "dlp_from": "2023-04-26",
+   "dlp_to": "2024-04-26",
+   "contractor_name": "NarayanaSwamy",
+   "contractor_reg_no": "128",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 235.26,
+     "start": [
+      13.00840411237236,
+      77.61308940514765
+     ],
+     "end": [
+      13.00881726461744,
+      77.6109643639937
+     ],
+     "from_landmark": "Tannery MAin Road",
+     "to_landmark": "D J Halli MAin Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 91.8,
+     "start": [
+      13.007864838897321,
+      77.61283431124345
+     ],
+     "end": [
+      13.008144197601267,
+      77.61203696042351
+     ],
+     "from_landmark": "Tannery MAin Road",
+     "to_landmark": "1st main Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 6,
+     "length_m": 58.05,
+     "start": [
+      13.007986583640262,
+      77.61262773855498
+     ],
+     "end": [
+      13.008493092300741,
+      77.61275757414062
+     ],
+     "from_landmark": "1st MAin Road",
+     "to_landmark": "D J halli MAin Road",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0137",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "61",
+     "kind": "S",
+     "street_id": "W0137",
+     "series": "S9645"
+    },
+    "section3_street_id": "W0137",
+    "note": ""
+   },
+   "job_no_as_read": "078-23-00001"
+  }
+ ]
+}

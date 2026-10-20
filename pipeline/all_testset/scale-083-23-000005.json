@@ -1,0 +1,151 @@
+{
+ "file": "S030",
+ "job_from_filename": "083-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0067",
+    "W0075",
+    "W0057",
+    "W0026",
+    "W0036",
+    "W0341",
+    "W0359",
+    "W0721"
+   ],
+   "street_id": "W0721",
+   "segment_no": "26/S-W0721/S12657",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "13th Crs",
+   "significant_landmark": "H T LINE",
+   "total_length_m": 168.86,
+   "job_no": "083-23-000005",
+   "work_name": "Improvements to drains in K.Channasandra, Kanakanagara Village and Extention in Kalkere ward No-83",
+   "sanctioned_amount": 40000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE / KPD / NPW /09/22/285/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2025-06-21",
+   "contractor_name": "venugopal",
+   "contractor_reg_no": "290",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 49.48,
+     "start": [
+      13.04304253700747,
+      77.67540514469148
+     ],
+     "end": [
+      13.042600937895301,
+      77.67534881830217
+     ],
+     "from_landmark": "W0067",
+     "to_landmark": "W0067",
+     "work_type": "Others",
+     "other_work": "R C C DRAIN"
+    },
+    {
+     "n": 2,
+     "length_m": 23.46,
+     "start": [
+      13.043329967958636,
+      77.67568409442903
+     ],
+     "end": [
+      13.043120927300016,
+      77.6757135987282
+     ],
+     "from_landmark": "W0061",
+     "to_landmark": "W0061",
+     "work_type": "Others",
+     "other_work": "R C C DRAIN"
+    },
+    {
+     "n": 3,
+     "length_m": 84.29,
+     "start": [
+      13.04382905181663,
+      77.67416864633562
+     ],
+     "end": [
+      13.04307128011763,
+      77.67419010400772
+     ],
+     "from_landmark": "W0057",
+     "to_landmark": "W0057",
+     "work_type": "Others",
+     "other_work": "R C C DRAIN BOTH SIDE"
+    },
+    {
+     "n": 4,
+     "length_m": 2.62,
+     "start": [
+      13.035935047253385,
+      77.6721489429474
+     ],
+     "end": [
+      13.035935047253385,
+      77.67217308282854
+     ],
+     "from_landmark": "W0341",
+     "to_landmark": "W0341",
+     "work_type": "Others",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 5,
+     "length_m": 2.47,
+     "start": [
+      13.03592590145489,
+      77.67292678356172
+     ],
+     "end": [
+      13.035924594912212,
+      77.67294958233833
+     ],
+     "from_landmark": "W0331",
+     "to_landmark": "W0331",
+     "work_type": "Others",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 6,
+     "length_m": 6.54,
+     "start": [
+      13.020815274378865,
+      77.68511340022089
+     ],
+     "end": [
+      13.020813967756457,
+      77.68517374992372
+     ],
+     "from_landmark": "W0721",
+     "to_landmark": "W0721",
+     "work_type": "Others",
+     "other_work": "CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0721",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0721",
+     "series": "S12657"
+    },
+    "section3_street_id": "W0721",
+    "note": ""
+   }
+  }
+ ]
+}

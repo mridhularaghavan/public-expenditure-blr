@@ -1,0 +1,81 @@
+{
+ "file": "083-24-000005__1",
+ "job_from_filename": "083-24-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0215",
+    "W0121"
+   ],
+   "street_id": "W0215",
+   "segment_no": "28/S-W0215/S13418",
+   "ward_no": 28,
+   "ward_name": "Kammanahalli",
+   "zone": "East",
+   "street_name": "3rd Crs",
+   "significant_landmark": "JANAKIRAM LAYOUT",
+   "total_length_m": 76.29,
+   "job_no": "083-24-000005",
+   "work_name": "COMPREHENSIVE DEVELOPMENT OF ROADS JANAKIRAM LAYOUT, 3RD CROSS WARD NO.83, SUBBAYYANAPALYA",
+   "sanctioned_amount": 670000,
+   "sanctioned_year": "2024",
+   "work_order_no": "NO.EE/SGN/WO/50/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-04-30",
+   "dlp_to": "2025-04-29",
+   "contractor_name": "KARIYALLAPPAABETAGERI",
+   "contractor_reg_no": "15863REGN201015",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 29.6,
+     "start": [
+      13.004390486648706,
+      77.63552740216255
+     ],
+     "end": [
+      13.00465640178046,
+      77.63551466166973
+     ],
+     "from_landmark": "W0104",
+     "to_landmark": "W0082",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 4,
+     "length_m": 46.69,
+     "start": [
+      13.005086961549123,
+      77.63548046350479
+     ],
+     "end": [
+      13.005506413594517,
+      77.63550058007242
+     ],
+     "from_landmark": "W0121 DEAD END RD",
+     "to_landmark": "HALF ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    }
+   ],
+   "road": {
+    "road_key": "W0215",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "28",
+     "kind": "S",
+     "street_id": "W0215",
+     "series": "S13418"
+    },
+    "section3_street_id": "W0215",
+    "note": ""
+   }
+  }
+ ]
+}

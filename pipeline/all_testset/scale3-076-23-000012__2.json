@@ -1,0 +1,89 @@
+{
+ "file": "076-23-000012__2",
+ "job_from_filename": "076-23-000012__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0010",
+    "W0039",
+    "W0037",
+    "W0033",
+    "W0035",
+    "W0010",
+    "W0039",
+    "W0037",
+    "W0033",
+    "W0035"
+   ],
+   "street_id": "W0010",
+   "segment_no": "48/S-W0010/S5313",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "4th Main Rd, Shabad Nagar",
+   "significant_landmark": "shadab nagar",
+   "total_length_m": 171.85,
+   "job_no": "076-23-000012",
+   "work_name": "Improvements to Roads and Drains in 4th E cross Shadabnagar and Surrounding area in ward no 76 Munneshwaranagar",
+   "sanctioned_amount": 900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/0000108 /2022-23",
+   "work_order_date": "2023-02-01",
+   "extension_days": 0,
+   "dlp_from": "2023-04-29",
+   "dlp_to": "2024-04-29",
+   "contractor_name": "JayaramReddy",
+   "contractor_reg_no": "9206",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 85.59,
+     "start": [
+      13.017582469265104,
+      77.61059058286305
+     ],
+     "end": [
+      13.017890526382342,
+      77.6098666071668
+     ],
+     "from_landmark": "Shadab Nagar",
+     "to_landmark": "4th cross Nagar",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintainance"
+    },
+    {
+     "n": 1,
+     "length_m": 86.26,
+     "start": [
+      13.017558383047296,
+      77.61058737108782
+     ],
+     "end": [
+      13.017862263135035,
+      77.6098548149675
+     ],
+     "from_landmark": "Shadab Nagar",
+     "to_landmark": "4th cross Shadab Nagar",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0010",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0010",
+     "series": "S5313"
+    },
+    "section3_street_id": "W0010",
+    "note": ""
+   }
+  }
+ ]
+}

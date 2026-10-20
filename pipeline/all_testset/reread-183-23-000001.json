@@ -1,0 +1,109 @@
+{
+ "file": "WB-RH--92157753-140 in.pdf + WB-RH-L3-ifms262-82993156-3-52814 RH.pdf",
+ "job_from_filename": "183-23-000001",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "blank page / not a road history sheet",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": []
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0075",
+    "W0208",
+    "W0073",
+    "W0210"
+   ],
+   "street_id": "W0208",
+   "segment_no": "183/S-W0208/S12805",
+   "ward_no": 183,
+   "ward_name": "Chikkalsandra",
+   "zone": "South",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "Near Kamakya",
+   "total_length_m": 199.06,
+   "job_no": "183-23-000001",
+   "work_name": "Improvements to flood affected low laying areas by providing drains, culverts grating slabs, shoulder drains, RCC hume pipes in Chikkalasandra, Syndicate Bank Colony, Deena Bank Colony, Bhuvaneshwarinagar and other areas in Ward No-183.",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/WO/46/2022-23",
+   "work_order_date": "2022-11-03",
+   "extension_days": null,
+   "dlp_from": "2023-12-18",
+   "dlp_to": "2024-12-17",
+   "contractor_name": "MSSONUENGINEERSPROPSRIKCSREEDHARA",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 34.21,
+     "start": [
+      12.92123757902202,
+      77.55159784462222
+     ],
+     "end": [
+      12.92123757902202,
+      77.55191353153465
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "1st C Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    },
+    {
+     "n": 6,
+     "length_m": 164.85,
+     "start": [
+      12.920941633813015,
+      77.55074585554047
+     ],
+     "end": [
+      12.920833477098771,
+      77.55225969010682
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "1st C Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting and RR"
+    }
+   ],
+   "road": {
+    "road_key": "W0208",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "183",
+     "kind": "S",
+     "street_id": "W0208",
+     "series": "S12805"
+    },
+    "section3_street_id": "W0208",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}

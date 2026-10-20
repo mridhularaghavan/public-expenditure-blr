@@ -1,0 +1,159 @@
+{
+ "file": "053-23-000006__1",
+ "job_from_filename": "053-23-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0143",
+    "W0220",
+    "W0218",
+    "W0143",
+    "W0145",
+    "W0222",
+    "W0222",
+    "W0220",
+    "W0218",
+    "W0216",
+    "W0218",
+    "W0143",
+    "W0079",
+    "W0067",
+    "W0063",
+    "W0192"
+   ],
+   "street_id": "W0063",
+   "segment_no": "43/S-W0063/S11873",
+   "ward_no": 43,
+   "ward_name": "Nandini Layout",
+   "zone": "West",
+   "street_name": "9th Main Rd 4th Block",
+   "significant_landmark": "NANDINI LAYOUT AND SURROUNDINGS",
+   "total_length_m": 925.12,
+   "job_no": "053-23-000006",
+   "work_name": "RESURFACING AND ASPHALTING TO BAD REACHES IN WARD NO.53 NANDINI LAYOUT",
+   "sanctioned_amount": 7000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MLP/WO/118/2022-23",
+   "work_order_date": "2023-05-16",
+   "extension_days": 0,
+   "dlp_from": "2023-05-19",
+   "dlp_to": "2026-05-18",
+   "contractor_name": "BRINDACONSTRUCTIONS",
+   "contractor_reg_no": "3726",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 51.41,
+     "start": [
+      13.01334364,
+      77.53229454
+     ],
+     "end": [
+      13.0129209,
+      77.53215372
+     ],
+     "from_landmark": "8844318-5381646",
+     "to_landmark": "021533-523269",
+     "work_type": "Resurfacing",
+     "other_work": "RESURFACING AND ASPHALTIN G"
+    },
+    {
+     "n": 3,
+     "length_m": 104.19,
+     "start": [
+      13.01309179,
+      77.53159717
+     ],
+     "end": [
+      13.01279088,
+      77.53249905
+     ],
+     "from_landmark": "9928638-77.53229454",
+     "to_landmark": "9200414-0772139",
+     "work_type": "Resurfacing",
+     "other_work": "RESURFACING AND ASPHALTIN G"
+    },
+    {
+     "n": 4,
+     "length_m": 224.1,
+     "start": [
+      13.0135709,
+      77.53094673
+     ],
+     "end": [
+      13.01243922,
+      77.5250911
+     ],
+     "from_landmark": "9789498-517177",
+     "to_landmark": "4080731-093144",
+     "work_type": "Resurfacing",
+     "other_work": "RESURFACING AND ASPHALTIN G"
+    },
+    {
+     "n": 6,
+     "length_m": 113.73,
+     "start": [
+      13.01304936,
+      77.53127396
+     ],
+     "end": [
+      13.01336662,
+      77.5223955
+     ],
+     "from_landmark": "2136684-569982",
+     "to_landmark": "6367606-415216",
+     "work_type": "Resurfacing",
+     "other_work": "RESURFACING AND ASPHALTIN G"
+    },
+    {
+     "n": 8,
+     "length_m": 157.91,
+     "start": [
+      13.01331964,
+      77.53255873
+     ],
+     "end": [
+      13.01332454,
+      77.53115896
+     ],
+     "from_landmark": "3683785-402219",
+     "to_landmark": "982944-604011",
+     "work_type": "Resurfacing",
+     "other_work": "RESURFACING AND ASPHALTIN G"
+    },
+    {
+     "n": 9,
+     "length_m": 273.78,
+     "start": [
+      13.01499549,
+      77.53098026
+     ],
+     "end": [
+      13.01418761,
+      77.53336741
+     ],
+     "from_landmark": "3949046-659596",
+     "to_landmark": "94369-582531",
+     "work_type": "Resurfacing",
+     "other_work": "RESURFACING AND ASPHALTIN G"
+    }
+   ],
+   "road": {
+    "road_key": "W0063",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "43",
+     "kind": "S",
+     "street_id": "W0063",
+     "series": "S11873"
+    },
+    "section3_street_id": "W0063",
+    "note": ""
+   }
+  }
+ ]
+}

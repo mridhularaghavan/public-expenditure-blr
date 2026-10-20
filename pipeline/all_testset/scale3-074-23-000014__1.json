@@ -1,0 +1,121 @@
+{
+ "file": "074-23-000014__1",
+ "job_from_filename": "074-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0017",
+    "W0080",
+    "W0072",
+    "W0086",
+    "W0041",
+    "W0030",
+    "W0041",
+    "W0030",
+    "W0041",
+    "W0030"
+   ],
+   "street_id": "W0030",
+   "segment_no": "32/S-W0030/S11954",
+   "ward_no": 32,
+   "ward_name": "Kaval Balrasandra",
+   "zone": "East",
+   "street_name": "1st B Main Rd",
+   "significant_landmark": "Athmanada Colony",
+   "total_length_m": 480.4,
+   "job_no": null,
+   "work_name": "Improvements To Roads & Drain In Athmanada Colony Cross Roads And Surrounding Area In Ward No 74 Kavalbyrasandra",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/PN/TENDAVD/W00192/2022-23",
+   "work_order_date": "2022-02-02",
+   "extension_days": null,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-29",
+   "contractor_name": "CSambasivaReddy",
+   "contractor_reg_no": "BBMP/PWD/ 1844,",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 105.99,
+     "start": [
+      13.023342446937855,
+      77.60037267677112
+     ],
+     "end": [
+      13.024221384352302,
+      77.60074971459335
+     ],
+     "from_landmark": "Dinnur Main Road",
+     "to_landmark": "Ganesha Block",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 207.17,
+     "start": [
+      13.025533272742436,
+      77.6026480225697
+     ],
+     "end": [
+      13.027289976787117,
+      77.6032847220284
+     ],
+     "from_landmark": "Athmananda Colony Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 83.73,
+     "start": [
+      13.026223652728424,
+      77.60341214336165
+     ],
+     "end": [
+      13.026492018660276,
+      77.60268998703224
+     ],
+     "from_landmark": "1st Cross Athmananda Colony",
+     "to_landmark": "3rd Cross Athmananda Colony",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 83.51,
+     "start": [
+      13.026185989335026,
+      77.6033992681633
+     ],
+     "end": [
+      13.02645957633139,
+      77.6026814040125
+     ],
+     "from_landmark": "1st Cross Athmananda Colony",
+     "to_landmark": "2nd Cross Athmananda Colony",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0030",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "32",
+     "kind": "S",
+     "street_id": "W0030",
+     "series": "S11954"
+    },
+    "section3_street_id": "W0030",
+    "note": ""
+   }
+  }
+ ]
+}

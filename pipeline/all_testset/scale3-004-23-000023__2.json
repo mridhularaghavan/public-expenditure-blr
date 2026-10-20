@@ -1,0 +1,67 @@
+{
+ "file": "004-23-000023__2",
+ "job_from_filename": "004-23-000023__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0687",
+    "W0685",
+    "W0675",
+    "W0340"
+   ],
+   "street_id": "W0340",
+   "segment_no": "3/S-W0340/S12404",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Kalikamba road to Attur Main road",
+   "total_length_m": 81.22,
+   "job_no": "004-23-000023",
+   "work_name": "Construction of CC roads in Attur ward No:04 of Yelahanka Satellite Town Sub Division",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-19/WO-02/2023-24",
+   "work_order_date": "2023-10-20",
+   "extension_days": 0,
+   "dlp_from": "2023-12-08",
+   "dlp_to": "2024-12-07",
+   "contractor_name": "AkshayKumarHBAkshayconstructions",
+   "contractor_reg_no": "CBSC2CIVIL86942022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 81.22,
+     "start": [
+      13.099526743756194,
+      77.56615072488786
+     ],
+     "end": [
+      13.09941832862846,
+      77.56689235568047
+     ],
+     "from_landmark": "Kalikamba road to Attur Main road",
+     "to_landmark": "Kalikamba road to Attur Main road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    }
+   ],
+   "road": {
+    "road_key": "W0340",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0340",
+     "series": "S12404"
+    },
+    "section3_street_id": "W0340",
+    "note": ""
+   }
+  }
+ ]
+}

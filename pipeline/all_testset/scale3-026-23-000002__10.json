@@ -1,0 +1,214 @@
+{
+ "file": "026-23-000002__10",
+ "job_from_filename": "026-23-000002__10",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0067",
+    "W0061",
+    "W0059",
+    "W0036",
+    "W0063",
+    "W00575",
+    "W0434",
+    "W0442",
+    "W0440",
+    "W0436",
+    "W0438",
+    "W1093",
+    "W1032"
+   ],
+   "street_id": "W1040",
+   "segment_no": "26/S-W1040/S12148",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "N R I LAYOUT",
+   "total_length_m": 723.24,
+   "job_no": "026-23-000002",
+   "work_name": "Improvements to Roads and Drains, Construction of drain Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26 (Consisting of 3 Works) (Package-5) (GO Sl.No 10, 11 & 12) 1) P&T Layout,Kowdenahalli,Shanthi Layout,New Manjunatha Layout roads and Surrounding area Balance roads2) Sir.M.V Nagara,New Manjunatha Layout,Adithya layout,Priyadarshini Layout,Gangoosa layout,Chandravada Layout,Vinayaka Layout & Surrounding roads in Ward No-26. 3) N.R.I Layout,M.R Riches Garden and Extensions Balance Roads & Surrounding Area roads in Ward No-26",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/NPW/04(05)/06/2022-2023",
+   "work_order_date": "2022-07-12",
+   "extension_days": 0,
+   "dlp_from": "2023-03-27",
+   "dlp_to": "2026-03-27",
+   "contractor_name": "SRIMUNIVENKATAPPAVENKATACHALAPATHI",
+   "contractor_reg_no": "13057",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 43.43,
+     "start": [
+      13.043029471956297,
+      77.67540514469148
+     ],
+     "end": [
+      13.042642746129063,
+      77.67534881830217
+     ],
+     "from_landmark": "w0067",
+     "to_landmark": "w0067",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 2,
+     "length_m": 93.41,
+     "start": [
+      13.043060828077948,
+      77.67426252365114
+     ],
+     "end": [
+      13.04314183137382,
+      77.6751208305359
+     ],
+     "from_landmark": "w0036",
+     "to_landmark": "w0036",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 4,
+     "length_m": 59.89,
+     "start": [
+      13.043013793893987,
+      77.6751583814621
+     ],
+     "end": [
+      13.042582646790816,
+      77.67497867345811
+     ],
+     "from_landmark": "w0063",
+     "to_landmark": "w0063",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 5,
+     "length_m": 222.04,
+     "start": [
+      13.030157448363392,
+      77.68216967582704
+     ],
+     "end": [
+      13.028160996594577,
+      77.6821267604828
+     ],
+     "from_landmark": "w0575",
+     "to_landmark": "w0575",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 6,
+     "length_m": 304.47,
+     "start": [
+      13.017248169552229,
+      77.6837280392647
+     ],
+     "end": [
+      13.016937188749424,
+      77.6865202188492
+     ],
+     "from_landmark": "w1032",
+     "to_landmark": "w1032",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    }
+   ],
+   "road": {
+    "road_key": "W1040",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W1040",
+     "series": "S12148"
+    },
+    "section3_street_id": "W1040",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": 26,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": "026-23-000002",
+   "work_name": "Improvements to Roads and Drains, Construction of drain, Restoration and Resurfacing to Cauvery water supply and U.G.D. Pipeline Laying Roads and Drains at Different Layouts & surrounding area roads of Ramamurthynagara in Ward No.26 (Consisting of 3 Works) (Package-5) (GO Sl.No 10, 11 & 12) 1) P&TLayout,Kowdenahalli,Shanthi Layout,New Manjunatha Layout roads and Surrounding area Balance roads 2) Sir.M.V Nagara,New Manjunatha Layout,Adithya layout,Priyadarshini Layout,Gangoosa layout,Chandravada Layout,Vinayaka Layout & Surrounding roads in Ward No-26. 3) N.R.I Layout,M.R Riches Garden and Extensions Balance Roads & Surrounding Area roads in Ward No-26.",
+   "sanctioned_amount": 150000000,
+   "sanctioned_year": "2022-2023",
+   "work_order_no": "EE/KPD/TND/NPW/04(05)/06/2022-23",
+   "work_order_date": "2022-09-27",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": "Sri.Munivenkatappa Venkatachalapathi",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Asphalt Road",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

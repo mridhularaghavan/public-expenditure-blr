@@ -1,0 +1,155 @@
+{
+ "file": "046-23-000007__1",
+ "job_from_filename": "046-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0122",
+    "W0079",
+    "W0081",
+    "W0077",
+    "W0085",
+    "W0081",
+    "W0148",
+    "W0105",
+    "W0146",
+    "W0105",
+    "W0212",
+    "W0205"
+   ],
+   "street_id": "W0081",
+   "segment_no": "129/S-W0081/S3143",
+   "ward_no": 129,
+   "ward_name": "Jnana Bharathi Ward",
+   "zone": "RR Nagara",
+   "street_name": null,
+   "significant_landmark": "main",
+   "total_length_m": 869.02,
+   "job_no": "046-23-000007",
+   "work_name": "Maintenance and Improvements of selected Roads at Gangothri layout, Kandaya Badavane, Kebbehalla surrounding areas in ward No.46 Sir M Vishweshwaraiah for the year 2022-23",
+   "sanctioned_amount": 10000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/RRND/Wo.No/000097/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2023-05-06",
+   "dlp_to": "2028-05-05",
+   "contractor_name": "SrinivasK",
+   "contractor_reg_no": "CBSC1CIVIL179122022",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 195.61,
+     "start": [
+      12.984512033927547,
+      77.50362306833269
+     ],
+     "end": [
+      12.984049421486827,
+      77.50536382198335
+     ],
+     "from_landmark": "Maramma Temple road",
+     "to_landmark": "W0087",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 11,
+     "length_m": 155.77,
+     "start": [
+      12.984201012098998,
+      77.50488236546518
+     ],
+     "end": [
+      12.985573164249482,
+      77.50516802072526
+     ],
+     "from_landmark": "W0122",
+     "to_landmark": "CH 155",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 4,
+     "length_m": 166.44,
+     "start": [
+      12.983746239985074,
+      77.50764906406403
+     ],
+     "end": [
+      12.98328623975881,
+      77.50911086797716
+     ],
+     "from_landmark": "Kebbehalla main road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 2,
+     "length_m": 84.74,
+     "start": [
+      12.984028512429628,
+      77.5077509880066
+     ],
+     "end": [
+      12.983790671780023,
+      77.50849395990373
+     ],
+     "from_landmark": "Kebbehalla Main Road",
+     "to_landmark": "W0105",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 6,
+     "length_m": 26.76,
+     "start": [
+      12.982456407651629,
+      77.50926107168199
+     ],
+     "end": [
+      12.982424390451813,
+      77.5095058232546
+     ],
+     "from_landmark": "W0199",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete road"
+    },
+    {
+     "n": 8,
+     "length_m": 34.16,
+     "start": [
+      12.982877204751485,
+      77.5095534324646
+     ],
+     "end": [
+      12.982572714995829,
+      77.50951185822488
+     ],
+     "from_landmark": "SWD",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0081",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "129",
+     "kind": "S",
+     "street_id": "W0081",
+     "series": "S3143"
+    },
+    "section3_street_id": "W0081",
+    "note": ""
+   }
+  }
+ ]
+}

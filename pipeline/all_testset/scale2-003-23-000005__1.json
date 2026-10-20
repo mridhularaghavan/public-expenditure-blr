@@ -1,0 +1,87 @@
+{
+ "file": "003-23-000005__1",
+ "job_from_filename": "003-23-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0355",
+    "W0429",
+    "W0381",
+    "W0421",
+    "W0409",
+    "W0411",
+    "W0423",
+    "W"
+   ],
+   "street_id": "W0355",
+   "segment_no": "3/S-W0355/S015700",
+   "ward_no": 3,
+   "ward_name": "Atturu",
+   "zone": "YELAHANKA",
+   "street_name": "NA, 2nd Crs, V S T Opposite, 5th Crs, 1st Crs, 4th Crs",
+   "significant_landmark": "Shivamandir road ward No:03",
+   "total_length_m": 502.71,
+   "job_no": "003-23-000005",
+   "work_name": "Improvements to roads, drains and other developmental works at Shivamandira road, Mathru layout, Sharada Nagar, Judicial Layout and Surrounding Areas",
+   "sanctioned_amount": 129500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/YNK-D/EPMT-06/WO-32/2022-23",
+   "work_order_date": "2022-09-03",
+   "extension_days": null,
+   "dlp_from": "2023-02-01",
+   "dlp_to": "2026-02-01",
+   "contractor_name": "GOPI REDDY",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 34.63,
+     "start": [
+      13.107875,
+      77.570916
+     ],
+     "end": [
+      13.107567,
+      77.570856
+     ],
+     "from_landmark": "WO335",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": 468.08,
+     "start": [
+      13.107802,
+      77.573599
+     ],
+     "end": [
+      13.106484,
+      77.5777
+     ],
+     "from_landmark": "WO226",
+     "to_landmark": "END",
+     "work_type": null,
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": "W0355",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "3",
+     "kind": "S",
+     "street_id": "W0355",
+     "series": "S015700"
+    },
+    "section3_street_id": "W0355",
+    "note": ""
+   }
+  }
+ ]
+}

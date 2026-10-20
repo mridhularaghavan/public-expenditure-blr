@@ -1,0 +1,224 @@
+{
+ "file": "135-23-000006__1",
+ "job_from_filename": "135-23-000006__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0002",
+    "W0010",
+    "W0012",
+    "W0008",
+    "W0014",
+    "W0018",
+    "W0004",
+    "W0006",
+    "W0020",
+    "W0022",
+    "W0024",
+    "W0005",
+    "W0154",
+    "W0156",
+    "W0148",
+    "W0152",
+    "W0150",
+    "W0153",
+    "W0149",
+    "W0167",
+    "W0151",
+    "W0143",
+    "W0139",
+    "W0173",
+    "W0171",
+    "W0141",
+    "W0147",
+    "W0169",
+    "W0165",
+    "W0161",
+    "W0163",
+    "W0159",
+    "W0157",
+    "W0155"
+   ],
+   "street_id": "W0154",
+   "segment_no": "95/S-W0154/S12171",
+   "ward_no": 95,
+   "ward_name": "Subhash Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "Subhashnagar Srroundings",
+   "total_length_m": 1104.17,
+   "job_no": "135-23-000006",
+   "work_name": "Comprehensive Development Works and Allied in Arundathinagar Slum Swachanthrapalya Sanjayanagar Slum and Surrounding Slums Connecting Roads in Ward no-95 and 96 PKG 1",
+   "sanctioned_amount": 22850000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/Online WO/101/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-07-18",
+   "dlp_to": "2024-07-17",
+   "contractor_name": "AishwaryainfrastructureanddevelopersRchandru",
+   "contractor_reg_no": "CBSC1CIVIL159032020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 438.07,
+     "start": [
+      12.996222619078127,
+      77.56721190323258
+     ],
+     "end": [
+      12.993444930654062,
+      77.56879759979245
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 2,
+     "length_m": 666.1,
+     "start": [
+      12.988065568763647,
+      77.5680068583946
+     ],
+     "end": [
+      12.987995873132402,
+      77.56844816155301
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    }
+   ],
+   "road": {
+    "road_key": "W0154",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "95",
+     "kind": "S",
+     "street_id": "W0154",
+     "series": "S12171"
+    },
+    "section3_street_id": "W0154",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0150",
+    "W0099",
+    "W0164",
+    "W0170",
+    "W0190",
+    "W0212",
+    "W0198",
+    "W0145",
+    "W0192",
+    "W0202",
+    "W0053",
+    "W0114",
+    "W0061",
+    "W0059",
+    "W0057",
+    "W0112",
+    "W0014",
+    "W0010",
+    "W0110",
+    "W0108",
+    "W0106",
+    "W0073",
+    "I0184"
+   ],
+   "street_id": "W0150",
+   "segment_no": "96/S-W0150/S12172",
+   "ward_no": 96,
+   "ward_name": "Okalipura",
+   "zone": "West",
+   "street_name": "1st Main Rd 2nd Stage Okalipura",
+   "significant_landmark": "Okalipura Surroundings",
+   "total_length_m": 1099.84,
+   "job_no": "135-23-000006",
+   "work_name": "Comprehensive Development Works and Allied in Arundathinagar Slum Swachanthrapalya Sanjayanagar Slum ans Surrounding Slums Connecting Roads in Ward no-95 and 96 PKG 1",
+   "sanctioned_amount": 22850000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE(GNR)/Online WO/101/2022-23",
+   "work_order_date": "2023-03-27",
+   "extension_days": 0,
+   "dlp_from": "2023-07-18",
+   "dlp_to": "2024-07-17",
+   "contractor_name": "AishwaryainfrastructureanddevelopersRchandru",
+   "contractor_reg_no": "CBSC1CIVIL159032020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 266.48,
+     "start": [
+      12.9826433115314,
+      77.56813276453573
+     ],
+     "end": [
+      12.985037575691466,
+      77.56802546177828
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 3,
+     "length_m": 162.3,
+     "start": [
+      12.975701467468646,
+      77.56253227094075
+     ],
+     "end": [
+      12.977160152531603,
+      77.56258592231949
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Roads work"
+    },
+    {
+     "n": 1,
+     "length_m": 671.06,
+     "start": [
+      12.988485804446674,
+      77.56577422184924
+     ],
+     "end": [
+      12.987335181761667,
+      77.5664836123379
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Road",
+     "other_work": "Road work"
+    }
+   ],
+   "road": {
+    "road_key": "W0150",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "96",
+     "kind": "S",
+     "street_id": "W0150",
+     "series": "S12172"
+    },
+    "section3_street_id": "W0150",
+    "note": ""
+   }
+  }
+ ]
+}

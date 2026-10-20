@@ -1,0 +1,157 @@
+{
+ "file": "087-23-000004__1",
+ "job_from_filename": "087-23-000004__1",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W1023",
+    "W0998",
+    "W0994",
+    "W1004",
+    "W0992",
+    "W1000",
+    "W1002",
+    "W0884"
+   ],
+   "street_id": "W0995",
+   "segment_no": "26/S-W0995/S7577",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": 183.89,
+   "job_no": "087-23-000004",
+   "work_name": "Improvements to Drains and Roads in Chandravadan Layout Surrounding Area in ward No-87 Medahalli",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/09/68/299/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2025-03-25",
+   "dlp_to": "2023-06-24",
+   "contractor_name": "Raghup",
+   "contractor_reg_no": "CBSC1CIVIL123172020",
+   "segments": [
+    {
+     "n": 4,
+     "length_m": 183.89,
+     "start": [
+      13.015000736483598,
+      77.68155276775362
+     ],
+     "end": [
+      13.01664188728979,
+      77.68176198005678
+     ],
+     "from_landmark": "Towards Ramamurthy Nagar",
+     "to_landmark": "Old Manjunath Layout",
+     "work_type": "Others",
+     "other_work": "Missing Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0995",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0995",
+     "series": "S7577"
+    },
+    "section3_street_id": "W0995",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0691",
+   "segment_no": "26/S-W0691/S11724",
+   "ward_no": 26,
+   "ward_name": "Ramamurthy Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "8th Crs",
+   "significant_landmark": null,
+   "total_length_m": 109.68,
+   "job_no": "087-23-000004",
+   "work_name": "Improvements to Drains and Roads In Chandravadan Layout Surrounding Area In Ward No-87 Medahalli",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/KPD/TND/NPW/09/68/299/2022-23",
+   "work_order_date": "2023-03-24",
+   "extension_days": 0,
+   "dlp_from": "2025-03-25",
+   "dlp_to": "2023-06-24",
+   "contractor_name": "Raghup",
+   "contractor_reg_no": "CBSC1CIVIL123172020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 109.68,
+     "start": [
+      13.020661092887716,
+      77.68341422080995
+     ],
+     "end": [
+      13.019688963310376,
+      77.683242559433
+     ],
+     "from_landmark": "To Palya Main Road",
+     "to_landmark": "End",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0691",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "26",
+     "kind": "S",
+     "street_id": "W0691",
+     "series": "S11724"
+    },
+    "section3_street_id": "W0691",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": false,
+   "actual_document_type": "Certificate letter",
+   "header_street_ids": [],
+   "street_id": null,
+   "segment_no": null,
+   "ward_no": null,
+   "ward_name": null,
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": null,
+   "sanctioned_amount": null,
+   "sanctioned_year": null,
+   "work_order_no": null,
+   "work_order_date": null,
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "neither field readable"
+   }
+  }
+ ]
+}

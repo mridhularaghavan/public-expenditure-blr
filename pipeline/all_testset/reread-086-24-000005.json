@@ -1,0 +1,121 @@
+{
+ "file": "WB-RH--86306646-road history.pdf",
+ "job_from_filename": "086-24-000005",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0957",
+    "W0959",
+    "W0973",
+    "W0969",
+    "W0959",
+    "W0971",
+    "W0951",
+    "W0965",
+    "W0967"
+   ],
+   "street_id": "W0957",
+   "segment_no": "25/S-W0957/S13344",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Vaddarapalya",
+   "total_length_m": 349.53,
+   "job_no": "086-24-000005",
+   "work_name": "Improvents to roads & drains at cauvery nagara (vaddarapalya) at census block number 34 of census 2011 in Chelkere ward no-86",
+   "sanctioned_amount": 1286000,
+   "sanctioned_year": "2023-2024",
+   "work_order_no": "EE / KPD / NPW /07(2)/47/2023-2024",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-07-10",
+   "dlp_to": "2025-07-10",
+   "contractor_name": "sriprakashnaik",
+   "contractor_reg_no": "BBMP/PWD): 117730",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 38.36,
+     "start": [
+      13.038163998920693,
+      77.64437198638917
+     ],
+     "end": [
+      13.037819074536202,
+      77.6443773508072
+     ],
+     "from_landmark": "Relince smart point 1st cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "CC Road and RCC Culvert"
+    },
+    {
+     "n": 2,
+     "length_m": 39.25,
+     "start": [
+      13.038137868302334,
+      77.64468044042589
+     ],
+     "end": [
+      13.037785104684444,
+      77.64466702938081
+     ],
+     "from_landmark": "Relince smart point 2nd cross",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "CC Road and RCC Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 90.24,
+     "start": [
+      13.04093905488,
+      77.64558970928194
+     ],
+     "end": [
+      13.04013423959566,
+      77.64548242092133
+     ],
+     "from_landmark": "1st cross Doddamma Chikkayalappa Road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Asphalt Road"
+    },
+    {
+     "n": 4,
+     "length_m": 181.68,
+     "start": [
+      13.039010629462172,
+      77.6437819004059
+     ],
+     "end": [
+      13.038906107329856,
+      77.6454555598831
+     ],
+     "from_landmark": "Vaddarapalya main",
+     "to_landmark": "Bus Stop",
+     "work_type": "Others",
+     "other_work": "Desilting of drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0957",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W0957",
+     "series": "S13344"
+    },
+    "section3_street_id": "W0957",
+    "note": ""
+   }
+  }
+ ],
+ "_source": "gap_reextract.py \u2014 re-read from documents.json's WB-RH URLs with the corrected prompt"
+}
