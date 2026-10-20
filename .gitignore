@@ -41,12 +41,17 @@ pipeline/testset_png2/
 # python
 __pycache__/
 
+# all_testset/ IS tracked (20 Oct 2026). build_roads.py reads it through the
+# rh_extracted_current symlink, and the second machine had no copy of the 20 Oct
+# reads, so roads.json could only be rebuilt on one machine. Keep it in git.
+# A stale local copy is parked as all_testset.stale-*/ before pulling.
+pipeline/*.stale-*/
+
 # merged working sets — pure copies of the tracked extraction dirs, rebuilt by:
 #   python3 pipeline/convert_old_extraction.py
 #   mkdir -p pipeline/all_testset && for f in pipeline/scale_testset/*.json; do cp "$f" "pipeline/all_testset/scale-$(basename $f)"; done
 #   for f in pipeline/testset/*.json; do cp "$f" "pipeline/all_testset/govind-$(basename $f)"; done
 #   cp pipeline/testset_from_pilot/*.json pipeline/all_testset/
-pipeline/all_testset/
 pipeline/all_tender_link/
 /jira ticket maker
 *.docx
