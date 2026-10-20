@@ -358,6 +358,9 @@ def cmd_report(_a):
         # zeros, e.g. job 054-23-000004 as "54-23-04". A weak but useful
         # tiebreaker when nothing inside the document self-identifies it.
         ward, fy, serial = job.split("-")
+        ward = re.sub(r"\D", "", ward)    # some job numbers carry a letter: o017-23-000001
+        if not ward or not serial.isdigit():
+            return False
         pat = rf"{int(ward)}[-_ ]?{fy}[-_ ]?0*{int(serial)}\b"
         return re.search(pat, filename, re.IGNORECASE) is not None
 
