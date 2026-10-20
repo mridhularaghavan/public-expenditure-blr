@@ -467,6 +467,24 @@ def main() -> None:
                                else "medium"),
                 "source_slot": "WB-CC",
             }
+            # extract_cc.py judged the final cost against whatever sanction it
+            # had then, often the certificate's own. The card shows the Road
+            # History sanction, so judge again against that one, with the same
+            # 0.4-1.6 band. Outside it, the certificate is almost always a
+            # package's or another work's: keep the date, drop the money.
+            comp, sanc = entry["completion"], entry.get("sanctioned")
+            final = comp["final_cost"]
+            if final and sanc and not cc.get("corrected"):
+                ratio = final / sanc
+                if not 0.40 <= ratio <= 1.60:
+                    comp.update(final_cost=None, saving=None, excess=None,
+                                verdict="rejected", confidence="low",
+                                note=f"final cost on the certificate is {ratio:.2f}x "
+                                     f"this work's sanction: likely a package or "
+                                     f"another work's figure")
+                    tally["completion_money_rejected"] += 1
+                elif "inconsistent" not in (comp["verdict"] or ""):
+                    comp["verdict"] = "overran" if final > sanc else "under sanction"
             # A field checked against the page by eye is no longer a model
             # guess. Say so, and say why.
             fix = cc.get("corrected")
