@@ -206,7 +206,7 @@ def cross_check(doc) -> None:
       came from a letter for another work filed under this job. Demote to low:
       build_roads.py shows only high and medium.
     * Where nothing printed survives, add the tender matched by work name +
-      contractor among bidders + date (pipeline/wo_register/name_bidder_match.py).
+      contractor is the KPPP winner + date (pipeline/wo_register/name_bidder_match.py).
     """
     import sys
     sys.path.insert(0, str(HERE / "pipeline" / "wo_register"))
@@ -237,7 +237,7 @@ def cross_check(doc) -> None:
             "indent": re.search(r"INDENT(\d+)", r.tender_number).group(1),
             "tender_number": r.tender_number, "title": r.title, "published": r.published,
             "calls": int(r.calls), "printed_as": None, "matched": True,
-            "methods": ["matched by work name, contractor among bidders, and date; not printed"],
+            "methods": ["matched by work name, contractor is the KPPP winner, and date; not printed"],
             "name_score": float(r.name_score),
             "confidence": "medium",
         })

@@ -2,7 +2,8 @@
 
 Three checks, all from data already on disk (no model, no downloads):
   1. work name  - the job's work description vs the tender title
-  2. bidder     - the contractor paid is among the tender's bidders
+  2. bidder     - the contractor paid is the tender's KPPP winner
+                (KPPP lists only the winner, not every bidder)
   3. date       - the tender was published before the work order, within 15 months
 
     python3 name_bidder_match.py test    blind test on jobs whose tender number IS printed
