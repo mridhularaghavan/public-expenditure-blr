@@ -66,6 +66,13 @@ def _path(var: str, default: Path) -> Path:
 
 
 TESTSET = _path("RH_EXTRACTED", ROOT / "pipeline" / "rh_extracted_current")
+
+# The site covers works whose job number carries FY 2022-23 to 2025-26
+# ("115-23-000014": 23 = FY 2022-23). Older sheets were read during the
+# pilots and stay in the extracts, but are not published. A job number with
+# no readable year is not published either: its year cannot be shown.
+PUBLISH_FY_CODES = {"23", "24", "25", "26"}
+JOB_FY = re.compile(r"-(\d\d)-\d+$")
 OUT = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 CONTRACTS = ROOT / "data" / "contracts.json"
 WORK_ORDERS = ROOT / "data" / "work_orders.json"
@@ -791,6 +798,9 @@ def main() -> None:
         raise SystemExit(f"no extractions at {TESTSET} — "
                          f"run pilot/extract_testset.py first")
     sheets, dupes = load_sheets()
+    in_fy = lambda s: (m := JOB_FY.search(str(s["_job"] or ""))) and m.group(1) in PUBLISH_FY_CODES
+    out_of_scope = [s for s in sheets if not in_fy(s)]
+    sheets = [s for s in sheets if in_fy(s)]
     segs = load_segments(sheets)
     clusters = sorted(cluster(segs),
                       key=lambda c: -len({s["job"] for s in c}))
@@ -817,6 +827,9 @@ def main() -> None:
             # Sheets read twice under two file names, and dropped. Not a
             # data loss: the better read of each pair is kept.
             "sheets_dropped_as_duplicates": len(dupes),
+            # Read, kept in the extracts, but outside FY 2022-23 to 2025-26.
+            "sheets_outside_fy_scope": len(out_of_scope),
+            "works_outside_fy_scope": len({s["_job"] for s in out_of_scope}),
             # Works that actually landed on a road. The sheet count is higher:
             # a sheet whose segments all failed the coordinate check places no
             # work anywhere, and must not be counted as if it did.
