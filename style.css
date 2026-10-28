@@ -537,3 +537,12 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   font-weight:400;line-height:1.4}
 .legend:has(.legend-note:not([hidden])){flex-wrap:wrap;row-gap:6px;
   max-width:380px;border-radius:var(--r-card)}
+
+/* Marker mode: a count bubble standing for the roads beneath it. Ink, like a
+   road with one recorded work; a violet ring when any of them is still
+   under liability. */
+.roadcluster{display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--ink);color:var(--ink-on-dark);
+  font:600 var(--t-caption)/1 var(--font);font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 3px var(--paper)}
+.roadcluster.live{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--liable)}

@@ -26,7 +26,18 @@ let MAPMODE = (() => {
   } catch (e) { return 'lines'; }
 })();
 const LINE_ZOOM = 16;
-let dots = {}, lineGroups = {};
+let dots = {}, lineGroups = {}, cluster = null;
+
+// A count bubble. Size steps with the count; a violet ring when any road
+// inside it is still under liability, the same meaning violet has elsewhere.
+function clusterIcon(c) {
+  const n = c.getChildCount();
+  const s = n < 10 ? 30 : n < 100 ? 38 : n < 1000 ? 46 : 54;
+  const live = c.getAllChildMarkers().some(m => m.options.liable);
+  return L.divIcon({ className: 'roadcluster' + (live ? ' live' : ''),
+    iconSize: [s, s],
+    html: '<span>' + (n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n) + '</span>' });
+}
 
 // Where a road's dot goes: the midpoint of the recorded segment nearest the
 // middle of all of them. The dot always sits on a stretch BBMP recorded,
@@ -346,7 +357,7 @@ function init() {
 
   // The panel owns the top left, so zoom sits bottom right, above the legend.
   map = L.map('map', { zoomControl: false, attributionControl: true,
-    zoomSnap: .5, preferCanvas: true });
+    zoomSnap: .5, preferCanvas: true, maxZoom: 20 });  // clustering needs a maxZoom
   L.control.zoom({ position: 'bottomright' }).addTo(map);
   map.attributionControl.setPrefix('');
   // OpenFreeMap "Liberty": blue water, green parks, pale roads. Free, with
@@ -376,7 +387,13 @@ function init() {
   const street = () => map.getContainer().classList.toggle('street', map.getZoom() >= 14);
   map.on('zoomend', street); street();
 
-  if (MAPMODE === 'markers') map.on('zoomend', paint);
+  if (MAPMODE === 'markers') {
+    map.on('zoomend', paint);
+    // Nearby dots merge into one count bubble; a click on it zooms in until
+    // it splits. The bubble counts roads, not works.
+    cluster = L.markerClusterGroup({ showCoverageOnHover: false,
+      maxClusterRadius: 60, chunkedLoading: true, iconCreateFunction: clusterIcon });
+  }
 
   const all = [];
   ROADS.forEach(r => {
@@ -388,12 +405,12 @@ function init() {
     if (MAPMODE === 'markers') {
       lineGroups[r.road_id] = lg;
       const p = dotPoint(r);
-      if (p) dots[r.road_id] = L.circleMarker(p, { radius: 4 })
+      if (p) dots[r.road_id] = L.circleMarker(p, { radius: 4,
+          liable: r.summary.dlp_status === 'ACTIVE' })
         .bindTooltip('<b>' + esc(r.name) + '</b> · ' + r.summary.n_works
           + (r.summary.n_works > 1 ? ' works' : ' work')
           + '<br>Approximate position. Zoom in for the recorded stretch.')
-        .on('click', () => openRoad(r.road_id))
-        .addTo(g);
+        .on('click', () => openRoad(r.road_id));
     }
     // Two lines per segment. The outer casing carries the state that is about
     // the contract - still liable, or chosen - and the inner line carries the
@@ -415,6 +432,7 @@ function init() {
     groups[r.road_id] = g;
   });
 
+  if (cluster) cluster.addLayers(Object.values(dots));
   home = L.latLngBounds(all);
   // Frame the whole record on first paint. Leaflet measures itself before the
   // panel has finished laying out, so this has to run more than once - but a
@@ -599,8 +617,6 @@ function paint() {
       if (near && !g.hasLayer(lg)) g.addLayer(lg);
       if (!near && g.hasLayer(lg)) g.removeLayer(lg);
       if (dot) {
-        if (near && g.hasLayer(dot)) g.removeLayer(dot);
-        if (!near && !g.hasLayer(dot)) g.addLayer(dot);
         if (!near) dot.setStyle(linked
           ? { radius: 5, color: C_WASH, weight: 1.5, fillColor: C_LINKED, fillOpacity: 1 }
           : sel ? { radius: 3, color: C_QUIET, weight: 0, fillColor: C_QUIET, fillOpacity: .5 }
@@ -616,6 +632,13 @@ function paint() {
       (lines[r.road_id] || []).forEach(l => l.bringToFront());
     }
   });
+  // The dots, bubbles included, live in one cluster layer: on the map only
+  // while zoomed out.
+  if (cluster) {
+    const far = map.getZoom() < LINE_ZOOM;
+    if (far && !map.hasLayer(cluster)) map.addLayer(cluster);
+    if (!far && map.hasLayer(cluster)) map.removeLayer(cluster);
+  }
 }
 
 // ---------------------------------------------------------------- finding
@@ -638,6 +661,11 @@ function passes(r) {
 function apply() {
   const vis = ROADS.filter(passes);
   const ids = new Set(vis.map(r => r.road_id));
+  // Bubbles count only what passes the search and filters.
+  if (cluster) {
+    cluster.clearLayers();
+    cluster.addLayers(vis.map(r => dots[r.road_id]).filter(Boolean));
+  }
   ROADS.forEach(r => {
     const on = ids.has(r.road_id);
     if (on && !map.hasLayer(groups[r.road_id])) groups[r.road_id].addTo(map);
