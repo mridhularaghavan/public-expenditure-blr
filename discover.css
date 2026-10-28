@@ -1,0 +1,117 @@
+/* Discovery page. Same atlas as the map: the page sits on the sea-blue desk,
+   white panes carry the words, and the one circle is the map itself, drawn
+   in its own land and water colours. Every colour comes from
+   design-tokens.css. Vermilion and violet mean "worked twice" and "still
+   liable" on the map, so nothing here uses them: the status of an answer is
+   shown by shape (filled, pale, dashed), never by hue. */
+
+body{background:var(--canvas)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.dv{max-width:1120px;margin:0 auto;
+  padding-block:var(--s6) var(--s7);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:var(--s5)}
+
+/* --- the top: the pane, and the map as a circle ------------------------- */
+.dv-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:center}
+.dv-pane{background:var(--paper);border-radius:var(--r-pane);box-shadow:var(--lift);
+  padding:var(--s6);display:grid;gap:var(--s4);min-width:0}
+.dv-pane h1{font-size:44px;line-height:1.02}
+.dv-lead{margin:0;font-size:var(--t-lead);line-height:1.45;max-width:36em;text-wrap:pretty}
+.dv-scope{margin:0;font-size:var(--t-caption);color:var(--gray)}
+
+.dv-find{display:flex;gap:var(--s2);max-width:560px}
+.dv-find input{flex:1;min-width:0;font:inherit;font-size:var(--t-body);color:var(--ink);
+  background:var(--paper-2);border:0;border-radius:var(--r-control);padding:12px 20px}
+.dv-find input::placeholder{color:var(--gray)}
+.dv-find button{font:inherit;font-weight:500;border:0;border-radius:var(--r-control);
+  background:var(--ink);color:var(--ink-on-dark);padding:12px 22px;cursor:pointer}
+.dv-find button:hover{filter:brightness(1.25)}
+
+/* The circle is the map's geofence in miniature: land inside, the dashed
+   BBMP edge, the number of works on it. Pressing it opens the map. */
+.dv-globe{width:260px;aspect-ratio:1;max-width:100%;border-radius:50%;
+  background:var(--land);box-shadow:0 0 0 10px var(--paper),var(--lift);
+  outline:1.5px dashed var(--fence-edge);outline-offset:-18px;
+  display:grid;place-content:center;justify-items:center;text-align:center;gap:var(--s1);
+  padding:var(--s6);color:var(--ink);text-decoration:none;transition:transform .2s}
+.dv-globe:hover{transform:scale(1.02)}
+.dv-globe:focus-visible{outline:var(--focus);outline-offset:4px}
+.dv-globe-n{font-size:56px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.dv-globe-t{font-size:var(--t-caption);line-height:1.35;max-width:15ch}
+.dv-globe-go{margin-top:var(--s2);font-size:var(--t-caption);font-weight:500;
+  background:var(--ink);color:var(--ink-on-dark);border-radius:var(--r-control);padding:6px 14px}
+
+/* --- status pills: shape carries the meaning ---------------------------- */
+.pill{display:inline-block;font-style:normal;font-size:var(--t-micro);font-weight:500;
+  border-radius:var(--r-control);padding:3px 10px;white-space:nowrap;line-height:1.4}
+.pill-yes{background:var(--ink);color:var(--ink-on-dark)}
+.pill-part{background:var(--paper-3);color:var(--ink)}
+.pill-no{background:transparent;color:var(--ink);outline:1.5px dashed var(--ink);outline-offset:-1.5px}
+
+.dv-legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);font-size:var(--t-caption);color:var(--ink)}
+.dv-legend span{display:inline-flex;align-items:center;gap:var(--s2)}
+
+/* --- the ten cards ----------------------------------------------------- */
+.dv-cards{list-style:none;margin:0;padding:0;display:grid;gap:var(--s4);
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{background:var(--paper);border-radius:var(--r-card);padding:var(--s5);
+  display:grid;gap:var(--s3);align-content:start;min-width:0}
+.card.open{grid-column:1/-1}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)}
+.card-q{font-size:var(--t-title);font-weight:600;line-height:1.3;text-wrap:balance;margin:0}
+.card-q .n{color:var(--gray);font-weight:500;margin-right:6px;font-variant-numeric:tabular-nums}
+.card-big{display:flex;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.card-big b{font-size:36px;font-weight:500;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.card-big span{font-size:var(--t-small);color:var(--gray)}
+.card-say{margin:0;font-size:var(--t-small);line-height:1.5;color:var(--ink)}
+.card-say b{font-weight:600;font-variant-numeric:tabular-nums}
+
+.card-more{justify-self:start;font:inherit;font-size:var(--t-caption);font-weight:500;color:var(--ink);
+  background:var(--paper-2);border:0;border-radius:var(--r-control);padding:6px 14px;cursor:pointer}
+.card-more:hover{background:var(--paper-3)}
+.card-detail{display:grid;gap:var(--s4);padding-top:var(--s2);border-top:var(--border)}
+.card-detail[hidden]{display:none}
+.charts{display:grid;gap:var(--s5);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.chart h3{font-size:var(--t-small);font-weight:600;margin:0 0 var(--s2)}
+.key{display:flex;gap:var(--s4);font-size:var(--t-micro);color:var(--gray);margin-bottom:var(--s2)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:6px}
+.bar-row{display:grid;grid-template-columns:minmax(0,10.5rem) minmax(0,1fr);gap:var(--s3);align-items:center;
+  font-size:var(--t-caption)}
+.bar-lab{line-height:1.25;overflow-wrap:anywhere}
+.bar-set{display:grid;gap:2px;min-width:0}
+.bar-line{display:flex;align-items:center;gap:6px;min-width:0}
+.bar{height:12px;border-radius:0 4px 4px 0;min-width:2px;flex:none}
+.bar-v{color:var(--gray);white-space:nowrap;font-variant-numeric:tabular-nums}
+.c0{background:var(--ink)}
+.c1{background:var(--gray-2)}
+.c-flag{background:var(--ink)}
+.c-quiet{background:var(--rule-2)}
+.note{margin:0;font-size:var(--t-caption);color:var(--gray);line-height:1.5;max-width:70ch}
+.missing{margin:0;font-size:var(--t-caption);line-height:1.5;max-width:70ch;
+  padding:var(--s3) var(--s4);border-radius:12px;outline:1.5px dashed var(--rule-2);outline-offset:-1.5px}
+.missing b{font-weight:600}
+
+.cover{width:100%;border-collapse:collapse;font-size:var(--t-caption);font-variant-numeric:tabular-nums}
+.cover th,.cover td{padding:6px 8px;text-align:right;border-bottom:var(--border);white-space:nowrap}
+.cover th:first-child,.cover td:first-child{text-align:left}
+.cover th{font-weight:500;color:var(--gray)}
+.table-wrap{overflow-x:auto}
+
+.dv-foot{display:grid;gap:var(--s2);font-size:var(--t-caption);color:var(--ink);max-width:80ch}
+.dv-foot p{margin:0;line-height:1.5}
+.dv-foot a{color:var(--ink);font-weight:500}
+
+@media (max-width:760px){
+  .dv-top{grid-template-columns:1fr}
+  .dv-globe{width:190px;justify-self:center;padding:var(--s5)}
+  .dv-globe-n{font-size:44px}
+  .dv-pane{padding:var(--s5)}
+  .dv-pane h1{font-size:34px}
+  .dv-find{flex-direction:column}
+  .bar-row{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.dv-globe{transition:none}}

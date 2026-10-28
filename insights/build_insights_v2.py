@@ -140,7 +140,7 @@ R = json.load(open("ped-map/data/roads.json"))["roads"]
 W = pd.DataFrame({w["job_number"]: w for rd in R for w in rd["works"]}.values()).set_index("job_number")
 for k in ("dlp_from", "dlp_to", "work_order_date"):
     W[k] = pd.to_datetime(W[k], errors="coerce")
-F["map_works"] = len(W)
+F["map_works"] = len(W); F["map_roads"] = len(R)
 seg = pd.DataFrame([(w["job_number"], sg.get("n"), sg.get("len") or 0) for rd in R for w in rd["works"]
                     for sg in w.get("segments_here", [])], columns=["job", "n", "len"]).drop_duplicates(["job", "n"])
 F["km_total"] = round(seg.len.sum() / 1000)
@@ -190,4 +190,9 @@ F["ward_only_works"] = ww["counts"]["placed_at_ward"]
 
 pd.DataFrame([{"key": k, "value": v} for k, v in F.items()]).to_csv(S / "data/facts_v2.csv", index=False)
 pd.DataFrame(B).to_csv(S / "data/breakdowns_v2.csv", index=False)
+# The site's discovery page (discover.html) reads the same figures.
+clean = lambda d: {k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in d.items()}
+(S.parent / "data/insights.json").write_text(json.dumps(
+    {"generated": pd.Timestamp.today().date().isoformat(), "facts": F, "breakdowns": [clean(b) for b in B]},
+    ensure_ascii=False, separators=(",", ":"), default=int))
 print(json.dumps(F, indent=0, default=str))

@@ -511,6 +511,11 @@ function init() {
   wardMarkers();
 
   $('q').oninput = e => { query = e.target.value.trim(); apply(); };
+  // Arriving from the discovery page's search: index.html?q=words.
+  try {
+    const q0 = (new URLSearchParams(location.search).get('q') || '').trim();
+    if (q0) { $('q').value = q0; query = q0; apply(); }
+  } catch (e) {}
   $('fRepeat').onclick = e => toggle(e.currentTarget, 'repeat');
   $('fLiable').onclick = e => toggle(e.currentTarget, 'liable');
   $('fAll').onclick = e => toggle(e.currentTarget, 'all');
