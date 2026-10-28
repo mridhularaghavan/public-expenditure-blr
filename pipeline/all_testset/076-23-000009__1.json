@@ -1,0 +1,104 @@
+{
+ "file": "076-23-000009__1",
+ "job_from_filename": "076-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0058",
+    "W0024",
+    "W0036",
+    "W0061",
+    "W0060",
+    "W0024",
+    "W0067",
+    "W0024",
+    "W0061",
+    "W0067"
+   ],
+   "street_id": "W0061",
+   "segment_no": "48/S-W0061/S12858",
+   "ward_no": 48,
+   "ward_name": "Muneshwara Nagara",
+   "zone": "East",
+   "street_name": "3rd Crs Vishwaria Nagar",
+   "significant_landmark": "Vishweshwaraiah Layout",
+   "total_length_m": 305.76,
+   "job_no": "076-23-00000",
+   "work_name": "Improvements To Roads & Drain In Kaverinagar West Side Roads And Surrounding Area In Ward No 76 Muneshwaranagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/WO/000166/2022-23",
+   "work_order_date": "2023-02-22",
+   "extension_days": 0,
+   "dlp_from": "2023-06-30",
+   "dlp_to": "2024-06-29",
+   "contractor_name": "TNataraj",
+   "contractor_reg_no": "12340",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 123.48,
+     "start": [
+      13.016424566038392,
+      77.61131895171171
+     ],
+     "end": [
+      13.017433697579182,
+      77.61179463032592
+     ],
+     "from_landmark": "Muneshwara nagar Temple Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 125.58,
+     "start": [
+      13.017326026230673,
+      77.6120561094418
+     ],
+     "end": [
+      13.016301146089145,
+      77.61156906022241
+     ],
+     "from_landmark": "Muneshwara nagar Temple Road",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 56.7,
+     "start": [
+      13.017551321389442,
+      77.61158692345442
+     ],
+     "end": [
+      13.0173570885013,
+      77.61207086473043
+     ],
+     "from_landmark": "Muneshwara nagar Temple Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0061",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "48",
+     "kind": "S",
+     "street_id": "W0061",
+     "series": "S12858"
+    },
+    "section3_street_id": "W0061",
+    "note": ""
+   }
+  }
+ ]
+}

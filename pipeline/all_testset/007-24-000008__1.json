@@ -1,0 +1,703 @@
+{
+ "file": "007-24-000008__1",
+ "job_from_filename": "007-24-000008__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0422",
+    "W0458",
+    "W0396",
+    "W0394",
+    "W0390",
+    "W0408",
+    "W0424",
+    "W0402",
+    "W0412",
+    "W0400",
+    "W0613",
+    "W0711",
+    "W0713",
+    "W0709",
+    "W0611",
+    "W0579",
+    "W0587",
+    "W0581",
+    "W0569",
+    "W0589",
+    "W0725",
+    "W0727",
+    "W0478",
+    "W0474",
+    "W0472",
+    "W0470",
+    "W0747",
+    "W0635",
+    "W0715",
+    "W0743",
+    "W0745",
+    "W0472",
+    "W0466",
+    "W0464",
+    "W0743",
+    "W0745",
+    "W0745",
+    "W0466"
+   ],
+   "street_id": "W0458",
+   "segment_no": "9/S-W0458/S13590",
+   "ward_no": 9,
+   "ward_name": "Vidyaranyapura",
+   "zone": "Yelahanka",
+   "street_name": "Sampige Rd",
+   "significant_landmark": "Indian Express Layout and Dhanalakshmi Layout",
+   "total_length_m": 1761.78,
+   "job_no": "007-24-000008",
+   "work_name": "Package No 02 (Package Consists of 05 works Rs 1000.00 Lakhs)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/BTP/WO/35/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-07-04",
+   "dlp_to": "2027-07-03",
+   "contractor_name": "GopiReddy",
+   "contractor_reg_no": "BBMPC1CIVIL2142021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 804.18,
+     "start": [
+      13.068855116485858,
+      77.56935060024263
+     ],
+     "end": [
+      13.069727769164878,
+      77.57468283176422
+     ],
+     "from_landmark": "Sampige road",
+     "to_landmark": "Kodigehalli Thindlu Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 154.12,
+     "start": [
+      13.066994840596047,
+      77.57039129734041
+     ],
+     "end": [
+      13.066613377796633,
+      77.571759223938
+     ],
+     "from_landmark": "2nd Cross Road Dhanalakshmi Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 161.3,
+     "start": [
+      13.067266567162152,
+      77.57050931453706
+     ],
+     "end": [
+      13.066869428233877,
+      77.57194161415102
+     ],
+     "from_landmark": "3rd Cross Road Dhanalakshmi Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilt"
+    },
+    {
+     "n": 4,
+     "length_m": 222.19,
+     "start": [
+      13.06702619367663,
+      77.57266581058504
+     ],
+     "end": [
+      13.066430484464577,
+      77.57462382316591
+     ],
+     "from_landmark": "3rd Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 237.69,
+     "start": [
+      13.065813871660893,
+      77.57370114326478
+     ],
+     "end": [
+      13.067872725347158,
+      77.57429122924806
+     ],
+     "from_landmark": "1st A Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 85.88,
+     "start": [
+      13.065751165187802,
+      77.57405519485475
+     ],
+     "end": [
+      13.066493190765117,
+      77.57427513599397
+     ],
+     "from_landmark": "2nd A Main Road",
+     "to_landmark": "3rd Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 49.48,
+     "start": [
+      13.066571573618397,
+      77.57431268692018
+     ],
+     "end": [
+      13.06700006610976,
+      77.57443606853487
+     ],
+     "from_landmark": "2nd Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desiltii"
+    },
+    {
+     "n": 9,
+     "length_m": 46.94,
+     "start": [
+      13.067245665129233,
+      77.5741732120514
+     ],
+     "end": [
+      13.067135929427321,
+      77.57459163665773
+     ],
+     "from_landmark": "1st Cross Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0458",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "9",
+     "kind": "S",
+     "street_id": "W0458",
+     "series": "S13590"
+    },
+    "section3_street_id": "W0458",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0594",
+    "W0580",
+    "W0586",
+    "W0558",
+    "W0604",
+    "W0598",
+    "W0572",
+    "W0582",
+    "W0590",
+    "W0578",
+    "W0562",
+    "W0592",
+    "W0602",
+    "W0787",
+    "W0767",
+    "W0751",
+    "W0604",
+    "W0606",
+    "W0610",
+    "W0602",
+    "W0787",
+    "W0767",
+    "W0739",
+    "W0713",
+    "W0763",
+    "W0530",
+    "W0544",
+    "W0538",
+    "W0769",
+    "W0777",
+    "W0783",
+    "W0528",
+    "W0536",
+    "W0524",
+    "W0526",
+    "W0534",
+    "W0542",
+    "W0544",
+    "W0769",
+    "W0783",
+    "W0771",
+    "W0743",
+    "W0703",
+    "W0745",
+    "W0747",
+    "W0542",
+    "W0733",
+    "W0691",
+    "W0524",
+    "W0769",
+    "W0777",
+    "W0783",
+    "W0773",
+    "W0604",
+    "W0606",
+    "W0608",
+    "W0739",
+    "W0224",
+    "W0226",
+    "W0216",
+    "W0208",
+    "W0206",
+    "W0269",
+    "W0247",
+    "W0281",
+    "W0243",
+    "W0261",
+    "W0277",
+    "W0279",
+    "W0744",
+    "W0746",
+    "W0748",
+    "W0963",
+    "W0987",
+    "W0750",
+    "W0746",
+    "W0706",
+    "W0694",
+    "W0887",
+    "W0927",
+    "W0917",
+    "W0903",
+    "W0951",
+    "W0955",
+    "W0957",
+    "W0953",
+    "W0921",
+    "W0931",
+    "W0919",
+    "W0241",
+    "W0231",
+    "W0462",
+    "W0464",
+    "W0567",
+    "W0563",
+    "W0561",
+    "W0523",
+    "W0549",
+    "W0557",
+    "W0551",
+    "W0543",
+    "W0531",
+    "W0535",
+    "W0541",
+    "W0511",
+    "W0452",
+    "W0583",
+    "W0575",
+    "W0567",
+    "W0563",
+    "W0555",
+    "W0533",
+    "W0517",
+    "W0549",
+    "W0543",
+    "W0539",
+    "W0559",
+    "W0577",
+    "W0585",
+    "W0543",
+    "W0549",
+    "W0563",
+    "W0446",
+    "W0519",
+    "W0442",
+    "W0521",
+    "W0525",
+    "W0527",
+    "W0434",
+    "W0223",
+    "W0517",
+    "W0515"
+   ],
+   "street_id": "W0963",
+   "segment_no": "7/S-W0963/S13589",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Sahakarnagar, Byatarayanapura, Sanjeevini Nagar and Kempapura Vayunandana Layout",
+   "total_length_m": 4501.59,
+   "job_no": "007-24-000008",
+   "work_name": "Package No 02 (Package Consists of 05 works Rs 1000.00 Lakhs)",
+   "sanctioned_amount": 100000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "BBMP/EE/BTP/WO/35/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-07-04",
+   "dlp_to": "2027-07-03",
+   "contractor_name": "GopiReddy",
+   "contractor_reg_no": "BBMPC1CIVIL2142021",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 217.16,
+     "start": [
+      13.05423119337919,
+      77.59005457162858
+     ],
+     "end": [
+      13.056049759454732,
+      77.59072512388231
+     ],
+     "from_landmark": "1st Main Road Sanjeevini Nagar",
+     "to_landmark": "Military Dairy Farm Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilt"
+    },
+    {
+     "n": 12,
+     "length_m": 139.82,
+     "start": [
+      13.054617901078915,
+      77.58907824754716
+     ],
+     "end": [
+      13.054359225049485,
+      77.59032547473909
+     ],
+     "from_landmark": "2nd Cross Road Sanjeevini Nagar",
+     "to_landmark": "Military Dairy Farm Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilting"
+    },
+    {
+     "n": 13,
+     "length_m": 171.25,
+     "start": [
+      13.05760441380611,
+      77.591570019722
+     ],
+     "end": [
+      13.056546204764576,
+      77.59081095457078
+     ],
+     "from_landmark": "16th Cross Road",
+     "to_landmark": "Kodigehalli Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road and Desilting"
+    },
+    {
+     "n": 14,
+     "length_m": 288.58,
+     "start": [
+      13.056577559171732,
+      77.58909165859224
+     ],
+     "end": [
+      13.057418900943787,
+      77.59089946746826
+     ],
+     "from_landmark": "9th Cross Road",
+     "to_landmark": "Kodigehalli Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilting"
+    },
+    {
+     "n": 15,
+     "length_m": 110.29,
+     "start": [
+      13.056854522928562,
+      77.58909702301027
+     ],
+     "end": [
+      13.056700363894672,
+      77.59010285139085
+     ],
+     "from_landmark": "10th Cross Road",
+     "to_landmark": "3rd Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilting"
+    },
+    {
+     "n": 16,
+     "length_m": 58.14,
+     "start": [
+      13.057429352376351,
+      77.59092897176744
+     ],
+     "end": [
+      13.057269967981657,
+      77.59143859148027
+     ],
+     "from_landmark": "15th Cross Road",
+     "to_landmark": "16th Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilting"
+    },
+    {
+     "n": 17,
+     "length_m": 29.34,
+     "start": [
+      13.05430958012398,
+      77.58959054946901
+     ],
+     "end": [
+      13.05457086909371,
+      77.58962810039522
+     ],
+     "from_landmark": "Military Dairy Farm Road",
+     "to_landmark": "2nd Cross Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilting"
+    },
+    {
+     "n": 18,
+     "length_m": 299.26,
+     "start": [
+      13.064460453412309,
+      77.5930291414261
+     ],
+     "end": [
+      13.066156144212435,
+      77.59170949459077
+     ],
+     "from_landmark": "Bellary Road",
+     "to_landmark": "Shabhari Nagar Road Byatarayanapura",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Desilting"
+    },
+    {
+     "n": 21,
+     "length_m": 290.43,
+     "start": [
+      13.049608944369805,
+      77.60120451450348
+     ],
+     "end": [
+      13.047001215723515,
+      77.60107040405275
+     ],
+     "from_landmark": "Kempapura Main Road",
+     "to_landmark": "Prestige Misty Waters",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilt"
+    },
+    {
+     "n": 22,
+     "length_m": 605.55,
+     "start": [
+      13.04718934937212,
+      77.60104894638063
+     ],
+     "end": [
+      13.04993817468811,
+      77.5981789827347
+     ],
+     "from_landmark": "Sindhi College Road",
+     "to_landmark": "Vayunandana layout Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilt"
+    },
+    {
+     "n": 19,
+     "length_m": 67.9,
+     "start": [
+      13.06651148009979,
+      77.59172022342683
+     ],
+     "end": [
+      13.066694373371835,
+      77.59112209081651
+     ],
+     "from_landmark": "Shabhari Nagar Main Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 1,
+     "length_m": 634.7,
+     "start": [
+      13.057813442216478,
+      77.59145736694337
+     ],
+     "end": [
+      13.061408703189315,
+      77.58736968040466
+     ],
+     "from_landmark": "13th Main Road",
+     "to_landmark": "Ward Office",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 2,
+     "length_m": 708.99,
+     "start": [
+      13.058774970626082,
+      77.5926697254181
+     ],
+     "end": [
+      13.062202997973818,
+      77.58725166320802
+     ],
+     "from_landmark": "14th Main Road",
+     "to_landmark": "SBI Bank",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 49.92,
+     "start": [
+      13.05967378727655,
+      77.58993387222291
+     ],
+     "end": [
+      13.060112743056706,
+      77.59003043174745
+     ],
+     "from_landmark": "13th Main Road",
+     "to_landmark": "14th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 54.93,
+     "start": [
+      13.059433406399725,
+      77.59023427963258
+     ],
+     "end": [
+      13.059924619246447,
+      77.59028792381288
+     ],
+     "from_landmark": "13th Main Road",
+     "to_landmark": "14th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 47.19,
+     "start": [
+      13.05862865132691,
+      77.59135007858278
+     ],
+     "end": [
+      13.05904670623743,
+      77.5914251804352
+     ],
+     "from_landmark": "13th Main Road",
+     "to_landmark": "14th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 187.57,
+     "start": [
+      13.061272836720306,
+      77.58923649787904
+     ],
+     "end": [
+      13.06228660780252,
+      77.58785247802736
+     ],
+     "from_landmark": "15th Main road",
+     "to_landmark": "11th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 134.15,
+     "start": [
+      13.061659533397249,
+      77.58929014205934
+     ],
+     "end": [
+      13.062359766379412,
+      77.58828163146974
+     ],
+     "from_landmark": "16th Main Road",
+     "to_landmark": "17th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 189.09,
+     "start": [
+      13.062182095512213,
+      77.58812069892885
+     ],
+     "end": [
+      13.062725558938785,
+      77.5894832611084
+     ],
+     "from_landmark": "15th Main Road",
+     "to_landmark": "17th Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 9,
+     "length_m": 217.33,
+     "start": [
+      13.063028643791801,
+      77.58753061294557
+     ],
+     "end": [
+      13.063049546181743,
+      77.58953690528871
+     ],
+     "from_landmark": "18th Main Road",
+     "to_landmark": "11th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0963",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0963",
+     "series": "S13589"
+    },
+    "section3_street_id": "W0963",
+    "note": ""
+   }
+  }
+ ]
+}

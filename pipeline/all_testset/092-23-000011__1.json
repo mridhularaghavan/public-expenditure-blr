@@ -1,0 +1,64 @@
+{
+ "file": "092-23-000011__1",
+ "job_from_filename": "092-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0363"
+   ],
+   "street_id": "W0363",
+   "segment_no": "81/S-W0363/S12479",
+   "ward_no": 81,
+   "ward_name": "Vijnana Nagar",
+   "zone": "Mahadevapura",
+   "street_name": "2nd Main Rd Kuvempu Rd",
+   "significant_landmark": "Vignana nagar",
+   "total_length_m": 564.42,
+   "job_no": "092-23-000011",
+   "work_name": "Improvements of Drains in Kuvempu road and surrounding area in Ward No.92 Vignan nagara Ward Area.",
+   "sanctioned_amount": 1000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/KPD/TND/LOA/09/130/192/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-20",
+   "contractor_name": "vijaykumarnv",
+   "contractor_reg_no": "CBSC3318942022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 282.21,
+     "start": [
+      12.97228779904016,
+      77.6798951625824
+     ],
+     "end": [
+      12.974731648608365,
+      77.68059790134431
+     ],
+     "from_landmark": "kuvempu road",
+     "to_landmark": "end",
+     "work_type": "Periodic maintenance",
+     "other_work": "desilt missing slabs and kerbs"
+    }
+   ],
+   "road": {
+    "road_key": "W0363",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "81",
+     "kind": "S",
+     "street_id": "W0363",
+     "series": "S12479"
+    },
+    "section3_street_id": "W0363",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "file": "111-23-000001__1",
+ "job_from_filename": "111-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [],
+   "street_id": "111-23-000001",
+   "segment_no": null,
+   "ward_no": 24,
+   "ward_name": "Hagaduru",
+   "zone": null,
+   "street_name": null,
+   "significant_landmark": null,
+   "total_length_m": null,
+   "job_no": null,
+   "work_name": "Improvements of roads and drains to Hagaduru Survey no 9 in ward no 24 Hagaduru",
+   "sanctioned_amount": 4569014,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/05-01/WO/215/2022-23",
+   "work_order_date": "2023-01-03",
+   "extension_days": null,
+   "dlp_from": null,
+   "dlp_to": null,
+   "contractor_name": null,
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "New drain and Asphalt",
+     "other_work": null
+    },
+    {
+     "n": 2,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "New drain and Asphalt",
+     "other_work": null
+    },
+    {
+     "n": 3,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "New drain",
+     "other_work": null
+    },
+    {
+     "n": 4,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Culvert",
+     "other_work": null
+    },
+    {
+     "n": 5,
+     "length_m": null,
+     "start": [],
+     "end": [],
+     "from_landmark": null,
+     "to_landmark": null,
+     "work_type": "Culvert",
+     "other_work": null
+    }
+   ],
+   "road": {
+    "road_key": null,
+    "road_key_method": null,
+    "road_key_confidence": "none",
+    "segment_no_parsed": null,
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

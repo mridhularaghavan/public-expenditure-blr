@@ -1,0 +1,241 @@
+{
+ "file": "120-24-000005__1",
+ "job_from_filename": "120-24-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "10125",
+    "W0103",
+    "W0115",
+    "W0079",
+    "W0107",
+    "W0152",
+    "W0156",
+    "10125",
+    "W0103",
+    "W0115",
+    "W0079",
+    "W0107",
+    "W0152",
+    "W0108",
+    "W0114",
+    "W0112",
+    "W0238",
+    "10125",
+    "W0160",
+    "W0152",
+    "W0158",
+    "W0142",
+    "W0146",
+    "W0115",
+    "W0138",
+    "W0133",
+    "W0135",
+    "W0272",
+    "W0233",
+    "W0262",
+    "W0260",
+    "W0270",
+    "W0268",
+    "W0264",
+    "W0233",
+    "W0217",
+    "W0262",
+    "W0211",
+    "W0240",
+    "W0232",
+    "W0234",
+    "W0209",
+    "W0211",
+    "W0240",
+    "W0213",
+    "W0209"
+   ],
+   "street_id": "W0115",
+   "segment_no": "92/S-W0115/S13561",
+   "ward_no": 92,
+   "ward_name": "Shivaji Nagara",
+   "zone": "East",
+   "street_name": "New Market Rd",
+   "significant_landmark": "New Market Road and Surroundings Area",
+   "total_length_m": 2008.41,
+   "job_no": "120-24-000005",
+   "work_name": "Comprehensive Development of Roads, Drain and Footpath at L.No.3rd Street, Labbey Masjid Street Crosses, Marwadi Bazaar Road, Todd Lane, O.No.2nd Street, Nala Road, E.No.2nd Street, Thimmaiah Road Crosses, Sabapathy Lane and Surrounding Area in Bharathinagar Ward No.91 and Mear Obedulla Road, Nehrupuram, Cooks Road A Street, Nala Road, Chowdi Galli Cross Roads, Sultan Nagar, New Market Road and Surrounding Area in Shivajinagar Ward No.92 Package No.04",
+   "sanctioned_amount": 110000000,
+   "sanctioned_year": "2024",
+   "work_order_no": "EE/SJN/WO/000052/2023-24",
+   "work_order_date": "2024-03-13",
+   "extension_days": 0,
+   "dlp_from": "2024-05-15",
+   "dlp_to": "2026-05-14",
+   "contractor_name": "VijaykumarS",
+   "contractor_reg_no": "CBSC1CIVIL129502020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 399.38,
+     "start": [
+      12.987030250949942,
+      77.60611563920976
+     ],
+     "end": [
+      12.986878662063933,
+      77.60562412440778
+     ],
+     "from_landmark": "Mir Obedulla Road Cock Burn Road",
+     "to_landmark": "Mir Obedulla Road OPH Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 337.97,
+     "start": [
+      12.986885196069547,
+      77.60709464550018
+     ],
+     "end": [
+      12.987254040407828,
+      77.60399870574476
+     ],
+     "from_landmark": "Mir Obedulla Road Cock Burn Road",
+     "to_landmark": "Mir Obedulla Road OPH Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 285.66,
+     "start": [
+      12.986689829227428,
+      77.60602578520776
+     ],
+     "end": [
+      12.986989086735745,
+      77.6061186566949
+     ],
+     "from_landmark": "New Market Road DK Street",
+     "to_landmark": "New Market Road Mir Obedulla Road",
+     "work_type": "Others",
+     "other_work": "CC Road and RCC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 96.94,
+     "start": [
+      12.987817596908743,
+      77.60524928569795
+     ],
+     "end": [
+      12.98760295554
+     ],
+     "from_landmark": "New Market Road Fathima Masjid Road",
+     "to_landmark": "New Market Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 97.64,
+     "start": [
+      12.987531408375881,
+      77.60522481054069
+     ],
+     "end": [
+      12.987354990622865
+     ],
+     "from_landmark": "New Market Road Fathima MasjidRoad",
+     "to_landmark": "New Market Road Fathima MasjidRoad",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 12,
+     "length_m": 99.09,
+     "start": [
+      12.987900578453647
+     ],
+     "end": [
+      12.98763660556897
+     ],
+     "from_landmark": "New Market Road Fathima MasjidRoad",
+     "to_landmark": "New Market Road OPHRoad",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 13,
+     "length_m": 277.14,
+     "start": [
+      12.986751248920104
+     ],
+     "end": [
+      12.986747981915554
+     ],
+     "from_landmark": "AM Road Old Market Road",
+     "to_landmark": "AM Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain CC Road and Culvert"
+    },
+    {
+     "n": 14,
+     "length_m": 111.59,
+     "start": [
+      12.987621577401269
+     ],
+     "end": [
+      12.987309906065873
+     ],
+     "from_landmark": "AM Cross Road",
+     "to_landmark": "AM Cross Road Seppings Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 17,
+     "length_m": 235.91,
+     "start": [
+      12.990260640392666
+     ],
+     "end": [
+      12.98814462244279
+     ],
+     "from_landmark": "Cooks Road A Street Thimmaiah Road",
+     "to_landmark": "Cooks Road Cooks Road AM Road",
+     "work_type": "Others",
+     "other_work": "RCC Drains"
+    },
+    {
+     "n": 18,
+     "length_m": 67.09,
+     "start": [
+      12.98907538506786
+     ],
+     "end": [
+      12.98903552798235
+     ],
+     "from_landmark": "Cross Road Hainse Road",
+     "to_landmark": "Cross Road Cooks Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0115",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "92",
+     "kind": "S",
+     "street_id": "W0115",
+     "series": "S13561"
+    },
+    "section3_street_id": "W0115",
+    "note": ""
+   }
+  }
+ ]
+}

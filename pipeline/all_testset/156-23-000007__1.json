@@ -1,0 +1,123 @@
+{
+ "file": "156-23-000007__1",
+ "job_from_filename": "156-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0087",
+    "W0068",
+    "W0064",
+    "W0060",
+    "W0093",
+    "W0058",
+    "W0068",
+    "W0066",
+    "W0045",
+    "W0101",
+    "W0084",
+    "W0097",
+    "W0099"
+   ],
+   "street_id": "W0084",
+   "segment_no": "122/S-W0084/S10703",
+   "ward_no": 122,
+   "ward_name": "Kempapura Agrahara",
+   "zone": "South",
+   "street_name": "2nd Main Rd",
+   "significant_landmark": "Eighth cross to Ninth Cross",
+   "total_length_m": 279.35,
+   "job_no": "156-23-000007",
+   "work_name": "Improvements to roads & drains of cross road B/w 8th cross & 9th cross road in Ward no.156 K.P Agrahara.",
+   "sanctioned_amount": 4700000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(V/JN)/AE/TND/WO/94/2022-23",
+   "work_order_date": "2023-02-24",
+   "extension_days": 0,
+   "dlp_from": "2023-02-24",
+   "dlp_to": "2025-02-24",
+   "contractor_name": "MurthyA",
+   "contractor_reg_no": "BBMPC1CIVIL2912021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 71.04,
+     "start": [
+      12.972852369629587,
+      77.55727797746658
+     ],
+     "end": [
+      12.97224467206745,
+      77.557080835104
+     ],
+     "from_landmark": "W0076",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "cc Road"
+    },
+    {
+     "n": 2,
+     "length_m": 86.78,
+     "start": [
+      12.972894189622279,
+      77.55757570266725
+     ],
+     "end": [
+      12.972149269949725,
+      77.5573336986065
+     ],
+     "from_landmark": "W0068",
+     "to_landmark": "SWD",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 24.28,
+     "start": [
+      12.972500820038109,
+      77.55758911371233
+     ],
+     "end": [
+      12.972440050262826,
+      77.55780436098577
+     ],
+     "from_landmark": "Om Shakthi Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 97.25,
+     "start": [
+      12.972469454994656,
+      77.55347058176996
+     ],
+     "end": [
+      12.972223762017386,
+      77.55432620644571
+     ],
+     "from_landmark": "Om Shakthi Layout",
+     "to_landmark": "Dead End",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0084",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "122",
+     "kind": "S",
+     "street_id": "W0084",
+     "series": "S10703"
+    },
+    "section3_street_id": "W0084",
+    "note": ""
+   }
+  }
+ ]
+}

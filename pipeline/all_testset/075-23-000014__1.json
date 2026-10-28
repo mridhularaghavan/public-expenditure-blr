@@ -1,0 +1,93 @@
+{
+ "file": "075-23-000014__1",
+ "job_from_filename": "075-23-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0127",
+    "W0125",
+    "W0110",
+    "W0112",
+    "W0114",
+    "W0127",
+    "W0124",
+    "W0110",
+    "W0112",
+    "W0114",
+    "W0122",
+    "W0120",
+    "W0118",
+    "W0116"
+   ],
+   "street_id": "W0125",
+   "segment_no": "31/S-W0125/S8619",
+   "ward_no": 31,
+   "ward_name": "Kushal Nagara",
+   "zone": "East",
+   "street_name": "3rd Main Rd",
+   "significant_landmark": "Sophia School Road",
+   "total_length_m": 365.42,
+   "job_no": "075-23-000014",
+   "work_name": "Improvements to roads and drains in BDA Layout and surrounding area in Ward No.75 Kushalnagar",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/TEND/W.O/0000216 /2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": null,
+   "dlp_from": "2023-05-10",
+   "dlp_to": "2024-05-09",
+   "contractor_name": "Rajkumar",
+   "contractor_reg_no": "6164",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 188.88,
+     "start": [
+      13.016705717893306,
+      77.61348559636107
+     ],
+     "end": [
+      13.018361734557818,
+      77.61387215874701
+     ],
+     "from_landmark": "Sophia school Road",
+     "to_landmark": "3rd Main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintainance"
+    },
+    {
+     "n": 2,
+     "length_m": 176.54,
+     "start": [
+      13.01664322500563,
+      77.61376894238484
+     ],
+     "end": [
+      13.018117810812,
+      77.61437274905923
+     ],
+     "from_landmark": "Sophia school Road",
+     "to_landmark": "4th main",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintainance"
+    }
+   ],
+   "road": {
+    "road_key": "W0125",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "31",
+     "kind": "S",
+     "street_id": "W0125",
+     "series": "S8619"
+    },
+    "section3_street_id": "W0125",
+    "note": ""
+   }
+  }
+ ]
+}

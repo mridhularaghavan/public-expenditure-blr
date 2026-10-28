@@ -1,0 +1,112 @@
+{
+ "file": "083-24-000004__1",
+ "job_from_filename": "083-24-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0405",
+    "W0381",
+    "W0357",
+    "W0385",
+    "W0409",
+    "W0401",
+    "W0397",
+    "W0395",
+    "W0391",
+    "W0387",
+    "W0377",
+    "W0373",
+    "W0369",
+    "W0363",
+    "W0353",
+    "W0345",
+    "W0337",
+    "W0407",
+    "W0403",
+    "W0399",
+    "W0336",
+    "W0354",
+    "W0345",
+    "W0337",
+    "W0399",
+    "W0371",
+    "W0361",
+    "W0355",
+    "W0347",
+    "W0339",
+    "W0335",
+    "W0336",
+    "W0354"
+   ],
+   "street_id": "W0336",
+   "segment_no": "49/S-W0336/S13250",
+   "ward_no": 49,
+   "ward_name": "Lingarajapura",
+   "zone": "East",
+   "street_name": "12th Crs, R S Palya Rd",
+   "significant_landmark": "JANAKIRAM LAYOUT",
+   "total_length_m": 522.88,
+   "job_no": "083-24-000004",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT JANAKIRAM LAYOUT B BLOCK AND SURROUNDINGS IN WARD NO.83, SUBBAYYANAPALYA",
+   "sanctioned_amount": 725000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "NO.EE/SGN/WO/73/2023-24",
+   "work_order_date": "2024-03-16",
+   "extension_days": 0,
+   "dlp_from": "2024-05-13",
+   "dlp_to": "2025-05-12",
+   "contractor_name": "SRIVATSAN",
+   "contractor_reg_no": "33324",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 284.08,
+     "start": [
+      13.005846156164361,
+      77.62929260730745
+     ],
+     "end": [
+      13.005352222582378,
+      77.63186216354372
+     ],
+     "from_landmark": "W0317",
+     "to_landmark": "W0125",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 2,
+     "length_m": 238.8,
+     "start": [
+      13.005795194808535,
+      77.62926310300828
+     ],
+     "end": [
+      13.005384890177712,
+      77.63142496347429
+     ],
+     "from_landmark": "W0317",
+     "to_landmark": "W0399",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0336",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "49",
+     "kind": "S",
+     "street_id": "W0336",
+     "series": "S13250"
+    },
+    "section3_street_id": "W0336",
+    "note": ""
+   }
+  }
+ ]
+}

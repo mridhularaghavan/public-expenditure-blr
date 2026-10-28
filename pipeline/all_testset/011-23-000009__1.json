@@ -1,0 +1,67 @@
+{
+ "file": "011-23-000009__1",
+ "job_from_filename": "011-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0006",
+    "W0001",
+    "W0003",
+    "W0005"
+   ],
+   "street_id": "W0004",
+   "segment_no": "7/S-W0004/S3187",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Yashodhnagara",
+   "total_length_m": 99.97,
+   "job_no": "011-23-000009",
+   "work_name": "Improvements to Roads and Drains in Yashodhnagara and Surrounding areas in Ward No 11, Byatarayanapura",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/167/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2023-06-13",
+   "dlp_to": "2024-06-12",
+   "contractor_name": "AnurahEnterprisesPropNARahulGowda",
+   "contractor_reg_no": "CBSC2CIVIL88662022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 99.97,
+     "start": [
+      13.078114483365331,
+      77.5926858186722
+     ],
+     "end": [
+      13.078213763632727,
+      77.5917685031891
+     ],
+     "from_landmark": "YashodHnagara Main Road",
+     "to_landmark": "Bellary Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0004",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0004",
+     "series": "S3187"
+    },
+    "section3_street_id": "W0004",
+    "note": ""
+   }
+  }
+ ]
+}

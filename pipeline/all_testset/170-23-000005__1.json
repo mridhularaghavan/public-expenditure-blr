@@ -1,0 +1,81 @@
+{
+ "file": "170-23-000005__1",
+ "job_from_filename": "170-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0104",
+    "W0174"
+   ],
+   "street_id": "W0104",
+   "segment_no": "141/S-W0104/S13377",
+   "ward_no": 141,
+   "ward_name": "Azad Nagar",
+   "zone": "West",
+   "street_name": null,
+   "significant_landmark": "BMK Layout",
+   "total_length_m": 87.63,
+   "job_no": "170-23-000005",
+   "work_name": "Improvement of drain and footpath near BMK Layout and Vittal Nagar and Valmiki Nagar surrounding area in Ward No 170",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/CMP/TEND/WO/59/2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2024-03-13",
+   "dlp_to": "2025-03-12",
+   "contractor_name": "SRIRHEMANTHKUMAR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 64.12,
+     "start": [
+      12.954811876163541,
+      77.55352932213101
+     ],
+     "end": [
+      12.954921661586672,
+      77.55410867936008
+     ],
+     "from_landmark": "Vittal Nagar 1st Cross Road",
+     "to_landmark": "2nd Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "SSM Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 23.51,
+     "start": [
+      12.95462262371881,
+      77.55426572263703
+     ],
+     "end": [
+      12.954665449354598,
+      77.55447815360327
+     ],
+     "from_landmark": "2nd Main Road",
+     "to_landmark": "8th Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "SSM Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0104",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "141",
+     "kind": "S",
+     "street_id": "W0104",
+     "series": "S13377"
+    },
+    "section3_street_id": "W0104",
+    "note": ""
+   }
+  }
+ ]
+}

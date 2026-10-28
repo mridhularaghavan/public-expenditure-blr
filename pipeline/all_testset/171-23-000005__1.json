@@ -1,0 +1,100 @@
+{
+ "file": "171-23-000005__1",
+ "job_from_filename": "171-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0077",
+    "W0077",
+    "W0092",
+    "W0125",
+    "W0137"
+   ],
+   "street_id": "W0137",
+   "segment_no": "118/S-W0137/S13026",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": "4th B Crs",
+   "significant_landmark": "sudhamnagar CKC and K.S. GARDEN ward",
+   "total_length_m": 240.01,
+   "job_no": "171-23-000005",
+   "work_name": "Improvements of roads and drains in CKC Garden, K S Garden and surrounding areas in ward 171",
+   "sanctioned_amount": 5500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/(CKP) ONLINE WO/128/2022-23",
+   "work_order_date": "2023-03-07",
+   "extension_days": 0,
+   "dlp_from": "2023-07-27",
+   "dlp_to": "2024-07-26",
+   "contractor_name": "HEMANTHKUMARR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 94.17,
+     "start": [
+      12.960340034890002,
+      77.58637726306917
+     ],
+     "end": [
+      12.961171247721886,
+      77.58654356002809
+     ],
+     "from_landmark": "Lalbagh road",
+     "to_landmark": "JC Road Town hall",
+     "work_type": "Others",
+     "other_work": "Culverts Drain and Footpath Maintenance"
+    },
+    {
+     "n": 2,
+     "length_m": 94.03,
+     "start": [
+      12.96115295061395,
+      77.58661866188051
+     ],
+     "end": [
+      12.96032827242435,
+      77.58642688393594
+     ],
+     "from_landmark": "Lalbagh road",
+     "to_landmark": "Jc Road town hall",
+     "work_type": "Others",
+     "other_work": "Culverts Drain and Footpath Maintenance"
+    },
+    {
+     "n": 6,
+     "length_m": 51.81,
+     "start": [
+      12.958923307252345,
+      77.59019672870637
+     ],
+     "end": [
+      12.959375510861308,
+      77.59031206369401
+     ],
+     "from_landmark": "Lalbagh road",
+     "to_landmark": "dead end road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0137",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0137",
+     "series": "S13026"
+    },
+    "section3_street_id": "W0137",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "file": "087-24-000009__1",
+ "job_from_filename": "087-24-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0022",
+    "W0038",
+    "W0021",
+    "W0048",
+    "W0050",
+    "W0056",
+    "W0052",
+    "W0060"
+   ],
+   "street_id": "W0022",
+   "segment_no": "25/S-W0022/S13614",
+   "ward_no": 25,
+   "ward_name": "Horamavu",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Nagareshwara nagenahalli",
+   "total_length_m": 424.82,
+   "job_no": "087-24-000009",
+   "work_name": "Providng C.C.Road at Nagareshwara Nagenahalli colony road From Nagenahalli Main Road to Papaiah Muniraju House at census block number 4/3 of census 2011 in Horamavu Ward No.87",
+   "sanctioned_amount": 5144000,
+   "sanctioned_year": "2023-2024",
+   "work_order_no": "EE/KPD/TND/NPW/07(31)/10/2023-24",
+   "work_order_date": "2024-03-14",
+   "extension_days": 0,
+   "dlp_from": "2024-08-07",
+   "dlp_to": "2027-08-07",
+   "contractor_name": "SriMOHAMMEDNAWAZSHARIFF",
+   "contractor_reg_no": "18550",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 18.74,
+     "start": [
+      13.08015755871136,
+      77.64724329113962
+     ],
+     "end": [
+      13.079989044825181,
+      77.64724463224412
+     ],
+     "from_landmark": "w0022",
+     "to_landmark": "w0022",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 406.08,
+     "start": [
+      13.077241860348483,
+      77.64671087265015
+     ],
+     "end": [
+      13.07516218346749,
+      77.6440715789795
+     ],
+     "from_landmark": "w0021",
+     "to_landmark": "w0021",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0022",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "25",
+     "kind": "S",
+     "street_id": "W0022",
+     "series": "S13614"
+    },
+    "section3_street_id": "W0022",
+    "note": ""
+   }
+  }
+ ]
+}

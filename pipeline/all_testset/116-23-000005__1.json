@@ -1,0 +1,119 @@
+{
+ "file": "116-23-000005__1",
+ "job_from_filename": "116-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W1347",
+    "W0999",
+    "W0640",
+    "W0999",
+    "W1375",
+    "W0918",
+    "W1373",
+    "W0918"
+   ],
+   "street_id": "W0918",
+   "segment_no": "150/S-W0918/S13351",
+   "ward_no": 150,
+   "ward_name": "Bellanduru",
+   "zone": "Mahadevapura",
+   "street_name": "Jayarama Reddy Lyt",
+   "significant_landmark": "Velliyamma Layout Main road, Frist Cross Velliyamma Layout, KPC Layout",
+   "total_length_m": 247.38,
+   "job_no": "113-23-00000X",
+   "work_name": "Improvement and Maintenance to Footpath and Desilting in Doddakanahalli ward no 116",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-116/WO/263/2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2022-09-23",
+   "dlp_to": "2109-09-20",
+   "contractor_name": "NAGESHGK",
+   "contractor_reg_no": "CBSC1CIVIL13298",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 107.95,
+     "start": [
+      12.90944256828648,
+      77.6760655807803
+     ],
+     "end": [
+      12.909899600627478,
+      77.67519323043484
+     ],
+     "from_landmark": "Velliyamma road",
+     "to_landmark": "Ch 109 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 16.13,
+     "start": [
+      12.910907268732275,
+      77.67590836516396
+     ],
+     "end": [
+      12.910778183730436,
+      77.67584043614305
+     ],
+     "from_landmark": "1st cross Velliyamma Layout",
+     "to_landmark": "Ch 16 Mtrs",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 8.74,
+     "start": [
+      12.9042208898144,
+      77.67703161769184
+     ],
+     "end": [
+      12.904203445393774,
+      77.67711027233044
+     ],
+     "from_landmark": "9th Cross KPC Layout",
+     "to_landmark": "CH 7 3 Mtrs",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 6.61,
+     "start": [
+      12.904168556708546,
+      77.67751427048654
+     ],
+     "end": [
+      12.904109190413205,
+      77.67751784580153
+     ],
+     "from_landmark": "3rd Main KPC Layout",
+     "to_landmark": "Ch 6 8 Mtrs",
+     "work_type": "Others",
+     "other_work": "Culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0918",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "150",
+     "kind": "S",
+     "street_id": "W0918",
+     "series": "S13351"
+    },
+    "section3_street_id": "W0918",
+    "note": ""
+   }
+  }
+ ]
+}

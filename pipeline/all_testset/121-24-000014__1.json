@@ -1,0 +1,97 @@
+{
+ "file": "121-24-000014__1",
+ "job_from_filename": "121-24-000014__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0154",
+    "W0154",
+    "W0154"
+   ],
+   "street_id": "W0154",
+   "segment_no": "90/S-W0154/S13369",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": "7th Crs",
+   "significant_landmark": "M V GARNDEN",
+   "total_length_m": 73.81,
+   "job_no": "121-24-000014",
+   "work_name": "CONSTRUCTION OF RCC DRAIN, CC ROAD AND PROVIDING SOLAR LIGHT TO M V GARDEN BLOCK No 52 IN WARD NO 121 ULSOOR UNDER SCP & TSP",
+   "sanctioned_amount": 12000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SJN/AE/WO/000048/2023-24",
+   "work_order_date": "2024-03-13",
+   "extension_days": 0,
+   "dlp_from": "2024-05-06",
+   "dlp_to": "2025-05-05",
+   "contractor_name": "SSURESH",
+   "contractor_reg_no": "SBSC2CIVIL67902020",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 9.69,
+     "start": [
+      12.979182137555572,
+      77.62166239321233
+     ],
+     "end": [
+      12.979169722559943,
+      77.62175090610981
+     ],
+     "from_landmark": "BLOCK 52 LEFT SIDE",
+     "to_landmark": "CROSS ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CONSTRUCTION OF R C C DRAIN"
+    },
+    {
+     "n": 7,
+     "length_m": 17.32,
+     "start": [
+      12.979148813092198,
+      77.62187361717226
+     ],
+     "end": [
+      12.979126596780807,
+      77.62203186750412
+     ],
+     "from_landmark": "BLOCK 52 LEFT SIDE",
+     "to_landmark": "CROSS ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "R C C DRAIN"
+    },
+    {
+     "n": 8,
+     "length_m": 46.8,
+     "start": [
+      12.979109607835456,
+      77.62210160493852
+     ],
+     "end": [
+      12.979042958884818,
+      77.62252807617189
+     ],
+     "from_landmark": "BLOCK 52 LEFT SIDE",
+     "to_landmark": "MAIN ROAD",
+     "work_type": "Drainage Maintenance",
+     "other_work": "R C C DRAIN"
+    }
+   ],
+   "road": {
+    "road_key": "W0154",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0154",
+     "series": "S13369"
+    },
+    "section3_street_id": "W0154",
+    "note": ""
+   }
+  }
+ ]
+}

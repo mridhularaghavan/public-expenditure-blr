@@ -1,0 +1,166 @@
+{
+ "file": "107-23-000012__1",
+ "job_from_filename": "107-23-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0592",
+    "W0350",
+    "W0454",
+    "W0454",
+    "W0450",
+    "W0454",
+    "W0500"
+   ],
+   "street_id": "W0350",
+   "segment_no": "82/S-W0350/S13085",
+   "ward_no": 82,
+   "ward_name": "Garudachar Palya",
+   "zone": "Mahadevapura",
+   "street_name": "1st Crs",
+   "significant_landmark": "Garudacharpalya , Papareddy lyt",
+   "total_length_m": 402.29,
+   "job_no": "107-23-000012",
+   "work_name": "Construction of first floor and other works to samudaya bhavana in Ambedkar Nagar ward no-107 Garudacharpalya (Rs.30.00 Lakhs) Improvements to internal roads, drains and culverts at Garudacharpalya cross roads in ward no-107 Garudacharpalya (Rs.20.00 Lakhs) Providing cc camera in ward no-107 Garudacharpalya (Rs.30.00 Lakhs) Improvements to cc roads and drains and culverts at Papareddy layout and surrounding areas in ward no-107 Garudacharpalya (Rs.30.00 Lakhs)",
+   "sanctioned_amount": 11000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-28/WO/326/ 2022-23",
+   "work_order_date": "2023-11-02",
+   "extension_days": 0,
+   "dlp_from": "2024-02-09",
+   "dlp_to": "2025-02-08",
+   "contractor_name": "SriBNPrakashContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 7,
+     "length_m": 84.72,
+     "start": [
+      12.983000872751596,
+      77.73341902828557
+     ],
+     "end": [
+      12.983100166218778,
+      77.73264379892034
+     ],
+     "from_landmark": "From the Dner restobar to VSLNS Luxury PG Gents Garudacharpalya",
+     "to_landmark": "CH 00 to CH 83",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 70.41,
+     "start": [
+      12.9925761408371,
+      77.69734032571576
+     ],
+     "end": [
+      12.992469012496842,
+      77.6979807617398
+     ],
+     "from_landmark": "Ravi house Garudacharpalya",
+     "to_landmark": "CH 00 to CH 70",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 13.96,
+     "start": [
+      12.988348336809011,
+      77.69717163822526
+     ],
+     "end": [
+      12.988343110948415,
+      77.69704288040681
+     ],
+     "from_landmark": "Papareddy layout 1st cross RHS",
+     "to_landmark": "CH 00 to CH 12",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 5.53,
+     "start": [
+      12.988523403074906,
+      77.69573920749502
+     ],
+     "end": [
+      12.988520790146477,
+      77.69568824085856
+     ],
+     "from_landmark": "Papareddy lyt 2nd cross road",
+     "to_landmark": "CH 00 to CH 7",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 133.86,
+     "start": [
+      12.9888086690002,
+      77.69583492534812
+     ],
+     "end": [
+      12.988701232494943,
+      77.69704836366434
+     ],
+     "from_landmark": "Papareddy layout 2nd cross RHS and LHS",
+     "to_landmark": "CH 00 to CH133",
+     "work_type": "Others",
+     "other_work": "Desilt of Drains and Slabs"
+    },
+    {
+     "n": 5,
+     "length_m": 44.55,
+     "start": [
+      12.988484213741383,
+      77.69575261878562
+     ],
+     "end": [
+      12.988460697380772,
+      77.69616303433193
+     ],
+     "from_landmark": "Papareddy layout 1st cross RHS and LHS",
+     "to_landmark": "CH 00 to CH 45",
+     "work_type": "Others",
+     "other_work": "Desilt of Drains and Slabs"
+    },
+    {
+     "n": null,
+     "length_m": 49.26,
+     "start": [
+      12.990049756303751,
+      77.70516190008593
+     ],
+     "end": [
+      12.989973981833606,
+      77.70471393017588
+     ],
+     "from_landmark": "Rajamane factory road NGEF area Garudacharpalya",
+     "to_landmark": "CH 00 to CH 49",
+     "work_type": "Others",
+     "other_work": "CC Road drain and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0350",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "82",
+     "kind": "S",
+     "street_id": "W0350",
+     "series": "S13085"
+    },
+    "section3_street_id": "W0350",
+    "note": ""
+   }
+  }
+ ]
+}

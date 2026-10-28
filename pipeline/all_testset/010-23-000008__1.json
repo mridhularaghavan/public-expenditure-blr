@@ -1,0 +1,138 @@
+{
+ "file": "010-23-000008__1",
+ "job_from_filename": "010-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0464",
+    "W0511",
+    "W0468",
+    "W0511",
+    "W0464",
+    "W0468",
+    "W0511",
+    "W0444",
+    "W0470",
+    "W0468",
+    "W0523"
+   ],
+   "street_id": "W0220",
+   "segment_no": "7/S-W0220/S12640",
+   "ward_no": 7,
+   "ward_name": "Byatarayanapura",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Sahakar Nagar Cauvery School",
+   "total_length_m": 535.19,
+   "job_no": "010-23-000008",
+   "work_name": "Improvements to Roads and Drains Cauvery School surrounding areas at Sahakara Nagar in Ward No 10 Kempapura",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/172/2022-23",
+   "work_order_date": "2023-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-01-02",
+   "dlp_to": "2027-01-01",
+   "contractor_name": "Sambashiva",
+   "contractor_reg_no": "CBSC1CIVIL157772020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 123.68,
+     "start": [
+      13.060410605463233,
+      77.58868396282197
+     ],
+     "end": [
+      13.060311318034296,
+      77.58754670619965
+     ],
+     "from_landmark": "11th Main",
+     "to_landmark": "Sahakar Nagar 60Ft Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 72.06,
+     "start": [
+      13.06006048645711,
+      77.5887429714203
+     ],
+     "end": [
+      13.060050035135863,
+      77.5880777835846
+     ],
+     "from_landmark": "9th Main E Block",
+     "to_landmark": "Sahakarnagar Main road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt and RCC Drain and Culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 139.94,
+     "start": [
+      13.061001103558075,
+      77.58787393569948
+     ],
+     "end": [
+      13.059767849295117,
+      77.5881314277649
+     ],
+     "from_landmark": "Cavery School Road",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 115.82,
+     "start": [
+      13.062265705348,
+      77.5911730527878
+     ],
+     "end": [
+      13.061852881508665,
+      77.59215474128725
+     ],
+     "from_landmark": "G Block 7th Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 5,
+     "length_m": 83.69,
+     "start": [
+      13.060358348926663,
+      77.58876979351045
+     ],
+     "end": [
+      13.059605853574205,
+      77.58878588676453
+     ],
+     "from_landmark": "Cavery school Main Road",
+     "to_landmark": "Dead end",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain and Covering Slabs"
+    }
+   ],
+   "road": {
+    "road_key": "W0220",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "7",
+     "kind": "S",
+     "street_id": "W0220",
+     "series": "S12640"
+    },
+    "section3_street_id": "W0220",
+    "note": ""
+   }
+  }
+ ]
+}

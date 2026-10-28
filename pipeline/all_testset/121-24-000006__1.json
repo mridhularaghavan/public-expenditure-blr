@@ -1,0 +1,98 @@
+{
+ "file": "121-24-000006__1",
+ "job_from_filename": "121-24-000006__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0101",
+    "W0101",
+    "W0101"
+   ],
+   "street_id": "W0101",
+   "segment_no": "90/S-W0101/S13359",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "M V GARDEN",
+   "total_length_m": 79.16,
+   "job_no": "121-24-000006",
+   "work_name": "CONSTRUCTION OF C C ROAD AND PROVIDING SOLAR STREET LIGHT TO M V GARNDEN BLOCK No 37 IN WARD NO 121 ULSOOR UNDER SCP & TSP GRANT",
+   "sanctioned_amount": 1250000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SJN/AE/WO/000043/23-24",
+   "work_order_date": "2024-03-13",
+   "extension_days": 0,
+   "dlp_from": "2024-05-07",
+   "dlp_to": "2025-05-06",
+   "contractor_name": "YESHWANTHV",
+   "contractor_reg_no": "CIVIL31942",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 19.38,
+     "start": [
+      12.979972775474138,
+      77.62207075953484
+     ],
+     "end": [
+      12.97980550223415,
+      77.62202046811582
+     ],
+     "from_landmark": "CROSS ROAD",
+     "to_landmark": "CROSS ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 16.98,
+     "start": [
+      12.979746692491352,
+      77.62200839817524
+     ],
+     "end": [
+      12.979600979939715,
+      77.62196145951748
+     ],
+     "from_landmark": "CROSS ROAD",
+     "to_landmark": "CROSS",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE ROAD"
+    },
+    {
+     "n": 9,
+     "length_m": 42.8,
+     "start": [
+      12.979542825579113,
+      77.62194603681566
+     ],
+     "end": [
+      12.979174949926595,
+      77.62183204293251
+     ],
+     "from_landmark": "CROSS ROAD",
+     "to_landmark": "MAIN ROAD",
+     "work_type": "Concrete Road",
+     "other_work": "CONCRETE WORK"
+    }
+   ],
+   "road": {
+    "road_key": "W0101",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0101",
+     "series": "S13359"
+    },
+    "section3_street_id": "W0101",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,1045 @@
+{
+ "file": "o017-24-000001__1",
+ "job_from_filename": "o017-24-000001__1",
+ "n_sheets": 3,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0336",
+    "W0293",
+    "W0289",
+    "W0295",
+    "W0338",
+    "W0297",
+    "W0336",
+    "W0332",
+    "W0295",
+    "W0293",
+    "W0289",
+    "W0297",
+    "W0293",
+    "W0289",
+    "W0291",
+    "W0295"
+   ],
+   "street_id": "W0336",
+   "segment_no": "14/S-W0336/S13113",
+   "ward_no": 14,
+   "ward_name": "Bagalakunte",
+   "zone": "Dasarahalli",
+   "street_name": "7th A Main Rd Mei",
+   "significant_landmark": "MEI Layout",
+   "total_length_m": 768.59,
+   "job_no": "017-24-000001",
+   "work_name": "Improvements to road and drains at Shettyhalli Govt School to chikkasandra, Kaveri layout, Brundavana layout, Chinnamma Layout 1st, 2nd and 4th cross, R K Layout, AYR Layout and Byraveshwara Babanna layout 1st, 2nd, 3rd cross and 4th durgaparameshwari temple and surrounding area Medarahalli LV enclave, Sapthagiri layout, 1st, 2nd, 3rd, 4th and 5th cross, sapthagiri layout, 6th, 7th, 8th 9th and 10th cross Shettyhalli janatha colony (Raghi floor mill) NMH Layout and MHR Layout Surrounding Sidedahalli Janatha colony 18th and 19th cross KG halli Medarahalli Sridevi Layout Kirloskar Layout and surrounding in ward No 12 Shettyhalli sub division in ward No 14 Dasarahalli Sub Division Dasarahalli Zone, 110 Village grant",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/DD/WO/26/23-24",
+   "work_order_date": "2024-02-27",
+   "extension_days": 0,
+   "dlp_from": "2024-04-23",
+   "dlp_to": "2025-05-22",
+   "contractor_name": "MsAshprainfraengineerspvtLtd",
+   "contractor_reg_no": "CBSC1CIVIL115902019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 166.9,
+     "start": [
+      13.060933170220807,
+      77.50297263264656
+     ],
+     "end": [
+      13.060726757273681,
+      77.50449880957605
+     ],
+     "from_landmark": "7th A cross",
+     "to_landmark": "MEI layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 152.06,
+     "start": [
+      13.06166475902387,
+      77.5047791004181
+     ],
+     "end": [
+      13.06033744630893,
+      77.50444114208223
+     ],
+     "from_landmark": "7th Main road",
+     "to_landmark": "MEI layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 102.8,
+     "start": [
+      13.061743143409949,
+      77.50433385372163
+     ],
+     "end": [
+      13.060839108646041,
+      77.50413537025453
+     ],
+     "from_landmark": "8th Min",
+     "to_landmark": "MEI layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 105.44,
+     "start": [
+      13.061831979017429,
+      77.50392079353334
+     ],
+     "end": [
+      13.060907042009173,
+      77.50370621681215
+     ],
+     "from_landmark": "9th main",
+     "to_landmark": "MEI layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 5,
+     "length_m": 108.97,
+     "start": [
+      13.061910363350432,
+      77.50353991985322
+     ],
+     "end": [
+      13.060954072788109,
+      77.503319978714
+     ],
+     "from_landmark": "10th Main",
+     "to_landmark": "MEI Layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 132.42,
+     "start": [
+      13.061957393938291,
+      77.50356137752534
+     ],
+     "end": [
+      13.06171178965851,
+      77.50475764274599
+     ],
+     "from_landmark": "9th Cross",
+     "to_landmark": "MEI layout",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0336",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "14",
+     "kind": "S",
+     "street_id": "W0336",
+     "series": "S13113"
+    },
+    "section3_street_id": "W0336",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0169",
+    "W0175",
+    "W0185",
+    "W0187",
+    "W0189",
+    "W0177",
+    "W0193",
+    "W0201",
+    "W0203",
+    "W0195",
+    "W0197",
+    "W0173",
+    "W0157",
+    "W0235",
+    "W0244",
+    "W0252",
+    "W0248",
+    "W0239",
+    "W0041",
+    "W0045",
+    "W0043",
+    "W0144",
+    "W0170",
+    "W0146",
+    "W0141",
+    "W0168",
+    "W0156",
+    "W0162",
+    "W0144",
+    "W0231",
+    "W0238",
+    "W0240",
+    "W0233"
+   ],
+   "street_id": "W0231",
+   "segment_no": "14/S-W0231/S13104",
+   "ward_no": 14,
+   "ward_name": "Bagalakunte",
+   "zone": "Dasarahalli",
+   "street_name": null,
+   "significant_landmark": "Siddeshwara Layout, NMH Layout, Vishveshwaraiah Layout, Sahyadri Layout",
+   "total_length_m": 2176.08,
+   "job_no": "017-24-000001",
+   "work_name": "Improvements to road and drains at Shettyhalli Govt School to chikkasandra, Kaveri layout, Brundavana layout, Chinnamma Layout 1st, 2nd and 4th cross, R K Layout, AYR Layout and Byraveshwara Babanna layout 1st, 2nd, 3rd cross and 4th durgaparameshwari temple and surrounding area Medarahalli LV enclave, Sapthagiri layout, 1st, 2nd, 3rd, 4th and 5th cross, sapthagiri layout, 6th, 7th, 8th 9th and 10th cross Shettyhalli janatha colony (Raghi floor mill) NMH Layout and MHR Layout Surrounding Sidedahalli Janatha colony 18th and 19th cross KG halli Medarahalli Sridevi Layout Kirloskar Layout and surrounding in ward No 12 Shettyhalli sub division in ward No 14 Dasarahalli Sub Division Dasarahalli Zone, 110 Village grant",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/DD/WO/26/23-24",
+   "work_order_date": "2024-02-27",
+   "extension_days": 0,
+   "dlp_from": "2024-04-23",
+   "dlp_to": "2026-04-22",
+   "contractor_name": "AsphrainfraEngineersPvtLtd",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 35.46,
+     "start": [
+      13.063389209770335,
+      77.4964844775201
+     ],
+     "end": [
+      13.063070448569915,
+      77.49763771891595
+     ],
+     "from_landmark": "6th A Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 38.81,
+     "start": [
+      13.06341533771933,
+      77.49786704778673
+     ],
+     "end": [
+      13.063066529372259,
+      77.49785497784616
+     ],
+     "from_landmark": "5th A Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 38.94,
+     "start": [
+      13.06342709529549,
+      77.49799177050592
+     ],
+     "end": [
+      13.06307698056585,
+      77.49798372387887
+     ],
+     "from_landmark": "4th A Cross",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "ASphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 39.1,
+     "start": [
+      13.06344407846004,
+      77.49812856316568
+     ],
+     "end": [
+      13.063092657355401,
+      77.49811649322511
+     ],
+     "from_landmark": "3rd A Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 10,
+     "length_m": 35.3,
+     "start": [
+      13.063822933365781,
+      77.49812722206117
+     ],
+     "end": [
+      13.06350547912216,
+      77.49812185764314
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 11,
+     "length_m": 43.71,
+     "start": [
+      13.066545446003412,
+      77.49844640493394
+     ],
+     "end": [
+      13.066161369743908,
+      77.49836057424547
+     ],
+     "from_landmark": "4th cross\nNMH Layout",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 12,
+     "length_m": 62.82,
+     "start": [
+      13.066660407488698,
+      77.4987092614174
+     ],
+     "end": [
+      13.066101276125417,
+      77.49862611293794
+     ],
+     "from_landmark": "3rd Cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 13,
+     "length_m": 46.19,
+     "start": [
+      13.06644616104121,
+      77.49897211790086
+     ],
+     "end": [
+      13.066035956958318,
+      77.49890506267549
+     ],
+     "from_landmark": "2nd cross",
+     "to_landmark": "Dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 14,
+     "length_m": 47.65,
+     "start": [
+      13.066393905781911,
+      77.49930471181871
+     ],
+     "end": [
+      13.065975863330932,
+      77.4992208152294
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "dead end",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 15,
+     "length_m": 73.56,
+     "start": [
+      13.066004603751962,
+      77.49860465526581
+     ],
+     "end": [
+      13.065356636595942,
+      77.49846786260606
+     ],
+     "from_landmark": "3rd cross",
+     "to_landmark": "Sahyadri\nBalaga",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 16,
+     "length_m": 72.34,
+     "start": [
+      13.065934059023123,
+      77.49889165163042
+     ],
+     "end": [
+      13.065301768331247,
+      77.49872147792559
+     ],
+     "from_landmark": "4th cross",
+     "to_landmark": "Sahyadri\nLayout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 17,
+     "length_m": 75.89,
+     "start": [
+      13.065419343169246,
+      77.49783217906953
+     ],
+     "end": [
+      13.064755697794206,
+      77.49766856431962
+     ],
+     "from_landmark": "1st cross",
+     "to_landmark": "Sahyadri\nLayout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 19,
+     "length_m": 58.74,
+     "start": [
+      13.06576422903768,
+      77.49681293964386
+     ],
+     "end": [
+      13.065236448952614,
+      77.49678879976274
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "Siddeshwara\nLayout",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 22,
+     "length_m": 330.83,
+     "start": [
+      13.062427699324276,
+      77.49538064002992
+     ],
+     "end": [
+      13.059553596867385,
+      77.49459743499757
+     ],
+     "from_landmark": "12th A Cross",
+     "to_landmark": "Vishveshwar\naiah Layout",
+     "work_type": "Asphalting",
+     "other_work": "Overlay BC"
+    },
+    {
+     "n": 26,
+     "length_m": 219.42,
+     "start": [
+      13.062406796881689,
+      77.49587416648866
+     ],
+     "end": [
+      13.060494215898744,
+      77.49539136886598
+     ],
+     "from_landmark": "10th cross",
+     "to_landmark": "Vishveshwar\naiah Layout",
+     "work_type": "Others",
+     "other_work": "Overlay BC"
+    },
+    {
+     "n": 1,
+     "length_m": 227.97,
+     "start": [
+      13.065513402999313,
+      77.4928191304207
+     ],
+     "end": [
+      13.065482487878718,
+      77.49494921982289
+     ],
+     "from_landmark": "Byraveshwar\na Circle",
+     "to_landmark": "2nd Main\nSoundarya\nLayout",
+     "work_type": "Others",
+     "other_work": "CC Drain 2\nside"
+    },
+    {
+     "n": 2,
+     "length_m": 360.74,
+     "start": [
+      13.0657407141074,
+      77.49497294425966
+     ],
+     "end": [
+      13.062568790765411,
+      77.49522507190706
+     ],
+     "from_landmark": "2nd Main",
+     "to_landmark": "Sidedahalli\nMain road",
+     "work_type": "Others",
+     "other_work": "CC drain 2\nside"
+    },
+    {
+     "n": 20,
+     "length_m": 187.81,
+     "start": [
+      13.062430312129477,
+      77.49488443136217
+     ],
+     "end": [
+      13.060797303490205,
+      77.4944579601288
+     ],
+     "from_landmark": "12th cross",
+     "to_landmark": "Vishveshwar\naiah Layout",
+     "work_type": "Others",
+     "other_work": "Overlay BC"
+    },
+    {
+     "n": 21,
+     "length_m": 180.8,
+     "start": [
+      13.06244860176508,
+      77.49511778354645
+     ],
+     "end": [
+      13.060865236864851,
+      77.4947476387024
+     ],
+     "from_landmark": "11th B Cross",
+     "to_landmark": "Vishveshwar\naiah Layout",
+     "work_type": "Others",
+     "other_work": "Overlay BC"
+    }
+   ],
+   "road": {
+    "road_key": "W0231",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "14",
+     "kind": "S",
+     "street_id": "W0231",
+     "series": "S13104"
+    },
+    "section3_street_id": "W0231",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0282",
+    "W0453",
+    "W0451",
+    "W0247",
+    "W0251",
+    "W0253",
+    "W0255",
+    "W0257",
+    "W0265",
+    "W0269",
+    "W0284",
+    "W0954",
+    "W0286",
+    "W0296",
+    "W0465",
+    "W0453",
+    "W0451",
+    "W0471",
+    "W0461",
+    "W0469",
+    "W0469",
+    "W0465",
+    "W0461",
+    "W0463",
+    "W0960",
+    "W0956",
+    "W0962",
+    "W0888",
+    "W0892",
+    "W0892",
+    "W0894",
+    "W0898",
+    "W0922",
+    "W0930",
+    "W0944",
+    "W0942"
+   ],
+   "street_id": "W0962",
+   "segment_no": "12/S-W0962/S13100",
+   "ward_no": 12,
+   "ward_name": "Shettihalli",
+   "zone": "Dasarahalli",
+   "street_name": "1st Crs Kaveri Lyt",
+   "significant_landmark": "Muniswamappa Layout surrounding area, Abbigere main road, Danpal Layout Surrounding area, RR College surrounding area, RR Layout surrounding, Shettyhalli main road, Kaveri Layout surroundings, Shettyhalli main road, Brundavan Layout surroundings",
+   "total_length_m": 3327.2,
+   "job_no": "017-24-000001",
+   "work_name": "Improvements to roads and drains at shettyhalli Govt., school to chikkasandra, Kavery Layout, Brundavan Layout, Chinnamma Layout 1st, 2nd and 4th cross, R.K. Layout, AYR Layout and Byraveshwara Babanna Layout 1st, 2nd, 3rd cross and 4th Durgaparameshwari temple and surrounding area Medarahalli, LV Enclave, Sapthagiri Layout 1st, 2nd, 3rd, 4th and 5th cross, Sapthagiri Layout 6th, 7th, 8th 9th and 10th cross, Shettyhalli Janatha Colony (Raagi Floor Mill) NMH Layout and MHR Layout surrounding, Sidedahalli, Janatha Colony, 18th and 19th cross KG Halli, Medarahalli Sridevi Layout, Kirloskar Layout and surroundings in W.No 12, Shettyhalli sub division, in Ward No. 14 Dasarahalli sub division, Dasarahalli Zone - 110 Village Grant",
+   "sanctioned_amount": 250000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/DD/WO/26/2023-24",
+   "work_order_date": "2024-02-27",
+   "extension_days": 0,
+   "dlp_from": "2024-04-23",
+   "dlp_to": "2026-04-22",
+   "contractor_name": "AshokaAbhijit",
+   "contractor_reg_no": "CBSC1CIVIL115902019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 287.72,
+     "start": [
+      13.06880139335531,
+      77.5298564040667
+     ],
+     "end": [
+      13.069130031179407,
+      77.52722618135543
+     ],
+     "from_landmark": "W0282",
+     "to_landmark": "W0282",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 10,
+     "length_m": 51.07,
+     "start": [
+      13.068144562122065,
+      77.52071745703597
+     ],
+     "end": [
+      13.06856149173982,
+      77.52091526855921
+     ],
+     "from_landmark": "W0453",
+     "to_landmark": "W0453",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 11,
+     "length_m": 38.72,
+     "start": [
+      13.068259013459814,
+      77.52037547779244
+     ],
+     "end": [
+      13.068576206889936,
+      77.52052299825046
+     ],
+     "from_landmark": "W0451",
+     "to_landmark": "W0451",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 12,
+     "length_m": 70.36,
+     "start": [
+      13.072216113484554,
+      77.51018844536411
+     ],
+     "end": [
+      13.072798170133717,
+      77.51044325342792
+     ],
+     "from_landmark": "W0247",
+     "to_landmark": "W0247",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 13,
+     "length_m": 81.62,
+     "start": [
+      13.072104933968419,
+      77.5104700753294
+     ],
+     "end": [
+      13.072788360201553,
+      77.5107449981927
+     ],
+     "from_landmark": "W0251",
+     "to_landmark": "W0251",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 14,
+     "length_m": 84.25,
+     "start": [
+      13.071990628195078,
+      77.51074500099861
+     ],
+     "end": [
+      13.072696944596471,
+      77.5110266309639
+     ],
+     "from_landmark": "W0253",
+     "to_landmark": "W0253",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 15,
+     "length_m": 64.82,
+     "start": [
+      13.071886148769304,
+      77.51100986911526
+     ],
+     "end": [
+      13.072422426448885,
+      77.51124456075297
+     ],
+     "from_landmark": "W0255",
+     "to_landmark": "W0255",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 16,
+     "length_m": 64.57,
+     "start": [
+      13.071784779076939,
+      77.51128479360516
+     ],
+     "end": [
+      13.07231124702571
+     ],
+     "from_landmark": "W0257",
+     "to_landmark": "W0257",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 17,
+     "length_m": 98.89,
+     "start": [
+      13.071575844655042,
+      77.51177429557103
+     ],
+     "end": [
+      13.072383531731756,
+      77.51215650766676
+     ],
+     "from_landmark": "W0265",
+     "to_landmark": "W0265",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 18,
+     "length_m": 110.99,
+     "start": [
+      13.07147134045472,
+      77.5120492246604
+     ],
+     "end": [
+      13.072383667296373,
+      77.51246496413293
+     ],
+     "from_landmark": "W0269",
+     "to_landmark": "W0269",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 2,
+     "length_m": 315.35,
+     "start": [
+      13.0684908042155
+     ],
+     "end": [
+      13.068857047795708,
+      77.5272379137839
+     ],
+     "from_landmark": "W0284",
+     "to_landmark": "W0284",
+     "work_type": "Asphalting",
+     "other_work": "Asphlat"
+    },
+    {
+     "n": 23,
+     "length_m": 154.19,
+     "start": [
+      13.061139916273621,
+      77.5174337751082
+     ],
+     "end": [
+      13.06165659654986,
+      77.5187547537548
+     ],
+     "from_landmark": "W0954",
+     "to_landmark": "W0954",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 4,
+     "length_m": 329.64,
+     "start": [
+      13.068262497374542,
+      77.53020844172858
+     ],
+     "end": [
+      13.068625471260939,
+      77.52719433055273
+     ],
+     "from_landmark": "W0286",
+     "to_landmark": "W0286",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 5,
+     "length_m": 235.09,
+     "start": [
+      13.06761928151171
+     ],
+     "end": [
+      13.06834523064246
+     ],
+     "from_landmark": "W0296",
+     "to_landmark": "W0296",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 6,
+     "length_m": 50.06,
+     "start": [
+      13.067208783081103,
+      77.52183660292629
+     ],
+     "end": [
+      13.067650239622122,
+      77.52192712684369
+     ],
+     "from_landmark": "W0469",
+     "to_landmark": "W0469",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 7,
+     "length_m": 50.97,
+     "start": [
+      13.067267643998848,
+      77.52163879140305
+     ],
+     "end": [
+      13.067712370479317,
+      77.52175278448422
+     ],
+     "from_landmark": "W0465",
+     "to_landmark": "W0465",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 8,
+     "length_m": 49.93,
+     "start": [
+      13.06736901554653
+     ],
+     "end": [
+      13.06780720175551
+     ],
+     "from_landmark": "W0461",
+     "to_landmark": "W0461",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 9,
+     "length_m": 40.57,
+     "start": [
+      13.06696097713734
+     ],
+     "end": [
+      13.067315778389203,
+      77.52136655087459
+     ],
+     "from_landmark": "W0463",
+     "to_landmark": "W0463",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 20,
+     "length_m": 107.58,
+     "start": [
+      13.061418698699505,
+      77.51914099516208
+     ],
+     "end": [
+      13.06154950378726
+     ],
+     "from_landmark": "W0960",
+     "to_landmark": "W0960",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 22,
+     "length_m": 134.79,
+     "start": [
+      13.061618042914182
+     ],
+     "end": [
+      13.061817520484261
+     ],
+     "from_landmark": "W0956",
+     "to_landmark": "W0956",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 19,
+     "length_m": 84.03,
+     "start": [
+      13.061222260686371
+     ],
+     "end": [
+      13.061330521154437
+     ],
+     "from_landmark": "W0962",
+     "to_landmark": "W0962",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 27,
+     "length_m": 55.58,
+     "start": [
+      13.064442608119519
+     ],
+     "end": [
+      13.064429527767105
+     ],
+     "from_landmark": "W0888",
+     "to_landmark": "W0888",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": null,
+     "length_m": 41.14,
+     "start": [
+      13.064220242034343
+     ],
+     "end": [
+      13.064246402760634
+     ],
+     "from_landmark": "W0892",
+     "to_landmark": "W0892",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": null,
+     "length_m": 40.94,
+     "start": [
+      13.063994605654981
+     ],
+     "end": [
+      13.063991335560994
+     ],
+     "from_landmark": "W0892",
+     "to_landmark": "W0892",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 31,
+     "length_m": 29.09,
+     "start": [
+      13.063615549712576
+     ],
+     "end": [
+      13.063628630108093
+     ],
+     "from_landmark": "W0898",
+     "to_landmark": "W0898",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 32,
+     "length_m": 45.47,
+     "start": [
+      13.063360978949687
+     ],
+     "end": [
+      13.0633838696665
+     ],
+     "from_landmark": "W0922",
+     "to_landmark": "W0922",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 33,
+     "length_m": 42.18,
+     "start": [
+      13.063190933569457
+     ],
+     "end": [
+      13.06321055419622
+     ],
+     "from_landmark": "W0930",
+     "to_landmark": "W0930",
+     "work_type": "Concrete\nRoad",
+     "other_work": "Concrete"
+    },
+    {
+     "n": 24,
+     "length_m": 202.9,
+     "start": [
+      13.062374987719462
+     ],
+     "end": [
+      13.062303045170262
+     ],
+     "from_landmark": "W0944",
+     "to_landmark": "W0944",
+     "work_type": "Others",
+     "other_work": "New RCC\ndrain"
+    },
+    {
+     "n": 25,
+     "length_m": 161.79,
+     "start": [
+      13.062420769330775
+     ],
+     "end": [
+      13.062352096910626
+     ],
+     "from_landmark": "W0942",
+     "to_landmark": "W0942",
+     "work_type": "Others",
+     "other_work": "New RCC\ndrain"
+    }
+   ],
+   "road": {
+    "road_key": "W0962",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "12",
+     "kind": "S",
+     "street_id": "W0962",
+     "series": "S13100"
+    },
+    "section3_street_id": "W0962",
+    "note": ""
+   }
+  }
+ ]
+}

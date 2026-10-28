@@ -1,0 +1,319 @@
+{
+ "file": "120-24-000005__2",
+ "job_from_filename": "120-24-000005__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0149",
+    "W0114",
+    "W0271",
+    "W0190",
+    "W0154",
+    "W0167",
+    "W0113",
+    "W0132",
+    "W0130",
+    "W0140",
+    "W0147",
+    "W0140",
+    "W0147",
+    "W0114",
+    "W0120",
+    "W0116",
+    "W0139",
+    "W0137",
+    "W0304",
+    "W0302",
+    "W0279",
+    "W0096",
+    "W0097",
+    "W0093",
+    "W0091",
+    "W0087",
+    "W0085",
+    "W0081",
+    "W0103",
+    "W0099",
+    "W0092",
+    "W0071",
+    "W0069",
+    "W0092",
+    "W0090",
+    "W0079",
+    "W0020",
+    "W0049",
+    "W0047",
+    "W0043",
+    "W0031",
+    "W0022",
+    "W0324",
+    "W0320",
+    "W0326",
+    "W0293",
+    "W0291",
+    "W0289",
+    "0104"
+   ],
+   "street_id": "W0279",
+   "segment_no": "91/S-W0279/S13563",
+   "ward_no": 91,
+   "ward_name": "Bharathi Nagara",
+   "zone": "East",
+   "street_name": "Venkata Swamy Rd",
+   "significant_landmark": "Shivannachetty Garden Surroundings Area",
+   "total_length_m": 2828.38,
+   "job_no": "120-24-000005",
+   "work_name": "Comprehensive Development of Roads, Drain and Footpath at L.No.3rd Street, Labbey Masjid Street Crosses, Marwadi Bazaar Road, Todd Lane, O.No.2nd Street, Nala Road, E.No.2nd Street, Thimmaiah Road Crosses, Sabapathy Lane and Surrounding Area in Bharathinagar Ward No.91 and Mear Obedulla Road, Nehrupuram, Cooks Road A Street, Nala Road, Chowdi Galli Cross Roads, Sultan Nagar, New Market Road and Surrounding Area in Shivajinagar Ward No.92 Package No.04",
+   "sanctioned_amount": 11000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SJN/WO/000052/2023-24",
+   "work_order_date": "2024-03-13",
+   "extension_days": 0,
+   "dlp_from": "2024-06-03",
+   "dlp_to": "2026-06-02",
+   "contractor_name": "VijaykumarS",
+   "contractor_reg_no": "CBSC1CIVIL131332020",
+   "segments": [
+    {
+     "n": 11,
+     "length_m": 65.88,
+     "start": [
+      12.986945308913143,
+      77.60965280234815
+     ],
+     "end": [
+      12.986582671429383,
+      77.60936915874483
+     ],
+     "from_landmark": "NP Street Gully",
+     "to_landmark": "NP Street Gully",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 135.84,
+     "start": [
+      12.984641408439046,
+      77.61046215891838
+     ],
+     "end": [
+      12.98432319929235,
+      77.61163361370564
+     ],
+     "from_landmark": "Nala Road Kamaraja Road",
+     "to_landmark": "Nala Road Armstrong Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 56.19,
+     "start": [
+      12.98432123907047,
+      77.61028848588468
+     ],
+     "end": [
+      12.984622132947912,
+      77.61005882173778
+     ],
+     "from_landmark": "Armstrong Road Cross and DK Street Cross",
+     "to_landmark": "Armstrong Road Cross and DK Street Cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 12,
+     "length_m": 151.16,
+     "start": [
+      12.985750890120347,
+      77.61180259287359
+     ],
+     "end": [
+      12.986214806197813,
+      77.61151090264322
+     ],
+     "from_landmark": "Fruit Street and Kamaraj Road Cross Fruit Street",
+     "to_landmark": "Fruit Street and Kamaraj Road Cross Fruit Street",
+     "work_type": "Concrete Road",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 14,
+     "length_m": 289.56,
+     "start": [
+      12.987108658958128,
+      77.60898023843767
+     ],
+     "end": [
+      12.987738862425156,
+      77.60914251208305
+     ],
+     "from_landmark": "Muragapillai Street AM Road",
+     "to_landmark": "Muragapillai Street Old Market Road",
+     "work_type": "Others",
+     "other_work": "CC Road and RCC Drain and Culverts"
+    },
+    {
+     "n": 15,
+     "length_m": 93.59,
+     "start": [
+      12.98583779277545,
+      77.6091116666794
+     ],
+     "end": [
+      12.986417360833215,
+      77.6084853708744
+     ],
+     "from_landmark": "Old Market Road Seppings Road",
+     "to_landmark": "Old Market Road Narayanapillai Street",
+     "work_type": "Others",
+     "other_work": "CC Road and Culverts"
+    },
+    {
+     "n": 17,
+     "length_m": 286.83,
+     "start": [
+      12.98667741460685,
+      77.60723277926446
+     ],
+     "end": [
+      12.98586621581769,
+      77.60785136371851
+     ],
+     "from_landmark": "Evening Bazaar Street 1 2 and Gully Road 1 2",
+     "to_landmark": "Evening Bazaar Street 1 2 and Gully Road 1 2",
+     "work_type": "Others",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 20,
+     "length_m": 257.51,
+     "start": [
+      12.984119989541929,
+      77.6103562116623
+     ],
+     "end": [
+      12.983176466851683,
+      77.61035084724428
+     ],
+     "from_landmark": "Swamy Mudaliar Street and Venkatara Swamy Naidu Street",
+     "to_landmark": "Swamy Mudaliar Street and Venkatara Swamy Naidu Street",
+     "work_type": "Others",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 21,
+     "length_m": 185.06,
+     "start": [
+      12.988514771703652,
+      77.61040315032005
+     ],
+     "end": [
+      12.987822824093493,
+      77.61191323399545
+     ],
+     "from_landmark": "Armstrong Road Cross Mackan Road",
+     "to_landmark": "Armstrong Road Cross Armstrong Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 22,
+     "length_m": 89.97,
+     "start": [
+      12.988863685065018,
+      77.61057011783124
+     ],
+     "end": [
+      12.989597446958072,
+      77.61087756603958
+     ],
+     "from_landmark": "4th Street 3rd Cross Thimmaiah Road",
+     "to_landmark": "4th Street 3rd Cross",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 23,
+     "length_m": 77.62,
+     "start": [
+      12.988959407465197,
+      77.61094797402622
+     ],
+     "end": [
+      12.989027687243455,
+      77.61126413941383
+     ],
+     "from_landmark": "Q No 4th Street and Gully Thimmaiah Road",
+     "to_landmark": "Q No 4th Street and Gully Thimmaiah Road",
+     "work_type": "Others",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 24,
+     "length_m": 223.59,
+     "start": [
+      12.991285809813482,
+      77.61097781360151
+     ],
+     "end": [
+      12.990644834399866,
+      77.61292845010759
+     ],
+     "from_landmark": "Pettigrew Street Narayanaya Pilliai Street",
+     "to_landmark": "Pettigrew Street Narayanaya Park Road",
+     "work_type": "Others",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 25,
+     "length_m": 57.45,
+     "start": [
+      12.990859146444983,
+      77.61142440140247
+     ],
+     "end": [
+      12.990963035449074,
+      77.61090505868198
+     ],
+     "from_landmark": "Todd Lane Mackan Road",
+     "to_landmark": "Todd Lane Mackan Road",
+     "work_type": "Others",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 2,
+     "length_m": 292.05,
+     "start": [
+      12.983272518148063,
+      77.61187434196474
+     ],
+     "end": [
+      12.983496637695248,
+      77.61198028922082
+     ],
+     "from_landmark": "Sangam Road and Cross Roads Sangam Road",
+     "to_landmark": "Sangam Road and Cross Roads Nala Road",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0279",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "91",
+     "kind": "S",
+     "street_id": "W0279",
+     "series": "S13563"
+    },
+    "section3_street_id": "W0279",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "file": "104-23-000008__1",
+ "job_from_filename": "104-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0102",
+    "W0343",
+    "W0342",
+    "W0083",
+    "W0087",
+    "W0085",
+    "W0127",
+    "W0133",
+    "W0096",
+    "W0127",
+    "W0342",
+    "W0028"
+   ],
+   "street_id": "W0028",
+   "segment_no": "83/S-W0028/S13053",
+   "ward_no": 83,
+   "ward_name": "Kadugodi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Ramaiah Garden",
+   "total_length_m": 318.37,
+   "job_no": "104-23-000008",
+   "work_name": "Improvements to Footpath & Maintenance of Footpath Work in Kadugodi ward no-104",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/12-09/WO/242/2022-23",
+   "work_order_date": "2023-12-26",
+   "extension_days": 0,
+   "dlp_from": "2024-04-15",
+   "dlp_to": "2025-04-14",
+   "contractor_name": "SriPAKrishnamurthy",
+   "contractor_reg_no": "CBISC1CIVIL148682020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 43.46,
+     "start": [
+      12.99954280083661,
+      77.76219628758396
+     ],
+     "end": [
+      12.999532349586545,
+      77.76179526062859
+     ],
+     "from_landmark": "Ramaiah Garden next to syed provision store",
+     "to_landmark": "CH 00 CH 43",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 9.36,
+     "start": [
+      12.987423065605729,
+      77.75628213815169
+     ],
+     "end": [
+      12.987373419740855,
+      77.75635188197
+     ],
+     "from_landmark": "1st Main End Maithri layout",
+     "to_landmark": "CH 00 to CH 09",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 7.65,
+     "start": [
+      12.986325117220364,
+      77.75588826023102
+     ],
+     "end": [
+      12.986259140185146,
+      77.75586814182188
+     ],
+     "from_landmark": "1st Main 4th cross Maithri layout",
+     "to_landmark": "CH 00 to CH 08",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 1,
+     "length_m": 105.04,
+     "start": [
+      12.99987816219575,
+      77.76218282694059
+     ],
+     "end": [
+      12.999798492519409,
+      77.76123463536183
+     ],
+     "from_landmark": "From Ramaiah Garden main road to IED GAH Ground",
+     "to_landmark": "CH 00 to CH 105",
+     "work_type": "Others",
+     "other_work": "C C Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 137.51,
+     "start": [
+      12.999781923285754,
+      77.7622364653508
+     ],
+     "end": [
+      12.99967690879187,
+      77.76350059835967
+     ],
+     "from_landmark": "Ramaiah Garden Sonappa house road",
+     "to_landmark": "CH 00 to CH 138",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 7,
+     "length_m": 7.75,
+     "start": [
+      12.986024835443928,
+      77.75660937378989
+     ],
+     "end": [
+      12.985956898612427,
+      77.7565932790626
+     ],
+     "from_landmark": "4th main 4th cross",
+     "to_landmark": "CH 00 to Ch 08",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    },
+    {
+     "n": 8,
+     "length_m": 7.6,
+     "start": [
+      12.991842740833079,
+      77.7513979770098
+     ],
+     "end": [
+      12.991774805592744,
+      77.75138993033733
+     ],
+     "from_landmark": "Dinnur",
+     "to_landmark": "CH 00 to CH 08",
+     "work_type": "Others",
+     "other_work": "Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0028",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "83",
+     "kind": "S",
+     "street_id": "W0028",
+     "series": "S13053"
+    },
+    "section3_street_id": "W0028",
+    "note": ""
+   }
+  }
+ ]
+}

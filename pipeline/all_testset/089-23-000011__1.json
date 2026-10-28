@@ -1,0 +1,191 @@
+{
+ "file": "089-23-000011__1",
+ "job_from_filename": "089-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0065",
+    "W0060",
+    "W0063",
+    "W0044",
+    "W0044",
+    "W0110",
+    "W0112",
+    "W0097",
+    "W0044",
+    "W0047",
+    "W0038",
+    "W0055",
+    "W0044",
+    "W0102",
+    "W0100",
+    "W0097"
+   ],
+   "street_id": "W0048",
+   "segment_no": "55/S-W0048/S13026",
+   "ward_no": 55,
+   "ward_name": "Devasandra",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "TENT ROAD",
+   "total_length_m": 229.53,
+   "job_no": "089-23-000011",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AT TENT ROAD SURROUNDING AREAS IN WARD NO.89, DEVASANDRA",
+   "sanctioned_amount": 1500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "NO.EE/KPD/TND/NPW/09/93/201/2022-23",
+   "work_order_date": "2023-03-21",
+   "extension_days": 0,
+   "dlp_from": "2023-06-20",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "TGIRIRAJ",
+   "contractor_reg_no": "CBSC1CIVIL",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 27.63,
+     "start": [
+      13.00411346419357,
+      77.69577652215959
+     ],
+     "end": [
+      13.004216694295556,
+      77.69554451107979
+     ],
+     "from_landmark": "W0065",
+     "to_landmark": "W0063",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 7,
+     "length_m": 94.08,
+     "start": [
+      13.005352222582378,
+      77.69640818238258
+     ],
+     "end": [
+      13.005825902293438,
+      77.69568867981435
+     ],
+     "from_landmark": "W0065",
+     "to_landmark": "W0051",
+     "work_type": "Concrete Road",
+     "other_work": "CC ROAD"
+    },
+    {
+     "n": 8,
+     "length_m": 94.1,
+     "start": [
+      13.005338502191066,
+      77.6964008063078
+     ],
+     "end": [
+      13.005811528577585,
+      77.69568063318731
+     ],
+     "from_landmark": "W0065",
+     "to_landmark": "W0054",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING & MISSING SLABS"
+    },
+    {
+     "n": 17,
+     "length_m": 3.4,
+     "start": [
+      13.004901409327701,
+      77.69891202449799
+     ],
+     "end": [
+      13.004871028404978,
+      77.6989083364606
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "W0110",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 27,
+     "length_m": 1.34,
+     "start": [
+      13.005973559508089,
+      77.6953037828207
+     ],
+     "end": [
+      13.005968986055858,
+      77.69531518220903
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 28,
+     "length_m": 3.01,
+     "start": [
+      13.006555693953798,
+      77.69564811140299
+     ],
+     "end": [
+      13.006539360233754,
+      77.69567023962738
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "CULVERT",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 10,
+     "length_m": 1.82,
+     "start": [
+      13.005350262526536,
+      77.69641220569612
+     ],
+     "end": [
+      13.005335888783112,
+      77.69640415906908
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "W0044",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    },
+    {
+     "n": 16,
+     "length_m": 4.15,
+     "start": [
+      13.005130082820141,
+      77.69893951714039
+     ],
+     "end": [
+      13.005127469409999,
+      77.69897773861886
+     ],
+     "from_landmark": "CULVERT",
+     "to_landmark": "W0097",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CULVERT"
+    }
+   ],
+   "road": {
+    "road_key": "W0048",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "55",
+     "kind": "S",
+     "street_id": "W0048",
+     "series": "S13026"
+    },
+    "section3_street_id": "W0048",
+    "note": ""
+   }
+  }
+ ]
+}

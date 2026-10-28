@@ -1,0 +1,120 @@
+{
+ "file": "163-23-000009__1",
+ "job_from_filename": "163-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0138",
+    "W0328",
+    "W0330",
+    "W0405",
+    "W0373",
+    "W0038",
+    "W0050",
+    "W0040",
+    "W0039",
+    "W0039"
+   ],
+   "street_id": "W0039",
+   "segment_no": "158/S-W0039/S12724",
+   "ward_no": 158,
+   "ward_name": "Deepanjali Nagara",
+   "zone": "South",
+   "street_name": "4th Crs",
+   "significant_landmark": "Veerabadranagar",
+   "total_length_m": 300.38,
+   "job_no": "163-23-000009",
+   "work_name": "Providing CC road to Veerabadranagara surrounding area in ward no 163",
+   "sanctioned_amount": 4000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE(VJN)/AE/TND/WO/148/22-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-10-12",
+   "dlp_to": "2024-10-12",
+   "contractor_name": "GnanendramurthyMD",
+   "contractor_reg_no": "CSCICIVIL130452020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 23.94,
+     "start": [
+      12.946655990917867,
+      77.53754228353502
+     ],
+     "end": [
+      12.946695201286625,
+      77.5373250246048
+     ],
+     "from_landmark": "Veerabadranagara",
+     "to_landmark": "1st cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 178.75,
+     "start": [
+      12.939632007351616,
+      77.53669738769533
+     ],
+     "end": [
+      12.938032173975248,
+      77.53685832023622
+     ],
+     "from_landmark": "1st main road",
+     "to_landmark": "Veerabadranagara",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 76.63,
+     "start": [
+      12.950438456083308,
+      77.53148317337038
+     ],
+     "end": [
+      12.951081495591175,
+      77.53169238567354
+     ],
+     "from_landmark": "Veerabadranagara",
+     "to_landmark": "6th cross",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 21.06,
+     "start": [
+      12.950375720432724,
+      77.53146708011629
+     ],
+     "end": [
+      12.950396632317995,
+      77.53127396106721
+     ],
+     "from_landmark": "6th cross",
+     "to_landmark": "Veerabadranagara",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0039",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "158",
+     "kind": "S",
+     "street_id": "W0039",
+     "series": "S12724"
+    },
+    "section3_street_id": "W0039",
+    "note": ""
+   }
+  }
+ ]
+}

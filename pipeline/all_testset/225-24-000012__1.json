@@ -1,0 +1,260 @@
+{
+ "file": "225-24-000012__1",
+ "job_from_filename": "225-24-000012__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0289",
+    "W0289",
+    "W0285",
+    "W0285",
+    "W0175",
+    "W0635",
+    "W0343",
+    "W0304",
+    "W0341",
+    "W0343",
+    "W0257",
+    "W0649",
+    "W0631",
+    "W0623",
+    "W0621",
+    "W0617",
+    "W0615",
+    "W0605",
+    "W0599",
+    "W0514",
+    "W0254",
+    "W0252"
+   ],
+   "street_id": "W0254",
+   "segment_no": "191/S-W0254/S13697",
+   "ward_no": 191,
+   "ward_name": "Singasandra",
+   "zone": "Bommanahalli",
+   "street_name": null,
+   "significant_landmark": "Raghuram Reddy Layout, Jayappa Layout, AECS Layout, Vastu Layout, Park view Layout, GSS Layout, Concord Layout, Muneshwara Layout and Surrounding area",
+   "total_length_m": 1519.31,
+   "job_no": "225-24-000012",
+   "work_name": "Improvements to Roads and Drains at Raghuram Reddy Layout, Jayappa Layout, AECS Layout, Vastu Layout, Park view Layout, GSS Layout, Concord Layout, Muneshwara Layout and Surrounding area in Ward No 191 Singasandra Kudlu Limits",
+   "sanctioned_amount": 50000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/BSD/Online WO/92/2023-24",
+   "work_order_date": "2024-03-15",
+   "extension_days": 0,
+   "dlp_from": "2024-09-12",
+   "dlp_to": "2025-09-11",
+   "contractor_name": "VLMuniraja",
+   "contractor_reg_no": "CBSC1CIVIL170562021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 97.67,
+     "start": [
+      12.886140042017168,
+      77.64950156124253
+     ],
+     "end": [
+      12.88701789372776,
+      77.64953136334675
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 3,
+     "length_m": 84.84,
+     "start": [
+      12.88714579244854,
+      77.64955520516108
+     ],
+     "end": [
+      12.887907369428723,
+      77.64960288846234
+     ],
+     "from_landmark": "Cross ROad",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 4,
+     "length_m": 108.15,
+     "start": [
+      12.886099346871351,
+      77.64891147813852
+     ],
+     "end": [
+      12.887070215910573,
+      77.64897108234692
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "Cross Road",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 116.51,
+     "start": [
+      12.887153986312248,
+      77.648983001679
+     ],
+     "end": [
+      12.888199843045065,
+      77.64904856681959
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 7,
+     "length_m": 108.44,
+     "start": [
+      12.88905145471034,
+      77.65123426738454
+     ],
+     "end": [
+      12.889522350137893,
+      77.65074253135536
+     ],
+     "from_landmark": "Kudlu Main Road",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 10,
+     "length_m": 37.79,
+     "start": [
+      12.88684859877745,
+      77.650706240908
+     ],
+     "end": [
+      12.886517224421853,
+      77.65698492334707
+     ],
+     "from_landmark": "W0536",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 11,
+     "length_m": 44.69,
+     "start": [
+      12.886976117513507,
+      77.6555076986553
+     ],
+     "end": [
+      12.886880610160018,
+      77.65590816736709
+     ],
+     "from_landmark": "W304",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 12,
+     "length_m": 58.71,
+     "start": [
+      12.886927853493349,
+      77.65555822792855
+     ],
+     "end": [
+      12.88687338689383,
+      77.65580579560373
+     ],
+     "from_landmark": null,
+     "to_landmark": "W304",
+     "work_type": "Asphalting",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 15,
+     "length_m": 97.66,
+     "start": [
+      12.887193496459798,
+      77.64516502609173
+     ],
+     "end": [
+      12.88786458831285,
+      77.64458388079495
+     ],
+     "from_landmark": "W0190",
+     "to_landmark": "End",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 16,
+     "length_m": 669.61,
+     "start": [
+      12.88942668573915,
+      77.65702992662318
+     ],
+     "end": [
+      12.887811424089865,
+      77.66283541900933
+     ],
+     "from_landmark": "RI S2456",
+     "to_landmark": "Lake",
+     "work_type": "Asphalting",
+     "other_work": "Asphalting"
+    },
+    {
+     "n": 17,
+     "length_m": 52.01,
+     "start": [
+      12.887492160747733,
+      77.65197299515538
+     ],
+     "end": [
+      12.887398416980403,
+      77.6524431245403
+     ],
+     "from_landmark": "W0301",
+     "to_landmark": "W0303",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    },
+    {
+     "n": 18,
+     "length_m": 43.23,
+     "start": [
+      12.887758985874184,
+      77.65202961861145
+     ],
+     "end": [
+      12.887704514174633,
+      77.65242449937115
+     ],
+     "from_landmark": "W0301",
+     "to_landmark": "W0303",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0254",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "191",
+     "kind": "S",
+     "street_id": "W0254",
+     "series": "S13697"
+    },
+    "section3_street_id": "W0254",
+    "note": ""
+   }
+  }
+ ]
+}

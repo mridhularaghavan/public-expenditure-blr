@@ -1,0 +1,161 @@
+{
+ "file": "160-24-000010__2",
+ "job_from_filename": "160-24-000010__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0334",
+    "W0329",
+    "W0333",
+    "W0335",
+    "W0331",
+    "W0336",
+    "W0345",
+    "W0343",
+    "W0347",
+    "W0358",
+    "W0327",
+    "W03169",
+    "W0181",
+    "W0142",
+    "W0177",
+    "W0179",
+    "W0349",
+    "W0342"
+   ],
+   "street_id": "W0342",
+   "segment_no": "142/S-W0342/S13436",
+   "ward_no": 142,
+   "ward_name": "Sunkenahalli",
+   "zone": "South",
+   "street_name": "4th Crs",
+   "significant_landmark": "Sunkenahalli and surrounding area",
+   "total_length_m": 702.07,
+   "job_no": "160-24-000010",
+   "work_name": "Comprehensive Development of Roads and drains in Dharmaraya Temple Sub Division",
+   "sanctioned_amount": 49900000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CKP/ONLINE WO/09/2023-24",
+   "work_order_date": "2024-03-12",
+   "extension_days": 0,
+   "dlp_from": "2024-07-23",
+   "dlp_to": "2025-07-23",
+   "contractor_name": "SRIGOPIREDDY",
+   "contractor_reg_no": "CBSCC1CIVIL160822020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 145.65,
+     "start": [
+      12.947709440681674,
+      77.5701552629471
+     ],
+     "end": [
+      12.947735580817703,
+      77.57149904966356
+     ],
+     "from_landmark": "Conservancy between Vani vilas road and Surveyor street",
+     "to_landmark": "Vanivilas Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 115.16,
+     "start": [
+      12.947725124763613,
+      77.57160902023317
+     ],
+     "end": [
+      12.947756492924556,
+      77.57267117500307
+     ],
+     "from_landmark": "Conservancy between Vani vilas road and Surveyor street",
+     "to_landmark": "Vanivilas road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 4,
+     "length_m": 35.17,
+     "start": [
+      12.945239185455051,
+      77.57240027189256
+     ],
+     "end": [
+      12.945241799494676,
+      77.57272481918335
+     ],
+     "from_landmark": "Conservancy road",
+     "to_landmark": "H B Samaja road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 6,
+     "length_m": 81.42,
+     "start": [
+      12.945759378802302,
+      77.56986558437349
+     ],
+     "end": [
+      12.945027448153578,
+      77.56988704204561
+     ],
+     "from_landmark": "Conservancy road Dattatreya road",
+     "to_landmark": "EAT Street",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 149.39,
+     "start": [
+      12.95049334976463,
+      77.56435230374336
+     ],
+     "end": [
+      12.951163182401721,
+      77.5651764124632
+     ],
+     "from_landmark": "Shani mahatma temple road",
+     "to_landmark": "R K Matt road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 8,
+     "length_m": 175.28,
+     "start": [
+      12.94694614750061,
+      77.57160365581514
+     ],
+     "end": [
+      12.946959217609004,
+      77.57322102785112
+     ],
+     "from_landmark": "Conservancy bt Surviour street",
+     "to_landmark": "Govidappa road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0342",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "142",
+     "kind": "S",
+     "street_id": "W0342",
+     "series": "S13436"
+    },
+    "section3_street_id": "W0342",
+    "note": ""
+   }
+  }
+ ]
+}

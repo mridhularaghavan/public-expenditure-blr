@@ -1,0 +1,164 @@
+{
+ "file": "077-23-000008__1",
+ "job_from_filename": "077-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0256",
+    "W0309",
+    "W0293",
+    "W0297",
+    "W0301",
+    "W0262",
+    "W0256",
+    "W0293",
+    "W0256",
+    "W0297",
+    "W0262",
+    "W0293",
+    "W0295",
+    "W0256",
+    "W0309",
+    "W0293",
+    "W0297",
+    "W0301",
+    "W0262",
+    "W0256",
+    "W0293"
+   ],
+   "street_id": "W0256",
+   "segment_no": "47/S-W0256/S5433",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Ramaswamy Lane",
+   "total_length_m": 349.5,
+   "job_no": "077-23-000008",
+   "work_name": "Improvements Of Roads And Drains At Ramaswamy Lane And Surrounding Area In Ward No 77 D.J Halli",
+   "sanctioned_amount": 1900000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/PN/TEND/W.O/000116/2022-23",
+   "work_order_date": "2023-02-03",
+   "extension_days": 0,
+   "dlp_from": "2023-04-20",
+   "dlp_to": "2024-04-19",
+   "contractor_name": "SriKBAlankar",
+   "contractor_reg_no": "12775",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 84.17,
+     "start": [
+      13.011510712761696,
+      77.60970011105154
+     ],
+     "end": [
+      13.011835485409586,
+      77.60900156166356
+     ],
+     "from_landmark": "DJ Halli Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 36.56,
+     "start": [
+      13.011696595284299,
+      77.6093545919422
+     ],
+     "end": [
+      13.011400474124313,
+      77.60920919774217
+     ],
+     "from_landmark": "Ramaswamy Gully",
+     "to_landmark": "Dead End",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 28.47,
+     "start": [
+      13.011811774734449,
+      77.60907081368029
+     ],
+     "end": [
+      13.012019587661648,
+      77.60922425851305
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Cross Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 71.99,
+     "start": [
+      13.011508816058948,
+      77.60924858532438
+     ],
+     "end": [
+      13.011617944102301,
+      77.60859510358668
+     ],
+     "from_landmark": "Cross Road",
+     "to_landmark": "Srinivas Nagar",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 4,
+     "length_m": 84.55,
+     "start": [
+      13.011518231470797,
+      77.60970386507267
+     ],
+     "end": [
+      13.01184742498506,
+      77.60900331682006
+     ],
+     "from_landmark": "DJ Halli Main Road",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    },
+    {
+     "n": 5,
+     "length_m": 43.76,
+     "start": [
+      13.011702697683031,
+      77.60934833523987
+     ],
+     "end": [
+      13.011343719868627,
+      77.60918470126313
+     ],
+     "from_landmark": "Ramaswamy Gully",
+     "to_landmark": "Dead End",
+     "work_type": "Road",
+     "other_work": "Road"
+    }
+   ],
+   "road": {
+    "road_key": "W0256",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0256",
+     "series": "S5433"
+    },
+    "section3_street_id": "W0256",
+    "note": ""
+   }
+  }
+ ]
+}

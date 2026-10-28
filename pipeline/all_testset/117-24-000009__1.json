@@ -1,0 +1,166 @@
+{
+ "file": "117-24-000009__1",
+ "job_from_filename": "117-24-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0191",
+    "W0232",
+    "W0199",
+    "W0246",
+    "W0189",
+    "W0290",
+    "W0244",
+    "W0279",
+    "W0231",
+    "W0243",
+    "W0247",
+    "W0201",
+    "W0191",
+    "W0169",
+    "W0175",
+    "W0285",
+    "W0291",
+    "W0179",
+    "W0171",
+    "W0178",
+    "W0203",
+    "W0211",
+    "W0301",
+    "W0295",
+    "W0287",
+    "W0273",
+    "W0271",
+    "W0263",
+    "W0261",
+    "W0247",
+    "W0278",
+    "W0280",
+    "W0253",
+    "W0300",
+    "W0229",
+    "W0317",
+    "W0137",
+    "W0110",
+    "W0102",
+    "W0104"
+   ],
+   "street_id": "W0137",
+   "segment_no": "90/S-W0137/S13670",
+   "ward_no": 90,
+   "ward_name": "Halsoor",
+   "zone": "East",
+   "street_name": "Snt 1st Crs",
+   "significant_landmark": "R K Mutt Road and Surrounding Area",
+   "total_length_m": 1945.76,
+   "job_no": "117-24-000009",
+   "work_name": "Comprehensive Development of CC Roads Drains and Footpath at Srikantan Layout Chakravathi Iyengar Layout Sri Puram Vasanthangara and Surrounding Area in Ward No.93 and Guptha Layout Car Street Sadashiva Mudaliar Road Jamiya Masjid Road Hanumaiah Reddy Road Subbiah Reddy Road R K Mutt Road Bazaar Street Bhovi Colony and Surrounding Area in Uloor Ward No 90 Package No03",
+   "sanctioned_amount": 90000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/SJN/WO/000054/2023-2024",
+   "work_order_date": "2024-03-13",
+   "extension_days": 0,
+   "dlp_from": "2024-05-29",
+   "dlp_to": "2026-05-29",
+   "contractor_name": "GIRISHJ",
+   "contractor_reg_no": "CBSC1CIVIL912021",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 66.39,
+     "start": [
+      12.977366186325963,
+      77.62455249136016
+     ],
+     "end": [
+      12.977207097216636,
+      77.62512459656647
+     ],
+     "from_landmark": "1st Cross Doddakatappa Layout",
+     "to_landmark": "1st Cross Doddakatappa Layout",
+     "work_type": "Others",
+     "other_work": "New RCC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 1125.83,
+     "start": [
+      12.977333458011103,
+      77.62206042974027
+     ],
+     "end": [
+      12.97711423360367,
+      77.62173674691108
+     ],
+     "from_landmark": "RK Mutt Road",
+     "to_landmark": "RK Mutt Road",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and Culvert"
+    },
+    {
+     "n": 6,
+     "length_m": 130.98,
+     "start": [
+      12.976996725730189,
+      77.62333437825409
+     ],
+     "end": [
+      12.976918350824388,
+      77.62318186615757
+     ],
+     "from_landmark": "Bazaar Street",
+     "to_landmark": "Bazaar Street",
+     "work_type": "Others",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 253.14,
+     "start": [
+      12.975344494905116,
+      77.62221210799262
+     ],
+     "end": [
+      12.975321116593223,
+      77.6222876174231
+     ],
+     "from_landmark": "BSNL Office Road Halasuru",
+     "to_landmark": "BSNL Office Road Halasuru",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and Footpath"
+    },
+    {
+     "n": 9,
+     "length_m": 303.37,
+     "start": [
+      12.980601145703517,
+      77.6247604991212
+     ],
+     "end": [
+      12.980560488653177,
+      77.6255426388425
+     ],
+     "from_landmark": "1st Cross Road Guptha Layout",
+     "to_landmark": "1st Cross Road Guptha Layout",
+     "work_type": "Others",
+     "other_work": "CC Road and New RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0137",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "90",
+     "kind": "S",
+     "street_id": "W0137",
+     "series": "S13670"
+    },
+    "section3_street_id": "W0137",
+    "note": ""
+   }
+  }
+ ]
+}

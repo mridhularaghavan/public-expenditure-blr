@@ -1,0 +1,107 @@
+{
+ "file": "108-23-000002__1",
+ "job_from_filename": "108-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0191",
+    "W0229",
+    "W0294",
+    "W0283",
+    "W0281",
+    "W0293",
+    "W0208",
+    "W0277",
+    "W0285",
+    "W0289",
+    "W0291",
+    "W0295",
+    "W0299"
+   ],
+   "street_id": "W0191",
+   "segment_no": "85/S-W0191/S13087",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "7th Crs",
+   "significant_landmark": "Doddanekundhi, Shanubhog lyt",
+   "total_length_m": 344.27,
+   "job_no": "108-23-000012",
+   "work_name": "Improvements and Maintenance of Footpath at Ward no.108 Doddanekundhi",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-100/WO/240/ 2022-23",
+   "work_order_date": "2023-03-18",
+   "extension_days": 0,
+   "dlp_from": "2022-12-16",
+   "dlp_to": "2024-12-15",
+   "contractor_name": "Sri BNPrakashContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 153.46,
+     "start": [
+      12.97166044166225,
+      77.6932691867094
+     ],
+     "end": [
+      12.970327754191068,
+      77.69290437289048
+     ],
+     "from_landmark": "7th cross Doddanekundhi",
+     "to_landmark": "CH 00 to CH 152",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 2,
+     "length_m": 34.93,
+     "start": [
+      12.969724432244897,
+      77.69426524546591
+     ],
+     "end": [
+      12.970024941556359,
+      77.69435913137521
+     ],
+     "from_landmark": "Shanubhog layout 5th cross road",
+     "to_landmark": "CH 00 to CH 35",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 3,
+     "length_m": 155.88,
+     "start": [
+      12.972245931604826,
+      77.69854269150812
+     ],
+     "end": [
+      12.972000300127014,
+      77.6971263555052
+     ],
+     "from_landmark": "Kidzee school Govt school Road Doddanekundhi LHS and EV Charges hub to Govt schoolRHS",
+     "to_landmark": "CH 00 to CH129 and CH 00 to CH 102",
+     "work_type": "Footpath Layering",
+     "other_work": "Footpath"
+    }
+   ],
+   "road": {
+    "road_key": "W0191",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0191",
+     "series": "S13087"
+    },
+    "section3_street_id": "W0191",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "file": "171-23-000007__2",
+ "job_from_filename": "171-23-000007__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0045",
+    "W0100",
+    "W0157",
+    "W0163",
+    "W0159",
+    "W0117",
+    "W0180",
+    "W0287",
+    "W0283"
+   ],
+   "street_id": "W0180",
+   "segment_no": "118/S-W0180/S13133",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": "Vinobha Nagar 3rd Crs",
+   "significant_landmark": "sudhamnagar ward",
+   "total_length_m": 284.57,
+   "job_no": "171-23-000007",
+   "work_name": "Improvements to CC Cross Roads of lalbagh main road From Nala road to 4th cross and surroundings in ward 171",
+   "sanctioned_amount": 5300000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/(CKP)ONLINE WO/147/22-23",
+   "work_order_date": "2023-03-14",
+   "extension_days": 0,
+   "dlp_from": "2023-08-22",
+   "dlp_to": "2024-08-22",
+   "contractor_name": "BHSHIVAKUMAR",
+   "contractor_reg_no": "CBSCC1CIVIL125172020",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 58.22,
+     "start": [
+      12.96168618006514,
+      77.59216278791429
+     ],
+     "end": [
+      12.961639130453632,
+      77.59269788861275
+     ],
+     "from_landmark": "2nd main",
+     "to_landmark": "Storm water drain",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 9,
+     "length_m": 101.07,
+     "start": [
+      12.958532529483673,
+      77.59117171168329
+     ],
+     "end": [
+      12.957907153082822,
+      77.5910959392786
+     ],
+     "from_landmark": "4th KSGarden",
+     "to_landmark": "Nala road",
+     "work_type": "Concrete Road",
+     "other_work": "CC road"
+    },
+    {
+     "n": 10,
+     "length_m": 57.08,
+     "start": [
+      12.95899649633147,
+      77.58934378623964
+     ],
+     "end": [
+      12.958510311331247,
+      77.5891748070717
+     ],
+     "from_landmark": "4th cross ks garden",
+     "to_landmark": "nala road",
+     "work_type": "Concrete Road",
+     "other_work": "ccroad"
+    },
+    {
+     "n": 11,
+     "length_m": 68.2,
+     "start": [
+      12.957603939717051,
+      77.58442930877209
+     ],
+     "end": [
+      12.957396133791946,
+      77.58502140641214
+     ],
+     "from_landmark": "Vinobhanagar main road",
+     "to_landmark": "SWD",
+     "work_type": "Others",
+     "other_work": "New RCC Drain and culverts"
+    }
+   ],
+   "road": {
+    "road_key": "W0180",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0180",
+     "series": "S13133"
+    },
+    "section3_street_id": "W0180",
+    "note": ""
+   }
+  }
+ ]
+}

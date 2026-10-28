@@ -225,7 +225,12 @@ def load_sheets() -> tuple[list[dict], list[tuple[dict, dict]]]:
             s["_file"] = doc.get("file")
             s["_src"] = f.name
             s["_sheet_index"] = i
-            s["_job"] = s.get("job_no") or doc.get("job_from_filename")
+            # The model sometimes reads a cut-short job number ("123-23").
+            # Fall back to the file's own job when the sheet's is not whole.
+            job = s.get("job_no") or ""
+            if not re.fullmatch(r"o?\d{3}-\d{2}-\d{6}", job):
+                job = (doc.get("job_from_filename") or "").split("__")[0] or job
+            s["_job"] = job or None
             sheets.append(s)
 
     kept: list[dict] = []

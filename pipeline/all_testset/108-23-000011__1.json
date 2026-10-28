@@ -1,0 +1,117 @@
+{
+ "file": "108-23-000011__1",
+ "job_from_filename": "108-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0262",
+    "W0268",
+    "W0272",
+    "W0167",
+    "W0268",
+    "W0262"
+   ],
+   "street_id": "W0292CBSC1CIVIL11115782019",
+   "segment_no": "85/S-W0292/S13130",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": "Balaji Enclave",
+   "significant_landmark": "Ramanjiya Layout & Surrounding area",
+   "total_length_m": 295.74,
+   "job_no": "108-23-000011",
+   "work_name": "Improvements of Road & Drains in Ramanjiya Layout & Surrounding area at Ward No-108, Doddanekkundi (Rs.25.00 Lakhs) Construction of New Ward Office at Ward No-108, Doddanekkundi (Rs.50.00 Lakhs)",
+   "sanctioned_amount": 7500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-45/WO/323/ 2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": null,
+   "dlp_from": "2023-06-28",
+   "dlp_to": "2024-06-22",
+   "contractor_name": "SriSureshMContractor",
+   "contractor_reg_no": null,
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 61.63,
+     "start": [
+      12.971014463278548,
+      77.69249923184007
+     ],
+     "end": [
+      12.971004010828436,
+      77.69193055147527
+     ],
+     "from_landmark": "15 Sri Sapthagiri house road RHS Ramanjiya layout LHS",
+     "to_landmark": "CH 00 to CH 60 and CH 00 to CH 62",
+     "work_type": "Others",
+     "other_work": "Drains and Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 39.06,
+     "start": [
+      12.970946417945337,
+      77.69184739710296
+     ],
+     "end": [
+      12.970920286812072,
+      77.69148794819311
+     ],
+     "from_landmark": "YPNR residency 1st cross RHS Ramanjiya layout",
+     "to_landmark": "CH 00 to CH 38",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 55.74,
+     "start": [
+      12.970729529456062,
+      77.69244558446779
+     ],
+     "end": [
+      12.970685106489137,
+      77.69193323564858
+     ],
+     "from_landmark": "18 Nandanam house road LHS Ramanjiya layout",
+     "to_landmark": "CH 00 to CH 55",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 16.05,
+     "start": [
+      12.970972549075867,
+      77.69189836373938
+     ],
+     "end": [
+      12.97082882782401,
+      77.69188495146665
+     ],
+     "from_landmark": "Sri Balaji pride apartment road LHS Ramanjiya layout",
+     "to_landmark": "CH 00 to CH 16",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0292",
+    "road_key_method": "segment_no",
+    "road_key_confidence": "medium",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0292",
+     "series": "S13130"
+    },
+    "section3_street_id": null,
+    "note": "section3 looked like the header list; rejected"
+   }
+  }
+ ]
+}

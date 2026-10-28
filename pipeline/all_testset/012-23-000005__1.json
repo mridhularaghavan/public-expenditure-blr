@@ -1,0 +1,106 @@
+{
+ "file": "012-23-000005__1",
+ "job_from_filename": "012-23-000005__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0118",
+    "W0135",
+    "W0151",
+    "W0153",
+    "W0124",
+    "W0126",
+    "W0118",
+    "W0132",
+    "W0124",
+    "W0128",
+    "W0133"
+   ],
+   "street_id": "W0013",
+   "segment_no": "8/S-W0013/S11863",
+   "ward_no": 8,
+   "ward_name": "Kodigehalli",
+   "zone": "Yelahanka",
+   "street_name": null,
+   "significant_landmark": "Sahakar Nagar D Block Childrens Park",
+   "total_length_m": 508.3,
+   "job_no": "012-23-000005",
+   "work_name": "Improvements to footpaths in Cross Roads of Kodigehalli in Ward No 12, Kodigehalli",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "BBMP/EE/BTP/WO/118/2022-23",
+   "work_order_date": "2023-02-17",
+   "extension_days": 0,
+   "dlp_from": "2023-07-14",
+   "dlp_to": "2024-07-13",
+   "contractor_name": "VPonnuswamy",
+   "contractor_reg_no": "BBMPC1CIVIL72021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 200.33,
+     "start": [
+      13.062830070999086,
+      77.58251488208772
+     ],
+     "end": [
+      13.061816302147841,
+      77.58404374122621
+     ],
+     "from_landmark": "9th Main Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Flagging Course and Desilting"
+    },
+    {
+     "n": 5,
+     "length_m": 156.85,
+     "start": [
+      13.062443376155047,
+      77.58227348327638
+     ],
+     "end": [
+      13.061633405262482,
+      77.58345901966096
+     ],
+     "from_landmark": "8th Main Road",
+     "to_landmark": "Main Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Flagging Course and Desilting"
+    },
+    {
+     "n": 6,
+     "length_m": 151.12,
+     "start": [
+      13.062840522202688,
+      77.5824558734894
+     ],
+     "end": [
+      13.061581148984644,
+      77.58197844028473
+     ],
+     "from_landmark": "9th Main Road",
+     "to_landmark": "Kaveri School Entrance",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0013",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "8",
+     "kind": "S",
+     "street_id": "W0013",
+     "series": "S11863"
+    },
+    "section3_street_id": "W0013",
+    "note": ""
+   }
+  }
+ ]
+}

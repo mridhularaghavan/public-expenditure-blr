@@ -1,0 +1,87 @@
+{
+ "file": "201-23-000011__1",
+ "job_from_filename": "201-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0206",
+    "W0165",
+    "W0167",
+    "W0206",
+    "W0202",
+    "W0200",
+    "W0163",
+    "W0165"
+   ],
+   "street_id": "W0163",
+   "segment_no": "166/S-W0163/S12562",
+   "ward_no": 166,
+   "ward_name": "Karisandra",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Church Kaverinagara",
+   "total_length_m": 191.51,
+   "job_no": "201-23-000011",
+   "work_name": "Improvements to roads at Church Kaverinagara in Ward No. 201 Umamaheshwara Ward (Old Ward No. 166)",
+   "sanctioned_amount": 3000000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/PN/WO/145/2022-23",
+   "work_order_date": "2023-03-28",
+   "extension_days": 0,
+   "dlp_from": "2023-06-23",
+   "dlp_to": "2024-06-22",
+   "contractor_name": "MANJUNATHM",
+   "contractor_reg_no": "CBSC1CIVIL170882021",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 68.02,
+     "start": [
+      12.916459562863249,
+      77.56947934627534
+     ],
+     "end": [
+      12.917071317939651,
+      77.56947934627534
+     ],
+     "from_landmark": "7th cross",
+     "to_landmark": "Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 1,
+     "length_m": 123.49,
+     "start": [
+      12.91777195866544,
+      77.56901264190675
+     ],
+     "end": [
+      12.916768054926619,
+      77.56943106651308
+     ],
+     "from_landmark": "7TH cross",
+     "to_landmark": "6th cross",
+     "work_type": "Others",
+     "other_work": "CC Road and Improvements to drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0163",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "166",
+     "kind": "S",
+     "street_id": "W0163",
+     "series": "S12562"
+    },
+    "section3_street_id": "W0163",
+    "note": ""
+   }
+  }
+ ]
+}

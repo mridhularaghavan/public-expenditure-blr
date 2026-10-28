@@ -1,0 +1,119 @@
+{
+ "file": "123-23-000011__1",
+ "job_from_filename": "123-23-000011__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0308",
+    "W0317",
+    "W0361",
+    "W0306",
+    "W0308",
+    "W0371",
+    "W0371",
+    "W03291"
+   ],
+   "street_id": "W0371",
+   "segment_no": "57/S-W0371/S12937",
+   "ward_no": 57,
+   "ward_name": "CV Raman Nagara",
+   "zone": "East",
+   "street_name": "Mallesh Palya Main Rd",
+   "significant_landmark": "Kaggadasapura",
+   "total_length_m": 256.81,
+   "job_no": "123-23",
+   "work_name": "Improvements to roads and drains at 6th E Cross road and Surrounding area in Ward no 123",
+   "sanctioned_amount": 2000000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/CVR/WO/175/22-23",
+   "work_order_date": "2023-03-29",
+   "extension_days": 12,
+   "dlp_from": "2023-10-25",
+   "dlp_to": "2024-10-25",
+   "contractor_name": "RNIEnterprises",
+   "contractor_reg_no": "2811",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 88.5,
+     "start": [
+      12.981872982456794,
+      77.67636155400434
+     ],
+     "end": [
+      12.982076266628377,
+      77.67557191596703
+     ],
+     "from_landmark": "6th F Cr",
+     "to_landmark": "Vemana Rd",
+     "work_type": "Concrete Road",
+     "other_work": "CC Rd"
+    },
+    {
+     "n": 3,
+     "length_m": 31.85,
+     "start": [
+      12.982039965901343,
+      77.67667144983206
+     ],
+     "end": [
+      12.981887502726094,
+      77.67642263936
+     ],
+     "from_landmark": "Vemana Rd",
+     "to_landmark": "Main Rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 4,
+     "length_m": 60.65,
+     "start": [
+      12.981839585770377,
+      77.67635409132883
+     ],
+     "end": [
+      12.98140397616159,
+      77.67607101348005
+     ],
+     "from_landmark": "Vemana Rd",
+     "to_landmark": "Main Rd",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain Maintenance"
+    },
+    {
+     "n": 1,
+     "length_m": 75.81,
+     "start": [
+      12.984752487591098,
+      77.67528554930756
+     ],
+     "end": [
+      12.985405892973326,
+      77.67548519368938
+     ],
+     "from_landmark": "9th Cr",
+     "to_landmark": "Kaggadasapura Main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "CC drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0371",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "57",
+     "kind": "S",
+     "street_id": "W0371",
+     "series": "S12937"
+    },
+    "section3_street_id": "W0371",
+    "note": ""
+   }
+  }
+ ]
+}

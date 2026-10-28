@@ -1,0 +1,222 @@
+{
+ "file": "077-24-000002__1",
+ "job_from_filename": "077-24-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0121",
+    "W0123",
+    "W0152",
+    "W0125",
+    "W0121",
+    "W0123",
+    "W0152",
+    "W0125",
+    "W0142",
+    "W0148",
+    "W0127",
+    "W0123",
+    "W0152",
+    "W0125",
+    "W0142",
+    "W0148",
+    "W0127",
+    "W0155",
+    "W0155",
+    "W0172",
+    "W0155",
+    "W0152",
+    "W0159",
+    "W0161",
+    "W0163",
+    "W0167",
+    "W0155",
+    "W0152",
+    "W0159",
+    "W0161",
+    "W0167"
+   ],
+   "street_id": "W0123",
+   "segment_no": "23/S-W0123/S13432",
+   "ward_no": 23,
+   "ward_name": "Nagavara",
+   "zone": "East",
+   "street_name": "Mbs Mansion Rd",
+   "significant_landmark": "Govindapura Surroundings",
+   "total_length_m": 1004.77,
+   "job_no": "077-24-000002",
+   "work_name": "REPAIRS AND MAINTENANCE OF FOOTPATH IN WARD NO.77, NAGAVARA FOR THE YEAR 2023-24",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2024",
+   "work_order_no": "NO.EE/SGN/WO/66/2023-24",
+   "work_order_date": "2024-05-15",
+   "extension_days": 0,
+   "dlp_from": "2024-07-25",
+   "dlp_to": "2025-07-24",
+   "contractor_name": "BPSHANMUGAM",
+   "contractor_reg_no": "CBSC1CIVIL140052020",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 42.04,
+     "start": [
+      13.035019159183431,
+      77.61569514870645
+     ],
+     "end": [
+      13.03465397890082,
+      77.61559456586839
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "DEAD END RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 2,
+     "length_m": 27.32,
+     "start": [
+      13.03508252672681,
+      77.61594258248807
+     ],
+     "end": [
+      13.035056395783055,
+      77.61569179594517
+     ],
+     "from_landmark": "W0123",
+     "to_landmark": "W0121",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 3,
+     "length_m": 170.64,
+     "start": [
+      13.033967386248674,
+      77.61562943458559
+     ],
+     "end": [
+      13.035454239102922,
+      77.61600494384766
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "W0142 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 4,
+     "length_m": 170.8,
+     "start": [
+      13.03544901292226,
+      77.6160116493702
+     ],
+     "end": [
+      13.03395954693052,
+      77.61565223336221
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "W0142 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 6,
+     "length_m": 75.69,
+     "start": [
+      13.034496539650306,
+      77.61826738715173
+     ],
+     "end": [
+      13.033841957128342,
+      77.61807560920717
+     ],
+     "from_landmark": "W0152",
+     "to_landmark": "W0 172 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 7,
+     "length_m": 48.09,
+     "start": [
+      13.033764870449932,
+      77.61805146932603
+     ],
+     "end": [
+      13.033349385905455,
+      77.61792808771135
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "W0172 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 8,
+     "length_m": 149.72,
+     "start": [
+      13.033149482715736,
+      77.61877834796907
+     ],
+     "end": [
+      13.034380256654105,
+      77.61933892965318
+     ],
+     "from_landmark": "W0224",
+     "to_landmark": "W0152 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 9,
+     "length_m": 139.3,
+     "start": [
+      13.034445584186788,
+      77.6193416118622
+     ],
+     "end": [
+      13.034571013001216,
+      77.6180621981621
+     ],
+     "from_landmark": "W0169",
+     "to_landmark": "W0153 RHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    },
+    {
+     "n": 10,
+     "length_m": 136.38,
+     "start": [
+      13.034416840074536,
+      77.61932015419008
+     ],
+     "end": [
+      13.03453965580357,
+      77.61806756258012
+     ],
+     "from_landmark": "W0169",
+     "to_landmark": "W0153 LHS",
+     "work_type": "Drainage Maintenance",
+     "other_work": "DESILTING"
+    }
+   ],
+   "road": {
+    "road_key": "W0123",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "23",
+     "kind": "S",
+     "street_id": "W0123",
+     "series": "S13432"
+    },
+    "section3_street_id": "W0123",
+    "note": ""
+   }
+  }
+ ]
+}

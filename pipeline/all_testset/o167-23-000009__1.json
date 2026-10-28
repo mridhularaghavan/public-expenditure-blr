@@ -1,0 +1,88 @@
+{
+ "file": "o167-23-000009__1",
+ "job_from_filename": "o167-23-000009__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0042",
+    "W0001",
+    "W0039",
+    "W0035",
+    "W0041",
+    "W0048",
+    "W0038",
+    "W0049",
+    "W0039"
+   ],
+   "street_id": "W0044",
+   "segment_no": "137/S-W0044/S13416",
+   "ward_no": 137,
+   "ward_name": "Rayapura",
+   "zone": "West",
+   "street_name": "11th A Main Rd",
+   "significant_landmark": "Narasimhaiah Compound",
+   "total_length_m": 145.17,
+   "job_no": "167-23-000009",
+   "work_name": "Improvements to CC Roads, Drains, Footpaths and Improvements in Narasimhaiah Compound and Surrounding area in ward Jurisdiction in Ward No 167",
+   "sanctioned_amount": 5700000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/CMP/TEND/WO/13/2023-24",
+   "work_order_date": "2024-03-01",
+   "extension_days": 0,
+   "dlp_from": "2024-06-26",
+   "dlp_to": "2025-06-25",
+   "contractor_name": "SriHemanthKumarR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 81.22,
+     "start": [
+      12.967203604438176,
+      77.55116710064442
+     ],
+     "end": [
+      12.967116913094111,
+      77.55190631742438
+     ],
+     "from_landmark": "9th Main Road",
+     "to_landmark": "10th Main Road",
+     "work_type": "Concrete Road",
+     "other_work": "Cement Concrete"
+    },
+    {
+     "n": 4,
+     "length_m": 63.95,
+     "start": [
+      12.967116429684163,
+      77.55166491862839
+     ],
+     "end": [
+      12.96654139077349,
+      77.55165740847589
+     ],
+     "from_landmark": "9th Main Road",
+     "to_landmark": "9th Cross",
+     "work_type": "Drainage Maintenance",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0044",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "137",
+     "kind": "S",
+     "street_id": "W0044",
+     "series": "S13416"
+    },
+    "section3_street_id": "W0044",
+    "note": ""
+   }
+  }
+ ]
+}

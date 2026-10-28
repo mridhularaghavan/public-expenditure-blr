@@ -1,0 +1,342 @@
+{
+ "file": "160-24-000010__1",
+ "job_from_filename": "160-24-000010__1",
+ "n_sheets": 2,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0181",
+    "W0177",
+    "W0198",
+    "W0175",
+    "W0181",
+    "W0177",
+    "W0175",
+    "W0181",
+    "W0177",
+    "W0175",
+    "W0181",
+    "W0177",
+    "W0175",
+    "W0181",
+    "W0177",
+    "W0175",
+    "W0182",
+    "W0181",
+    "W0177",
+    "W0184",
+    "W0175"
+   ],
+   "street_id": "I0206",
+   "segment_no": "143/S-I0206/S13323",
+   "ward_no": 143,
+   "ward_name": "Vishveshwara Puram",
+   "zone": "South",
+   "street_name": "N R Rd, 1st Crs",
+   "significant_landmark": "VVPURAM SURROUNDING AREA",
+   "total_length_m": 2303.24,
+   "job_no": "160-24-000010",
+   "work_name": "Comprehensive Development of Roads and drains in Dharmaraya Temple Sub Division",
+   "sanctioned_amount": 49900000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/CKP/ONLINE WO/09/2023-24",
+   "work_order_date": "2024-03-12",
+   "extension_days": 0,
+   "dlp_from": "2024-07-02",
+   "dlp_to": "2025-07-01",
+   "contractor_name": "SRIGOPIREDDY",
+   "contractor_reg_no": "CBSCC1CIVIL160822020",
+   "segments": [
+    {
+     "n": 6,
+     "length_m": 310.52,
+     "start": [
+      12.945809045447024,
+      77.57387548685075
+     ],
+     "end": [
+      12.945874396280274,
+      77.57674008607866
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 311.09,
+     "start": [
+      12.945874396280274,
+      77.57386744022371
+     ],
+     "end": [
+      12.945937133064051,
+      77.57673740386964
+     ],
+     "from_landmark": "K R Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Others",
+     "other_work": "RCC drain"
+    },
+    {
+     "n": 4,
+     "length_m": 309.97,
+     "start": [
+      12.946593254315026,
+      77.57672801613808
+     ],
+     "end": [
+      12.946544241333054,
+      77.57386811077595
+     ],
+     "from_landmark": "KR Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 309.6,
+     "start": [
+      12.946614166517728,
+      77.57387280464174
+     ],
+     "end": [
+      12.946655990917867,
+      77.5767293572426
+     ],
+     "from_landmark": "KR Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 307.7,
+     "start": [
+      12.947318645321086,
+      77.57387012243271
+     ],
+     "end": [
+      12.947344131993722,
+      77.57670924067497
+     ],
+     "from_landmark": "KR Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 1,
+     "length_m": 307.28,
+     "start": [
+      12.94740882892022,
+      77.5767105817795
+     ],
+     "end": [
+      12.94737746071554,
+      77.57387548685075
+     ],
+     "from_landmark": "KR Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "I0206",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "143",
+     "kind": "S",
+     "street_id": "I0206",
+     "series": "S13323"
+    },
+    "section3_street_id": "I0206",
+    "note": ""
+   }
+  },
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0244",
+    "W0242",
+    "W0429",
+    "W0240",
+    "W0244",
+    "W0242",
+    "W0351",
+    "W0349",
+    "W0166",
+    "W0222",
+    "W0220",
+    "W0214",
+    "W0216",
+    "W0168",
+    "W0226",
+    "W0224",
+    "W0218",
+    "W0351",
+    "W0222",
+    "W0220",
+    "W0214",
+    "W0216",
+    "W0224",
+    "W0218",
+    "W0429",
+    "W0220"
+   ],
+   "street_id": "W0351",
+   "segment_no": "119/S-W0351/S13322",
+   "ward_no": 119,
+   "ward_name": "Dharmaraya Swamy Temple",
+   "zone": "South",
+   "street_name": "N R Rd, 1st Crs",
+   "significant_landmark": "Dharmarayaswamy temple",
+   "total_length_m": 876.55,
+   "job_no": "160-24-000010",
+   "work_name": "Comprehensive Development of Roads and drains in Dharmaraya Temple Sub Division",
+   "sanctioned_amount": 49900000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/CKP/ONLINE WO/09/2023-24",
+   "work_order_date": "2024-03-12",
+   "extension_days": 0,
+   "dlp_from": "2024-07-02",
+   "dlp_to": "2025-07-02",
+   "contractor_name": "SRIGOPIREDDY",
+   "contractor_reg_no": "CBSCC1CIVIL160822020",
+   "segments": [
+    {
+     "n": 5,
+     "length_m": 53.18,
+     "start": [
+      12.960860196704088,
+      77.5803329050541
+     ],
+     "end": [
+      12.960635403289652,
+      77.58076608181001
+     ],
+     "from_landmark": "Tomato mandi road",
+     "to_landmark": "Market",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 5,
+     "length_m": 52.58,
+     "start": [
+      12.961320238407877,
+      77.58059307932855
+     ],
+     "end": [
+      12.961115049457513,
+      77.58103027939798
+     ],
+     "from_landmark": "Tomato mandi road",
+     "to_landmark": "Market",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 7,
+     "length_m": 190.91,
+     "start": [
+      12.960726889006054,
+      77.58319079875947
+     ],
+     "end": [
+      12.95921606343975,
+      77.58235394954681
+     ],
+     "from_landmark": "Kumbaragundi Main road",
+     "to_landmark": "SJP Police station Road",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 9,
+     "length_m": 179.37,
+     "start": [
+      12.962650695141436,
+      77.57857203483583
+     ],
+     "end": [
+      12.961077148295313,
+      77.57867127656938
+     ],
+     "from_landmark": "Bamboo Bazar Road",
+     "to_landmark": "Market",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 10,
+     "length_m": 95.38,
+     "start": [
+      12.96195018049814,
+      77.57853984832765
+     ],
+     "end": [
+      12.96112681188599,
+      77.57867127656938
+     ],
+     "from_landmark": "Bamboo Bazar Road",
+     "to_landmark": "Market",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 8,
+     "length_m": 188.74,
+     "start": [
+      12.960700750233375,
+      77.5832310318947
+     ],
+     "end": [
+      12.95921083565371,
+      77.58239686489107
+     ],
+     "from_landmark": "Kumbaragundi road",
+     "to_landmark": "SJP Police station road",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    },
+    {
+     "n": 11,
+     "length_m": 116.39,
+     "start": [
+      12.961631288850846,
+      77.57854253053667
+     ],
+     "end": [
+      12.961581625360814,
+      77.57961541414261
+     ],
+     "from_landmark": "Market road",
+     "to_landmark": "dead end",
+     "work_type": "Others",
+     "other_work": "Desilting"
+    }
+   ],
+   "road": {
+    "road_key": "W0351",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "119",
+     "kind": "S",
+     "street_id": "W0351",
+     "series": "S13322"
+    },
+    "section3_street_id": "W0351",
+    "note": ""
+   }
+  }
+ ]
+}

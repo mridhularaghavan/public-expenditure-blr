@@ -1,0 +1,117 @@
+{
+ "file": "109-23-000007__1",
+ "job_from_filename": "109-23-000007__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0576",
+    "W0576",
+    "W0515",
+    "W0513",
+    "W0511",
+    "W0574",
+    "W0513"
+   ],
+   "street_id": "W0578",
+   "segment_no": "85/S-W0578/S13211",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "AnanthramaReddy Lyt",
+   "total_length_m": 227.4,
+   "job_no": "109-23-000007",
+   "work_name": "Improvements to CC Drain in Ananthrama Reddy Layout at Ward No-109, AECS Layout",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023",
+   "work_order_no": "EE/MD/E-PMT/16-52/WO/293/ 2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": null,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2024-06-20",
+   "contractor_name": "Manju",
+   "contractor_reg_no": "CBSCCIVIL29902015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 58.83,
+     "start": [
+      12.96471001836238,
+      77.70226510747483
+     ],
+     "end": [
+      12.964550614401409,
+      77.70278282120317
+     ],
+     "from_landmark": "2nd cross Ananthrama Reddy Layout",
+     "to_landmark": "CH 00 to CH 59",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 32.47,
+     "start": [
+      12.964834356146355,
+      77.702509035621
+     ],
+     "end": [
+      12.96489315162949,
+      77.7027276556669
+     ],
+     "from_landmark": "3rd cross Ananthrama Reddy Layout",
+     "to_landmark": "CH 00 to CH 32",
+     "work_type": "Others",
+     "other_work": "Drain"
+    },
+    {
+     "n": 3,
+     "length_m": 75.05,
+     "start": [
+      12.965094412450462,
+      77.7022971201155
+     ],
+     "end": [
+      12.96487751885992,
+      77.70296298025322
+     ],
+     "from_landmark": "4th cross Ananthrama Reddy Layout",
+     "to_landmark": "CH 00 to CH 74",
+     "work_type": "Others",
+     "other_work": "Drain and Culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 61.05,
+     "start": [
+      12.96502648992708,
+      77.70258412470554
+     ],
+     "end": [
+      12.965537429534692,
+      77.70278934082691
+     ],
+     "from_landmark": "Friends Residency Road 4th cross Ananthrama Reddy Lyt",
+     "to_landmark": "CH 00 to CH 61",
+     "work_type": "Others",
+     "other_work": "Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0578",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0578",
+     "series": "S13211"
+    },
+    "section3_street_id": "W0578",
+    "note": ""
+   }
+  }
+ ]
+}

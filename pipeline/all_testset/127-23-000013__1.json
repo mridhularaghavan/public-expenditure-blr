@@ -1,0 +1,166 @@
+{
+ "file": "127-23-000013__1",
+ "job_from_filename": "127-23-000013__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0234",
+    "W0211",
+    "W0211",
+    "W0209",
+    "W0209",
+    "W0211",
+    "W0211"
+   ],
+   "street_id": "W0234",
+   "segment_no": "92/S-W0234/S13371",
+   "ward_no": 92,
+   "ward_name": "Shivaji Nagara",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Cooks Road A street road",
+   "total_length_m": 441.33,
+   "job_no": "127-23-000013",
+   "work_name": "IMPROVEMENTS TO ROADS AND DRAINS AR COOKS ROADS AND SURROUNDINGS IN WARD NO 127 JAYAMAHAL",
+   "sanctioned_amount": 3500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/SJN/AE/WO/000002/2023-24",
+   "work_order_date": "2023-12-07",
+   "extension_days": 0,
+   "dlp_from": "2024-02-26",
+   "dlp_to": "2025-02-25",
+   "contractor_name": "SSURESH",
+   "contractor_reg_no": "SBSC2CIVIL67902020",
+   "segments": [
+    {
+     "n": 8,
+     "length_m": 22.92,
+     "start": [
+      12.989509565527696,
+      77.6072357967496
+     ],
+     "end": [
+      12.989458274120889,
+      77.60744065046312
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Concrete Work"
+    },
+    {
+     "n": 1,
+     "length_m": 80.61,
+     "start": [
+      12.990256720042582,
+      77.60745540261269
+     ],
+     "end": [
+      12.989532761001179,
+      77.60748490691185
+     ],
+     "from_landmark": "cooks road A street",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "desilting of drain miss slabs kerb culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 34.46,
+     "start": [
+      12.989415150127343,
+      77.60748758912086
+     ],
+     "end": [
+      12.989105441226473,
+      77.60749965906145
+     ],
+     "from_landmark": "cooks road A street LHS",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain miss slabs kerb culvert"
+    },
+    {
+     "n": 4,
+     "length_m": 96.09,
+     "start": [
+      12.98903748816703,
+      77.6075103878975
+     ],
+     "end": [
+      12.988173698618285,
+      77.60753586888315
+     ],
+     "from_landmark": "cooks road A street LHS",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain miss slabs kerb culvert"
+    },
+    {
+     "n": 5,
+     "length_m": 95.03,
+     "start": [
+      12.988186766561217,
+      77.60752514004709
+     ],
+     "end": [
+      12.989040101746582,
+      77.6074768602848
+     ],
+     "from_landmark": "cooks road A street RHS drain",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain miss slabs kerb culvert"
+    },
+    {
+     "n": 6,
+     "length_m": 33.62,
+     "start": [
+      12.989111975173525,
+      77.6074768602848
+     ],
+     "end": [
+      12.989413843333955,
+      77.60745942592621
+     ],
+     "from_landmark": "cooks road A street RHS drain",
+     "to_landmark": "cross road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain miss slabs kerb culvert"
+    },
+    {
+     "n": 7,
+     "length_m": 78.6,
+     "start": [
+      12.989544522085504,
+      77.60746076703073
+     ],
+     "end": [
+      12.990250186125655,
+      77.60742992162706
+     ],
+     "from_landmark": "cooks road A street RHS drain",
+     "to_landmark": "main road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Desilting of drain miss slabs kerb culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0234",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "92",
+     "kind": "S",
+     "street_id": "W0234",
+     "series": "S13371"
+    },
+    "section3_street_id": "W0234",
+    "note": ""
+   }
+  }
+ ]
+}

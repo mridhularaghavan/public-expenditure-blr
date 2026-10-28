@@ -1,0 +1,141 @@
+{
+ "file": "109-23-000001__1",
+ "job_from_filename": "109-23-000001__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0730",
+    "W0726",
+    "W0705",
+    "W0628",
+    "W0626",
+    "W0563",
+    "W0628",
+    "W0545",
+    "W0648",
+    "W0541",
+    "W0543",
+    "W0549",
+    "W0648",
+    "W0547"
+   ],
+   "street_id": "W0705",
+   "segment_no": "85/S-W0705/S13102",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Veerappa reddy layout",
+   "total_length_m": 396.97,
+   "job_no": "109-23-000001",
+   "work_name": "Improvements of Road & Drains In Veerappa reddy layout at Ward No-109, AECS layout",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/MD/E-PMT/16-53/WO/292/ 2022-23",
+   "work_order_date": "2023-03-23",
+   "extension_days": 0,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2024-06-20",
+   "contractor_name": "SriVSGirishContractor",
+   "contractor_reg_no": "CBSC2CIVIL91692022",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 148.31,
+     "start": [
+      12.957561129325013,
+      77.71524437484442
+     ],
+     "end": [
+      12.958813023114564,
+      77.71477233012031
+     ],
+     "from_landmark": "60ft road From ledikeni sweets shop to Friends mobiles shop veerappa reddy lyt",
+     "to_landmark": "CH 00 to CH147",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt road"
+    },
+    {
+     "n": 2,
+     "length_m": 26.1,
+     "start": [
+      12.962805108260502,
+      77.7086704210515
+     ],
+     "end": [
+      12.963035069638739,
+      77.70862213686956
+     ],
+     "from_landmark": "Sai Eye hospital road veerappa reddy lyt",
+     "to_landmark": "CH 00 to CH 25",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 3,
+     "length_m": 84.25,
+     "start": [
+      12.962789429067888,
+      77.70870797541518
+     ],
+     "end": [
+      12.96294099455514,
+      77.70946979250769
+     ],
+     "from_landmark": "Deepthi residency road veerappa reddy lyt",
+     "to_landmark": "CH 00 to CH 83",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 95.52,
+     "start": [
+      12.961414459809369,
+      77.70450246123373
+     ],
+     "end": [
+      12.961466724069611,
+      77.70538230632643
+     ],
+     "from_landmark": "Mahaveer appartment road veerappa reddy lyt",
+     "to_landmark": "CH 00 to CH 95",
+     "work_type": "Others",
+     "other_work": "CC Drains and Culverts"
+    },
+    {
+     "n": 5,
+     "length_m": 42.79,
+     "start": [
+      12.961460754268192,
+      77.70541251583049
+     ],
+     "end": [
+      12.961481659969714,
+      77.70580683664949
+     ],
+     "from_landmark": "GJR International school road veerappa reddy lyt",
+     "to_landmark": "CH 00 to CH 41",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    }
+   ],
+   "road": {
+    "road_key": "W0705",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0705",
+     "series": "S13102"
+    },
+    "section3_street_id": "W0705",
+    "note": ""
+   }
+  }
+ ]
+}

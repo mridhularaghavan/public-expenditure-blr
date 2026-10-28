@@ -1,0 +1,264 @@
+{
+ "file": "160-24-000008__2",
+ "job_from_filename": "160-24-000008__2",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0104",
+    "W0177",
+    "W0178",
+    "W0112",
+    "W0185",
+    "W0188",
+    "W0180",
+    "W0179",
+    "W0179",
+    "W0044",
+    "W0058",
+    "W0057",
+    "W0044",
+    "W0048",
+    "W0058",
+    "W0057",
+    "W0055",
+    "W0048",
+    "W0052",
+    "W0050",
+    "W0051",
+    "W0052",
+    "W0050",
+    "W0051",
+    "W0048"
+   ],
+   "street_id": "W0190",
+   "segment_no": "118/S-W0190/S13694",
+   "ward_no": 118,
+   "ward_name": "Sudham Nagara",
+   "zone": "South",
+   "street_name": "Vinobha Nagar 1st Crs",
+   "significant_landmark": "sudhamanagar ward",
+   "total_length_m": 1443.87,
+   "job_no": "160-24-000008",
+   "work_name": "Comprehensive developments to Roads and drains in Block No.26,17,19,15 & 25 in Ward No.160-Dharmaraya Swamy Temple Ward in Dharmaraya Swamy Temple Sub-Division",
+   "sanctioned_amount": 6340000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/CKP/ONLINE WO/13/2023-24",
+   "work_order_date": "2024-03-13",
+   "extension_days": 0,
+   "dlp_from": "2024-07-22",
+   "dlp_to": "2025-07-21",
+   "contractor_name": "MANJUNATHD",
+   "contractor_reg_no": "CBSCICIVIL182072022",
+   "segments": [
+    {
+     "n": 10,
+     "length_m": 34.5,
+     "start": [
+      12.956766833659099,
+      77.59205348789692
+     ],
+     "end": [
+      12.956664855380968,
+      77.59234786033632
+     ],
+     "from_landmark": "Galli Disoza garden",
+     "to_landmark": "Disoza garden",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 11,
+     "length_m": 27.37,
+     "start": [
+      12.957022997560328,
+      77.59192407131196
+     ],
+     "end": [
+      12.957259556847337,
+      77.59199380874635
+     ],
+     "from_landmark": "Nala Cross KS Garden",
+     "to_landmark": "Nala Cross KS Garden",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road"
+    },
+    {
+     "n": 12,
+     "length_m": 93.84,
+     "start": [
+      12.957703921751307,
+      77.5841711461544
+     ],
+     "end": [
+      12.958515539131996,
+      77.58440852165224
+     ],
+     "from_landmark": "Galli Vinobha nagara",
+     "to_landmark": "Vinobha nagara",
+     "work_type": "Concrete Road",
+     "other_work": "cc Roads"
+    },
+    {
+     "n": 14,
+     "length_m": 50.41,
+     "start": [
+      12.957147158540103,
+      77.58419662714006
+     ],
+     "end": [
+      12.957225575969105,
+      77.5837889313698
+     ],
+     "from_landmark": "Siddiah road cross Vinobnagar",
+     "to_landmark": "Vinobnagar",
+     "work_type": "Concrete Road",
+     "other_work": "CC Roads"
+    },
+    {
+     "n": 17,
+     "length_m": 66.47,
+     "start": [
+      12.957583681914377,
+      77.58442595601083
+     ],
+     "end": [
+      12.957381757274977,
+      77.58500330150129
+     ],
+     "from_landmark": "3rd Cross Vinobha Nagar",
+     "to_landmark": "Vinobha Nagar",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 2,
+     "length_m": 212.58,
+     "start": [
+      12.96012046877292,
+      77.59313106536867
+     ],
+     "end": [
+      12.958324724333503,
+      77.59246319532396
+     ],
+     "from_landmark": "1st Cross RRMR extension",
+     "to_landmark": "RRMR extension",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 3,
+     "length_m": 213.93,
+     "start": [
+      12.960130924306709,
+      77.59309351444246
+     ],
+     "end": [
+      12.958331259089281,
+      77.59241089224817
+     ],
+     "from_landmark": "1st Cross RRMR extension",
+     "to_landmark": "RRMR extension",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 4,
+     "length_m": 224.84,
+     "start": [
+      12.96208610140397,
+      77.59390890598299
+     ],
+     "end": [
+      12.9602014991482,
+      77.59316056966783
+     ],
+     "from_landmark": "1st Cross Srinivasa Colony",
+     "to_landmark": "Srinivasa Colony",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 5,
+     "length_m": 222.05,
+     "start": [
+      12.96208871526682,
+      77.5938391685486
+     ],
+     "end": [
+      12.960219142855449,
+      77.5931216776371
+     ],
+     "from_landmark": "1st Cross Srinivasa Colony",
+     "to_landmark": "Srinivasa Colony",
+     "work_type": "Others",
+     "other_work": "Desilting drain"
+    },
+    {
+     "n": 7,
+     "length_m": 148.71,
+     "start": [
+      12.960366173700567,
+      77.59277969598772
+     ],
+     "end": [
+      12.961218297421826,
+      77.59346634149553
+     ],
+     "from_landmark": "2nd Cross Srinivasa Colony",
+     "to_landmark": "Srinivasa Colony",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 113.59,
+     "start": [
+      12.960366173700567,
+      77.592740803957
+     ],
+     "end": [
+      12.961232611961712,
+      77.59309887886049
+     ],
+     "from_landmark": "2nd Cross Srinivasa Colony",
+     "to_landmark": "Srinivasa Colony",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    },
+    {
+     "n": 9,
+     "length_m": 35.58,
+     "start": [
+      12.961333820876966,
+      77.59317465126516
+     ],
+     "end": [
+      12.96123038657941,
+      77.59348377585412
+     ],
+     "from_landmark": "1st Main road Srinivasa Colony",
+     "to_landmark": "Srinivasa Colony",
+     "work_type": "Others",
+     "other_work": "RCC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0190",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "118",
+     "kind": "S",
+     "street_id": "W0190",
+     "series": "S13694"
+    },
+    "section3_street_id": "W0190",
+    "note": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "file": "241-23-000008__1",
+ "job_from_filename": "241-23-000008__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [],
+   "street_id": "W0002",
+   "segment_no": "187/S-W0002/S12962",
+   "ward_no": 187,
+   "ward_name": "Puttenahalli",
+   "zone": "Bommanahalli",
+   "street_name": "4th Main Rd",
+   "significant_landmark": "MI Show room",
+   "total_length_m": 138.44,
+   "job_no": "241-23-000008",
+   "work_name": "Improvements to roads and drains at MI show room roads and surrounding areas in Ward No. 241 Puttenahalli Sarakki Lake.",
+   "sanctioned_amount": 5980000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "EE/BD/ONLINE/W.O/141/2022-23",
+   "work_order_date": "2023-02-14",
+   "extension_days": 0,
+   "dlp_from": "2023-11-20",
+   "dlp_to": "2024-11-20",
+   "contractor_name": "VISHWESH",
+   "contractor_reg_no": "CBSC1CIVIL72252015",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 138.44,
+     "start": [
+      12.896801558922395,
+      77.5806024670601
+     ],
+     "end": [
+      12.896966275309373,
+      77.58186846971513
+     ],
+     "from_landmark": "Main road",
+     "to_landmark": "Cross road",
+     "work_type": "Concrete Road",
+     "other_work": "Road Work"
+    }
+   ],
+   "road": {
+    "road_key": "W0002",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "187",
+     "kind": "S",
+     "street_id": "W0002",
+     "series": "S12962"
+    },
+    "section3_street_id": "W0002",
+    "note": ""
+   }
+  }
+ ]
+}

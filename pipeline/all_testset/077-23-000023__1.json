@@ -1,0 +1,108 @@
+{
+ "file": "077-23-000023__1",
+ "job_from_filename": "077-23-000023__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0198",
+    "W0198",
+    "W0257",
+    "W0101",
+    "W0039",
+    "W0095",
+    "W0093",
+    "W0196",
+    "I0138",
+    "W0198",
+    "W0202",
+    "W0204",
+    "W0253"
+   ],
+   "street_id": "W0198",
+   "segment_no": "47/S-W0198/S5388",
+   "ward_no": 47,
+   "ward_name": "Devara Jeevanahalli",
+   "zone": "East",
+   "street_name": null,
+   "significant_landmark": "Lalbin Majsid Road",
+   "total_length_m": 332.3,
+   "job_no": null,
+   "work_name": "Improvements of Roads and Drains at 4th Cross Malik Sab Road and Surrounding area in Ward No 77 D J Halli",
+   "sanctioned_amount": 1300000,
+   "sanctioned_year": "2022-23",
+   "work_order_no": "000222/2022-23",
+   "work_order_date": "2023-03-29",
+   "extension_days": null,
+   "dlp_from": "2023-03-28",
+   "dlp_to": "2024-03-29",
+   "contractor_name": "JMDass",
+   "contractor_reg_no": "CBSC2CIVIL55542019",
+   "segments": [
+    {
+     "n": 2,
+     "length_m": 43.41,
+     "start": [
+      13.013746999705148,
+      77.60969571769239
+     ],
+     "end": [
+      13.013841079183193,
+      77.60930679738523
+     ],
+     "from_landmark": "D J Halli Main Road",
+     "to_landmark": "1st Cross",
+     "work_type": "Concrete Road",
+     "other_work": "Desiltting and CC Road"
+    },
+    {
+     "n": 4,
+     "length_m": 11.54,
+     "start": [
+      13.013775092886352,
+      77.60953813791276
+     ],
+     "end": [
+      13.013675786743159,
+      77.60950729250908
+     ],
+     "from_landmark": "1st Cross",
+     "to_landmark": "Galli Road End",
+     "work_type": "Concrete Road",
+     "other_work": "CC Road and Drain"
+    },
+    {
+     "n": 6,
+     "length_m": 277.35,
+     "start": [
+      13.012742829718649,
+      77.6100128889084
+     ],
+     "end": [
+      13.015068682433228,
+      77.60910898447038
+     ],
+     "from_landmark": "Market Road",
+     "to_landmark": "N P Factory Road",
+     "work_type": "Drainage Maintenance",
+     "other_work": "Drain desiltting"
+    }
+   ],
+   "road": {
+    "road_key": "W0198",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "47",
+     "kind": "S",
+     "street_id": "W0198",
+     "series": "S5388"
+    },
+    "section3_street_id": "W0198",
+    "note": ""
+   }
+  }
+ ]
+}

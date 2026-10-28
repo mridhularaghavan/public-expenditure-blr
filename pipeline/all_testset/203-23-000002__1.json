@@ -1,0 +1,94 @@
+{
+ "file": "203-23-000002__1",
+ "job_from_filename": "203-23-000002__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "actual_document_type": null,
+   "header_street_ids": [
+    "W0234",
+    "W0232",
+    "W0230",
+    "W0236",
+    "W0238",
+    "W0375",
+    "W0377",
+    "W0373",
+    "W0228",
+    "W0375",
+    "W0357",
+    "W0359",
+    "W0353",
+    "W0367",
+    "W0365"
+   ],
+   "street_id": "W0345",
+   "segment_no": "180/S-W0345/S12978",
+   "ward_no": 180,
+   "ward_name": "Banashankari Temple Ward",
+   "zone": "South",
+   "street_name": null,
+   "significant_landmark": "Jamia Masjid",
+   "total_length_m": 386.48,
+   "job_no": "203-23-000002",
+   "work_name": "Providing and asphalting to Jamia masjid road and surrounding area in Ward No 203 Banashankari Temple Ward (Old Ward No. 180)",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/PN/WQ/23/2023-24",
+   "work_order_date": "2024-02-22",
+   "extension_days": 0,
+   "dlp_from": "2024-03-27",
+   "dlp_to": "2026-03-26",
+   "contractor_name": "CHELUVARAJUD",
+   "contractor_reg_no": "CBSC1CIVIL115652019",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 169.7,
+     "start": [
+      12.908046471474263,
+      77.570858001709
+     ],
+     "end": [
+      12.909432115079547,
+      77.57146418094636
+     ],
+     "from_landmark": "ORR Road",
+     "to_landmark": "Masjid road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    },
+    {
+     "n": 3,
+     "length_m": 216.78,
+     "start": [
+      12.909249105986978,
+      77.57090896368028
+     ],
+     "end": [
+      12.909521005161888,
+      77.57284283638002
+     ],
+     "from_landmark": "Pipeline Road",
+     "to_landmark": "Kanakapura Road",
+     "work_type": "Asphalting",
+     "other_work": "Asphalt"
+    }
+   ],
+   "road": {
+    "road_key": "W0345",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "180",
+     "kind": "S",
+     "street_id": "W0345",
+     "series": "S12978"
+    },
+    "section3_street_id": "W0345",
+    "note": ""
+   }
+  }
+ ]
+}

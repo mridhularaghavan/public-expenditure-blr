@@ -1,0 +1,105 @@
+{
+ "file": "o167-23-000010__1",
+ "job_from_filename": "o167-23-000010__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0028",
+    "W0020",
+    "W0018",
+    "W0021",
+    "W0026",
+    "W0020",
+    "W0019",
+    "W0026",
+    "W0017",
+    "W0021",
+    "W0019"
+   ],
+   "street_id": "W0010",
+   "segment_no": "137/S-W0010/S13417",
+   "ward_no": 137,
+   "ward_name": "Rayapura",
+   "zone": "West",
+   "street_name": "1st Crs",
+   "significant_landmark": "Ranganatha Colony",
+   "total_length_m": 148.47,
+   "job_no": "167-23-000010",
+   "work_name": "Improvements to CC Roads,Drains,Footpaths and Improvements in Ranganatha Colony,Police Quarters and Surrounding area in ward Jurisdiction in Ward No 167",
+   "sanctioned_amount": 6000000,
+   "sanctioned_year": "2023-24",
+   "work_order_no": "EE/CMP/TEND/WO/12/2023-24",
+   "work_order_date": "2024-03-01",
+   "extension_days": 0,
+   "dlp_from": "2024-06-24",
+   "dlp_to": "2025-06-23",
+   "contractor_name": "SriHemanthKumarR",
+   "contractor_reg_no": "BBMPC1CIVIL1082021",
+   "segments": [
+    {
+     "n": 1,
+     "length_m": 61.16,
+     "start": [
+      12.967668727098385,
+      77.55422320971775
+     ],
+     "end": [
+      12.968201942579382,
+      77.5543616117193
+     ],
+     "from_landmark": "Rangatha Colony Road",
+     "to_landmark": "W0042",
+     "work_type": "Concrete Road",
+     "other_work": "Cement Concrete"
+    },
+    {
+     "n": 2,
+     "length_m": 33.35,
+     "start": [
+      12.967965439443184,
+      77.55410707016667
+     ],
+     "end": [
+      12.968256846625128,
+      77.55418002620276
+     ],
+     "from_landmark": "8th Main Road",
+     "to_landmark": "W0012",
+     "work_type": "Concrete Road",
+     "other_work": "Cement Concrete"
+    },
+    {
+     "n": 3,
+     "length_m": 53.96,
+     "start": [
+      12.968292118705358,
+      77.55401051065746
+     ],
+     "end": [
+      12.968235660693024,
+      77.55450510998345
+     ],
+     "from_landmark": "1st Main",
+     "to_landmark": "1st A Main",
+     "work_type": "Concrete Road",
+     "other_work": "Cement Concrete"
+    }
+   ],
+   "road": {
+    "road_key": "W0010",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "137",
+     "kind": "S",
+     "street_id": "W0010",
+     "series": "S13417"
+    },
+    "section3_street_id": "W0010",
+    "note": ""
+   }
+  }
+ ]
+}

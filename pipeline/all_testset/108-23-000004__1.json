@@ -1,0 +1,131 @@
+{
+ "file": "108-23-000004__1",
+ "job_from_filename": "108-23-000004__1",
+ "n_sheets": 1,
+ "sheets": [
+  {
+   "is_road_history_sheet": true,
+   "header_street_ids": [
+    "W0014",
+    "W0020",
+    "W0001",
+    "W0010",
+    "W0024"
+   ],
+   "street_id": "W0001",
+   "segment_no": "85/S-W0001/S12720",
+   "ward_no": 85,
+   "ward_name": "Dodda Nekkundi",
+   "zone": "Mahadevapura",
+   "street_name": null,
+   "significant_landmark": "Ferns Habitats",
+   "total_length_m": 377.28,
+   "job_no": "108-23-000004",
+   "work_name": "Improvements of Road & Drains in Ferns Habitats and Surrounding area at ward no-108",
+   "sanctioned_amount": 2500000,
+   "sanctioned_year": "2022",
+   "work_order_no": "EE/MD/E-PMT/16-40/WO/258/ 2022-23",
+   "work_order_date": "2023-03-20",
+   "extension_days": 0,
+   "dlp_from": "2023-06-21",
+   "dlp_to": "2024-06-19",
+   "contractor_name": "SriPrasadNS",
+   "contractor_reg_no": "CBSC2CIVIL91732022",
+   "segments": [
+    {
+     "n": 3,
+     "length_m": 76.32,
+     "start": [
+      12.980046619758774,
+      77.6906700432437
+     ],
+     "end": [
+      12.980187640021907,
+      77.68998071552689
+     ],
+     "from_landmark": "Ferns Habitats 4th Main Road",
+     "to_landmark": "CH 00 to CH 76",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 4,
+     "length_m": 47.8,
+     "start": [
+      12.979496401377311,
+      77.68935576082642
+     ],
+     "end": [
+      12.979368438193493,
+      77.68977686764174
+     ],
+     "from_landmark": "Ferns Habitats 2nd Main Next to club house",
+     "to_landmark": "CH 00 to CH 46",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 8,
+     "length_m": 102.91,
+     "start": [
+      12.97823144050107,
+      77.69055202604706
+     ],
+     "end": [
+      12.978461252937278,
+      77.68963202835494
+     ],
+     "from_landmark": "Ferns Habitats 4th cross Front of club house",
+     "to_landmark": "CH 00 to CH102",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    },
+    {
+     "n": 11,
+     "length_m": 95.61,
+     "start": [
+      12.980671988117274,
+      77.69001021982605
+     ],
+     "end": [
+      12.980416062894106,
+      77.6907585561412
+     ],
+     "from_landmark": "Ferns Habitats 8th Main Road",
+     "to_landmark": "CH 00 to CH 95",
+     "work_type": "Others",
+     "other_work": "CC Drain and Culvert"
+    },
+    {
+     "n": 13,
+     "length_m": 54.64,
+     "start": [
+      12.97758005844467,
+      77.6942029595648
+     ],
+     "end": [
+      12.977574835418622,
+      77.69369870427002
+     ],
+     "from_landmark": "Ferns HabitatsVibgayr School Road",
+     "to_landmark": "CH 00 to CH 54",
+     "work_type": "Others",
+     "other_work": "CC Drain"
+    }
+   ],
+   "road": {
+    "road_key": "W0001",
+    "road_key_method": "segment_no+section3",
+    "road_key_confidence": "high",
+    "segment_no_parsed": {
+     "ward_no": "85",
+     "kind": "S",
+     "street_id": "W0001",
+     "series": "S12720"
+    },
+    "section3_street_id": "W0001",
+    "note": ""
+   }
+  }
+ ]
+}
