@@ -154,3 +154,61 @@ pd.DataFrame([{'key':k,'value':v} for k,v in F.items()]).to_csv(f'{S}/data/facts
 pd.DataFrame(B).to_csv(f'{S}/data/breakdowns.csv',index=False)
 print({k:v for k,v in F.items() if k.startswith(('km','roads','kind'))})
 print(pd.DataFrame(B).query("chart=='work_kind'")[['label','jobs','jobs_pct','money_pct']].to_string())
+
+# --- Spread across the city (243-ward map) and share of the road network ---
+import math
+LAT0=12.97; KX=111.320*math.cos(math.radians(LAT0)); KY=110.574
+def rings(geom):
+    if geom['type']=='Polygon': return [geom['coordinates']]
+    return geom['coordinates']
+def area_km2(geom):
+    a=0
+    for poly in rings(geom):
+        for k,r in enumerate(poly):
+            s=sum((r[i][0]*KX)*(r[i+1][1]*KY)-(r[i+1][0]*KX)*(r[i][1]*KY) for i in range(len(r)-1))/2
+            a+= abs(s) if k==0 else -abs(s)
+    return a
+def inside(pt,geom):
+    x,y=pt; hit=False
+    for poly in rings(geom):
+        c=False
+        for k,r in enumerate(poly):
+            ins=False
+            for i in range(len(r)-1):
+                (x1,y1),(x2,y2)=r[i][:2],r[i+1][:2]
+                if (y1>y)!=(y2>y) and x<(x2-x1)*(y-y1)/(y2-y1)+x1: ins=not ins
+            if k==0: c=ins
+            elif ins: c=False
+        hit|=c
+    return hit
+W=json.load(open('data/wards_raw/datameet_BBMP_243.geojson'))['features']
+W=[w for w in W if w['geometry']]
+bbox=[]
+for w in W:
+    xs=[p[0] for poly in rings(w['geometry']) for p in poly[0]]; ys=[p[1] for poly in rings(w['geometry']) for p in poly[0]]
+    bbox.append((min(xs),max(xs),min(ys),max(ys)))
+seen=set(); rows=[]
+for rd in R:
+  for g in rd['geometry']:
+    key=(g['job'],g['n'])
+    if key in seen: continue
+    seen.add(key)
+    m=((g['a'][0]+g['b'][0])/2,(g['a'][1]+g['b'][1])/2)
+    ward=None
+    for i,w in enumerate(W):
+        bx=bbox[i]
+        if bx[0]<=m[0]<=bx[1] and bx[2]<=m[1]<=bx[3] and inside(m,w['geometry']): ward=i; break
+    L=math.hypot((g['a'][0]-g['b'][0])*KX,(g['a'][1]-g['b'][1])*KY)
+    rows.append((g['job'],g['n'],ward,L))
+D=pd.DataFrame(rows,columns=['job','n','ward','straight_km'])
+A=pd.Series([area_km2(w['geometry']) for w in W])
+hit=D.ward.dropna().astype(int).unique()
+jw=D.dropna().groupby(D.ward.dropna().astype(int)).job.nunique()
+F['city_area_km2']=round(A.sum()); F['wards_total']=len(W); F['wards_touched']=len(hit)
+F['wards_area_pct']=round(A[hit].sum()/A.sum()*100); F['wards_5plus']=int((jw>=5).sum())
+F['wards_none']=len(W)-len(hit)
+# City road network: 12,878 km (1,344 km arterial and sub-arterial, 11,543 km ward roads), BBMP figure reported by Deccan Herald, Dec 2024
+NETWORK_KM=12878
+F['network_km']=NETWORK_KM; F['network_pct']=round(F['km_total']/NETWORK_KM*100,1); F['network_one_in']=round(NETWORK_KM/F['km_total'])
+pd.DataFrame([{'key':k,'value':v} for k,v in F.items()]).to_csv(f'{S}/data/facts.csv',index=False)
+print({k:F[k] for k in ['city_area_km2','wards_total','wards_touched','wards_area_pct','wards_5plus','wards_none','network_km','network_pct','network_one_in']})

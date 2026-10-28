@@ -16,6 +16,7 @@
 .rm .rm-sec b, .rm .rm-tile b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .rm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
 .rm-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; position: relative; }
+.rm-sub { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
 .rm-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
 .rm-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.4; }
 .rm-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
@@ -121,6 +122,17 @@
       <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=roads_dlp_rework">—</b></span><span class="rm-cap">roads where a new work order came while an earlier work was still under its defect guarantee, about <b data-draw="fact" data-source="facts" data-field="value" data-where="key=roads_dlp_rework_km">—</b> km</span></div>
     </div>
     <p class="rm-note">Roads are matched by BBMP street id where the sheet prints one, otherwise by geometry (stretches within 25 m of each other and on a similar bearing). Two works on one road may be on different stretches of it, so the rework counts are leads to check, not findings.</p>
+
+    <h3 class="rm-sub">How much of the city this is</h3>
+    <p>Bengaluru has about <b data-draw="fact" data-source="facts" data-field="value" data-where="key=network_km">—</b> km of road, counting arterial, sub-arterial and ward roads (BBMP figure, reported by Deccan Herald, Dec 2024). The <b data-draw="fact" data-source="facts" data-field="value" data-where="key=km_total">—</b> km worked on is <b data-draw="fact" data-source="facts" data-field="value" data-where="key=network_pct">—</b>% of that, or about 1 km in every <b data-draw="fact" data-source="facts" data-field="value" data-where="key=network_one_in">—</b>.</p>
+    <p>The work is spread across the city, not bunched in a few areas. Mapped road works fall in <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_touched">—</b> of <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_total">—</b> wards, which together cover <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_area_pct">—</b>% of the city's <b data-draw="fact" data-source="facts" data-field="value" data-where="key=city_area_km2">—</b> sq km. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_5plus">—</b> wards have five or more works. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_none">—</b> wards have no mapped work yet; that does not mean they had none.</p>
+    <div class="rm-tiles">
+      <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=network_pct">—</b>%</span><span class="rm-cap">of the city's road network worked on, by length</span></div>
+      <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_touched">—</b> of <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_total">—</b></span><span class="rm-cap">wards with at least one mapped road work</span></div>
+      <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=wards_area_pct">—</b>%</span><span class="rm-cap">of the city's area lies in those wards</span></div>
+    </div>
+    <p class="rm-note">Both shares are a floor: they count only works with a usable Road History sheet. Wards follow the 243-ward map (DataMeet), placed by the midpoint of each mapped stretch. The network length is a news-reported BBMP figure, not a measured one.</p>
+
   </section>
 
   <section class="rm-sec" id="contractors">
