@@ -7,7 +7,7 @@ placed at the centre of their ward.
 
 INPUTS (outside the repo):
     data/payments_live.parquet               bills: job, ward, ward scheme, amounts
-    out/wo_register/road_jobs.csv            the paid road jobs, FY 2022-23 to 2025-26
+    out/road_job_list/road_job_list_v1.csv  frozen road-job list; Road + Mixed
     data/wards_raw/<scheme file>             ward boundaries, one file per scheme
     ped-map/data/roads.json                  jobs that already have a line
 
@@ -35,7 +35,8 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PAYMENTS = ROOT / "data" / "payments_live.parquet"
-ROAD_JOBS = ROOT / "out" / "wo_register" / "road_jobs.csv"
+ROAD_JOBS = ROOT / "out" / "road_job_list" / "road_job_list_v1.csv"   # frozen; Road + Mixed = 2,133
+ROAD_STATUSES = {"Road", "Mixed road package"}
 ROADS = HERE / "data" / "roads.json"
 OUT = HERE / "data" / "ward_works.json"
 
@@ -160,7 +161,8 @@ def load_scheme(scheme: str):
 
 
 def main() -> None:
-    road = set(pd.read_csv(ROAD_JOBS).job)
+    rl = pd.read_csv(ROAD_JOBS)
+    road = set(rl[rl.status.isin(ROAD_STATUSES)].job_number)
     drawn = {g["job"] for r in json.loads(ROADS.read_text())["roads"] for g in r["geometry"]}
     p = pd.read_parquet(PAYMENTS).drop_duplicates("id")
     p = p[p.job_number.isin(road - drawn)].copy()
