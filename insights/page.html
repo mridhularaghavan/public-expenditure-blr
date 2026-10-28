@@ -105,8 +105,26 @@
     </div>
   </section>
 
+  <section class="rm-sec" id="works">
+    <h2>4. What the works are</h2>
+    <p>A "road work" is rarely just the road surface. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=kind_drain_pct">—</b>% of road jobs also name drains, and <b data-draw="fact" data-source="facts" data-field="value" data-where="key=kind_footpath_pct">—</b>% name footpaths or kerbs. Only <b data-draw="fact" data-source="facts" data-field="value" data-where="key=kind_road_only_pct">—</b>% are road-surface work alone. White-topping is rare: <b data-draw="fact" data-source="facts" data-field="value" data-where="key=kind_whitetopping_jobs">—</b> jobs, but they are large.</p>
+    <div class="rm-card">
+      <h3>What road jobs include, by share of jobs and share of money</h3>
+      <p class="rm-note">Read from each job's work description. A job can be in several groups, so the shares add up to more than 100%.</p>
+      <div class="rm-legend"><span><i class="rm-sw rm-sw-1"></i>Share of jobs</span><span><i class="rm-sw rm-sw-2"></i>Share of money</span></div>
+      <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="work_kind" data-fields="jobs_pct,money_pct" data-names="Share of jobs,Share of money" data-fmt="pct" data-extra="jobs:Jobs:n"></div>
+    </div>
+    <p>Length comes from the Road History sheet, which lists each stretch worked on with its start and end points. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=km_works">—</b> works have a usable sheet so far. Together they cover <b data-draw="fact" data-source="facts" data-field="value" data-where="key=km_total">—</b> km of road. A typical work covers <b data-draw="fact" data-source="facts" data-field="value" data-where="key=km_median_job_m">—</b> m.</p>
+    <div class="rm-tiles">
+      <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=km_total">—</b> km</span><span class="rm-cap">of road worked on, from Road History sheets</span></div>
+      <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=roads_multi">—</b></span><span class="rm-cap">roads with two or more works, about <b data-draw="fact" data-source="facts" data-field="value" data-where="key=roads_multi_km">—</b> km</span></div>
+      <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=roads_dlp_rework">—</b></span><span class="rm-cap">roads where a new work order came while an earlier work was still under its defect guarantee, about <b data-draw="fact" data-source="facts" data-field="value" data-where="key=roads_dlp_rework_km">—</b> km</span></div>
+    </div>
+    <p class="rm-note">Roads are matched by BBMP street id where the sheet prints one, otherwise by geometry (stretches within 25 m of each other and on a similar bearing). Two works on one road may be on different stretches of it, so the rework counts are leads to check, not findings.</p>
+  </section>
+
   <section class="rm-sec" id="contractors">
-    <h2>4. Contractors</h2>
+    <h2>5. Contractors</h2>
     <p><b data-draw="fact" data-source="facts" data-field="value" data-where="key=contractors">—</b> contractors were paid for road work. The top 20 took <b data-draw="fact" data-source="facts" data-field="value" data-where="key=top20_pct">—</b>% of the money and the top 50 took <b data-draw="fact" data-source="facts" data-field="value" data-where="key=top50_pct">—</b>%. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=one_job_contractors">—</b> contractors appear only once. The median ward has <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_contractors_per_ward">—</b> road contractors.</p>
     <div class="rm-grid">
       <div class="rm-card">
@@ -123,7 +141,7 @@
   </section>
 
   <section class="rm-sec" id="size">
-    <h2>5. Size of a road job</h2>
+    <h2>6. Size of a road job</h2>
     <p>The median road job is paid ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_job_lakh">—</b> lakh. Jobs of ₹10 crore or more are <b data-draw="fact" data-source="facts" data-field="value" data-where="key=big_jobs_pct">—</b>% of jobs and take <b data-draw="fact" data-source="facts" data-field="value" data-where="key=big_money_pct">—</b>% of the money.</p>
     <div class="rm-card">
       <h3>Jobs and money by size of job</h3>
@@ -134,7 +152,7 @@
   </section>
 
   <section class="rm-sec" id="payments">
-    <h2>6. How long contractors wait to be paid</h2>
+    <h2>7. How long contractors wait to be paid</h2>
     <p>The wait is counted from the date the bill is registered to the date of the RTGS payment. Across <b data-draw="fact" data-source="facts" data-field="value" data-where="key=bills">—</b> road bills, the median wait is <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_wait_days">—</b> days. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wait_over_6m_pct">—</b>% waited more than 6 months and <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wait_over_1y_pct">—</b>% more than a year. ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=paid_after_1y_cr">—</b> cr was paid more than a year after the bill. The wait has grown each year to 2025.</p>
     <div class="rm-grid">
       <div class="rm-card">
@@ -156,7 +174,7 @@
   </section>
 
   <section class="rm-sec" id="dlp">
-    <h2>7. Paid after the guarantee ends</h2>
+    <h2>8. Paid after the guarantee ends</h2>
     <p>The defect liability period is the time a contractor must fix defects for free. It is usually <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_months">—</b> months from completion. For <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_works">—</b> works with dates on their Road History sheet, the contractor registered the bill a median <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_bill_after_completion_days">—</b> days after finishing, then waited <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_bill_to_pay_days">—</b> days for the first payment. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_last_after_pct">—</b>% got their final payment after the period ended.</p>
     <div class="rm-card">
       <h3>When the first payment arrived</h3>
@@ -166,7 +184,7 @@
   </section>
 
   <section class="rm-sec" id="budget-time">
-    <h2>8. Cost and time</h2>
+    <h2>9. Cost and time</h2>
     <p>Most works finish within the sanctioned amount. Across <b data-draw="fact" data-source="facts" data-field="value" data-where="key=cert_jobs">—</b> completion certificates, the median final cost is <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_final_pct">—</b>% of the sanction. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=over_pct">—</b>% went over, but only <b data-draw="fact" data-source="facts" data-field="value" data-where="key=over5_pct">—</b>% by more than 5%. A typical work takes <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_build_days">—</b> days from work order to completion; <b data-draw="fact" data-source="facts" data-field="value" data-where="key=build_over_6m_pct">—</b>% take more than 6 months, and <b data-draw="fact" data-source="facts" data-field="value" data-where="key=eot_pct">—</b>% record an extension of time.</p>
     <div class="rm-grid">
       <div class="rm-card">
@@ -189,6 +207,7 @@
       <li>The time the contract allowed is printed in the Agreement, which has not been read yet. So "expected time against actual time" is not shown.</li>
       <li>The KPPP bidder count records the winner only. It cannot show single-bid tenders.</li>
       <li>The defect liability and completion figures come from a sample of works with readable documents, mostly FY 2022-23 ward jobs.</li>
+      <li>Kilometres cover only works with a usable Road History sheet, mostly FY 2022-23 jobs. The total for all road jobs is larger.</li>
       <li>Amrutha Nagarothana money may also be paid under other budget heads. Only P3877 is counted here.</li>
       <li>About <b data-draw="fact" data-source="facts" data-field="value" data-where="key=deduction_pct">—</b>% of each gross bill is deducted before payment. Amounts here are gross.</li>
     </ul>

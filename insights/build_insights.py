@@ -127,3 +127,30 @@ print(plan[~used].to_string())
 pd.DataFrame([{'key':k,'value':v} for k,v in F.items()]).to_csv(f'{S}/data/facts.csv',index=False)
 pd.DataFrame(B).to_csv(f'{S}/data/breakdowns.csv',index=False)
 print(pd.DataFrame(B).query("chart.str.startswith('amrutha')",engine='python')[['chart','label','jobs','amount_cr']].to_string())
+
+# --- Length of road worked on, and what the works include ---
+seg=pd.DataFrame([(rd['road_id'],w['job_number'],sg.get('n'),sg.get('len') or 0) for rd in R for w in rd['works'] for sg in w.get('segments_here',[])],columns=['road','job','n','len'])
+u=seg.drop_duplicates(['job','n'])  # a segment can sit on two roads; count it once
+F['km_works']=u.job.nunique(); F['km_total']=round(u.len.sum()/1000)
+F['km_median_job_m']=int(round(u.groupby('job').len.sum().median(),-1))
+rw=pd.DataFrame([dict(road=rd['road_id'],job=w['job_number'],wo=w.get('work_order_date'),dlp_from=w.get('dlp_from'),dlp_to=w.get('dlp_to'),len=sum(sg.get('len') or 0 for sg in w.get('segments_here',[]))) for rd in R for w in rd['works']])
+for k in ['wo','dlp_from','dlp_to']: rw[k]=pd.to_datetime(rw[k],errors='coerce')
+nj=rw.groupby('road').job.nunique(); mx=rw.groupby('road').len.max()
+F['roads_total']=len(nj); F['roads_multi']=int((nj>1).sum()); F['roads_multi_km']=round(mx[nj>1].sum()/1000)
+hit=set()
+for road,d in rw[rw.road.isin(nj[nj>1].index)].groupby('road'):
+    for a in d.itertuples():
+        if any((b.job!=a.job) and pd.notna(b.wo) and pd.notna(a.dlp_from) and a.dlp_from<b.wo<=a.dlp_to for b in d.itertuples()): hit.add(road)
+F['roads_dlp_rework']=len(hit); F['roads_dlp_rework_km']=round(mx[list(hit)].sum()/1000)
+jd=b.groupby('job_number').agg(desc=('work_description','first'),cr=('gross_amount','sum')); jd['desc']=jd.desc.fillna('')
+KIND=[('Drains',r'drain|swd|culvert|vent|slab'),('Footpaths and kerbs',r'footpath|foot path|pedestrian|kerb|curb'),('Comprehensive development',r'comprehensive'),('Asphalting and resurfacing',r'asphalt|resurfac|bituminous|re-?carpet|tarring'),('Concrete (CC) roads',r'\bcc\b|c\.c|cement concrete'),('Potholes and patches',r'pothole|patch'),('Restoring dug-up roads',r'restor|dug|trench|bwssb|bescom|ofc'),('White-topping',r'white.?topping'),('Junctions, medians, signals',r'junction|signal|median'),('Also parks or buildings',r'park|building|school|hospital|lake')]
+for i,(lab,rx) in enumerate(KIND):
+    m=jd.desc.str.contains(rx,case=False,regex=True)
+    add('work_kind',lab,i,jobs=int(m.sum()),jobs_pct=round(m.mean()*100,1),money_pct=round(jd.cr[m].sum()/jd.cr.sum()*100,1))
+dr=jd.desc.str.contains(KIND[0][1],case=False); fp=jd.desc.str.contains(KIND[1][1],case=False); cm=jd.desc.str.contains('comprehensive',case=False)
+F['kind_road_only_pct']=round((~dr&~fp&~cm).mean()*100); F['kind_drain_pct']=round(dr.mean()*100); F['kind_footpath_pct']=round(fp.mean()*100)
+F['kind_whitetopping_jobs']=int(jd.desc.str.contains('white.?topping',case=False).sum())
+pd.DataFrame([{'key':k,'value':v} for k,v in F.items()]).to_csv(f'{S}/data/facts.csv',index=False)
+pd.DataFrame(B).to_csv(f'{S}/data/breakdowns.csv',index=False)
+print({k:v for k,v in F.items() if k.startswith(('km','roads','kind'))})
+print(pd.DataFrame(B).query("chart=='work_kind'")[['label','jobs','jobs_pct','money_pct']].to_string())
