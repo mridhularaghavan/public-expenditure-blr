@@ -50,6 +50,7 @@ a{color:var(--ink)}
 .sw-select{background:var(--select)}
 .sw-ward{width:12px;height:12px;border-radius:50%;background:transparent;
   border:1.5px dashed var(--ink)}
+.tog[aria-pressed="true"] .sw-ward{border-color:var(--ink-on-dark)}
 
 /* ---------------------------------------------------------------- panel */
 .panel{position:fixed;z-index:600;top:var(--s3);left:var(--s3);width:420px;

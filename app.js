@@ -15,6 +15,9 @@ let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
 // Paid road works with no line on the map, grouped by ward. Each ward gets
 // one hollow marker at its centre: it says which ward, never which road.
 let WARDWORKS = { wards: [] };
+// Off by default, behind the "Ward only" chip: the map is about roads, and
+// a ward marker is a weaker claim than a line. While on, the roads fade.
+let showWards = false, wardLayer = null;
 let map, groups = {}, lines = {}, casings = {}, home;
 
 // Map mode. 'lines' draws every recorded segment, as the site always has.
@@ -381,7 +384,8 @@ function wardMarkers() {
         + '<br>Located to the ward only. The road is not yet known.')
       .on('click', () => openInfo(w.ward_name, wardHTML(w))));
   });
-  map.addLayer(wc);
+  wardLayer = wc;
+  $('fWard').hidden = false;
 }
 
 function wardHTML(w) {
@@ -510,6 +514,7 @@ function init() {
   $('fRepeat').onclick = e => toggle(e.currentTarget, 'repeat');
   $('fLiable').onclick = e => toggle(e.currentTarget, 'liable');
   $('fAll').onclick = e => toggle(e.currentTarget, 'all');
+  $('fWard').onclick = e => toggle(e.currentTarget, 'ward');
   $('locate').onclick = locate;
   $('back').onclick = handleBack;
   $('grab').onclick = () => $('panel').classList.toggle('tall');
@@ -626,6 +631,11 @@ function toggle(btn, which) {
   if (which === 'repeat') onlyRepeat = on;
   if (which === 'liable') onlyLiable = on;
   if (which === 'all') showAll = on;
+  if (which === 'ward') {
+    showWards = on;
+    if (wardLayer) map[on ? 'addLayer' : 'removeLayer'](wardLayer);
+    $('legendWard').hidden = !on;
+  }
   apply();
 }
 
@@ -654,8 +664,9 @@ function paint() {
       // mid gray, so it never looks the same as the road being read.
       line = { color: C_LINKED, weight: 4, opacity: 1 };
       cas = { color: C_WASH, weight: 8, opacity: .9 };
-    } else if (sel) {
-      // One road is being read. Every other road steps back.
+    } else if (sel || showWards) {
+      // One road is being read, or the ward markers are on. Every other
+      // road steps back.
       line = { color: C_QUIET, weight: 2, opacity: .5 };
       cas = { opacity: 0 };
     } else {
@@ -673,7 +684,7 @@ function paint() {
       if (dot) {
         if (!near) dot.setStyle(linked
           ? { radius: 5, color: C_WASH, weight: 1.5, fillColor: C_LINKED, fillOpacity: 1 }
-          : sel ? { radius: 3, color: C_QUIET, weight: 0, fillColor: C_QUIET, fillOpacity: .5 }
+          : sel || showWards ? { radius: 3, color: C_QUIET, weight: 0, fillColor: C_QUIET, fillOpacity: .5 }
           : { radius: rep ? 5 : 4, color: liable ? C_LIABLE : C_WASH,
               weight: liable ? 3 : 1.5, fillColor: rep ? C_REPEAT : C_ROAD,
               fillOpacity: 1 });
@@ -738,6 +749,14 @@ function setFill() {
 }
 
 function renderHint(vis) {
+  if (showWards && !(query || onlyRepeat || onlyLiable || showAll || located)) {
+    const c = WARDWORKS.counts || {};
+    $('hint').innerHTML = '<b>' + Number(c.placed_at_ward).toLocaleString('en-IN')
+      + ' paid road works</b> in '
+      + c.wards + ' wards have no Road History yet. Each marker sits at the '
+      + 'centre of a ward, not on the road. Tap one for its works.';
+    return;
+  }
   if (query || onlyRepeat || onlyLiable || showAll || located) {
     $('hint').innerHTML = '<b>' + vis.length + '</b> of ' + ROADS.length
       + ' roads shown';
