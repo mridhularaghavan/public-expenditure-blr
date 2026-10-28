@@ -12,6 +12,9 @@
 
 let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {}, CONTRACTS = {}, META = {};
 let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
+// Paid road works with no line on the map, grouped by ward. Each ward gets
+// one hollow marker at its centre: it says which ward, never which road.
+let WARDWORKS = { wards: [] };
 let map, groups = {}, lines = {}, casings = {}, home;
 
 // Map mode. 'lines' draws every recorded segment, as the site always has.
@@ -175,10 +178,11 @@ let C_ROAD, C_REPEAT, C_LIABLE, C_SELECT, C_WASH, C_QUIET, C_LINKED;
 Promise.all([
   fetch('data/roads.json').then(r => r.json()),
   fetch('data/documents.json').then(r => r.json()),
-  fetch('data/contracts.json').then(r => r.json()).catch(() => ({ contracts: {} }))
-]).then(([r, d, c]) => {
+  fetch('data/contracts.json').then(r => r.json()).catch(() => ({ contracts: {} })),
+  fetch('data/ward_works.json').then(r => r.json()).catch(() => ({ wards: [] }))
+]).then(([r, d, c, w]) => {
   ROADS = r.roads; META = r; DOCS = d.documents; MONEY = d.money;
-  LEGEND = d.slot_legend; CONTRACTS = c.contracts || {};
+  LEGEND = d.slot_legend; CONTRACTS = c.contracts || {}; WARDWORKS = w;
   init();
 }).catch(e => {
   $('hint').innerHTML = '<b>Could not load the record.</b> ' + esc(e.message);
@@ -349,6 +353,55 @@ function fence() {
   }).catch(() => {});
 }
 
+// --- Works located to their ward only. BBMP paid for them, but no Road
+// History has been read, so the road is unknown. One hollow marker per ward,
+// at its centre, counting works. Hollow, because it claims less than a dot:
+// the ward, not the road. In both map modes, and never in the road clusters.
+// Zoomed out, nearby wards merge into one hollow bubble that counts works;
+// a click on it zooms in until it splits.
+const wardIcon = (n, s) => L.divIcon({ className: 'wardmark', iconSize: [s, s],
+  html: '<span>' + n + '</span>' });
+const wardSize = n => n < 3 ? 26 : n < 10 ? 32 : n < 100 ? 40 : 48;
+
+function wardMarkers() {
+  if (!(WARDWORKS.wards || []).length) return;
+  const wc = L.markerClusterGroup({ showCoverageOnHover: false,
+    maxClusterRadius: 70, disableClusteringAtZoom: 14,
+    iconCreateFunction: c => {
+      const n = c.getAllChildMarkers().reduce((t, m) => t + m.options.works, 0);
+      return wardIcon(n, wardSize(n));
+    } });
+  WARDWORKS.wards.forEach(w => {
+    const n = w.works.length;
+    wc.addLayer(L.marker(w.point, { works: n, keyboard: true,
+        title: 'Ward ' + w.ward_no + ', ' + w.ward_name,
+        icon: wardIcon(n, wardSize(n)) })
+      .bindTooltip('<b>' + esc(w.ward_name) + '</b> · ' + n
+        + (n > 1 ? ' works' : ' work') + ' · ' + money(w.gross)
+        + '<br>Located to the ward only. The road is not yet known.')
+      .on('click', () => openInfo(w.ward_name, wardHTML(w))));
+  });
+  map.addLayer(wc);
+}
+
+function wardHTML(w) {
+  const n = w.works.length;
+  return '<p class="ward-sub">Ward ' + w.ward_no + ' · ' + w.ward_scheme
+    + '-ward scheme</p>'
+    + '<p>BBMP paid ' + money(w.gross) + ' for ' + n
+    + (n > 1 ? ' road works' : ' road work') + ' in this ward. No Road History '
+    + 'has been read for ' + (n > 1 ? 'them' : 'it') + ', so the road is not '
+    + 'known. The marker sits at the centre of the ward, not on the road.</p>'
+    + (w.method === 'ward_name_match'
+      ? '<p class="ward-sub">' + esc(w.note.replace(/ The work's road is not known\.$/, ''))
+        + ' The ward may not match that map’s ward exactly.</p>' : '')
+    + '<ul class="ward-works">' + w.works.map(x => '<li>'
+      + '<b>' + esc(x.title || x.job_number) + '</b>'
+      + '<span>' + [money(x.gross) + ' paid', x.contractor && esc(x.contractor),
+          'FY ' + x.fy, 'Job ' + x.job_number].filter(Boolean).join(' · ')
+      + '</span></li>').join('') + '</ul>';
+}
+
 function init() {
   C_ROAD = tok('--road'); C_REPEAT = tok('--repeat'); C_LIABLE = tok('--liable');
   C_SELECT = tok('--select'); C_WASH = tok('--select-wash');
@@ -451,6 +504,7 @@ function init() {
   map.on('dragstart', () => { framed = true; });
   window.addEventListener('resize', () => map.invalidateSize(false));
   paint();
+  wardMarkers();
 
   $('q').oninput = e => { query = e.target.value.trim(); apply(); };
   $('fRepeat').onclick = e => toggle(e.currentTarget, 'repeat');
