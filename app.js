@@ -13,6 +13,33 @@
 let ROADS = [], DOCS = {}, MONEY = {}, LEGEND = {}, CONTRACTS = {}, META = {};
 let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
 let map, groups = {}, lines = {}, casings = {}, home;
+
+// Map mode. 'lines' draws every recorded segment, as the site always has.
+// 'markers' draws one dot per road until the reader zooms in to LINE_ZOOM,
+// because a dot claims less than a line: it says roughly where, not exactly
+// which stretch. Set with ?map=markers, or the switch in the info strip.
+let MAPMODE = (() => {
+  try {
+    const q = new URLSearchParams(location.search).get('map');
+    if (q === 'lines' || q === 'markers') return q;
+    return localStorage.getItem('map') === 'markers' ? 'markers' : 'lines';
+  } catch (e) { return 'lines'; }
+})();
+const LINE_ZOOM = 16;
+let dots = {}, lineGroups = {};
+
+// Where a road's dot goes: the midpoint of the recorded segment nearest the
+// middle of all of them. The dot always sits on a stretch BBMP recorded,
+// never in the gap between two pieces of one road.
+function dotPoint(r) {
+  const mids = r.geometry.map(s => [(s.a[1] + s.b[1]) / 2, (s.a[0] + s.b[0]) / 2])
+    .filter(p => isFinite(p[0]) && isFinite(p[1]));
+  if (!mids.length) return null;
+  const c = [mids.reduce((t, p) => t + p[0], 0) / mids.length,
+             mids.reduce((t, p) => t + p[1], 0) / mids.length];
+  return mids.reduce((b, p) => Math.hypot(p[0] - c[0], p[1] - c[1])
+    < Math.hypot(b[0] - c[0], b[1] - c[1]) ? p : b);
+}
 let sel = null, savedView = null;
 // Every road on the same work order as the one being read, highlighted on
 // the map the instant the card opens. Cleared on Back to map.
@@ -349,23 +376,41 @@ function init() {
   const street = () => map.getContainer().classList.toggle('street', map.getZoom() >= 14);
   map.on('zoomend', street); street();
 
+  if (MAPMODE === 'markers') map.on('zoomend', paint);
+
   const all = [];
   ROADS.forEach(r => {
     const g = L.layerGroup().addTo(map);
     const pts = r.geometry.map(s => [[s.a[1], s.a[0]], [s.b[1], s.b[0]]]);
+    // Marker mode: the lines go in a group of their own, so paint() can take
+    // them off the map when zoomed out, and the dot stands in for the road.
+    const lg = MAPMODE === 'markers' ? L.layerGroup() : g;
+    if (MAPMODE === 'markers') {
+      lineGroups[r.road_id] = lg;
+      const p = dotPoint(r);
+      if (p) dots[r.road_id] = L.circleMarker(p, { radius: 4 })
+        .bindTooltip('<b>' + esc(r.name) + '</b> · ' + r.summary.n_works
+          + (r.summary.n_works > 1 ? ' works' : ' work')
+          + '<br>Approximate position. Zoom in for the recorded stretch.')
+        .on('click', () => openRoad(r.road_id))
+        .addTo(g);
+    }
     // Two lines per segment. The outer casing carries the state that is about
     // the contract - still liable, or chosen - and the inner line carries the
     // state that is about the road itself. Every casing of a road is drawn
     // before any of its lines, or a later segment's casing would paint over
     // an earlier segment's line where they meet.
     casings[r.road_id] = pts.map(p =>
-      L.polyline(p, { interactive: false, lineCap: 'butt' }).addTo(g));
+      L.polyline(p, { interactive: false, lineCap: 'butt' }).addTo(lg));
     lines[r.road_id] = pts.map(p =>
-      L.polyline(p, { lineCap: 'butt' })
+      L.polyline(p, { lineCap: 'butt',
+          dashArray: MAPMODE === 'markers' ? '6 4' : null })
         .bindTooltip('<b>' + esc(r.name) + '</b> · ' + r.summary.n_works
-          + (r.summary.n_works > 1 ? ' works' : ' work'), { sticky: true })
+          + (r.summary.n_works > 1 ? ' works' : ' work')
+          + (MAPMODE === 'markers' ? '<br>Straight line between the start and '
+              + 'end points BBMP recorded.' : ''), { sticky: true })
         .on('click', () => openRoad(r.road_id))
-        .addTo(g));
+        .addTo(lg));
     pts.forEach(p => { all.push(p[0], p[1]); });
     groups[r.road_id] = g;
   });
@@ -409,12 +454,12 @@ function init() {
   const dl = $('designLink');
   const label = () => {
     dl.innerHTML = 'Card design <b>v' + DESIGN + '</b> · switch to v'
-      + (DESIGN === 2 ? 1 : 2);
+      + (DESIGN % 3 + 1);
   };
   label();
   dl.onclick = e => {
     e.preventDefault();
-    DESIGN = DESIGN === 2 ? 1 : 2;
+    DESIGN = DESIGN % 3 + 1;
     try { localStorage.setItem('design', String(DESIGN)); } catch (err) {}
     label();
     if (sel) { openRoad(sel, navFrom); return; }
@@ -422,6 +467,20 @@ function init() {
     clearTimeout(dl._t);
     dl._t = setTimeout(label, 3500);
   };
+  // The map switch redraws every road, so it reloads rather than rebuilding
+  // 6,000 layers in place.
+  const ml = $('mapLink');
+  ml.innerHTML = 'Map <b>' + MAPMODE + '</b> · switch to '
+    + (MAPMODE === 'markers' ? 'lines' : 'markers');
+  ml.onclick = e => {
+    e.preventDefault();
+    const next = MAPMODE === 'markers' ? 'lines' : 'markers';
+    try { localStorage.setItem('map', next); } catch (err) {}
+    const u = new URL(location.href);
+    u.searchParams.set('map', next);
+    location.href = u.toString();
+  };
+  $('legendNote').hidden = MAPMODE !== 'markers';
   $('aboutClose').onclick = closeAbout;
   $('aboutOverlay').onclick = e => { if (e.target.id === 'aboutOverlay') closeAbout(); };
   document.addEventListener('keydown', e => {
@@ -531,6 +590,24 @@ function paint() {
       line = { color: rep ? C_REPEAT : C_ROAD, weight: rep ? 5 : 3, opacity: 1 };
       cas = liable ? { color: C_LIABLE, weight: (rep ? 5 : 3) + 8, opacity: 1 }
                    : { opacity: 0 };
+    }
+    if (MAPMODE === 'markers') {
+      // Zoomed out, a road is one dot. Zoomed in - or once chosen - it is the
+      // stretch BBMP recorded. Never both, so a road is never counted twice.
+      const near = chosen || map.getZoom() >= LINE_ZOOM;
+      const g = groups[r.road_id], lg = lineGroups[r.road_id], dot = dots[r.road_id];
+      if (near && !g.hasLayer(lg)) g.addLayer(lg);
+      if (!near && g.hasLayer(lg)) g.removeLayer(lg);
+      if (dot) {
+        if (near && g.hasLayer(dot)) g.removeLayer(dot);
+        if (!near && !g.hasLayer(dot)) g.addLayer(dot);
+        if (!near) dot.setStyle(linked
+          ? { radius: 5, color: C_WASH, weight: 1.5, fillColor: C_LINKED, fillOpacity: 1 }
+          : sel ? { radius: 3, color: C_QUIET, weight: 0, fillColor: C_QUIET, fillOpacity: .5 }
+          : { radius: rep ? 5 : 4, color: liable ? C_LIABLE : C_WASH,
+              weight: liable ? 3 : 1.5, fillColor: rep ? C_REPEAT : C_ROAD,
+              fillOpacity: 1 });
+      }
     }
     (lines[r.road_id] || []).forEach(l => l.setStyle(line));
     (casings[r.road_id] || []).forEach(c => c.setStyle(cas));
@@ -973,8 +1050,18 @@ function openRoad(id, from) {
   const rec = $('record');
   rec.hidden = false;
   rec.innerHTML = roadView(r);
-  rec.querySelectorAll('.csvbtn').forEach(b =>
+  rec.querySelectorAll('.csvbtn:not(.more)').forEach(b =>
     b.onclick = () => downloadCSV(b.dataset.road));
+  if (DESIGN === 3) {
+    showLayers(rec, id, layerDepth[id] || 1);
+    rec.querySelectorAll('.more').forEach(b => b.onclick = () => {
+      const l = +b.dataset.l;
+      showLayers(rec, id, l);
+      const at = l === 1 ? null : rec.querySelector('.layer[data-l="' + l + '"]');
+      if (at) at.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      else $('panelScroll').scrollTop = 0;
+    });
+  }
   $('panel').dataset.mode = 'read';
   $('panel').classList.remove('tall');
   $('panelScroll').scrollTop = 0;
@@ -1164,6 +1251,7 @@ function breadcrumbHTML(r) {
 }
 
 function roadView(r) {
+  if (DESIGN === 3) return layered(r);
   const s = r.summary, L2 = lead(r);
   const years = s.first_work_date
     ? yr(s.first_work_date) + (yr(s.last_work_date) !== yr(s.first_work_date)
@@ -1197,6 +1285,209 @@ function roadView(r) {
     + '<div class="foot">' + identity(r) + sources() + '</div>';
 }
 
+// --- Design v3: one page, five layers. Everyone lands on the first; "Show
+// more" opens the next. The layers follow the five levels of active
+// citizenship: a glance, who answers for the road, what was done, the proof,
+// the pattern. Every layer is in the page from the start, only hidden, so the
+// handlers openRoad() binds reach all of them. How deep a reader went is kept
+// per road, so Back from a sibling road returns to the same depth.
+const LAYERS = ['At a glance', 'Who answers for it', 'What was done',
+  'The proof', 'The pattern'];
+const layerDepth = {};
+
+const netPaid = w => (MONEY[w.job_number] || {}).net_paid || 0;
+
+// A ward number means nothing without its name: the same number is reused
+// across ward schemes. Group on both.
+function wardStats(r) {
+  const jobs = new Map();
+  let roads = 0, liable = 0, ended = 0;
+  ROADS.forEach(x => {
+    if (x.ward_no !== r.ward_no || x.ward_name !== r.ward_name) return;
+    roads++;
+    if (x.summary.dlp_status === 'ACTIVE') liable++;
+    else if (x.summary.dlp_status === 'EXPIRED') ended++;
+    x.works.forEach(w => jobs.set(w.job_number, w));
+  });
+  const all = [...jobs.values()];
+  const paid = all.reduce((t, w) => t + netPaid(w), 0);
+  return { roads, works: jobs.size, paid, liable, ended,
+    inLedger: all.filter(netPaid).length };
+}
+
+function contractorFootprint(key) {
+  const jobs = new Set(), wards = new Set();
+  ROADS.forEach(x => x.works.forEach(w => {
+    if (w.contractor_key !== key) return;
+    jobs.add(w.job_number);
+    wards.add(x.ward_no + '|' + x.ward_name);
+  }));
+  return { works: jobs.size, wards: wards.size };
+}
+
+function layered(r) {
+  const s = r.summary, L2 = lead(r);
+  const today = new Date().toISOString().slice(0, 10);
+  const works = r.works;
+  const live = works.filter(w => w.dlp_status === 'ACTIVE');
+  const paid = works.reduce((t, w) => t + netPaid(w), 0);
+  const inLedger = works.filter(netPaid).length;
+  const ward ='Ward ' + esc(r.ward_no || '?') + ', ' + esc(r.ward_name || '');
+
+  // 1. At a glance
+  const one = breadcrumbHTML(r)
+    + '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
+    + '<div class="where">Ward ' + esc(r.ward_no || '?') + ' · '
+    + esc(r.ward_name || '') + ' · ' + esc(r.zone || '') + ' zone'
+    + betweenWords(r) + nameDoubt(r) + '</div>'
+    + '<p class="lead">' + esc(L2.one) + '</p></div>'
+    + '<div class="facts">'
+    + '<div><b>' + (s.last_work_date ? monthYear(s.last_work_date) : '—')
+      + '</b><span>last work</span></div>'
+    + '<div><b>' + (paid ? money(paid) : '—') + '</b><span>paid, net'
+      + (inLedger < works.length ? ', for ' + inLedger + ' of ' + works.length
+          + ' works' : '') + '</span></div>'
+    + '<div><b>' + s.n_works + '</b><span>work' + (s.n_works === 1 ? '' : 's')
+      + '</span></div>'
+    + '<div><b>' + (live.length ? 'Still liable'
+        : s.dlp_status === 'EXPIRED' ? 'Ended' : 'Not stated')
+      + '</b><span>contractor liability</span></div>'
+    + '</div>'
+    + '<div class="tl"><div class="note">Amounts are for whole works. A work '
+    + 'can cover several roads, so this is not this road’s spend alone.</div>'
+    + (r.geometry.length ? '' : '<div class="warnnote">This road is not drawn '
+        + 'on the map. None of its coordinates agreed with the length printed '
+        + 'beside them.</div>')
+    + '</div>';
+
+  // 2. Who answers for it
+  const lastDlp = works.filter(w => w.dlp_to)
+    .sort((a, b) => b.dlp_to.localeCompare(a.dlp_to))[0];
+  const two = (live.length ? live.map(w => liability(w, true, today)).join('')
+      : lastDlp ? liability(lastDlp, false, today) : liability({}, false, today))
+    + '<div class="ev-who">Built by <b>'
+    + (s.contractors.length ? s.contractors.map(esc).join(', ')
+        : 'a contractor not stated on the sheet') + '</b></div>'
+    + '<div class="note">' + (live.length
+      ? 'If this road breaks before the date above, report it to the BBMP ward '
+        + 'office. Quote job number <b>' + esc(live[0].job_number) + '</b>. The '
+        + 'contractor must put it right at their own cost.'
+      : 'No contractor is liable for this road today. Repairs are the city’s '
+        + 'to make. Report them to the BBMP ward office.') + '</div>';
+
+  // 3. What was done
+  let three = '';
+  works.forEach((w, i) => {
+    const m = MONEY[w.job_number] || {};
+    if (i > 0 && w.work_order_date && works[i - 1].work_order_date)
+      three += '<div class="gap">' + gapWords(works[i - 1].work_order_date,
+        w.work_order_date) + '</div>';
+    three += '<div class="lw"><div class="ev-date">'
+      + niceDate(w.work_order_date) + '</div>'
+      + '<div class="ev-what">' + esc((w.work_types || []).join(', ')
+          || w.work_name || 'Work') + '</div>'
+      + '<div class="ev-who">Contractor <b>' + esc(w.contractor_display
+          || w.contractor || 'not stated on the sheet') + '</b></div>'
+      + '<div class="lw-money">Sanctioned <b>' + (money(w.sanctioned) || '—')
+      // No ledger row is not the same as unpaid: say which one it is.
+      + '</b> · ' + (m.net_paid ? 'Paid <b>' + money(m.net_paid) + '</b> net'
+          : m.pending ? 'Paid <b>nothing yet</b>, ' + money(m.pending.net)
+            + ' billed' : 'Not found in the payments ledger') + '</div></div>';
+  });
+  const ws = wardStats(r);
+  three += '<div class="lw-ward"><div class="label">The whole ward</div>'
+    + '<div class="ev-who">' + ward + ': <b>' + ws.works + '</b> works on <b>'
+    + ws.roads + '</b> roads. <b>' + (money(ws.paid) || '₹0') + '</b> paid, '
+    + 'net, on the ' + ws.inLedger + ' of ' + ws.works + ' works found in the '
+    + 'payments ledger.'
+    + '</div><div class="note">Counts only works with a Road History sheet '
+    + 'in this record. The ward will have had other works.</div></div>';
+
+  // 4. The proof
+  const four = works.map(w => {
+    const c = contractOf(w), m = MONEY[w.job_number] || {};
+    return '<article class="ev" data-job="' + esc(w.job_number) + '">'
+      + '<div class="ev-date">' + niceDate(w.work_order_date) + '</div>'
+      + '<h3 class="ev-what">Job ' + esc(w.job_number) + '</h3>'
+      + '<div class="ev-who">Work order <b>' + esc(w.work_order_no || 'not stated')
+      + '</b></div>'
+      + paidTo(w, m)
+      + ((w.work_types || []).length && w.work_name ? workGroupBlock(w, r) : '')
+      + completion(c.completion || null)
+      + payments(w, c, m) + documents(w) + segments(r, w)
+      + '</article>';
+  }).join('');
+
+  // 5. The pattern
+  const keys = [...new Map(works.filter(w => w.contractor_key)
+    .map(w => [w.contractor_key, w])).values()];
+  const five = '<div class="label">These contractors across the city</div>'
+    + (keys.length ? '<table class="kv">' + keys.map(w => {
+        const f = contractorFootprint(w.contractor_key);
+        return '<tr><td>' + esc(w.contractor_display || w.contractor) + '</td><td>'
+          + f.works + ' work' + (f.works === 1 ? '' : 's') + ' in ' + f.wards
+          + ' ward' + (f.wards === 1 ? '' : 's') + '</td></tr>';
+      }).join('') + '</table><div class="note">Out of ' + COVER.works
+      + ' works in this record, matched on the contractor’s cleaned name.</div>'
+      : '<div class="note">No contractor is named on these sheets.</div>')
+
+    + '<div class="label lw-gap">Tender</div><table class="kv">'
+    + works.map(w => {
+        const t = contractOf(w).tender;
+        return '<tr><td>Job ' + esc(w.job_number) + '</td><td>' + (t
+          ? esc(t.tender_number || ('Indent ' + t.indent))
+            + '<div class="cut">' + tenderBasis(t) + '</div>'
+          : 'Not linked yet') + '</td></tr>';
+      }).join('') + '</table>'
+    + '<div class="note">A work with no tender shown is not evidence that no '
+    + 'tender existed. The two systems mostly do not print each other’s keys.'
+    + '</div>'
+
+    + (L2.more.length ? '<div class="label lw-gap">Worked again</div>'
+        + '<div class="ev-who">' + L2.more.join(' ') + '</div>'
+        + '<div class="note">Found by comparing the positions BBMP recorded, '
+        + 'within ' + OVERLAP_TOL_M + ' m. No sheet states it.</div>' : '')
+
+    + '<div class="label lw-gap">Liability across the ward</div>'
+    + '<div class="ev-who">' + ward + ': <b>' + ws.liable + '</b> of '
+    + ws.roads + ' roads still under liability. On <b>' + ws.ended
+    + '</b>, it has ended.</div>'
+
+    + '<div class="csvdl lw-gap"><button type="button" class="csvbtn" data-road="'
+    + esc(r.road_id) + '">Download as CSV</button><div class="cut">'
+    + CSV_NOTE + '</div></div>';
+
+  const nudge = [
+    live.length ? 'A contractor is still liable for part of this road.'
+      : 'See who built this road, and who answers for it now.',
+    'Share this record with your RWA or your neighbours.',
+    'Ask your ward office for the documents behind these works. They are '
+      + 'listed next.',
+    'See what else these contractors built across the city.'
+  ];
+  return [one, two, three, four, five].map((h, i) =>
+    '<section class="layer" data-l="' + (i + 1) + '"' + (i ? ' hidden' : '') + '>'
+    + (i ? '<div class="tl"><span class="label">' + LAYERS[i] + '</span></div>' : '')
+    + (i ? '<div class="tl">' + h + '</div>' : h)
+    + (i < 4 ? '<div class="tl layer-next"><p class="nudge">' + nudge[i] + '</p>'
+        + '<button type="button" class="csvbtn more" data-l="' + (i + 2) + '">'
+        + 'Show more: ' + LAYERS[i + 1].toLowerCase() + '</button></div>'
+      : '<div class="tl layer-next"><button type="button" class="csvbtn more" '
+        + 'data-l="1">Show less</button></div>')
+    + '</section>').join('')
+    + '<div class="foot">' + identity(r) + sources() + '</div>';
+}
+
+function showLayers(rec, roadId, depth) {
+  layerDepth[roadId] = depth;
+  rec.querySelectorAll('.layer').forEach(s => {
+    const l = +s.dataset.l;
+    s.hidden = l > depth;
+    const next = s.querySelector('.layer-next');
+    if (next) next.hidden = l !== depth;
+  });
+}
+
 // --- Design v2: each work as one list of events in the order they happened,
 // sanction to payment, with the source on every line. v1 folds the tender
 // inside Payments and the liability into its own box; v2 puts them in time.
@@ -1204,8 +1495,9 @@ function roadView(r) {
 let DESIGN = (() => {
   try {
     const q = new URLSearchParams(location.search).get('design');
-    if (q === '1' || q === '2') return +q;
-    return +localStorage.getItem('design') === 2 ? 2 : 1;
+    if (q === '1' || q === '2' || q === '3') return +q;
+    const k = +localStorage.getItem('design');
+    return k === 2 || k === 3 ? k : 1;
   } catch (e) { return 1; }
 })();
 
@@ -1531,8 +1823,9 @@ function liability(w, live, today) {
     + '<div class="track"><i style="width:' + pct + '%"></i></div>'
     + '<div class="cap">' + (live
       ? 'Defects on this stretch must be put right at the contractor’s cost '
-        + 'until <b>' + niceDate(w.dlp_to) + '</b>, another ' + months
-        + (months === 1 ? ' month' : ' months') + '.'
+        + 'until <b>' + niceDate(w.dlp_to) + '</b>, '
+        + (months < 1 ? 'less than a month from now'
+          : 'another ' + months + (months === 1 ? ' month' : ' months')) + '.'
       : 'The defect liability period ended on <b>' + niceDate(w.dlp_to)
         + '</b>. Upkeep of this stretch has been the city’s since then.')
     + '</div>'
