@@ -1,0 +1,273 @@
+<meta name="dash-one-writer">
+<style>
+#dash-root { --dash-gutter: var(--cds-pad-lg); }
+.rm { max-width: 72rem; margin-inline: auto; font-family: var(--font-anthropic-sans); display: grid; gap: var(--cds-gap-xl); }
+.rm-head { display: grid; gap: var(--cds-gap-sm); max-width: 48rem; }
+.rm-head h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.rm-lede { font-size: var(--cds-font-size-body); color: var(--color-fg); margin: 0; line-height: 1.55; }
+.rm-scope { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.rm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--cds-gap-md); }
+.rm-tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-xs); align-content: start; }
+.rm-tile .rm-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+.rm-tile .rm-cap { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.4; }
+.rm-sec { display: grid; gap: var(--cds-gap-md); }
+.rm-sec > h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.rm-sec > p { margin: 0; max-width: 48rem; line-height: 1.55; }
+.rm .rm-sec b, .rm .rm-tile b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.rm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--cds-gap-md); }
+.rm-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; position: relative; }
+.rm-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.rm-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.4; }
+.rm-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.rm-legend span { display: inline-flex; align-items: center; gap: var(--cds-gap-xs); }
+.rm-sw { width: 0.625rem; height: 0.625rem; border-radius: 2px; display: inline-block; }
+.rm-sw-0 { background: var(--cds-chart-muted); }
+.rm-chart { position: relative; display: grid; gap: var(--cds-gap-sm); min-height: 4rem; }
+.rm-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); }
+.rm-lab { color: var(--color-fg); line-height: 1.25; overflow-wrap: anywhere; }
+.rm-bars { display: grid; gap: 2px; min-width: 0; }
+.rm-barline { display: flex; align-items: center; gap: var(--cds-gap-xs); min-width: 0; }
+.rm-bar { height: 0.875rem; border-radius: 0 var(--cds-radius) var(--cds-radius) 0; min-width: 2px; flex: none; }
+.rm-val { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rm-row:hover .rm-bar { filter: brightness(1.12); }
+.rm-tip { position: absolute; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); pointer-events: none; z-index: 5; max-width: 16rem; }
+.rm-tip .rm-tip-h { color: var(--cds-text-secondary); }
+.rm-list { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--cds-gap-xs); max-width: 48rem; line-height: 1.5; }
+@media (max-width: 560px) { .rm-row { grid-template-columns: 1fr; gap: 2px; } }
+[data-dash-source-state=empty] { color: transparent; }
+[data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="rm">
+  <header class="rm-head">
+    <h1>Bengaluru road money, FY 2023-24 to 2025-26</h1>
+    <p class="rm-lede">Most road jobs are small ward repairs. Most road money goes to a few large state-scheme works. The contractor usually waits about a year to be paid, often after the road's defect guarantee has already run out.</p>
+    <p class="rm-scope">Sources: KPPP tenders (BBMP and the new city corporations, published Apr 2023 to Mar 2026); BBMP bill payments for road jobs with FY23 to FY26 job codes, paid up to Jul 2026; Road History sheets and completion certificates read from BBMP documents. A road job is one whose description says road, pothole, footpath, asphalt, resurfacing or white-topping.</p>
+  </header>
+
+  <div class="rm-tiles">
+    <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=tenders_road">—</b></span><span class="rm-cap">road tenders issued in three years</span></div>
+    <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=road_jobs">—</b></span><span class="rm-cap">road jobs paid</span></div>
+    <div class="rm-tile"><span class="rm-big">₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=road_paid_cr">—</b> cr</span><span class="rm-cap">paid for those jobs (gross)</span></div>
+    <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_wait_days">—</b> days</span><span class="rm-cap">median wait from bill to payment</span></div>
+    <div class="rm-tile"><span class="rm-big"><b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_first_after_pct">—</b>%</span><span class="rm-cap">of works got their first payment after the defect liability period ended</span></div>
+  </div>
+
+  <section class="rm-sec" id="tenders">
+    <h2>1. Tenders</h2>
+    <p>BBMP and the new city corporations issued <b data-draw="fact" data-source="facts" data-field="value" data-where="key=tenders_all">—</b> tenders in three years. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=tenders_road">—</b> of them (<b data-draw="fact" data-source="facts" data-field="value" data-where="key=tenders_road_pct">—</b>%) are for roads. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=tenders_failed_pct">—</b>% of road tenders did not go through the first time: they were retendered, recalled or got no bids.</p>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <h3>Tenders by financial year</h3>
+        <p class="rm-note">Count of tenders published.</p>
+        <div class="rm-legend"><span><i class="rm-sw rm-sw-1"></i>Road</span><span><i class="rm-sw rm-sw-0"></i>Other works and services</span></div>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="tender_fy" data-fields="count,other" data-names="Road,Other" data-fmt="n"></div>
+      </div>
+      <div class="rm-card">
+        <h3>What happened to road tenders</h3>
+        <p class="rm-note">Status on the KPPP portal. Red: did not go through the first time.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="tender_status" data-fields="count" data-names="Tenders" data-fmt="n" data-flag="flag"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="budget">
+    <h2>2. Budget heads</h2>
+    <p>Road jobs were paid from <b data-draw="fact" data-source="facts" data-field="value" data-where="key=budget_heads">—</b> budget heads. One head, P3726 ward maintenance and re-asphalting, has <b data-draw="fact" data-source="facts" data-field="value" data-where="key=p3726_jobs">—</b> jobs, about half of all road jobs. It gets only a small share of the money. Amruth Nagarothana has far fewer jobs and most of the money.</p>
+    <div class="rm-card">
+      <h3>Share of road jobs and share of road money, by budget head</h3>
+      <p class="rm-note">Percent of all road jobs and of gross amount paid. Hover a row for jobs and ₹ cr.</p>
+      <div class="rm-legend"><span><i class="rm-sw rm-sw-1"></i>Share of jobs</span><span><i class="rm-sw rm-sw-2"></i>Share of money</span></div>
+      <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="budget_head" data-fields="jobs_pct,money_pct" data-names="Share of jobs,Share of money" data-fmt="pct" data-extra="jobs:Jobs:n,amount_cr:₹ cr:n"></div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="amrutha">
+    <h2>3. Amrutha Nagarothana</h2>
+    <p>Amrutha Nagarothana is the Karnataka Chief Minister's ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_package_cr">—</b> cr package for Bengaluru. The BBMP order splits it by purpose; the largest part goes to works in the city's 28 assembly constituencies. BBMP books the spending under budget head P3877.</p>
+    <p>So far ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_paid_cr">—</b> cr (<b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_paid_pct">—</b>% of the package) has been paid under P3877, across <b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_jobs">—</b> jobs and <b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_contractors">—</b> contractors. Road jobs are <b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_road_jobs">—</b> of those jobs and took ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_road_cr">—</b> cr. A typical Amrutha road job is about ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_median_job_cr">—</b> cr, far larger than a ward repair. Its bills still waited a median <b data-draw="fact" data-source="facts" data-field="value" data-where="key=amrutha_road_wait_days">—</b> days to be paid.</p>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <h3>How the package was meant to be spent</h3>
+        <p class="rm-note">₹ cr, from the BBMP order split published on OpenCity (data.opencity.in, "Amrutha Nagarothana Scheme Package for Bengaluru").</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="amrutha_plan" data-fields="amount_cr" data-names="Planned ₹ cr" data-fmt="n"></div>
+      </div>
+      <div class="rm-card">
+        <h3>What was paid, by year</h3>
+        <p class="rm-note">₹ cr paid under budget head P3877, all kinds of work, by RTGS payment year.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="amrutha_year" data-fields="amount_cr" data-names="Paid ₹ cr" data-fmt="n"></div>
+      </div>
+    </div>
+    <div class="rm-card">
+      <h3>What was paid, by zone</h3>
+      <p class="rm-note">₹ cr paid under P3877, all kinds of work. Hover a row for the number of jobs.</p>
+      <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="amrutha_zone" data-fields="amount_cr" data-names="Paid ₹ cr" data-fmt="n" data-extra="jobs:Jobs:n"></div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="contractors">
+    <h2>4. Contractors</h2>
+    <p><b data-draw="fact" data-source="facts" data-field="value" data-where="key=contractors">—</b> contractors were paid for road work. The top 20 took <b data-draw="fact" data-source="facts" data-field="value" data-where="key=top20_pct">—</b>% of the money and the top 50 took <b data-draw="fact" data-source="facts" data-field="value" data-where="key=top50_pct">—</b>%. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=one_job_contractors">—</b> contractors appear only once. The median ward has <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_contractors_per_ward">—</b> road contractors.</p>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <h3>Top 10 contractors by money paid</h3>
+        <p class="rm-note">Percent of all road money. Names as printed on the bills.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="top_contractor" data-fields="money_pct" data-names="Share of money" data-fmt="pct" data-extra="jobs:Jobs:n,amount_cr:₹ cr:n"></div>
+      </div>
+      <div class="rm-card">
+        <h3>Largest contractor's share in each zone</h3>
+        <p class="rm-note">Percent of the zone's road money that went to its single largest contractor.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="zone_top1" data-fields="share_pct" data-names="Top contractor's share" data-fmt="pct" data-extra="count:Contractors in zone:n"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="size">
+    <h2>5. Size of a road job</h2>
+    <p>The median road job is paid ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_job_lakh">—</b> lakh. Jobs of ₹10 crore or more are <b data-draw="fact" data-source="facts" data-field="value" data-where="key=big_jobs_pct">—</b>% of jobs and take <b data-draw="fact" data-source="facts" data-field="value" data-where="key=big_money_pct">—</b>% of the money.</p>
+    <div class="rm-card">
+      <h3>Jobs and money by size of job</h3>
+      <p class="rm-note">Size is the total gross amount paid against a job number.</p>
+      <div class="rm-legend"><span><i class="rm-sw rm-sw-1"></i>Share of jobs</span><span><i class="rm-sw rm-sw-2"></i>Share of money</span></div>
+      <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="job_size" data-fields="jobs_pct,money_pct" data-names="Share of jobs,Share of money" data-fmt="pct" data-extra="jobs:Jobs:n,amount_cr:₹ cr:n"></div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="payments">
+    <h2>6. How long contractors wait to be paid</h2>
+    <p>The wait is counted from the date the bill is registered to the date of the RTGS payment. Across <b data-draw="fact" data-source="facts" data-field="value" data-where="key=bills">—</b> road bills, the median wait is <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_wait_days">—</b> days. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wait_over_6m_pct">—</b>% waited more than 6 months and <b data-draw="fact" data-source="facts" data-field="value" data-where="key=wait_over_1y_pct">—</b>% more than a year. ₹<b data-draw="fact" data-source="facts" data-field="value" data-where="key=paid_after_1y_cr">—</b> cr was paid more than a year after the bill. The wait has grown each year to 2025.</p>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <h3>Median wait by year of payment</h3>
+        <p class="rm-note">Days from bill registered to payment.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="wait_by_year" data-fields="days" data-names="Median days" data-fmt="days" data-extra="count:Bills:n"></div>
+      </div>
+      <div class="rm-card">
+        <h3>How long bills waited</h3>
+        <p class="rm-note">Percent of road bills.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="wait_dist" data-fields="share_pct" data-names="Share of bills" data-fmt="pct" data-extra="count:Bills:n"></div>
+      </div>
+    </div>
+    <div class="rm-card">
+      <h3>Median wait by fund category</h3>
+      <p class="rm-note">Categories with 40 or more road bills. Red: more than a year. Ward maintenance escrow (P3726) waits longest; priority schemes are paid in weeks.</p>
+      <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="wait_by_fund" data-fields="days" data-names="Median days" data-fmt="days" data-over="365" data-extra="count:Bills:n"></div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="dlp">
+    <h2>7. Paid after the guarantee ends</h2>
+    <p>The defect liability period is the time a contractor must fix defects for free. It is usually <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_months">—</b> months from completion. For <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_works">—</b> works with dates on their Road History sheet, the contractor registered the bill a median <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_bill_after_completion_days">—</b> days after finishing, then waited <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_bill_to_pay_days">—</b> days for the first payment. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=dlp_last_after_pct">—</b>% got their final payment after the period ended.</p>
+    <div class="rm-card">
+      <h3>When the first payment arrived</h3>
+      <p class="rm-note">Percent of works, measured against the defect liability dates on the Road History sheet. Mostly FY 2022-23 ward jobs.</p>
+      <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="dlp_first_pay" data-fields="share_pct" data-names="Share of works" data-fmt="pct" data-last="1" data-extra="count:Works:n"></div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="budget-time">
+    <h2>8. Cost and time</h2>
+    <p>Most works finish within the sanctioned amount. Across <b data-draw="fact" data-source="facts" data-field="value" data-where="key=cert_jobs">—</b> completion certificates, the median final cost is <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_final_pct">—</b>% of the sanction. <b data-draw="fact" data-source="facts" data-field="value" data-where="key=over_pct">—</b>% went over, but only <b data-draw="fact" data-source="facts" data-field="value" data-where="key=over5_pct">—</b>% by more than 5%. A typical work takes <b data-draw="fact" data-source="facts" data-field="value" data-where="key=median_build_days">—</b> days from work order to completion; <b data-draw="fact" data-source="facts" data-field="value" data-where="key=build_over_6m_pct">—</b>% take more than 6 months, and <b data-draw="fact" data-source="facts" data-field="value" data-where="key=eot_pct">—</b>% record an extension of time.</p>
+    <div class="rm-grid">
+      <div class="rm-card">
+        <h3>Final cost as a share of sanctioned amount</h3>
+        <p class="rm-note">Percent of works. Read from completion certificates by a model, medium confidence. Red: over sanction.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="final_vs_sanction" data-fields="share_pct" data-names="Share of works" data-fmt="pct" data-flag="flag" data-extra="count:Works:n"></div>
+      </div>
+      <div class="rm-card">
+        <h3>Time from work order to completion</h3>
+        <p class="rm-note">Percent of works. Completion is the start of the defect liability period.</p>
+        <div class="rm-chart" data-draw="bars" data-source="breakdowns" data-chart="build_time" data-fields="share_pct" data-names="Share of works" data-fmt="pct" data-extra="count:Works:n"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rm-sec" id="limits">
+    <h2>What this cannot tell you yet</h2>
+    <ul class="rm-list">
+      <li>The payments file holds paid bills only. Bills still unpaid are not in it, so real waits are longer than shown.</li>
+      <li>The time the contract allowed is printed in the Agreement, which has not been read yet. So "expected time against actual time" is not shown.</li>
+      <li>The KPPP bidder count records the winner only. It cannot show single-bid tenders.</li>
+      <li>The defect liability and completion figures come from a sample of works with readable documents, mostly FY 2022-23 ward jobs.</li>
+      <li>Amrutha Nagarothana money may also be paid under other budget heads. Only P3877 is counted here.</li>
+      <li>About <b data-draw="fact" data-source="facts" data-field="value" data-where="key=deduction_pct">—</b>% of each gross bill is deducted before payment. Amounts here are gross.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(() => {
+  const fmtN = d3.format(',');
+  const facts = () => {
+    const d = dash.data('facts');
+    return d.status === 'ok' ? new Map(d.data.map((r) => [r.key, Number(r.value)])) : null;
+  };
+  dash.draw('fact', (el) => {
+    const m = facts();
+    const key = (el.getAttribute('data-where') || '').replace('key=', '');
+    const v = m ? m.get(key) : undefined;
+    el.textContent = v === undefined || Number.isNaN(v) ? '—' : d3.format(Number.isInteger(v) ? ',' : ',.1f')(v);
+  });
+
+  const fmt = (kind, v) => kind === 'pct' ? `${d3.format('.1f')(v)}%` : kind === 'days' ? `${fmtN(v)} days` : fmtN(v);
+  const color = (i) => i === 0 ? dash.colors[0] : dash.colors[2];
+
+  dash.draw('bars', (el) => {
+    const d = dash.data('breakdowns');
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const chart = el.getAttribute('data-chart');
+    const fields = el.getAttribute('data-fields').split(',');
+    const names = el.getAttribute('data-names').split(',');
+    const kind = el.getAttribute('data-fmt');
+    const flag = el.getAttribute('data-flag');
+    const over = el.hasAttribute('data-over') ? Number(el.getAttribute('data-over')) : null;
+    const last = el.hasAttribute('data-last');
+    const extra = (el.getAttribute('data-extra') || '').split(',').filter(Boolean).map((s) => s.split(':'));
+    const paired = fields.length > 1;
+    const rows = d.data.filter((r) => r.chart === chart).sort((a, b) => Number(a.ord) - Number(b.ord));
+    const max = d3.max(rows, (r) => d3.max(fields, (f) => Number(r[f]) || 0)) || 1;
+    const tip = document.createElement('div'); tip.className = 'rm-tip'; tip.hidden = true;
+    const valW = 4.5;
+    rows.forEach((r, ri) => {
+      const row = document.createElement('div'); row.className = 'rm-row';
+      const lab = document.createElement('div'); lab.className = 'rm-lab'; lab.textContent = r.label;
+      const bars = document.createElement('div'); bars.className = 'rm-bars';
+      fields.forEach((f, fi) => {
+        const v = Number(r[f]) || 0;
+        const line = document.createElement('div'); line.className = 'rm-barline';
+        const bar = document.createElement('div'); bar.className = 'rm-bar';
+        bar.style.width = `calc((100% - ${valW}rem) * ${v / max})`;
+        let c = paired ? color(fi) : dash.colors[0];
+        if (flag) c = Number(r[flag]) === 1 ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)';
+        if (over !== null) c = v > over ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)';
+        if (last) c = ri === rows.length - 1 ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-muted)';
+        if (chart === 'tender_fy') c = fi === 0 ? dash.colors[0] : 'var(--cds-chart-muted)';
+        bar.style.background = c;
+        const val = document.createElement('span'); val.className = 'rm-val'; val.textContent = fmt(kind, v);
+        line.append(bar, val); bars.append(line);
+      });
+      row.append(lab, bars);
+      row.addEventListener('mousemove', (e) => {
+        tip.replaceChildren();
+        const h = document.createElement('div'); h.className = 'rm-tip-h'; h.textContent = r.label; tip.append(h);
+        fields.forEach((f, i) => { const l = document.createElement('div'); l.textContent = `${names[i]}: ${fmt(kind, Number(r[f]) || 0)}`; tip.append(l); });
+        extra.forEach(([f, n, k]) => { if (r[f] !== '' && r[f] != null) { const l = document.createElement('div'); l.textContent = `${n}: ${fmt(k, Number(r[f]))}`; tip.append(l); } });
+        tip.hidden = false;
+        const box = el.getBoundingClientRect();
+        const x = Math.min(e.clientX - box.left + 12, box.width - tip.offsetWidth - 8);
+        tip.style.left = `${Math.max(8, x)}px`;
+        tip.style.top = `${e.clientY - box.top + 12}px`;
+      });
+      row.addEventListener('mouseleave', () => { tip.hidden = true; });
+      el.append(row);
+    });
+    el.append(tip);
+  });
+
+  dash.onData(() => {
+    document.querySelectorAll('.rm-sw-1').forEach((s) => { s.style.background = dash.colors[0]; });
+    document.querySelectorAll('.rm-sw-2').forEach((s) => { s.style.background = dash.colors[2]; });
+  });
+})();
+</script>
