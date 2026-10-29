@@ -84,6 +84,11 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s)
   .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// A Road History sheet exists for drain work too, so a line on the map is not
+// proof of road work. Works off the frozen road-job list carry a tag; say it.
+const workTag = w => (w.road_list && w.road_list.tag)
+  ? '<div class="ev-tag">' + esc(w.road_list.tag) + '</div>' : '';
+
 // Indian money reads in crore and lakh.
 function money(v) {
   if (v == null || v === '') return null;
@@ -1624,7 +1629,7 @@ function layered(r) {
     three += '<div class="lw"><div class="ev-date">'
       + niceDate(w.work_order_date) + '</div>'
       + '<div class="ev-what">' + esc((w.work_types || []).join(', ')
-          || w.work_name || 'Work') + '</div>'
+          || w.work_name || 'Work') + '</div>' + workTag(w)
       + '<div class="ev-who">Contractor <b>' + esc(w.contractor_display
           || w.contractor || 'not stated on the sheet') + '</b></div>'
       + '<div class="lw-money">Sanctioned <b>' + (money(w.sanctioned) || '—')
@@ -1647,7 +1652,7 @@ function layered(r) {
     const c = contractOf(w), m = MONEY[w.job_number] || {};
     return '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<div class="ev-date">' + niceDate(w.work_order_date) + '</div>'
-      + '<h3 class="ev-what">Job ' + esc(w.job_number) + '</h3>'
+      + '<h3 class="ev-what">Job ' + esc(w.job_number) + '</h3>' + workTag(w)
       + '<div class="ev-who">Work order <b>' + esc(w.work_order_no || 'not stated')
       + '</b></div>'
       + paidTo(w, m)
@@ -1894,7 +1899,7 @@ function timelineV2(r) {
         w.work_order_date) + '</div>';
     h += '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<h3 class="ev-what">' + esc(w.work_name || (w.work_types || []).join(', ')
-          || 'Work') + '</h3>'
+          || 'Work') + '</h3>' + workTag(w)
       + '<div class="ev-who">Contractor <b>' + esc(w.contractor_display
           || w.contractor || 'not stated on the sheet') + '</b> · job '
           + esc(w.job_number) + '</div>'
@@ -1962,7 +1967,7 @@ function timeline(r) {
     h += '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<div class="ev-date">' + niceDate(w.work_order_date) + '</div>'
       + '<h3 class="ev-what">' + esc((w.work_types || []).join(', ')
-          || w.work_name || 'Work') + '</h3>'
+          || w.work_name || 'Work') + '</h3>' + workTag(w)
       + '<div class="ev-who">Contractor <b>'
           + esc(w.contractor_display || w.contractor
                 || 'not stated on the sheet') + '</b></div>'

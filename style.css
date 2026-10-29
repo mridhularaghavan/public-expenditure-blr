@@ -192,6 +192,10 @@ a{color:var(--ink)}
 .ev-what{font-size:var(--t-title);font-weight:500;margin-top:var(--s1);
   line-height:var(--lh-tight)}
 .ev-who{font-size:var(--t-small);color:var(--gray);margin-top:3px}
+/* Works off the frozen road-job list: drawn, but not road work. */
+.ev-tag{display:inline-block;font-size:var(--t-micro);font-weight:600;
+  color:var(--gray);border:1px solid var(--rule-2);border-radius:3px;
+  padding:1px 6px;margin-top:var(--s1)}
 .ev-who b{color:var(--ink);font-weight:500}
 .gap{font-size:var(--t-micro);
   font-weight:600;color:var(--repeat);padding:var(--s3) 0 0;
