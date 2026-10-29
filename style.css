@@ -51,6 +51,7 @@ a{color:var(--ink)}
 .sw-ward{width:12px;height:12px;border-radius:50%;background:transparent;
   border:1.5px dashed var(--ink)}
 .tog[aria-pressed="true"] .sw-ward{border-color:var(--ink-on-dark)}
+.sw-planned{width:12px;height:12px;border-radius:50%;background:var(--planned)}
 
 /* ---------------------------------------------------------------- panel */
 .panel{position:fixed;z-index:600;top:var(--s3);left:var(--s3);width:420px;
@@ -566,19 +567,32 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
 .ward-works li span{display:block;color:var(--gray);font-size:var(--t-caption);
   margin-top:2px}
 
-/* --- Design v4: Done and Coming up, as two pills under the road name.
-   The count beside each says works on this road, or open tenders in the
-   area. */
-.v4tabs{display:flex;gap:var(--s2);padding-top:var(--s2);padding-bottom:var(--s4)}
-.v4tab{font:inherit;font-size:var(--t-small);font-weight:500;color:var(--ink);
-  background:var(--paper-2);border:0;border-radius:var(--r-control);
-  padding:8px 16px;cursor:pointer}
-.v4tab span{font-variant-numeric:tabular-nums;color:var(--gray);margin-left:4px}
-.v4tab[aria-selected="true"]{background:var(--ink);color:var(--ink-on-dark)}
-.v4tab[aria-selected="true"] span{color:var(--ink-on-dark)}
-.tn-list{list-style:none;margin:var(--s3) 0 0;padding:0}
-.tn{padding:var(--s3) 0;border-top:1px solid var(--rule)}
-.tn-title{font-size:var(--t-small);line-height:1.45;color:var(--ink);margin-top:2px}
-.tn .cut{display:block;margin-top:3px}
-.tn-more summary{cursor:pointer;font-size:var(--t-caption);font-weight:500;
-  color:var(--ink);margin-top:var(--s2)}
+/* --- The view switch: Done (the record) or Coming up (tenders with no
+   contractor yet). Two halves of one pill, above the search. */
+.viewswitch{display:flex;background:var(--paper-2);border-radius:var(--r-control);
+  padding:3px;margin-bottom:var(--s3)}
+.vtab{flex:1;border:0;background:transparent;border-radius:var(--r-control);
+  padding:8px 12px;font:inherit;font-size:var(--t-small);font-weight:500;
+  color:var(--ink);cursor:pointer}
+.vtab[aria-selected="true"]{background:var(--ink);color:var(--ink-on-dark)}
+.vtab#vComing[aria-selected="true"]{background:var(--planned)}
+
+/* A ward with tenders still to be awarded. Filled, in the planned colour,
+   counting tenders. It sits at the ward's centre: never a road. */
+.upmark{display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--planned);color:var(--ink-on-dark);
+  font:600 var(--t-caption)/1 var(--font);font-variant-numeric:tabular-nums;
+  box-shadow:0 0 0 3px var(--paper)}
+.upmark:hover,.upmark:focus-visible{outline:none;
+  box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--planned)}
+.up-wards{list-style:none;margin:0;padding:0 var(--s5)}
+@media (max-width:880px){.up-wards{padding:0 var(--s3)}}
+.up-wards li:first-child{border-top:0}
+.up-wards li{border-top:1px solid var(--paper-3)}
+.up-wards button{display:flex;justify-content:space-between;gap:var(--s3);
+  width:100%;text-align:left;border:0;background:transparent;font:inherit;
+  font-size:var(--t-small);color:var(--ink);padding:var(--s3) 0;cursor:pointer}
+.up-wards button span{color:var(--gray);font-size:var(--t-caption);
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.up-wards button:hover b{text-decoration:underline}
+.ward-works li .tag{display:inline;color:var(--planned);font-weight:500}
