@@ -77,6 +77,22 @@ OUT = _path("ROADS_OUT", ROOT / "data" / "roads.json")
 CONTRACTS = ROOT / "data" / "contracts.json"
 WORK_ORDERS = ROOT / "data" / "work_orders.json"
 
+# The frozen road-job list (v1, 28 Oct 2026). A Road History sheet exists for
+# any work on a road segment, drains included, so a line on the map is not
+# proof of road work. Each work carries its v1 status and, when it is not road
+# work, a short tag the road page shows. v1 is never edited here; where the
+# sheet's own work-type tick box says road, that is flagged for a hand check.
+ROAD_LIST = _path("ROAD_LIST", ROOT.parent / "out" / "road_job_list" / "road_job_list_v1.csv")
+ROAD_STATUSES = {"Road", "Mixed road package"}
+SHEET_SAYS_ROAD = re.compile(r"asphalt|concre|concroto|white.?top|resurfac|^road$", re.I)
+JOB_OK = re.compile(r"^\d{3}-\d{2}-\d{6}$")
+NOT_ROAD_KIND = [  # first match on the bills' description wins
+    (re.compile(r"name\s*board", re.I), "street name boards"),
+    (re.compile(r"cctv|camera", re.I), "CCTV cameras"),
+    (re.compile(r"park|playground|lake", re.I), "park or lake"),
+    (re.compile(r"building|clinic|school|hall", re.I), "buildings"),
+]
+
 # A road is a line, not a blob. Judging membership by distance between
 # midpoints only merges segments that OVERLAP; it never joins two stretches
 # laid end to end along the same road, which is how a long road is actually
@@ -662,8 +678,52 @@ def _load_tenders() -> dict:
 TENDERS = _load_tenders()
 
 
+def _load_road_list() -> dict:
+    if not ROAD_LIST.exists():
+        print(f"   no road-job list at {ROAD_LIST}: works carry no road_list status")
+        return {}
+    import csv
+    with ROAD_LIST.open(newline="") as f:
+        return {r["job_number"]: r for r in csv.DictReader(f)}
+
+
+ROAD_LIST_ROWS = _load_road_list()
+
+
+def road_list_of(job: str, work_types: list) -> dict | None:
+    """The work's v1 status and the tag the page shows when it is not road work."""
+    if not ROAD_LIST_ROWS:
+        return None
+    row = ROAD_LIST_ROWS.get(job)
+    status = row["status"] if row else "Not on the list"
+    tag = None
+    if status == "Non-road":
+        cats = (row.get("reason") or "").split(";")[0]
+        if "drain" in cats or "water_waste" in cats:
+            tag = "Drain work along this road"
+        else:
+            desc = row.get("descriptions") or ""
+            kind = next((k for rx, k in NOT_ROAD_KIND if rx.search(desc)), None)
+            tag = "Not road work" + (f": {kind}" if kind else "")
+    elif status == "Unclear":
+        tag = "Work type not clear from the bills"
+    elif status == "Not on the list":
+        tag = "No paid bill found for 2022–26"
+    return {
+        "status": status,
+        "tag": tag,
+        "method": "road_job_list_v1",
+        # The sheet's tick box says road work, but v1 does not. Not overridden.
+        "sheet_says_road": status not in ROAD_STATUSES
+                           and any(SHEET_SAYS_ROAD.search(str(t).strip()) for t in work_types),
+        # Read off the sheet as e.g. "o048-23-000005" or "078-23-0000".
+        "job_number_ok": bool(JOB_OK.match(job)),
+    }
+
+
 def build_work(job: str, members: list[dict]) -> dict:
     sh = members[0]["sheet"]
+    work_types = sorted({m["work"] for m in members if m["work"]})
     return {
         "job_number": job,
         "work_name": sh.get("work_name"),
@@ -689,7 +749,8 @@ def build_work(job: str, members: list[dict]) -> dict:
              "length_check": m["len_ok"], "length_ratio": m["ratio"]}
             for m in sorted(members, key=lambda x: (x["n"] is None, x["n"]))
         ],
-        "work_types": sorted({m["work"] for m in members if m["work"]}),
+        "work_types": work_types,
+        "road_list": road_list_of(job, work_types),
     }
 
 
@@ -835,6 +896,14 @@ def main() -> None:
             # work anywhere, and must not be counted as if it did.
             "works": len({w["job_number"] for r in roads for w in r["works"]}),
             "works_with_a_sheet": len({s["_job"] for s in sheets}),
+            # Works by their status on the frozen road-job list (v1). Only
+            # Road and Mixed are road work; the rest are drawn but tagged.
+            "works_by_road_list": dict(Counter(
+                (w.get("road_list") or {}).get("status", "unknown")
+                for w in {w["job_number"]: w for r in roads for w in r["works"]}.values())),
+            "works_sheet_says_road_list_does_not": len({
+                w["job_number"] for r in roads for w in r["works"]
+                if (w.get("road_list") or {}).get("sheet_says_road")}),
             "segments_used": len(segs),
             "segments_dropped_bad_coords": dropped,
             "segments_failing_length_check": len(bad_len),

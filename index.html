@@ -40,14 +40,20 @@
 
   <div class="panel-scroll" id="panelScroll">
     <div id="finder">
-      <div class="field">
+      <div class="viewswitch" role="tablist" aria-label="What to show">
+        <button class="vtab" id="vDone" type="button" role="tab"
+          aria-selected="true">Done</button>
+        <button class="vtab" id="vComing" type="button" role="tab"
+          aria-selected="false">Coming up</button>
+      </div>
+      <div class="field" id="field">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
           stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>
           <path d="M20 20l-4-4"/></svg>
         <input id="q" type="search" autocomplete="off" spellcheck="false"
           placeholder="Road, ward, contractor, job number">
       </div>
-      <div class="filters">
+      <div class="filters" id="filters">
         <button class="tog" id="fRepeat" type="button" aria-pressed="false">
           <i class="sw sw-repeat"></i>Worked twice</button>
         <button class="tog" id="fLiable" type="button" aria-pressed="false">
@@ -80,10 +86,11 @@
 
 <!-- What the colours on the map mean. -->
 <div class="legend" id="legend">
-  <span><i class="sw sw-road"></i>Recorded work</span>
-  <span><i class="sw sw-repeat"></i>Worked twice</span>
-  <span><i class="sw sw-liable"></i>Still liable</span>
-  <span><i class="sw sw-select"></i>Selected</span>
+  <span class="ldone"><i class="sw sw-road"></i>Recorded work</span>
+  <span class="ldone"><i class="sw sw-repeat"></i>Worked twice</span>
+  <span class="ldone"><i class="sw sw-liable"></i>Still liable</span>
+  <span class="ldone"><i class="sw sw-select"></i>Selected</span>
+  <span id="legendComing" hidden><i class="sw sw-planned"></i>Road tenders, no contractor yet · by ward</span>
   <span id="legendWard" hidden><i class="sw sw-ward"></i>Ward only</span>
   <span class="legend-note" id="legendNote" hidden>Positions as BBMP recorded them. A dot is approximate; zoom in for the recorded stretch.</span>
 </div>

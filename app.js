@@ -15,6 +15,15 @@ let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
 // Paid road works with no line on the map, grouped by ward. Each ward gets
 // one hollow marker at its centre: it says which ward, never which road.
 let WARDWORKS = { wards: [] };
+// The "Coming up" view: city road tenders with no contractor yet, one
+// marker per 2025 ward. Tenders carry no coordinates, so a marker says
+// which ward the tender names, never which road.
+let UPCOMING = { wards: [], tenders: [], counts: {} };
+let VIEW = (() => {
+  try { return new URLSearchParams(location.search).get('view') === 'coming'
+    ? 'coming' : 'done'; } catch (e) { return 'done'; }
+})();
+let upLayer = null, corpLayer = null, CORPS = [];
 // Off by default, behind the "Ward only" chip: the map is about roads, and
 // a ward marker is a weaker claim than a line. While on, the roads fade.
 let showWards = false, wardLayer = null;
@@ -74,6 +83,11 @@ let framed = false;
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s)
   .replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// A Road History sheet exists for drain work too, so a line on the map is not
+// proof of road work. Works off the frozen road-job list carry a tag; say it.
+const workTag = w => (w.road_list && w.road_list.tag)
+  ? '<div class="ev-tag">' + esc(w.road_list.tag) + '</div>' : '';
 
 // Indian money reads in crore and lakh.
 function money(v) {
@@ -182,10 +196,16 @@ Promise.all([
   fetch('data/roads.json').then(r => r.json()),
   fetch('data/documents.json').then(r => r.json()),
   fetch('data/contracts.json').then(r => r.json()).catch(() => ({ contracts: {} })),
-  fetch('data/ward_works.json').then(r => r.json()).catch(() => ({ wards: [] }))
-]).then(([r, d, c, w]) => {
+  fetch('data/ward_works.json').then(r => r.json()).catch(() => ({ wards: [] })),
+  fetch('data/upcoming_tenders.json').then(r => r.json())
+    .catch(() => ({ wards: [], tenders: [], counts: {} })),
+  fetch('data/corporations.json').then(r => r.json())
+    .catch(() => ({ corporations: [] }))
+]).then(([r, d, c, w, u, k]) => {
+  CORPS = k.corporations || [];
   ROADS = r.roads; META = r; DOCS = d.documents; MONEY = d.money;
   LEGEND = d.slot_legend; CONTRACTS = c.contracts || {}; WARDWORKS = w;
+  UPCOMING = u;
   init();
 }).catch(e => {
   $('hint').innerHTML = '<b>Could not load the record.</b> ' + esc(e.message);
@@ -406,6 +426,145 @@ function wardHTML(w) {
       + '</span></li>').join('') + '</ul>';
 }
 
+// --- Coming up. One filled marker per 2025 ward, counting the road tenders
+// that name it and have no contractor yet. Nearby wards merge into one
+// bubble when zoomed out.
+const upIcon = (n, s) => L.divIcon({ className: 'upmark', iconSize: [s, s],
+  html: '<span>' + n + '</span>' });
+
+function upMarkers() {
+  const uc = L.markerClusterGroup({ showCoverageOnHover: false,
+    maxClusterRadius: 60, disableClusteringAtZoom: 14,
+    iconCreateFunction: c => {
+      const n = c.getAllChildMarkers().reduce((t, m) => t + m.options.n, 0);
+      return upIcon(n, wardSize(n));
+    } });
+  UPCOMING.wards.forEach(w => {
+    const n = w.tenders.length;
+    uc.addLayer(L.marker([w.lat, w.lng], { n, keyboard: true,
+        title: upTitle(w), icon: upIcon(n, wardSize(n)) })
+      .bindTooltip('<b>' + esc(w.ward_name) + '</b> · ' + n + ' road tender'
+        + (n > 1 ? 's' : '') + ' · ' + money(w.value_rs)
+        + '<br>No contractor yet. Placed at the ward, not the road.')
+      .on('click', () => openInfo(upTitle(w), upWardHTML(w))));
+  });
+  upLayer = uc;
+
+  // The five corporations that issue the tenders: dashed outlines and a
+  // name, so a reader can see whose wards these are.
+  const cl = L.layerGroup();
+  CORPS.forEach(c => {
+    cl.addLayer(L.polyline(c.lines, { color: C_ROAD, weight: 2,
+      opacity: .7, dashArray: '6 5', interactive: false }));
+    cl.addLayer(L.marker(c.label, { interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'corplabel', iconSize: [120, 18],
+        html: esc(c.corporation) }) }));
+  });
+  corpLayer = cl;
+}
+
+const corpBounds = name => {
+  const c = CORPS.find(x => x.corporation === name);
+  return c ? L.latLngBounds(c.lines.flat()) : null;
+};
+
+// Who is issuing, and when. Two small tables above the ward list.
+function upBreakup() {
+  const B = UPCOMING.by_corporation || [], M = UPCOMING.months || [];
+  const corps = B.filter(b => CORPS.some(c => c.corporation === b.corporation));
+  const other = B.filter(b => corps.indexOf(b) === -1);
+  const mon = m => MON[+m.slice(5) - 1];
+  const tot = M.map((m, i) => B.reduce((t, b) => t + b.by_month[i], 0));
+  const top = Math.max(1, ...tot);
+  return '<div class="up-break"><div class="label">By corporation</div>'
+    + '<table class="up-t"><tr><th></th><th>Tenders</th><th>Worth</th>'
+    + '<th>On map</th></tr>'
+    + corps.map(b => '<tr><td><button type="button" class="up-corp" data-c="'
+      + esc(b.corporation) + '">' + esc(b.corporation) + '</button></td><td>'
+      + b.tenders + '</td><td>' + money(b.value_rs) + '</td><td>' + b.placed
+      + '</td></tr>').join('')
+    + other.map(b => '<tr><td>' + esc(b.corporation) + '</td><td>' + b.tenders
+      + '</td><td>' + money(b.value_rs) + '</td><td>' + b.placed + '</td></tr>').join('')
+    + '</table>'
+    + '<div class="label">By month published</div>'
+    + '<table class="up-t up-m"><tr><th></th>'
+    + corps.map(b => '<th>' + esc(b.corporation.slice(0, 1)) + '</th>').join('')
+    + '<th>All</th><th></th></tr>'
+    + M.map((m, i) => '<tr><td>' + mon(m) + '</td>'
+      + corps.map(b => '<td' + (b.by_month[i] ? '' : ' class="z"') + '>'
+        + b.by_month[i] + '</td>').join('')
+      + '<td><b>' + tot[i] + '</b></td><td class="bar"><i style="width:'
+      + Math.round(tot[i] / top * 100) + '%"></i></td></tr>').join('')
+    + '</table><div class="cut">' + corps.map(b => esc(b.corporation.slice(0, 1))
+      + ' ' + esc(b.corporation)).join(' · ') + '. Months are '
+    + 'when the tender was published, 2026. October runs to the 23rd.</div>'
+    + '<div class="label">Wards with the most tenders</div></div>';
+}
+
+const upTitle = w => w.ward_name + ', ward ' + w.ward_no;
+
+function upTender(t) {
+  return '<li><b>' + esc(t.title) + '</b><span>'
+    + [esc(t.status_plain), t.value_rs && money(t.value_rs),
+       'published ' + niceDate(t.published),
+       t.num_calls > 1 && 'call ' + t.num_calls,
+       esc(t.division || t.issuer)].filter(Boolean).join(' · ')
+    + '</span><span>'
+    + (t.place_confidence === 'medium'
+      ? '<span class="tag">Matched by ward name only.</span> ' : '')
+    + '<a href="' + esc(t.link) + '" target="_blank" rel="noopener">'
+    + 'See the tender on TenderSir</a></span></li>';
+}
+
+function upWardHTML(w) {
+  const n = w.tenders.length;
+  return '<p class="ward-sub">Ward ' + w.ward_no + ' · ' + esc(w.corporation)
+    + ' City Corporation · ' + esc(w.assembly) + ' constituency · 2025 ward map</p>'
+    + '<p>' + n + (n > 1 ? ' road tenders name' : ' road tender names')
+    + ' this ward, worth ' + money(w.value_rs) + ' in all. No contractor had '
+    + 'been chosen as of ' + niceDate(UPCOMING.cutoff) + '. The tender does '
+    + 'not give a location, so the marker sits at the centre of the ward.</p>'
+    + '<ul class="ward-works">'
+    + w.tenders.map(i => upTender(UPCOMING.tenders[i])).join('') + '</ul>'
+    + '<p class="ward-sub">From KPPP, via TenderSir. Tenders published by '
+    + niceDate(UPCOMING.cutoff) + ', in the 6 months before. Status read from '
+    + 'the ' + niceDate(UPCOMING.file_date) + ' file.</p>';
+}
+
+function unplacedHTML() {
+  const c = UPCOMING.counts, why = c.unplaced || {};
+  const list = UPCOMING.tenders.filter(t => !t.place_method);
+  return '<p>' + list.length + ' tenders could not be put on the map. '
+    + 'They are real and still open; the title does not say which 2025 ward '
+    + 'they are in.</p><ul class="ward-works">'
+    + Object.keys(why).map(k => '<li><b>' + why[k] + '</b><span>' + esc(k)
+      + '</span></li>').join('') + '</ul>'
+    + '<ul class="ward-works">' + list.map(upTender).join('') + '</ul>';
+}
+
+function setView(v) {
+  VIEW = v;
+  $('vDone').setAttribute('aria-selected', String(v === 'done'));
+  $('vComing').setAttribute('aria-selected', String(v === 'coming'));
+  const coming = v === 'coming';
+  $('field').hidden = coming;
+  $('filters').hidden = coming;
+  document.querySelectorAll('#legend .ldone').forEach(s => s.hidden = coming);
+  $('legendComing').hidden = !coming;
+  $('legendWard').hidden = coming || !showWards;
+  $('legendNote').hidden = coming || MAPMODE !== 'markers';
+  if (upLayer) map[coming ? 'addLayer' : 'removeLayer'](upLayer);
+  if (corpLayer) map[coming ? 'addLayer' : 'removeLayer'](corpLayer);
+  if (wardLayer && showWards) map[coming ? 'removeLayer' : 'addLayer'](wardLayer);
+  try {
+    const u = new URL(location.href);
+    if (coming) u.searchParams.set('view', 'coming');
+    else u.searchParams.delete('view');
+    history.replaceState(null, '', u);
+  } catch (e) {}
+  apply();
+}
+
 function init() {
   C_ROAD = tok('--road'); C_REPEAT = tok('--repeat'); C_LIABLE = tok('--liable');
   C_SELECT = tok('--select'); C_WASH = tok('--select-wash');
@@ -509,6 +668,9 @@ function init() {
   window.addEventListener('resize', () => map.invalidateSize(false));
   paint();
   wardMarkers();
+  upMarkers();
+  $('vDone').onclick = () => setView('done');
+  $('vComing').onclick = () => setView('coming');
 
   $('q').oninput = e => { query = e.target.value.trim(); apply(); };
   // Arriving from the discovery page's search: index.html?q=words.
@@ -571,7 +733,7 @@ function init() {
   });
   keyboardLift();
 
-  apply();
+  if (VIEW === 'coming') setView('coming'); else apply();
 }
 
 // On a phone the panel is anchored to the bottom, which is exactly where the
@@ -714,6 +876,7 @@ function paint() {
 // ---------------------------------------------------------------- finding
 
 function passes(r) {
+  if (VIEW === 'coming') return false;
   if (onlyRepeat && r.summary.n_works < 2) return false;
   if (onlyLiable && r.summary.dlp_status !== 'ACTIVE') return false;
   if (!query) return true;
@@ -754,6 +917,19 @@ function setFill() {
 }
 
 function renderHint(vis) {
+  if (VIEW === 'coming') {
+    const c = UPCOMING.counts || {};
+    const off = (c.tenders || 0) - (c.placed || 0);
+    $('hint').innerHTML = '<b>' + (c.tenders || 0) + ' road tenders</b> with no '
+      + 'contractor yet, worth <b>' + money(c.value_rs) + '</b>. Published in '
+      + 'the 6 months to ' + niceDate(UPCOMING.cutoff) + '. Each marker is a '
+      + 'ward, not a road: the tenders do not give a location. '
+      + (off ? '<a href="#" id="unplaced">' + off + ' could not be placed</a>.' : '');
+    const a = $('unplaced');
+    if (a) a.onclick = e => { e.preventDefault();
+      openInfo('Not on the map', unplacedHTML()); };
+    return;
+  }
   if (showWards && !(query || onlyRepeat || onlyLiable || showAll || located)) {
     const c = WARDWORKS.counts || {};
     $('hint').innerHTML = '<b>' + Number(c.placed_at_ward).toLocaleString('en-IN')
@@ -782,6 +958,24 @@ function renderHint(vis) {
 
 function renderResults(vis) {
   const box = $('results');
+  if (VIEW === 'coming' && !sel) {
+    const ws = UPCOMING.wards.slice().sort((a, b) =>
+      b.tenders.length - a.tenders.length || b.value_rs - a.value_rs);
+    box.hidden = false;
+    box.innerHTML = upBreakup() + '<ul class="up-wards">' + ws.map((w, i) =>
+      '<li><button type="button" data-i="' + i + '"><b>' + esc(w.ward_name)
+      + '</b><span>' + w.tenders.length + ' · ' + money(w.value_rs)
+      + '</span></button></li>').join('') + '</ul>';
+    box.querySelectorAll('.up-corp').forEach(b => b.onclick = () =>
+      fitTo(corpBounds(b.dataset.c)));
+    box.querySelectorAll('.up-wards button').forEach(b => b.onclick = () => {
+      const w = ws[+b.dataset.i];
+      framed = true;
+      map.setView([w.lat, w.lng], 15);
+      openInfo(upTitle(w), upWardHTML(w));
+    });
+    return;
+  }
   const asked = query || onlyRepeat || onlyLiable || showAll || located;
   if (!asked || sel) { box.hidden = true; box.innerHTML = ''; return; }
 
@@ -1491,7 +1685,7 @@ function layered(r) {
     three += '<div class="lw"><div class="ev-date">'
       + niceDate(w.work_order_date) + '</div>'
       + '<div class="ev-what">' + esc((w.work_types || []).join(', ')
-          || w.work_name || 'Work') + '</div>'
+          || w.work_name || 'Work') + '</div>' + workTag(w)
       + '<div class="ev-who">Contractor <b>' + esc(w.contractor_display
           || w.contractor || 'not stated on the sheet') + '</b></div>'
       + '<div class="lw-money">Sanctioned <b>' + (money(w.sanctioned) || '—')
@@ -1514,7 +1708,7 @@ function layered(r) {
     const c = contractOf(w), m = MONEY[w.job_number] || {};
     return '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<div class="ev-date">' + niceDate(w.work_order_date) + '</div>'
-      + '<h3 class="ev-what">Job ' + esc(w.job_number) + '</h3>'
+      + '<h3 class="ev-what">Job ' + esc(w.job_number) + '</h3>' + workTag(w)
       + '<div class="ev-who">Work order <b>' + esc(w.work_order_no || 'not stated')
       + '</b></div>'
       + paidTo(w, m)
@@ -1761,7 +1955,7 @@ function timelineV2(r) {
         w.work_order_date) + '</div>';
     h += '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<h3 class="ev-what">' + esc(w.work_name || (w.work_types || []).join(', ')
-          || 'Work') + '</h3>'
+          || 'Work') + '</h3>' + workTag(w)
       + '<div class="ev-who">Contractor <b>' + esc(w.contractor_display
           || w.contractor || 'not stated on the sheet') + '</b> · job '
           + esc(w.job_number) + '</div>'
@@ -1829,7 +2023,7 @@ function timeline(r) {
     h += '<article class="ev" data-job="' + esc(w.job_number) + '">'
       + '<div class="ev-date">' + niceDate(w.work_order_date) + '</div>'
       + '<h3 class="ev-what">' + esc((w.work_types || []).join(', ')
-          || w.work_name || 'Work') + '</h3>'
+          || w.work_name || 'Work') + '</h3>' + workTag(w)
       + '<div class="ev-who">Contractor <b>'
           + esc(w.contractor_display || w.contractor
                 || 'not stated on the sheet') + '</b></div>'
