@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""One CSV per document type, every road job in column A.
+
+    python3 pipeline/export_doc_csvs.py
+
+Run from ped-map. Writes ped-map/data/lists/extracted/:
+    01_road_history.csv           Road History sheet (WB-RH)
+    02_completion_certificate.csv Completion Certificate (WB-CC)
+    03_sanction.csv               Estimate and Administrative Sanction (WO-1, WO-2)
+    04_work_order_wo7.csv         Work Order letter (WO-7)
+    05_agreement_wo6.csv          Agreement (WO-6)
+
+Rows: the frozen v1 road-job list (Road + Mixed road package = 2,133), one
+row per document read. A job with no document of that type gets one row
+with read_status = "no document read". That is not evidence the document
+does not exist.
+
+Every file starts with the same key columns:
+    job_number, work_name (from the bills), work_order_number (WO-7 register),
+    tender_number (+ tender_method, tender_confidence)
+
+Not exported: sanction and estimate amounts (we read the sanction for the
+reason, the requester and the approver; amounts only pick the right work),
+and anything from WO-11/12/13.
+"""
+from __future__ import annotations
+
+import csv
+import glob
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+PIPE = Path(__file__).resolve().parent
+MAP = PIPE.parent
+TOP = MAP.parent
+OUT = MAP / "data" / "lists" / "extracted"
+ROAD_LIST = MAP / "data" / "lists" / "road_job_list_v1.csv"
+WO_REG = TOP / "out" / "wo_register" / "work_order_register.csv"
+WO7_LINKS = TOP / "out" / "wo_register" / "tender_links_wo7.csv"
+TEXT_LINKS = TOP / "out" / "wo_register" / "text_indents.csv"
+
+sys.path.insert(0, str(PIPE))
+import extract_sanction as es  # noqa: E402  reuse the work grouping
+
+KEYS = ["job_number", "work_name", "work_order_number",
+        "tender_number", "tender_method", "tender_confidence"]
+
+
+def read_csv(p: Path) -> list[dict]:
+    with open(p, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def join(values) -> str:
+    seen = []
+    for v in values:
+        v = str(v or "").strip()
+        if v and v not in seen:
+            seen.append(v)
+    return " | ".join(seen)
+
+
+def key_columns() -> dict[str, dict]:
+    jobs = {r["job_number"]: r for r in read_csv(ROAD_LIST)
+            if r["status"] in ("Road", "Mixed road package")}
+    wos = defaultdict(list)
+    for r in read_csv(WO_REG):
+        wos[r["job"]].append(r["work_order_number"])
+    tenders = {}
+    for r in read_csv(WO7_LINKS):
+        if r["in_kppp"] == "True":
+            tenders.setdefault(r["job"], (r["tender_number_printed"] or r["kppp_tender_numbers"],
+                                          r["method"], r["confidence"]))
+    for r in read_csv(TEXT_LINKS):
+        if r["in_kppp"] == "True":
+            tenders.setdefault(r["job"], (r["tender_numbers"],
+                                          f"text layer of {r['slot']}, indent {r['indent']}",
+                                          "high" if r["printed_in_full"] == "True" else "medium"))
+    keys = {}
+    for job, r in jobs.items():
+        t = tenders.get(job, ("", "", ""))
+        keys[job] = {"job_number": job, "work_name": r["descriptions"],
+                     "work_order_number": join(wos.get(job, [])),
+                     "tender_number": t[0], "tender_method": t[1],
+                     "tender_confidence": t[2]}
+    return keys
+
+
+def write(name: str, keys: dict, rows_by_job: dict, fields: list[str]) -> dict:
+    cols = KEYS + ["read_status"] + fields
+    n_docs = n_jobs = 0
+    with open(OUT / name, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        for job in sorted(keys):
+            rows = rows_by_job.get(job)
+            if not rows:
+                w.writerow({**keys[job], "read_status": "no document read"})
+                continue
+            n_jobs += 1
+            for r in rows:
+                n_docs += 1
+                # key columns last, so a document's own job_number or
+                # work_name never overwrites them
+                w.writerow({**{k: (json.dumps(v, ensure_ascii=False)
+                                   if isinstance(v, (list, dict)) else v)
+                               for k, v in r.items()},
+                            **keys[job], "read_status": "read"})
+    return {"file": name, "jobs_with_doc": n_jobs, "documents": n_docs}
+
+
+# ---------------------------------------------------------------- per type
+
+RH_FIELDS = ["source_file", "sheet", "job_no", "work_name_on_sheet", "street_id",
+             "segment_no", "street_name", "ward_no", "ward_name", "zone",
+             "significant_landmark", "total_length_m", "n_segments",
+             "sanctioned_amount", "sanctioned_year", "work_order_no",
+             "work_order_date", "extension_days", "dlp_from", "dlp_to",
+             "contractor_name", "contractor_reg_no", "road_key",
+             "road_key_method", "road_key_confidence"]
+
+
+def road_history(jobs) -> dict:
+    out = defaultdict(list)
+    for f in sorted(glob.glob(str(PIPE / "rh_extracted_current" / "*.json"))):
+        d = json.loads(Path(f).read_text())
+        for i, sh in enumerate(d["sheets"], 1):
+            if not sh.get("is_road_history_sheet"):
+                continue
+            job = (d.get("job_from_filename") or "").split("__")[0] or sh.get("job_no")
+            if job not in jobs:
+                continue
+            road = sh.get("road") or {}
+            out[job].append({
+                "source_file": d.get("file"), "sheet": i, "job_no": sh.get("job_no"),
+                "work_name_on_sheet": sh.get("work_name"),
+                **{k: sh.get(k) for k in RH_FIELDS if k in sh},
+                "n_segments": len(sh.get("segments") or []),
+                "road_key": road.get("road_key"),
+                "road_key_method": road.get("road_key_method"),
+                "road_key_confidence": road.get("road_key_confidence")})
+    return out
+
+
+CC_FIELDS = ["filename", "url", "document_type", "job_number_on_page", "work_name_on_page",
+             "contractor_name", "work_order_no", "commencement_date",
+             "completion_date", "sanctioned_amount", "agreement_amount",
+             "final_cost", "excess_amount", "savings_amount",
+             "excess_or_saving_text", "quality_certified", "remarks"]
+
+
+def completion(jobs) -> dict:
+    out, seen = defaultdict(list), set()
+    for p in ("cc", "scale_cc"):
+        for r in json.loads((PIPE / p / "state.json").read_text()).values():
+            cc = r.get("cc")
+            if r["job"] not in jobs or not isinstance(cc, dict) or "error" in cc \
+                    or (r["job"], r.get("sha")) in seen:
+                continue
+            seen.add((r["job"], r.get("sha")))
+            out[r["job"]].append({"filename": r["filename"], "url": r["url"], **cc,
+                                  "job_number_on_page": cc.get("job_number"),
+                                  "work_name_on_page": cc.get("work_name")})
+    return out
+
+
+SANCTION_FIELDS = ["slot", "filename", "url", "document_type", "work_name_on_page",
+                   "is_this_jobs_work", "pick_method", "pick_confidence",
+                   "sanction_order_number", "sanction_date", "sanctioning_authority",
+                   "request_source", "request_reference", "reason_stated",
+                   "reason_text", "budget_head", "main_items", "remarks"]
+
+
+def sanction(jobs) -> dict:
+    refs = es.road_history_refs()
+    by_job = defaultdict(dict)
+    # live run first; the 50-job city-wide pilot fills jobs the live run lacks
+    for p in ("sanction_live", "sanction_all"):
+        for r in json.loads((PIPE / p / "state.json").read_text()).values():
+            if r["job"] in jobs and r.get("sha"):
+                by_job[r["job"]].setdefault(r["sha"], r)
+    out = defaultdict(list)
+    for job, docs in by_job.items():
+        docs = [r for r in docs.values()
+                if isinstance(r.get("doc"), dict) and "error" not in r["doc"]
+                and (r["doc"].get("remarks") or "") != "placeholder"]
+        if not docs:
+            continue
+        groups = es.group_works(docs)
+        pick, method, conf = es.pick_work(groups, refs.get(job, {}))
+        picked = {id(r) for r in (pick or [])}
+        for r in sorted(docs, key=lambda r: (id(r) not in picked, r["slot"])):
+            d = r["doc"]
+            out[job].append({"slot": r["slot"], "filename": r["filename"], "url": r["url"],
+                             **{k: d.get(k) for k in SANCTION_FIELDS if k in d},
+                             "work_name_on_page": d.get("work_name"),
+                             "is_this_jobs_work": "yes" if id(r) in picked else
+                                                  ("unknown" if pick is None else "no"),
+                             "pick_method": method, "pick_confidence": conf})
+    return out
+
+
+WO7_FIELDS = ["filename", "work_order_number", "office", "wo_date", "contractor",
+              "approved_amount_rs", "percentage_vs_sr", "tender_notification_number",
+              "tender_number_printed", "job_on_page", "job_on_page_matches",
+              "method", "duplicate_file"]
+
+
+def wo7(jobs) -> dict:
+    out = defaultdict(list)
+    for r in read_csv(WO_REG):
+        if r["job"] in jobs:
+            out[r["job"]].append(r)
+    return out
+
+
+WO6_FIELDS = ["filename", "url", "document_type", "work_name_on_page", "agreement_no",
+              "agreement_date", "agreement_value", "rate_vs_estimate", "contractor_name",
+              "tender_number", "work_indent", "tender_notification_number",
+              "job_number_on_page", "read_by"]
+
+
+def wo6(jobs) -> dict:
+    fixes = json.loads((PIPE / "agreement_corrections.json").read_text())["corrections"]
+    out, seen = defaultdict(list), set()
+    for p in ("tender_link_current", "tender_link", "scale_tender_link"):
+        for r in json.loads((PIPE / p / "state.json").read_text()).values():
+            if r.get("slot") != "WO-6" or r["job"] not in jobs or (r["job"], r.get("sha")) in seen:
+                continue
+            v = r.get("deep") or r.get("vision")
+            if not isinstance(v, dict):
+                continue
+            seen.add((r["job"], r.get("sha")))
+            out[r["job"]].append({"filename": r["filename"], "url": r["url"], **v,
+                                  "work_name_on_page": v.get("work_name"),
+                                  "job_number_on_page": v.get("job_number"),
+                                  "read_by": "model"})
+    for job, c in fixes.items():
+        if job in jobs:
+            out[job].append({"document_type": "Agreement",
+                             "agreement_no": c.get("agreement_no"),
+                             "agreement_date": c.get("agreement_date"),
+                             "agreement_value": c.get("contract_value"),
+                             "rate_vs_estimate": c.get("rate_vs_estimate"),
+                             "contractor_name": c.get("contractor"),
+                             "work_indent": c.get("indent"),
+                             "tender_notification_number": c.get("tender_notification_number"),
+                             "read_by": "human, 2026-09-24 (wins over model rows)"})
+    return out
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    keys = key_columns()
+    jobs = set(keys)
+    print(f"road jobs: {len(jobs)}")
+    for name, fn, fields in [
+            ("01_road_history.csv", road_history, RH_FIELDS),
+            ("02_completion_certificate.csv", completion, CC_FIELDS),
+            ("03_sanction.csv", sanction, SANCTION_FIELDS),
+            ("04_work_order_wo7.csv", wo7, WO7_FIELDS),
+            ("05_agreement_wo6.csv", wo6, WO6_FIELDS)]:
+        s = write(name, keys, fn(jobs), fields)
+        print(f"  {s['file']:<32} {s['jobs_with_doc']:>5} jobs  {s['documents']:>5} documents")
+    print(f"\nwrote {OUT}")
+
+
+if __name__ == "__main__":
+    main()
