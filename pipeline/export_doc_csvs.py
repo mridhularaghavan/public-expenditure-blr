@@ -62,6 +62,79 @@ def join(values) -> str:
     return " | ".join(seen)
 
 
+TENDERS = TOP / "data" / "tenders.parquet"
+WO6_LINKS = PIPE / "cc_wo6_all" / "tender_links_wo6.json"
+
+
+def wo6_tender_links() -> dict[str, list[dict]]:
+    """Tender links from the agreement (WO-6). Built from tenders.parquet on
+    the main Mac and cached to WO6_LINKS, so the other Mac can reuse them.
+
+    The agreement prints the full KPPP number on ~1 in 17, the indent on
+    ~1 in 5. An indent counts only when exactly one BBMP tender carries it.
+    Confidence comes from the KPPP winner, checked against the contractor
+    who signed:  winner matches = high, no bidder data = medium,
+    winner differs = low (a spelling variant or a wrong link; not a fact).
+    """
+    if not TENDERS.exists():
+        return json.loads(WO6_LINKS.read_text()) if WO6_LINKS.exists() else {}
+    import difflib
+    import re
+    import pandas as pd
+    t = pd.read_parquet(TENDERS, columns=["tenderNumber", "biddersJson"]) \
+        .drop_duplicates("tenderNumber").set_index("tenderNumber")
+    by_indent = defaultdict(set)
+    for tn in t.index:
+        m = re.search(r"WORK_INDENT(\d+)$", str(tn))
+        if m and str(tn).startswith("BBMP/"):
+            by_indent[m.group(1)].add(tn)
+
+    def norm(s):
+        s = re.sub(r"[^a-z ]", " ", str(s).lower())
+        s = re.sub(r"\b(m s|ms|sri|shri|prop|pvt|ltd|private|limited|constructions?|and|co|the)\b", "", s)
+        return s.replace(" ", "")
+
+    def winners(tn):
+        b = t.biddersJson.get(tn)
+        try:
+            return [x if isinstance(x, str) else (x.get("name") or "")
+                    for x in json.loads(b if isinstance(b, str) else "[]")]
+        except ValueError:
+            return []
+
+    out = defaultdict(dict)
+    for r in json.loads((PIPE / "cc_wo6_all" / "state.json").read_text()).values():
+        d = r.get("doc") or {}
+        if r.get("slot") != "WO-6" or r.get("read") != "ok":
+            continue
+        tn = (d.get("tender_number") or "").replace(" ", "")
+        ind = str(d.get("work_indent") or "").strip()
+        if not ind.isdigit():
+            m = re.search(r"INDENT\s*(\d+)", tn, re.I)
+            ind = m.group(1) if m else ""
+        if tn in t.index:
+            how = "WO-6 agreement, full tender number printed"
+        elif ind and len(by_indent.get(ind, ())) == 1:
+            tn, how = next(iter(by_indent[ind])), f"WO-6 agreement, indent {ind} (one BBMP tender)"
+        else:
+            continue
+        names = winners(tn)
+        signed = d.get("contractor_name")
+        if not names or not signed:
+            conf, check = "medium", "no KPPP bidder data"
+        else:
+            sim = max(difflib.SequenceMatcher(None, norm(n), norm(signed)).ratio() for n in names)
+            conf, check = ("high", "KPPP winner matches signer") if sim >= 0.7 \
+                else ("low", "KPPP winner differs from signer")
+        prev = out[r["job"]].get(tn)
+        if not prev or ["high", "medium", "low"].index(conf) < ["high", "medium", "low"].index(prev["confidence"]):
+            out[r["job"]][tn] = {"tender_number": tn, "method": f"{how}; {check}",
+                                 "confidence": conf, "filename": r["filename"]}
+    links = {j: sorted(v.values(), key=lambda x: x["tender_number"]) for j, v in sorted(out.items())}
+    WO6_LINKS.write_text(json.dumps(links, indent=1, ensure_ascii=False))
+    return links
+
+
 def key_columns() -> dict[str, dict]:
     jobs = {r["job_number"]: r for r in read_csv(ROAD_LIST)
             if r["status"] in ("Road", "Mixed road package")}
@@ -78,6 +151,12 @@ def key_columns() -> dict[str, dict]:
             tenders.setdefault(r["job"], (r["tender_numbers"],
                                           f"text layer of {r['slot']}, indent {r['indent']}",
                                           "high" if r["printed_in_full"] == "True" else "medium"))
+    for job, links in wo6_tender_links().items():
+        if job in tenders:
+            continue
+        best = min(links, key=lambda x: ["high", "medium", "low"].index(x["confidence"]))
+        tenders[job] = (join(x["tender_number"] for x in links if x["confidence"] == best["confidence"]),
+                        best["method"], best["confidence"])
     keys = {}
     for job, r in jobs.items():
         t = tenders.get(job, ("", "", ""))
