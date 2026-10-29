@@ -153,9 +153,13 @@ CC_FIELDS = ["filename", "url", "document_type", "job_number_on_page", "work_nam
 
 def completion(jobs) -> dict:
     out, seen = defaultdict(list), set()
-    for p in ("cc", "scale_cc"):
+    for p in ("cc_wo6_all", "cc", "scale_cc"):
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
-            cc = r.get("cc")
+            if r.get("slot", "WB-CC") != "WB-CC":
+                continue
+            cc = r.get("cc") or r.get("doc")
+            if isinstance(cc, dict) and cc.get("document_type") == "other":
+                continue
             if r["job"] not in jobs or not isinstance(cc, dict) or "error" in cc \
                     or (r["job"], r.get("sha")) in seen:
                 continue
@@ -218,13 +222,25 @@ def wo7(jobs) -> dict:
 
 WO6_FIELDS = ["filename", "url", "document_type", "work_name_on_page", "agreement_no",
               "agreement_date", "agreement_value", "rate_vs_estimate", "contractor_name",
-              "tender_number", "work_indent", "tender_notification_number",
-              "job_number_on_page", "read_by"]
+              "work_order_no", "tender_number", "work_indent", "tender_notification_number",
+              "completion_period", "defect_liability_period", "signed_for_bbmp_by",
+              "job_number_on_page", "remarks", "read_by"]
 
 
 def wo6(jobs) -> dict:
     fixes = json.loads((PIPE / "agreement_corrections.json").read_text())["corrections"]
     out, seen = defaultdict(list), set()
+    # the full run asks the agreement's own questions; use it first
+    for r in json.loads((PIPE / "cc_wo6_all" / "state.json").read_text()).values():
+        v = r.get("doc")
+        if r.get("slot") != "WO-6" or r["job"] not in jobs or r.get("read") != "ok" \
+                or not isinstance(v, dict) or v.get("document_type") == "other":
+            continue
+        seen.add((r["job"], r.get("sha")))
+        out[r["job"]].append({"filename": r["filename"], "url": r["url"], **v,
+                              "work_name_on_page": v.get("work_name"),
+                              "job_number_on_page": v.get("job_number"),
+                              "read_by": "model, full WO-6 run"})
     for p in ("tender_link_current", "tender_link", "scale_tender_link"):
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
             if r.get("slot") != "WO-6" or r["job"] not in jobs or (r["job"], r.get("sha")) in seen:
