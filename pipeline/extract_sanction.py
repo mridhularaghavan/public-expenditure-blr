@@ -7,6 +7,8 @@ and ask one question: does the paper say WHY the road needed work?
     python3 extract_sanction.py read      read them with a model
     python3 extract_sanction.py report    one row per job
 
+Add --live to any step to run on every work on the live map instead.
+
 WHY THESE DOCUMENTS
 -------------------
 The citizen-facing step list starts with "money pot chosen" (budget head, from
@@ -45,6 +47,14 @@ RAW = ROOT / "sanction_raw"
 PNG = ROOT / "sanction_png"
 OUT = ROOT / "sanction"
 STATE = OUT / "state.json"
+
+# --live: every work on the live map, not just the pilot. documents.json only
+# indexes the pilot's 113 jobs, so the file list comes from the job-codes
+# workbook instead. Separate folders, so the pilot result is never overwritten.
+ROADS = ROOT.parent / "data" / "roads.json"
+JOB_CODES = ROOT.parent.parent / "data" / "job_codes.parquet"
+FILES_BASE = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
+LIVE = False
 
 SLOTS = ("WO-1", "WO-2")
 FIRST_PAGES = 4     # the reason, if any, sits on the covering note or order
@@ -100,8 +110,49 @@ def write_state(s) -> None:
     STATE.write_text(json.dumps(s, indent=1, ensure_ascii=False))
 
 
+def use_live() -> None:
+    global LIVE, RAW, PNG, OUT, STATE
+    LIVE = True
+    RAW = ROOT / "sanction_live_raw"
+    PNG = ROOT / "sanction_live_png"
+    OUT = ROOT / "sanction_live"
+    STATE = OUT / "state.json"
+
+
+def job_list() -> list[str]:
+    if LIVE:
+        roads = json.loads(ROADS.read_text())["roads"]
+        return sorted({w["job_number"] for r in roads for w in r["works"]})
+    return sorted({p.stem for p in TESTSET.glob("*.json")})
+
+
+def live_targets() -> list[dict]:
+    import urllib.parse
+    import pandas as pd
+    sys.path.insert(0, str(ROOT.parent))
+    from build_documents import PLACEHOLDER, tail_of
+    jobs = set(job_list())
+    jc = pd.read_parquet(JOB_CODES, columns=["WO", "documents_detail"])
+    jc = jc[jc.WO.isin(jobs)]
+    out, seen = [], set()
+    for job, detail in zip(jc.WO, jc.documents_detail):
+        for part in str(detail).split(" | "):
+            fn = part.split(": ", 1)[-1].strip()
+            slot = fn.split("--", 1)[0]
+            if slot not in SLOTS or (job, fn) in seen:
+                continue
+            seen.add((job, fn))
+            if PLACEHOLDER.search(tail_of(fn)):
+                continue
+            out.append({"job": job, "slot": slot, "filename": fn,
+                        "url": FILES_BASE + urllib.parse.quote(fn)})
+    return out
+
+
 def targets() -> list[dict]:
-    jobs = {p.stem for p in TESTSET.glob("*.json")}
+    if LIVE:
+        return live_targets()
+    jobs = set(job_list())
     d = json.loads(DOCS.read_text())["documents"]
     out = []
     for job in sorted(jobs):
@@ -252,8 +303,8 @@ def cmd_report(_a):
         by_job[r["job"]].append(r)
 
     rows = []
-    for job in sorted({p.stem for p in TESTSET.glob("*.json")}):
-        docs = [r for r in by_job.get(job, [])
+    for job in job_list():
+        docs =[r for r in by_job.get(job, [])
                 if isinstance(r.get("doc"), dict) and "error" not in r["doc"]
                 and (r["doc"].get("remarks") or "") != "placeholder"]
         def first(field, prefer=None):
@@ -301,8 +352,13 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for n, f in [("fetch", cmd_fetch), ("read", cmd_read), ("report", cmd_report)]:
-        sub.add_parser(n).set_defaults(fn=f)
+        p = sub.add_parser(n)
+        p.add_argument("--live", action="store_true",
+                       help="all works on the live map, not the pilot")
+        p.set_defaults(fn=f)
     a = ap.parse_args()
+    if a.live:
+        use_live()
     a.fn(a)
 
 
