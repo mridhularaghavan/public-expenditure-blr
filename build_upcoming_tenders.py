@@ -3,6 +3,7 @@
 Input : data/tenders_2026-10-29.parquet              (tendersir file, 29 Oct 2026)
         data/wards_raw/opencity_GBA_369_wards.geojson (2025 wards, 5 corporations)
 Output: ped-map/data/upcoming_tenders.json
+        ped-map/data/corporations.json   (outlines of the 5 corporations)
 
 Cut-off: Friday 23 Oct 2026, end of day IST.
 - Only tenders published on or before the cut-off, in the 6 months before it.
@@ -24,7 +25,13 @@ the centre of a 2025 ward, found in this order:
 A number with no agreeing name is NOT placed: titles often print the old
 BBMP ward number. Unplaced tenders are kept, with the reason.
 A marker means "in this ward", never a road or a point.
+
+Corporation outlines are the 369 wards dissolved by corporation: an edge
+kept by only one ward of a corporation is on its outline. Built without a
+GIS library, so a few slivers where two wards' vertices do not meet may
+show as short stray lines inside a corporation.
 """
+import collections
 import json
 import re
 from pathlib import Path
@@ -35,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "tenders_2026-10-29.parquet"
 WARDS = ROOT / "data" / "wards_raw" / "opencity_GBA_369_wards.geojson"
 OUT = ROOT / "ped-map" / "data" / "upcoming_tenders.json"
+CORP_OUT = ROOT / "ped-map" / "data" / "corporations.json"
 
 CUTOFF = pd.Timestamp("2026-10-23 23:59:59", tz="Asia/Kolkata").tz_convert("UTC")
 FILE_DATE = "2026-10-29"
@@ -107,6 +115,48 @@ def load_wards():
     return wards
 
 
+def outlines():
+    """Each corporation's outline as polylines, coordinates [lat, lng]."""
+    edges = collections.defaultdict(collections.Counter)
+    pts = collections.defaultdict(list)
+    for f in json.load(open(WARDS))["features"]:
+        c = f["properties"]["Corporation"]
+        for poly in f["geometry"]["coordinates"]:
+            pts[c].append(centre({"type": "Polygon", "coordinates": poly}))
+            for ring in poly:
+                r = [(round(x, 5), round(y, 5)) for x, y in ring]
+                for a, b in zip(r, r[1:]):
+                    if a != b:
+                        edges[c][tuple(sorted((a, b)))] += 1
+    out = []
+    for c, e in sorted(edges.items()):
+        # Chain the outline edges into lines, so the file stays small.
+        nbr = collections.defaultdict(list)
+        for (a, b), n in e.items():
+            if n == 1:
+                nbr[a].append(b)
+                nbr[b].append(a)
+        seen, lines = set(), []
+        for start in list(nbr):
+            for nxt in nbr[start]:
+                if (start, nxt) in seen:
+                    continue
+                line, a, b = [start], start, nxt
+                while (a, b) not in seen:
+                    seen.add((a, b)); seen.add((b, a))
+                    line.append(b)
+                    if len(nbr[b]) != 2:
+                        break
+                    a, b = b, nbr[b][0] if nbr[b][1] == a else nbr[b][1]
+                lines.append([[y, x] for x, y in line])
+        # Label at the mean of the ward centres: inside the corporation.
+        lat = sum(p[0] for p in pts[c]) / len(pts[c])
+        lng = sum(p[1] for p in pts[c]) / len(pts[c])
+        out.append({"corporation": c, "label": [round(lat, 4), round(lng, 4)],
+                    "lines": lines})
+    return out
+
+
 def place(title, issuer, wards):
     """Return (ward keys, method, confidence, reason if unplaced)."""
     m = CORP_RE.search(issuer or "")
@@ -173,6 +223,8 @@ def main():
                         if pd.notna(closing) else None),
             "num_calls": int(x.num_calls),
             "issuer": x.department,
+            "corporation": (m.group(1) if (m := CORP_RE.search(x.department or ""))
+                            else x.department),
             "division": x.location,
             "tender_number": x.tenderNumber,
             "title": title,
@@ -196,6 +248,19 @@ def main():
             "value_rs": sum(tenders[i]["value_rs"] or 0 for i in ids)})
 
     placed = sum(1 for x in tenders if x["place_method"])
+
+    # Who is issuing, and when. Month of publication, IST.
+    months = sorted({x["published"][:7] for x in tenders})
+    by_corp = []
+    for c in sorted({x["corporation"] for x in tenders}):
+        mine = [x for x in tenders if x["corporation"] == c]
+        by_corp.append({
+            "corporation": c, "tenders": len(mine),
+            "value_rs": sum(x["value_rs"] or 0 for x in mine),
+            "placed": sum(1 for x in mine if x["place_method"]),
+            "by_month": [sum(1 for x in mine if x["published"][:7] == m)
+                         for m in months]})
+    by_corp.sort(key=lambda r: -r["tenders"])
     out = {
         "generated": pd.Timestamp.now(tz="Asia/Kolkata").strftime("%Y-%m-%d"),
         "cutoff": "2026-10-23",
@@ -214,6 +279,8 @@ def main():
             "value_rs": sum(x["value_rs"] or 0 for x in tenders),
             "unplaced": unplaced,
         },
+        "months": months,
+        "by_corporation": by_corp,
         "wards": out_wards,
         "tenders": tenders,
     }
@@ -221,6 +288,13 @@ def main():
 
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.2f} MB)")
     print(json.dumps(out["counts"], indent=1))
+
+    corps = outlines()
+    CORP_OUT.write_text(json.dumps({
+        "source": "OpenCity, GBA 369 wards (2025), dissolved by corporation",
+        "corporations": corps}, separators=(",", ":")))
+    print(f"wrote {CORP_OUT.relative_to(ROOT)} ({CORP_OUT.stat().st_size / 1e6:.2f} MB),",
+          {c["corporation"]: len(c["lines"]) for c in corps}, "lines")
 
 
 if __name__ == "__main__":

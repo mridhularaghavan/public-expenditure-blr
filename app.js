@@ -23,7 +23,7 @@ let VIEW = (() => {
   try { return new URLSearchParams(location.search).get('view') === 'coming'
     ? 'coming' : 'done'; } catch (e) { return 'done'; }
 })();
-let upLayer = null;
+let upLayer = null, corpLayer = null, CORPS = [];
 // Off by default, behind the "Ward only" chip: the map is about roads, and
 // a ward marker is a weaker claim than a line. While on, the roads fade.
 let showWards = false, wardLayer = null;
@@ -198,8 +198,11 @@ Promise.all([
   fetch('data/contracts.json').then(r => r.json()).catch(() => ({ contracts: {} })),
   fetch('data/ward_works.json').then(r => r.json()).catch(() => ({ wards: [] })),
   fetch('data/upcoming_tenders.json').then(r => r.json())
-    .catch(() => ({ wards: [], tenders: [], counts: {} }))
-]).then(([r, d, c, w, u]) => {
+    .catch(() => ({ wards: [], tenders: [], counts: {} })),
+  fetch('data/corporations.json').then(r => r.json())
+    .catch(() => ({ corporations: [] }))
+]).then(([r, d, c, w, u, k]) => {
+  CORPS = k.corporations || [];
   ROADS = r.roads; META = r; DOCS = d.documents; MONEY = d.money;
   LEGEND = d.slot_legend; CONTRACTS = c.contracts || {}; WARDWORKS = w;
   UPCOMING = u;
@@ -446,6 +449,56 @@ function upMarkers() {
       .on('click', () => openInfo(upTitle(w), upWardHTML(w))));
   });
   upLayer = uc;
+
+  // The five corporations that issue the tenders: dashed outlines and a
+  // name, so a reader can see whose wards these are.
+  const cl = L.layerGroup();
+  CORPS.forEach(c => {
+    cl.addLayer(L.polyline(c.lines, { color: C_ROAD, weight: 2,
+      opacity: .7, dashArray: '6 5', interactive: false }));
+    cl.addLayer(L.marker(c.label, { interactive: false, keyboard: false,
+      icon: L.divIcon({ className: 'corplabel', iconSize: [120, 18],
+        html: esc(c.corporation) }) }));
+  });
+  corpLayer = cl;
+}
+
+const corpBounds = name => {
+  const c = CORPS.find(x => x.corporation === name);
+  return c ? L.latLngBounds(c.lines.flat()) : null;
+};
+
+// Who is issuing, and when. Two small tables above the ward list.
+function upBreakup() {
+  const B = UPCOMING.by_corporation || [], M = UPCOMING.months || [];
+  const corps = B.filter(b => CORPS.some(c => c.corporation === b.corporation));
+  const other = B.filter(b => corps.indexOf(b) === -1);
+  const mon = m => MON[+m.slice(5) - 1];
+  const tot = M.map((m, i) => B.reduce((t, b) => t + b.by_month[i], 0));
+  const top = Math.max(1, ...tot);
+  return '<div class="up-break"><div class="label">By corporation</div>'
+    + '<table class="up-t"><tr><th></th><th>Tenders</th><th>Worth</th>'
+    + '<th>On map</th></tr>'
+    + corps.map(b => '<tr><td><button type="button" class="up-corp" data-c="'
+      + esc(b.corporation) + '">' + esc(b.corporation) + '</button></td><td>'
+      + b.tenders + '</td><td>' + money(b.value_rs) + '</td><td>' + b.placed
+      + '</td></tr>').join('')
+    + other.map(b => '<tr><td>' + esc(b.corporation) + '</td><td>' + b.tenders
+      + '</td><td>' + money(b.value_rs) + '</td><td>' + b.placed + '</td></tr>').join('')
+    + '</table>'
+    + '<div class="label">By month published</div>'
+    + '<table class="up-t up-m"><tr><th></th>'
+    + corps.map(b => '<th>' + esc(b.corporation.slice(0, 1)) + '</th>').join('')
+    + '<th>All</th><th></th></tr>'
+    + M.map((m, i) => '<tr><td>' + mon(m) + '</td>'
+      + corps.map(b => '<td' + (b.by_month[i] ? '' : ' class="z"') + '>'
+        + b.by_month[i] + '</td>').join('')
+      + '<td><b>' + tot[i] + '</b></td><td class="bar"><i style="width:'
+      + Math.round(tot[i] / top * 100) + '%"></i></td></tr>').join('')
+    + '</table><div class="cut">' + corps.map(b => esc(b.corporation.slice(0, 1))
+      + ' ' + esc(b.corporation)).join(' · ') + '. Months are '
+    + 'when the tender was published, 2026. October runs to the 23rd.</div>'
+    + '<div class="label">Wards with the most tenders</div></div>';
 }
 
 const upTitle = w => w.ward_name + ', ward ' + w.ward_no;
@@ -501,6 +554,7 @@ function setView(v) {
   $('legendWard').hidden = coming || !showWards;
   $('legendNote').hidden = coming || MAPMODE !== 'markers';
   if (upLayer) map[coming ? 'addLayer' : 'removeLayer'](upLayer);
+  if (corpLayer) map[coming ? 'addLayer' : 'removeLayer'](corpLayer);
   if (wardLayer && showWards) map[coming ? 'removeLayer' : 'addLayer'](wardLayer);
   try {
     const u = new URL(location.href);
@@ -908,11 +962,13 @@ function renderResults(vis) {
     const ws = UPCOMING.wards.slice().sort((a, b) =>
       b.tenders.length - a.tenders.length || b.value_rs - a.value_rs);
     box.hidden = false;
-    box.innerHTML = '<ul class="up-wards">' + ws.map((w, i) =>
+    box.innerHTML = upBreakup() + '<ul class="up-wards">' + ws.map((w, i) =>
       '<li><button type="button" data-i="' + i + '"><b>' + esc(w.ward_name)
       + '</b><span>' + w.tenders.length + ' · ' + money(w.value_rs)
       + '</span></button></li>').join('') + '</ul>';
-    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+    box.querySelectorAll('.up-corp').forEach(b => b.onclick = () =>
+      fitTo(corpBounds(b.dataset.c)));
+    box.querySelectorAll('.up-wards button').forEach(b => b.onclick = () => {
       const w = ws[+b.dataset.i];
       framed = true;
       map.setView([w.lat, w.lng], 15);

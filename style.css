@@ -600,3 +600,27 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   white-space:nowrap;font-variant-numeric:tabular-nums}
 .up-wards button:hover b{text-decoration:underline}
 .ward-works li .tag{display:inline;color:var(--planned);font-weight:500}
+
+/* Coming up: who issues the tenders, and when. */
+.up-break{padding:var(--s3) var(--s5) 0}
+.up-break .label{display:block;margin:var(--s4) 0 var(--s2);font-size:var(--t-micro);
+  font-weight:500;color:var(--gray)}
+.up-break .label:first-child{margin-top:0}
+.up-break .cut{display:block;margin-top:var(--s2);line-height:1.45}
+.up-t{width:100%;border-collapse:collapse;font-size:var(--t-caption);
+  font-variant-numeric:tabular-nums}
+.up-t th{font-weight:500;color:var(--gray);text-align:right;padding:0 0 4px 8px}
+.up-t td{text-align:right;padding:5px 0 5px 8px;border-top:1px solid var(--rule);
+  color:var(--ink)}
+.up-t td:first-child,.up-t th:first-child{text-align:left;padding-left:0}
+.up-t td.z{color:var(--gray-2)}
+.up-m td.bar{width:30%}
+.up-m td.bar i{display:block;height:8px;border-radius:4px;background:var(--planned)}
+.up-corp{border:0;background:none;padding:0;font:inherit;color:var(--ink);
+  font-weight:500;cursor:pointer;text-decoration:underline;
+  text-decoration-color:var(--rule-2);text-underline-offset:3px}
+.corplabel{font:600 var(--t-micro)/18px var(--font);color:var(--ink);
+  text-align:center;letter-spacing:.06em;text-transform:uppercase;
+  text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 3px var(--paper);
+  pointer-events:none}
+@media (max-width:880px){.up-break{padding:var(--s3) var(--s3) 0}}
