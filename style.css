@@ -565,3 +565,20 @@ table.kv td:first-child{color:var(--gray);width:118px;white-space:nowrap}
   font-size:var(--t-small);line-height:1.45}
 .ward-works li span{display:block;color:var(--gray);font-size:var(--t-caption);
   margin-top:2px}
+
+/* --- Design v4: Done and Coming up, as two pills under the road name.
+   The count beside each says works on this road, or open tenders in the
+   area. */
+.v4tabs{display:flex;gap:var(--s2);padding-top:var(--s2);padding-bottom:var(--s4)}
+.v4tab{font:inherit;font-size:var(--t-small);font-weight:500;color:var(--ink);
+  background:var(--paper-2);border:0;border-radius:var(--r-control);
+  padding:8px 16px;cursor:pointer}
+.v4tab span{font-variant-numeric:tabular-nums;color:var(--gray);margin-left:4px}
+.v4tab[aria-selected="true"]{background:var(--ink);color:var(--ink-on-dark)}
+.v4tab[aria-selected="true"] span{color:var(--ink-on-dark)}
+.tn-list{list-style:none;margin:var(--s3) 0 0;padding:0}
+.tn{padding:var(--s3) 0;border-top:1px solid var(--rule)}
+.tn-title{font-size:var(--t-small);line-height:1.45;color:var(--ink);margin-top:2px}
+.tn .cut{display:block;margin-top:3px}
+.tn-more summary{cursor:pointer;font-size:var(--t-caption);font-weight:500;
+  color:var(--ink);margin-top:var(--s2)}

@@ -15,6 +15,9 @@ let COVER = { works: 0, wards: 0, zones: 0, wardNames: [] };
 // Paid road works with no line on the map, grouped by ward. Each ward gets
 // one hollow marker at its centre: it says which ward, never which road.
 let WARDWORKS = { wards: [] };
+// City road tenders by ward name, for card v4. Linked by the ward NAME in
+// the tender text only: tenders and roads use different ward schemes.
+let WARDTENDERS = { tenders: [], by_ward: {} };
 // Off by default, behind the "Ward only" chip: the map is about roads, and
 // a ward marker is a weaker claim than a line. While on, the roads fade.
 let showWards = false, wardLayer = null;
@@ -182,10 +185,13 @@ Promise.all([
   fetch('data/roads.json').then(r => r.json()),
   fetch('data/documents.json').then(r => r.json()),
   fetch('data/contracts.json').then(r => r.json()).catch(() => ({ contracts: {} })),
-  fetch('data/ward_works.json').then(r => r.json()).catch(() => ({ wards: [] }))
-]).then(([r, d, c, w]) => {
+  fetch('data/ward_works.json').then(r => r.json()).catch(() => ({ wards: [] })),
+  fetch('data/ward_tenders.json').then(r => r.json())
+    .catch(() => ({ tenders: [], by_ward: {} }))
+]).then(([r, d, c, w, t]) => {
   ROADS = r.roads; META = r; DOCS = d.documents; MONEY = d.money;
   LEGEND = d.slot_legend; CONTRACTS = c.contracts || {}; WARDWORKS = w;
+  WARDTENDERS = t;
   init();
 }).catch(e => {
   $('hint').innerHTML = '<b>Could not load the record.</b> ' + esc(e.message);
@@ -536,12 +542,12 @@ function init() {
   const dl = $('designLink');
   const label = () => {
     dl.innerHTML = 'Card design <b>v' + DESIGN + '</b> · switch to v'
-      + (DESIGN % 3 + 1);
+      + (DESIGN % 4 + 1);
   };
   label();
   dl.onclick = e => {
     e.preventDefault();
-    DESIGN = DESIGN % 3 + 1;
+    DESIGN = DESIGN % 4 + 1;
     try { localStorage.setItem('design', String(DESIGN)); } catch (err) {}
     label();
     if (sel) { openRoad(sel, navFrom); return; }
@@ -1158,7 +1164,14 @@ function openRoad(id, from) {
   rec.innerHTML = roadView(r);
   rec.querySelectorAll('.csvbtn:not(.more)').forEach(b =>
     b.onclick = () => downloadCSV(b.dataset.road));
-  if (DESIGN === 3) {
+  if (DESIGN === 4) {
+    rec.querySelectorAll('.v4tab').forEach(b => b.onclick = () => {
+      v4Tab = b.dataset.tab;
+      showTab(rec);
+    });
+    showTab(rec);
+  }
+  if (DESIGN >= 3) {
     showLayers(rec, id, layerDepth[id] || 1);
     rec.querySelectorAll('.more').forEach(b => b.onclick = () => {
       const l = +b.dataset.l;
@@ -1358,6 +1371,7 @@ function breadcrumbHTML(r) {
 
 function roadView(r) {
   if (DESIGN === 3) return layered(r);
+  if (DESIGN === 4) return twoWay(r);
   const s = r.summary, L2 = lead(r);
   const years = s.first_work_date
     ? yr(s.first_work_date) + (yr(s.last_work_date) !== yr(s.first_work_date)
@@ -1431,7 +1445,7 @@ function contractorFootprint(key) {
   return { works: jobs.size, wards: wards.size };
 }
 
-function layered(r) {
+function layered(r, split) {
   const s = r.summary, L2 = lead(r);
   const today = new Date().toISOString().slice(0, 10);
   const works = r.works;
@@ -1441,12 +1455,7 @@ function layered(r) {
   const ward ='Ward ' + esc(r.ward_no || '?') + ', ' + esc(r.ward_name || '');
 
   // 1. At a glance
-  const one = breadcrumbHTML(r)
-    + '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
-    + '<div class="where">Ward ' + esc(r.ward_no || '?') + ' · '
-    + esc(r.ward_name || '') + ' · ' + esc(r.zone || '') + ' zone'
-    + betweenWords(r) + nameDoubt(r) + '</div>'
-    + '<p class="lead">' + esc(L2.one) + '</p></div>'
+  const one = (split ? '' : roadHead(r, L2))
     + '<div class="facts">'
     + '<div><b>' + (s.last_work_date ? monthYear(s.last_work_date) : '—')
       + '</b><span>last work</span></div>'
@@ -1581,7 +1590,101 @@ function layered(r) {
       : '<div class="tl layer-next"><button type="button" class="csvbtn more" '
         + 'data-l="1">Show less</button></div>')
     + '</section>').join('')
+    + (split ? '' : '<div class="foot">' + identity(r) + sources() + '</div>');
+}
+
+function roadHead(r, L2) {
+  return breadcrumbHTML(r)
+    + '<div class="rhead"><h2>' + esc(r.name) + '</h2>'
+    + '<div class="where">Ward ' + esc(r.ward_no || '?') + ' · '
+    + esc(r.ward_name || '') + ' · ' + esc(r.zone || '') + ' zone'
+    + betweenWords(r) + nameDoubt(r) + '</div>'
+    + '<p class="lead">' + esc(L2.one) + '</p></div>';
+}
+
+// --- Design v4: v3's five layers under "Done", and the city's road tenders
+// for the same area under "Coming up". A tender is tied to the road's ward
+// by NAME only, so both lists say "in an area named X", never "on this
+// road". Awarded tenders sit under Done: a contractor is chosen, but the
+// work may not be finished, and the card says so.
+let v4Tab = 'done';
+
+function wardTenders(r) {
+  const ids = WARDTENDERS.by_ward[r.ward_no + '|' + r.ward_name] || [];
+  const all = ids.map(i => WARDTENDERS.tenders[i]);
+  const byDate = (k) => (a, b) => String(b[k] || '').localeCompare(String(a[k] || ''));
+  return {
+    up: all.filter(t => t.kind === 'upcoming').sort(byDate('published')),
+    won: all.filter(t => t.kind === 'awarded').sort(byDate('awarded'))
+  };
+}
+
+function tenderItem(t, r) {
+  const area = (t.areas || []).map(a => a.name_found);
+  const when = t.kind === 'awarded'
+    ? 'Awarded ' + niceDate(t.awarded) : 'Published ' + niceDate(t.published);
+  return '<li class="tn"><div class="ev-date">' + when + '</div>'
+    + '<div class="tn-title">' + esc(t.title) + '</div>'
+    + '<div class="lw-money"><b>' + esc(t.status_plain) + '</b>'
+    + (t.value_rs ? ' · ' + money(t.value_rs) : '')
+    + (t.num_calls > 1 ? ' · call ' + t.num_calls : '') + '</div>'
+    + (t.winner ? '<div class="ev-who">Contractor <b>' + esc(t.winner)
+        + '</b></div>' : '')
+    + '<div class="cut">' + esc(t.issuer) + (t.division ? ', ' + esc(t.division) : '')
+    + ' · <a href="' + esc(t.link) + '" target="_blank" rel="noopener">'
+    + 'See on TenderSir</a></div></li>';
+}
+
+function tenderNote(r) {
+  return '<div class="note">Tenders from TenderSir (KPPP), published by '
+    + niceDate(WARDTENDERS.cutoff) + '. Status as of ' + niceDate(WARDTENDERS.cutoff)
+    + ', read from the ' + niceDate(WARDTENDERS.file_date) + ' file. Matched '
+    + 'because the tender prints the name <b>' + esc(r.ward_name) + '</b>. Ward '
+    + 'boundaries changed in 2025, so this is the area, not this road.</div>';
+}
+
+function twoWay(r) {
+  const L2 = lead(r), T = wardTenders(r);
+  const nWorks = r.works.length;
+  const done = layered(r, true)
+    .replace('<div class="tl layer-next">', (T.won.length
+      ? '<div class="tl lw-ward"><div class="label">Contractor chosen nearby</div>'
+        + '<div class="ev-who"><b>' + T.won.length + '</b> road tender'
+        + (T.won.length === 1 ? '' : 's') + ' awarded in the last 12 months in an '
+        + 'area named ' + esc(r.ward_name) + '.</div>'
+        + '<details class="tn-more"><summary>Show '
+        + (T.won.length === 1 ? 'it' : 'them') + '</summary><ul class="tn-list">'
+        + T.won.map(t => tenderItem(t, r)).join('') + '</ul>'
+        + '<div class="note">Awarded means a contractor was chosen. It does not '
+        + 'mean the work is finished.</div>' + tenderNote(r) + '</details></div>'
+      : '') + '<div class="tl layer-next">');
+  const up = '<div class="tl">'
+    + (T.up.length
+      ? '<div class="ev-who"><b>' + T.up.length + '</b> road tender'
+        + (T.up.length === 1 ? '' : 's') + ' with no contractor yet, in an area '
+        + 'named ' + esc(r.ward_name) + '.</div>'
+        + '<ul class="tn-list">' + T.up.map(t => tenderItem(t, r)).join('') + '</ul>'
+      : '<div class="ev-who">No open road tender names <b>' + esc(r.ward_name)
+        + '</b>.</div><div class="note">That does not mean nothing is planned. '
+        + 'Many tenders name a locality, not the ward.</div>')
+    + (T.up.length ? tenderNote(r) : '')
+    + '<div class="note">Open tenders from the last 6 months only. A status '
+    + 'older than that is often stale.</div></div>';
+  return roadHead(r, L2)
+    + '<div class="tl v4tabs" role="tablist">'
+    + '<button type="button" role="tab" class="v4tab" data-tab="done">Done'
+    + ' <span>' + nWorks + '</span></button>'
+    + '<button type="button" role="tab" class="v4tab" data-tab="up">Coming up'
+    + ' <span>' + T.up.length + '</span></button></div>'
+    + '<div class="v4pane" data-tab="done">' + done + '</div>'
+    + '<div class="v4pane" data-tab="up" hidden>' + up + '</div>'
     + '<div class="foot">' + identity(r) + sources() + '</div>';
+}
+
+function showTab(rec) {
+  rec.querySelectorAll('.v4tab').forEach(b =>
+    b.setAttribute('aria-selected', String(b.dataset.tab === v4Tab)));
+  rec.querySelectorAll('.v4pane').forEach(p => p.hidden = p.dataset.tab !== v4Tab);
 }
 
 function showLayers(rec, roadId, depth) {
@@ -1601,9 +1704,9 @@ function showLayers(rec, roadId, depth) {
 let DESIGN = (() => {
   try {
     const q = new URLSearchParams(location.search).get('design');
-    if (q === '1' || q === '2' || q === '3') return +q;
+    if (q === '1' || q === '2' || q === '3' || q === '4') return +q;
     const k = +localStorage.getItem('design');
-    return k === 2 || k === 3 ? k : 1;
+    return k >= 2 && k <= 4 ? k : 1;
   } catch (e) { return 1; }
 })();
 
