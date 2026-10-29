@@ -32,6 +32,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from review_gate import held_jobs
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 PAYMENTS = ROOT / "data" / "payments_live.parquet"
@@ -163,6 +165,10 @@ def load_scheme(scheme: str):
 def main() -> None:
     rl = pd.read_csv(ROAD_JOBS)
     road = set(rl[rl.status.isin(ROAD_STATUSES)].job_number)
+    # Held back on the review page. Dropping them here matters: a held job is
+    # also missing from roads.json, so it would otherwise reappear as "no line".
+    held = held_jobs()
+    road -= set(held)
     drawn = {g["job"] for r in json.loads(ROADS.read_text())["roads"] for g in r["geometry"]}
     p = pd.read_parquet(PAYMENTS).drop_duplicates("id")
     p = p[p.job_number.isin(road - drawn)].copy()
@@ -230,7 +236,8 @@ def main() -> None:
         scope="Paid road jobs, FY 2022-23 to 2025-26, with no line on the map",
         caveat="A ward marker shows where the ward is, not where the work was done.",
         counts=dict(works_without_a_line=len(jobs), placed_at_ward=placed, wards=len(wards),
-                    unplaced=unplaced, name_checks=checks),
+                    unplaced=unplaced, name_checks=checks,
+                    held_back_by_review=len(set(held) & set(rl.job_number))),
         wards=sorted(wards.values(), key=lambda w: (w["ward_scheme"], w["ward_no"])))
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     print(json.dumps(doc["counts"], indent=1))

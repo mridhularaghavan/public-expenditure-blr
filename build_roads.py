@@ -54,6 +54,8 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+from review_gate import held_jobs
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -862,6 +864,11 @@ def main() -> None:
     in_fy = lambda s: (m := JOB_FY.search(str(s["_job"] or ""))) and m.group(1) in PUBLISH_FY_CODES
     out_of_scope = [s for s in sheets if not in_fy(s)]
     sheets = [s for s in sheets if in_fy(s)]
+    # Jobs marked "Has an issue" on the review page are not published.
+    # Dropped before clustering, so road names and totals never see them.
+    held = held_jobs()
+    held_sheets = [s for s in sheets if s["_job"] in held]
+    sheets = [s for s in sheets if s["_job"] not in held]
     segs = load_segments(sheets)
     clusters = sorted(cluster(segs),
                       key=lambda c: -len({s["job"] for s in c}))
@@ -891,6 +898,8 @@ def main() -> None:
             # Read, kept in the extracts, but outside FY 2022-23 to 2025-26.
             "sheets_outside_fy_scope": len(out_of_scope),
             "works_outside_fy_scope": len({s["_job"] for s in out_of_scope}),
+            # Marked "Has an issue" on the internal review page. Held back.
+            "works_held_back_by_review": len({s["_job"] for s in held_sheets}),
             # Works that actually landed on a road. The sheet count is higher:
             # a sheet whose segments all failed the coordinate check places no
             # work anywhere, and must not be counted as if it did.

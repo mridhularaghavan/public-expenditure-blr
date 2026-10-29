@@ -40,6 +40,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from review_gate import held_jobs
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -227,6 +229,8 @@ def main() -> None:
 
     roads = json.loads(ROADS.read_text())
     jobs = {w["job_number"] for r in roads["roads"] for w in r["works"]}
+    # roads.json already leaves held jobs out; this guards a stale roads.json.
+    jobs -= set(held_jobs())
     print(f"{len(jobs)} jobs in the road dataset")
 
     bills = pd.read_excel(BILLS, dtype=str)

@@ -70,6 +70,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from review_gate import held_jobs
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -342,6 +344,10 @@ def main() -> None:
         seen[job]
     for job in tender_links:
         seen[job]
+    # Held back on the review page: no card entry at all.
+    held = held_jobs()
+    for job in held:
+        seen.pop(job, None)
 
     out, tally = {}, defaultdict(int)
     for job, s in sorted(seen.items()):
