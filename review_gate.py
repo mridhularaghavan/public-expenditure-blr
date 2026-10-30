@@ -3,7 +3,7 @@
     from review_gate import held_jobs
     held = held_jobs()          # {job_number: note}
 
-The review page (1-aug-ped/review/index.html) exports the marks as
+The review page (ped-map/internal/index.html, served at /internal) exports the marks as
 ped-reviews-YYYY-MM-DD.csv. Save the export into 1-aug-ped/review/. The
 newest file there wins; it holds every mark the browser has, not just new
 ones. Set REVIEWS_CSV to read a different file.

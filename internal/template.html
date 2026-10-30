@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PED Extraction Review</title>
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1c1c1a; --muted: #6b6b65; --accent: #2457c5;
+  --ok: #1f7a4d; --ok-bg: #e3f3ea; --warn: #9a6400; --warn-bg: #fbf0d9;
+  --bad: #b3261e; --bad-bg: #fbe4e2; --none: #b8b8b0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --surface: #1f1f1d; --surface-2: #2a2a27; --border: #3a3a36;
+    --text: #ececea; --muted: #a3a39c; --accent: #7aa2ff;
+    --ok: #6fd3a0; --ok-bg: #1d3a2b; --warn: #f0c060; --warn-bg: #3d3115;
+    --bad: #ff8a80; --bad-bg: #44201d; --none: #5a5a54;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { padding: 16px 20px 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
+h1 { font-size: 18px; margin: 0; }
+.badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  background: var(--bad-bg); color: var(--bad); padding: 2px 8px; border-radius: 99px; }
+.muted { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 8px 20px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+.tile:hover { border-color: var(--accent); }
+.tile .n { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 12px; color: var(--muted); }
+.tile.other { border-style: dashed; cursor: default; }
+.tile.other:hover { border-color: var(--border); }
+.tile .s { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px; align-items: center; position: sticky; top: 0;
+  background: var(--bg); z-index: 2; border-bottom: 1px solid var(--border); }
+input, select, textarea, button { font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+input[type=search] { min-width: 240px; flex: 1; max-width: 380px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+main { padding: 0 20px 40px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-2); white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-2); }
+tbody tr.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+.desc { color: var(--muted); font-size: 12px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chips { display: flex; gap: 3px; }
+.chip { font-size: 10.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); color: var(--none); white-space: nowrap; }
+.chip.on { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
+.conf { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; }
+.conf.high { background: var(--ok-bg); color: var(--ok); }
+.conf.medium { background: var(--warn-bg); color: var(--warn); }
+.conf.low { background: var(--bad-bg); color: var(--bad); }
+.flag { display: inline-block; font-size: 11px; background: var(--warn-bg); color: var(--warn); padding: 1px 6px; border-radius: 4px; margin: 1px 2px 1px 0; }
+.rv { font-size: 11px; font-weight: 600; }
+.rv.ok { color: var(--ok); } .rv.issue { color: var(--bad); }
+.pager { display: flex; gap: 8px; align-items: center; padding: 10px 0; }
+
+aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 100vw); background: var(--surface);
+  border-left: 1px solid var(--border); overflow-y: auto; z-index: 5; padding: 16px 20px 40px;
+  transform: translateX(100%); transition: transform .15s; box-shadow: -8px 0 24px rgba(0,0,0,.08); }
+aside.open { transform: none; }
+aside h2 { font-size: 17px; margin: 0 0 2px; }
+aside h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 20px 0 6px; }
+.close { position: sticky; top: 0; float: right; }
+dl { display: grid; grid-template-columns: 170px 1fr; gap: 3px 12px; margin: 0; }
+dt { color: var(--muted); font-size: 12.5px; }
+dd { margin: 0; word-break: break-word; }
+.doc { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.doc .t { font-weight: 600; margin-bottom: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.missing { color: var(--muted); font-style: italic; }
+.review { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.review button.on.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.review button.on.issue { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+textarea { width: 100%; min-height: 60px; margin-top: 8px; }
+a { color: var(--accent); }
+.small { font-size: 12px; }
+.wo { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; }
+.wo.consultant { border-left-color: var(--none); }
+.wo-h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-weight: 600; margin-bottom: 4px; }
+.amt { margin-left: auto; font-variant-numeric: tabular-nums; }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
+.tag.contract { background: var(--ok-bg); color: var(--ok); }
+table.facts { width: 100%; margin: 6px 0 8px; background: none; }
+table.facts th, table.facts td { border: 0; padding: 3px 6px; font-size: 13px; }
+table.facts th { background: none; width: 34%; color: var(--muted); font-weight: 500; white-space: normal; }
+table.facts tr.q td { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text); padding-top: 8px; border-bottom: 1px solid var(--border); }
+table.facts tr.clash td, table.facts tr.clash th { background: var(--warn-bg); }
+.fv + .fv { margin-top: 2px; }
+.srcs { margin-left: 4px; }
+a.src { font-size: 10.5px; text-decoration: none; padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--accent); white-space: nowrap; }
+a.src:hover { text-decoration: underline; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li { padding: 2px 0; }
+details#raw { margin-top: 20px; }
+details#raw summary { cursor: pointer; }
+h4 { font-size: 13px; margin: 14px 0 6px; }
+.doc.hl { outline: 2px solid var(--accent); }
+
+@media (max-width: 700px) {
+  header, .tiles, .filters, main { padding-left: 16px; padding-right: 16px; }
+  dl { grid-template-columns: 1fr; }
+  .desc { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>PED extraction review</h1>
+  <span class="badge">Internal · link only, do not share</span>
+  <span class="muted" id="built"></span>
+</header>
+<section class="tiles" id="tiles"></section>
+<div class="filters">
+  <input type="search" id="q" placeholder="Search job, ward, contractor, description, tender…">
+  <select id="f-zone"><option value="">All zones</option></select>
+  <select id="f-status"><option value="">Road + Mixed</option><option>Road</option><option>Mixed road package</option></select>
+  <select id="f-tender">
+    <option value="">Tender: any</option><option value="linked">Linked</option><option value="none">Not linked</option>
+    <option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
+  </select>
+  <select id="f-doc"><option value="">Documents: any</option></select>
+  <select id="f-flag"><option value="">Flags: any</option><option value="__any">Any flag</option></select>
+  <select id="f-review">
+    <option value="">Review: any</option><option value="none">Not reviewed</option>
+    <option value="ok">Marked OK</option><option value="issue">Marked issue</option>
+  </select>
+  <button id="reset">Reset</button>
+  <button id="export" title="Download your review marks as CSV">Export reviews</button>
+  <span class="count" id="count"></span>
+</div>
+<main>
+  <div class="tablewrap">
+  <table>
+    <thead><tr>
+      <th>Job</th><th>Ward · zone</th><th>Type</th><th class="num">Paid (₹)</th>
+      <th>Tender</th><th>Documents read</th><th>Flags</th><th>Review</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+  <div class="pager"><button id="prev">← Prev</button><span id="page" class="muted"></span><button id="next">Next →</button></div>
+</main>
+<aside id="detail" aria-live="polite"></aside>
+
+<script>
+const DATA = /*__DATA__*/null;
+const PAGE = 100;
+const DOCS = DATA.docs;               // [[key, label], ...]
+const DOC_LABEL = Object.fromEntries(DOCS);
+const SHORT = { rh: "RH", cc: "CC", san: "SAN", wo7: "WO-7", wo6: "WO-6" };
+const STORE = "ped-review-v1";
+let reviews = {};
+try { reviews = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(reviews)); } catch (e) {} };
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rs = (n) => n == null ? "" : n.toLocaleString("en-IN");
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+const jobs = DATA.jobs;
+for (const j of jobs) {
+  j._hay = [j.job, j.ward, j.zone, j.contractors, j.desc, j.tender, j.wo, j.road_key].join(" ").toLowerCase();
+}
+
+$("#built").textContent = `Built ${DATA.built} · ${jobs.length.toLocaleString("en-IN")} road jobs (v1: Road + Mixed)`;
+
+// Filter options
+[...new Set(jobs.map((j) => j.zone).filter(Boolean))].sort().forEach((z) => $("#f-zone").add(new Option(z, z)));
+for (const [k, l] of DOCS) {
+  $("#f-doc").add(new Option(`Has ${l}`, "has:" + k));
+  $("#f-doc").add(new Option(`Missing ${l}`, "miss:" + k));
+}
+$("#f-doc").add(new Option("None read at all", "nothing"));
+for (const [k, l] of Object.entries(DATA.flags)) $("#f-flag").add(new Option(l, k));
+
+// Tiles: each one is a shortcut to a filter.
+function tiles() {
+  const n = jobs.length;
+  const linked = jobs.filter((j) => j.tender).length;
+  const flagged = jobs.filter((j) => j.flags.length).length;
+  const reviewed = jobs.filter((j) => reviews[j.job]?.mark).length;
+  // Total first, then largest to smallest.
+  const t = [
+    ["Road jobs", n.toLocaleString("en-IN"), {}],
+    ...[
+      ["Tender linked", linked, { tender: "linked" }],
+      ...DOCS.map(([k, l]) => [`${l} read`, jobs.filter((j) => j.docs[k].length).length, { doc: "has:" + k }]),
+      ["Flagged", flagged, { flag: "__any" }],
+      ["Reviewed", reviewed, { review: "ok" }],
+    ].sort((a, b) => b[1] - a[1]).map(([l, c, f]) => [l, `${c} · ${pct(c, n)}`, f]),
+  ];
+  // Tender records, not road jobs: a different count, so it sits apart and filters nothing.
+  const T = DATA.tenders, won = T.awarded + T.evaluated;
+  const loc = (x) => x.toLocaleString("en-IN");
+  $("#tiles").innerHTML = t.map(([l, v], i) => `<div class="tile" data-i="${i}"><div class="n">${v}</div><div class="l">${esc(l)}</div></div>`).join("")
+    + `<div class="tile other" title="Tender records, FY 2023-24 to 2025-26. Not the same set as the road jobs."><div class="n">${loc(won)} · ${pct(won, T.total)}</div>`
+    + `<div class="l">Road tenders, likely contractor</div>`
+    + `<div class="s">Awarded ${loc(T.awarded)} · Evaluation completed ${loc(T.evaluated)} · of ${loc(T.total)} tenders, FY 23–26</div></div>`;
+  $("#tiles").querySelectorAll(".tile[data-i]").forEach((el) => el.onclick = () => {
+    const f = t[+el.dataset.i][2];
+    resetFilters();
+    if (f.tender) $("#f-tender").value = f.tender;
+    if (f.doc) $("#f-doc").value = f.doc;
+    if (f.flag) $("#f-flag").value = f.flag;
+    if (f.review) $("#f-review").value = f.review;
+    render(true);
+  });
+}
+
+let view = [], page = 0, selected = null;
+
+function matches(j) {
+  const q = $("#q").value.trim().toLowerCase();
+  if (q && !q.split(/\s+/).every((w) => j._hay.includes(w))) return false;
+  const zone = $("#f-zone").value; if (zone && j.zone !== zone) return false;
+  const st = $("#f-status").value; if (st && j.status !== st) return false;
+  const t = $("#f-tender").value;
+  if (t === "linked" && !j.tender) return false;
+  if (t === "none" && j.tender) return false;
+  if (["high", "medium", "low"].includes(t) && j.tender_conf !== t) return false;
+  const d = $("#f-doc").value;
+  if (d === "nothing" && Object.values(j.docs).some((x) => x.length)) return false;
+  if (d.startsWith("has:") && !j.docs[d.slice(4)].length) return false;
+  if (d.startsWith("miss:") && j.docs[d.slice(5)].length) return false;
+  const f = $("#f-flag").value;
+  if (f === "__any" && !j.flags.length) return false;
+  if (f && f !== "__any" && !j.flags.includes(f)) return false;
+  const r = $("#f-review").value, m = reviews[j.job]?.mark;
+  if (r === "none" && m) return false;
+  if ((r === "ok" || r === "issue") && m !== r) return false;
+  return true;
+}
+
+function render(resetPage) {
+  view = jobs.filter(matches);
+  if (resetPage) page = 0;
+  const pages = Math.max(1, Math.ceil(view.length / PAGE));
+  page = Math.min(page, pages - 1);
+  $("#count").textContent = `${view.length.toLocaleString("en-IN")} of ${jobs.length.toLocaleString("en-IN")} jobs`;
+  $("#page").textContent = `Page ${page + 1} of ${pages}`;
+  $("#prev").disabled = page === 0; $("#next").disabled = page >= pages - 1;
+  $("#rows").innerHTML = view.slice(page * PAGE, (page + 1) * PAGE).map((j) => {
+    const m = reviews[j.job]?.mark;
+    return `<tr data-job="${j.job}" class="${j.job === selected ? "sel" : ""}">
+      <td><span class="mono">${j.job}</span><div class="desc" title="${esc(j.desc)}">${esc(j.desc)}</div></td>
+      <td>${esc(j.ward)}<div class="muted" style="font-size:12px">${esc(j.zone)}</div></td>
+      <td>${j.status === "Road" ? "Road" : "Mixed"}</td>
+      <td class="num">${rs(j.paid)}</td>
+      <td>${j.tender ? `<span class="conf ${j.tender_conf}">${esc(j.tender_conf || "?")}</span>` : `<span class="muted">—</span>`}</td>
+      <td><div class="chips">${DOCS.map(([k]) => `<span class="chip ${j.docs[k].length ? "on" : ""}" title="${esc(DOC_LABEL[k])}: ${j.docs[k].length}">${SHORT[k]}</span>`).join("")}</div></td>
+      <td>${j.flags.map((f) => `<span class="flag" title="${esc(DATA.flags[f])}">${esc(DATA.flags[f])}</span>`).join("")}</td>
+      <td>${m ? `<span class="rv ${m}">${m === "ok" ? "OK" : "Issue"}</span>` : ""}</td>
+    </tr>`;
+  }).join("");
+}
+
+function kv(cols, row) {
+  const items = cols.map((c, i) => [c, row[i]]).filter(([, v]) => v !== "" && v != null);
+  if (!items.length) return `<p class="missing">Read, but no fields filled.</p>`;
+  return `<dl>${items.map(([c, v]) => {
+    const val = c === "url" && /^https?:\/\//.test(v)
+      ? `<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">Open source file ↗</a>`
+      : esc(v);
+    return `<dt>${esc(c.replaceAll("_", " "))}</dt><dd>${val}</dd>`;
+  }).join("")}</dl>`;
+}
+
+// Facts are grouped by the question a reader asks. "list" facts are many by
+// nature (a work covers several streets); the rest should agree, and a
+// disagreement is shown, never resolved here.
+const QUESTIONS = [
+  ["Who", [["contractor", "Contractor", "name"]]],
+  ["How much", [["approved_amount", "Approved (WO-7)", "amount"], ["sanctioned", "Sanctioned", "amount"],
+                ["agreement_value", "Agreement value", "amount"], ["final_cost", "Final cost", "amount"]]],
+  ["When", [["wo_date", "Work order date", "date"], ["agreement_date", "Agreement date", "date"],
+            ["started", "Started", "date"], ["completed", "Completed", "date"],
+            ["dlp_from", "DLP from", "date"], ["dlp_to", "DLP to", "date"]]],
+  ["Where", [["ward", "Ward", "list"], ["street_id", "Street id", "list"], ["length_m", "Length (m), per sheet", "list"]]],
+  ["Tender", [["tender", "Tender number", "text"]]],
+];
+const KIND = { contract: "Contract", consultant: "Consultant / PMC" };
+const normName = (s) => String(s || "").toLowerCase()
+  .replace(/\b(m\/?s|sri|smt|shri|prop|pro|mr|the|and|pvt|private|ltd|limited)\b\.?/g, " ").replace(/[^a-z]/g, "");
+function normVal(v, type) {
+  if (type === "amount") { const n = Math.round(parseFloat(v)); return isNaN(n) ? v : String(n); }
+  if (type === "date") return String(v).slice(0, 10);
+  if (type === "name") return normName(v);
+  return String(v).trim().toUpperCase().replace(/\s+/g, "");
+}
+function sameKey(a, b, type) {
+  if (a === b) return true;
+  if (type === "name" && a.length >= 5 && b.length >= 5) return a.includes(b) || b.includes(a) || a.slice(0, 6) === b.slice(0, 6);
+  return false;
+}
+function showVal(v, type) {
+  if (type === "amount") { const n = Math.round(parseFloat(v)); return isNaN(n) ? esc(v) : "₹" + rs(n); }
+  return esc(v);
+}
+const chip = (k, i, title) => `<a href="#" class="src" data-k="${k}" data-i="${i}" title="${esc(title || "")}">${SHORT[k]} ${i + 1}</a>`;
+
+function factRow(label, vals, type) {
+  // vals: [[value, [k, i], conf?], ...]  ->  clusters of agreeing values
+  const groups = [];
+  for (const [v, [k, i], conf] of vals) {
+    const key = normVal(v, type);
+    let g = groups.find((g) => sameKey(g.key, key, type));
+    if (!g) groups.push(g = { key, show: v, srcs: [] });
+    g.srcs.push(chip(k, i) + (conf ? ` <span class="conf ${conf}">${esc(conf)}</span>` : ""));
+  }
+  const many = type !== "list" && groups.length > 1;
+  const body = groups.map((g) => `<div class="fv">${showVal(g.show, type)} <span class="srcs">${[...new Set(g.srcs)].join(" ")}</span></div>`).join("");
+  return `<tr class="${many ? "clash" : ""}"><th>${esc(label)}${many ? ` <span class="flag">sources differ</span>` : ""}</th><td>${body}</td></tr>`;
+}
+
+function woCard(g) {
+  const rows = QUESTIONS.map(([q, facts]) => {
+    const r = facts.filter(([f]) => g.facts[f]?.length).map(([f, label, type]) => factRow(label, g.facts[f], type)).join("");
+    return r ? `<tr class="q"><td colspan="2">${q}</td></tr>${r}` : "";
+  }).join("");
+  const docs = g.docs.map(([k, i, how]) => chip(k, i, how)).join(" ");
+  return `<div class="wo ${g.kind}">
+    <div class="wo-h"><span class="mono">${esc(g.number) || "(number not readable)"}</span>
+      <span class="tag ${g.kind}">${KIND[g.kind]}</span>
+      <span class="amt">${g.amount ? `₹${rs(g.amount)} <span class="muted small">${esc(g.amount_label)}</span>` : `<span class="muted small">no amount read</span>`}</span></div>
+    ${g.source !== "WO-7 work order letter" ? `<div class="muted small">No WO-7 letter read. This number is printed on the documents below.</div>` : ""}
+    <table class="facts">${rows || `<tr><td class="missing">No facts read.</td></tr>`}</table>
+    <div class="small"><span class="muted">Documents (${g.docs.length}):</span> ${docs}</div>
+  </div>`;
+}
+
+function rawDocs(j) {
+  return DOCS.map(([k, l]) => {
+    const list = j.docs[k];
+    if (!list.length) return `<h4>${esc(l)}</h4><p class="missing">No document read. This does not mean it does not exist.</p>`;
+    return `<h4>${esc(l)} · ${list.length}</h4>` + list.map((row, i) => {
+      const fn = row[DATA.cols[k].indexOf("filename")] || row[DATA.cols[k].indexOf("source_file")] || "";
+      return `<div class="doc" id="doc-${k}-${i}"><div class="t">${SHORT[k]} ${i + 1} <span class="mono muted">${esc(fn)}</span></div>${kv(DATA.cols[k], row)}</div>`;
+    }).join("");
+  }).join("");
+}
+
+function open(job) {
+  const j = jobs.find((x) => x.job === job); if (!j) return;
+  selected = job;
+  document.querySelectorAll("#rows tr").forEach((tr) => tr.classList.toggle("sel", tr.dataset.job === job));
+  const r = reviews[job] || {};
+  const nC = j.wos.filter((g) => g.kind === "contract").length, nP = j.wos.length - nC;
+  const woLine = j.wos.length
+    ? `${nC} contract${nC === 1 ? "" : "s"}${nP ? `, ${nP} consultant / PMC order${nP === 1 ? "" : "s"}` : ""}`
+    : "No work order found";
+  $("#detail").innerHTML = `
+    <button class="close" id="close" aria-label="Close">✕</button>
+    <h2 class="mono">${j.job}</h2>
+    <div class="muted">${esc(j.ward)} (ward ${esc(j.ward_no)}, scheme ${esc(j.scheme)}) · ${esc(j.zone)} · FY${esc(j.fy)} · ${esc(j.status)}</div>
+
+    <h3>Review</h3>
+    <div class="review">
+      <button class="ok ${r.mark === "ok" ? "on" : ""}" data-m="ok">✓ Looks right</button>
+      <button class="issue ${r.mark === "issue" ? "on" : ""}" data-m="issue">⚑ Has an issue</button>
+      <button data-m="">Clear</button>
+      <span class="muted" style="font-size:12px">Saved in this browser only. “Export reviews”, then save the file into review/. Jobs marked Issue stay off the site at the next build.</span>
+    </div>
+    <textarea id="note" placeholder="Note: what is wrong, what to fix">${esc(r.note || "")}</textarea>
+    ${j.flags.length ? `<h3>Flags</h3>${j.flags.map((f) => `<span class="flag">${esc(DATA.flags[f])}</span>`).join("")}` : ""}
+
+    <h3>1 · The job, from the bills</h3>
+    <dl>
+      <dt>Description</dt><dd>${esc(j.desc)}</dd>
+      <dt>Contractors paid</dt><dd>${esc(j.contractors)}</dd>
+      <dt>Paid (gross)</dt><dd>₹${rs(j.paid)} · ${j.n_bills} bills · ${esc(j.first_rtgs)} → ${esc(j.last_rtgs)}</dd>
+      <dt>Counted as road work</dt><dd>${esc(j.class_reason)} (${esc(j.class_conf)})</dd>
+      ${j.key_warning ? `<dt>Key warning</dt><dd>${esc(j.key_warning)}</dd>` : ""}
+      <dt>Tender (job level)</dt><dd class="mono">${esc(j.tender) || "— not linked (unknown, not “no tender”)"}
+        ${j.tender ? ` <span class="conf ${j.tender_conf}">${esc(j.tender_conf)}</span><div class="muted small">${esc(j.tender_method)}</div>` : ""}</dd>
+    </dl>
+
+    <h3>2 · Work orders · ${woLine}</h3>
+    <p class="muted small">Bills carry the job number only, so money stays at job level. Each card below is one work order, largest first. Its facts come from the documents that print its WO number, or name its contractor. Click a source tag to see the document.</p>
+    ${j.wos.map(woCard).join("")}
+
+    ${j.loose.length ? `<h3>3 · Not tied to a work order · ${j.loose.length}</h3>
+      <ul class="plain">${j.loose.map(([k, i, why]) => `<li>${chip(k, i)} <span class="muted">${esc(why)}</span></li>`).join("")}</ul>` : ""}
+
+    ${j.other_job.length ? `<h3>4 · Probably not this job · ${j.other_job.length}</h3>
+      <p class="muted small">The page prints a different job number. Likely filed under the wrong job.</p>
+      <ul class="plain">${j.other_job.map(([k, i, p]) => `<li>${chip(k, i)} <span class="muted">page says</span> <span class="mono">${esc(p)}</span></li>`).join("")}</ul>` : ""}
+
+    <details id="raw"><summary><h3 style="display:inline">All documents, as read</h3></summary>${rawDocs(j)}</details>`;
+  $("#detail").classList.add("open");
+  $("#detail").scrollTop = 0;
+  $("#close").onclick = closeDetail;
+  $("#detail").querySelectorAll(".review button").forEach((b) => b.onclick = () => {
+    const m = b.dataset.m;
+    reviews[job] = { ...(reviews[job] || {}), mark: m, at: new Date().toISOString() };
+    if (!m && !reviews[job].note) delete reviews[job];
+    save(); tiles(); render(); open(job);
+  });
+  $("#note").oninput = (e) => {
+    reviews[job] = { ...(reviews[job] || {}), note: e.target.value, at: new Date().toISOString() };
+    save();
+  };
+  $("#detail").querySelectorAll("a.src").forEach((a) => a.onclick = (e) => {
+    e.preventDefault();
+    $("#raw").open = true;
+    const el = document.getElementById(`doc-${a.dataset.k}-${a.dataset.i}`);
+    if (el) { el.scrollIntoView({ block: "start", behavior: "smooth" }); el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 1600); }
+  });
+}
+function closeDetail() { $("#detail").classList.remove("open"); selected = null; render(); }
+
+function resetFilters() {
+  $("#q").value = "";
+  ["#f-zone", "#f-status", "#f-tender", "#f-doc", "#f-flag", "#f-review"].forEach((s) => $(s).value = "");
+}
+
+$("#rows").onclick = (e) => { const tr = e.target.closest("tr"); if (tr) open(tr.dataset.job); };
+$("#q").oninput = () => render(true);
+document.querySelectorAll(".filters select").forEach((s) => s.onchange = () => render(true));
+$("#reset").onclick = () => { resetFilters(); render(true); };
+$("#prev").onclick = () => { page--; render(); window.scrollTo(0, 0); };
+$("#next").onclick = () => { page++; render(); window.scrollTo(0, 0); };
+$("#export").onclick = () => {
+  const head = ["job_number", "mark", "note", "reviewed_at"];
+  const q = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const lines = [head.join(",")].concat(Object.entries(reviews).map(([k, r]) => [k, r.mark, r.note, r.at].map(q).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+  a.download = `ped-reviews-${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+};
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("input, textarea, select")) return;
+  if (e.key === "Escape") closeDetail();
+  if ((e.key === "j" || e.key === "k") && view.length) {
+    const i = view.findIndex((j) => j.job === selected);
+    const n = Math.max(0, Math.min(view.length - 1, i + (e.key === "j" ? 1 : -1)));
+    page = Math.floor(n / PAGE); render(); open(view[n].job);
+  }
+});
+
+tiles();
+render(true);
+</script>
+</body>
+</html>
