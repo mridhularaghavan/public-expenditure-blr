@@ -112,6 +112,12 @@ PERP_MAX_M = 25.0
 GAP_MAX_M = 60.0
 BEARING_MAX_DEG = 30.0
 
+# Stretches that run along the same OpenStreetMap street, in the same ward,
+# are pieces of one road. Which street each segment runs along is worked out
+# by osm_match.py and stored here. Without the file, no stretch is joined.
+OSM_STREETS = ROOT / "data" / "osm_segment_streets.json"
+OSM_ROAD_MIN = 0.60   # share of a stretch's drawn length on that one street
+
 TODAY = date.today().isoformat()
 
 # Landmark words too common to identify a road.
@@ -637,6 +643,81 @@ def road_identity(members, primary_sheets) -> dict:
                     + ", ".join(f"{k}x{v}" for k, v in keys.most_common())}
 
 
+# ---------------------------------------------------------------- OSM join
+
+def osm_join(clusters: list[list[dict]]) -> tuple[list[list[dict]], dict, dict]:
+    """Join stretches that run along the same OSM street in the same ward.
+
+    Returns the new clusters, a join record per joined cluster index, and
+    counts. A stretch joins only when most of its drawn length sits on one
+    street. A group is left apart when two of its stretches carry different
+    BBMP street ids: the source says they are different roads, and the source
+    wins over OSM.
+    """
+    if not OSM_STREETS.exists():
+        return clusters, {}, {"osm_file": "missing — no stretch joined"}
+    osm = json.loads(OSM_STREETS.read_text())
+    from osm_match import seg_key            # same key the matcher wrote
+    primary = primary_clusters(clusters)
+
+    groups: dict[tuple, list[int]] = defaultdict(list)
+    for ci, members in enumerate(clusters):
+        drawn = [m for m in members if m["len_ok"] is not False]
+        if not drawn:
+            continue
+        on = Counter()
+        for m in drawn:
+            hit = osm["segments"].get(seg_key(m))
+            if hit:
+                on[hit["street"]] += m.get("len") or haversine(m["a"], m["b"])
+        if not on:
+            continue
+        street, length = on.most_common(1)[0]
+        total = sum((m.get("len") or haversine(m["a"], m["b"])) for m in drawn)
+        if length < OSM_ROAD_MIN * total:
+            continue
+        ward = Counter(m["sheet"].get("ward_no") for m in members).most_common(1)[0][0]
+        groups[(street, ward)].append(ci)
+
+    joined_into: dict[int, int] = {}
+    records: dict[int, dict] = {}
+    kept_apart = 0
+    for (street, ward), cis in groups.items():
+        if len(cis) < 2:
+            continue
+        ids = {road_identity(clusters[ci], primary.get(ci, set()))["road_key"]
+               for ci in cis} - {None}
+        if len(ids) > 1:
+            kept_apart += 1
+            continue
+        head = cis[0]
+        for ci in cis[1:]:
+            joined_into[ci] = head
+        info = osm["streets"].get(street, {})
+        records[head] = {"method": "osm_street", "confidence": "medium",
+                         "stretches": len(cis),
+                         "osm_street": street, "osm_name": info.get("osm_name") or None,
+                         "osm_timestamp": osm.get("osm_timestamp"),
+                         "note": f"{len(cis)} stretches run along the same OSM street "
+                                 f"in this ward. OSM joins them; it does not name them."}
+
+    out, new_index = [], {}
+    for ci, members in enumerate(clusters):
+        if ci in joined_into:
+            continue
+        new_index[ci] = len(out)
+        out.append(list(members))
+    for ci, head in joined_into.items():
+        out[new_index[head]].extend(clusters[ci])
+    rec = {new_index[h]: r for h, r in records.items()}
+    counts = {"osm_timestamp": osm.get("osm_timestamp"),
+              "stretches_before": len(clusters),
+              "stretches_joined": len(joined_into) + len(records),
+              "roads_made_by_joining": len(records),
+              "groups_kept_apart_conflicting_street_ids": kept_apart}
+    return out, rec, counts
+
+
 # ---------------------------------------------------------------- rollup
 
 def to_int(v):
@@ -778,7 +859,7 @@ def primary_clusters(clusters: list[list[dict]]) -> set:
 
 
 def build_road(idx: int, members: list[dict], primary_sheets: set,
-               used_ids: set) -> dict:
+               used_ids: set, join: dict | None = None) -> dict:
     ident = road_identity(members, primary_sheets)
     name, name_method, name_conf, name_alts = name_cluster(
         members, primary_sheets)
@@ -821,6 +902,9 @@ def build_road(idx: int, members: list[dict], primary_sheets: set,
         "name_confidence": name_conf,
         "name_alternatives": name_alts,
         "identity": ident,
+        # Set when several stretches were joined into this road because they
+        # run along one OSM street. Absent means the road is one stretch.
+        "join": join,
         "ward_no": ward_no,
         "ward_name": ward_name,
         "zone": zone.most_common(1)[0][0] if zone else None,
@@ -870,11 +954,13 @@ def main() -> None:
     held_sheets = [s for s in sheets if s["_job"] in held]
     sheets = [s for s in sheets if s["_job"] not in held]
     segs = load_segments(sheets)
-    clusters = sorted(cluster(segs),
-                      key=lambda c: -len({s["job"] for s in c}))
+    clusters, joins, join_counts = osm_join(cluster(segs))
+    order = sorted(range(len(clusters)), key=lambda i: -len({s["job"] for s in clusters[i]}))
+    joins = {order.index(i): r for i, r in joins.items()}
+    clusters = [clusters[i] for i in order]
     primary = primary_clusters(clusters)
     used_ids: set = set()
-    roads = [build_road(i, m, primary.get(i, set()), used_ids)
+    roads = [build_road(i, m, primary.get(i, set()), used_ids, joins.get(i))
              for i, m in enumerate(clusters)]
 
     dropped = sum(len(s.get("segments") or []) for s in sheets) - len(segs)
@@ -921,6 +1007,7 @@ def main() -> None:
             "works_spanning_more_than_one_road":
                 sum(1 for v in spanning.values() if v > 1),
         },
+        "osm_join": join_counts,
         "roads": roads,
     }
     # Refuse to shrink the map. The Road History extracts are not the same on
@@ -951,6 +1038,7 @@ def main() -> None:
                   f"-> kept {keep.get('_src')}")
     print(f"-> {c['roads']} roads, {c['roads_with_more_than_one_work']} with a history")
     print(f"   {c['works_spanning_more_than_one_road']} works span more than one road")
+    print(f"   OSM join: {join_counts}")
     if bad_len:
         print(f"   {len(bad_len)} segments fail the length check — kept, flagged")
     print(f"\nwrote {OUT}")
