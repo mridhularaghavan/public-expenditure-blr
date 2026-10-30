@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PED Data Catch-up</title>
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1c1c1a; --muted: #6b6b65; --accent: #2457c5;
+  --ok: #1f7a4d; --ok-bg: #e3f3ea; --warn: #9a6400; --warn-bg: #fbf0d9;
+  --bad: #b3261e; --bad-bg: #fbe4e2; --none: #b8b8b0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --surface: #1f1f1d; --surface-2: #2a2a27; --border: #3a3a36;
+    --text: #ececea; --muted: #a3a39c; --accent: #7aa2ff;
+    --ok: #6fd3a0; --ok-bg: #1d3a2b; --warn: #f0c060; --warn-bg: #3d3115;
+    --bad: #ff8a80; --bad-bg: #44201d; --none: #5a5a54;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header { padding: 20px 24px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline;
+  border-bottom: 1px solid var(--border); }
+h1 { font-size: 20px; margin: 0; }
+.badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+  background: var(--bad-bg); color: var(--bad); padding: 2px 8px; border-radius: 99px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+header .back { margin-left: auto; font-size: 13px; }
+a { color: var(--accent); }
+
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; max-width: 1180px; margin: 0 auto; padding: 0 24px 64px; }
+nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 20px 0; font-size: 13px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+nav.toc li { counter-increment: s; }
+nav.toc a { display: block; padding: 4px 8px; border-radius: 6px; text-decoration: none; color: var(--muted); }
+nav.toc a::before { content: counter(s) ". "; font-variant-numeric: tabular-nums; }
+nav.toc a:hover, nav.toc a.on { background: var(--surface); color: var(--text); }
+main { min-width: 0; max-width: 860px; padding-top: 12px; }
+
+section { padding: 20px 0 8px; border-bottom: 1px solid var(--border); }
+section:last-child { border-bottom: 0; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 22px 0 8px; }
+.lede { color: var(--muted); margin: 0 0 14px; }
+p { margin: 8px 0; }
+ul { margin: 8px 0; padding-left: 20px; }
+li { margin: 3px 0; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 14px 0; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.tile .n { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 12.5px; color: var(--text); }
+.tile .s { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+.tile.ok { border-left: 4px solid var(--ok); }
+.tile.warn { border-left: 4px solid var(--warn); }
+.tile.bad { border-left: 4px solid var(--bad); }
+
+.tablewrap { overflow-x: auto; margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-2); white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.total td { font-weight: 600; background: var(--surface-2); }
+.mono, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+code { background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+td code { white-space: nowrap; }
+
+.tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 4px; white-space: nowrap;
+  background: var(--surface-2); color: var(--muted); }
+.tag.ok { background: var(--ok-bg); color: var(--ok); }
+.tag.warn { background: var(--warn-bg); color: var(--warn); }
+.tag.bad { background: var(--bad-bg); color: var(--bad); }
+
+.callout { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+.callout.warn { border-left-color: var(--warn); }
+.callout.bad { border-left-color: var(--bad); }
+.callout p:first-child { margin-top: 0; } .callout p:last-child { margin-bottom: 0; }
+
+.funnel { display: grid; gap: 6px; margin: 12px 0; }
+.bar { display: grid; grid-template-columns: 260px 1fr 70px; gap: 10px; align-items: center; font-size: 13px; }
+.bar .track { background: var(--surface-2); border-radius: 4px; height: 18px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+.bar .fill.ok { background: var(--ok); }
+.bar .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+pre.tree { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; font-size: 12.5px; line-height: 1.6; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+.card h3 { margin-top: 4px; }
+details { margin: 10px 0; }
+details > summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 4px 0; }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 0; padding: 0 16px 48px; }
+  header { padding: 16px 16px 10px; }
+  nav.toc { position: static; max-height: none; padding: 12px 0 0; border-bottom: 1px solid var(--border); }
+  nav.toc ol { display: flex; flex-wrap: wrap; gap: 2px; }
+  nav.toc a { padding: 3px 8px; background: var(--surface); }
+  .grid2 { grid-template-columns: 1fr; }
+  .bar { grid-template-columns: 1fr 70px; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>BBMP road-works data: catch-up</h1>
+  <span class="badge">Internal · link only, do not share</span>
+  <span class="muted">As of 31 October 2026 · replaces the 19 October note</span>
+  <a class="back" href="/internal">← Extraction review</a>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#minute">The answer in one minute</a></li>
+    <li><a href="#changed">What changed since 19 Oct</a></li>
+    <li><a href="#terms">Job, work order, tender</a></li>
+    <li><a href="#keys">Keys and join rules</a></li>
+    <li><a href="#data">What data exists</a></li>
+    <li><a href="#scope">Road-job list</a></li>
+    <li><a href="#tenders">Tender links</a></li>
+    <li><a href="#wo">Work orders</a></li>
+    <li><a href="#roads">Roads and the map</a></li>
+    <li><a href="#docs">Documents</a></li>
+    <li><a href="#model">Data model</a></li>
+    <li><a href="#build">What we can build</a></li>
+    <li><a href="#next">Next tasks</a></li>
+    <li><a href="#status">Source status</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- 1 -->
+<section id="minute">
+  <h2>The answer in one minute</h2>
+  <p class="lede">Three data layers, joined by the job number. The road list is now frozen. Tender links now come from documents, not text matching.</p>
+  <ul>
+    <li><b>Payments:</b> what BBMP paid, to whom, under which job number.</li>
+    <li><b>Tenders:</b> what BBMP invited bids for (KPPP).</li>
+    <li><b>Documents:</b> the paper trail, estimate to completion.</li>
+  </ul>
+  <div class="tiles">
+    <div class="tile"><div class="n">4,581</div><div class="l">Job numbers, FY 23–26</div><div class="s">payments_live, bills to 31 Jul 2026</div></div>
+    <div class="tile ok"><div class="n">2,133</div><div class="l">Road jobs (frozen v1)</div><div class="s">Road 654 + Mixed 1,479</div></div>
+    <div class="tile ok"><div class="n">468</div><div class="l">Linked to a KPPP tender</div><div class="s">22% of 2,133 · from documents</div></div>
+    <div class="tile ok"><div class="n">1,759</div><div class="l">Official work orders</div><div class="s">on 1,035 jobs · read from WO-7</div></div>
+    <div class="tile"><div class="n">847</div><div class="l">Works on the live map</div><div class="s">177 wards · 10,235 segments</div></div>
+    <div class="tile warn"><div class="n">1,132</div><div class="l">Road jobs with no document list</div><div class="s">the ceiling on every document step</div></div>
+  </div>
+  <div class="callout warn">
+    <p><b>Still unknown:</b> which tender produced the other 1,665 road jobs. An unlinked job is <b>unknown</b>. It is not proof of "no tender".</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="changed">
+  <h2>What changed since 19 October</h2>
+  <p class="lede">Each row: what the 19 October note said, and what is true now.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Topic</th><th>19 Oct note</th><th>Now (31 Oct)</th></tr></thead>
+    <tbody>
+      <tr><td>Road scope</td><td>2,135 road jobs (13 Oct run)</td><td><b>2,133, frozen as v1</b> (28 Oct). The 13 Oct script was lost and could not be reproduced. <span class="tag ok">Done</span></td></tr>
+      <tr><td>Tender links</td><td>1,093 text-match <i>candidates</i> (51%)</td><td><b>468 linked from documents</b> (22%). WO-7 + text pass gave 255. WO-6 agreement added 170. WO-9 notification added 43. The 1,093 were leads only; they are retired. <span class="tag ok">Done</span></td></tr>
+      <tr><td>Work-order count</td><td>Unknown</td><td><b>1,759 official work orders on 1,035 jobs</b>, read from WO-7. <span class="tag ok">Done</span></td></tr>
+      <tr><td>Job number as key</td><td>"Safest common key"</td><td><b>Not unique on its own.</b> Join on job number + office family. <span class="tag warn">Rule</span></td></tr>
+      <tr><td>Road identity</td><td>Not settled</td><td>Section-3 street id on the Road History sheet = the road. Page-1 list is ward context only. <span class="tag ok">Rule</span></td></tr>
+      <tr><td>Live map</td><td>124 works, 660 roads, 957 segments</td><td><b>847 works, 6,663 road stretches, 10,235 segments</b>, 177 wards. Road-centric. <span class="tag ok">Live</span></td></tr>
+      <tr><td>Review</td><td>None</td><td>Internal review page at <a href="/internal">/internal</a> (30 Oct). Jobs marked "Has an issue" stay off the site. <span class="tag ok">Live</span></td></tr>
+      <tr><td>Documents read</td><td>Small subsets</td><td>WO-7, WO-6, WO-9, Completion, Sanction, Road History read for the 2,133 list. <span class="tag ok">Done</span></td></tr>
+      <tr><td>Site photos</td><td>GPS ~57% (one test)</td><td>EXIF GPS is gone (0 of 2,690). The <b>printed stamp</b>, read by vision, placed 10 of 16 works. <span class="tag warn">Pilot</span></td></tr>
+      <tr><td>Snap to roads</td><td>—</td><td>OSM join merges 183 stretches into 89 roads (6,663 → 6,569). Local only, not live. <span class="tag warn">In progress</span></td></tr>
+      <tr><td>WO-9 scans</td><td>—</td><td>All 622 WO-9 files read for 388 unlinked road jobs. <b>43 linked</b> after the KPPP check. <span class="tag ok">Done</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 3 -->
+<section id="terms">
+  <h2>Job number, work order, tender</h2>
+  <p class="lede">Six different things. Do not merge them into one "work order" row.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Term</th><th>Plain meaning</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tender</b></td><td>BBMP asks contractors to bid for a work.</td><td>Scope, expected value, dates, bidders, status.</td></tr>
+      <tr><td><b>Agreement</b></td><td>BBMP and the chosen contractor sign the contract.</td><td>Parties, contract price, time allowed, terms.</td></tr>
+      <tr><td><b>Work order</b></td><td>BBMP tells the contractor to start.</td><td>Order number, date, start instruction, scope.</td></tr>
+      <tr><td><b>Job number</b></td><td>BBMP's internal number for the work and its bills.</td><td>Joins payments and documents.</td></tr>
+      <tr><td><b>Bill / payment</b></td><td>A claim and payment against the job.</td><td>Gross, deductions, net, payment dates.</td></tr>
+      <tr><td><b>Road / segment</b></td><td>The physical place.</td><td>What a citizen looks up.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>One tender can cover a package of several jobs or roads.</li>
+    <li>One job can cover several roads. <b>715 of 847</b> mapped works do.</li>
+    <li>One road can have several jobs over time. <b>642</b> mapped roads do.</li>
+    <li>One job can have several work orders. 19 of 50 pilot jobs had 2–4.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section id="keys">
+  <h2>Keys and join rules</h2>
+  <p class="lede">Learned the hard way. Each one broke a join before it was found.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Key</th><th>Example</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Job number</td><td><code>149-23-000001</code></td><td>Ward-FY-serial. <b>Not unique alone.</b> The ward part repeats across ward schemes. This one is two works: Kaveripura (243) and Varthuru (198). Join on job + <b>office family</b> (an EE and their AEEs).</td></tr>
+      <tr><td>Ward number</td><td><code>149</code></td><td>Meaningless without the ward scheme (198 / 225 / 243 / 369).</td></tr>
+      <tr><td>Payments <code>work_order_number</code></td><td><code>WO-000084</code></td><td>An IFMS counter, <b>not</b> the work order. 2,425 values; 869 reused across jobs; <code>WO-000001</code> on 581 jobs. Never use as a key.</td></tr>
+      <tr><td>Official work-order number</td><td><code>EE/BG/WO/53/2022-23</code></td><td>Printed on WO-7. Keep with office and year.</td></tr>
+      <tr><td>KPPP tender number</td><td><code>BBMP/2020-21/OW/WORK_INDENT46586</code></td><td>Joins the tender workbook. <code>WORK_INDENT</code> is a per-department counter.</td></tr>
+      <tr><td>BBMP notification number</td><td><code>BBMP/EE/BD/Tend-09/2022-23</code></td><td><b>Does not join KPPP.</b> One notification can cover 21 tenders.</td></tr>
+      <tr><td>Bill</td><td>—</td><td>Files do not share an id. Deduplicate by content, amounts cast to integers.</td></tr>
+      <tr><td>Street id</td><td><code>S-W0316</code></td><td>Use section 3 only. Must agree with the street inside <code>Segment_No</code>.</td></tr>
+      <tr><td>Document</td><td>—</td><td>Deduplicate by SHA-256, not filename (12% duplicates in a sample).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 5 -->
+<section id="data">
+  <h2>What data exists</h2>
+  <p class="lede">Several snapshots. Their counts are not interchangeable. Always name the file, period and filter beside a number.</p>
+  <h3>Source workbooks</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Data</th><th>File</th><th>Contains</th><th class="num">Size</th></tr></thead>
+    <tbody>
+      <tr><td>All tenders</td><td><code>1. karnataka-tenders-*.xlsx</code></td><td>Tender number, title, value, dates, status, bidder count.</td><td class="num">130,769 rows</td></tr>
+      <tr><td>All payments</td><td><code>2. payments-*.xlsx</code></td><td>One row per bill. Job, contractor, amounts, ward, budget head.</td><td class="num">89,254 rows<br><span class="muted">63,598 jobs</span></td></tr>
+      <tr><td>Payments working copy</td><td><code>data/payments_live.parquet</code></td><td>Payments + source metadata. Drops bills with no RTGS date.</td><td class="num">4,581 jobs<br><span class="muted">FY 23–26</span></td></tr>
+      <tr><td>Job codes + documents</td><td><code>3. BBMP_job_codes_merged.xlsx</code></td><td>Bills + document type and filename lists.</td><td class="num">54,032 rows<br><span class="muted">8,203 jobs</span></td></tr>
+      <tr><td>Scoped bills with URLs</td><td><code>bills-filtered-2026-09-17.xlsx</code></td><td>Bills + real document URLs. Keeps unpaid bills.</td><td class="num">5,099 jobs<br><span class="muted">132,288 URLs</span></td></tr>
+      <tr><td>Scoped tenders</td><td><code>tenders-filtered-2026-09-17.xlsx</code></td><td>Tender set used for matching.</td><td class="num">41,401</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Built by this project</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Output</th><th>File</th><th>Contains</th><th class="num">Size</th></tr></thead>
+    <tbody>
+      <tr><td>Road-job list v1</td><td><code>data/lists/road_job_list_v1.csv</code></td><td>One status per FY 23–26 job. Frozen.</td><td class="num">4,581 jobs</td></tr>
+      <tr><td>Extracted documents</td><td><code>data/lists/extracted/0*.csv</code></td><td>One CSV per type: Road History, Completion, Sanction, WO-7, WO-6.</td><td class="num">2,133 jobs</td></tr>
+      <tr><td>Roads (live map)</td><td><code>data/roads.json</code></td><td>Roads, segments, coordinates, street ids, DLP, works.</td><td class="num">847 works<br><span class="muted">10,235 segments</span></td></tr>
+      <tr><td>Work orders</td><td><code>data/work_orders.json</code></td><td>WO-7 work-order register and tender links.</td><td class="num">1,759 WOs</td></tr>
+      <tr><td>Contracts</td><td><code>data/contracts.json</code></td><td>Completion, contract and tender fields.</td><td class="num">1,120 jobs</td></tr>
+      <tr><td>Review page</td><td><code>internal/index.html</code></td><td>Everything extracted for the 2,133, with flags.</td><td class="num">2,133 jobs</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 6 -->
+<section id="scope">
+  <h2>Road-job list (frozen v1)</h2>
+  <p class="lede">Every FY 23–26 job in payments_live gets one status. <b>Denominator = Road + Mixed = 2,133.</b></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Status</th><th class="num">Jobs</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">Road</span></td><td class="num">654</td><td>Road work only.</td></tr>
+      <tr><td><span class="tag ok">Mixed road package</span></td><td class="num">1,479</td><td>Roads plus drains, lights or buildings. Stays in.</td></tr>
+      <tr><td><span class="tag">Non-road</span></td><td class="num">2,114</td><td>Not road work. "Drains at 5th Main Road" is an address, not road work.</td></tr>
+      <tr><td><span class="tag warn">Unclear</span></td><td class="num">334</td><td>Not yet decided.</td></tr>
+      <tr class="total"><td>Total</td><td class="num">4,581</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Never edit v1.</b> A new payments file makes v2.</li>
+    <li>Not yet hand-checked: 118 address-only Non-road rows, and the 334 Unclear.</li>
+    <li>541 job numbers have more than one office or ward scheme. Flagged, not yet split.</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section id="tenders">
+  <h2>Tender links</h2>
+  <p class="lede">Which KPPP tender produced each road job. Every link carries a method and a confidence.</p>
+  <div class="funnel" role="img" aria-label="Tender link funnel">
+    <div class="bar"><span>Road jobs (v1)</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">2,133</span></div>
+    <div class="bar"><span>Have a document list</span><div class="track"><div class="fill" style="width:46.9%"></div></div><span class="v">1,001</span></div>
+    <div class="bar"><span>Linked by WO-7 + text pass</span><div class="track"><div class="fill ok" style="width:12%"></div></div><span class="v">255</span></div>
+    <div class="bar"><span>Linked after WO-6 agreement</span><div class="track"><div class="fill ok" style="width:19.9%"></div></div><span class="v">425</span></div>
+    <div class="bar"><span>Linked after WO-9 notification</span><div class="track"><div class="fill ok" style="width:21.9%"></div></div><span class="v">468</span></div>
+  </div>
+  <div class="callout">
+    <p><b>The ceiling is the document list.</b> 1,132 of 2,133 road jobs have none. No document method can reach them.</p>
+  </div>
+
+  <h3>What each method gave</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Method</th><th class="num">Jobs tested</th><th class="num">Linked</th><th class="num">Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Filenames</td><td class="num">19</td><td class="num">1</td><td class="num">5%</td></tr>
+      <tr><td>Contractor + ward + date</td><td class="num">19</td><td class="num">0</td><td class="num">0%</td></tr>
+      <tr><td><code>Package-GRN-N</code> match</td><td class="num">—</td><td class="num">12</td><td class="num">—</td></tr>
+      <tr><td>Text pass on WO-4 / WO-9</td><td class="num">1,038</td><td class="num">82</td><td class="num">8%</td></tr>
+      <tr><td>WO-7 work order</td><td class="num">1,029</td><td class="num">220</td><td class="num">21%</td></tr>
+      <tr><td>WO-7 + text pass</td><td class="num">1,001</td><td class="num">255</td><td class="num">25%</td></tr>
+      <tr><td>+ WO-6 agreement</td><td class="num">1,001</td><td class="num">425</td><td class="num">42%</td></tr>
+      <tr><td>WO-9 notification, scans only</td><td class="num">388</td><td class="num">43</td><td class="num">11%</td></tr>
+      <tr class="total"><td>All sources</td><td class="num">1,001</td><td class="num">468</td><td class="num">47%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Rates are of jobs tested. Of all 2,133 road jobs, 468 = 22%.</p>
+
+  <h3>WO-6 link confidence (170 new jobs)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Jobs</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">High</span></td><td class="num">123</td><td>KPPP winner matches the agreement signer.</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td class="num">13</td><td>Partial match.</td></tr>
+      <tr><td><span class="tag bad">Low</span></td><td class="num">34</td><td>Winner differs. A lead, not a fact.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>WO-6 prints the indent on 318 reads, the full KPPP number on 97.</li>
+    <li>WO-6 agrees with WO-7 / text on 65 of 87 jobs both link.</li>
+  </ul>
+  <h3>WO-9 link confidence (43 new jobs)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Jobs</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">High</span></td><td class="num">41</td><td>KPPP title matches the bill description.</td></tr>
+      <tr><td><span class="tag bad">Low</span></td><td class="num">2</td><td>Title differs. One notification can list many works; the indent may belong to another one.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>WO-9 names no contractor, so the test is the title, not the winner.</li>
+    <li>62 jobs printed an indent. 14 did not match: 12 are not in KPPP, 2 match two tenders.</li>
+    <li>Most WO-9s print BBMP's notification number only. That does not join KPPP.</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section id="wo">
+  <h2>Work orders</h2>
+  <p class="lede">The count is no longer unknown. It is read from the WO-7 letter.</p>
+  <div class="tiles">
+    <div class="tile"><div class="n">1,064</div><div class="l">Road jobs read</div><div class="s">WO-7, first 2 pages</div></div>
+    <div class="tile ok"><div class="n">1,035</div><div class="l">Have a WO number</div><div class="s">97% of jobs read</div></div>
+    <div class="tile ok"><div class="n">1,759</div><div class="l">Distinct work orders</div><div class="s">one row per WO, not per job</div></div>
+  </div>
+  <ul>
+    <li>The register is <code>out/wo_register/work_order_register.csv</code>.</li>
+    <li>WO-6 (agreement) gives <b>no</b> WO numbers. It prints the agreement number — and the tender.</li>
+    <li>Count covers only jobs with a document list. The true total is higher.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section id="roads">
+  <h2>Roads and the map</h2>
+  <p class="lede">Live at <a href="https://public-expenditure.vercel.app">public-expenditure.vercel.app</a>. Road is the main object; works hang off it.</p>
+  <div class="tiles">
+    <div class="tile"><div class="n">847</div><div class="l">Works mapped</div><div class="s">737 on the v1 road list</div></div>
+    <div class="tile"><div class="n">10,235</div><div class="l">Segments used</div><div class="s">863 dropped: bad coordinates</div></div>
+    <div class="tile warn"><div class="n">6,663</div><div class="l">Road stretches</div><div class="s">too many for 847 works</div></div>
+  </div>
+  <h3>How each road is identified</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Identity</th><th class="num">Roads</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">BBMP street id</span></td><td class="num">1,110</td><td>Section-3 id agrees with <code>Segment_No</code>.</td></tr>
+      <tr><td><span class="tag warn">Unconfirmed</span></td><td class="num">97</td><td>One source only.</td></tr>
+      <tr><td><span class="tag bad">Conflicting</span></td><td class="num">80</td><td>Sources disagree.</td></tr>
+      <tr><td><span class="tag">Geometry only</span></td><td class="num">5,376</td><td>Grouped by position. A stretch, not a whole road.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>The street id names the work's <b>primary</b> road only. Other roads are recovered by geometry.</li>
+    <li>About 1 in 5 PDFs hold several Road History sheets. Split them first.</li>
+    <li><b>Open problem:</b> stretches are not whole roads. Snapping to a road network (OSM or Haji's) is the fix. First OSM join: 6,663 → 6,569. Not live yet.</li>
+    <li>Names do not place roads. BBMP street name → OSM: 2 of 58, both wrong.</li>
+    <li>Works with no Road History: the printed photo stamp is the best option (3 of 5 checkable within 2 m).</li>
+  </ul>
+</section>
+
+<!-- 10 -->
+<section id="docs">
+  <h2>Documents</h2>
+  <p class="lede">Every filename starts with a slot code. It parses 99% of 132,288 files, free. The slot says where the uploader put a file — not proof of what is inside.</p>
+
+  <h3>Read so far, for the 2,133 road jobs</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Document</th><th>Slot</th><th class="num">Jobs read</th><th>Main yield</th></tr></thead>
+    <tbody>
+      <tr><td>Work order</td><td><code>WO-7</code></td><td class="num">1,005</td><td>WO number, tender link</td></tr>
+      <tr><td>Agreement</td><td><code>WO-6</code></td><td class="num">984</td><td>Tender indent, contract value</td></tr>
+      <tr><td>Completion certificate</td><td><code>WB-CC</code></td><td class="num">848</td><td>Start, finish, final cost</td></tr>
+      <tr><td>Road History</td><td><code>WB-RH</code></td><td class="num">791</td><td>Street id, coordinates, DLP, sanctioned amount</td></tr>
+      <tr><td>Sanction</td><td><code>WO-2</code></td><td class="num">569</td><td>Sanction date, authority, amount</td></tr>
+      <tr><td>Tender notification</td><td><code>WO-9</code></td><td class="num">388</td><td>Tender indent (scans, unlinked jobs only)</td></tr>
+      <tr><td>Measurement Book, Quality report</td><td><code>WB-MB</code> <code>WB-QC</code></td><td class="num">0</td><td><span class="tag">Classified, unread</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout bad">
+    <p><b>Never publish WO-11, WO-12, WO-13.</b> PAN cards, GST certificates, trade licences — 16,583 files. A PAN card carries a photo and a date of birth. Not downloaded, not read, not linked. Contractor name and registration number stay; they are public.</p>
+  </div>
+
+  <details open>
+    <summary>Priority 1 — the core public record</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Slot</th><th>Document</th><th>Fields to extract</th></tr></thead>
+      <tbody>
+        <tr><td><code>WO-JC</code></td><td>Job code certificate</td><td>Job number, description, ward, budget head. Identity check.</td></tr>
+        <tr><td><code>WO-1</code></td><td>Estimate</td><td>Expected amount, quantities, rates, scope, reason.</td></tr>
+        <tr><td><code>WO-2</code></td><td>Administrative sanction</td><td>Date, authority, amount, budget head.</td></tr>
+        <tr><td><code>WO-3</code></td><td>Technical sanction</td><td>Approval number, date, amount, authority.</td></tr>
+        <tr><td><code>WO-4</code></td><td>Schedule B / BoQ</td><td>Items, quantities, rates; sometimes the tender indent.</td></tr>
+        <tr><td><code>WO-6</code></td><td>Agreement</td><td>Contractor, price, agreement no., time allowed, tender reference.</td></tr>
+        <tr><td><code>WO-7</code></td><td>Work order</td><td>Official WO number, date, contractor, start, completion period.</td></tr>
+        <tr><td><code>WO-9</code></td><td>Tender notification</td><td>Tender number or indent, dates, estimated value.</td></tr>
+        <tr><td><code>WB-RH</code></td><td>Road History</td><td>Street id, coordinates, dates, contractor, sanctioned amount, DLP.</td></tr>
+        <tr><td><code>WB-MB</code></td><td>Measurement Book</td><td>What was actually measured on site.</td></tr>
+        <tr><td><code>WB-CC</code></td><td>Completion certificate</td><td>Start, completion, final cost, savings or excess.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Priority 2 — verify delivery and payment</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Slot</th><th>Document</th><th>Fields to extract</th></tr></thead>
+      <tbody>
+        <tr><td><code>WB-Bill</code></td><td>Bill form</td><td>Amount claimed, deductions, payable. Reconcile with payments.</td></tr>
+        <tr><td><code>WB-QC</code></td><td>Quality report</td><td>Test, material, result, date, lab, pass/fail.</td></tr>
+        <tr><td><code>WB-IR</code></td><td>Inspection report</td><td>Date, officer, defects, action.</td></tr>
+        <tr><td><code>WB-photo1/2/3</code></td><td>Before, during, after photos</td><td>Stage, date, printed GPS stamp. Keep the original.</td></tr>
+        <tr><td><code>WB-Ot</code></td><td>Other</td><td>Split by filename: extension of time, extra MB, notes, sketches, royalty.</td></tr>
+        <tr><td><code>BA</code></td><td>Bill annexure</td><td>Mixed. Classify before extraction.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Priority 3 — special questions only</summary>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Slot</th><th>Document</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>WO-8</code></td><td>DPR / PMC work order</td><td>Design or consultant context. Often placeholders.</td></tr>
+        <tr><td><code>WO-10</code></td><td>PMC work order</td><td>Consultant appointment. Often placeholders.</td></tr>
+        <tr><td><code>Pmc</code></td><td>PMC report</td><td>Consultant progress or inspection.</td></tr>
+        <tr><td><code>WB-Chart</code></td><td>Bar chart, lead chart, sketch</td><td>Planned sequence, site sketch.</td></tr>
+        <tr><td><code>WB-GSTInv</code></td><td>GST invoice</td><td>Tax reconciliation. Low story value.</td></tr>
+        <tr><td><code>WO-5</code></td><td>Second Schedule B</td><td>Usually a duplicate. Check WO-4 first.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <h3>File traps</h3>
+  <ul>
+    <li>Placeholders exist in Kannada: <code>kali.pdf</code> = ಖಾಲಿ, "empty".</li>
+    <li>A missing file can be an Apache 404 page saved as <code>.pdf</code> (~283 bytes).</li>
+    <li>Most files are scans. Never trust a text layer.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section id="model">
+  <h2>Data model</h2>
+  <p class="lede">Road-centric since 19 Sep. Road membership sits on the segment, not the work.</p>
+<pre class="tree">ROAD
+  └─ SEGMENT                    street id + coordinates
+       └─ JOB                   job number + office family
+            ├─ TENDER LINK      method + confidence + evidence
+            ├─ AGREEMENT        signed contract (WO-6)
+            ├─ WORK ORDER(S)    official start instruction (WO-7), one or more
+            ├─ BILLS            many rows, deduplicated by content
+            └─ DOCUMENTS        slot + file + SHA-256 + source URL</pre>
+  <div class="grid2">
+    <div class="card">
+      <h3>Keep these keys separate</h3>
+      <ul class="mono">
+        <li>job_number + office family</li>
+        <li>official_work_order_number</li>
+        <li>agreement_number</li>
+        <li>full_tender_number</li>
+        <li>street_id · segment_id</li>
+        <li>bill content key</li>
+        <li>document_hash</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Every fact stores</h3>
+      <ul>
+        <li>Source file and page</li>
+        <li>Extraction method</li>
+        <li>Confidence</li>
+        <li>Review status</li>
+        <li>All amounts as integer rupees</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="build">
+  <h2>What we can build</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Feature</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Road history: jobs over time on one road</td><td><span class="tag ok">Live</span></td></tr>
+      <tr><td>Job evidence: contractor, payments, source documents</td><td><span class="tag ok">Live</span></td></tr>
+      <tr><td>DLP watchlist: roads where the contractor is still liable</td><td><span class="tag ok">Live</span> DLP dates on 83% of Road History reads</td></tr>
+      <tr><td>Review queue: links ranked by confidence, with flags</td><td><span class="tag ok">Live</span> <a href="/internal">/internal</a></td></tr>
+      <tr><td>Money trail: sanction → contract → paid</td><td><span class="tag warn">Partial</span> sanction and completion read; contract value thin</td></tr>
+      <tr><td>Delivery timeline: sanction → WO → completion → DLP end</td><td><span class="tag warn">Partial</span></td></tr>
+      <tr><td>Document quality: missing, blank, duplicate, misfiled</td><td><span class="tag">Not started</span></td></tr>
+    </tbody>
+  </table></div>
+  <h3>Not safe to claim yet</h3>
+  <ul>
+    <li>That an unlinked job had no tender.</li>
+    <li>That a low-confidence tender link produced the job.</li>
+    <li>A cost for one road when a package covers several.</li>
+    <li>Cost per kilometre, without an allocation method in the source.</li>
+    <li>That a job is incomplete because a completion certificate is missing.</li>
+    <li>Single-bidder tenders: KPPP <code>numBidders</code> counts the winner only.</li>
+    <li>Fraud, overpayment or breach from one mismatched document.</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section id="next">
+  <h2>Next tasks</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Task</th><th>Why</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Hand-check the 36 low-confidence tender links</td><td>Leads, not facts, until checked</td><td><span class="tag">Open</span></td></tr>
+      <tr><td>2</td><td>Snap stretches to a road network</td><td>6,663 stretches should be far fewer roads</td><td><span class="tag warn">In progress</span></td></tr>
+      <tr><td>3</td><td>Hand-check 334 Unclear + 118 address-only</td><td>Firms up the 2,133</td><td><span class="tag">Open</span></td></tr>
+      <tr><td>4</td><td>Split the 541 multi-office job numbers</td><td>Stops two works merging into one</td><td><span class="tag">Open</span></td></tr>
+      <tr><td>5</td><td>Find documents for the 1,132 jobs with no list</td><td>The ceiling on every document step</td><td><span class="tag">Open</span></td></tr>
+      <tr><td>6</td><td>Read Measurement Book and Quality reports</td><td>What was actually built</td><td><span class="tag">Open</span></td></tr>
+      <tr><td>7</td><td>One permanent crosswalk table</td><td>Road ↔ job ↔ WO ↔ agreement ↔ tender ↔ bills ↔ documents</td><td><span class="tag">Open</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 14 -->
+<section id="status">
+  <h2>Source status</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Level</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">Verified in files</span></td><td>Table sizes; 4,581 jobs; v1 split; WO field reuse; 468 tender links; 1,759 work orders; document reads; live map counts.</td></tr>
+      <tr><td><span class="tag warn">Extracted, unreviewed</span></td><td>Every field read by a model from a scan. Use the <a href="/internal">review page</a> before quoting one job.</td></tr>
+      <tr><td><span class="tag bad">Unknown</span></td><td>Tenders for 1,665 road jobs; total work orders for jobs with no document list.</td></tr>
+      <tr><td><span class="tag">Retired</span></td><td>2,135 road jobs and the 1,093 / 835 / 207 split (13 Oct). Script lost; not reproducible.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Highlight the section in view.
+const links = [...document.querySelectorAll("nav.toc a")];
+const byId = Object.fromEntries(links.map(a => [a.hash.slice(1), a]));
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove("on")); byId[e.target.id]?.classList.add("on"); } });
+}, { rootMargin: "-20% 0px -70% 0px" });
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

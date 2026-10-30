@@ -135,6 +135,68 @@ def wo6_tender_links() -> dict[str, list[dict]]:
     return links
 
 
+WO9_STATE = PIPE / "wo9_scan" / "state.json"
+WO9_LINKS = PIPE / "wo9_scan" / "tender_links_wo9.json"
+
+
+def wo9_tender_links(jobs: dict[str, dict]) -> dict[str, list[dict]]:
+    """Tender links from the scanned tender notification (WO-9), read for the
+    388 road jobs no other source linked. Cached to WO9_LINKS like WO-6.
+
+    An indent counts only when exactly one BBMP tender carries it. A WO-9
+    names no contractor, and one notification can list many works, so the
+    printed number may belong to another work on the list. Confidence comes
+    from the KPPP title checked against the bill description:
+    similar = high, partly similar = medium, different = low (not a fact).
+    """
+    if not TENDERS.exists():
+        return json.loads(WO9_LINKS.read_text()) if WO9_LINKS.exists() else {}
+    import difflib
+    import re
+    import pandas as pd
+    t = pd.read_parquet(TENDERS, columns=["tenderNumber", "title"]) \
+        .drop_duplicates("tenderNumber").set_index("tenderNumber")
+    by_indent = defaultdict(set)
+    for tn in t.index:
+        m = re.search(r"WORK_INDENT(\d+)$", str(tn))
+        if m and str(tn).startswith("BBMP/"):
+            by_indent[m.group(1)].add(tn)
+
+    def norm(s):
+        return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
+
+    out = defaultdict(dict)
+    for r in json.loads(WO9_STATE.read_text()).values():
+        d = r.get("doc") or {}
+        if r.get("read") != "ok" or r["job"] not in jobs:
+            continue
+        # Some replies put BBMP's notification number in tender_number.
+        tn = (d.get("tender_number") or "").replace(" ", "")
+        ind = str(d.get("work_indent") or "").strip()
+        if not ind.isdigit():
+            m = re.search(r"INDENT\s*(\d+)", tn, re.I)
+            ind = m.group(1) if m else ""
+        if tn in t.index:
+            how = "WO-9 tender notification, full tender number printed"
+        elif ind and len(by_indent.get(ind, ())) == 1:
+            tn, how = next(iter(by_indent[ind])), f"WO-9 tender notification, indent {ind} (one BBMP tender)"
+        else:
+            continue
+        bill = jobs[r["job"]]["descriptions"].split(" || ")
+        sim = max(difflib.SequenceMatcher(None, norm(b)[:200], norm(t.title.get(tn))[:200]).ratio()
+                  for b in bill)
+        conf, check = ("high", "KPPP title matches bill") if sim >= 0.7 else \
+            ("medium", "KPPP title partly matches bill") if sim >= 0.4 else \
+            ("low", "KPPP title differs from bill")
+        prev = out[r["job"]].get(tn)
+        if not prev or ["high", "medium", "low"].index(conf) < ["high", "medium", "low"].index(prev["confidence"]):
+            out[r["job"]][tn] = {"tender_number": tn, "method": f"{how}; {check}",
+                                 "confidence": conf, "filename": r["filename"]}
+    links = {j: sorted(v.values(), key=lambda x: x["tender_number"]) for j, v in sorted(out.items())}
+    WO9_LINKS.write_text(json.dumps(links, indent=1, ensure_ascii=False))
+    return links
+
+
 def key_columns() -> dict[str, dict]:
     jobs = {r["job_number"]: r for r in read_csv(ROAD_LIST)
             if r["status"] in ("Road", "Mixed road package")}
@@ -151,7 +213,7 @@ def key_columns() -> dict[str, dict]:
             tenders.setdefault(r["job"], (r["tender_numbers"],
                                           f"text layer of {r['slot']}, indent {r['indent']}",
                                           "high" if r["printed_in_full"] == "True" else "medium"))
-    for job, links in wo6_tender_links().items():
+    for job, links in [*wo6_tender_links().items(), *wo9_tender_links(jobs).items()]:
         if job in tenders:
             continue
         best = min(links, key=lambda x: ["high", "medium", "low"].index(x["confidence"]))
