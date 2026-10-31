@@ -8,41 +8,53 @@
 <link rel="stylesheet" href="/wiki/wiki.css">
 </head>
 <body>
-<header>
-  <h1>PED wiki: Roads and the map</h1>
-  <span class="badge">Internal · link only, do not share</span>
-  <span class="muted">As of 31 October 2026</span>
-</header>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
 
 <div class="layout">
-<nav class="toc" aria-label="Wiki"></nav>
+<nav class="toc" aria-label="Wiki pages"></nav>
 
 <main>
+<h1>Roads and the map</h1>
+<p class="meta">Updated 31 October 2026</p>
 
 <section id="roads">
-  <h2>Roads and the map</h2>
-  <p class="lede">Live at <a href="https://public-expenditure.vercel.app">public-expenditure.vercel.app</a>. Road is the main object; works hang off it.</p>
-  <div class="tiles">
-    <div class="tile"><div class="n">847</div><div class="l">Works mapped</div><div class="s">737 on the v1 road list</div></div>
-    <div class="tile"><div class="n">10,235</div><div class="l">Segments used</div><div class="s">863 dropped: bad coordinates</div></div>
-    <div class="tile warn"><div class="n">6,663</div><div class="l">Road stretches</div><div class="s">too many for 847 works</div></div>
-  </div>
-  <h3>How each road is identified</h3>
+  <h2>Public map</h2>
+  <p>The live site, <a href="https://public-expenditure.vercel.app">public-expenditure.vercel.app</a>, is organised by road. Each work is attached to the roads it touched.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Identity</th><th class="num">Roads</th><th>Meaning</th></tr></thead>
+    <thead><tr><th>Measure</th><th class="num">Count</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td><span class="tag ok">BBMP street id</span></td><td class="num">1,110</td><td>Section-3 id agrees with <code>Segment_No</code>.</td></tr>
-      <tr><td><span class="tag warn">Unconfirmed</span></td><td class="num">97</td><td>One source only.</td></tr>
-      <tr><td><span class="tag bad">Conflicting</span></td><td class="num">80</td><td>Sources disagree.</td></tr>
-      <tr><td><span class="tag">Geometry only</span></td><td class="num">5,376</td><td>Grouped by position. A stretch, not a whole road.</td></tr>
+      <tr><td>Works mapped</td><td class="num">847</td><td>737 are on the version 1 road job list</td></tr>
+      <tr><td>Segments used</td><td class="num">10,235</td><td>863 more were dropped for bad coordinates</td></tr>
+      <tr><td>Road stretches</td><td class="num">6,663</td><td>Far more than real roads for 847 works. See Known limits.</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<section id="identity">
+  <h2>Road identity</h2>
+  <p>How each of the 6,663 stretches was identified.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Identity</th><th class="num">Stretches</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>BBMP street id</td><td class="num">1,110</td><td>The section-3 street id agrees with the street inside <code>Segment_No</code></td></tr>
+      <tr><td class="state warn">Unconfirmed</td><td class="num">97</td><td>Only one of the two sources gives an id</td></tr>
+      <tr><td class="state bad">Conflicting</td><td class="num">80</td><td>The two sources disagree</td></tr>
+      <tr><td>Geometry only</td><td class="num">5,376</td><td>Grouped by position. A stretch, not a whole road.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The street id names the work’s main road only. Segments on its other roads are placed by geometry.</p>
+</section>
+
+<section id="limits">
+  <h2>Known limits</h2>
   <ul>
-    <li>The street id names the work's <b>primary</b> road only. Other roads are recovered by geometry.</li>
-    <li>About 1 in 5 PDFs hold several Road History sheets. Split them first.</li>
-    <li><b>Open problem:</b> stretches are not whole roads. Snapping to a road network (OSM or Haji's) is the fix. First OSM join: 6,663 → 6,569. Not live yet.</li>
-    <li>Names do not place roads. BBMP street name → OSM: 2 of 58, both wrong.</li>
-    <li>Works with no Road History: the printed photo stamp is the best option (3 of 5 checkable within 2 m).</li>
+    <li>Stretches are not whole roads. The planned fix is to snap them to a road network: OpenStreetMap or Haji’s digitised network. A first OpenStreetMap match reduced 6,663 stretches to 6,569. It is not live.</li>
+    <li>About 1 in 5 Road History PDFs hold several sheets. Split them before extraction, or the later sheets are lost.</li>
+    <li>Names do not place roads. BBMP street names matched to OpenStreetMap gave 2 of 58, and both were wrong.</li>
+    <li>For works with no Road History, the GPS stamp printed on site photos is the best option. In a pilot, 3 of 5 checkable works fell within 2 m.</li>
   </ul>
 </section>
 

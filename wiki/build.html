@@ -4,44 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>What we can build · PED wiki</title>
+<title>Product options · PED wiki</title>
 <link rel="stylesheet" href="/wiki/wiki.css">
 </head>
 <body>
-<header>
-  <h1>PED wiki: What we can build</h1>
-  <span class="badge">Internal · link only, do not share</span>
-  <span class="muted">As of 31 October 2026</span>
-</header>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
 
 <div class="layout">
-<nav class="toc" aria-label="Wiki"></nav>
+<nav class="toc" aria-label="Wiki pages"></nav>
 
 <main>
+<h1>Product options</h1>
+<p class="meta">Updated 31 October 2026</p>
 
 <section id="build">
-  <h2>What we can build</h2>
+  <h2>Features by state</h2>
+  <p>Features the current data can support, and how far each has got.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Feature</th><th>Status</th></tr></thead>
+    <thead><tr><th>Feature</th><th>State</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Road history: jobs over time on one road</td><td><span class="tag ok">Live</span></td></tr>
-      <tr><td>Job evidence: contractor, payments, source documents</td><td><span class="tag ok">Live</span></td></tr>
-      <tr><td>DLP watchlist: roads where the contractor is still liable</td><td><span class="tag ok">Live</span> DLP dates on 83% of Road History reads</td></tr>
-      <tr><td>Review queue: links ranked by confidence, with flags</td><td><span class="tag ok">Live</span> <a href="/wiki/review">/wiki/review</a></td></tr>
-      <tr><td>Money trail: sanction → contract → paid</td><td><span class="tag warn">Partial</span> sanction and completion read; contract value thin</td></tr>
-      <tr><td>Delivery timeline: sanction → WO → completion → DLP end</td><td><span class="tag warn">Partial</span></td></tr>
-      <tr><td>Document quality: missing, blank, duplicate, misfiled</td><td><span class="tag">Not started</span></td></tr>
+      <tr><td>Road history: jobs over time on one road</td><td class="state">Live</td><td></td></tr>
+      <tr><td>Job evidence: contractor, payments, source documents</td><td class="state">Live</td><td></td></tr>
+      <tr><td>Defect liability list: roads where the contractor must still repair defects</td><td class="state">Live</td><td>Defect liability dates on 83% of Road History reads</td></tr>
+      <tr><td>Review queue: links ranked by confidence, with flags</td><td class="state">Live</td><td><a href="/wiki/review">Extraction review</a></td></tr>
+      <tr><td>Money trail: sanction, contract, payment</td><td class="state warn">Partial</td><td>Sanction and completion read. Few contract values.</td></tr>
+      <tr><td>Delivery timeline: sanction, work order, completion, end of defect liability</td><td class="state warn">Partial</td><td></td></tr>
+      <tr><td>Document quality: missing, blank, duplicate or misfiled</td><td class="state">Not started</td><td></td></tr>
     </tbody>
   </table></div>
-  <h3>Not safe to claim yet</h3>
+</section>
+
+<section id="claims">
+  <h2>Claims we cannot support yet</h2>
   <ul>
     <li>That an unlinked job had no tender.</li>
     <li>That a low-confidence tender link produced the job.</li>
     <li>A cost for one road when a package covers several.</li>
-    <li>Cost per kilometre, without an allocation method in the source.</li>
+    <li>A cost per kilometre, unless the source gives a way to split it.</li>
     <li>That a job is incomplete because a completion certificate is missing.</li>
-    <li>Single-bidder tenders: KPPP <code>numBidders</code> counts the winner only.</li>
-    <li>Fraud, overpayment or breach from one mismatched document.</li>
+    <li>That a tender had a single bidder. KPPP <code>numBidders</code> counts the winner only.</li>
+    <li>Fraud, overpayment or breach, from one mismatched document.</li>
   </ul>
 </section>
 

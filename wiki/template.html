@@ -4,125 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>PED Extraction Review</title>
+<title>Extraction review · PED wiki</title>
+<link rel="stylesheet" href="/wiki/tokens.css">
 <style>
-:root {
-  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
-  --text: #1c1c1a; --muted: #6b6b65; --accent: #2457c5;
-  --ok: #1f7a4d; --ok-bg: #e3f3ea; --warn: #9a6400; --warn-bg: #fbf0d9;
-  --bad: #b3261e; --bad-bg: #fbe4e2; --none: #b8b8b0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161615; --surface: #1f1f1d; --surface-2: #2a2a27; --border: #3a3a36;
-    --text: #ececea; --muted: #a3a39c; --accent: #7aa2ff;
-    --ok: #6fd3a0; --ok-bg: #1d3a2b; --warn: #f0c060; --warn-bg: #3d3115;
-    --bad: #ff8a80; --bad-bg: #44201d; --none: #5a5a54;
-  }
-}
+/* Review tool. Tokens live in /wiki/tokens.css. */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-header { padding: 16px 20px 8px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; }
-h1 { font-size: 18px; margin: 0; }
-.badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
-  background: var(--bad-bg); color: var(--bad); padding: 2px 8px; border-radius: 99px; }
-.muted { color: var(--muted); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 8px 20px; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
-.tile:hover { border-color: var(--accent); }
-.tile .n { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.tile .l { font-size: 12px; color: var(--muted); }
-.tile.other { border-style: dashed; cursor: default; }
-.tile.other:hover { border-color: var(--border); }
-.tile .s { font-size: 11px; color: var(--muted); margin-top: 4px; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 20px; align-items: center; position: sticky; top: 0;
-  background: var(--bg); z-index: 2; border-bottom: 1px solid var(--border); }
-input, select, textarea, button { font: inherit; color: var(--text); background: var(--surface);
-  border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+  font-family: var(--font-sans); font-size: var(--fs-table); line-height: var(--lh-table); }
+a { color: var(--link); text-underline-offset: 2px; }
+b, strong { font-weight: var(--fw-semibold); }
+.muted { color: var(--text-2); }
+.small, .meta { font-size: var(--fs-meta); line-height: var(--lh-meta); }
+.meta { color: var(--text-2); margin: 0 0 var(--sp-2); }
+.mono { font-family: var(--font-mono); font-size: var(--fs-code); }
+
+.sitebar { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: baseline;
+  padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-meta); line-height: var(--lh-meta); color: var(--text-2); }
+.sitebar .name { color: var(--text); font-weight: var(--fw-semibold); text-decoration: none; }
+.intro { padding: var(--sp-6) var(--sp-5) var(--sp-3); }
+h1 { font-size: var(--fs-title); line-height: var(--lh-title); font-weight: var(--fw-semibold); margin: 0 0 var(--sp-2); }
+
+/* Each count is a link that filters the table. */
+.shortcuts { list-style: none; margin: var(--sp-3) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); }
+.shortcuts button { font: inherit; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline;
+  text-underline-offset: 2px; cursor: pointer; }
+.shortcuts .n { font-variant-numeric: tabular-nums; }
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-2) var(--sp-5); align-items: center;
+  position: sticky; top: 0; background: var(--bg); z-index: 2; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+input, select, textarea, button { font: inherit; color: var(--text); background: var(--bg);
+  border: 1px solid var(--rule-strong); border-radius: 4px; padding: var(--sp-1) var(--sp-2); }
 input[type=search] { min-width: 240px; flex: 1; max-width: 380px; }
 button { cursor: pointer; }
-button:hover { border-color: var(--accent); }
-.count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
-main { padding: 0 20px 40px; }
+button:hover { border-color: var(--text-2); }
+.count { margin-left: auto; color: var(--text-2); font-variant-numeric: tabular-nums; }
+main { padding: 0 var(--sp-5) var(--sp-7); }
 .tablewrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: var(--surface); }
-th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-2); white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--rule); vertical-align: top; }
+thead th { font-weight: var(--fw-semibold); border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
 tbody tr { cursor: pointer; }
-tbody tr:hover { background: var(--surface-2); }
-tbody tr.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
-td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
-.desc { color: var(--muted); font-size: 12px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chips { display: flex; gap: 3px; }
-.chip { font-size: 10.5px; padding: 1px 5px; border-radius: 4px; background: var(--surface-2); color: var(--none); white-space: nowrap; }
-.chip.on { background: var(--ok-bg); color: var(--ok); font-weight: 600; }
-.conf { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; }
-.conf.high { background: var(--ok-bg); color: var(--ok); }
-.conf.medium { background: var(--warn-bg); color: var(--warn); }
-.conf.low { background: var(--bad-bg); color: var(--bad); }
-.flag { display: inline-block; font-size: 11px; background: var(--warn-bg); color: var(--warn); padding: 1px 6px; border-radius: 4px; margin: 1px 2px 1px 0; }
-.rv { font-size: 11px; font-weight: 600; }
-.rv.ok { color: var(--ok); } .rv.issue { color: var(--bad); }
-.pager { display: flex; gap: 8px; align-items: center; padding: 10px 0; }
+tbody tr:hover, tbody tr.sel { background: var(--select); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.desc { color: var(--text-2); font-size: var(--fs-meta); max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 100vw); background: var(--surface);
-  border-left: 1px solid var(--border); overflow-y: auto; z-index: 5; padding: 16px 20px 40px;
-  transform: translateX(100%); transition: transform .15s; box-shadow: -8px 0 24px rgba(0,0,0,.08); }
+/* States are words first; colour only repeats them. */
+.chips { display: flex; gap: var(--sp-1); }
+.chip { font-size: var(--fs-meta); padding: 0 var(--sp-1); border: 1px solid transparent; border-radius: 4px; color: var(--text-2); white-space: nowrap; text-decoration: line-through; }
+.chip.on { color: var(--text); border-color: var(--rule-strong); text-decoration: none; }
+.conf { font-size: var(--fs-meta); }
+.conf.medium { color: var(--state-warn); }
+.conf.low { color: var(--state-bad); }
+.flag { display: inline-block; font-size: var(--fs-meta); color: var(--state-warn); border: 1px solid var(--rule-strong);
+  padding: 0 var(--sp-1); border-radius: 4px; margin: 1px var(--sp-1) 1px 0; }
+.rv { font-weight: var(--fw-semibold); }
+.rv.issue { color: var(--state-bad); }
+.pager { display: flex; gap: var(--sp-2); align-items: center; padding: var(--sp-3) 0; }
+
+/* Job detail drawer. */
+aside { position: fixed; top: 0; right: 0; bottom: 0; width: min(680px, 100vw); background: var(--bg);
+  border-left: 1px solid var(--rule-strong); overflow-y: auto; z-index: 5; padding: var(--sp-4) var(--sp-5) var(--sp-7);
+  transform: translateX(100%); transition: transform .15s; }
 aside.open { transform: none; }
-aside h2 { font-size: 17px; margin: 0 0 2px; }
-aside h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 20px 0 6px; }
+aside h2, aside h2.mono { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-semibold); margin: 0 0 var(--sp-1); }
+aside h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-semibold); margin: var(--sp-6) 0 var(--sp-2); }
+h4 { font-size: var(--fs-table); font-weight: var(--fw-semibold); margin: var(--sp-4) 0 var(--sp-2); }
 .close { position: sticky; top: 0; float: right; }
-dl { display: grid; grid-template-columns: 170px 1fr; gap: 3px 12px; margin: 0; }
-dt { color: var(--muted); font-size: 12.5px; }
+dl { display: grid; grid-template-columns: 170px 1fr; gap: var(--sp-1) var(--sp-3); margin: 0; }
+dt { color: var(--text-2); }
 dd { margin: 0; word-break: break-word; }
-.doc { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-.doc .t { font-weight: 600; margin-bottom: 6px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
-.missing { color: var(--muted); font-style: italic; }
-.review { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.review button.on.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
-.review button.on.issue { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
-textarea { width: 100%; min-height: 60px; margin-top: 8px; }
-a { color: var(--accent); }
-.small { font-size: 12px; }
-.wo { border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; }
-.wo.consultant { border-left-color: var(--none); }
-.wo-h { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-weight: 600; margin-bottom: 4px; }
+.doc { border-top: 1px solid var(--rule); padding: var(--sp-3) 0; }
+.doc .t { font-weight: var(--fw-semibold); margin-bottom: var(--sp-2); display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: baseline; }
+.doc.hl { background: var(--select); }
+.missing { color: var(--text-2); font-style: italic; }
+.review { display: flex; gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
+.review button.on { border-color: var(--text); font-weight: var(--fw-semibold); }
+.review button.on.issue { color: var(--state-bad); border-color: var(--state-bad); }
+textarea { width: 100%; min-height: 60px; margin-top: var(--sp-2); }
+.wo { border: 1px solid var(--rule); border-radius: 4px; padding: var(--sp-3); margin: 0 0 var(--sp-3); }
+.wo-h { display: flex; gap: var(--sp-2); align-items: baseline; flex-wrap: wrap; font-weight: var(--fw-semibold); margin-bottom: var(--sp-1); }
 .amt { margin-left: auto; font-variant-numeric: tabular-nums; }
-.tag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); color: var(--muted); }
-.tag.contract { background: var(--ok-bg); color: var(--ok); }
-table.facts { width: 100%; margin: 6px 0 8px; background: none; }
-table.facts th, table.facts td { border: 0; padding: 3px 6px; font-size: 13px; }
-table.facts th { background: none; width: 34%; color: var(--muted); font-weight: 500; white-space: normal; }
-table.facts tr.q td { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text); padding-top: 8px; border-bottom: 1px solid var(--border); }
-table.facts tr.clash td, table.facts tr.clash th { background: var(--warn-bg); }
+.tag { font-size: var(--fs-meta); font-weight: var(--fw-regular); color: var(--text-2); }
+table.facts { width: 100%; margin: var(--sp-2) 0; }
+table.facts th, table.facts td { border: 0; padding: var(--sp-1) var(--sp-2); }
+table.facts th:first-child, table.facts td:first-child { padding-left: 0; }
+table.facts th { width: 34%; color: var(--text-2); font-weight: var(--fw-regular); white-space: normal; }
+table.facts tr.q td { font-weight: var(--fw-semibold); padding-top: var(--sp-3); border-bottom: 1px solid var(--rule); }
 .fv + .fv { margin-top: 2px; }
-.srcs { margin-left: 4px; }
-a.src { font-size: 10.5px; text-decoration: none; padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--accent); white-space: nowrap; }
-a.src:hover { text-decoration: underline; }
+.srcs { margin-left: var(--sp-1); }
+a.src { font-size: var(--fs-meta); white-space: nowrap; }
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li { padding: 2px 0; }
-details#raw { margin-top: 20px; }
+details#raw { margin-top: var(--sp-5); }
 details#raw summary { cursor: pointer; }
-h4 { font-size: 13px; margin: 14px 0 6px; }
-.doc.hl { outline: 2px solid var(--accent); }
+details#raw summary h3 { display: inline; }
 
 @media (max-width: 700px) {
-  header, .tiles, .filters, main { padding-left: 16px; padding-right: 16px; }
+  .sitebar, .intro, .filters, main { padding-left: var(--sp-4); padding-right: var(--sp-4); }
   dl { grid-template-columns: 1fr; }
   .desc { display: none; }
 }
 </style>
 </head>
 <body>
-<header>
-  <h1>PED extraction review</h1>
-  <span class="badge">Internal · link only, do not share</span>
-  <span class="muted" id="built"></span>
-  <a href="/wiki" style="margin-left:auto">← Wiki</a>
-</header>
-<section class="tiles" id="tiles"></section>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
+<div class="intro">
+  <h1>Extraction review</h1>
+  <p class="meta" id="built"></p>
+  <p>Fields read by a model from scanned documents, for the road jobs. Select a count to filter the table. Select a row to check a job.</p>
+  <ul class="shortcuts" id="tiles"></ul>
+  <p class="meta" id="tenders-note"></p>
+</div>
 <div class="filters">
   <input type="search" id="q" placeholder="Search job, ward, contractor, description, tender…">
   <select id="f-zone"><option value="">All zones</option></select>
@@ -151,7 +147,7 @@ h4 { font-size: 13px; margin: 14px 0 6px; }
     <tbody id="rows"></tbody>
   </table>
   </div>
-  <div class="pager"><button id="prev">← Prev</button><span id="page" class="muted"></span><button id="next">Next →</button></div>
+  <div class="pager"><button id="prev">Previous</button><span id="page" class="muted"></span><button id="next">Next</button></div>
 </main>
 <aside id="detail" aria-live="polite"></aside>
 
@@ -186,7 +182,7 @@ for (const [k, l] of DOCS) {
 $("#f-doc").add(new Option("None read at all", "nothing"));
 for (const [k, l] of Object.entries(DATA.flags)) $("#f-flag").add(new Option(l, k));
 
-// Tiles: each one is a shortcut to a filter.
+// Shortcuts: each count is a link to a filter.
 function tiles() {
   const n = jobs.length;
   const linked = jobs.filter((j) => j.tender).length;
@@ -194,22 +190,20 @@ function tiles() {
   const reviewed = jobs.filter((j) => reviews[j.job]?.mark).length;
   // Total first, then largest to smallest.
   const t = [
-    ["Road jobs", n.toLocaleString("en-IN"), {}],
+    ["All road jobs", n.toLocaleString("en-IN"), {}],
     ...[
       ["Tender linked", linked, { tender: "linked" }],
       ...DOCS.map(([k, l]) => [`${l} read`, jobs.filter((j) => j.docs[k].length).length, { doc: "has:" + k }]),
       ["Flagged", flagged, { flag: "__any" }],
       ["Reviewed", reviewed, { review: "ok" }],
-    ].sort((a, b) => b[1] - a[1]).map(([l, c, f]) => [l, `${c} · ${pct(c, n)}`, f]),
+    ].sort((a, b) => b[1] - a[1]).map(([l, c, f]) => [l, `${c.toLocaleString("en-IN")} · ${pct(c, n)}`, f]),
   ];
-  // Tender records, not road jobs: a different count, so it sits apart and filters nothing.
+  // Tender records, not road jobs: a different set, so it sits apart and filters nothing.
   const T = DATA.tenders, won = T.awarded + T.evaluated;
   const loc = (x) => x.toLocaleString("en-IN");
-  $("#tiles").innerHTML = t.map(([l, v], i) => `<div class="tile" data-i="${i}"><div class="n">${v}</div><div class="l">${esc(l)}</div></div>`).join("")
-    + `<div class="tile other" title="Tender records, FY 2023-24 to 2025-26. Not the same set as the road jobs."><div class="n">${loc(won)} · ${pct(won, T.total)}</div>`
-    + `<div class="l">Road tenders, likely contractor</div>`
-    + `<div class="s">Awarded ${loc(T.awarded)} · Evaluation completed ${loc(T.evaluated)} · of ${loc(T.total)} tenders, FY 23–26</div></div>`;
-  $("#tiles").querySelectorAll(".tile[data-i]").forEach((el) => el.onclick = () => {
+  $("#tiles").innerHTML = t.map(([l, v], i) => `<li><button type="button" data-i="${i}">${esc(l)}</button> <span class="n">${v}</span></li>`).join("");
+  $("#tenders-note").textContent = `Separate set, tender records for FY 2023-24 to 2025-26: ${loc(won)} of ${loc(T.total)} road tenders (${pct(won, T.total)}) are awarded or past evaluation, so likely have a contractor. Awarded ${loc(T.awarded)}, evaluation completed ${loc(T.evaluated)}.`;
+  $("#tiles").querySelectorAll("button[data-i]").forEach((el) => el.onclick = () => {
     const f = t[+el.dataset.i][2];
     resetFilters();
     if (f.tender) $("#f-tender").value = f.tender;
@@ -256,7 +250,7 @@ function render(resetPage) {
     const m = reviews[j.job]?.mark;
     return `<tr data-job="${j.job}" class="${j.job === selected ? "sel" : ""}">
       <td><span class="mono">${j.job}</span><div class="desc" title="${esc(j.desc)}">${esc(j.desc)}</div></td>
-      <td>${esc(j.ward)}<div class="muted" style="font-size:12px">${esc(j.zone)}</div></td>
+      <td>${esc(j.ward)}<div class="muted small">${esc(j.zone)}</div></td>
       <td>${j.status === "Road" ? "Road" : "Mixed"}</td>
       <td class="num">${rs(j.paid)}</td>
       <td>${j.tender ? `<span class="conf ${j.tender_conf}">${esc(j.tender_conf || "?")}</span>` : `<span class="muted">—</span>`}</td>
@@ -362,21 +356,21 @@ function open(job) {
     ? `${nC} contract${nC === 1 ? "" : "s"}${nP ? `, ${nP} consultant / PMC order${nP === 1 ? "" : "s"}` : ""}`
     : "No work order found";
   $("#detail").innerHTML = `
-    <button class="close" id="close" aria-label="Close">✕</button>
+    <button class="close" id="close">Close</button>
     <h2 class="mono">${j.job}</h2>
     <div class="muted">${esc(j.ward)} (ward ${esc(j.ward_no)}, scheme ${esc(j.scheme)}) · ${esc(j.zone)} · FY${esc(j.fy)} · ${esc(j.status)}</div>
 
     <h3>Review</h3>
     <div class="review">
-      <button class="ok ${r.mark === "ok" ? "on" : ""}" data-m="ok">✓ Looks right</button>
-      <button class="issue ${r.mark === "issue" ? "on" : ""}" data-m="issue">⚑ Has an issue</button>
+      <button class="ok ${r.mark === "ok" ? "on" : ""}" data-m="ok">Looks right</button>
+      <button class="issue ${r.mark === "issue" ? "on" : ""}" data-m="issue">Has an issue</button>
       <button data-m="">Clear</button>
-      <span class="muted" style="font-size:12px">Saved in this browser only. “Export reviews”, then save the file into review/. Jobs marked Issue stay off the site at the next build.</span>
+      <span class="muted small">Saved in this browser only. “Export reviews”, then save the file into review/. Jobs marked Issue stay off the site at the next build.</span>
     </div>
     <textarea id="note" placeholder="Note: what is wrong, what to fix">${esc(r.note || "")}</textarea>
     ${j.flags.length ? `<h3>Flags</h3>${j.flags.map((f) => `<span class="flag">${esc(DATA.flags[f])}</span>`).join("")}` : ""}
 
-    <h3>1 · The job, from the bills</h3>
+    <h3>The job, from the bills</h3>
     <dl>
       <dt>Description</dt><dd>${esc(j.desc)}</dd>
       <dt>Contractors paid</dt><dd>${esc(j.contractors)}</dd>
@@ -387,18 +381,18 @@ function open(job) {
         ${j.tender ? ` <span class="conf ${j.tender_conf}">${esc(j.tender_conf)}</span><div class="muted small">${esc(j.tender_method)}</div>` : ""}</dd>
     </dl>
 
-    <h3>2 · Work orders · ${woLine}</h3>
+    <h3>Work orders: ${woLine}</h3>
     <p class="muted small">Bills carry the job number only, so money stays at job level. Each card below is one work order, largest first. Its facts come from the documents that print its WO number, or name its contractor. Click a source tag to see the document.</p>
     ${j.wos.map(woCard).join("")}
 
-    ${j.loose.length ? `<h3>3 · Not tied to a work order · ${j.loose.length}</h3>
+    ${j.loose.length ? `<h3>Not tied to a work order (${j.loose.length})</h3>
       <ul class="plain">${j.loose.map(([k, i, why]) => `<li>${chip(k, i)} <span class="muted">${esc(why)}</span></li>`).join("")}</ul>` : ""}
 
-    ${j.other_job.length ? `<h3>4 · Probably not this job · ${j.other_job.length}</h3>
+    ${j.other_job.length ? `<h3>Probably not this job (${j.other_job.length})</h3>
       <p class="muted small">The page prints a different job number. Likely filed under the wrong job.</p>
       <ul class="plain">${j.other_job.map(([k, i, p]) => `<li>${chip(k, i)} <span class="muted">page says</span> <span class="mono">${esc(p)}</span></li>`).join("")}</ul>` : ""}
 
-    <details id="raw"><summary><h3 style="display:inline">All documents, as read</h3></summary>${rawDocs(j)}</details>`;
+    <details id="raw"><summary><h3>All documents, as read</h3></summary>${rawDocs(j)}</details>`;
   $("#detail").classList.add("open");
   $("#detail").scrollTop = 0;
   $("#close").onclick = closeDetail;

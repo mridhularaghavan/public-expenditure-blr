@@ -8,93 +8,101 @@
 <link rel="stylesheet" href="/wiki/wiki.css">
 </head>
 <body>
-<header>
-  <h1>PED wiki: Documents</h1>
-  <span class="badge">Internal · link only, do not share</span>
-  <span class="muted">As of 31 October 2026</span>
-</header>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
 
 <div class="layout">
-<nav class="toc" aria-label="Wiki"></nav>
+<nav class="toc" aria-label="Wiki pages"></nav>
 
 <main>
+<h1>Documents</h1>
+<p class="meta">Updated 31 October 2026</p>
+
+<p>BBMP files each document under a slot, such as Work Order or Agreement. Every filename starts with the slot code, for example <code>WO-7</code>. Reading that code classifies 99% of 132,288 files without downloading them. The slot shows where the uploader put a file. It does not prove what the file contains.</p>
 
 <section id="docs">
-  <h2>Documents</h2>
-  <p class="lede">Every filename starts with a slot code. It parses 99% of 132,288 files, free. The slot says where the uploader put a file — not proof of what is inside.</p>
-
-  <h3>Read so far, for the 2,133 road jobs</h3>
+  <h2>Documents read</h2>
+  <p>Documents read for the 2,133 road jobs.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Document</th><th>Slot</th><th class="num">Jobs read</th><th>Main yield</th></tr></thead>
+    <thead><tr><th>Document</th><th>Slot</th><th class="num">Jobs read</th><th>Main fields</th></tr></thead>
     <tbody>
-      <tr><td>Work order</td><td><code>WO-7</code></td><td class="num">1,005</td><td>WO number, tender link</td></tr>
+      <tr><td>Work order</td><td><code>WO-7</code></td><td class="num">1,005</td><td>Work-order number, tender link</td></tr>
       <tr><td>Agreement</td><td><code>WO-6</code></td><td class="num">984</td><td>Tender indent, contract value</td></tr>
       <tr><td>Completion certificate</td><td><code>WB-CC</code></td><td class="num">848</td><td>Start, finish, final cost</td></tr>
-      <tr><td>Road History</td><td><code>WB-RH</code></td><td class="num">791</td><td>Street id, coordinates, DLP, sanctioned amount</td></tr>
-      <tr><td>Sanction</td><td><code>WO-2</code></td><td class="num">569</td><td>Sanction date, authority, amount</td></tr>
-      <tr><td>Tender notification</td><td><code>WO-9</code></td><td class="num">388</td><td>Tender indent (scans, unlinked jobs only)</td></tr>
-      <tr><td>Measurement Book, Quality report</td><td><code>WB-MB</code> <code>WB-QC</code></td><td class="num">0</td><td><span class="tag">Classified, unread</span></td></tr>
+      <tr><td>Road History</td><td><code>WB-RH</code></td><td class="num">791</td><td>Street id, coordinates, defect liability dates, sanctioned amount</td></tr>
+      <tr><td>Administrative sanction</td><td><code>WO-2</code></td><td class="num">569</td><td>Sanction date, authority, amount</td></tr>
+      <tr><td>Tender notification</td><td><code>WO-9</code></td><td class="num">388</td><td>Tender indent. Scans of unlinked jobs only.</td></tr>
+      <tr><td>Measurement Book, Quality report</td><td><code>WB-MB</code>, <code>WB-QC</code></td><td class="num">0</td><td>Classified, not read</td></tr>
     </tbody>
   </table></div>
 
-  <div class="callout bad">
-    <p><b>Never publish WO-11, WO-12, WO-13.</b> PAN cards, GST certificates, trade licences — 16,583 files. A PAN card carries a photo and a date of birth. Not downloaded, not read, not linked. Contractor name and registration number stay; they are public.</p>
+  <div class="caution">
+    <p><b>Never publish slots <code>WO-11</code>, <code>WO-12</code> or <code>WO-13</code>.</b> They hold contractor PAN cards, GST certificates and trade licences: 16,583 files. A PAN card shows a photo and a date of birth. These files are not downloaded, read or linked. The contractor’s name and registration number are public and stay on the site.</p>
   </div>
+</section>
+
+<section id="priorities">
+  <h2>Extraction priorities</h2>
+  <p>Slots grouped by how much they add to the public record.</p>
 
   <details open>
-    <summary>Priority 1 — the core public record</summary>
+    <summary>Priority 1: the core public record</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Slot</th><th>Document</th><th>Fields to extract</th></tr></thead>
       <tbody>
-        <tr><td><code>WO-JC</code></td><td>Job code certificate</td><td>Job number, description, ward, budget head. Identity check.</td></tr>
-        <tr><td><code>WO-1</code></td><td>Estimate</td><td>Expected amount, quantities, rates, scope, reason.</td></tr>
-        <tr><td><code>WO-2</code></td><td>Administrative sanction</td><td>Date, authority, amount, budget head.</td></tr>
-        <tr><td><code>WO-3</code></td><td>Technical sanction</td><td>Approval number, date, amount, authority.</td></tr>
-        <tr><td><code>WO-4</code></td><td>Schedule B / BoQ</td><td>Items, quantities, rates; sometimes the tender indent.</td></tr>
-        <tr><td><code>WO-6</code></td><td>Agreement</td><td>Contractor, price, agreement no., time allowed, tender reference.</td></tr>
-        <tr><td><code>WO-7</code></td><td>Work order</td><td>Official WO number, date, contractor, start, completion period.</td></tr>
-        <tr><td><code>WO-9</code></td><td>Tender notification</td><td>Tender number or indent, dates, estimated value.</td></tr>
-        <tr><td><code>WB-RH</code></td><td>Road History</td><td>Street id, coordinates, dates, contractor, sanctioned amount, DLP.</td></tr>
-        <tr><td><code>WB-MB</code></td><td>Measurement Book</td><td>What was actually measured on site.</td></tr>
-        <tr><td><code>WB-CC</code></td><td>Completion certificate</td><td>Start, completion, final cost, savings or excess.</td></tr>
+        <tr><td><code>WO-JC</code></td><td>Job code certificate</td><td>Job number, description, ward, budget head. Confirms identity.</td></tr>
+        <tr><td><code>WO-1</code></td><td>Estimate</td><td>Expected amount, quantities, rates, scope, reason</td></tr>
+        <tr><td><code>WO-2</code></td><td>Administrative sanction</td><td>Date, authority, amount, budget head</td></tr>
+        <tr><td><code>WO-3</code></td><td>Technical sanction</td><td>Approval number, date, amount, authority</td></tr>
+        <tr><td><code>WO-4</code></td><td>Bill of Quantities (Schedule B)</td><td>Items, quantities, rates; sometimes the tender indent</td></tr>
+        <tr><td><code>WO-6</code></td><td>Agreement</td><td>Contractor, price, agreement number, time allowed, tender reference</td></tr>
+        <tr><td><code>WO-7</code></td><td>Work order</td><td>Official work-order number, date, contractor, start, completion period</td></tr>
+        <tr><td><code>WO-9</code></td><td>Tender notification</td><td>Tender number or indent, dates, estimated value</td></tr>
+        <tr><td><code>WB-RH</code></td><td>Road History</td><td>Street id, coordinates, dates, contractor, sanctioned amount, defect liability period</td></tr>
+        <tr><td><code>WB-MB</code></td><td>Measurement Book</td><td>What was measured on site</td></tr>
+        <tr><td><code>WB-CC</code></td><td>Completion certificate</td><td>Start, completion, final cost, savings or excess</td></tr>
       </tbody>
     </table></div>
   </details>
 
   <details>
-    <summary>Priority 2 — verify delivery and payment</summary>
+    <summary>Priority 2: checks on delivery and payment</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Slot</th><th>Document</th><th>Fields to extract</th></tr></thead>
       <tbody>
         <tr><td><code>WB-Bill</code></td><td>Bill form</td><td>Amount claimed, deductions, payable. Reconcile with payments.</td></tr>
-        <tr><td><code>WB-QC</code></td><td>Quality report</td><td>Test, material, result, date, lab, pass/fail.</td></tr>
-        <tr><td><code>WB-IR</code></td><td>Inspection report</td><td>Date, officer, defects, action.</td></tr>
-        <tr><td><code>WB-photo1/2/3</code></td><td>Before, during, after photos</td><td>Stage, date, printed GPS stamp. Keep the original.</td></tr>
-        <tr><td><code>WB-Ot</code></td><td>Other</td><td>Split by filename: extension of time, extra MB, notes, sketches, royalty.</td></tr>
-        <tr><td><code>BA</code></td><td>Bill annexure</td><td>Mixed. Classify before extraction.</td></tr>
+        <tr><td><code>WB-QC</code></td><td>Quality report</td><td>Test, material, result, date, lab, pass or fail</td></tr>
+        <tr><td><code>WB-IR</code></td><td>Inspection report</td><td>Date, officer, defects, action</td></tr>
+        <tr><td><code>WB-photo1/2/3</code></td><td>Photos before, during and after</td><td>Stage, date, printed GPS stamp. Keep the original.</td></tr>
+        <tr><td><code>WB-Ot</code></td><td>Other</td><td>Split by filename: time extension, extra measurements, notes, sketches, royalty</td></tr>
+        <tr><td><code>BA</code></td><td>Bill annexure</td><td>Mixed contents. Classify before extraction.</td></tr>
       </tbody>
     </table></div>
   </details>
 
   <details>
-    <summary>Priority 3 — special questions only</summary>
+    <summary>Priority 3: special questions only</summary>
     <div class="tablewrap"><table>
       <thead><tr><th>Slot</th><th>Document</th><th>Use</th></tr></thead>
       <tbody>
-        <tr><td><code>WO-8</code></td><td>DPR / PMC work order</td><td>Design or consultant context. Often placeholders.</td></tr>
-        <tr><td><code>WO-10</code></td><td>PMC work order</td><td>Consultant appointment. Often placeholders.</td></tr>
-        <tr><td><code>Pmc</code></td><td>PMC report</td><td>Consultant progress or inspection.</td></tr>
-        <tr><td><code>WB-Chart</code></td><td>Bar chart, lead chart, sketch</td><td>Planned sequence, site sketch.</td></tr>
-        <tr><td><code>WB-GSTInv</code></td><td>GST invoice</td><td>Tax reconciliation. Low story value.</td></tr>
-        <tr><td><code>WO-5</code></td><td>Second Schedule B</td><td>Usually a duplicate. Check WO-4 first.</td></tr>
+        <tr><td><code>WO-8</code></td><td>Design or consultant work order</td><td>Design or consultant context. Often placeholders.</td></tr>
+        <tr><td><code>WO-10</code></td><td>Project consultant work order</td><td>Consultant appointment. Often placeholders.</td></tr>
+        <tr><td><code>Pmc</code></td><td>Project consultant report</td><td>Consultant progress or inspection</td></tr>
+        <tr><td><code>WB-Chart</code></td><td>Bar chart, lead chart, sketch</td><td>Planned sequence, site sketch</td></tr>
+        <tr><td><code>WB-GSTInv</code></td><td>GST invoice</td><td>Tax reconciliation. Adds little to the public record.</td></tr>
+        <tr><td><code>WO-5</code></td><td>Second Schedule B</td><td>Usually a duplicate. Check <code>WO-4</code> first.</td></tr>
       </tbody>
     </table></div>
   </details>
+</section>
 
-  <h3>File traps</h3>
+<section id="problems">
+  <h2>File problems</h2>
   <ul>
-    <li>Placeholders exist in Kannada: <code>kali.pdf</code> = ಖಾಲಿ, "empty".</li>
-    <li>A missing file can be an Apache 404 page saved as <code>.pdf</code> (~283 bytes).</li>
+    <li>Some placeholders are in Kannada: <code>kali.pdf</code> is ಖಾಲಿ, “empty”. An English-only filter misses them.</li>
+    <li>A missing file can be a web-server error page saved as <code>.pdf</code>, about 283 bytes.</li>
     <li>Most files are scans. Never trust a text layer.</li>
   </ul>
 </section>

@@ -8,111 +8,117 @@
 <link rel="stylesheet" href="/wiki/wiki.css">
 </head>
 <body>
-<header>
-  <h1>PED wiki: Parks and lakes</h1>
-  <span class="badge">Internal · link only, do not share</span>
-  <span class="muted">As of 31 October 2026</span>
-</header>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
 
 <div class="layout">
-<nav class="toc" aria-label="Wiki"></nav>
+<nav class="toc" aria-label="Wiki pages"></nav>
 
 <main>
+<h1>Parks and lakes</h1>
+<p class="meta">Updated 31 October 2026</p>
+
+<p>Five core documents were read for every parks and lakes job that has a document list. These jobs are not road work, so they sit outside the 2,133 road jobs.</p>
 
 <section id="pl-summary">
-  <h2>Parks and lakes: the answer</h2>
-  <p class="lede">Five core documents read for every parks and lakes job with a document list. Not road work; outside V1 scope.</p>
-  <div class="tiles">
-    <div class="tile"><div class="n">159</div><div class="l">Parks jobs</div><div class="s">71 have a document list</div></div>
-    <div class="tile"><div class="n">359</div><div class="l">Lakes jobs</div><div class="s">266 have a document list</div></div>
-    <div class="tile ok"><div class="n">2,405</div><div class="l">Files read</div><div class="s">1 error · about $1.00</div></div>
-    <div class="tile ok"><div class="n">172</div><div class="l">Linked to a KPPP tender</div><div class="s">parks 39 · lakes 133</div></div>
-  </div>
-  <div class="callout warn">
-    <p><b>Still unknown:</b> the tender for 120 parks jobs and 226 lakes jobs. An unlinked job is <b>unknown</b>. It is not proof of "no tender".</p>
-  </div>
+  <h2>Coverage</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measure</th><th class="num">Parks</th><th class="num">Lakes</th></tr></thead>
+    <tbody>
+      <tr><td>Jobs</td><td class="num">159</td><td class="num">359</td></tr>
+      <tr><td>Jobs with a document list</td><td class="num">71</td><td class="num">266</td></tr>
+      <tr><td>Jobs linked to a KPPP tender</td><td class="num">39</td><td class="num">133</td></tr>
+      <tr><td>Jobs with no tender link</td><td class="num">120</td><td class="num">226</td></tr>
+    </tbody>
+  </table></div>
+  <p>2,405 files were read, with 1 error, for about $1.00. A job with no tender link is unknown, not proof that there was no tender.</p>
 </section>
 
 <section id="pl-fields">
-  <h2>What each job got</h2>
-  <p class="lede">Jobs with the field, out of jobs with a document list. A copy of a file on another job counts for both.</p>
+  <h2>Fields extracted</h2>
+  <p>Jobs with each field, out of jobs with a document list. A file copied onto another job counts for both jobs.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Field</th><th>From</th><th class="num">Parks (of 71)</th><th class="num">Lakes (of 266)</th></tr></thead>
+    <thead><tr><th>Field</th><th>Source document</th><th class="num">Parks (of 71)</th><th class="num">Lakes (of 266)</th></tr></thead>
     <tbody>
-      <tr><td>Work-order number</td><td><code>WO-7</code></td><td class="num">67</td><td class="num">265</td></tr>
-      <tr><td>Contract value</td><td><code>WO-6</code> <code>WO-7</code></td><td class="num">70</td><td class="num">266</td></tr>
-      <tr><td>Sanctioned amount</td><td><code>WO-2</code></td><td class="num">64</td><td class="num">263</td></tr>
-      <tr><td>Park or lake name</td><td>any</td><td class="num">60</td><td class="num">262</td></tr>
-      <tr><td>Tender number or indent printed</td><td><code>WO-7</code> <code>WO-6</code> <code>WO-9</code></td><td class="num">43</td><td class="num">139</td></tr>
-      <tr><td>Final cost</td><td><code>WB-CC</code></td><td class="num">38</td><td class="num">55</td></tr>
-      <tr><td>Completion date</td><td><code>WB-CC</code></td><td class="num">28</td><td class="num">56</td></tr>
+      <tr><td>Work-order number</td><td>Work Order (<code>WO-7</code>)</td><td class="num">67</td><td class="num">265</td></tr>
+      <tr><td>Contract value</td><td>Agreement (<code>WO-6</code>), Work Order (<code>WO-7</code>)</td><td class="num">70</td><td class="num">266</td></tr>
+      <tr><td>Sanctioned amount</td><td>Administrative sanction (<code>WO-2</code>)</td><td class="num">64</td><td class="num">263</td></tr>
+      <tr><td>Park or lake name</td><td>Any</td><td class="num">60</td><td class="num">262</td></tr>
+      <tr><td>Tender number or indent</td><td><code>WO-7</code>, <code>WO-6</code>, Tender notification (<code>WO-9</code>)</td><td class="num">43</td><td class="num">139</td></tr>
+      <tr><td>Final cost</td><td>Completion certificate (<code>WB-CC</code>)</td><td class="num">38</td><td class="num">55</td></tr>
+      <tr><td>Completion date</td><td>Completion certificate (<code>WB-CC</code>)</td><td class="num">28</td><td class="num">56</td></tr>
     </tbody>
   </table></div>
   <ul>
-    <li><b>Completion is thin for lakes.</b> Most lake jobs list a Completion Certificate slot, but it is a placeholder.</li>
-    <li>Lake jobs are mostly yearly upkeep ("Annual maintenance of X lake"). One lake has several jobs.</li>
+    <li>Few lake jobs have a completion date. Most list a Completion Certificate slot, but the file is a placeholder.</li>
+    <li>Most lake jobs are yearly upkeep, such as “Annual maintenance of X lake”. One lake can have several jobs.</li>
   </ul>
 </section>
 
 <section id="pl-tenders">
   <h2>Tender links</h2>
-  <p class="lede">Same rules as roads. An indent counts only when exactly one BBMP tender carries it.</p>
+  <p>The rules match the road jobs. An indent counts only when exactly one BBMP tender carries it.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Confidence</th><th class="num">Parks</th><th class="num">Lakes</th><th>Test</th></tr></thead>
     <tbody>
-      <tr><td><span class="tag ok">High</span></td><td class="num">20</td><td class="num">105</td><td>KPPP winner matches the contractor (WO-7, WO-6), or KPPP title matches the bill (WO-9).</td></tr>
-      <tr><td><span class="tag warn">Medium</span></td><td class="num">11</td><td class="num">27</td><td>No KPPP bidder data, or title partly matches.</td></tr>
-      <tr><td><span class="tag bad">Low</span></td><td class="num">8</td><td class="num">1</td><td>Winner or title differs. A lead, not a fact.</td></tr>
+      <tr><td>High</td><td class="num">20</td><td class="num">105</td><td>KPPP winner matches the contractor (<code>WO-7</code>, <code>WO-6</code>), or KPPP title matches the bill (<code>WO-9</code>)</td></tr>
+      <tr><td>Medium</td><td class="num">11</td><td class="num">27</td><td>No KPPP bidder data, or the title partly matches</td></tr>
+      <tr><td class="state bad">Low</td><td class="num">8</td><td class="num">1</td><td>Winner or title differs. Treat as a lead, not a fact.</td></tr>
       <tr class="total"><td>Linked</td><td class="num">39 of 159 (25%)</td><td class="num">133 of 359 (37%)</td><td></td></tr>
     </tbody>
   </table></div>
   <ul>
-    <li>Links came from WO-7 (101), WO-9 (76) and WO-6 (5). Some jobs are linked by more than one.</li>
+    <li>Links came from <code>WO-7</code> (101), <code>WO-9</code> (76) and <code>WO-6</code> (5). Some jobs have more than one.</li>
     <li>8 jobs link to more than one tender. Not yet checked.</li>
-    <li>Linked share is higher than roads (22%) because more of these jobs have a document list.</li>
+    <li>The linked share is higher than for roads (22%), because more of these jobs have a document list.</li>
   </ul>
 </section>
 
 <section id="pl-names">
   <h2>Park and lake names</h2>
-  <p class="lede">Every document was asked for the park or lake it is about. This is how lakes can be placed without coordinates.</p>
-  <div class="tiles">
-    <div class="tile"><div class="n">576</div><div class="l">Raw spellings</div><div class="s">WO-7, WO-6, WO-2, Completion; WO-9 as fallback</div></div>
-    <div class="tile ok"><div class="n">266</div><div class="l">Lakes after merging</div><div class="s">230 high · 36 medium</div></div>
-    <div class="tile ok"><div class="n">261</div><div class="l">Lakes jobs with a named lake</div><div class="s">106 one lake · 155 several</div></div>
-    <div class="tile ok"><div class="n">81%</div><div class="l">Names confirmed by the bill</div><div class="s">484 of 594 lake–job pairs</div></div>
-  </div>
-  <h3>How spellings merge</h3>
+  <p>Each document was asked which park or lake it covers. The name lets us place a lake without coordinates.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measure</th><th class="num">Count</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Spellings read</td><td class="num">576</td><td>From <code>WO-7</code>, <code>WO-6</code>, <code>WO-2</code> and Completion. <code>WO-9</code> only when nothing else names the lake.</td></tr>
+      <tr><td>Lakes after merging spellings</td><td class="num">266</td><td>230 high confidence, 36 medium</td></tr>
+      <tr><td>Lake jobs with a named lake</td><td class="num">261</td><td>106 name one lake, 155 name several</td></tr>
+      <tr><td>Lake–job pairs confirmed by the bill</td><td class="num">484 of 594</td><td>81%. The lake name appears in BBMP’s own bill description.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Spelling merge rules</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Rule</th><th>Example</th><th>Confidence</th></tr></thead>
     <tbody>
-      <tr><td>Same letters once case, spaces, punctuation, "lake / kere" and doubled letters are dropped</td><td>"Doddane Kundi lake" = "Doddanekundi Lake"</td><td><span class="tag ok">High</span></td></tr>
-      <tr><td>Typo only: a letter or two added or dropped, a vowel for a vowel, c for k</td><td>"Mestripalya" = "Mesthripalya"</td><td><span class="tag warn">Medium</span></td></tr>
-      <tr><td>Bracketed name that is itself a known lake</td><td>"Lingadeeranahalli (Handrahalli) Lake" joins Handrahalli</td><td><span class="tag warn">Medium</span></td></tr>
-      <tr><td><b>Never merged:</b> a consonant swapped</td><td>"Kundalahalli" ≠ "Kundanahalli" · "Ambalipura Kelagina" ≠ "Ambalipura Melina"</td><td>—</td></tr>
-      <tr><td><b>Never merged:</b> different numbers</td><td>"Panathur lake-1" ≠ "Panathur lake-2"</td><td>—</td></tr>
+      <tr><td>Same letters after removing case, spaces, punctuation, “lake” or “kere”, and doubled letters</td><td>“Doddane Kundi lake” = “Doddanekundi Lake”</td><td>High</td></tr>
+      <tr><td>Typo only: one or two letters added or dropped, a vowel for a vowel, c for k</td><td>“Mestripalya” = “Mesthripalya”</td><td>Medium</td></tr>
+      <tr><td>A bracketed name that is itself a known lake</td><td>“Lingadeeranahalli (Handrahalli) Lake” joins Handrahalli</td><td>Medium</td></tr>
+      <tr><td>Never merged: a consonant swapped</td><td>“Kundalahalli” ≠ “Kundanahalli”; “Ambalipura Kelagina” ≠ “Ambalipura Melina”</td><td>—</td></tr>
+      <tr><td>Never merged: different numbers</td><td>“Panathur lake-1” ≠ “Panathur lake-2”</td><td>—</td></tr>
     </tbody>
   </table></div>
   <ul>
-    <li><b>WO-9 names are left out</b> when another document names the lake. A notification often lists a whole package of lakes.</li>
-    <li><b>Confirmed by the bill</b> = the lake name appears in BBMP's own bill description for that job.</li>
-    <li>The rules prefer a missed merge to a wrong one. A few true pairs stay apart, e.g. "Nelgadrahalli" and "Nelagadaranahalli". Check the 36 medium merges before publishing.</li>
-    <li>Most jobs: Handrahalli (10, includes Lingadeeranahalli), Chinnappanahalli (6), Herohalli (6), Avalahalli, Dasarahalli, Deepanjali, Kammagondanahalli (5 each).</li>
-    <li>Parks names are often a locality, not a park. The photo GPS stamp is the better way to place them. Not read yet.</li>
+    <li>Tender notification names are left out when another document names the lake. A notification often lists a whole package of lakes.</li>
+    <li>The rules prefer a missed merge to a wrong one. A few true pairs stay apart, for example “Nelgadrahalli” and “Nelagadaranahalli”. Check the 36 medium merges before publication.</li>
+    <li>Lakes with the most jobs: Handrahalli (10, including Lingadeeranahalli), Chinnappanahalli (6), Herohalli (6), then Avalahalli, Dasarahalli, Deepanjali and Kammagondanahalli (5 each).</li>
+    <li>Park names are often a locality, not a park. The GPS stamp on site photos would place parks better. It is not read yet.</li>
   </ul>
 </section>
 
 <section id="pl-files">
   <h2>Files</h2>
   <div class="tablewrap"><table>
-    <thead><tr><th>File</th><th>What</th></tr></thead>
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
     <tbody>
-      <tr><td><code>pipeline/parks_lakes/state.json</code></td><td>Every file read, with the model's answer.</td></tr>
-      <tr><td><code>pipeline/parks_lakes/tender_links.json</code></td><td>Tender links, with method and confidence.</td></tr>
-      <tr><td><code>pipeline/parks_lakes/summary.json</code></td><td>The numbers on this page.</td></tr>
-      <tr><td><code>pipeline/parks_lakes/link_tenders.py</code></td><td>Builds both. Main Mac only (needs <code>tenders.parquet</code>).</td></tr>
-      <tr><td><code>pipeline/parks_lakes/lakes.json</code></td><td>One row per lake: name, spellings, jobs, confidence. Plus job → lakes.</td></tr>
-      <tr><td><code>pipeline/parks_lakes/merge_lake_names.py</code></td><td>Builds <code>lakes.json</code>.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/state.json</code></td><td>Every file read, with the model’s answer</td></tr>
+      <tr><td><code>pipeline/parks_lakes/tender_links.json</code></td><td>Tender links, with method and confidence</td></tr>
+      <tr><td><code>pipeline/parks_lakes/summary.json</code></td><td>The figures on this page</td></tr>
+      <tr><td><code>pipeline/parks_lakes/link_tenders.py</code></td><td>Builds the two files above. Runs on the main Mac only, because it needs <code>tenders.parquet</code>.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/lakes.json</code></td><td>One row per lake: name, spellings, jobs, confidence. Also a job-to-lakes list.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/merge_lake_names.py</code></td><td>Builds <code>lakes.json</code></td></tr>
     </tbody>
   </table></div>
 </section>

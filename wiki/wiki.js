@@ -8,7 +8,7 @@ const PAGES = [
   ["roads", "Roads and the map"],
   ["parks-lakes", "Parks and lakes"],
   ["documents", "Documents"],
-  ["build", "What we can build"]
+  ["build", "Product options"]
 ];
 const here = location.pathname.replace(/\/$/, "").replace(/\.html$/, "").split("/").pop();
 const slug = here === "wiki" || here === "index" ? "" : here;

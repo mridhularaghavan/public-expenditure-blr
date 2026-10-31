@@ -8,56 +8,91 @@
 <link rel="stylesheet" href="/wiki/wiki.css">
 </head>
 <body>
-<header>
-  <h1>PED wiki: Overview</h1>
-  <span class="badge">Internal · link only, do not share</span>
-  <span class="muted">As of 31 October 2026</span>
-</header>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
 
 <div class="layout">
-<nav class="toc" aria-label="Wiki"></nav>
+<nav class="toc" aria-label="Wiki pages"></nav>
 
 <main>
+<h1>Overview</h1>
+<p class="meta">Updated 31 October 2026</p>
 
-<section id="minute">
-  <h2>The answer in one minute</h2>
-  <p class="lede">Three data layers, joined by the job number. The road list is now frozen. Tender links now come from documents, not text matching.</p>
-  <ul>
-    <li><b>Payments:</b> what BBMP paid, to whom, under which job number.</li>
-    <li><b>Tenders:</b> what BBMP invited bids for (KPPP).</li>
-    <li><b>Documents:</b> the paper trail, estimate to completion.</li>
-  </ul>
-  <div class="tiles">
-    <div class="tile"><div class="n">4,581</div><div class="l">Job numbers, FY 23–26</div><div class="s">payments_live, bills to 31 Jul 2026</div></div>
-    <div class="tile ok"><div class="n">2,133</div><div class="l">Road jobs (frozen v1)</div><div class="s">Road 654 + Mixed 1,479</div></div>
-    <div class="tile ok"><div class="n">468</div><div class="l">Linked to a KPPP tender</div><div class="s">22% of 2,133 · from documents</div></div>
-    <div class="tile ok"><div class="n">1,759</div><div class="l">Official work orders</div><div class="s">on 1,035 jobs · read from WO-7</div></div>
-    <div class="tile"><div class="n">847</div><div class="l">Works on the live map</div><div class="s">177 wards · 10,235 segments</div></div>
-    <div class="tile warn"><div class="n">1,132</div><div class="l">Road jobs with no document list</div><div class="s">the ceiling on every document step</div></div>
-  </div>
-  <div class="callout warn">
-    <p><b>Still unknown:</b> which tender produced the other 1,665 road jobs. An unlinked job is <b>unknown</b>. It is not proof of "no tender".</p>
+<p>This wiki records what the team has extracted from BBMP records, where each figure comes from and what is still unchecked. Use it to catch up on the project, or to check a figure before you quote it.</p>
+
+<section id="sources">
+  <h2>Data sources</h2>
+  <p>The project joins three sources. A job number links them. A job number is BBMP’s code for one work, in the form ward–year–serial, for example <code>115-23-000014</code>.</p>
+  <dl>
+    <dt>Payments</dt>
+    <dd>Bills BBMP paid: the contractor, the amount and the payment date. File: <code>payments_live</code>, bills up to 31 July 2026.</dd>
+    <dt>Tenders</dt>
+    <dd>Works BBMP invited bids for, from the Karnataka Public Procurement Portal (KPPP).</dd>
+    <dt>Documents</dt>
+    <dd>The paper trail for each work, from estimate to completion certificate. BBMP lists these by job number.</dd>
+  </dl>
+  <p>A job number is not unique on its own. The same number can belong to two works in different ward schemes. Join records on the job number plus the office family: the engineer’s office and the assistant offices that bill under it.</p>
+</section>
+
+<section id="numbers">
+  <h2>Key numbers</h2>
+  <p>Road jobs are the frozen list of 28 October 2026 (version 1).</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measure</th><th class="num">Count</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Job numbers in the payments file, financial years 2023–26</td><td class="num">4,581</td><td>All work types</td></tr>
+      <tr><td>Road jobs</td><td class="num">2,133</td><td>654 road only; 1,479 mixed packages that include road work</td></tr>
+      <tr><td>Road jobs linked to a KPPP tender</td><td class="num">468</td><td>22% of road jobs. Read from documents.</td></tr>
+      <tr><td>Official work orders found</td><td class="num">1,759</td><td>On 1,035 jobs. Read from Work Order letters (<code>WO-7</code>).</td></tr>
+      <tr><td>Works on the public map</td><td class="num">847</td><td>177 wards, 10,235 road segments</td></tr>
+      <tr><td>Road jobs with no document list</td><td class="num">1,132</td><td>No document can be read for these jobs</td></tr>
+    </tbody>
+  </table></div>
+  <div class="caution">
+    <p><b>Caution:</b> a missing tender link does not mean the work had no tender. 1,665 road jobs have no link yet. Report them as unknown.</p>
   </div>
 </section>
 
-<section id="today">
-  <h2>Status today</h2>
-  <p class="lede">Where each part of the work stands on 31 October 2026.</p>
+<section id="status">
+  <h2>Status by topic</h2>
   <div class="tablewrap"><table>
-    <thead><tr><th>Topic</th><th>Status today</th></tr></thead>
+    <thead><tr><th>Topic</th><th>State</th><th>Current position</th><th>What was checked</th></tr></thead>
     <tbody>
-      <tr><td>Road scope</td><td><b>2,133 road jobs, frozen as v1</b> (28 Oct). Road 654 + Mixed 1,479. <span class="tag ok">Done</span></td></tr>
-      <tr><td>Tender links</td><td><b>468 linked from documents</b> (22%). WO-7 + text pass 255, WO-6 agreement +170, WO-9 notification +43. Text-match candidates are retired. <span class="tag ok">Done</span></td></tr>
-      <tr><td>Work orders</td><td><b>1,759 official work orders on 1,035 jobs</b>, read from WO-7. <span class="tag ok">Done</span></td></tr>
-      <tr><td>Job number as key</td><td><b>Not unique on its own.</b> Join on job number + office family. <span class="tag warn">Rule</span></td></tr>
-      <tr><td>Road identity</td><td>Section-3 street id on the Road History sheet = the road. Page-1 list is ward context only. <span class="tag ok">Rule</span></td></tr>
-      <tr><td>Live map</td><td><b>847 works, 6,663 road stretches, 10,235 segments</b>, 177 wards. Road-centric. <span class="tag ok">Live</span></td></tr>
-      <tr><td>Review</td><td>Review page at <a href="/wiki/review">/wiki/review</a>. Jobs marked "Has an issue" stay off the site. <span class="tag ok">Live</span></td></tr>
-      <tr><td>Documents read</td><td>WO-7, WO-6, WO-9, Completion, Sanction, Road History read for the 2,133 list. <span class="tag ok">Done</span></td></tr>
-      <tr><td>Site photos</td><td>EXIF GPS is gone (0 of 2,690). The <b>printed stamp</b>, read by vision, placed 10 of 16 works. <span class="tag warn">Pilot</span></td></tr>
-      <tr><td>Snap to roads</td><td>OSM join merges 183 stretches into 89 roads (6,663 → 6,569). Local only, not live. <span class="tag warn">In progress</span></td></tr>
-      <tr><td>Work types</td><td>All 4,581 jobs sorted into 10 work types plus roads. Rule-based. See <a href="/wiki/data#scope">Data and scope</a>. <span class="tag ok">Done</span></td></tr>
-      <tr><td>Parks and lakes</td><td>Five core documents read for 337 jobs, 2,405 files. <b>172 jobs linked to a KPPP tender</b> (parks 39 of 159, lakes 133 of 359). 576 lake spellings merged into 266 lakes. See <a href="/wiki/parks-lakes">Parks and lakes</a>. <span class="tag ok">Done</span></td></tr>
+      <tr><td>Road job list</td><td class="state">Frozen</td>
+        <td>2,133 jobs, version 1, 28 October.</td>
+        <td>Every one of 4,581 jobs has one status. Not hand-checked: 334 Unclear jobs, and 118 jobs where “road” is only part of an address.</td></tr>
+      <tr><td>Tender links</td><td class="state warn">Not reviewed</td>
+        <td>468 road jobs linked. Work Order letter (<code>WO-7</code>) and text search: 255. Agreement (<code>WO-6</code>): 170 more. Tender notification (<code>WO-9</code>): 43 more.</td>
+        <td>Confidence compares the tender winner with the agreement signer, or the tender title with the bill. 36 low-confidence links are not hand-checked.</td></tr>
+      <tr><td>Work orders</td><td class="state warn">Not reviewed</td>
+        <td>1,759 official work orders on 1,035 jobs.</td>
+        <td>Read by a model from Work Order letters. No hand check.</td></tr>
+      <tr><td>Road identity</td><td class="state">Agreed rule</td>
+        <td>The street id in section 3 of the Road History sheet names the road. The page-1 list covers the whole ward.</td>
+        <td>Section 3 and the segment number agreed on 5 of 5 pilot sheets.</td></tr>
+      <tr><td>Public map</td><td class="state">Live</td>
+        <td>847 works, 6,663 road stretches, 10,235 segments, 177 wards. Organised by road.</td>
+        <td>Counts from <code>roads.json</code>, built 29 October.</td></tr>
+      <tr><td>Review gate</td><td class="state">Live</td>
+        <td>Jobs marked “Has an issue” on the <a href="/wiki/review">review page</a> stay off the public site.</td>
+        <td>Applied at build time by <code>review_gate.py</code>.</td></tr>
+      <tr><td>Documents read</td><td class="state warn">Not reviewed</td>
+        <td>Work Order, Agreement, Tender notification, Completion Certificate, Sanction and Road History, for all road jobs.</td>
+        <td>Read by a model. No hand check.</td></tr>
+      <tr><td>Site photos</td><td class="state">Pilot</td>
+        <td>Photo GPS data is missing from all 2,690 images tested. The printed stamp, read by a model, placed 10 of 16 works.</td>
+        <td>3 of 5 checkable works fell within 2 m of the Road History position.</td></tr>
+      <tr><td>Snapping to roads</td><td class="state">In progress</td>
+        <td>Matching to OpenStreetMap merges 183 stretches into 89 roads (6,663 → 6,569).</td>
+        <td>Local only. Not on the public map.</td></tr>
+      <tr><td>Work types</td><td class="state">Complete</td>
+        <td>All 4,581 jobs sorted into 10 work types plus roads. See <a href="/wiki/data#scope">Data and scope</a>.</td>
+        <td>Rule-based. No hand check recorded.</td></tr>
+      <tr><td>Parks and lakes</td><td class="state warn">Not reviewed</td>
+        <td>Five core documents read for the 337 jobs with a document list (2,405 files). 172 jobs linked to a KPPP tender: parks 39 of 159, lakes 133 of 359. See <a href="/wiki/parks-lakes">Parks and lakes</a>.</td>
+        <td>576 lake spellings merged into 266 lakes, on typos only.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -65,28 +100,29 @@
 <section id="next">
   <h2>Next tasks</h2>
   <div class="tablewrap"><table>
-    <thead><tr><th>#</th><th>Task</th><th>Why</th><th>Status</th></tr></thead>
+    <thead><tr><th>Task</th><th>Why it matters</th><th>State</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td>Hand-check the 36 low-confidence tender links</td><td>Leads, not facts, until checked</td><td><span class="tag">Open</span></td></tr>
-      <tr><td>2</td><td>Snap stretches to a road network</td><td>6,663 stretches should be far fewer roads</td><td><span class="tag warn">In progress</span></td></tr>
-      <tr><td>3</td><td>Hand-check 334 Unclear + 118 address-only</td><td>Firms up the 2,133</td><td><span class="tag">Open</span></td></tr>
-      <tr><td>4</td><td>Split the 541 multi-office job numbers</td><td>Stops two works merging into one</td><td><span class="tag">Open</span></td></tr>
-      <tr><td>5</td><td>Find documents for the 1,132 jobs with no list</td><td>The ceiling on every document step</td><td><span class="tag">Open</span></td></tr>
-      <tr><td>6</td><td>Read Measurement Book and Quality reports</td><td>What was actually built</td><td><span class="tag">Open</span></td></tr>
-      <tr><td>7</td><td>One permanent crosswalk table</td><td>Road ↔ job ↔ WO ↔ agreement ↔ tender ↔ bills ↔ documents</td><td><span class="tag">Open</span></td></tr>
+      <tr><td>Hand-check the 36 low-confidence tender links</td><td>They are leads, not facts, until a person checks them</td><td class="state">Open</td></tr>
+      <tr><td>Snap road stretches to a road network</td><td>6,663 stretches should become far fewer roads</td><td class="state">In progress</td></tr>
+      <tr><td>Hand-check 334 Unclear and 118 address-only jobs</td><td>Confirms which jobs belong in the road list</td><td class="state">Open</td></tr>
+      <tr><td>Split the 541 job numbers with more than one office or ward scheme</td><td>Stops two works merging into one record</td><td class="state">Open</td></tr>
+      <tr><td>Find documents for the 1,132 road jobs with no document list</td><td>No extraction can reach these jobs until then</td><td class="state">Open</td></tr>
+      <tr><td>Read the Measurement Book and Quality Control reports</td><td>They record what was actually built</td><td class="state">Open</td></tr>
+      <tr><td>Build one permanent crosswalk table</td><td>Links road, job, work order, agreement, tender, bills and documents in one place</td><td class="state">Open</td></tr>
     </tbody>
   </table></div>
 </section>
 
-<section id="status">
-  <h2>Source status</h2>
+<section id="confidence">
+  <h2>Confidence levels</h2>
+  <p>Each figure on this wiki has one of these levels.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Level</th><th>What</th></tr></thead>
+    <thead><tr><th>Level</th><th>Meaning</th><th>Applies to</th></tr></thead>
     <tbody>
-      <tr><td><span class="tag ok">Verified in files</span></td><td>Table sizes; 4,581 jobs; v1 split; WO field reuse; 468 tender links; 1,759 work orders; document reads; live map counts.</td></tr>
-      <tr><td><span class="tag warn">Extracted, unreviewed</span></td><td>Every field read by a model from a scan. Use the <a href="/wiki/review">review page</a> before quoting one job.</td></tr>
-      <tr><td><span class="tag bad">Unknown</span></td><td>Tenders for 1,665 road jobs; total work orders for jobs with no document list.</td></tr>
-      <tr><td><span class="tag">Retired</span></td><td>2,135 road jobs and the 1,093 / 835 / 207 split (13 Oct). Script lost; not reproducible.</td></tr>
+      <tr><td>Counted from files</td><td>A script recounted the figure from the output files.</td><td>Table sizes; 4,581 jobs; version 1 split; 468 tender links; 1,759 work orders; document read counts; public map counts</td></tr>
+      <tr><td class="state warn">Not reviewed</td><td>A model read the field from a scanned document. No person has checked it.</td><td>Every extracted field. Check the job on the <a href="/wiki/review">review page</a> before you quote it.</td></tr>
+      <tr><td class="state bad">Unknown</td><td>No source found yet.</td><td>Tenders for 1,665 road jobs; total work orders for jobs with no document list</td></tr>
+      <tr><td>Retired</td><td>Replaced. Do not use.</td><td>2,135 road jobs and the 1,093 / 835 / 207 split of 13 October. The script is lost.</td></tr>
     </tbody>
   </table></div>
 </section>
