@@ -95,6 +95,8 @@ export function icon(name) {
     share: '<path d="M8 10V2.5M5 5.5l3-3 3 3M3.5 8.5v4.5h9V8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
     doc: '<path d="M4 2h5l3 3v9H4z M9 2v3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
     map: '<path d="M2 4l4-1.5 4 1.5 4-1.5v9.5L10 13 6 11.5 2 13z M6 2.5v9 M10 4v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>',
+    calendar: '<rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
+    chart: '<path d="M2.5 13.5h11M4.5 11V8M8 11V3.5M11.5 11V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     list: '<path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
   };
   return `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${P[name] || ''}</svg>`;

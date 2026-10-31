@@ -51,35 +51,69 @@ export async function vWard(p, main) {
       { open: st !== 'paid' && a.length > 0 && a.length <= 8, cls: 'section' });
   }).join('');
 
-  const comingCorp = W.corp;
+  const st = k => rows.filter(w => w.status === k);
+  const top = [...rows].sort((a, b) => b.paid_rs - a.paid_rs).slice(0, 3);
+  const tiles = `
+    <dl class="tiles">
+      <div class="tile big"><dt>Paid for ${NOUN[sector]} works around here</dt><dd>${money(sum(rows))}</dd><dd class="sub">${rows.length} work${rows.length === 1 ? '' : 's'}${own.length ? `, ${own.length} fully in this ward` : ''}</dd></div>
+      <div class="tile"><dt><span class="sx st-guarantee"></span>Under guarantee</dt><dd>${st('guarantee').length}</dd><dd class="sub">must still be fixed for free</dd></div>
+      <div class="tile"><dt><span class="sx st-finished"></span>Finished</dt><dd>${st('finished').length}</dd><dd class="sub">with a completion date</dd></div>
+      <div class="tile"><dt><span class="sx st-paid"></span>Finish not recorded</dt><dd>${st('paid').length}</dd><dd class="sub">paid; no completion date</dd></div>
+    </dl>
+    <p class="fine tilenote">"Around here" means recorded in an old ward that overlaps this ward. ${own.length ? '' : 'Every old ward here also lies in other wards, so no work can be placed in this ward alone. '}See "Where these records come from".</p>`;
+
+  const actions = [
+    ['#all', 'See every work here', `All ${rows.length} ${NOUN[sector]} works, by status.`, 'list'],
+    [`#/coming/${W.corp}`, `Coming up in ${CORPS[W.corp]}`, 'Works awarded in the last six months. Shown for the corporation: tenders do not reliably name a ward.', 'calendar'],
+    [`#/learn/repair-obligations-dlp?from=${encodeURIComponent(here)}`, 'What a repair guarantee means', 'Who must fix a finished work, and until when.', 'doc'],
+    ['#/big', 'The city picture', 'Totals for roads, parks and lakes across Bengaluru.', 'chart'],
+  ];
+
   main.innerHTML = `
   <section class="page ward">
     ${head}
+    <figure class="mapcard wardcard">
+      <div class="wardpic" id="wardpic"><p class="loading">Drawing the ward…</p></div>
+      <figcaption><span id="mapsay">The 2025 ward outline, with neighbouring wards.</span>
+        <a class="btn ghost small" href="${here}?view=map">${icon('map')}<span>Zoomable map</span></a></figcaption>
+    </figure>
     ${tabs}
-    <div class="totals">
-      <p><b>${money(sum(rows))}</b> paid for ${rows.length} ${NOUN[sector]} work${rows.length === 1 ? '' : 's'} recorded in old wards that overlap this ward.</p>
-      ${own.length ? `<p>${own.length} of them sit fully in this ward (${money(sum(own))}).</p>` : `<p>None of them can be placed in this ward alone: every old ward here also lies in other wards.</p>`}
-    </div>
-    ${oldFold}
+    ${rows.length ? tiles : ''}
     <div class="toolbar">
-      <div class="seg" role="group" aria-label="Show as">
-        <a href="${here}" ${view === 'list' ? 'aria-current="true"' : ''}>${icon('list')}List</a>
-        <a href="${here}?view=map" ${view === 'map' ? 'aria-current="true"' : ''}>${icon('map')}Map</a>
-      </div>
-      <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Excel</span></button>
-      <button class="btn ghost small" id="sh" type="button" aria-label="Share">${icon('share')}</button>
+      <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
+      <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
     </div>
     <p class="say" id="say" role="status"></p>
-    ${view === 'map' ? '<div id="wardmap" class="wardmap" aria-label="Map of this ward"></div><p class="fine">The outline is the 2025 ward. Works appear on the map only where a Road History sheet gives their line. Most works are known only to the ward.</p>' : ''}
+    ${view === 'map' ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">Works appear on the map only where a Road History sheet gives their line. Most works are known only to the ward.</p>' : ''}
+    ${top.length > 1 ? `<h2 class="sec">The largest ${NOUN[sector]} works around here</h2><ul class="works topworks">${top.map(row).join('')}</ul>` : ''}
+    <h2 class="sec" id="all" tabindex="-1">Every ${NOUN[sector]} work, by status</h2>
     ${rows.length ? list : `<p class="empty">No ${NOUN[sector]} works are recorded in the old wards that overlap this ward. Try another sector, or look at <a href="#/big">the city</a>.</p>`}
+    ${oldFold}
     ${sector === 'roads' ? `<p class="aside">Why do road works include drains? ${learnLink('what-counts-as-road-work', 'What counts as a road work', here)}</p>` : ''}
-    <a class="card coming" href="#/coming/${comingCorp}">
-      <span><b>Coming up in ${esc(CORPS[comingCorp])}</b><br>Works awarded in the last six months, with the time allowed to build them. Shown for the corporation, because tenders do not reliably name a ward.</span>${icon('next')}</a>
+    <h2 class="sec">What would you like to do?</h2>
+    <ul class="entry actions">${actions.map(([href, t, d, ic]) => `
+      <li><a href="${href}"><span class="act-ic">${icon(ic)}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span>${icon('next')}</a></li>`).join('')}</ul>
   </section>`;
 
   main.querySelector('#sh').onclick = async () => { main.querySelector('#say').textContent = await share(`${W.name}: public works`); };
   main.querySelector('#xl').onclick = () => wardExcel(W, main.querySelector('#say'));
-  if (view === 'map') import('../map.js').then(m => m.wardMap(main.querySelector('#wardmap'), W, rows));
+  main.querySelector('.actions a[href="#all"]').onclick = e => {
+    e.preventDefault();
+    const h = main.querySelector('#all');
+    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    h.focus({ preventScroll: true });
+  };
+  if (view === 'map') import('../map.js').then(m => { m.wardMap(main.querySelector('#wardmap'), W, rows); main.querySelector('#wardmap').scrollIntoView(); });
+
+  const [shapes, lines, { wardCard }] = await Promise.all([get('wardshapes.json'), get(`lines/${key}.json`).catch(() => ({})), import('../svgmap.js')]);
+  const pic = main.querySelector('#wardpic');
+  if (!pic?.isConnected) return;
+  const byJob = Object.fromEntries(rows.map(r => [r.job, r]));
+  const { svg, drawn } = wardCard(shapes, key, lines, job => byJob[job] ? (byJob[job].status === 'guarantee' ? 'guarantee' : 'road') : null);
+  pic.innerHTML = svg || '<p class="hint">No outline for this ward.</p>';
+  main.querySelector('#mapsay').innerHTML = drawn
+    ? `<span class="key"><i class="k-road"></i>${drawn} of ${rows.length} works drawn from their Road History sheet</span>${rows.some(r => r.status === 'guarantee' && lines[r.job]) ? '<span class="key"><i class="k-guarantee"></i>repair guarantee running</span>' : ''}`
+    : `The 2025 ward outline. None of these ${NOUN[sector]} works has a mapped line; they are known only to the ward.`;
 }
 
 function row(w) {
