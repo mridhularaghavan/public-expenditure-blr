@@ -19,12 +19,12 @@ jira ticket maker/
 wiki/build_review.py
 
 # the retired road-first app
-app.js
-style.css
-discover.html
-discover.js
-discover.css
-landmarks.html
+/app.js
+/style.css
+/discover.html
+/discover.js
+/discover.css
+/landmarks.html
 
 # build inputs: the site reads data/site/ only
 data/*.json
