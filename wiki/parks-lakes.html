@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Parks and lakes · PED wiki</title>
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+<header>
+  <h1>PED wiki: Parks and lakes</h1>
+  <span class="badge">Internal · link only, do not share</span>
+  <span class="muted">As of 31 October 2026</span>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Wiki"></nav>
+
+<main>
+
+<section id="pl-summary">
+  <h2>Parks and lakes: the answer</h2>
+  <p class="lede">Five core documents read for every parks and lakes job with a document list. Not road work; outside V1 scope.</p>
+  <div class="tiles">
+    <div class="tile"><div class="n">159</div><div class="l">Parks jobs</div><div class="s">71 have a document list</div></div>
+    <div class="tile"><div class="n">359</div><div class="l">Lakes jobs</div><div class="s">266 have a document list</div></div>
+    <div class="tile ok"><div class="n">2,405</div><div class="l">Files read</div><div class="s">1 error · about $1.00</div></div>
+    <div class="tile ok"><div class="n">172</div><div class="l">Linked to a KPPP tender</div><div class="s">parks 39 · lakes 133</div></div>
+  </div>
+  <div class="callout warn">
+    <p><b>Still unknown:</b> the tender for 120 parks jobs and 226 lakes jobs. An unlinked job is <b>unknown</b>. It is not proof of "no tender".</p>
+  </div>
+</section>
+
+<section id="pl-fields">
+  <h2>What each job got</h2>
+  <p class="lede">Jobs with the field, out of jobs with a document list. A copy of a file on another job counts for both.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Field</th><th>From</th><th class="num">Parks (of 71)</th><th class="num">Lakes (of 266)</th></tr></thead>
+    <tbody>
+      <tr><td>Work-order number</td><td><code>WO-7</code></td><td class="num">67</td><td class="num">265</td></tr>
+      <tr><td>Contract value</td><td><code>WO-6</code> <code>WO-7</code></td><td class="num">70</td><td class="num">266</td></tr>
+      <tr><td>Sanctioned amount</td><td><code>WO-2</code></td><td class="num">64</td><td class="num">263</td></tr>
+      <tr><td>Park or lake name</td><td>any</td><td class="num">60</td><td class="num">262</td></tr>
+      <tr><td>Tender number or indent printed</td><td><code>WO-7</code> <code>WO-6</code> <code>WO-9</code></td><td class="num">43</td><td class="num">139</td></tr>
+      <tr><td>Final cost</td><td><code>WB-CC</code></td><td class="num">38</td><td class="num">55</td></tr>
+      <tr><td>Completion date</td><td><code>WB-CC</code></td><td class="num">28</td><td class="num">56</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Completion is thin for lakes.</b> Most lake jobs list a Completion Certificate slot, but it is a placeholder.</li>
+    <li>Lake jobs are mostly yearly upkeep ("Annual maintenance of X lake"). One lake has several jobs.</li>
+  </ul>
+</section>
+
+<section id="pl-tenders">
+  <h2>Tender links</h2>
+  <p class="lede">Same rules as roads. An indent counts only when exactly one BBMP tender carries it.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Parks</th><th class="num">Lakes</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">High</span></td><td class="num">20</td><td class="num">105</td><td>KPPP winner matches the contractor (WO-7, WO-6), or KPPP title matches the bill (WO-9).</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td class="num">11</td><td class="num">27</td><td>No KPPP bidder data, or title partly matches.</td></tr>
+      <tr><td><span class="tag bad">Low</span></td><td class="num">8</td><td class="num">1</td><td>Winner or title differs. A lead, not a fact.</td></tr>
+      <tr class="total"><td>Linked</td><td class="num">39 of 159 (25%)</td><td class="num">133 of 359 (37%)</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Links came from WO-7 (101), WO-9 (76) and WO-6 (5). Some jobs are linked by more than one.</li>
+    <li>8 jobs link to more than one tender. Not yet checked.</li>
+    <li>Linked share is higher than roads (22%) because more of these jobs have a document list.</li>
+  </ul>
+</section>
+
+<section id="pl-names">
+  <h2>Park and lake names</h2>
+  <p class="lede">Every document was asked for the park or lake it is about. This is how lakes can be placed without coordinates.</p>
+  <ul>
+    <li><b>Raw names are messy:</b> 738 different spellings across lakes jobs. They are not yet merged into one name per lake.</li>
+    <li>Most named lakes: Herohalli (14 jobs), Chinnappanahalli (12), Handrahalli (11), Lakshmipura (11), Rachenahalli (10), Kaggadasapura (10), Abbigere (10).</li>
+    <li>Parks names are often a locality, not a park. The photo GPS stamp is the better way to place them. Not read yet.</li>
+  </ul>
+</section>
+
+<section id="pl-files">
+  <h2>Files</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td><code>pipeline/parks_lakes/state.json</code></td><td>Every file read, with the model's answer.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/tender_links.json</code></td><td>Tender links, with method and confidence.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/summary.json</code></td><td>The numbers on this page.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/link_tenders.py</code></td><td>Builds both. Main Mac only (needs <code>tenders.parquet</code>).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+</div>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>
