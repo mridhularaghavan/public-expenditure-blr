@@ -3,117 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bengaluru Road Histories</title>
-<meta name="description" content="Pick a road in Bengaluru and see every public work done on it: what was spent, by whom, when, and the documents behind it. Read from BBMP Road History sheets.">
+<title>Public works, Bengaluru</title>
+<meta name="description" content="Roads, parks and lakes in your Bengaluru ward: what was paid, who built it, who must still fix it, and what has been awarded next. From BBMP records.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#8DD3F5">
+<meta name="theme-color" content="#16235E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="design-tokens.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-
-<!-- The map is the page. -->
-<div id="map"></div>
-
-<!-- ONE panel. Left on a desktop, a bottom sheet on a phone. It is either
-     finding a road or reading one - never both, and never two places. -->
-<section class="panel" id="panel" data-mode="browse" aria-label="Road record">
-  <button class="grab" id="grab" type="button" aria-label="Expand or collapse"></button>
-
-  <header class="panel-head">
-    <div class="ident">
-      <span class="brand display">Road Histories</span>
-      <span class="place"><span class="wide">Bengaluru public works register</span><span class="narrow">Bengaluru</span></span>
-    </div>
-    <button class="locate" id="locate" type="button">Use my location</button>
-  </header>
-
-  <button class="back" id="back" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M15 5l-7 7 7 7"/></svg><span class="backtxt">Back to map</span></button>
-
-  <div class="panel-scroll" id="panelScroll">
-    <div id="finder">
-      <div class="viewswitch" role="tablist" aria-label="What to show">
-        <button class="vtab" id="vDone" type="button" role="tab"
-          aria-selected="true">Done</button>
-        <button class="vtab" id="vComing" type="button" role="tab"
-          aria-selected="false">Coming up</button>
-      </div>
-      <div class="field" id="field">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>
-          <path d="M20 20l-4-4"/></svg>
-        <input id="q" type="search" autocomplete="off" spellcheck="false"
-          placeholder="Road, ward, contractor, job number">
-      </div>
-      <div class="filters" id="filters">
-        <button class="tog" id="fRepeat" type="button" aria-pressed="false">
-          <i class="sw sw-repeat"></i>Worked twice</button>
-        <button class="tog" id="fLiable" type="button" aria-pressed="false">
-          <i class="sw sw-liable"></i>Still liable</button>
-        <button class="tog" id="fAll" type="button" aria-pressed="false">All roads</button>
-        <button class="tog" id="fWard" type="button" aria-pressed="false" hidden
-          title="Paid road works with no Road History yet, shown by ward">
-          <i class="sw sw-ward"></i>Ward only</button>
-      </div>
-      <div class="hint" id="hint"></div>
-    </div>
-
-    <div class="results" id="results" hidden></div>
-    <div class="record" id="record" hidden></div>
-  </div>
-
-  <!-- Persistent, slim, and outside panel-scroll so it never scrolls away
-       and never sits over the map. Same markup serves both the desktop
-       left panel and the phone bottom sheet - one panel, repositioned by
-       the media query, not two different features to keep in step. -->
-  <div class="info-strip">
-    <button type="button" id="aboutBtn">About this project</button>
-    <a id="feedbackLink" class="pending" href="#" title="Coming soon">Send feedback</a>
-    <a id="roadmapLink" href="#">Public roadmap</a>
-    <a href="discover.html">Ten questions</a>
-    <a id="designLink" class="tiny" href="#" title="Switch the work card layout">Card design v1</a>
-    <a id="mapLink" class="tiny" href="#" title="Switch how roads are drawn">Map: lines</a>
-  </div>
-</section>
-
-<!-- What the colours on the map mean. -->
-<div class="legend" id="legend">
-  <span class="ldone"><i class="sw sw-road"></i>Recorded work</span>
-  <span class="ldone"><i class="sw sw-repeat"></i>Worked twice</span>
-  <span class="ldone"><i class="sw sw-liable"></i>Still liable</span>
-  <span class="ldone"><i class="sw sw-select"></i>Selected</span>
-  <span id="legendComing" hidden><i class="sw sw-planned"></i>Road tenders, no contractor yet · by ward</span>
-  <span id="legendWard" hidden><i class="sw sw-ward"></i>Ward only</span>
-  <span class="legend-note" id="legendNote" hidden>Positions as BBMP recorded them. A dot is approximate; zoom in for the recorded stretch.</span>
-</div>
-
-<!-- Opened from the info strip; closed by its own button, Escape, or a
-     click on the backdrop. Never opens on its own. -->
-<div class="about-overlay" id="aboutOverlay" hidden>
-  <div class="about-card" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <button class="about-close" id="aboutClose" type="button" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-        stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <h2 id="aboutTitle" class="display">About this project</h2>
-    <div id="aboutBody"></div>
-  </div>
-</div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
-<script src="app.js"></script>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="brand" href="#/">Public works <span>Bengaluru</span></a>
+</header>
+<main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+<nav class="tabs" aria-label="Sections">
+  <a href="#/" data-tab="explore">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 104 8c0 4.4 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2" fill="currentColor"/></svg>
+    <span>Explore</span></a>
+  <a href="#/big" data-tab="big">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 14V9M10 14V4M15 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Big picture</span></a>
+  <a href="#/learn" data-tab="learn">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5.5A1.5 1.5 0 0110 6v10a1.5 1.5 0 00-1.5-1.5H3zM17 4.5h-5.5A1.5 1.5 0 0010 6v10a1.5 1.5 0 011.5-1.5H17z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span>Learn</span></a>
+</nav>
+<script type="module" src="site/app.js"></script>
 </body>
 </html>

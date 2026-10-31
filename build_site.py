@@ -1,0 +1,719 @@
+#!/usr/bin/env python3
+"""
+Build data/site/: the small files the ward-first public site reads.
+
+    python3 build_site.py
+
+Reads existing outputs only. No new extraction, no network, no model.
+The shape of every output file is documented in SITE_DATA.md. That file is the
+contract between this builder and the site.
+
+WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
+* Past works: the frozen 2,133 road jobs (out/road_job_list/road_job_list_v1.csv,
+  Road + Mixed road package) plus the 518 park and lake jobs
+  (out/road_job_list/job_categories_v1.csv). Bills end 31 Jul 2026. Accepted.
+* Coming up: tenders AWARDED in the 6 months to the tender file date, with the
+  completion period from the tender files (pipeline/nit_period_awarded/).
+  Shown by corporation, never by ward.
+
+RULES
+* One primary section per work:
+    guarantee  completion evidence AND DLP end date >= today
+    finished   completion evidence (a completion-certificate date whose page
+               does not name a different job)
+    paid       bills, no completion evidence. A final bill is not completion.
+  There is no "in progress" section.
+* No DLP date -> "not known". Never "expired" without a date.
+* Old ward -> 369 ward by AREA overlap (data/ward_overlap.json), never by name.
+  A work is "in" a 369 ward only when its old ward lies >= 90% inside it.
+  Otherwise it is listed on every overlapping 369 ward with the share.
+  Ward pages label such money "in old wards that overlap this ward".
+  City totals count each work once, from the job list.
+* "special" ward scheme is a department (CE Lakes, CE Road Infra ...), not a
+  place. Those works have no ward page. They appear in city and corporation
+  views only.
+* Every timeline event carries a source and a review block:
+    ai_extracted   a model read this from a scanned document
+    auto_checked   a rule checked it (the check is named)
+    human_reviewed a person checked it (false unless a record says so)
+* Never publish WO-11/12/13 files, contractor mobile numbers or e-mail.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+import urllib.parse
+from collections import Counter, defaultdict
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+
+from review_gate import held_jobs
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+OUT = HERE / "data" / "site"
+TODAY = date.today().isoformat()
+
+JOB_LIST = ROOT / "out/road_job_list/road_job_list_v1.csv"
+CATEGORIES = ROOT / "out/road_job_list/job_categories_v1.csv"
+PAYMENTS = ROOT / "data/payments_live.parquet"
+TENDERS = ROOT / "data/tenders_2026-10-29.parquet"
+EXTRACTED = HERE / "data/lists/extracted"
+DELIVERY = HERE / "pipeline/delivery/delivery.json"
+PARKS = HERE / "pipeline/parks_lakes"
+AWARDED = HERE / "pipeline/nit_period_awarded"
+OVERLAP = HERE / "data/ward_overlap.json"
+WARD369 = ROOT / "data/wards_raw/opencity_GBA_369_wards.geojson"
+EXPLAINERS = ROOT / "explainers"
+
+FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
+KPPP_URL = "https://tendersir.bengawalk.com/tender/"
+PRIVATE_SLOTS = {"WO-11", "WO-12", "WO-13"}
+SINGLE_PCT = 90.0
+SECTOR_OF = {"Roads and footpaths": "roads", "Parks, trees and landscaping": "parks",
+             "Lakes and water bodies": "lakes"}
+CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Bengaluru North",
+        "south": "Bengaluru South", "west": "Bengaluru West"}
+JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")
+
+# Plain-words labels for the document slots. Same table as build_documents.py.
+from build_documents import SLOTS, PLACEHOLDER, split_budget_head, BUDGET_HEADS  # noqa: E402
+
+
+# ---------------------------------------------------------------- helpers
+def s(v):
+    """Clean string or None."""
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return None
+    v = str(v).strip()
+    return v or None
+
+
+def iso(v):
+    v = s(v)
+    if not v:
+        return None
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", v)
+    if not m or m.group(1) < "2000-01-01":
+        return None
+    return m.group(1)
+
+
+def rupees(v):
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return int(round(f)) if f == f and f > 0 else None
+
+
+def corp_key(name: str) -> str | None:
+    m = re.search(r"(central|east|north|south|west)", str(name or ""), re.I)
+    return m.group(1).lower() if m else None
+
+
+def review(ai=False, check=None, human=False, by=None, on=None):
+    return {"ai_extracted": ai, "auto_checked": bool(check), "check": check,
+            "human_reviewed": human, "by": by, "on": on}
+
+
+def event(type_, date_, label, value=None, source=None, method=None,
+          confidence=None, rev=None, note=None):
+    return {"type": type_, "date": date_, "label": label, "value": value,
+            "source": source or {}, "method": method, "confidence": confidence,
+            "review": rev or review(), "note": note}
+
+
+def doc_source(slot, filename=None, url=None):
+    label = SLOTS.get(slot, ("Document", ""))[0] if slot else "Document"
+    if filename and not url:
+        url = FILES_URL + urllib.parse.quote(filename)
+    if url and any(f"/{p}--" in url for p in PRIVATE_SLOTS):
+        url = None
+    return {"slot": slot, "document": label, "file": filename, "url": url}
+
+
+def page_names_other_job(job, on_page) -> bool:
+    found = JOB_RE.findall(str(on_page or ""))
+    return bool(found) and job[-13:] not in found and job not in found
+
+
+def first_read(df: pd.DataFrame, job: str, cols: list[str]):
+    """Rows of one extracted CSV for one job that were actually read."""
+    g = df.get(job)
+    if g is None:
+        return []
+    return [r for r in g if r.get("read_status") == "read" and any(s(r.get(c)) for c in cols)]
+
+
+def short_title(t: str) -> str:
+    t = re.sub(r"\s+", " ", t or "").strip()
+    return (t[:110] + "…") if len(t) > 112 else t
+
+
+def clean_contractor(n):
+    n = s(n)
+    return re.sub(r"^\d{3,}\s+", "", n) if n else None
+
+
+# ---------------------------------------------------------------- markdown
+def md_to_html(md: str) -> tuple[str, str]:
+    """Small Markdown subset used by the explainers: #, ##, bullets, tables,
+    **bold**, *italic*, [text](url), bare URLs. Returns (title, html)."""
+    def inline(t):
+        t = html.escape(t, quote=False)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+        t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
+        t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" rel="noopener" target="_blank">\1</a>', t)
+        t = re.sub(r'(?<![">])(https?://[^\s<]+)', r'<a href="\1" rel="noopener" target="_blank">source</a>', t)
+        return t
+    title, out, lines, i = "", [], md.splitlines(), 0
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        if ln.startswith("# "):
+            title = ln[2:].strip()
+        elif ln.startswith("## "):
+            out.append(f"<h2>{inline(ln[3:])}</h2>")
+        elif ln.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                cells = [c.strip() for c in lines[i].strip().strip("|").split("|")]
+                if not all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+                    rows.append(cells)
+                i += 1
+            i -= 1
+            head, body = rows[0], rows[1:]
+            out.append('<div class="tablewrap"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head)
+                       + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
+                       + "</tbody></table></div>")
+        elif re.match(r"^\s*(-|\d+\.)\s", ln):
+            tag = "ol" if re.match(r"^\s*\d+\.", ln) else "ul"
+            items = []
+            while i < len(lines) and re.match(r"^\s*(-|\d+\.)\s", lines[i]):
+                items.append(inline(re.sub(r"^\s*(-|\d+\.)\s", "", lines[i])))
+                i += 1
+            i -= 1
+            out.append(f"<{tag}>" + "".join(f"<li>{x}</li>" for x in items) + f"</{tag}>")
+        elif ln.strip().startswith("*Draft"):
+            pass                                   # internal draft note, not for the public page
+        elif ln.strip():
+            out.append(f"<p>{inline(ln.strip())}</p>")
+        i += 1
+    return title, "\n".join(out)
+
+
+# ---------------------------------------------------------------- main
+def main():
+    held = set(held_jobs())
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "ward").mkdir(parents=True)
+    (OUT / "work").mkdir()
+    (OUT / "learn").mkdir()
+
+    # --- which jobs, which sector -------------------------------------
+    jl = pd.read_csv(JOB_LIST, dtype=str)
+    cats = pd.read_csv(CATEGORIES, dtype=str).set_index("job_number")
+    jl["category"] = jl.job_number.map(cats.category)
+    jl["sector"] = jl.category.map(SECTOR_OF)
+    roads_mask = jl.status.isin(["Road", "Mixed road package"])
+    jl.loc[roads_mask, "sector"] = "roads"
+    jl = jl[jl.sector.notna() & ~jl.job_number.isin(held)].copy()
+    n_by_sector = jl.sector.value_counts().to_dict()
+    print("jobs:", n_by_sector)
+    assert n_by_sector.get("roads", 0) + len(held & set(jl.job_number)) >= 2133 - len(held), n_by_sector
+    jobs = set(jl.job_number)
+
+    # --- bills -----------------------------------------------------------
+    pay = pd.read_parquet(PAYMENTS, columns=[
+        "job_number", "work_description", "contractor_name", "gross_amount", "rtgs_date",
+        "rtgs_number", "bill_type", "budget_head", "approver_name", "approval_date",
+        "ward_scheme", "ward_number", "ward_name", "zone", "files", "work_order_date"])
+    pay = pay[pay.job_number.isin(jobs)].copy()
+    pay["gross"] = pd.to_numeric(pay.gross_amount, errors="coerce").fillna(0).round().astype("int64")
+    pay["paid_on"] = pay.rtgs_date.map(iso)
+    pay = pay.drop_duplicates(["job_number", "bill_type", "gross", "paid_on", "rtgs_number"])
+    bills_by = {j: g.sort_values("paid_on", na_position="last") for j, g in pay.groupby("job_number")}
+
+    # --- extracted documents (roads) -------------------------------------
+    def load_csv(name):
+        d = pd.read_csv(EXTRACTED / f"{name}.csv", dtype=str)
+        out = defaultdict(list)
+        for r in d.to_dict("records"):
+            out[r["job_number"]].append(r)
+        return out
+    rh, cc, sn, wo, ag = (load_csv(n) for n in ["01_road_history", "02_completion_certificate",
+                                                 "03_sanction", "04_work_order_wo7", "05_agreement_wo6"])
+    delivery = {r["job_number"]: r for r in json.loads(DELIVERY.read_text())}
+
+    # --- parks and lakes reads ----------------------------------------------
+    pstate = defaultdict(list)
+    for v in json.loads((PARKS / "state.json").read_text()).values():
+        if v.get("read") == "ok" and v.get("doc"):
+            pstate[v["job"]].append(v)
+    plinks = json.loads((PARKS / "tender_links.json").read_text())
+    lakes = json.loads((PARKS / "lakes.json").read_text())
+    lake_of = {j: L["name"] for L in lakes["lakes"] for j in L["jobs"]}
+
+    # --- tenders (published / awarded dates, KPPP slug) ----------------------
+    tn = pd.read_parquet(TENDERS, columns=["tenderNumber", "slug", "publishedDate", "awardedDate",
+                                           "status", "biddersJson", "title", "department",
+                                           "value", "estimatedValue"])
+    tn["base"] = tn.tenderNumber.str.replace(r"/CALL-?\d+$", "", regex=True)
+    tlast = tn.sort_values("publishedDate").groupby("base").tail(1).set_index("base")
+    tfirst = tn.sort_values("publishedDate").groupby("base").head(1).set_index("base")
+
+    # --- wards -------------------------------------------------------------
+    ov = json.loads(OVERLAP.read_text())
+    g369 = json.loads(WARD369.read_text())["features"]
+
+    def wkey(p):
+        return f"{corp_key(p['Corporation'])}-{int(p['ward_id'])}"
+    # ward_overlap.json keys new wards as "Corporation|ward_id"
+    ovkey_to_w = {f"{p['Corporation']}|{p['ward_id']}": wkey(p) for p in (f["properties"] for f in g369)}
+
+    def places(scheme, number):
+        """[(ward_key, pct_of_old)] for an old ward, or [] for none/special."""
+        if scheme not in ("198", "243", "225"):
+            return []
+        try:
+            n = str(int(float(number)))
+        except (TypeError, ValueError):
+            return []
+        row = ov["old_wards"].get(scheme, {}).get(n)
+        return [(ovkey_to_w[p["new"]], p["pct_of_old"]) for p in row["parts"]] if row else []
+
+    # ---------------------------------------------------------------- works
+    works, rows_by_ward = {}, defaultdict(list)
+    city = defaultdict(lambda: Counter())
+    expanded = []
+    for r in jl.to_dict("records"):
+        sch = s(r.get("ward_scheme")) or ""
+        if "||" not in sch:
+            expanded.append((r["job_number"], r, bills_by.get(r["job_number"])))
+            continue
+        # One job number, two works on different ward maps. The bills say
+        # which map each belongs to, so split them into one record each.
+        parts = [x.strip() for x in sch.split("||")]
+        names = [x.strip() for x in (s(r.get("ward_name")) or "").split("||")]
+        zones = [x.strip() for x in (s(r.get("zone")) or "").split("||")]
+        b_all = bills_by.get(r["job_number"])
+        for i, sc in enumerate(parts):
+            rr = dict(r, ward_scheme=sc, ward_name=names[i] if i < len(names) else None,
+                      zone=zones[i] if i < len(zones) else zones[0] if zones else None,
+                      key_warning=f"This job number is used by {len(parts)} works on different ward maps "
+                                  f"({', '.join(parts)}). Bills are split by the ward map printed on each bill. "
+                                  "Documents may belong to either work.")
+            bb = b_all[b_all.ward_scheme.astype(str) == sc] if b_all is not None else None
+            expanded.append((f"{r['job_number']}~{sc}", rr, bb if bb is not None and len(bb) else None))
+    for key, r, b in expanded:
+        j, sector = r["job_number"], r["sector"]
+        paid = b[b.paid_on.notna()] if b is not None else None
+        title = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
+        contractor = clean_contractor(b.contractor_name.dropna().iloc[0]) if b is not None and b.contractor_name.notna().any() else None
+        ev, missing = [], []
+
+        # sanction
+        if sector == "roads":
+            got = first_read(sn, j, ["sanction_date"])
+            if got:
+                x = got[0]
+                ev.append(event("sanction", iso(x.get("sanction_date")), "Sanctioned (permission to spend)",
+                                value=None, source=doc_source(x.get("slot"), x.get("filename"), x.get("url")),
+                                method="read by a model from the sanction order",
+                                confidence=s(x.get("pick_confidence")),
+                                rev=review(ai=True, check="document is this job's work" if s(x.get("is_this_jobs_work")) == "True" else None),
+                                note=s(x.get("sanctioning_authority"))))
+            else:
+                missing.append(("sanction", "no sanction order read"))
+        else:
+            got = [v for v in pstate.get(j, []) if v["slot"] == "WO-2" and iso(v["doc"].get("sanction_date"))]
+            if got:
+                v = got[0]
+                ev.append(event("sanction", iso(v["doc"]["sanction_date"]), "Sanctioned (permission to spend)",
+                                value=rupees(v["doc"].get("sanctioned_amount")),
+                                source=doc_source("WO-2", v.get("filename"), v.get("url")),
+                                method="read by a model from the administrative sanction", rev=review(ai=True)))
+            else:
+                missing.append(("sanction", "no sanction date read"))
+
+        # tender
+        tender_no, tmeth, tconf = None, None, None
+        if sector == "roads":
+            for src in (rh, cc, sn, wo, ag):
+                for x in src.get(j, []):
+                    if s(x.get("tender_number")):
+                        tender_no, tmeth, tconf = s(x["tender_number"]), s(x.get("tender_method")), s(x.get("tender_confidence"))
+                        break
+                if tender_no:
+                    break
+        elif plinks.get(j):
+            t0 = plinks[j][0]
+            tender_no, tmeth, tconf = t0["tender_number"], t0.get("method"), t0.get("confidence")
+        if tender_no:
+            base = re.sub(r"/CALL-?\d+$", "", tender_no)
+            tf = tfirst.loc[base] if base in tfirst.index else None
+            tl = tlast.loc[base] if base in tlast.index else None
+            src = {"slot": None, "document": "KPPP tender record", "file": tender_no,
+                   "url": KPPP_URL + tl.slug if tl is not None and s(tl.slug) else None}
+            if tf is not None and iso(tf.publishedDate):
+                ev.append(event("tender", iso(tf.publishedDate), "Tender published", source=src,
+                                method=tmeth, confidence=tconf,
+                                rev=review(ai="model" in (tmeth or "").lower() or "WO-" in (tmeth or ""),
+                                           check="tender number found in KPPP"),
+                                note=tender_no))
+            if tl is not None and iso(tl.awardedDate):
+                ev.append(event("award", iso(tl.awardedDate), "Tender awarded", source=src,
+                                method="KPPP award date", confidence=tconf,
+                                rev=review(check="tender number found in KPPP"), note=tender_no))
+        else:
+            missing.append(("tender", "no tender linked; this does not mean the work skipped tendering"))
+
+        # work order
+        wo_date = None
+        if sector == "roads":
+            got = first_read(wo, j, ["wo_date"])
+            if got:
+                x = got[0]
+                wo_date = iso(x.get("wo_date"))
+                ok = s(x.get("job_on_page_matches")) == "True"
+                ev.append(event("work_order", wo_date, "Work order issued",
+                                value=rupees(x.get("approved_amount_rs")),
+                                source=doc_source("WO-7", x.get("filename")),
+                                method="read by a model from the work order",
+                                rev=review(ai=True, check="job number on the page matches" if ok else None),
+                                note=s(x.get("work_order_number.1"))))
+        else:
+            got = [v for v in pstate.get(j, []) if v["slot"] == "WO-7" and iso(v["doc"].get("work_order_date"))]
+            if got:
+                v = got[0]
+                wo_date = iso(v["doc"]["work_order_date"])
+                ev.append(event("work_order", wo_date, "Work order issued",
+                                value=rupees(v["doc"].get("tender_approved_amount")),
+                                source=doc_source("WO-7", v.get("filename"), v.get("url")),
+                                method="read by a model from the work order", rev=review(ai=True),
+                                note=s(v["doc"].get("work_order_number"))))
+        if not wo_date:
+            missing.append(("work_order", "no work order read"))
+
+        # agreement
+        period, dlp_len = None, None
+        if sector == "roads":
+            got = first_read(ag, j, ["agreement_date"])
+            if got:
+                x = got[0]
+                human = s(x.get("read_by")) == "human"
+                period, dlp_len = s(x.get("completion_period")), s(x.get("defect_liability_period"))
+                other = page_names_other_job(j, x.get("job_number_on_page"))
+                ev.append(event("agreement", iso(x.get("agreement_date")), "Agreement signed",
+                                value=rupees(x.get("agreement_value")),
+                                source=doc_source("WO-6", x.get("filename"), x.get("url")),
+                                method="read by a person" if human else "read by a model from the agreement",
+                                rev=review(ai=not human, check=None if other else "page does not name another job",
+                                           human=human),
+                                note="; ".join(p for p in [f"time allowed: {period}" if period else None,
+                                                           f"repair period: {dlp_len}" if dlp_len else None,
+                                                           "the page names a different job number" if other else None] if p) or None))
+        else:
+            got = [v for v in pstate.get(j, []) if v["slot"] == "WO-6" and iso(v["doc"].get("agreement_date"))]
+            if got:
+                v = got[0]
+                ev.append(event("agreement", iso(v["doc"]["agreement_date"]), "Agreement signed",
+                                value=rupees(v["doc"].get("agreement_value")),
+                                source=doc_source("WO-6", v.get("filename"), v.get("url")),
+                                method="read by a model from the agreement", rev=review(ai=True)))
+
+        # start and completion
+        finish, finish_src = None, None
+        if sector == "roads":
+            good = [x for x in first_read(cc, j, ["completion_date"])
+                    if not page_names_other_job(j, x.get("job_number_on_page"))]
+            if good:
+                x = max(good, key=lambda x: iso(x.get("completion_date")) or "")
+                finish, finish_src = iso(x.get("completion_date")), x
+            d = delivery.get(j, {})
+            if d.get("start"):
+                ev.append(event("start", d["start"], "Work started",
+                                source=doc_source("WB-CC" if d.get("start_source") == "completion_certificate" else "WO-7"),
+                                method=f"from the {str(d.get('start_source', '')).replace('_', ' ')}",
+                                rev=review(ai=True, check="start is before finish")))
+        else:
+            good = [v for v in pstate.get(j, []) if v["slot"] == "WB-CC" and iso(v["doc"].get("completion_date"))]
+            if good:
+                v = good[0]
+                finish = iso(v["doc"]["completion_date"])
+                finish_src = {"filename": v.get("filename"), "url": v.get("url"),
+                              "final_cost": v["doc"].get("final_cost")}
+                if iso(v["doc"].get("commencement_date")):
+                    ev.append(event("start", iso(v["doc"]["commencement_date"]), "Work started",
+                                    source=doc_source("WB-CC", v.get("filename"), v.get("url")),
+                                    method="read by a model from the completion certificate", rev=review(ai=True)))
+        if finish:
+            ev.append(event("completion", finish, "Completion certified",
+                            value=rupees(finish_src.get("final_cost")),
+                            source=doc_source("WB-CC", finish_src.get("filename"), finish_src.get("url")),
+                            method="read by a model from the completion certificate",
+                            rev=review(ai=True, check="page does not name another job")))
+        else:
+            missing.append(("completion", "no completion certificate date read"))
+
+        # bills
+        gross_paid = 0
+        heads = {}
+        if b is not None:
+            for x in b.to_dict("records"):
+                code, official = split_budget_head(x.get("budget_head"))
+                if code or official:
+                    heads.setdefault(code or official, {"code": code, "official": official,
+                                                        "plain": BUDGET_HEADS.get(code),
+                                                        "nagarothana": bool(re.search(r"nagarothana|nagarotthana", official or "", re.I))})
+                if x["paid_on"]:
+                    gross_paid += int(x["gross"])
+                ev.append(event("bill", x["paid_on"], f"Bill paid ({s(x.get('bill_type')) or 'bill'})" if x["paid_on"]
+                                else f"Bill raised, not yet paid ({s(x.get('bill_type')) or 'bill'})",
+                                value=int(x["gross"]) or None,
+                                source={"slot": None, "document": "BBMP IFMS payment record", "file": s(x.get("rtgs_number")), "url": None},
+                                method="payment record", rev=review(check="amount and date from the payments table")))
+
+        # DLP
+        dlp_to, dlp_src, dlp_from = None, None, None
+        if sector == "roads":
+            got = first_read(rh, j, ["dlp_to"])
+            if got:
+                dlp_from, dlp_to, dlp_src = iso(got[0].get("dlp_from")), iso(got[0].get("dlp_to")), "documented"
+                rhx = got[0]
+            d = delivery.get(j, {})
+            if not dlp_to and d.get("dlp_to") and d.get("dlp_source") == "estimated":
+                dlp_to, dlp_src = d["dlp_to"], "calculated"
+        if dlp_to:
+            rh_file = s(rhx.get("source_file")) if dlp_src == "documented" else None
+            # source_file is a sheet id (job__n) unless it carries a BBMP slot prefix
+            rh_file = rh_file if rh_file and rh_file.startswith("WB-RH") else None
+            src = ({"slot": "WB-RH", "document": "Road History", "file": rh_file,
+                    "url": FILES_URL + urllib.parse.quote(rh_file) if rh_file else None} if dlp_src == "documented"
+                   else {"slot": None, "document": "Calculated: completion date + agreement's repair period", "file": None, "url": None})
+            if dlp_from:
+                ev.append(event("dlp_from", dlp_from, "Repair guarantee starts", source=src,
+                                method="printed on the Road History sheet, read by a model", rev=review(ai=True)))
+            ev.append(event("dlp_to", dlp_to, "Repair guarantee ends", source=src,
+                            method="printed on the Road History sheet, read by a model" if dlp_src == "documented"
+                            else "calculated, not printed", rev=review(ai=True, check="date arithmetic" if dlp_src == "calculated" else None)))
+        else:
+            missing.append(("dlp", "repair-guarantee dates not known"))
+
+        # status
+        if finish and dlp_to and dlp_to >= TODAY:
+            status = "guarantee"
+        elif finish:
+            status = "finished"
+        else:
+            status = "paid"
+
+        # place
+        scheme, number = s(r.get("ward_scheme")), s(r.get("ward_number"))
+        pl = places(scheme, number)
+        single = pl[0][0] if pl and pl[0][1] >= SINGLE_PCT else None
+        ev = [e for e in ev if e["date"] or e["type"] == "bill"]
+        ev.sort(key=lambda e: (e["date"] or "9999", e["type"]))
+
+        rec = {
+            "key": key, "job": j, "sector": sector, "title": title or "(no description on the bill)",
+            "category": r.get("category"), "status": status, "contractor": contractor,
+            "paid_rs": gross_paid, "bills": int(b.paid_on.notna().sum()) if b is not None else 0,
+            "unpaid_bills": int(b.paid_on.isna().sum()) if b is not None else 0,
+            "finish": finish, "dlp_to": dlp_to, "dlp_source": dlp_src,
+            "time_allowed": period, "repair_period": dlp_len,
+            "tender": {"number": tender_no, "method": tmeth, "confidence": tconf} if tender_no else None,
+            "budget_heads": list(heads.values()),
+            "old_ward": {"scheme": scheme, "number": number, "name": s(r.get("ward_name")), "zone": s(r.get("zone"))},
+            "wards": [{"ward": k, "pct": p} for k, p in pl], "in_ward": single,
+            "department": scheme == "special",
+            "lake": lake_of.get(j) if sector == "lakes" else None,
+            "key_warning": s(r.get("key_warning")),
+            "events": ev, "missing": [{"what": a, "why": b_} for a, b_ in missing],
+            "documents": documents_for(b),
+        }
+        works[key] = rec
+        city[sector]["works"] += 1
+        city[sector]["paid_rs"] += gross_paid
+        city[sector][status] += 1
+        for k, p in pl:
+            rows_by_ward[k].append(key)
+
+    # ---------------------------------------------------------------- write works
+    for k, w in works.items():
+        dump(OUT / "work" / f"{fname(k)}.json", w)
+
+    # ---------------------------------------------------------------- wards
+    wards = []
+    for f in g369:
+        p = f["properties"]
+        k = wkey(p)
+        ids = rows_by_ward.get(k, [])
+        rows, sect = [], defaultdict(lambda: Counter())
+        for j in ids:
+            w = works[j]
+            share = next(x["pct"] for x in w["wards"] if x["ward"] == k)
+            rows.append({"key": j, "job": w["job"], "sector": w["sector"], "title": w["title"], "status": w["status"],
+                         "contractor": w["contractor"], "paid_rs": w["paid_rs"], "finish": w["finish"],
+                         "dlp_to": w["dlp_to"], "dlp_source": w["dlp_source"], "in_ward": w["in_ward"] == k,
+                         "share": share, "old_ward": w["old_ward"], "lake": w["lake"]})
+            sect[w["sector"]]["works"] += 1
+            sect[w["sector"]]["paid_rs"] += w["paid_rs"]
+            sect[w["sector"]][w["status"]] += 1
+        rows.sort(key=lambda x: (-x["paid_rs"]))
+        ovk = f"{p['Corporation']}|{p['ward_id']}"
+        old = []
+        for scheme, ws in ov["old_wards"].items():
+            for n, row in ws.items():
+                for part in row["parts"]:
+                    if part["new"] == ovk:
+                        old.append({"scheme": scheme, "number": n, "name": row["ward_name"],
+                                    "pct_of_old": part["pct_of_old"], "pct_of_new": part["pct_of_new"]})
+        old.sort(key=lambda x: (x["scheme"], -x["pct_of_new"]))
+        name = re.sub(r"^\d+\s*-\s*", "", p["ward_name"]).strip()
+        info = {"key": k, "corp": corp_key(p["Corporation"]), "id": int(p["ward_id"]), "name": name,
+                "name_kn": re.sub(r"^\d+\s*-\s*", "", p.get("ward_name_kn") or "").strip() or None,
+                "ac": p.get("Assembly") or p.get("ac"), "zone": p.get("zone_name"),
+                "area_km2": ov["new_wards"].get(ovk, {}).get("area_km2"),
+                "sectors": {sc: dict(c) for sc, c in sect.items()}, "old_wards": old}
+        dump(OUT / "ward" / f"{k}.json", {**info, "works": rows})
+        wards.append(info)
+    wards.sort(key=lambda w: (w["corp"], w["id"]))
+
+    # old ward names for search
+    oldidx = [{"scheme": sc, "number": n, "name": row["ward_name"],
+               "wards": [ovkey_to_w[p["new"]] for p in row["parts"]]}
+              for sc, ws in ov["old_wards"].items() for n, row in ws.items()]
+    dump(OUT / "wards.json", {"wards": wards, "old": oldidx})
+
+    # map lines: Road History segments, only for works that have them
+    seg_by_job = defaultdict(list)
+    for road in json.loads((HERE / "data/roads.json").read_text())["roads"]:
+        for g in road.get("geometry") or []:
+            seg = [[round(g["a"][0], 5), round(g["a"][1], 5)], [round(g["b"][0], 5), round(g["b"][1], 5)]]
+            if seg not in seg_by_job[g["job"]]:
+                seg_by_job[g["job"]].append(seg)
+    (OUT / "lines").mkdir()
+    for k, ids in rows_by_ward.items():
+        lines = {works[i]["job"]: seg_by_job[works[i]["job"]] for i in ids if seg_by_job.get(works[i]["job"])}
+        if lines:
+            dump(OUT / "lines" / f"{k}.json", lines)
+
+    # simplified outlines
+    shapes = {}
+    for f in g369:
+        polys = f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon" else [f["geometry"]["coordinates"]]
+        shapes[wkey(f["properties"])] = [[[[round(x, 4), round(y, 4)] for x, y, *_ in ring[::max(1, len(ring) // 60)] + [ring[-1]]]
+                                          for ring in poly[:1]] for poly in polys]
+    dump(OUT / "wardshapes.json", shapes)
+
+    # ---------------------------------------------------------------- coming up
+    tg = {t["tender_number"]: t for t in json.loads((AWARDED / "targets.json").read_text())}
+    per = {t["tender_number"]: t for t in json.loads((AWARDED / "tender_periods.json").read_text())}
+    coming = defaultdict(list)
+    for tno, t in tg.items():
+        p_ = per.get(tno, {})
+        base = re.sub(r"/CALL-?\d+$", "", tno)
+        tl = tlast.loc[base] if base in tlast.index else None
+        try:
+            winner = json.loads(tl.biddersJson)[0] if tl is not None and s(tl.biddersJson) else None
+        except (ValueError, IndexError):
+            winner = None
+        ck = corp_key(t["department"]) or ("bbmp" if "Mahanagara" in t["department"] else "gba")
+        coming[ck].append({
+            "tender": tno, "title": short_title(t["title"]), "sectors": t["sectors"],
+            "issuer": t["department"], "published": t["published"], "awarded": t["awarded"],
+            "contractor": winner, "value_rs": rupees(tl.value) if tl is not None else None,
+            "completion_days": p_.get("completion_days"), "completion_text": p_.get("completion_text"),
+            "completion_source": p_.get("completion_source"),
+            "dlp_days": p_.get("dlp_days"), "kppp": KPPP_URL + tl.slug if tl is not None and s(tl.slug) else None,
+            "start": None,
+            "review": review(check="read by text search of KPPP tender files" if p_.get("completion_days") else None)})
+    for v in coming.values():
+        v.sort(key=lambda x: x["awarded"], reverse=True)
+    dump(OUT / "coming.json", {"as_of": "2026-10-29", "window": "awarded 29 Apr - 29 Oct 2026",
+                               "corporations": coming})
+
+    # ---------------------------------------------------------------- explainers
+    learn = []
+    for mdf in sorted(EXPLAINERS.glob("[0-9][0-9]_*.md")):
+        slug = re.sub(r"^\d+_", "", mdf.stem).replace("_", "-")
+        title, body = md_to_html(mdf.read_text())
+        dump(OUT / "learn" / f"{slug}.json", {"slug": slug, "title": title, "html": body, "file": mdf.name})
+        learn.append({"slug": slug, "title": title})
+
+    # ---------------------------------------------------------------- meta + checks
+    city_paid = sum(c["paid_rs"] for c in city.values())
+    assert city_paid == sum(w["paid_rs"] for w in works.values())
+    no_place = sum(1 for w in works.values() if not w["wards"])
+    meta = {"built": TODAY, "bills_to": "2026-07-31", "tenders_as_of": "2026-10-29",
+            "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
+            "works_without_ward": no_place, "held_back_by_review": len(held),
+            "learn": learn,
+            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026",
+                        "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
+                        "documents": "BBMP IFMS uploaded documents, read by a model",
+                        "tenders": "Tendersir copy of KPPP, 29 Oct 2026; tender files from KPPP",
+                        "wards": "GBA 369 wards (OpenCity 2025); old wards 198/243/225 by area overlap"}}
+    dump(OUT / "meta.json", meta)
+
+    # privacy and shape checks over everything written
+    bad = []
+    for f in OUT.rglob("*.json"):
+        t = f.read_text()
+        if re.search(r"contractor_(mobile|email)|/WO-1[123]--|@[a-z0-9-]+\.(com|in)\b", t, re.I):
+            bad.append(f.name)
+    assert not bad, f"private data in {bad}"
+    for w in works.values():
+        for e in w["events"]:
+            assert e["source"] is not None and "human_reviewed" in e["review"], (w["job"], e)
+
+    sizes = sorted(((f.stat().st_size, f.relative_to(OUT)) for f in OUT.rglob("*.json")), reverse=True)
+    print(f"works {len(works)}  by sector {dict(Counter(w['sector'] for w in works.values()))}")
+    print(f"status {dict(Counter(w['status'] for w in works.values()))}")
+    print(f"city paid Rs {city_paid:,}  works with no ward page {no_place}")
+    print(f"coming up {sum(len(v) for v in coming.values())} in {dict((k, len(v)) for k, v in coming.items())}")
+    print(f"files {len(sizes)}, total {sum(x for x, _ in sizes) // 1024} KB, largest {[(str(p), x // 1024) for x, p in sizes[:4]]}")
+
+
+def documents_for(b):
+    """Document list from the bills' file names. Private slots dropped."""
+    if b is None:
+        return []
+    seen, out = set(), []
+    for raw in b.files.dropna():
+        try:
+            items = json.loads(raw)
+        except ValueError:
+            continue
+        for it in items:
+            name = it.get("name") or ""
+            m = re.match(r"^(W[BO]|BA|Pmc)-([A-Za-z0-9]{0,9})-", name)
+            slot = f"{m.group(1)}-{m.group(2)}".rstrip("-") if m else None
+            if slot in PRIVATE_SLOTS or name in seen:
+                continue
+            seen.add(name)
+            tail = re.sub(r"^[^-]+-[^-]*--?\d+-", "", name)
+            out.append({"slot": slot, "type": SLOTS.get(slot, ("Other", ""))[0],
+                        "file": name, "url": FILES_URL + urllib.parse.quote(name),
+                        "looks_empty": bool(PLACEHOLDER.search(tail.rsplit(".", 1)[0]))})
+    return out
+
+
+def fname(key: str) -> str:
+    """job~scheme -> file name. '~' is kept out of URLs."""
+    return key.replace("~", "_")
+
+
+def dump(path: Path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

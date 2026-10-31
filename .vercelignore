@@ -1,0 +1,33 @@
+# What Vercel serves: the ward-first site (index.html, site/, data/site/),
+# the internal wiki (wiki/), the style guide and the icons. Everything below
+# stays in git but is not published. Added 31 Oct 2026 with the ward-first
+# overhaul; the road-first site is kept on branch archive/road-first-2026-10-31.
+
+# build code and notes
+*.py
+__pycache__/
+*.md
+*.docx
+requirements.txt
+skills-lock.json
+pipeline/
+insights/
+prd/
+prd-oct-3/
+204-24-000002/
+jira ticket maker/
+wiki/build_review.py
+
+# the retired road-first app
+app.js
+style.css
+discover.html
+discover.js
+discover.css
+landmarks.html
+
+# build inputs: the site reads data/site/ only
+data/*.json
+data/*.geojson
+data/retired/
+data/lists/
