@@ -272,6 +272,26 @@ details > summary { cursor: pointer; font-weight: 600; font-size: 14px; padding:
       <tr class="total"><td>Total</td><td class="num">4,581</td><td></td></tr>
     </tbody>
   </table></div>
+  <h3>All 4,581 jobs by work type</h3>
+  <p class="muted small">Road + Mixed = one row. Every other job gets one type: the first rule that matches its bill description. Rule-based, not hand-checked.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Work type</th><th class="num">Jobs</th><th class="num">Paid (₹ cr)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Roads and footpaths</b></td><td class="num"><b>2,133</b></td><td class="num"><b>6,060</b></td></tr>
+      <tr><td>Drains, SWD and flood control</td><td class="num">648</td><td class="num">1,740</td></tr>
+      <tr><td>Water supply and borewells</td><td class="num">394</td><td class="num">275</td></tr>
+      <tr><td>Parks, trees and landscaping</td><td class="num">159</td><td class="num">293</td></tr>
+      <tr><td>Lakes and water bodies</td><td class="num">359</td><td class="num">313</td></tr>
+      <tr><td>Buildings and public facilities</td><td class="num">332</td><td class="num">426</td></tr>
+      <tr><td>Labour, vehicles and operations</td><td class="num">105</td><td class="num">37</td></tr>
+      <tr><td>Streetlights, electrical works and signs</td><td class="num">291</td><td class="num">72</td></tr>
+      <tr><td>Waste, sanitation and debris</td><td class="num">54</td><td class="num">12</td></tr>
+      <tr><td>Consultancy and surveys</td><td class="num">4</td><td class="num">29</td></tr>
+      <tr><td><span class="tag warn">Other or unclear</span></td><td class="num">102</td><td class="num">99</td></tr>
+      <tr class="total"><td>Total</td><td class="num">4,581</td><td class="num">9,356</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Source: <code>out/road_job_list/build_job_categories.py</code> → <code>job_categories_v1.csv</code>. Paid = gross bills in payments_live to 31 Jul 2026.</p>
   <ul>
     <li><b>Never edit v1.</b> A new payments file makes v2.</li>
     <li>Not yet hand-checked: 118 address-only Non-road rows, and the 334 Unclear.</li>
