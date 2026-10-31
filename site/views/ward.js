@@ -1,164 +1,286 @@
-import { get, workFile, esc, icon, money, niceDate, monthYear, CORPS, SECTORS, STATUS, fold, learnLink, share, setTitle, backBar } from '../ui.js';
+import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
 import { timelineRows, TIMELINE_HEAD } from './work.js';
 
-const NOUN = { roads: 'road', parks: 'park', lakes: 'lake' };
+// A ward is read by time first, then by sector.
+//   past     works with bills: completed, or paid with completion not recorded
+//   present  repair obligations running now. Not construction.
+//   future   awarded works, shown for the whole corporation
+const TIMES = {
+  past: ['Past', 'Paid works'],
+  present: ['Present', 'Repair periods running'],
+  future: ['Future', 'Awarded works'],
+};
+const SHOW = 20;   // rows per group before "Show all"
 
-const SECTIONS = [
-  ['guarantee', 'Repair guarantee still running', 'Finished works the contractor must still repair at their own cost.'],
-  ['finished', 'Finished', 'A completion certificate gives the finish date.'],
-  ['paid', 'Paid, finish not recorded', 'Bills were paid. We found no completion date. A payment does not show the work was finished.'],
-];
+const SORTS = {
+  paid: ['Largest payment first', (a, b) => b.paid_rs - a.paid_rs],
+  recent: ['Most recent completion first', (a, b) => (b.finish || b.dlp_to || '').localeCompare(a.finish || a.dlp_to || '') || b.paid_rs - a.paid_rs],
+  name: ['Name of work, A to Z', (a, b) => a.title.localeCompare(b.title)],
+};
+const ending = (until, from = TODAY) => until && until >= from;
 
 export async function vWard(p, main) {
   const key = p.parts[1];
-  const W = await get(`ward/${key}.json`);
-  const sector = SECTORS[p.parts[2]] ? p.parts[2] : (['roads', 'parks', 'lakes'].find(s => W.sectors[s]) || 'roads');
-  const here = `#/ward/${key}/${sector}`;
+  const [W, C] = await Promise.all([get(`ward/${key}.json`), get('coming.json').catch(() => ({ corporations: {} }))]);
+  // Old links: #/ward/<key>/<sector> meant the past view of that sector.
+  let [time, sector] = [p.parts[2], p.parts[3]];
+  if (SECTORS[time]) [time, sector] = ['past', time];
+  if (!TIMES[time]) time = 'past';
+  if (!SECTORS[sector]) sector = 'all';
+  const sort = SORTS[p.query.get('sort')] ? p.query.get('sort') : 'paid';
+  const route = (t = time, s = sector) => `#/ward/${key}/${t}/${s}`;
+  const here = route();
   setTitle(`${W.name}, ward ${W.id}`);
-  const rows = W.works.filter(w => w.sector === sector);
-  const own = rows.filter(w => w.in_ward), near = rows.filter(w => !w.in_ward);
-  const sum = a => a.reduce((t, w) => t + w.paid_rs, 0);
-  const view = p.query.get('view') === 'map' ? 'map' : 'list';
 
+  const inSector = w => sector === 'all' || w.sector === sector;
+  const all = W.works;
+  const rows = all.filter(inSector);
+  const completed = w => w.status === 'guarantee' || w.status === 'finished';
+  const awarded = (C.corporations[W.corp] || []);
+  const future = awarded.filter(t => sector === 'all' || t.sectors.some(s => sectorOf(s) === sector));
+  const present = rows.filter(repairRunning);
+  const count = { past: rows.length, present: present.length, future: future.length };
+  const sum = a => a.reduce((t, w) => t + w.paid_rs, 0);
+
+  // ---- head and cross-sector summary ----
+  const own = all.filter(w => w.in_ward), near = all.filter(w => !w.in_ward);
   const head = `
   <header class="wardhead">
-    ${backBar('#/', 'Change area')}
+    ${backBar('#/', 'Change ward')}
     <h1 class="wardname">${esc(W.name)}</h1>
     ${W.name_kn ? `<p class="kn" lang="kn">${esc(W.name_kn)}</p>` : ''}
-    <p class="wardmeta">Ward ${W.id} of ${esc(CORPS[W.corp])} corporation${W.ac ? `. Assembly constituency: ${esc(W.ac)}` : ''}.</p>
-  </header>`;
+    <p class="wardmeta">Ward ${W.id}, ${esc(CORPS[W.corp])}${W.ac ? `. Assembly constituency ${esc(W.ac)}` : ''}. Drawn in 2025.</p>
+  </header>
+  <ul class="summary">
+    <li>${own.length
+      ? `<b>${own.length} work${own.length === 1 ? '' : 's'}, ${money(sum(own))}</b> recorded in an old ward that lies fully inside this ward.`
+      : `<b>No work</b> is recorded as lying fully inside this ward.`}</li>
+    <li><b>${near.length} work${near.length === 1 ? '' : 's'}, ${money(sum(near))}</b> recorded in old wards that only partly overlap this ward. Some of this money was spent outside this ward, so it is not this ward's spending.</li>
+    <li><b>${all.filter(repairRunning).length}</b> with a repair period running today. <b>${awarded.length}</b> works awarded in ${esc(CORPS[W.corp])} ${esc(awardWindow(C))}.</li>
+  </ul>`;
 
-  const oldFold = fold(`Where these records come from`, `
-    <p>Bills name the ward in use when the work was ordered: an old ward on the 198, 243 or 225-ward map. This ward was drawn in 2025. It takes land from these old wards:</p>
+  const timenav = `<nav class="timenav" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub]]) =>
+    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}><b>${label}</b><small>${sub}: ${count[t]}</small></a>`).join('')}</nav>`;
+
+  const secCount = s => {
+    const f = w => s === 'all' || w.sector === s;
+    if (time === 'future') return awarded.filter(t => s === 'all' || t.sectors.some(x => sectorOf(x) === s)).length;
+    if (time === 'present') return all.filter(f).filter(repairRunning).length;
+    return all.filter(f).length;
+  };
+  const chips = `<nav class="chips" aria-label="Sector">${[['all', 'All sectors'], ...Object.entries(SECTORS)].map(([s, label]) => {
+    const n = secCount(s);
+    return `<a href="${route(time, s)}${time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''}" ${s === sector ? 'aria-current="page"' : ''} class="${n ? '' : 'off'}">${label} <small>${n}</small></a>`;
+  }).join('')}</nav>`;
+  const sorter = time === 'future' ? '' : `<label class="sort">Sort <select id="sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+
+  // ---- the selected view ----
+  const noun = sector === 'all' ? '' : `${SECTORS[sector].toLowerCase().replace(/s$/, '')} `;
+  let body;
+  if (time === 'past') {
+    body = group('Completed', 'st-finished', rows.filter(completed),
+      `A completion certificate gives a completion date.`, sort)
+      + group('Paid, completion not recorded', 'st-paid', rows.filter(w => !completed(w)),
+        `Bills were paid, but we found no completion record. A payment does not show that the work was completed. It does not show that the work was left unfinished either.`, sort)
+      + (sector === 'roads' || sector === 'all' ? `<p class="note">Road works here include packages that also cover drains and footpaths. ${learnLink('what-counts-as-road-work', 'What we count as a road work', here)}</p>` : '');
+  } else if (time === 'present') {
+    body = `
+      <p class="note">A repair period (defect liability period) is not construction. The work has been completed and handed over. Until the date shown, the contractor must repair defects at their own cost. ${learnLink('repair-obligations-dlp', 'Who must fix a work after it is completed', here)}</p>
+      <p class="note"><b>Construction in progress:</b> our records do not show which works are being built now, so we list none as under construction.</p>`
+      + group('Completed, repair period running', 'st-guarantee', present.filter(completed),
+        `Completion is recorded, and the repair period ends today or later.`, sort)
+      + group('Repair period recorded, completion not recorded', 'st-paid', present.filter(w => !completed(w)),
+        `A document gives a repair period that ends today or later, but we found no completion record for these works.`, sort, true);
+  } else {
+    body = futureView(W, future, C, here, noun);
+  }
+
+  // ---- supporting context: map, record origins, downloads, explainers ----
+  const oldList = `
+    <p>Bills name the ward in use when the work was ordered. That is an old ward on the 198, 225 or 243-ward map. This ward was drawn in 2025 and takes land from these old wards:</p>
     <ul class="oldwards">${W.old_wards.filter(o => o.pct_of_new >= 2).map(o => `
       <li><span class="ow-name">${esc(o.name)} <small>old ward ${o.number}, ${o.scheme}-ward map</small></span>
-      <span class="bar" aria-hidden="true"><i style="width:${Math.min(100, o.pct_of_new)}%"></i></span>
-      <span class="ow-pct">${Math.round(o.pct_of_new)}% of this ward</span></li>`).join('')}</ul>
-    <p>A work recorded in an old ward that now lies across several wards is listed on each of them, with the share of the old ward that lies here. We cannot say which part of the old ward it was in. Its money is not added to any one ward's total.</p>`);
+      <span class="ow-pct">${Math.round(o.pct_of_new)}% of this ward</span>
+      <span class="bar" aria-hidden="true"><i style="width:${Math.min(100, o.pct_of_new)}%"></i></span></li>`).join('')}</ul>
+    <p>A work in an old ward that lies across several new wards is listed on each of them. We cannot tell which part of the old ward it was in.</p>`;
 
-  const tabs = `<nav class="sectors" aria-label="Sector">${Object.entries(SECTORS).map(([s, label]) => {
-    const n = W.sectors[s]?.works || 0;
-    return `<a href="#/ward/${key}/${s}" ${s === sector ? 'aria-current="page"' : ''}>${label}<small>${n}</small></a>`;
-  }).join('')}</nav>`;
+  const side = `
+  <aside class="side">
+    <section>
+      <details class="fold mapfold" id="mapfold">
+        <summary><span>${icon('map')} Map of this ward</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+        <div class="wardpic" id="wardpic"><p class="loading">Drawing the ward…</p></div>
+        <p class="mapsay" id="mapsay">The 2025 ward outline, with neighbouring wards.</p>
+        <a class="textlink" href="${here}?view=map">Open a zoomable map</a>
+      </details>
+    </section>
+    <section>
+      <h3>Where these records come from</h3>
+      ${oldList}
+    </section>
+    <section>
+      <h3>Download</h3>
+      <p class="fine">One Excel file for this ward: all sectors, all ${all.length} past and present works linked to it, with each work's timeline and review status, and the ${awarded.length} works awarded in ${esc(CORPS[W.corp])}.</p>
+      <div class="toolbar">
+        <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
+        <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
+      </div>
+      <p class="say" id="say" role="status"></p>
+    </section>
+    <section>
+      <h3>Background</h3>
+      <ul class="links">
+        <li><a href="#/how/repair-obligations-dlp?from=${encodeURIComponent(here)}"><span>Who must fix a work after it is completed</span>${icon('next')}</a></li>
+        <li><a href="#/how/tendering-process?from=${encodeURIComponent(here)}"><span>How a work is tendered</span>${icon('next')}</a></li>
+        <li><a href="#/how/funding-and-approval?from=${encodeURIComponent(here)}"><span>Who paid for a work, and who approved it</span>${icon('next')}</a></li>
+      </ul>
+    </section>
+  </aside>`;
 
-  const list = SECTIONS.map(([st, title, why]) => {
-    const a = rows.filter(w => w.status === st);
-    const body = a.length ? `<p class="why">${why}</p><ul class="works">${a.map(row).join('')}</ul>`
-      : `<p class="why">None recorded for this ward.</p>`;
-    return fold(`<span class="sx ${STATUS[st].cls}"></span>${title}<span class="count">${a.length}<small>${a.length ? money(sum(a), { short: true }) : ''}</small></span>`,
-      body + (st === 'guarantee' ? `<p>${learnLink('repair-obligations-dlp', 'What a repair guarantee means', here)}</p>` : ''),
-      { open: st !== 'paid' && a.length > 0 && a.length <= 8, cls: 'section' });
-  }).join('');
-
-  const st = k => rows.filter(w => w.status === k);
-  const top = [...rows].sort((a, b) => b.paid_rs - a.paid_rs).slice(0, 3);
-  const tiles = `
-    <dl class="tiles">
-      <div class="tile big"><dt>Paid for ${NOUN[sector]} works around here</dt><dd>${money(sum(rows))}</dd><dd class="sub">${rows.length} work${rows.length === 1 ? '' : 's'}${own.length ? `, ${own.length} fully in this ward` : ''}</dd></div>
-      <div class="tile"><dt><span class="sx st-guarantee"></span>Under guarantee</dt><dd>${st('guarantee').length}</dd><dd class="sub">must still be fixed for free</dd></div>
-      <div class="tile"><dt><span class="sx st-finished"></span>Finished</dt><dd>${st('finished').length}</dd><dd class="sub">with a completion date</dd></div>
-      <div class="tile"><dt><span class="sx st-paid"></span>Finish not recorded</dt><dd>${st('paid').length}</dd><dd class="sub">paid; no completion date</dd></div>
-    </dl>
-    <p class="fine tilenote">"Around here" means recorded in an old ward that overlaps this ward. ${own.length ? '' : 'Every old ward here also lies in other wards, so no work can be placed in this ward alone. '}See "Where these records come from".</p>`;
-
-  const actions = [
-    ['#all', 'See every work here', `All ${rows.length} ${NOUN[sector]} works, by status.`, 'list'],
-    [`#/coming/${W.corp}`, `Coming up in ${CORPS[W.corp]}`, 'Works awarded in the last six months. Shown for the corporation: tenders do not reliably name a ward.', 'calendar'],
-    [`#/learn/repair-obligations-dlp?from=${encodeURIComponent(here)}`, 'What a repair guarantee means', 'Who must fix a finished work, and until when.', 'doc'],
-    ['#/big', 'The city picture', 'Totals for roads, parks and lakes across Bengaluru.', 'chart'],
-  ];
-
+  const view = p.query.get('view') === 'map';
   main.innerHTML = `
   <section class="page ward">
     ${head}
-    <figure class="mapcard wardcard">
-      <div class="wardpic" id="wardpic"><p class="loading">Drawing the ward…</p></div>
-      <figcaption><span id="mapsay">The 2025 ward outline, with neighbouring wards.</span>
-        <a class="btn ghost small" href="${here}?view=map">${icon('map')}<span>Zoomable map</span></a></figcaption>
-    </figure>
-    ${tabs}
-    ${rows.length ? tiles : ''}
-    <div class="toolbar">
-      <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
-      <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
+    <div class="cols">
+      <div class="records">
+        ${timenav}
+        <div class="filters">${chips}${sorter}</div>
+        ${view ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">A work appears on this map only where its Road History sheet gives its line. Most works are known only to the ward.</p>' : ''}
+        ${body}
+      </div>
+      ${side}
     </div>
-    <p class="say" id="say" role="status"></p>
-    ${view === 'map' ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">Works appear on the map only where a Road History sheet gives their line. Most works are known only to the ward.</p>' : ''}
-    ${top.length > 1 ? `<h2 class="sec">The largest ${NOUN[sector]} works around here</h2><ul class="works topworks">${top.map(row).join('')}</ul>` : ''}
-    <h2 class="sec" id="all" tabindex="-1">Every ${NOUN[sector]} work, by status</h2>
-    ${rows.length ? list : `<p class="empty">No ${NOUN[sector]} works are recorded in the old wards that overlap this ward. Try another sector, or look at <a href="#/big">the city</a>.</p>`}
-    ${oldFold}
-    ${sector === 'roads' ? `<p class="aside">Why do road works include drains? ${learnLink('what-counts-as-road-work', 'What counts as a road work', here)}</p>` : ''}
-    <h2 class="sec">What would you like to do?</h2>
-    <ul class="entry actions">${actions.map(([href, t, d, ic]) => `
-      <li><a href="${href}"><span class="act-ic">${icon(ic)}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span>${icon('next')}</a></li>`).join('')}</ul>
   </section>`;
 
+  main.querySelector('#sort')?.addEventListener('change', e => { location.hash = `${here}?sort=${e.target.value}`; });
+  main.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
+    b.previousElementSibling.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; });
+    b.remove();
+  }));
   main.querySelector('#sh').onclick = async () => { main.querySelector('#say').textContent = await share(`${W.name}: public works`); };
-  main.querySelector('#xl').onclick = () => wardExcel(W, main.querySelector('#say'));
-  main.querySelector('.actions a[href="#all"]').onclick = e => {
-    e.preventDefault();
-    const h = main.querySelector('#all');
-    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    h.focus({ preventScroll: true });
-  };
-  if (view === 'map') import('../map.js').then(m => { m.wardMap(main.querySelector('#wardmap'), W, rows); main.querySelector('#wardmap').scrollIntoView(); });
+  main.querySelector('#xl').onclick = () => wardExcel(W, awarded, C, main.querySelector('#say'));
+  if (view) import('../map.js').then(m => { m.wardMap(main.querySelector('#wardmap'), W, rows); main.querySelector('#wardmap').scrollIntoView(); });
 
-  const [shapes, lines, { wardCard }] = await Promise.all([get('wardshapes.json'), get(`lines/${key}.json`).catch(() => ({})), import('../svgmap.js')]);
-  const pic = main.querySelector('#wardpic');
-  if (!pic?.isConnected) return;
-  const byJob = Object.fromEntries(rows.map(r => [r.job, r]));
-  const { svg, drawn } = wardCard(shapes, key, lines, job => byJob[job] ? (byJob[job].status === 'guarantee' ? 'guarantee' : 'road') : null);
-  pic.innerHTML = svg || '<p class="hint">No outline for this ward.</p>';
-  main.querySelector('#mapsay').innerHTML = drawn
-    ? `<span class="key"><i class="k-road"></i>${drawn} of ${rows.length} works drawn from their Road History sheet</span>${rows.some(r => r.status === 'guarantee' && lines[r.job]) ? '<span class="key"><i class="k-guarantee"></i>repair guarantee running</span>' : ''}`
-    : `The 2025 ward outline. None of these ${NOUN[sector]} works has a mapped line; they are known only to the ward.`;
+  // The map is supporting detail: open beside the records on a wide screen,
+  // one tap away on a phone.
+  const mf = main.querySelector('#mapfold');
+  if (matchMedia('(min-width:960px)').matches) mf.open = true;
+  let drawn = false;
+  const draw = async () => {
+    if (drawn || !mf.open) return;
+    drawn = true;
+    const [shapes, lines, { wardCard }] = await Promise.all([get('wardshapes.json'), get(`lines/${key}.json`).catch(() => ({})), import('../svgmap.js')]);
+    const pic = main.querySelector('#wardpic');
+    if (!pic?.isConnected) return;
+    const byJob = Object.fromEntries(rows.map(r => [r.job, r]));
+    const { svg, drawn: n } = wardCard(shapes, key, lines, job => byJob[job] ? (repairRunning(byJob[job]) ? 'guarantee' : 'road') : null);
+    pic.innerHTML = svg || '<p class="hint">No outline for this ward.</p>';
+    main.querySelector('#mapsay').innerHTML = n
+      ? `<span class="key"><i class="k-road"></i>${n} of ${rows.length} works drawn from their Road History sheet</span>${rows.some(r => repairRunning(r) && lines[r.job]) ? '<span class="key"><i class="k-guarantee"></i>repair period running</span>' : ''}`
+      : `The 2025 ward outline. None of these works has a mapped line. They are known only to the ward.`;
+  };
+  mf.addEventListener('toggle', draw);
+  draw();
 }
 
-function row(w) {
-  const where = w.in_ward ? 'In this ward' : `Old ward ${esc(w.old_ward.name || w.old_ward.number)}: ${Math.round(w.share)}% of it lies here`;
-  const when = w.status === 'guarantee' ? `Repair guarantee to ${niceDate(w.dlp_to)}${w.dlp_source === 'calculated' ? ' (calculated)' : ''}`
-    : w.finish ? `Finished ${monthYear(w.finish)}` : '';
-  return `<li><a href="#/work/${encodeURIComponent(w.key)}">
+// One group of works, split by how sure we are that they lie in this ward.
+function group(title, cls, list, why, sort, quiet = false) {
+  if (!list.length && quiet) return '';
+  const sorted = [...list].sort(SORTS[sort][1]);
+  const inW = sorted.filter(w => w.in_ward), out = sorted.filter(w => !w.in_ward);
+  const part = (h, a) => a.length ? `<p class="where-h">${h} (${a.length})</p>
+    <ul class="works">${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="btn ghost small more" type="button">Show all ${a.length}</button>` : ''}` : '';
+  return `<section class="group">
+    <h3><span class="sx ${cls}" aria-hidden="true"></span>${esc(title)}<span class="n">${list.length} works${list.length ? `, ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</span></h3>
+    <p>${why}</p>
+    ${list.length ? part('Recorded in this ward', inW) + part('Recorded in old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
+  </section>`;
+}
+
+function row(w, hidden) {
+  const where = w.in_ward ? `Old ward ${esc(w.old_ward.name || w.old_ward.number)} lies fully in this ward.`
+    : `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${esc(w.old_ward.scheme)}-ward map). ${Math.round(w.share)}% of that old ward lies in this ward.`;
+  const src = w.dlp_source === 'calculated' ? ', calculated from the completion date' : '';
+  const state = w.finish
+    ? `Completed ${monthYear(w.finish)}${repairRunning(w) ? `. Repair period to ${niceDate(w.dlp_to)}${src}` : ''}`
+    : repairRunning(w) ? `Completion not recorded. Repair period to ${niceDate(w.dlp_to)}${src}` : 'Completion not recorded';
+  return `<li${hidden ? ' hidden' : ''}><a href="#/work/${encodeURIComponent(w.key)}">
     <span class="w-title">${esc(w.lake ? `${w.lake}: ` : '')}${esc(w.title)}</span>
     <span class="w-money">${money(w.paid_rs, { short: true })}</span>
-    <span class="w-sub">${esc(w.contractor || 'Contractor not named')}${when ? `. ${when}` : ''}</span>
+    <span class="w-sub">${SECTORS[w.sector]}. ${state}. ${esc(w.contractor || 'Contractor not named')}.</span>
     <span class="w-where">${where}</span></a></li>`;
 }
 
-async function wardExcel(W, say) {
+function futureView(W, list, C, here, noun) {
+  const corp = esc(CORPS[W.corp]);
+  return `
+  <p class="note">These are works whose tender was <b>awarded</b> to a contractor in ${corp} ${esc(awardWindow(C))}. They are shown for the whole corporation, because tender records do not reliably name a ward. Some may be in other wards.</p>
+  <p class="note">The tender files give the time allowed to build, not a start date. We do not know whether construction has started.</p>
+  ${list.length ? `<ul class="coming-list">${list.map(t => `
+    <li>
+      <p class="c-sec">${t.sectors.map(s => SECTORS[sectorOf(s)] || s).join(', ')}. Awarded ${niceDate(t.awarded)}.</p>
+      <h3>${esc(t.title)}</h3>
+      <dl class="mini">
+        <div><dt>Contractor</dt><dd>${esc(t.contractor || 'Not named in the record')}</dd></div>
+        ${t.value_rs ? `<div><dt>Tender value</dt><dd>${money(t.value_rs)}</dd></div>` : ''}
+        <div><dt>Time allowed</dt><dd>${t.completion_days ? `${daysWords(t.completion_days)} to complete` : 'Not found in the tender files'}</dd></div>
+        <div><dt>Start date</dt><dd>Not in the records</dd></div>
+        <div><dt>Repair period</dt><dd>${t.dlp_days ? `${daysWords(t.dlp_days)} after completion` : 'Not found in the tender files'}</dd></div>
+      </dl>
+      <p class="c-foot">${t.kppp ? `<a href="${esc(t.kppp)}" target="_blank" rel="noopener">Tender ${esc(t.tender)}</a>` : esc(t.tender)}${t.completion_days ? `<span>Time allowed: ${esc(reviewSay(t.review))}</span>` : ''}</p>
+    </li>`).join('')}</ul>`
+    : `<p class="empty">No ${noun}works awarded in ${corp} in this period.</p>`}
+  <p class="note">${learnLink('tendering-process', 'How a tender becomes a contract', here)}</p>
+  <p class="note"><a class="textlink" href="#/coming/bbmp">Works awarded by BBMP before the five corporations</a></p>`;
+}
+
+async function wardExcel(W, awarded, C, say) {
   say.textContent = 'Preparing the file…';
+  const load = r => get(workFile(r.key)).catch(() => null);
   const works = [];
   for (let i = 0; i < W.works.length; i += 12) {
-    works.push(...await Promise.all(W.works.slice(i, i + 12).map(w => get(workFile(w.key)).catch(() => null))));
+    works.push(...await Promise.all(W.works.slice(i, i + 12).map(load)));
     say.textContent = `Preparing the file… ${Math.min(i + 12, W.works.length)} of ${W.works.length} works`;
   }
+  // One retry for anything that failed, then report what is still missing.
+  for (let i = 0; i < works.length; i++) if (!works[i]) works[i] = await load(W.works[i]);
+  const failed = W.works.filter((r, i) => !works[i]);
   const byKey = Object.fromEntries(works.filter(Boolean).map(w => [w.key, w]));
   const head = ['Job number', 'Record key', 'Sector', 'Name of work', 'Status', 'Contractor', 'Paid (₹, gross)', 'Bills paid', 'Bills not yet paid',
-    'Completion date', 'Repair guarantee ends', 'Guarantee date source', 'Tender number', 'Tender link method', 'Tender link confidence',
-    'Recorded ward (on the bills)', 'Ward map of the record', 'In this ward', 'Share of the old ward in this ward (%)', 'Not found in our records', 'Link'];
+    'Completion date', 'Repair period ends', 'Repair period end: source', 'Repair period running on download date', 'Tender number', 'Tender link method', 'Tender link confidence',
+    'Recorded ward (on the bills)', 'Ward map of the record', 'Old ward lies fully in this ward', 'Share of the old ward in this ward (%)', 'Not found in our records', 'Detail loaded', 'Link'];
   const base = location.href.split('#')[0];
   const rows = W.works.map(r => {
     const w = byKey[r.key] || {};
     return [r.job, r.key, SECTORS[r.sector], w.title || r.title, STATUS[r.status].label, r.contractor || '', r.paid_rs, w.bills ?? '', w.unpaid_bills ?? '',
-      r.finish || '', r.dlp_to || '', r.dlp_source || '', w.tender?.number || '', w.tender?.method || '', w.tender?.confidence || '',
+      r.finish || '', r.dlp_to || '', r.dlp_source || '', r.dlp_to ? (repairRunning(r) ? 'Yes' : 'No') : 'Not known',
+      w.tender?.number || '', w.tender?.method || '', w.tender?.confidence || '',
       r.old_ward.name || r.old_ward.number || '', r.old_ward.scheme === 'special' ? 'Department' : `${r.old_ward.scheme}-ward map`,
-      r.in_ward ? 'Yes' : 'Partly', r.share, (w.missing || []).map(m => m.why).join('; '), `${base}#/work/${encodeURIComponent(r.key)}`];
+      r.in_ward ? 'Yes' : 'No, partly', r.share, (w.missing || []).map(m => m.why).join('; '), byKey[r.key] ? 'Yes' : 'No: could not load', `${base}#/work/${encodeURIComponent(r.key)}`];
   });
   const tl = W.works.flatMap(r => byKey[r.key] ? timelineRows(byKey[r.key]) : []);
+  const fut = awarded.map(t => [t.tender, t.title, t.sectors.map(s => SECTORS[sectorOf(s)] || s).join(', '), t.awarded || '', t.contractor || '', t.value_rs ?? '',
+    t.completion_days ?? '', 'Not in the records', t.dlp_days ?? '', t.review?.ai_extracted ? 'Yes' : 'No', t.review?.auto_checked ? 'Yes' : 'No', t.review?.check || '', t.review?.human_reviewed ? 'Yes' : 'No', t.kppp || '']);
   saveXlsx([
-    { name: 'Works', rows: [head, ...rows], widths: [15, 18, 8, 60, 22, 30, 14, 8, 8, 12, 12, 12, 34, 40, 10, 24, 14, 8, 10, 50, 50] },
+    { name: 'Works', rows: [head, ...rows], widths: [15, 18, 8, 60, 26, 30, 14, 8, 8, 12, 12, 14, 12, 34, 40, 10, 24, 14, 10, 10, 50, 16, 50] },
     { name: 'Timeline', rows: [TIMELINE_HEAD, ...tl], widths: [15, 18, 22, 12, 34, 14, 26, 30, 50, 40, 12, 12, 30, 12, 50] },
+    { name: 'Awarded (corporation)', rows: [['Tender number', 'Name of work', 'Sector', 'Awarded', 'Contractor', 'Tender value (₹)', 'Days allowed to complete', 'Start date', 'Repair period (days)', 'AI-extracted', 'Auto-checked', 'Check applied', 'Human-reviewed', 'Tender link'], ...fut],
+      widths: [34, 60, 12, 12, 30, 14, 10, 14, 10, 10, 10, 34, 10, 50] },
     { name: 'About', freeze: false, widths: [26, 110], rows: [
-      ['Public works in Bengaluru'], [`${W.name}, ward ${W.id}, ${CORPS[W.corp]}`], [`Downloaded ${new Date().toISOString().slice(0, 10)}.`], [''],
-      ['Works', 'Works recorded in old wards that overlap this 2025 ward. A work in an old ward that lies across several wards appears in each of their files. Do not add ward files together.'],
+      ['Public works in Bengaluru'], [`${W.name}, ward ${W.id}, ${CORPS[W.corp]}`], [`Downloaded ${TODAY}.`], [''],
+      ['What this file covers', `All sectors (roads, parks, lakes). ${W.works.length} past and present works recorded in old wards that overlap this 2025 ward, whatever filter was selected on the page. Awarded works: all ${awarded.length} for ${CORPS[W.corp]}, awarded ${awardWindow(C)}, not only this ward.`],
+      ...(failed.length ? [['Incomplete', `${failed.length} of ${W.works.length} works could not be loaded in full. Their Works row has summary fields only and they have no Timeline rows. See the "Detail loaded" column. Download again to retry.`]] : []),
+      ['Location', 'Bills name an old ward. "Old ward lies fully in this ward" is Yes only when 90% or more of the old ward lies in this ward. Other works may have been built outside this ward. Do not add ward files together: a work can appear in several.'],
       ['Paid', 'Gross amount of bills with a payment date, in rupees. Bills run to 31 Jul 2026.'],
-      ['Status', 'Repair guarantee running: completion date and a guarantee end date on or after the download date. Finished: a completion certificate date. Paid, finish not recorded: bills only. A payment does not show the work was finished.'],
-      ['Review columns', 'Each timeline row says whether a model read it from a scan (AI-extracted), whether a rule checked it (Auto-checked, with the rule), and whether a person checked it (Human-reviewed). These apply to that row only.'],
+      ['Status', 'Completed: a completion certificate date. Completed, repair period running: also a repair period ending on or after the build date. Paid, completion not recorded: bills only. A payment does not show the work was completed.'],
+      ['Review columns', 'Three separate things, for each timeline row: AI-extracted (a model read it from a scan), Auto-checked (a named rule checked it), Human-reviewed (a person checked it). They apply to that row only.'],
       ['Tender', 'A blank tender number means we did not link one. It does not mean the work skipped tendering.'],
+      ['Awarded works', 'Start dates are not in the records. We do not know whether construction has started.'],
       ['Sources', 'BBMP IFMS bills and uploaded documents; KPPP tenders (Tendersir copy); ward maps from OpenCity and DataMeet.'],
-      ['Not an audit', 'A missing paper is not evidence of wrongdoing.']] },
-  ], `ward-${W.key}-${new Date().toISOString().slice(0, 10)}.xlsx`);
-  say.textContent = 'Excel file saved.';
+      ['Not an audit', 'A missing document does not show wrongdoing.']] },
+  ], `ward-${W.key}-all-sectors-${TODAY}.xlsx`);
+  say.textContent = failed.length
+    ? `Excel file saved, but ${failed.length} of ${W.works.length} works could not be loaded in full. Their rows have summary fields only. Download again to retry.`
+    : `Excel file saved: ${W.works.length} works, all sectors, and ${awarded.length} awarded works.`;
 }

@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#16235E">
+<meta name="theme-color" content="#FAFAF7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="design-tokens.css">
@@ -17,13 +17,31 @@
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="brand" href="#/">Public works <span>Bengaluru</span></a>
+  <div class="top-in">
+    <a class="brand" href="#/">Public works <span>Bengaluru</span></a>
+    <nav class="topnav" aria-label="Sections">
+  <a href="#/" data-tab="explore">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.6 6-10A6 6 0 104 8c0 4.4 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="8" r="2" fill="currentColor"/></svg>
+    <span>Explore</span></a>
+  <a href="#/big" data-tab="big">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 14V9M10 14V4M15 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Big picture</span></a>
+  <a href="#/how" data-tab="how">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5.5A1.5 1.5 0 0110 6v10a1.5 1.5 0 00-1.5-1.5H3zM17 4.5h-5.5A1.5 1.5 0 0010 6v10a1.5 1.5 0 011.5-1.5H17z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span>How it works</span></a>
+  <a href="#/about" data-tab="about">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>
+    <span>About</span></a>
+</nav>
+  </div>
 </header>
 <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
 <footer class="foot">
-  <p>Prepared by Janaagraha from BBMP bills, the work papers uploaded with them, and KPPP tenders. Ward maps from OpenCity and DataMeet. Bills run to 31 Jul 2026.</p>
-  <p>Not an audit. A missing paper is not proof of wrongdoing, and a high cost is not proof of overpricing.</p>
-  <p><a href="#/learn">How we know what we show</a> <a href="#/learn/what-counts-as-road-work">What counts as a road work</a></p>
+  <div class="foot-in">
+    <p>Prepared by Janaagraha from BBMP bills, the documents uploaded with them, and KPPP tender records. Ward maps from OpenCity and DataMeet. Bills run to 31 Jul 2026.</p>
+    <p>This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
+    <p><a href="#/about">About this site</a> <a href="#/about#method">How the data was prepared</a> <a href="#/about#corrections">Report a mistake</a></p>
+  </div>
 </footer>
 <nav class="tabs" aria-label="Sections">
   <a href="#/" data-tab="explore">
@@ -32,9 +50,12 @@
   <a href="#/big" data-tab="big">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 14V9M10 14V4M15 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Big picture</span></a>
-  <a href="#/learn" data-tab="learn">
+  <a href="#/how" data-tab="how">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h5.5A1.5 1.5 0 0110 6v10a1.5 1.5 0 00-1.5-1.5H3zM17 4.5h-5.5A1.5 1.5 0 0010 6v10a1.5 1.5 0 011.5-1.5H17z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-    <span>Learn</span></a>
+    <span>How it works</span></a>
+  <a href="#/about" data-tab="about">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>
+    <span>About</span></a>
 </nav>
 <script type="module" src="site/app.js"></script>
 </body>

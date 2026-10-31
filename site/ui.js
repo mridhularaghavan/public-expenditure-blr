@@ -42,28 +42,40 @@ export function daysWords(days) {
 }
 
 export const SECTORS = { roads: 'Roads', parks: 'Parks', lakes: 'Lakes' };
+// coming.json names sectors in the singular.
+export const sectorOf = s => (s.endsWith('s') ? s : s + 's');
+// Explainer titles sometimes carry a file number: "07 — Types of road work".
+export const cleanTitle = t => String(t || '').replace(/^\d+\s*[—-]\s*/, '');
 export const CORPS = { central: 'Bengaluru Central', east: 'Bengaluru East', north: 'Bengaluru North', south: 'Bengaluru South', west: 'Bengaluru West', bbmp: 'BBMP (before the split)', gba: 'Greater Bengaluru Authority' };
 
 export const STATUS = {
-  guarantee: { label: 'Repair guarantee running', cls: 'st-guarantee' },
-  finished: { label: 'Finished', cls: 'st-finished' },
-  paid: { label: 'Paid, finish not recorded', cls: 'st-paid' },
+  guarantee: { label: 'Completed, repair period running', cls: 'st-guarantee' },
+  finished: { label: 'Completed', cls: 'st-finished' },
+  paid: { label: 'Paid, completion not recorded', cls: 'st-paid' },
 };
 
-// The trust ladder: three steps, lit by what actually happened to THIS fact.
-export function ladder(review, { words = true } = {}) {
-  if (!review) return '';
-  const steps = [
-    ['read', review.ai_extracted ? 'Read by AI from a scan' : 'Taken from an official table'],
-    ['checked', review.auto_checked ? `Checked by a rule: ${review.check}` : 'Not checked by a rule'],
-    ['reviewed', review.human_reviewed ? 'Checked by a person' : 'Not checked by a person'],
-  ];
-  const lit = [true, !!review.auto_checked, !!review.human_reviewed];
-  const say = review.human_reviewed ? 'Checked by a person'
-    : review.auto_checked ? (review.ai_extracted ? 'Read by AI, checked by a rule' : 'From an official table, checked by a rule')
-    : review.ai_extracted ? 'Read by AI, not checked' : 'From an official table';
-  const title = steps.map(s => s[1]).join('. ');
-  return `<span class="ladder" title="${esc(title)}"><span class="rungs" aria-hidden="true">${lit.map((on, i) => `<i class="${on ? 'on' : ''} r${i}"></i>`).join('')}</span>${words ? `<span class="ladder-say">${esc(say)}</span>` : ''}<span class="sr">${esc(title)}</span></span>`;
+// coming.json says "awarded 29 Apr - 29 Oct 2026". Pages say "between 29 Apr and 29 Oct 2026".
+export const awardWindow = C => (C?.window ? `between ${C.window.replace(/^awarded /, '').replace(' - ', ' and ')}` : 'in recent months');
+
+export const TODAY = new Date().toISOString().slice(0, 10);
+// A repair period is "running" only when its end date is today or later.
+export const repairRunning = w => !!w.dlp_to && w.dlp_to >= TODAY;
+
+// How far one fact has been checked, in plain words. Three separate things:
+// read by AI, checked by a rule, checked by a person. Never merged into one.
+export function reviewSay(r) {
+  if (!r) return '';
+  const read = r.ai_extracted ? 'Read by AI from a document' : 'Taken from an official table';
+  const rule = r.auto_checked ? 'checked by a rule' : 'not checked by a rule';
+  const person = r.human_reviewed ? 'checked by a person' : 'not checked by a person';
+  return `${read}; ${rule}; ${person}.`;
+}
+export function review(r) {
+  if (!r) return '';
+  return `<details class="rv"><summary>${esc(reviewSay(r))}</summary><ul>
+    <li>${r.ai_extracted ? 'An AI model read this from a scanned document.' : 'This comes from an official table, not read by AI.'}</li>
+    <li>${r.auto_checked ? `A rule checked it: ${esc(r.check || 'rule not named')}.` : 'No automatic check was applied.'}</li>
+    <li>${r.human_reviewed ? `A person checked it${r.by ? ` (${esc(r.by)})` : ''}${r.on ? ` on ${esc(r.on)}` : ''}.` : 'No person has checked it yet.'}</li></ul></details>`;
 }
 
 export function fold(summary, body, { open = false, cls = '' } = {}) {
@@ -72,7 +84,7 @@ export function fold(summary, body, { open = false, cls = '' } = {}) {
 
 // A context link beside the data. It carries the route back.
 export function learnLink(slug, text, from) {
-  return `<a class="context" href="#/learn/${slug}?from=${encodeURIComponent(from || location.hash)}">${esc(text)}</a>`;
+  return `<a class="context" href="#/how/${slug}?from=${encodeURIComponent(from || location.hash)}">${esc(text)}</a>`;
 }
 
 export async function share(title, url = location.href) {

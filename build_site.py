@@ -498,13 +498,13 @@ def main():
                     "url": FILES_URL + urllib.parse.quote(rh_file) if rh_file else None} if dlp_src == "documented"
                    else {"slot": None, "document": "Calculated: completion date + agreement's repair period", "file": None, "url": None})
             if dlp_from:
-                ev.append(event("dlp_from", dlp_from, "Repair guarantee starts", source=src,
+                ev.append(event("dlp_from", dlp_from, "Repair period starts", source=src,
                                 method="printed on the Road History sheet, read by a model", rev=review(ai=True)))
-            ev.append(event("dlp_to", dlp_to, "Repair guarantee ends", source=src,
+            ev.append(event("dlp_to", dlp_to, "Repair period ends", source=src,
                             method="printed on the Road History sheet, read by a model" if dlp_src == "documented"
                             else "calculated, not printed", rev=review(ai=True, check="date arithmetic" if dlp_src == "calculated" else None)))
         else:
-            missing.append(("dlp", "repair-guarantee dates not known"))
+            missing.append(("dlp", "repair period dates not known"))
 
         # status
         if finish and dlp_to and dlp_to >= TODAY:

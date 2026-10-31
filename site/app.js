@@ -1,17 +1,22 @@
 // Ward-first public site. Plain hash routes, one view per route.
 //   #/                      home: find your area, or start with a question
 //   #/wards                 every ward, by corporation
-//   #/ward/<key>[/<sector>] a ward (key: west-85)
+//   #/ward/<key>[/<time>][/<sector>]
+//                           a ward (key: west-85). time: past|present|future;
+//                           sector: all|roads|parks|lakes
 //   #/work/<key>            a work (key: job number, or job~scheme)
 //   #/coming[/<corp>]       awarded works by corporation
 //   #/big                   city totals
-//   #/learn[/<slug>]        explainers; ?from=<route> returns there
+//   #/how[/<slug>]          How it works: explainers; ?from=<route> returns there
+//                           (#/learn/... is the old name and still works)
+//   #/about                 About this site
 //   #/q/<id>                a question
 import { esc } from './ui.js';
 import { vHome, vWards } from './views/home.js';
 import { vWard } from './views/ward.js';
 import { vWork } from './views/work.js';
 import { vLearnList, vLearn } from './views/learn.js';
+import { vAbout } from './views/about.js';
 import { vComing } from './views/coming.js';
 import { vBig, vQuestion } from './views/big.js';
 
@@ -19,22 +24,25 @@ const main = document.getElementById('main');
 
 function parse() {
   const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  const [path, qs] = raw.split('?');
+  const [route, anchor] = raw.split('#');   // #/about#method: a section of a page
+  const [path, qs] = route.split('?');
   const parts = path.split('/').filter(Boolean);
-  return { parts, query: new URLSearchParams(qs || '') };
+  return { parts, query: new URLSearchParams(qs || ''), anchor };
 }
 
 const ROUTES = {
   '': [vHome, 'explore'], wards: [vWards, 'explore'], ward: [vWard, 'explore'],
   work: [vWork, 'explore'], coming: [vComing, 'explore'], big: [vBig, 'big'],
-  learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'learn'], q: [vQuestion, 'explore'],
+  how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
+  learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
+  about: [vAbout, 'about'], q: [vQuestion, 'explore'],
 };
 
 let seq = 0;
 async function render() {
   const p = parse();
   const [view, tab] = ROUTES[p.parts[0] || ''] || ROUTES[''];
-  document.querySelectorAll('.tabs a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab));
+  document.querySelectorAll('.tabs a, .topnav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab));
   const mine = ++seq;
   main.setAttribute('aria-busy', 'true');
   try {
@@ -49,6 +57,8 @@ async function render() {
   } finally {
     main.removeAttribute('aria-busy');
   }
+  const target = p.anchor && document.getElementById(p.anchor);
+  if (target) { target.scrollIntoView(); return; }
   const keep = sessionStorage.getItem('scroll:' + location.hash);
   window.scrollTo(0, keep ? +keep : 0);
   if (!keep) main.focus({ preventScroll: true });

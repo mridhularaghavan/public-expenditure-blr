@@ -1,4 +1,4 @@
-import { get, esc, icon, money, niceDate, SECTORS, STATUS, learnLink, setTitle } from '../ui.js';
+import { get, esc, icon, money, niceDate, SECTORS, STATUS, learnLink, setTitle, awardWindow } from '../ui.js';
 import { QUESTIONS } from './home.js';
 
 export async function vBig(p, main) {
@@ -8,18 +8,30 @@ export async function vBig(p, main) {
   const max = Math.max(...Object.values(M.city).map(c => c.paid_rs));
   main.innerHTML = `
   <section class="page big">
-    <h1>The city, counted once</h1>
-    <p class="lead">${money(M.city_paid_rs)} paid for road, park and lake works, with bills up to ${niceDate(M.bills_to)}. Each work is counted once here, even where it shows on several ward pages.</p>
-    <ul class="sectorbars">${Object.entries(SECTORS).map(([s, label]) => {
-      const c = M.city[s] || {};
-      return `<li><span class="sb-name">${label}</span><span class="sb-bar"><i style="width:${Math.round(100 * (c.paid_rs || 0) / max)}%"></i></span>
-        <span class="sb-fig"><b>${money(c.paid_rs, { short: true })}</b> for ${(c.works || 0).toLocaleString('en-IN')} works</span>
-        <span class="sb-split">${['guarantee', 'finished', 'paid'].map(st => `<span><i class="sx ${STATUS[st].cls}"></i>${(c[st] || 0).toLocaleString('en-IN')} ${STATUS[st].label.toLowerCase()}</span>`).join('')}</span></li>`;
-    }).join('')}</ul>
-    <p class="fine">${M.works_without_ward.toLocaleString('en-IN')} of these works are recorded against a department, such as the lakes division, not a ward. They appear here but on no ward page.</p>
-    <a class="card coming" href="#/coming"><span><b>${coming} works awarded in the last six months</b><br>By corporation, with the time allowed to build each one.</span>${icon('next')}</a>
-    <h2 class="sec">Questions</h2>
-    <ul class="qlist">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
+    <h1>Public works across Bengaluru</h1>
+    <p class="lead">${money(M.city_paid_rs)} paid for ${Object.values(M.city).reduce((a, c) => a + c.works, 0).toLocaleString('en-IN')} road, park and lake works, with bills up to ${niceDate(M.bills_to)}. Each work is counted once here, even where it appears on several ward pages.</p>
+    <div class="cols">
+      <div>
+        <ul class="sectorbars">${Object.entries(SECTORS).map(([s, label]) => {
+          const c = M.city[s] || {};
+          return `<li><span class="sb-name">${label}</span>
+            <span class="sb-fig"><b>${money(c.paid_rs, { short: true })}</b> paid for ${(c.works || 0).toLocaleString('en-IN')} works</span>
+            <span class="sb-bar" aria-hidden="true"><i style="width:${Math.round(100 * (c.paid_rs || 0) / max)}%"></i></span>
+            <span class="sb-split">${['finished', 'guarantee', 'paid'].map(st => `<span><i class="sx ${STATUS[st].cls}" aria-hidden="true"></i>${(c[st] || 0).toLocaleString('en-IN')} ${STATUS[st].label.toLowerCase()}</span>`).join('')}</span></li>`;
+        }).join('')}</ul>
+        <p>"Completed" means a completion certificate gives a date. "Paid, completion not recorded" means we found bills but no completion record. It does not mean the work was left unfinished.</p>
+        <p>${M.works_without_ward.toLocaleString('en-IN')} of these works are recorded against a department, such as the lakes division, not a ward. They are counted here but appear on no ward page.</p>
+        <p>Playgrounds are not included. We have no playground records yet.</p>
+        <h2>Awarded works</h2>
+        <p>${coming} road, park and lake works were awarded ${esc(awardWindow(C))}. The records give the time allowed to build each one, not a start date. <a class="textlink" href="#/coming">See awarded works by corporation</a></p>
+      </div>
+      <aside class="side">
+        <section>
+          <h3>Questions</h3>
+          <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
+        </section>
+      </aside>
+    </div>
   </section>`;
 }
 
@@ -30,28 +42,28 @@ const ANSWERS = {
     learn: ['contractor-selection', 'How a contractor is chosen'], ward: true }),
   'who-must-fix': async M => {
     const n = Object.values(M.city).reduce((a, c) => a + (c.guarantee || 0), 0);
-    return { a: `After a work is finished, the contractor must repair defects at their own cost for a set period, usually one to three years. We show the end date where a document gives it.`,
-      fig: `${n} finished works still have a repair guarantee running. For many more, the dates are not yet known.`,
-      learn: ['repair-obligations-dlp', 'What a repair guarantee means'], ward: true };
+    return { a: `After a work is completed, the contractor must repair defects at their own cost for a set period, called the defect liability period. We show its end date where a document gives it, or where we can calculate it from the completion date and the agreement.`,
+      fig: `${n} completed works have a repair period running, as of ${niceDate(M.built)}. For many more works, we do not know the dates.`,
+      learn: ['repair-obligations-dlp', 'Who must fix a work after it is completed'], ward: true };
   },
   'what-is-coming': async () => {
     const C = await get('coming.json');
     const n = Object.values(C.corporations).reduce((a, v) => a + v.length, 0);
-    return { a: 'We list works whose tender has been awarded, with the time allowed to build them. Open tenders are not included. Start dates are not in the records.',
-      fig: `${n} road, park and lake works awarded between 29 Apr and 29 Oct 2026.`,
+    return { a: 'We list works whose tender has been awarded to a contractor, with the time allowed to build them. Open tenders are not included. Start dates are not in the records, so we do not know whether construction has started.',
+      fig: `${n} road, park and lake works awarded ${awardWindow(C)}.`,
       learn: ['tendering-process', 'How a tender becomes a contract'], link: ['#/coming', 'See works by corporation'] };
   },
   'skip-tender': async () => ({
-    a: 'Karnataka law requires most public works to be tendered, but lists exceptions. On this site, a work with no tender link may still have been tendered: most BBMP documents do not print the tender number.',
+    a: 'Karnataka law requires most public works to be tendered, but lists exceptions. On this site, a work with no tender link may still have been tendered. Most BBMP documents do not print the tender number, so we could not link many works.',
     fig: 'A missing tender link is not evidence that a work skipped tendering.',
     learn: ['tender-exemptions', 'When a work need not be tendered'] }),
   'money-source': async () => ({
     a: 'Every BBMP bill names a budget head: the pot of money it is paid from, such as the ward\'s own works budget or a state scheme like Nagarothana. Each work page shows it.',
-    fig: 'The budget head is printed on every bill we hold.',
+    fig: 'Each work page shows the budget head printed on its bills.',
     learn: ['funding-and-approval', 'What a budget head is'], ward: true }),
   'how-tender': async () => ({
-    a: 'A work above the value limit is put out to tender on the state portal, KPPP. Registered contractors bid, and the lowest qualified bid usually wins.',
-    fig: 'Our tender records name the winner only, not every bidder.',
+    a: 'A work above the value limit is put out to tender on the state portal, KPPP. Registered contractors bid. The explainer sets out how the winner is chosen.',
+    fig: 'Our dataset includes the winning bidder only. It does not include the other bidders.',
     learn: ['contractor-selection', 'How a contractor is chosen'] }),
 };
 
@@ -64,13 +76,13 @@ export async function vQuestion(p, main) {
   const A = await ANSWERS[id](M);
   const here = `#/q/${id}`;
   main.innerHTML = `
-  <article class="page question">
+  <article class="page narrow question">
     <a class="backbar" href="#/">${icon('back')}<span>Start</span></a>
     <h1>${esc(q.q)}</h1>
     <p class="lead">${esc(A.a)}</p>
     <p class="figure">${esc(A.fig)}</p>
-    ${A.ward ? `<a class="btn wide" href="#/">${icon('pin')}<span>See this in your ward</span></a>` : ''}
-    ${A.link ? `<a class="btn wide" href="${A.link[0]}"><span>${esc(A.link[1])}</span></a>` : ''}
-    <p class="aside">${learnLink(A.learn[0], A.learn[1], here)}</p>
+    <p class="toolbar">${A.ward ? `<a class="btn" href="#/">${icon('pin')}<span>See this in your ward</span></a>` : ''}
+    ${A.link ? `<a class="btn" href="${A.link[0]}"><span>${esc(A.link[1])}</span></a>` : ''}</p>
+    <p>${learnLink(A.learn[0], A.learn[1], here)}</p>
   </article>`;
 }

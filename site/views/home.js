@@ -1,9 +1,9 @@
-import { get, esc, icon, money, CORPS, setTitle, niceDate } from '../ui.js';
+import { get, esc, icon, money, CORPS, setTitle, niceDate, awardWindow } from '../ui.js';
 
 export const QUESTIONS = [
   { id: 'who-was-paid', q: 'Who was paid for works in my ward?' },
-  { id: 'who-must-fix', q: 'Which finished works must still be repaired for free?' },
-  { id: 'what-is-coming', q: 'What has been awarded to be built next?' },
+  { id: 'who-must-fix', q: 'Which completed works must still be repaired for free?' },
+  { id: 'what-is-coming', q: 'Which works were awarded recently?' },
   { id: 'skip-tender', q: 'Can a work skip tendering?' },
   { id: 'money-source', q: 'Where does the money for a work come from?' },
   { id: 'how-tender', q: 'How is a contractor chosen?' },
@@ -48,65 +48,47 @@ function inRing(pt, ring) {
   return inside;
 }
 
-const ENTRY = [
-  ['#map', 'Explore my ward', 'Pick your ward on the map or by name. See the roads, parks and lakes paid for there.',
-    '<path d="M4 7l7-3 10 3 7-3v21l-7 3-10-3-7 3z M11 4v21 M21 7v21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'],
-  ['#/coming', 'See what is coming up', 'Works awarded in the last six months, and the time allowed to build them.',
-    '<rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 13h22M11 4v6M21 4v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="21" cy="20" r="2.2" fill="currentColor"/>'],
-  ['#/big', 'Where the money went', 'City totals for roads, parks and lakes. Each work counted once.',
-    '<path d="M5 27h22M9 23v-8M16 23V7M23 23v-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
-  ['#/learn', 'How public works run', 'Tenders, approvals, budgets and repair guarantees, in plain words.',
-    '<path d="M4 7h9a3 3 0 013 3v17a3 3 0 00-3-3H4zM28 7h-9a3 3 0 00-3 3v17a3 3 0 013-3h9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'],
-];
-
 export async function vHome(p, main) {
   setTitle('');
   const [W, M] = await Promise.all([get('wards.json'), get('meta.json')]);
   const total = Object.values(M.city).reduce((a, c) => a + c.works, 0);
   const corps = [...new Set(W.wards.map(w => w.corp))];
   main.innerHTML = `
-  <section class="band">
-    <div class="band-in">
-      <h1 class="hero">What public money built near you</h1>
-      <p class="lead">Roads, parks and lakes in Bengaluru. See what was paid, who built it, and who must still repair it.</p>
+  <section class="page home">
+    <header class="home-head">
+      <h1>Public works across Bengaluru</h1>
+      <p class="lead">Roads, parks and lakes paid for by BBMP and the new city corporations. See what was paid, who was paid, whether completion is recorded, and which works were awarded recently.</p>
+    </header>
+    <div class="home-grid">
       <form class="finder" role="search" autocomplete="off">
-        <label class="sr" for="q">Ward name, number or old ward name</label>
-        <div class="field">${icon('search')}<input id="q" type="search" placeholder="Ward name, number or old ward name" enterkeyhint="go"></div>
+        <h2>Start with a ward</h2>
+        <label class="hint" for="q">Type a ward name or number. Old ward names from the 198, 225 and 243-ward maps also work.</label>
+        <div class="field" style="margin-top:var(--s2)">${icon('search')}<input id="q" type="search" placeholder="For example: Hosahalli, or 85" enterkeyhint="go"></div>
         <ul class="hits" id="hits" role="listbox" aria-label="Matching wards"></ul>
         <div class="finder-row">
-          <button class="btn onband" type="button" id="locate">${icon('pin')}<span>Use my location</span></button>
+          <button class="btn ghost" type="button" id="locate">${icon('pin')}<span>Use my location</span></button>
           <a class="textlink" href="#/wards">Browse all 369 wards</a>
         </div>
         <p class="say" id="say" role="status"></p>
+        <details class="fold cityfold" id="mapfold">
+          <summary><span>Find your ward on a map</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+          <div class="fold-body">
+            <p class="hint">Since 2025 Bengaluru has 369 wards in five corporations. Select a ward to see its name.</p>
+            <div class="chips" role="group" aria-label="Show one corporation">
+              <button type="button" aria-pressed="true" data-corp="">All</button>
+              ${corps.map(c => `<button type="button" aria-pressed="false" data-corp="${c}">${esc(CORPS[c].replace('Bengaluru ', ''))}</button>`).join('')}
+            </div>
+            <div class="citywrap" id="city"><p class="loading">Drawing the wards…</p></div>
+            <div class="pick" id="pick" aria-live="polite"><span class="hint">No ward selected yet.</span></div>
+          </div>
+        </details>
       </form>
+      <section class="asks">
+        <h2>Start with a question</h2>
+        <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
+        <p class="facts-line">${total.toLocaleString('en-IN')} works with bills paid, ${money(M.city_paid_rs)} in total, April 2022 to ${niceDate(M.bills_to)}. <span id="ncoming"></span> <a class="textlink" href="#/big">See the big picture</a></p>
+      </section>
     </div>
-  </section>
-
-  <section class="page home">
-    <dl class="stats">
-      <div><dt>Works with bills paid</dt><dd>${total.toLocaleString('en-IN')}</dd></div>
-      <div><dt>Paid for them</dt><dd>${money(M.city_paid_rs)}</dd></div>
-      <div><dt>Awarded in the last six months</dt><dd id="ncoming">…</dd></div>
-    </dl>
-    <p class="fine statsnote">Bills from April 2022 to ${niceDate(M.bills_to)}. Awarded tenders to ${niceDate(M.tenders_as_of)}.</p>
-
-    <ul class="entry">${ENTRY.map(([href, t, d, svg]) => `
-      <li><a href="${href}"><svg class="entry-ic" viewBox="0 0 32 32" aria-hidden="true">${svg}</svg>
-        <span><b>${t}</b><span>${d}</span></span>${icon('next')}</a></li>`).join('')}</ul>
-
-    <h2 class="sec" id="map" tabindex="-1">Find your ward on the map</h2>
-    <p class="hint">Bengaluru has 369 wards in five corporations since 2025. Tap a ward to see its name.</p>
-    <div class="chips" role="group" aria-label="Show one corporation">
-      <button type="button" aria-pressed="true" data-corp="">All</button>
-      ${corps.map(c => `<button type="button" aria-pressed="false" data-corp="${c}">${esc(CORPS[c].replace('Bengaluru ', ''))}</button>`).join('')}
-    </div>
-    <div class="mapcard citycard"><div class="citywrap" id="city"><p class="loading">Drawing the wards…</p></div>
-      <div class="pick" id="pick" aria-live="polite"><span class="hint">No ward picked yet.</span></div>
-    </div>
-
-    <h2 class="sec">Start with a question</h2>
-    <ul class="qlist">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
-    <p class="fine">Many works are known only to the ward, not to a street.</p>
   </section>`;
 
   const q = main.querySelector('#q'), hits = main.querySelector('#hits'), say = main.querySelector('#say');
@@ -129,41 +111,45 @@ export async function vHome(p, main) {
       const shapes = await get('wardshapes.json');
       const key = Object.keys(shapes).find(k => shapes[k].some(poly => inRing(pt, poly[0])));
       if (key) location.hash = `#/ward/${key}`;
-      else say.textContent = 'You seem to be outside the 369 Bengaluru wards. Type a ward name instead.';
+      else say.textContent = 'This location is outside the 369 Bengaluru wards. Type a ward name instead.';
     }, () => { say.textContent = 'Location was not shared. Type your ward instead.'; }, { timeout: 10000 });
-  });
-  main.querySelector('.entry a[href="#map"]').addEventListener('click', e => {
-    e.preventDefault();
-    const h = main.querySelector('#map');
-    h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    h.focus({ preventScroll: true });
   });
 
   get('coming.json').then(C => {
     const n = Object.values(C.corporations).reduce((a, l) => a + l.length, 0);
-    main.querySelector('#ncoming').textContent = n.toLocaleString('en-IN');
-  }).catch(() => { main.querySelector('#ncoming').textContent = 'not known'; });
+    main.querySelector('#ncoming').textContent = `${n.toLocaleString('en-IN')} works awarded ${awardWindow(C)}.`;
+  }).catch(() => {});
 
-  const [shapes, { cityMap }] = await Promise.all([get('wardshapes.json'), import('../svgmap.js')]);
-  const city = main.querySelector('#city'), pick = main.querySelector('#pick');
-  if (!city.isConnected) return;
-  city.innerHTML = cityMap(shapes, W.wards);
-  const byKey = Object.fromEntries(W.wards.map(w => [w.key, w]));
-  const svg = city.querySelector('svg');
-  svg.addEventListener('click', e => {
-    const k = e.target.dataset?.key;
-    if (!k) return;
-    svg.querySelector('.on')?.classList.remove('on');
-    e.target.classList.add('on');
-    const w = byKey[k];
-    const n = Object.values(w.sectors).reduce((a, s) => a + s.works, 0);
-    pick.innerHTML = `<span><b>${esc(w.name)}</b><span class="hint">Ward ${w.id}, ${esc(CORPS[w.corp])}. ${n ? `${n} works on record around here.` : 'No works on record.'}</span></span>
-      <a class="btn small" href="#/ward/${k}">Open<span class="sr"> ${esc(w.name)}</span>${icon('next')}</a>`;
-  });
-  main.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
-    main.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    svg.dataset.corp = b.dataset.corp;
-  }));
+  // The map is optional: drawn only when someone opens it.
+  const fold = main.querySelector('#mapfold');
+  if (matchMedia('(min-width:960px)').matches) fold.open = true;
+  let drawn = false;
+  const draw = async () => {
+    if (drawn || !fold.open) return;
+    drawn = true;
+    const [shapes, { cityMap }] = await Promise.all([get('wardshapes.json'), import('../svgmap.js')]);
+    const city = main.querySelector('#city'), pick = main.querySelector('#pick');
+    if (!city.isConnected) return;
+    city.innerHTML = cityMap(shapes, W.wards);
+    const byKey = Object.fromEntries(W.wards.map(w => [w.key, w]));
+    const svg = city.querySelector('svg');
+    svg.addEventListener('click', e => {
+      const k = e.target.dataset?.key;
+      if (!k) return;
+      svg.querySelector('.on')?.classList.remove('on');
+      e.target.classList.add('on');
+      const w = byKey[k];
+      const n = Object.values(w.sectors).reduce((a, s) => a + s.works, 0);
+      pick.innerHTML = `<span><b>${esc(w.name)}</b><span class="hint">Ward ${w.id}, ${esc(CORPS[w.corp])}. ${n ? `${n} works recorded in this ward or in old wards that overlap it.` : 'No works on record.'}</span></span>
+        <a class="btn small" href="#/ward/${k}">Open<span class="sr"> ${esc(w.name)}</span>${icon('next')}</a>`;
+    });
+    main.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+      main.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      svg.dataset.corp = b.dataset.corp;
+    }));
+  };
+  fold.addEventListener('toggle', draw);
+  draw();
 }
 
 export async function vWards(p, main) {
@@ -172,10 +158,10 @@ export async function vWards(p, main) {
   const by = {};
   for (const w of W.wards) (by[w.corp] ||= []).push(w);
   main.innerHTML = `
-  <section class="page">
-    <a class="backbar" href="#/">${icon('back')}<span>Find your area</span></a>
+  <section class="page narrow">
+    <a class="backbar" href="#/">${icon('back')}<span>Start</span></a>
     <h1>All 369 wards</h1>
-    <p class="lead">Since 2025 Bengaluru has five city corporations. Pick yours, then your ward.</p>
+    <p class="lead">Since 2025 Bengaluru has five city corporations. Choose a corporation, then a ward. The count beside each ward includes works recorded in old wards that only partly overlap it.</p>
     ${Object.entries(by).map(([c, ws]) => `
       <details class="fold corp"><summary><span>${esc(CORPS[c])} <small>${ws.length} wards</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
       <ul class="wardlist">${ws.map(w => {
