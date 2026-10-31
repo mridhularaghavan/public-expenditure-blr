@@ -44,6 +44,10 @@ ON TIME
 DLP
 ---
   dlp_to = latest "Defect Liability Period To" on the job's Road History sheets.
+  If Road History has none: dlp_to = CC finish + DLP length printed on the
+  agreement (WO-6), marked dlp_source = "estimated". Where both exist they agree
+  within 60 days only about half the time, so the site must show "estimated".
+  Completion certificates do not print DLP (0 of 40 in the cc_dlp pilot).
   status on the as-of date: active (contractor must still repair free) or expired.
 
 DPR / CONSULTANCY MONEY
@@ -129,11 +133,13 @@ def main() -> None:
     g_wo = w7.assign(d=iso(w7.wo_date)).groupby("job_number").d.min().rename("wo_date")
     g_p = (w6.assign(p=w6.completion_period.map(period_days))
              .groupby("job_number").p.max().rename("promised_days"))
+    g_dlp = (w6.assign(p=w6.defect_liability_period.map(period_days))
+               .groupby("job_number").p.max().rename("agreement_dlp_days"))
     rh = rh.assign(to=pd.to_datetime(rh.dlp_to, errors="coerce", format="mixed", dayfirst=False),
                    ext=pd.to_numeric(rh.extension_days, errors="coerce"))
     g_rh = rh.groupby("job_number").agg(dlp_to=("to", "max"), extension_days=("ext", "max"))
 
-    d = jobs[["key_warning"]].join([g_cc, g_wo, g_p, g_rh])
+    d = jobs[["key_warning"]].join([g_cc, g_wo, g_p, g_dlp, g_rh])
     d["start"] = d.cc_start.fillna(d.wo_date)
     d["start_source"] = d.cc_start.notna().map({True: "completion_certificate", False: "work_order"})
     d.loc[d.start.isna(), "start_source"] = None
@@ -187,12 +193,18 @@ def main() -> None:
         else:
             rec.update({"due": None, "days_late": None, "on_time": "cannot_tell", "on_time_reason": why})
         # DLP
-        if pd.isna(r.dlp_to) or not (2018 <= r.dlp_to.year <= 2035):
-            rec.update({"dlp_to": None, "dlp_status": "unknown"})
+        dlp_to, src = r.dlp_to, "road_history"
+        if pd.isna(dlp_to) or not (2018 <= dlp_to.year <= 2035):
+            dlp_to, src = None, None
+            if pd.notna(r.finish) and pd.notna(r.agreement_dlp_days):
+                dlp_to = r.finish + pd.Timedelta(days=int(r.agreement_dlp_days))
+                src = "estimated"       # CC finish + DLP length on the agreement
+        if dlp_to is None:
+            rec.update({"dlp_to": None, "dlp_status": "unknown", "dlp_source": None})
         else:
-            rec.update({"dlp_to": d2s(r.dlp_to),
-                        "dlp_status": "active" if r.dlp_to >= AS_OF else "expired",
-                        "dlp_days_left": max((r.dlp_to - AS_OF).days, 0)})
+            rec.update({"dlp_to": d2s(dlp_to), "dlp_source": src,
+                        "dlp_status": "active" if dlp_to >= AS_OF else "expired",
+                        "dlp_days_left": max((dlp_to - AS_OF).days, 0)})
         # DPR / consultancy
         rec.update({"paid_rs": None if pd.isna(r.paid_rs) else int(r.paid_rs),
                     "consultancy_rs": 0 if pd.isna(r.consultancy_rs) else int(r.consultancy_rs),
@@ -220,6 +232,7 @@ def main() -> None:
         "late_days_median": None if (df.on_time == "late").sum() == 0 else int(df.loc[df.on_time == "late", "days_late"].median()),
         "start_source": df.start_source.value_counts().to_dict(),
         "dlp_status": df.dlp_status.value_counts().to_dict(),
+        "dlp_by_source": df.groupby(df.dlp_source.fillna("unknown")).dlp_status.value_counts().unstack(fill_value=0).to_dict("index"),
         "dlp_active_ending_within_183_days": int(((df.dlp_status == "active") & (df.dlp_days_left <= 183)).sum()),
         "consultancy_jobs": int((df.consultancy_rs > 0).sum()),
         "consultancy_rs": int(df.consultancy_rs.sum()),

@@ -18,11 +18,28 @@
   "work_order": 374
  },
  "dlp_status": {
-  "unknown": 1376,
-  "expired": 709,
-  "active": 48
+  "unknown": 1198,
+  "expired": 874,
+  "active": 61
  },
- "dlp_active_ending_within_183_days": 39,
+ "dlp_by_source": {
+  "estimated": {
+   "active": 13,
+   "expired": 165,
+   "unknown": 0
+  },
+  "road_history": {
+   "active": 48,
+   "expired": 709,
+   "unknown": 0
+  },
+  "unknown": {
+   "active": 0,
+   "expired": 0,
+   "unknown": 1198
+  }
+ },
+ "dlp_active_ending_within_183_days": 45,
  "consultancy_jobs": 142,
  "consultancy_rs": 192411898,
  "consultancy_tenders_by_kind": {
