@@ -1,0 +1,54 @@
+{
+ "as_of": "2026-10-31",
+ "jobs": 2133,
+ "on_time": {
+  "cannot_tell": 1528,
+  "on_time": 350,
+  "late": 255
+ },
+ "cannot_tell_reasons": {
+  "no start date": 1136,
+  "no completion certificate date": 237,
+  "no promised period on the agreement": 153,
+  "took over 3 years: check dates": 2
+ },
+ "late_days_median": 134,
+ "start_source": {
+  "completion_certificate": 623,
+  "work_order": 374
+ },
+ "dlp_status": {
+  "unknown": 1376,
+  "expired": 709,
+  "active": 48
+ },
+ "dlp_active_ending_within_183_days": 39,
+ "consultancy_jobs": 142,
+ "consultancy_rs": 192411898,
+ "consultancy_tenders_by_kind": {
+  "pmc": 3104,
+  "dpr": 1555,
+  "other_consultancy": 188
+ },
+ "dpr_tenders_by_year": {
+  "2009": 1,
+  "2010": 6,
+  "2011": 10,
+  "2012": 27,
+  "2013": 4,
+  "2014": 13,
+  "2015": 8,
+  "2016": 329,
+  "2017": 139,
+  "2018": 89,
+  "2019": 534,
+  "2020": 96,
+  "2021": 74,
+  "2022": 128,
+  "2023": 15,
+  "2024": 34,
+  "2025": 26,
+  "2026": 22
+ },
+ "reread_targets": 2
+}
