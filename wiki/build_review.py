@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Internal review page: everything extracted for the 2,133 road jobs.
 
-    python3 ped-map/internal/build_review.py
+    python3 ped-map/wiki/build_review.py
 
-Run from the project root (1-aug-ped). Writes ped-map/internal/index.html,
-one file, data embedded. Vercel serves it at /internal.
+Run from the project root (1-aug-ped). Writes ped-map/wiki/review.html,
+one file, data embedded. Vercel serves it at /wiki/review.
 
 Open to anyone with the link (agreed 30 Oct 2026); noindex, no password.
 The page shows raw, unverified extraction. Do not link it from the site.
@@ -30,8 +30,8 @@ from pathlib import Path
 TOP = Path(__file__).resolve().parent.parent.parent
 LISTS = TOP / "ped-map" / "data" / "lists"
 EXTRACTED = LISTS / "extracted"
-OUT = TOP / "ped-map" / "internal" / "index.html"
-TEMPLATE = TOP / "ped-map" / "internal" / "template.html"
+OUT = TOP / "ped-map" / "wiki" / "review.html"
+TEMPLATE = TOP / "ped-map" / "wiki" / "template.html"
 WO_REG = TOP / "out" / "wo_register" / "work_order_register.csv"
 WO7_LINKS = TOP / "out" / "wo_register" / "tender_links_wo7.csv"
 # Road tenders by latest status, FY 2023-24 to 2025-26 (build_insights_v2.py).

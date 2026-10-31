@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tenders and work orders · PED wiki</title>
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+<header>
+  <h1>PED wiki: Tenders and work orders</h1>
+  <span class="badge">Internal · link only, do not share</span>
+  <span class="muted">As of 31 October 2026</span>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Wiki"></nav>
+
+<main>
+
+<section id="tenders">
+  <h2>Tender links</h2>
+  <p class="lede">Which KPPP tender produced each road job. Every link carries a method and a confidence.</p>
+  <div class="funnel" role="img" aria-label="Tender link funnel">
+    <div class="bar"><span>Road jobs (v1)</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">2,133</span></div>
+    <div class="bar"><span>Have a document list</span><div class="track"><div class="fill" style="width:46.9%"></div></div><span class="v">1,001</span></div>
+    <div class="bar"><span>Linked by WO-7 + text pass</span><div class="track"><div class="fill ok" style="width:12%"></div></div><span class="v">255</span></div>
+    <div class="bar"><span>Linked after WO-6 agreement</span><div class="track"><div class="fill ok" style="width:19.9%"></div></div><span class="v">425</span></div>
+    <div class="bar"><span>Linked after WO-9 notification</span><div class="track"><div class="fill ok" style="width:21.9%"></div></div><span class="v">468</span></div>
+  </div>
+  <div class="callout">
+    <p><b>The ceiling is the document list.</b> 1,132 of 2,133 road jobs have none. No document method can reach them.</p>
+  </div>
+
+  <h3>What each method gave</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Method</th><th class="num">Jobs tested</th><th class="num">Linked</th><th class="num">Rate</th></tr></thead>
+    <tbody>
+      <tr><td>Filenames</td><td class="num">19</td><td class="num">1</td><td class="num">5%</td></tr>
+      <tr><td>Contractor + ward + date</td><td class="num">19</td><td class="num">0</td><td class="num">0%</td></tr>
+      <tr><td><code>Package-GRN-N</code> match</td><td class="num">—</td><td class="num">12</td><td class="num">—</td></tr>
+      <tr><td>Text pass on WO-4 / WO-9</td><td class="num">1,038</td><td class="num">82</td><td class="num">8%</td></tr>
+      <tr><td>WO-7 work order</td><td class="num">1,029</td><td class="num">220</td><td class="num">21%</td></tr>
+      <tr><td>WO-7 + text pass</td><td class="num">1,001</td><td class="num">255</td><td class="num">25%</td></tr>
+      <tr><td>+ WO-6 agreement</td><td class="num">1,001</td><td class="num">425</td><td class="num">42%</td></tr>
+      <tr><td>WO-9 notification, scans only</td><td class="num">388</td><td class="num">43</td><td class="num">11%</td></tr>
+      <tr class="total"><td>All sources</td><td class="num">1,001</td><td class="num">468</td><td class="num">47%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Rates are of jobs tested. Of all 2,133 road jobs, 468 = 22%.</p>
+
+  <h3>WO-6 link confidence (170 new jobs)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Jobs</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">High</span></td><td class="num">123</td><td>KPPP winner matches the agreement signer.</td></tr>
+      <tr><td><span class="tag warn">Medium</span></td><td class="num">13</td><td>Partial match.</td></tr>
+      <tr><td><span class="tag bad">Low</span></td><td class="num">34</td><td>Winner differs. A lead, not a fact.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>WO-6 prints the indent on 318 reads, the full KPPP number on 97.</li>
+    <li>WO-6 agrees with WO-7 / text on 65 of 87 jobs both link.</li>
+  </ul>
+  <h3>WO-9 link confidence (43 new jobs)</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Jobs</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag ok">High</span></td><td class="num">41</td><td>KPPP title matches the bill description.</td></tr>
+      <tr><td><span class="tag bad">Low</span></td><td class="num">2</td><td>Title differs. One notification can list many works; the indent may belong to another one.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>WO-9 names no contractor, so the test is the title, not the winner.</li>
+    <li>62 jobs printed an indent. 14 did not match: 12 are not in KPPP, 2 match two tenders.</li>
+    <li>Most WO-9s print BBMP's notification number only. That does not join KPPP.</li>
+  </ul>
+</section>
+
+<section id="wo">
+  <h2>Work orders</h2>
+  <p class="lede">The count is no longer unknown. It is read from the WO-7 letter.</p>
+  <div class="tiles">
+    <div class="tile"><div class="n">1,064</div><div class="l">Road jobs read</div><div class="s">WO-7, first 2 pages</div></div>
+    <div class="tile ok"><div class="n">1,035</div><div class="l">Have a WO number</div><div class="s">97% of jobs read</div></div>
+    <div class="tile ok"><div class="n">1,759</div><div class="l">Distinct work orders</div><div class="s">one row per WO, not per job</div></div>
+  </div>
+  <ul>
+    <li>The register is <code>out/wo_register/work_order_register.csv</code>.</li>
+    <li>WO-6 (agreement) gives <b>no</b> WO numbers. It prints the agreement number — and the tender.</li>
+    <li>Count covers only jobs with a document list. The true total is higher.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>

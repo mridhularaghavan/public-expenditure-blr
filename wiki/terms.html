@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Terms and keys · PED wiki</title>
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+<header>
+  <h1>PED wiki: Terms and keys</h1>
+  <span class="badge">Internal · link only, do not share</span>
+  <span class="muted">As of 31 October 2026</span>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="Wiki"></nav>
+
+<main>
+
+<section id="terms">
+  <h2>Job number, work order, tender</h2>
+  <p class="lede">Six different things. Do not merge them into one "work order" row.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Term</th><th>Plain meaning</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tender</b></td><td>BBMP asks contractors to bid for a work.</td><td>Scope, expected value, dates, bidders, status.</td></tr>
+      <tr><td><b>Agreement</b></td><td>BBMP and the chosen contractor sign the contract.</td><td>Parties, contract price, time allowed, terms.</td></tr>
+      <tr><td><b>Work order</b></td><td>BBMP tells the contractor to start.</td><td>Order number, date, start instruction, scope.</td></tr>
+      <tr><td><b>Job number</b></td><td>BBMP's internal number for the work and its bills.</td><td>Joins payments and documents.</td></tr>
+      <tr><td><b>Bill / payment</b></td><td>A claim and payment against the job.</td><td>Gross, deductions, net, payment dates.</td></tr>
+      <tr><td><b>Road / segment</b></td><td>The physical place.</td><td>What a citizen looks up.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>One tender can cover a package of several jobs or roads.</li>
+    <li>One job can cover several roads. <b>715 of 847</b> mapped works do.</li>
+    <li>One road can have several jobs over time. <b>642</b> mapped roads do.</li>
+    <li>One job can have several work orders. 19 of 50 pilot jobs had 2–4.</li>
+  </ul>
+</section>
+
+<section id="keys">
+  <h2>Keys and join rules</h2>
+  <p class="lede">Learned the hard way. Each one broke a join before it was found.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Key</th><th>Example</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td>Job number</td><td><code>149-23-000001</code></td><td>Ward-FY-serial. <b>Not unique alone.</b> The ward part repeats across ward schemes. This one is two works: Kaveripura (243) and Varthuru (198). Join on job + <b>office family</b> (an EE and their AEEs).</td></tr>
+      <tr><td>Ward number</td><td><code>149</code></td><td>Meaningless without the ward scheme (198 / 225 / 243 / 369).</td></tr>
+      <tr><td>Payments <code>work_order_number</code></td><td><code>WO-000084</code></td><td>An IFMS counter, <b>not</b> the work order. 2,425 values; 869 reused across jobs; <code>WO-000001</code> on 581 jobs. Never use as a key.</td></tr>
+      <tr><td>Official work-order number</td><td><code>EE/BG/WO/53/2022-23</code></td><td>Printed on WO-7. Keep with office and year.</td></tr>
+      <tr><td>KPPP tender number</td><td><code>BBMP/2020-21/OW/WORK_INDENT46586</code></td><td>Joins the tender workbook. <code>WORK_INDENT</code> is a per-department counter.</td></tr>
+      <tr><td>BBMP notification number</td><td><code>BBMP/EE/BD/Tend-09/2022-23</code></td><td><b>Does not join KPPP.</b> One notification can cover 21 tenders.</td></tr>
+      <tr><td>Bill</td><td>—</td><td>Files do not share an id. Deduplicate by content, amounts cast to integers.</td></tr>
+      <tr><td>Street id</td><td><code>S-W0316</code></td><td>Use section 3 only. Must agree with the street inside <code>Segment_No</code>.</td></tr>
+      <tr><td>Document</td><td>—</td><td>Deduplicate by SHA-256, not filename (12% duplicates in a sample).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="model">
+  <h2>Data model</h2>
+  <p class="lede">Road-centric since 19 Sep. Road membership sits on the segment, not the work.</p>
+<pre class="tree">ROAD
+  └─ SEGMENT                    street id + coordinates
+       └─ JOB                   job number + office family
+            ├─ TENDER LINK      method + confidence + evidence
+            ├─ AGREEMENT        signed contract (WO-6)
+            ├─ WORK ORDER(S)    official start instruction (WO-7), one or more
+            ├─ BILLS            many rows, deduplicated by content
+            └─ DOCUMENTS        slot + file + SHA-256 + source URL</pre>
+  <div class="grid2">
+    <div class="card">
+      <h3>Keep these keys separate</h3>
+      <ul class="mono">
+        <li>job_number + office family</li>
+        <li>official_work_order_number</li>
+        <li>agreement_number</li>
+        <li>full_tender_number</li>
+        <li>street_id · segment_id</li>
+        <li>bill content key</li>
+        <li>document_hash</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Every fact stores</h3>
+      <ul>
+        <li>Source file and page</li>
+        <li>Extraction method</li>
+        <li>Confidence</li>
+        <li>Review status</li>
+        <li>All amounts as integer rupees</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>

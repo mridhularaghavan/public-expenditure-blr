@@ -1,1 +1,9 @@
-{ "cleanUrls": true, "trailingSlash": false }
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/internal", "destination": "/wiki/review", "permanent": true },
+    { "source": "/internal/catch-up", "destination": "/wiki", "permanent": true },
+    { "source": "/internal/:path*", "destination": "/wiki/:path*", "permanent": true }
+  ]
+}
