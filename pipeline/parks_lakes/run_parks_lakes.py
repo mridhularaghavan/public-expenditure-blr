@@ -144,21 +144,38 @@ def cmd_targets():
     print(len(rows), "files ->", TARGETS)
 
 
+SUMMARY_WORK_NAME = ('"work_name": "a short summary of the work in your own words, '
+                     'max 15 words, or null"')
+SUMMARY_NOTE = """
+For every long text field (work name, description, remarks), write a short summary
+in your own words, max 15 words. Do not copy long passages. Numbers, dates and
+names (asset_name too) stay exactly as printed."""
+
+
 def ask(pages, slot):
     from google.genai import types
     model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in pages]
-    parts.append(types.Part.from_text(text=PROMPTS[slot]))
+    prompt = PROMPTS[slot]
     last = None
     for attempt in range(3):
         try:
             r = ec.client().models.generate_content(
-                model=model, contents=parts,
+                model=model, contents=parts + [types.Part.from_text(text=prompt)],
                 config=types.GenerateContentConfig(response_mime_type="application/json",
                                                    temperature=0, max_output_tokens=4000,
                                                    http_options=types.HttpOptions(timeout=120_000)))
+            # Gemini's copy filter (RECITATION) blanks the reply when long text is copied
+            # word for word. Ask for summaries instead (fixed 15 of 15 in the WO-9 road run).
+            if r.text is None and r.candidates and "RECITATION" in str(r.candidates[0].finish_reason) \
+                    and prompt is PROMPTS[slot]:
+                prompt = PROMPTS[slot].replace('"work_name": "string or null"', SUMMARY_WORK_NAME) \
+                    + SUMMARY_NOTE
+                continue
             u = r.usage_metadata
             rec = json.loads(r.text)
+            if isinstance(rec, dict) and prompt is not PROMPTS[slot]:
+                rec["text_is_summary"] = True
             return (rec if isinstance(rec, dict) else {}), u.prompt_token_count or 0, \
                 u.candidates_token_count or 0
         except json.JSONDecodeError as e:
