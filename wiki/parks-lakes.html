@@ -76,9 +76,28 @@
 <section id="pl-names">
   <h2>Park and lake names</h2>
   <p class="lede">Every document was asked for the park or lake it is about. This is how lakes can be placed without coordinates.</p>
+  <div class="tiles">
+    <div class="tile"><div class="n">576</div><div class="l">Raw spellings</div><div class="s">WO-7, WO-6, WO-2, Completion; WO-9 as fallback</div></div>
+    <div class="tile ok"><div class="n">266</div><div class="l">Lakes after merging</div><div class="s">230 high · 36 medium</div></div>
+    <div class="tile ok"><div class="n">261</div><div class="l">Lakes jobs with a named lake</div><div class="s">106 one lake · 155 several</div></div>
+    <div class="tile ok"><div class="n">81%</div><div class="l">Names confirmed by the bill</div><div class="s">484 of 594 lake–job pairs</div></div>
+  </div>
+  <h3>How spellings merge</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Rule</th><th>Example</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Same letters once case, spaces, punctuation, "lake / kere" and doubled letters are dropped</td><td>"Doddane Kundi lake" = "Doddanekundi Lake"</td><td><span class="tag ok">High</span></td></tr>
+      <tr><td>Typo only: a letter or two added or dropped, a vowel for a vowel, c for k</td><td>"Mestripalya" = "Mesthripalya"</td><td><span class="tag warn">Medium</span></td></tr>
+      <tr><td>Bracketed name that is itself a known lake</td><td>"Lingadeeranahalli (Handrahalli) Lake" joins Handrahalli</td><td><span class="tag warn">Medium</span></td></tr>
+      <tr><td><b>Never merged:</b> a consonant swapped</td><td>"Kundalahalli" ≠ "Kundanahalli" · "Ambalipura Kelagina" ≠ "Ambalipura Melina"</td><td>—</td></tr>
+      <tr><td><b>Never merged:</b> different numbers</td><td>"Panathur lake-1" ≠ "Panathur lake-2"</td><td>—</td></tr>
+    </tbody>
+  </table></div>
   <ul>
-    <li><b>Raw names are messy:</b> 738 different spellings across lakes jobs. They are not yet merged into one name per lake.</li>
-    <li>Most named lakes: Herohalli (14 jobs), Chinnappanahalli (12), Handrahalli (11), Lakshmipura (11), Rachenahalli (10), Kaggadasapura (10), Abbigere (10).</li>
+    <li><b>WO-9 names are left out</b> when another document names the lake. A notification often lists a whole package of lakes.</li>
+    <li><b>Confirmed by the bill</b> = the lake name appears in BBMP's own bill description for that job.</li>
+    <li>The rules prefer a missed merge to a wrong one. A few true pairs stay apart, e.g. "Nelgadrahalli" and "Nelagadaranahalli". Check the 36 medium merges before publishing.</li>
+    <li>Most jobs: Handrahalli (10, includes Lingadeeranahalli), Chinnappanahalli (6), Herohalli (6), Avalahalli, Dasarahalli, Deepanjali, Kammagondanahalli (5 each).</li>
     <li>Parks names are often a locality, not a park. The photo GPS stamp is the better way to place them. Not read yet.</li>
   </ul>
 </section>
@@ -92,6 +111,8 @@
       <tr><td><code>pipeline/parks_lakes/tender_links.json</code></td><td>Tender links, with method and confidence.</td></tr>
       <tr><td><code>pipeline/parks_lakes/summary.json</code></td><td>The numbers on this page.</td></tr>
       <tr><td><code>pipeline/parks_lakes/link_tenders.py</code></td><td>Builds both. Main Mac only (needs <code>tenders.parquet</code>).</td></tr>
+      <tr><td><code>pipeline/parks_lakes/lakes.json</code></td><td>One row per lake: name, spellings, jobs, confidence. Plus job → lakes.</td></tr>
+      <tr><td><code>pipeline/parks_lakes/merge_lake_names.py</code></td><td>Builds <code>lakes.json</code>.</td></tr>
     </tbody>
   </table></div>
 </section>
