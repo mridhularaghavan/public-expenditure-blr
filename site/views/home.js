@@ -86,7 +86,7 @@ export async function vHome(p, main) {
       <section class="asks">
         <h2>Start with a question</h2>
         <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
-        <p class="facts-line">${total.toLocaleString('en-IN')} works with bills paid, ${money(M.city_paid_rs)} in total, April 2022 to ${niceDate(M.bills_to)}. <span id="ncoming"></span> <a class="textlink" href="#/big">See the big picture</a></p>
+        <p class="facts-line">${total.toLocaleString('en-IN')} works with bills paid, ${money(M.city_paid_rs)} in total, paid ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}. <span id="ncoming"></span> <a class="textlink" href="#/big">See the big picture</a></p>
       </section>
     </div>
   </section>`;

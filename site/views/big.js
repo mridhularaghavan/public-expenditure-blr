@@ -1,4 +1,4 @@
-import { get, esc, icon, money, niceDate, SECTORS, STATUS, learnLink, setTitle, awardWindow } from '../ui.js';
+import { get, esc, icon, money, niceDate, SECTORS, STATUS, CORPS, TODAY, learnLink, setTitle, awardWindow } from '../ui.js';
 import { QUESTIONS } from './home.js';
 
 export async function vBig(p, main) {
@@ -35,36 +35,60 @@ export async function vBig(p, main) {
   </section>`;
 }
 
+const total = M => Object.values(M.city).reduce((a, c) => a + c.works, 0);
+const n = x => x.toLocaleString('en-IN');
+const name = w => w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Contractor not named';
+
+// Each answer: a = the direct answer; fig = the figure behind it, with its
+// limits; body = records that answer it (HTML), when the site has them.
 const ANSWERS = {
   'who-was-paid': async M => ({
-    a: `Every work on this site shows the contractor named on BBMP's bills and the amount paid. Pick your ward to see who was paid for works there.`,
-    fig: `${money(M.city_paid_rs)} paid across the city, to ${niceDate(M.bills_to)}.`,
+    a: 'Each work page names the contractor on BBMP\'s bills and the amount paid. Open your ward to see who was paid for the works there.',
+    fig: `${money(M.city_paid_rs)} was paid for ${n(total(M))} works, to ${n(M.contractor_names)} contractor names, between ${niceDate(M.bills_from)} and ${niceDate(M.bills_to)}.`,
+    body: '<p>We do not rank contractors across the city. One name on the bills can stand for more than one firm, and one firm can appear under several spellings.</p>',
     learn: ['contractor-selection', 'How a contractor is chosen'], ward: true }),
+
   'who-must-fix': async M => {
-    const n = Object.values(M.city).reduce((a, c) => a + (c.guarantee || 0), 0);
-    return { a: `After a work is completed, the contractor must repair defects at their own cost for a set period, called the defect liability period. We show its end date where a document gives it, or where we can calculate it from the completion date and the agreement.`,
-      fig: `${n} completed works have a repair period running, as of ${niceDate(M.built)}. For many more works, we do not know the dates.`,
+    const run = M.repair.filter(w => w.dlp_to >= TODAY);
+    const done = run.filter(w => w.finish), open = run.filter(w => !w.finish);
+    const li = w => `<li><a href="#/work/${encodeURIComponent(w.key)}"><span class="w-title">${esc(w.title)}</span>
+      <span class="w-sub">${SECTORS[w.sector]}. Repair period to ${niceDate(w.dlp_to)}. ${esc(name(w))}.</span></a></li>`;
+    const grp = (h, note, ws) => ws.length ? `<section class="group"><h3>${h} <span class="n">${ws.length}</span></h3><p>${note}</p><ul class="works">${ws.map(li).join('')}</ul></section>` : '';
+    return {
+      a: 'When a work is completed, the contractor must repair defects at their own cost for a set time, the defect liability period. These works have a repair period running today.',
+      fig: `${n(run.length)} works. We know the repair period dates for only ${n(M.dlp_known)} of ${n(total(M))} works. Works with unknown dates are not listed.`,
+      body: grp('Completion recorded', 'Listed by the date the repair period ends.', done)
+        + grp('Completion not recorded', 'A document gives a repair period that ends today or later, but we found no completion record.', open),
       learn: ['repair-obligations-dlp', 'Who must fix a work after it is completed'], ward: true };
   },
+
   'what-is-coming': async () => {
     const C = await get('coming.json');
-    const n = Object.values(C.corporations).reduce((a, v) => a + v.length, 0);
-    return { a: 'We list works whose tender has been awarded to a contractor, with the time allowed to build them. Open tenders are not included. Start dates are not in the records, so we do not know whether construction has started.',
-      fig: `${n} road, park and lake works awarded ${awardWindow(C)}.`,
-      learn: ['tendering-process', 'How a tender becomes a contract'], link: ['#/coming', 'See works by corporation'] };
+    const by = Object.entries(C.corporations).filter(([, v]) => v.length);
+    const count = by.reduce((a, [, v]) => a + v.length, 0);
+    return {
+      a: 'These are works whose tender was awarded to a contractor. Open tenders are not included. The records give the time allowed to build each work, not a start date, so we do not know whether construction has started.',
+      fig: `${n(count)} road, park and lake works awarded ${awardWindow(C)}.`,
+      body: `<ul class="links">${by.map(([k, v]) => `<li><a href="#/coming/${k}"><span>${esc(CORPS[k] || k)}: ${v.length} works</span>${icon('next')}</a></li>`).join('')}</ul>`,
+      learn: ['tendering-process', 'How a tender becomes a contract'] };
   },
-  'skip-tender': async () => ({
-    a: 'Karnataka law requires most public works to be tendered, but lists exceptions. On this site, a work with no tender link may still have been tendered. Most BBMP documents do not print the tender number, so we could not link many works.',
-    fig: 'A missing tender link is not evidence that a work skipped tendering.',
+
+  'skip-tender': async M => ({
+    a: 'Only in some cases. Karnataka\'s procurement law, the KTPP Act, says public works must be tendered on the state portal, KPPP. It lists exceptions. Examples: construction works up to ₹5 lakh, a declared emergency, works up to ₹2 crore given to KRIDL (a state-owned builder), and works the government exempts one by one under Section 4(g).',
+    fig: `${n(M.tender_linked)} of ${n(total(M))} works on this site are linked to a KPPP tender. For the others, we did not find the tender number in the documents we read. That does not show they skipped tendering.`,
     learn: ['tender-exemptions', 'When a work need not be tendered'] }),
-  'money-source': async () => ({
-    a: 'Every BBMP bill names a budget head: the pot of money it is paid from, such as the ward\'s own works budget or a state scheme like Nagarothana. Each work page shows it.',
-    fig: 'Each work page shows the budget head printed on its bills.',
+
+  'money-source': async M => ({
+    a: 'Every BBMP bill names a budget head: the line in the city budget that pays for the work. Each work page shows its heads. These are the most common:',
+    fig: 'A work can be paid from more than one head, so the counts overlap.',
+    body: `<table class="qtable"><thead><tr><th>Budget head</th><th>Works</th></tr></thead><tbody>${M.budget_heads.map(h =>
+      `<tr><td>${esc(h.plain || h.official)}<span class="fine">${esc(h.code)}${h.plain ? `: ${esc(h.official)}` : ''}</span></td><td>${n(h.works)}</td></tr>`).join('')}</tbody></table>`,
     learn: ['funding-and-approval', 'What a budget head is'], ward: true }),
+
   'how-tender': async () => ({
-    a: 'A work above the value limit is put out to tender on the state portal, KPPP. Registered contractors bid. The explainer sets out how the winner is chosen.',
-    fig: 'Our dataset includes the winning bidder only. It does not include the other bidders.',
-    learn: ['contractor-selection', 'How a contractor is chosen'] }),
+    a: 'A contractor must first be registered with the city in a class. The class sets the largest work they may bid for. The work is then tendered on the state portal, KPPP. The office checks the bids and usually awards the work to the lowest valid bid. It may negotiate with the lowest bidder before it accepts.',
+    fig: 'Our dataset names the winning bidder only. It does not include the other bidders or their prices.',
+    learn: ['contractor-selection', 'How a contractor is chosen'], link: ['#/coming', 'See awarded works'] }),
 };
 
 export async function vQuestion(p, main) {
@@ -81,6 +105,7 @@ export async function vQuestion(p, main) {
     <h1>${esc(q.q)}</h1>
     <p class="lead">${esc(A.a)}</p>
     <p class="figure">${esc(A.fig)}</p>
+    ${A.body || ''}
     <p class="toolbar">${A.ward ? `<a class="btn" href="#/">${icon('pin')}<span>See this in your ward</span></a>` : ''}
     ${A.link ? `<a class="btn" href="${A.link[0]}"><span>${esc(A.link[1])}</span></a>` : ''}</p>
     <p>${learnLink(A.learn[0], A.learn[1], here)}</p>

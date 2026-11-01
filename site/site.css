@@ -34,27 +34,8 @@
   --measure:40rem;
   --wide:74rem;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --page:#141518; --paper:#1B1C20; --paper-2:#24262B; --paper-3:#30323A;
-    --ink:#ECECE8; --ink-on-dark:#141518; --gray:#A9ABB2; --gray-2:#6D7078;
-    --rule:#2C2E33; --rule-2:#3D4047;
-    --navy:#B4C3FF; --on-navy:#11152A; --navy-wash:#20253A;
-    --guarantee:#D7A3E2; --guarantee-wash:#33223A; --finished:#7FD1A4; --finished-wash:#1C3A2E;
-    --pending:#7C7F87; --road:#B4C3FF; --todo:#E7B95C;
-    --map-land:#2C3428; --map-nb:#1F2024; --map-edge:#3D4047; --map-city:#2A2C31;
-    --focus:2px solid #B4C3FF;
-  }
-}
-:root[data-theme="dark"]{
-  --page:#141518; --paper:#1B1C20; --paper-2:#24262B; --paper-3:#30323A;
-  --ink:#ECECE8; --ink-on-dark:#141518; --gray:#A9ABB2; --gray-2:#6D7078;
-  --rule:#2C2E33; --rule-2:#3D4047;
-  --navy:#B4C3FF; --on-navy:#11152A; --navy-wash:#20253A;
-  --guarantee:#D7A3E2; --guarantee-wash:#33223A; --finished:#7FD1A4; --finished-wash:#1C3A2E;
-  --pending:#7C7F87; --road:#B4C3FF; --todo:#E7B95C;
-  --map-land:#2C3428; --map-nb:#1F2024; --map-edge:#3D4047; --map-city:#2A2C31;
-}
+/* Light mode only. The page never follows the system dark setting. */
+:root{color-scheme:light}
 
 html{background:var(--page)}
 body{background:var(--page);color:var(--ink);font-size:var(--fs-3);line-height:1.5;
@@ -310,6 +291,11 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .sb-bar i{display:block;height:100%;background:var(--ink)}
 .sb-split{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4);font-size:var(--fs-2);margin-top:var(--s2)}
 .sb-split span{display:inline-flex;align-items:center;gap:6px}
+.qtable{width:100%;border-collapse:collapse;margin:var(--s4) 0;font-size:var(--fs-2)}
+.qtable th,.qtable td{text-align:left;vertical-align:top;padding:var(--s2) var(--s3) var(--s2) 0;border-top:1px solid var(--rule)}
+.qtable td:last-child,.qtable th:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+.qtable .fine{display:block;color:var(--gray)}
+.question .works a{grid-template-columns:1fr}
 .figure{font-size:var(--fs-4);font-weight:600;letter-spacing:-.01em;max-width:var(--measure)}
 
 /* ---- how it works / about: an article column, contents beside it ---- */

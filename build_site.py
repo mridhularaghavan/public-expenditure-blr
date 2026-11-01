@@ -162,7 +162,7 @@ NAME_CAPS = (20, 40)
 
 def clean_contractor(n):
     n = s(n)
-    return re.sub(r"^\d{3,}\s+", "", n).strip() if n else None
+    return re.sub(r"\s+", " ", re.sub(r"^\d{3,}\s+", "", n)).strip() if n else None
 
 
 def is_cut(raw):
@@ -251,6 +251,32 @@ def md_to_html(md: str) -> tuple[str, str]:
 
 
 # ---------------------------------------------------------------- main
+def answer_facts(works):
+    """City-wide figures that the question pages quote."""
+    ws = list(works.values())
+    paid_on = [e["date"] for w in ws for e in w["events"] if e["type"] == "bill" and e["date"]]
+    heads = defaultdict(lambda: {"works": 0, "paid_rs": 0})
+    for w in ws:
+        for h in w["budget_heads"] or []:
+            if not h.get("code"):
+                continue
+            x = heads[h["code"]]
+            x.update(code=h["code"], official=h["official"], plain=h.get("plain"))
+            x["works"] += 1
+            x["paid_rs"] += w["paid_rs"]
+    return {
+        "bills_from": min(paid_on),
+        "contractor_names": len({w["contractor"] for w in ws if w["contractor"]}),
+        "tender_linked": sum(1 for w in ws if w["tender"]),
+        "dlp_known": sum(1 for w in ws if w["dlp_to"]),
+        # Works whose repair period ends on or after the build date. The
+        # browser keeps only those still running on the day it is opened.
+        "repair": sorted(({"key": w["key"], "title": w["title"], "sector": w["sector"],
+                           "contractor": w["contractor"], "dlp_to": w["dlp_to"], "finish": w["finish"]}
+                          for w in ws if w["dlp_to"] and w["dlp_to"] >= TODAY), key=lambda x: x["dlp_to"]),
+        "budget_heads": sorted(heads.values(), key=lambda x: -x["works"])[:6],
+    }
+
 def main():
     held = set(held_jobs())
     if OUT.exists():
@@ -714,7 +740,7 @@ def main():
     meta = {"built": TODAY, "bills_to": "2026-07-31", "tenders_as_of": "2026-10-29",
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
-            "learn": learn,
+            "learn": learn, **answer_facts(works),
             "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026",
                         "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
                         "documents": "BBMP IFMS uploaded documents, read by a model",

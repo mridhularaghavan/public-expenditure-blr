@@ -17,7 +17,7 @@ export async function vAbout(p, main) {
       ${TODO('Who maintains the site day to day, and how to reach them.')}`],
     ['coverage', 'What it covers, and how current it is', `
       <ul>
-        <li><b>Past works:</b> ${works.toLocaleString('en-IN')} road, park and lake works with BBMP bills, ${money(M.city_paid_rs)} in total. Bills run from April 2022 to ${niceDate(M.bills_to)}. This part is fixed: no newer bills are included.</li>
+        <li><b>Past works:</b> ${works.toLocaleString('en-IN')} road, park and lake works with BBMP bills, ${money(M.city_paid_rs)} in total. Bills run from ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}. This part is fixed: no newer bills are included.</li>
         <li><b>Repair periods:</b> worked out from completion certificates, Road History sheets and agreements read for these works. "Running" means the end date is today or later.</li>
         <li><b>Awarded works:</b> tenders awarded to a contractor${C ? ` ${esc(awardWindow(C))}` : ''}. Source: the Tendersir copy of the state portal KPPP, and the tender files. Latest update: ${niceDate(M.tenders_as_of)}.</li>
         <li><b>Sectors:</b> roads (including packages that also cover drains and footpaths), parks and lakes. Playgrounds are not included: we have no playground records yet.</li>
