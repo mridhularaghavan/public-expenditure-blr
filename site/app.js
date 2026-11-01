@@ -11,6 +11,7 @@
 //                           (#/learn/... is the old name and still works)
 //   #/about                 About this site
 //   #/q/<id>                a question
+//   #/sitemap               every page, in one list
 import { esc } from './ui.js';
 import { vHome, vWards } from './views/home.js';
 import { vWard } from './views/ward.js';
@@ -19,6 +20,7 @@ import { vLearnList, vLearn } from './views/learn.js';
 import { vAbout } from './views/about.js';
 import { vComing } from './views/coming.js';
 import { vBig, vQuestion } from './views/big.js';
+import { vSitemap } from './views/sitemap.js';
 
 const main = document.getElementById('main');
 
@@ -35,7 +37,7 @@ const ROUTES = {
   work: [vWork, 'explore'], coming: [vComing, 'explore'], big: [vBig, 'big'],
   how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
   learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
-  about: [vAbout, 'about'], q: [vQuestion, 'explore'],
+  about: [vAbout, 'about'], q: [vQuestion, 'explore'], sitemap: [vSitemap, ''],
 };
 
 let seq = 0;

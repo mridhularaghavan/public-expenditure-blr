@@ -41,7 +41,11 @@ export async function vWork(p, main) {
   const facts = `
   <dl class="facts">
     <div><dt>Amount paid</dt><dd><b>${money(w.paid_rs)}</b><span>In ${w.bills} bill${w.bills === 1 ? '' : 's'}${w.unpaid_bills ? `, plus ${w.unpaid_bills} raised but not yet paid` : ''}. From BBMP payment records.</span></dd></div>
-    <div><dt>Contractor</dt><dd><b>${esc(w.contractor || 'Not named on the bills')}</b><span>From BBMP payment records.</span></dd></div>
+    <div><dt>Contractor</dt><dd><b>${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Not named on the bills')}</b><span>${
+      w.contractor_from === 'match' ? 'The payment records cut this name. The full name is from other BBMP bills or documents that begin with the same letters.'
+      : w.contractor_from ? `The payment records cut this name. Full name from this work's ${esc(w.contractor_from)}.`
+      : w.contractor_cut ? 'The payment records cut this name. The full name is not in the documents we read.'
+      : 'From BBMP payment records.'}</span></dd></div>
     <div><dt>Completion</dt><dd><b>${w.finish ? niceDate(w.finish) : 'Not recorded'}</b><span>${w.finish ? 'From the completion certificate.' : 'We found no completion certificate date. Bills alone do not show whether the work was completed.'}</span></dd></div>
     <div><dt>Repair period</dt><dd><b>${dlpSay}</b><span>${dlpWhy} ${learnLink('repair-obligations-dlp', 'What a repair period means', here)}</span></dd></div>
   </dl>`;

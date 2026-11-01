@@ -208,7 +208,7 @@ function row(w, hidden) {
   return `<li${hidden ? ' hidden' : ''}><a href="#/work/${encodeURIComponent(w.key)}">
     <span class="w-title">${esc(w.lake ? `${w.lake}: ` : '')}${esc(w.title)}</span>
     <span class="w-money">${money(w.paid_rs, { short: true })}</span>
-    <span class="w-sub">${SECTORS[w.sector]}. ${state}. ${esc(w.contractor || 'Contractor not named')}.</span>
+    <span class="w-sub">${SECTORS[w.sector]}. ${state}. ${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Contractor not named')}.</span>
     <span class="w-where">${where}</span></a></li>`;
 }
 
