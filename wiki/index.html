@@ -46,18 +46,12 @@
       <tr><td>Road jobs</td><td class="num">2,133</td><td>654 road only; 1,479 mixed packages that include road work</td></tr>
       <tr><td>Road jobs linked to a KPPP tender</td><td class="num">468</td><td>22% of road jobs. Read from documents.</td></tr>
       <tr><td>Works on the public map</td><td class="num">847</td><td>177 wards, 10,235 road segments</td></tr>
+      <tr><td>Road jobs with at least one document, any source (N4)</td><td class="num">1,171</td><td>Of 2,133</td></tr>
+      <tr><td>Road jobs with no document (N4x)</td><td class="num">962</td><td>We have none. That does not mean none exists.</td></tr>
+      <tr><td>Road jobs with an official work order (N5)</td><td class="num">989</td><td>Of 2,133. 1,591 distinct work orders (N5a). Read from Work Order letters (<code>WO-7</code>).</td></tr>
     </tbody>
   </table></div>
-  <p>Official work orders, on the same 2,133 road jobs. The three rows add up to 2,133.</p>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Road jobs</th><th class="num">Count</th><th>Notes</th></tr></thead>
-    <tbody>
-      <tr><td>Work order found</td><td class="num">989</td><td>1,591 distinct work orders. Read from Work Order letters (<code>WO-7</code>). 14 of these jobs have no document list; their letters came from the Govindarajanagar test of 28 October.</td></tr>
-      <tr><td>Document list, but no work order found</td><td class="num">26</td><td>16 letters read with no number found; 10 jobs not read</td></tr>
-      <tr><td>No document list, no work order</td><td class="num">1,118</td><td>No document can be read for these jobs</td></tr>
-    </tbody>
-  </table></div>
-  <p>1,132 road jobs have no document list in the job codes file. 14 of them are in the first row above. The register also covers jobs outside the road list: over all jobs it holds 1,802 work orders on 1,177 jobs.</p>
+  <p>These figures, their exact meaning and their sources are fixed in <code>ped-map/NUMBERS.md</code>. Quote from there. <code>python3 pipeline/check_numbers.py</code> recounts them.</p>
   <div class="caution">
     <p><b>Caution:</b> a missing tender link does not mean the work had no tender. 1,665 road jobs have no link yet. Report them as unknown.</p>
   </div>
@@ -114,7 +108,7 @@
       <tr><td>Snap road stretches to a road network</td><td>6,663 stretches should become far fewer roads</td><td class="state">In progress</td></tr>
       <tr><td>Hand-check 334 Unclear and 118 address-only jobs</td><td>Confirms which jobs belong in the road list</td><td class="state">Open</td></tr>
       <tr><td>Split the 541 job numbers with more than one office or ward scheme</td><td>Stops two works merging into one record</td><td class="state">Open</td></tr>
-      <tr><td>Find documents for the 1,118 road jobs with no document list and no work order</td><td>No extraction can reach these jobs until then</td><td class="state">Open</td></tr>
+      <tr><td>Find documents for the 962 road jobs with no document (N4x)</td><td>No extraction can reach these jobs until then</td><td class="state">Open</td></tr>
       <tr><td>Read the Measurement Book and Quality Control reports</td><td>They record what was actually built</td><td class="state">Open</td></tr>
       <tr><td>Build one permanent crosswalk table</td><td>Links road, job, work order, agreement, tender, bills and documents in one place</td><td class="state">Open</td></tr>
     </tbody>
