@@ -37,6 +37,8 @@ Built by `build_site.py`. The site reads only these files. Change a shape here f
 | `time_allowed`, `repair_period` | as printed on the agreement |
 | `tender` | `{number, method, confidence}` or `null`. `null` is **not** evidence that there was no tender |
 | `budget_heads[]` | `{code, official, plain, nagarothana}` |
+| `origin[]` | who asked for the work, from this job's own sanction orders (roads only): `{label, reference, reason, source}`. AI-read, not checked by a person |
+| `sanction_read` | true when a sanction order of this job's own was read |
 | `old_ward` | ward as recorded on the bills: `{scheme, number, name, zone}` |
 | `wards[]`, `in_ward` | 369 wards by area overlap: `{ward, pct}`; the single ward if ≥ 90% |
 | `department` | true when the bills name a department, not a ward. No ward page |

@@ -34,8 +34,13 @@
   --measure:40rem;
   --wide:74rem;
 }
-/* Light mode only. The page never follows the system dark setting. */
-:root{color-scheme:light}
+/* Light mode only. The page never follows the system dark setting.
+   "only light" also stops browser auto-dark (Chrome on Android, Samsung
+   Internet) from inverting the page. Controls get explicit colours so no
+   system default can turn them dark. */
+:root{color-scheme:only light}
+input,select,textarea,button{color-scheme:only light}
+input,select,textarea{background-color:var(--paper);color:var(--ink)}
 
 html{background:var(--page)}
 body{background:var(--page);color:var(--ink);font-size:var(--fs-3);line-height:1.5;
@@ -260,14 +265,16 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .facts dd span{display:block;font-size:var(--fs-2)}
 .facts .context{font-size:var(--fs-2);padding:0}
 
-.timeline{list-style:none;margin:var(--s3) 0;padding:0 0 0 22px;position:relative}
-.timeline::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--rule-2);border-radius:1px}
+.timeline{list-style:none;margin:var(--s4) 0;padding:0 0 0 40px;position:relative}
+.timeline::before{content:"";position:absolute;left:13px;top:8px;bottom:8px;width:2px;background:var(--rule-2);border-radius:1px}
 .ev{position:relative;padding:var(--s2) 0 var(--s4)}
-.ev::before{content:"";position:absolute;left:-21px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--page);box-shadow:inset 0 0 0 2px var(--ink)}
-.ev-bill::before{width:8px;height:8px;left:-19px;top:14px;background:var(--ink);box-shadow:none}
-.ev-completion::before{background:var(--finished);box-shadow:none}
-.ev-dlp_to::before,.ev-dlp_from::before{background:var(--guarantee);box-shadow:none}
-.ev.nodate::before{background:var(--page);box-shadow:inset 0 0 0 2px var(--pending)}
+.ev-dot{position:absolute;left:-40px;top:6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule-2)}
+.ev-dot .ic{width:15px;height:15px}
+.ev-bill .ev-dot{background:var(--paper-2);color:var(--gray);box-shadow:none}
+.ev-completion .ev-dot{background:var(--finished);color:var(--ink-on-dark);box-shadow:none}
+.ev-dlp_to .ev-dot,.ev-dlp_from .ev-dot{background:var(--guarantee-wash);color:var(--guarantee);box-shadow:none}
+.ev.nodate .ev-dot{background:var(--page);color:var(--gray-2);box-shadow:inset 0 0 0 1.5px var(--pending)}
 .ev-date{display:block;font-size:var(--fs-2);color:var(--gray);font-variant-numeric:tabular-nums}
 .ev-label{display:block;font-weight:500}
 .ev-label b{font-weight:600;font-variant-numeric:tabular-nums}
@@ -296,6 +303,7 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .qtable{width:100%;border-collapse:collapse;margin:var(--s4) 0;font-size:var(--fs-2)}
 .qtable th,.qtable td{text-align:left;vertical-align:top;padding:var(--s2) var(--s3) var(--s2) 0;border-top:1px solid var(--rule)}
 .qtable td:last-child,.qtable th:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums}
+.qtable.text td:last-child,.qtable.text th:last-child{text-align:left}
 .qtable .fine{display:block;color:var(--gray)}
 .question .works a{grid-template-columns:1fr}
 .figure{font-size:var(--fs-4);font-weight:600;letter-spacing:-.01em;max-width:var(--measure)}
@@ -347,6 +355,76 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .foot-in{max-width:var(--wide);margin:0 auto;padding:var(--s5) var(--s4) var(--s6)}
 .foot a{color:var(--ink);text-underline-offset:3px;margin-right:var(--s4);display:inline-block;padding:var(--s1) 0}
 
+/* ---- icons and hierarchy ----
+   Icons sit beside words, never instead of them. One heading shape on
+   every page: an icon in a tile, then the words. A few blocks get a white
+   panel so the page has landmarks; lists stay plain rows. */
+.ic{vertical-align:-.15em}
+h2{margin-top:var(--s7)}
+.sh{display:flex;align-items:center;gap:var(--s3)}
+.tile{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;flex:none;background:var(--navy-wash);color:var(--navy)}
+.tile .ic{width:20px;height:20px}
+h3.sh .tile{width:32px;height:32px;border-radius:9px}
+h3.sh .tile .ic{width:18px;height:18px}
+.tile.st-finished{background:var(--finished-wash);color:var(--finished)}
+.tile.st-guarantee{background:var(--guarantee-wash);color:var(--guarantee)}
+.tile.st-paid{background:var(--paper-2);color:var(--gray);box-shadow:none}
+.ic.st-finished{background:none;color:var(--finished)}
+.ic.st-guarantee{background:none;color:var(--guarantee)}
+.ic.st-paid{background:none;box-shadow:none;color:var(--gray)}
+
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-card);padding:var(--s4)}
+.panel>.sh:first-child{margin-top:0}
+
+/* ward: the four figures a reader looks for first */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:var(--s4) 0;
+  background:var(--rule);border:1px solid var(--rule);border-radius:var(--r-card);overflow:hidden}
+.stats>div{background:var(--paper);padding:var(--s3) var(--s4)}
+.stats dt{display:flex;align-items:center;gap:6px;font-size:var(--fs-1);color:var(--gray)}
+.stats dt .ic{color:var(--navy)}
+.stats dd{margin:var(--s1) 0 0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.wardhead .fold summary .ic,.cityfold summary .ic,.w-main .fold summary .ic{color:var(--navy)}
+
+.timenav a{padding-left:var(--s2);padding-right:var(--s2);border-radius:10px 10px 0 0}
+.timenav a b{display:flex;align-items:center;gap:6px}
+.timenav a b .ic{width:18px;height:18px}
+.timenav a[aria-current]{background:var(--navy-wash);color:var(--navy)}
+
+.group{margin-top:var(--s7)}
+.group>h3.sh{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s3);row-gap:0;align-items:center;margin-bottom:var(--s2)}
+.group>h3.sh .tile{grid-row:span 2}
+.group>h3.sh .n{margin-left:0;grid-column:2}
+.where-h{margin-top:var(--s5)}
+
+.works a.iw{grid-template-columns:32px minmax(0,1fr) auto;column-gap:var(--s3)}
+.works a.iw .w-sub,.works a.iw .w-where{grid-column:2/-1}
+.w-ic{grid-row:span 3;align-self:start;margin-top:2px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--paper-2);color:var(--ink)}
+.w-ic .ic{width:18px;height:18px}
+
+.links a>span{flex:1}
+.links a>.ic:first-child{color:var(--navy);width:18px;height:18px}
+
+.scope,.place{display:flex;align-items:flex-start;gap:var(--s2)}
+.scope .ic,.place .ic{margin-top:4px;color:var(--gray)}
+.c-sec .ic{margin-right:4px}
+.sb-name{display:flex;align-items:center;gap:var(--s2)}
+.sb-name .ic{width:20px;height:20px;color:var(--navy)}
+
+.kicker{flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 var(--s3);border-radius:999px;background:var(--paper-2);font-size:var(--fs-2);font-weight:500;color:var(--ink)}
+.tag.st-finished{background:var(--finished-wash);color:var(--finished)}
+.tag.st-guarantee{background:var(--guarantee-wash);color:var(--guarantee)}
+.tag.st-paid{background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule-2)}
+
+.facts dt{display:flex;align-items:center;gap:6px}
+.facts dt .ic{color:var(--navy)}
+.facts>div:first-child dd b{font-size:var(--fs-5);letter-spacing:-.02em}
+.w-facts .facts{background:var(--paper);border:1px solid var(--rule);border-radius:var(--r-card);padding:0 var(--s4)}
+.w-facts .facts>div:first-child{border-top:0}
+.w-facts .facts>div:last-child{border-bottom:0}
+
+.foot{background:var(--paper-2)}
+
 /* ---- tablet and up: top navigation instead of the bottom bar ---- */
 @media (min-width:768px){
   body{padding-bottom:0}
@@ -355,7 +433,11 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
   .topnav a{display:inline-flex;align-items:center;min-height:52px;padding:0 var(--s3);text-decoration:none;color:var(--gray);font-weight:500;font-size:var(--fs-2);border-bottom:2px solid transparent}
   .topnav a:hover{color:var(--ink)}
   .topnav a[aria-current]{color:var(--navy);border-bottom-color:var(--navy)}
-  .topnav svg{display:none}
+  .topnav a{gap:var(--s2)}
+  .topnav svg{width:18px;height:18px}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stats dd{font-size:var(--fs-5)}
+  .panel{padding:var(--s5)}
   .page{padding:var(--s4) var(--s5) var(--s7)}
   .top-in,.foot-in{padding-left:var(--s5);padding-right:var(--s5)}
   .facts>div{grid-template-columns:9em 1fr}

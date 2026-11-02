@@ -1,4 +1,4 @@
-import { get, workFile, esc, icon, money, niceDate, SECTORS, STATUS, TODAY, review, reviewSay, fold, learnLink, share, setTitle } from '../ui.js';
+import { get, workFile, esc, icon, money, niceDate, SECTORS, STATUS, TODAY, review, reviewSay, fold, learnLink, share, setTitle, SECTOR_ICON, EVENT_ICON, heading } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
 
 export const TIMELINE_HEAD = ['Job number', 'Record key', 'Event', 'Date', 'What it says', 'Amount (₹)', 'Source document', 'Source file', 'Source link',
@@ -34,24 +34,33 @@ export async function vWork(p, main) {
 
   // A repair period end date in the future is "runs to", whatever we know
   // about completion. "Ended" only for a date that has passed.
+  // English gloss where the model gave one: "<Kannada> [<English>]".
+  const gloss = x => { const m = /\[([^\]]+)\]?\s*$/.exec(x || ''); return m ? m[1] : x; };
+  const originWhy = w => {
+    if (w.sector !== 'roads') return 'We have not read sanction orders for parks and lakes yet.';
+    if (!w.origin.length) return w.sanction_read ? 'The sanction order we read does not say who asked for the work.' : 'We have not read a sanction order for this work.';
+    return 'An AI reading of the sanction order; a person has not checked it. ' + w.origin.map(o => [o.reference && `The order cites: ${esc(gloss(o.reference))}.`, o.reason && `Reason given: "${esc(gloss(o.reason))}"`,
+      o.source?.url ? `<a href="${esc(o.source.url)}" target="_blank" rel="noopener">${icon('doc')}${esc(o.source.document)}</a>` : ''].filter(Boolean).join(' ')).join(' ');
+  };
   const dlpRuns = w.dlp_to && w.dlp_to >= TODAY;
   const dlpSay = !w.dlp_to ? 'Not known' : dlpRuns ? `Runs to ${niceDate(w.dlp_to)}` : `Ended ${niceDate(w.dlp_to)}`;
   const dlpWhy = !w.dlp_to ? (w.missing.some(m => m.what === 'dlp' && /not plausible/.test(m.why)) ? 'The dates read from the Road History sheet are not plausible, so we do not use them.' : 'No repair period dates found.')
     : `${w.dlp_source === 'calculated' ? 'Calculated from the completion date and the period in the agreement. Not printed on any document.' : 'Printed on the Road History sheet.'}${!w.finish ? ' We have no completion record for this work, so we cannot confirm when the period started.' : ''}`;
   const facts = `
   <dl class="facts">
-    <div><dt>Amount paid</dt><dd><b>${money(w.paid_rs)}</b><span>In ${w.bills} bill${w.bills === 1 ? '' : 's'}${w.unpaid_bills ? `, plus ${w.unpaid_bills} raised but not yet paid` : ''}. From BBMP payment records.</span></dd></div>
-    <div><dt>Contractor</dt><dd><b>${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Not named on the bills')}</b><span>${
+    <div><dt>${icon('rupee')}Amount paid</dt><dd><b>${money(w.paid_rs)}</b><span>In ${w.bills} bill${w.bills === 1 ? '' : 's'}${w.unpaid_bills ? `, plus ${w.unpaid_bills} raised but not yet paid` : ''}. From BBMP payment records.</span></dd></div>
+    <div><dt>${icon('person')}Contractor</dt><dd><b>${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Not named on the bills')}</b><span>${
       w.contractor_from === 'match' ? 'The payment records cut this name. The full name is from other BBMP bills or documents that begin with the same letters.'
       : w.contractor_from ? `The payment records cut this name. Full name from this work's ${esc(w.contractor_from)}.`
       : w.contractor_cut ? 'The payment records cut this name. The full name is not in the documents we read.'
       : 'From BBMP payment records.'}</span></dd></div>
-    <div><dt>Tender</dt><dd><b>${w.tender ? esc(w.tender.number) : 'Not linked'}</b><span>${w.tender
+    <div><dt>${icon('tender')}Tender</dt><dd><b>${w.tender ? esc(w.tender.number) : 'Not linked'}</b><span>${w.tender
       ? `How we linked it: ${esc(w.tender.method || 'not recorded')}${w.tender.confidence ? ` (${esc(w.tender.confidence)} confidence)` : ''}. Our dataset names the winning bidder only, not the other bidders or their prices.`
       : 'We could not link this work to a tender. That does not show a tender was skipped: most BBMP documents do not print the tender number.'}
       ${learnLink(w.tender ? 'contractor-selection' : 'tender-exemptions', w.tender ? 'How a contractor is chosen' : 'When a work need not be tendered', here)}</span></dd></div>
-    <div><dt>Completion</dt><dd><b>${w.finish ? niceDate(w.finish) : 'Not recorded'}</b><span>${w.finish ? 'From the completion certificate.' : 'We found no completion certificate date. Bills alone do not show whether the work was completed.'}</span></dd></div>
-    <div><dt>Repair period</dt><dd><b>${dlpSay}</b><span>${dlpWhy} ${learnLink('repair-obligations-dlp', 'What a repair period means', here)}</span></dd></div>
+    <div><dt>${icon('stamp')}Who asked for it</dt><dd><b>${w.origin.length ? esc(w.origin.map(o => o.label).join('; ')) : 'Not known'}</b><span>${originWhy(w)} ${learnLink('funding-and-approval', 'Who approves a work, and why', here)}</span></dd></div>
+    <div><dt>${icon('done')}Completion</dt><dd><b>${w.finish ? niceDate(w.finish) : 'Not recorded'}</b><span>${w.finish ? 'From the completion certificate.' : 'We found no completion certificate date. Bills alone do not show whether the work was completed.'}</span></dd></div>
+    <div><dt>${icon('repair')}Repair period</dt><dd><b>${dlpSay}</b><span>${dlpWhy} ${learnLink('repair-obligations-dlp', 'What a repair period means', here)}</span></dd></div>
   </dl>`;
 
   const timeline = `
@@ -60,6 +69,7 @@ export async function vWork(p, main) {
     const src = e.source.url ? `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${icon('doc')}${esc(e.source.document)}</a>` : `<span>${esc(e.source.document || '')}</span>`;
     const future = e.date && e.date > TODAY ? ' (a future date)' : '';
     return `<li class="ev ev-${e.type}${e.date ? '' : ' nodate'}">
+      <span class="ev-dot">${icon(EVENT_ICON[e.type] || 'calendar')}</span>
       <span class="ev-date">${e.date ? niceDate(e.date) + future : e.type === 'bill' ? 'Not paid yet' : 'Date not known'}</span>
       <span class="ev-label">${esc(e.label)}${e.value ? ` <b>${money(e.value)}</b>` : ''}</span>
       ${bar}
@@ -67,14 +77,14 @@ export async function vWork(p, main) {
       ${e.type === 'bill' ? '' : `<span class="ev-src">${src}</span>${review(e.review)}`}
     </li>`;
   }).join('')}</ol>
-  ${w.missing.length ? `<section class="missing"><h3>Looked for, not found</h3><ul>${w.missing.map(m => `<li><b>${esc(MISSING_TEXT[m.what] || m.what)}</b>: ${esc(m.why)}.</li>`).join('')}</ul></section>` : ''}`;
+  ${w.missing.length ? `<section class="missing">${heading('h3', 'search', 'Looked for, not found')}<ul>${w.missing.map(m => `<li><b>${esc(MISSING_TEXT[m.what] || m.what)}</b>: ${esc(m.why)}.</li>`).join('')}</ul></section>` : ''}`;
 
   // Context beside the data.
   const ctx = [];
   const heads = w.budget_heads || [];
   if (heads.length) {
     const nag = heads.some(h => h.nagarothana);
-    ctx.push(`<section><h3>Where the money came from</h3><ul class="heads">${heads.map(h => `<li><b>${esc(h.code || '')}</b> ${esc(h.official || '')}${h.plain ? `<span>${esc(h.plain)}</span>` : ''}</li>`).join('')}</ul>
+    ctx.push(`<section>${heading('h3', 'rupee', 'Where the money came from')}<ul class="heads">${heads.map(h => `<li><b>${esc(h.code || '')}</b> ${esc(h.official || '')}${h.plain ? `<span>${esc(h.plain)}</span>` : ''}</li>`).join('')}</ul>
       ${learnLink('funding-and-approval', 'What a budget head is', here)}${nag ? ` ${learnLink('amrutha-nagarothana', 'About the Nagarothana scheme', here)}` : ''}</section>`);
   }
 
@@ -93,10 +103,10 @@ export async function vWork(p, main) {
   <article class="page work-page">
     <header class="work-head">
       ${back}
-      <p class="kicker"><span class="sx ${st.cls}" aria-hidden="true"></span>${st.label}. ${SECTORS[w.sector]}.</p>
+      <p class="kicker"><span class="tag ${st.cls}">${icon(st.icon)}${st.label}</span><span class="tag">${icon(SECTOR_ICON[w.sector])}${SECTORS[w.sector]}</span></p>
       <h1>${esc(w.lake ? `${w.lake}: ` : '')}${esc(w.title)}</h1>
       <p class="jobline">Job number ${esc(w.job)}</p>
-      <p class="place"><b>Where:</b> ${where}</p>
+      <p class="place">${icon('pin')}<span><b>Where:</b> ${where}</span></p>
       ${wardLinks}
       ${w.key_warning ? `<p class="warn"><b>Note:</b> ${esc(w.key_warning)}</p>` : ''}
       <div class="toolbar">
@@ -113,11 +123,11 @@ export async function vWork(p, main) {
       </section>
     </div>
     <section class="w-main">
-      <h2>What happened, in order</h2>
+      ${heading('h2', 'calendar', 'What happened, in order')}
       <p class="hint">Under each step: where it comes from, and whether AI read it, a rule checked it, or a person checked it.${paidBills.length ? ` Bills come from BBMP payment records (${esc(reviewSay(w.events.find(e => e.type === 'bill').review).replace(/\.$/, ''))}). The bar under each bill shows its size against the largest.` : ''}</p>
       ${timeline}
-      ${fold('Source documents', papers)}
-      ${fold('About these sources', `<p>Payments: BBMP IFMS bills, to 31 Jul 2026. Documents: uploaded with the bills and read by an AI model. A person has checked a step only where the step says so. Tenders: KPPP, from the Tendersir copy.</p><p>This is not an audit. A missing document does not show wrongdoing.</p>`)}
+      ${fold(`${icon('doc')}Source documents`, papers)}
+      ${fold(`${icon('book')}About these sources`, `<p>Payments: BBMP IFMS bills, to 31 Jul 2026. Documents: uploaded with the bills and read by an AI model. A person has checked a step only where the step says so. Tenders: KPPP, from the Tendersir copy.</p><p>This is not an audit. A missing document does not show wrongdoing.</p>`)}
     </section>
   </article>`;
 

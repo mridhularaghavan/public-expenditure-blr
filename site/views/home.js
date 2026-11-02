@@ -1,12 +1,15 @@
-import { get, esc, icon, money, CORPS, setTitle, niceDate, awardWindow } from '../ui.js';
+import { get, esc, icon, money, CORPS, setTitle, niceDate, awardWindow, heading } from '../ui.js';
 
 export const QUESTIONS = [
-  { id: 'who-was-paid', q: 'Who was paid for works in my ward?' },
-  { id: 'who-must-fix', q: 'Which completed works must still be repaired for free?' },
-  { id: 'what-is-coming', q: 'Which works were awarded recently?' },
-  { id: 'skip-tender', q: 'Can a work skip tendering?' },
-  { id: 'money-source', q: 'Where does the money for a work come from?' },
-  { id: 'how-tender', q: 'How is a contractor chosen?' },
+  { id: 'who-was-paid', q: 'Who was paid for works in my ward?', icon: 'rupee' },
+  { id: 'why-built', q: 'Why was this work built? Who asked for it?' },
+  { id: 'money-source', q: 'Where does the money for a work come from?', icon: 'stamp' },
+  { id: 'amrutha', q: 'What is Amrutha Nagarothana, the ₹6,000 crore grant?' },
+  { id: 'who-must-fix', q: 'Which completed works must still be repaired for free?', icon: 'repair' },
+  { id: 'what-is-coming', q: 'Which works were awarded recently?', icon: 'future' },
+  { id: 'ktpp', q: 'What does the tender law, the KTPP Act, say?' },
+  { id: 'skip-tender', q: 'Can a work skip tendering?', icon: 'tender' },
+  { id: 'how-tender', q: 'How is a contractor chosen?', icon: 'person' },
 ];
 
 const norm = s => String(s || '').toLowerCase().replace(/ward/g, '').replace(/[^a-z0-9]/g, '');
@@ -60,8 +63,8 @@ export async function vHome(p, main) {
       <p class="lead">Roads, parks and lakes paid for by BBMP and the new city corporations. See what was paid, who was paid, whether completion is recorded, and which works were awarded recently.</p>
     </header>
     <div class="home-grid">
-      <form class="finder" role="search" autocomplete="off">
-        <h2>Start with a ward</h2>
+      <form class="finder panel" role="search" autocomplete="off">
+        ${heading('h2', 'ward', 'Start with a ward')}
         <label class="hint" for="q">Type a ward name or number. Old ward names from the 198, 225 and 243-ward maps also work.</label>
         <div class="field" style="margin-top:var(--s2)">${icon('search')}<input id="q" type="search" placeholder="For example: Hosahalli, or 85" enterkeyhint="go"></div>
         <ul class="hits" id="hits" role="listbox" aria-label="Matching wards"></ul>
@@ -71,7 +74,7 @@ export async function vHome(p, main) {
         </div>
         <p class="say" id="say" role="status"></p>
         <details class="fold cityfold" id="mapfold">
-          <summary><span>Find your ward on a map</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+          <summary><span>${icon('map')}Find your ward on a map</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
           <div class="fold-body">
             <p class="hint">Since 2025 Bengaluru has 369 wards in five corporations. Select a ward to see its name.</p>
             <div class="chips" role="group" aria-label="Show one corporation">
@@ -83,9 +86,9 @@ export async function vHome(p, main) {
           </div>
         </details>
       </form>
-      <section class="asks">
-        <h2>Start with a question</h2>
-        <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
+      <section class="asks panel">
+        ${heading('h2', 'question', 'Start with a question')}
+        <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}">${icon(q.icon)}<span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
         <p class="facts-line">${total.toLocaleString('en-IN')} works with bills paid, ${money(M.city_paid_rs)} in total, paid ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}. <span id="ncoming"></span> <a class="textlink" href="#/big">See the big picture</a></p>
       </section>
     </div>

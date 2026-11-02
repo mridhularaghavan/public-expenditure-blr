@@ -49,9 +49,9 @@ export const cleanTitle = t => String(t || '').replace(/^\d+\s*[—-]\s*/, '');
 export const CORPS = { central: 'Bengaluru Central', east: 'Bengaluru East', north: 'Bengaluru North', south: 'Bengaluru South', west: 'Bengaluru West', bbmp: 'BBMP (before the split)', gba: 'Greater Bengaluru Authority' };
 
 export const STATUS = {
-  guarantee: { label: 'Completed, repair period running', cls: 'st-guarantee' },
-  finished: { label: 'Completed', cls: 'st-finished' },
-  paid: { label: 'Paid, completion not recorded', cls: 'st-paid' },
+  guarantee: { label: 'Completed, repair period running', cls: 'st-guarantee', icon: 'repair' },
+  finished: { label: 'Completed', cls: 'st-finished', icon: 'done' },
+  paid: { label: 'Paid, completion not recorded', cls: 'st-paid', icon: 'paid' },
 };
 
 // coming.json says "awarded 29 Apr - 29 Oct 2026". Pages say "between 29 Apr and 29 Oct 2026".
@@ -97,7 +97,7 @@ export async function share(title, url = location.href) {
 
 export function setTitle(t) { document.title = t ? `${t} | Public works, Bengaluru` : 'Public works, Bengaluru'; }
 
-export function icon(name) {
+export function icon(name, cls = '') {
   const P = {
     back: '<path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
     next: '<path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -110,9 +110,36 @@ export function icon(name) {
     calendar: '<rect x="2.5" y="3.5" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>',
     chart: '<path d="M2.5 13.5h11M4.5 11V8M8 11V3.5M11.5 11V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     list: '<path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    // Work types
+    road: '<path d="M2.5 14.5L6 1.5M13.5 14.5L10 1.5"/><path d="M8 2.5v2M8 7v2M8 11.5v2.5" stroke-width="1.4"/>',
+    park: '<circle cx="8" cy="6" r="3.8"/><path d="M8 9.8v4.7M5.5 14.5h5"/>',
+    lake: '<path d="M2 6c1.5-1.3 2.5-1.3 4 0s2.5 1.3 4 0 2.5-1.3 4 0M2 10c1.5-1.3 2.5-1.3 4 0s2.5 1.3 4 0 2.5-1.3 4 0"/>',
+    // Time and status
+    past: '<path d="M2.8 8a5.2 5.2 0 101.6-3.7"/><path d="M3.8 2.2v2.6h2.6M8 5.2V8l2 1.4"/>',
+    done: '<circle cx="8" cy="8" r="6"/><path d="M5.3 8.2l1.8 1.8 3.6-3.8"/>',
+    repair: '<path d="M10.6 2.4a3 3 0 00-3.2 4L2.9 10.9a1.4 1.4 0 002 2l4.5-4.5a3 3 0 003.9-3.4l-1.8 1.8-1.7-.3-.3-1.7z"/>',
+    future: '<path d="M3.5 14.5V2.5M3.5 3h8.5l-2 3 2 3H3.5"/>',
+    paid: '<circle cx="8" cy="8" r="6" stroke-dasharray="2.2 1.8"/><path d="M6 5.5h4M6 7.5h4M7 5.5c2 0 2 4 0 4H6l3 2"/>',
+    // Facts and timeline events
+    rupee: '<path d="M4.5 2.5h7M4.5 5.5h7M6.5 2.5c3.5 0 3.5 6 0 6h-2l5.5 5"/>',
+    person: '<circle cx="8" cy="5" r="2.6"/><path d="M3 14c.6-3 2.6-4.5 5-4.5s4.4 1.5 5 4.5"/>',
+    tender: '<path d="M2.5 6.5v3h2l5.5 3.5v-10L4.5 6.5z M12.2 6a2.6 2.6 0 010 4"/>',
+    stamp: '<path d="M6.2 2.5h3.6v3.6L12.5 8v1.8h-9V8l2.7-1.9z M3 13h10"/>',
+    sign: '<path d="M3 13l.9-3.3 7-7 2.4 2.4-7 7z M9.4 4.1l2.4 2.4"/>',
+    start: '<path d="M5 3l8 5-8 5z"/>',
+    award: '<circle cx="8" cy="6" r="3.6"/><path d="M6 9.2L5 14.2l3-1.6 3 1.6-1-5"/>',
+    question: '<circle cx="8" cy="8" r="6"/><path d="M6.3 6.3a1.8 1.8 0 113 1.4c-.8.5-1.3.9-1.3 1.8"/><circle cx="8" cy="11.6" r=".8" fill="currentColor" stroke="none"/>',
+    book: '<path d="M2 3.5h4.5A1.5 1.5 0 018 5v8.5a1.3 1.3 0 00-1.3-1.3H2zM14 3.5H9.5A1.5 1.5 0 008 5v8.5a1.3 1.3 0 011.3-1.3H14z"/>',
+    ward: '<path d="M2.5 4.5l4-2 3 1.5 4-1.5v9l-4 2-3-1.5-4 1.5z"/><circle cx="8" cy="7.5" r="1.4" fill="currentColor" stroke="none"/>',
   };
-  return `<svg class="ic" viewBox="0 0 16 16" aria-hidden="true">${P[name] || ''}</svg>`;
+  return `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
 }
+export const SECTOR_ICON = { roads: 'road', parks: 'park', lakes: 'lake' };
+export const EVENT_ICON = { bill: 'rupee', work_order: 'doc', agreement: 'sign', start: 'start', dlp_from: 'repair', dlp_to: 'repair',
+  sanction: 'stamp', completion: 'done', tender: 'tender', award: 'award' };
+// A heading with its icon in a small tile. Same shape on every page.
+export const heading = (tag, name, text, extra = '') =>
+  `<${tag} class="sh"><span class="tile">${icon(name)}</span><span>${text}</span>${extra}</${tag}>`;
 
 export function backBar(href, text) {
   return `<a class="backbar" href="${href}">${icon('back')}<span>${esc(text)}</span></a>`;

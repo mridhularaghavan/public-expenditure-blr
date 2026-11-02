@@ -1,4 +1,4 @@
-import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow } from '../ui.js';
+import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow, SECTOR_ICON, heading } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
 import { timelineRows, TIMELINE_HEAD } from './work.js';
 
@@ -7,9 +7,9 @@ import { timelineRows, TIMELINE_HEAD } from './work.js';
 //   present  repair obligations running now. Not construction.
 //   future   awarded works, shown for the whole corporation
 const TIMES = {
-  past: ['Past', 'Paid works'],
-  present: ['Present', 'Repair periods running'],
-  future: ['Future', 'Awarded, whole corporation'],
+  past: ['Past', 'Paid works', 'past'],
+  present: ['Present', 'Repair periods running', 'repair'],
+  future: ['Future', 'Awarded, whole corporation', 'future'],
 };
 const SHOW = 20;   // rows per group before "Show all"
 
@@ -61,8 +61,14 @@ export async function vWard(p, main) {
     <h1 class="wardname">${esc(W.name)}</h1>
     ${W.name_kn ? `<p class="kn" lang="kn">${esc(W.name_kn)}</p>` : ''}
     <p class="wardmeta">Ward ${W.id}, ${esc(CORPS[W.corp])}${W.ac ? `. Assembly constituency ${esc(W.ac)}` : ''}. Drawn in 2025.</p>
+    <dl class="stats">
+      <div><dt>${icon('list')}Works on record</dt><dd>${all.length}</dd></div>
+      <div><dt>${icon('rupee')}Paid</dt><dd>${money(sum(all), { short: true })}</dd></div>
+      <div><dt>${icon('repair')}Repair periods running</dt><dd>${all.filter(repairRunning).length}</dd></div>
+      <div><dt>${icon('future')}Awarded in ${esc(CORPS[W.corp].replace('Bengaluru ', ''))}</dt><dd>${C ? awarded.length : '–'}</dd></div>
+    </dl>
     <p class="wardlede">Bills name an old ward, not this one. ${n(own, 'mostly in this ward.')} ${n(near, 'that only partly overlap it, so some of that money was spent elsewhere.')}</p>
-    <details class="fold oldfold"><summary><span>Which old wards make up this ward</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+    <details class="fold oldfold"><summary><span>${icon('ward')}Which old wards make up this ward</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
       <div class="fold-body">${oldList}</div></details>
     <div class="toolbar wardacts">
       <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
@@ -72,8 +78,8 @@ export async function vWard(p, main) {
     <p class="say" id="say" role="status"></p>
   </header>`;
 
-  const timenav = `<nav class="timenav" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub]]) =>
-    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}><b>${label}</b><small>${sub}: ${count[t]}</small></a>`).join('')}</nav>`;
+  const timenav = `<nav class="timenav" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub, ic]]) =>
+    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}><b>${icon(ic)}${label}</b><small>${sub}: ${count[t]}</small></a>`).join('')}</nav>`;
 
   const secCount = s => {
     const f = w => s === 'all' || w.sector === s;
@@ -84,7 +90,7 @@ export async function vWard(p, main) {
   };
   const chips = `<nav class="chips" aria-label="Sector">${[['all', 'All sectors'], ...Object.entries(SECTORS)].map(([s, label]) => {
     const n = secCount(s);
-    return `<a href="${route(time, s)}${time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''}" ${s === sector ? 'aria-current="page"' : ''} class="${n ? '' : 'off'}">${label} <small>${n}</small></a>`;
+    return `<a href="${route(time, s)}${time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''}" ${s === sector ? 'aria-current="page"' : ''} class="${n ? '' : 'off'}">${SECTOR_ICON[s] ? icon(SECTOR_ICON[s]) : ''}${label} <small>${n}</small></a>`;
   }).join('')}</nav>`;
   const sorter = time === 'future' ? '' : `<label class="sort">Sort <select id="sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
 
@@ -92,18 +98,18 @@ export async function vWard(p, main) {
   const noun = sector === 'all' ? '' : `${SECTORS[sector].toLowerCase().replace(/s$/, '')} `;
   let body;
   if (time === 'past') {
-    body = group('Completed', 'st-finished', rows.filter(completed),
+    body = group('Completed', 'finished', rows.filter(completed),
       `A completion certificate gives a completion date.`, sort)
-      + group('Paid, completion not recorded', 'st-paid', rows.filter(w => !completed(w)),
+      + group('Paid, completion not recorded', 'paid', rows.filter(w => !completed(w)),
         `Bills were paid, but we found no completion record. A payment does not show that the work was completed. It does not show that the work was left unfinished either.`, sort)
       + (sector === 'roads' || sector === 'all' ? `<p class="note">Road works here include packages that also cover drains and footpaths. ${learnLink('what-counts-as-road-work', 'What we count as a road work', here)}</p>` : '');
   } else if (time === 'present') {
     body = `
       <p class="note">A repair period (defect liability period) is not construction. The work has been completed and handed over. Until the date shown, the contractor must repair defects at their own cost. ${learnLink('repair-obligations-dlp', 'Who must fix a work after it is completed', here)}</p>
       <p class="note"><b>Construction in progress:</b> our records do not show which works are being built now, so we list none as under construction.</p>`
-      + group('Completed, repair period running', 'st-guarantee', present.filter(completed),
+      + group('Completed, repair period running', 'guarantee', present.filter(completed),
         `Completion is recorded, and the repair period ends today or later.`, sort)
-      + group('Repair period recorded, completion not recorded', 'st-paid', present.filter(w => !completed(w)),
+      + group('Repair period recorded, completion not recorded', 'paid', present.filter(w => !completed(w)),
         `A document gives a repair period that ends today or later, but we found no completion record for these works.`, sort, true);
   } else {
     body = C ? futureView(W, future, C, here, noun)
@@ -122,11 +128,11 @@ export async function vWard(p, main) {
       </details>
     </section>
     <section>
-      <h3>Background</h3>
+      ${heading('h3', 'book', 'Background')}
       <ul class="links">
-        <li><a href="#/how/repair-obligations-dlp?from=${encodeURIComponent(here)}"><span>Who must fix a work after it is completed</span>${icon('next')}</a></li>
-        <li><a href="#/how/tendering-process?from=${encodeURIComponent(here)}"><span>How a work is tendered</span>${icon('next')}</a></li>
-        <li><a href="#/how/funding-and-approval?from=${encodeURIComponent(here)}"><span>Who paid for a work, and who approved it</span>${icon('next')}</a></li>
+        <li><a href="#/how/repair-obligations-dlp?from=${encodeURIComponent(here)}">${icon('repair')}<span>Who must fix a work after it is completed</span>${icon('next')}</a></li>
+        <li><a href="#/how/tendering-process?from=${encodeURIComponent(here)}">${icon('tender')}<span>How a work is tendered</span>${icon('next')}</a></li>
+        <li><a href="#/how/funding-and-approval?from=${encodeURIComponent(here)}">${icon('rupee')}<span>Who paid for a work, and who approved it</span>${icon('next')}</a></li>
       </ul>
     </section>
   </aside>`;
@@ -178,14 +184,14 @@ export async function vWard(p, main) {
 }
 
 // One group of works, split by how sure we are that they lie in this ward.
-function group(title, cls, list, why, sort, quiet = false) {
+function group(title, st, list, why, sort, quiet = false) {
   if (!list.length && quiet) return '';
   const sorted = [...list].sort(SORTS[sort][1]);
   const inW = sorted.filter(w => w.in_ward), out = sorted.filter(w => !w.in_ward);
   const part = (h, a) => a.length ? `<p class="where-h">${h} (${a.length})</p>
     <ul class="works">${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="btn ghost small more" type="button">Show all ${a.length}</button>` : ''}` : '';
   return `<section class="group">
-    <h3><span class="sx ${cls}" aria-hidden="true"></span>${esc(title)}<span class="n">${list.length} works${list.length ? `, ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</span></h3>
+    <h3 class="sh"><span class="tile ${STATUS[st].cls}">${icon(STATUS[st].icon)}</span><span>${esc(title)}</span><span class="n">${list.length} works${list.length ? `, ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</span></h3>
     <p>${why}</p>
     ${list.length ? part('From old wards mostly in this ward', inW) + part('From old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
   </section>`;
@@ -198,7 +204,8 @@ function row(w, hidden) {
   const state = w.finish
     ? `Completed ${monthYear(w.finish)}${repairRunning(w) ? `. Repair period to ${niceDate(w.dlp_to)}${src}` : ''}`
     : repairRunning(w) ? `Completion not recorded. Repair period to ${niceDate(w.dlp_to)}${src}` : 'Completion not recorded';
-  return `<li${hidden ? ' hidden' : ''}><a href="#/work/${encodeURIComponent(w.key)}">
+  return `<li${hidden ? ' hidden' : ''}><a class="iw" href="#/work/${encodeURIComponent(w.key)}">
+    <span class="w-ic" title="${SECTORS[w.sector]}">${icon(SECTOR_ICON[w.sector])}</span>
     <span class="w-title">${esc(w.lake ? `${w.lake}: ` : '')}${esc(w.title)}</span>
     <span class="w-money">${money(w.paid_rs, { short: true })}</span>
     <span class="w-sub">${SECTORS[w.sector]}. ${state}. ${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Contractor not named')}.</span>
@@ -208,12 +215,12 @@ function row(w, hidden) {
 function futureView(W, list, C, here, noun) {
   const corp = esc(CORPS[W.corp]);
   return `
-  <p class="scope"><b>All of ${corp}, not only this ward.</b> Tender records do not reliably name a ward.</p>
+  <p class="scope">${icon('ward')}<span><b>All of ${corp}, not only this ward.</b> Tender records do not reliably name a ward.</span></p>
   <p class="note">Works whose tender was awarded to a contractor ${esc(awardWindow(C))}.</p>
   <p class="note">The tender files give the time allowed to build, not a start date. We do not know whether construction has started.</p>
   ${list.length ? `<ul class="coming-list">${list.map(t => `
     <li>
-      <p class="c-sec">${t.sectors.map(s => SECTORS[sectorOf(s)] || s).join(', ')}. Awarded ${niceDate(t.awarded)}.</p>
+      <p class="c-sec">${t.sectors.map(s => `${SECTOR_ICON[sectorOf(s)] ? icon(SECTOR_ICON[sectorOf(s)]) : ''}${SECTORS[sectorOf(s)] || s}`).join(', ')}. ${icon('award')}Awarded ${niceDate(t.awarded)}.</p>
       <h3>${esc(t.title)}</h3>
       <dl class="mini">
         <div><dt>Contractor</dt><dd>${esc(t.contractor || 'Not named in the record')}</dd></div>

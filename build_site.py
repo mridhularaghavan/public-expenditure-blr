@@ -254,6 +254,39 @@ def md_to_html(md: str) -> tuple[str, str]:
 
 
 # ---------------------------------------------------------------- main
+# Who asked for a work, as the sanction order says. The model sorted each
+# order into one of these; spelling variants fold into one label.
+ORIGIN = {
+    "engineer inspection": "An engineer inspected the site",
+    "council or standing committee resolution": "Council or standing committee",
+    "standing committee resolution": "Council or standing committee",
+    "standing committee or council resolution": "Council or standing committee",
+    "government order": "State government order",
+    "mla": "MLA",
+    "minister": "Minister",
+    "corporator": "Corporator",
+    "mayor": "Mayor",
+    "citizen or association": "Citizens or residents' association",
+    "other": "Other",
+}
+
+
+def origin_of(rows):
+    """Request sources on this job's own sanction orders, as {label, reference, reason, source}."""
+    out, seen = [], set()
+    for x in rows:
+        if x.get("read_status") != "read" or s(x.get("is_this_jobs_work")) != "yes":
+            continue
+        label = ORIGIN.get((s(x.get("request_source")) or "").lower())
+        if not label or label in seen:
+            continue
+        seen.add(label)
+        out.append({"label": label, "reference": s(x.get("request_reference")),
+                    "reason": s(x.get("reason_text")),
+                    "source": doc_source(x.get("slot"), x.get("filename"), x.get("url"))})
+    return out
+
+
 def answer_facts(works):
     """City-wide figures that the question pages quote."""
     ws = list(works.values())
@@ -267,6 +300,10 @@ def answer_facts(works):
             x.update(code=h["code"], official=h["official"], plain=h.get("plain"))
             x["works"] += 1
             x["paid_rs"] += w["paid_rs"]
+    # Amrutha Nagarothana is head P3877. Other "Nagarothana" heads (CM Nava
+    # Nagarothana) are a different allocation and are counted apart.
+    amr = [w for w in ws if any(h.get("code") == "P3877" for h in w["budget_heads"] or [])]
+    nava = [w for w in ws if w not in amr and any(h.get("nagarothana") for h in w["budget_heads"] or [])]
     return {
         "bills_from": min(paid_on),
         "contractor_names": len({w["contractor"] for w in ws if w["contractor"]}),
@@ -277,7 +314,21 @@ def answer_facts(works):
         "repair": sorted(({"key": w["key"], "title": w["title"], "sector": w["sector"],
                            "contractor": w["contractor"], "dlp_to": w["dlp_to"], "finish": w["finish"]}
                           for w in ws if w["dlp_to"] and w["dlp_to"] >= TODAY), key=lambda x: x["dlp_to"]),
-        "budget_heads": sorted(heads.values(), key=lambda x: -x["works"])[:6],
+        "budget_heads": sorted(heads.values(), key=lambda x: -x["paid_rs"])[:6],
+        "origin": {
+            "read": sum(1 for w in ws if w["sector"] == "roads" and w["sanction_read"]),
+            "roads": sum(1 for w in ws if w["sector"] == "roads"),
+            "by": Counter(o["label"] for w in ws for o in w["origin"]).most_common(),
+            "stated": sum(1 for w in ws if w["origin"]),
+        },
+        "nagarothana": {
+            "works": sum(1 for w in amr), "paid_rs": sum(w["paid_rs"] for w in amr),
+            "by_sector": Counter(w["sector"] for w in amr),
+            "top": [{"key": w["key"], "title": w["title"], "sector": w["sector"], "paid_rs": w["paid_rs"],
+                     "contractor": w["contractor"], "contractor_cut": w["contractor_cut"]}
+                    for w in sorted(amr, key=lambda w: -w["paid_rs"])[:10]],
+            "nava_works": len(nava), "nava_paid_rs": sum(w["paid_rs"] for w in nava),
+        },
     }
 
 def main():
@@ -398,7 +449,9 @@ def main():
         j, sector = r["job_number"], r["sector"]
         paid = b[b.paid_on.notna()] if b is not None else None
         title = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
-        raw_c = b.contractor_name.dropna().iloc[0] if b is not None and b.contractor_name.notna().any() else None
+        # The main payee: the one paid the most. A job's first bill is often a
+        # small one, to a consultant or a side contractor.
+        raw_c = b.groupby("contractor_name").gross.sum().idxmax() if b is not None and b.contractor_name.notna().any() else None
         contractor, contractor_from, contractor_cut = full_contractor(raw_c, (
             [(x.get("contractor_name"), "agreement") for x in ag.get(j, [])]
             + [(x.get("contractor"), "work order") for x in wo.get(j, [])]
@@ -407,14 +460,15 @@ def main():
 
         # sanction
         if sector == "roads":
-            got = first_read(sn, j, ["sanction_date"])
+            got = [x for x in first_read(sn, j, ["sanction_date"]) if s(x.get("is_this_jobs_work")) != "no"]
+            got.sort(key=lambda x: s(x.get("is_this_jobs_work")) != "yes")
             if got:
                 x = got[0]
                 ev.append(event("sanction", iso(x.get("sanction_date")), "Sanctioned (permission to spend)",
                                 value=None, source=doc_source(x.get("slot"), x.get("filename"), x.get("url")),
                                 method="read by a model from the sanction order",
                                 confidence=s(x.get("pick_confidence")),
-                                rev=review(ai=True, check="document is this job's work" if s(x.get("is_this_jobs_work")) == "True" else None),
+                                rev=review(ai=True, check="document is this job's work" if s(x.get("is_this_jobs_work")) == "yes" else None),
                                 note=s(x.get("sanctioning_authority"))))
             else:
                 missing.append(("sanction", "no sanction order read"))
@@ -630,6 +684,8 @@ def main():
             "time_allowed": period, "repair_period": dlp_len,
             "tender": {"number": tender_no, "method": tmeth, "confidence": tconf} if tender_no else None,
             "budget_heads": list(heads.values()),
+            "origin": origin_of(sn.get(j, [])) if sector == "roads" else [],
+            "sanction_read": sector == "roads" and any(x.get("read_status") == "read" and s(x.get("is_this_jobs_work")) == "yes" for x in sn.get(j, [])),
             "old_ward": {"scheme": scheme, "number": number, "name": s(r.get("ward_name")), "zone": s(r.get("zone"))},
             "wards": [{"ward": k, "pct": p} for k, p in pl], "in_ward": single,
             "department": scheme == "special",

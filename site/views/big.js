@@ -1,4 +1,4 @@
-import { get, esc, icon, money, niceDate, SECTORS, STATUS, CORPS, TODAY, learnLink, setTitle, awardWindow } from '../ui.js';
+import { get, esc, icon, money, niceDate, SECTORS, STATUS, CORPS, TODAY, learnLink, setTitle, awardWindow, SECTOR_ICON } from '../ui.js';
 import { QUESTIONS } from './home.js';
 
 export async function vBig(p, main) {
@@ -14,10 +14,10 @@ export async function vBig(p, main) {
       <div>
         <ul class="sectorbars">${Object.entries(SECTORS).map(([s, label]) => {
           const c = M.city[s] || {};
-          return `<li><span class="sb-name">${label}</span>
+          return `<li><span class="sb-name">${icon(SECTOR_ICON[s])}${label}</span>
             <span class="sb-fig"><b>${money(c.paid_rs, { short: true })}</b> paid for ${(c.works || 0).toLocaleString('en-IN')} works</span>
             <span class="sb-bar" aria-hidden="true"><i style="width:${Math.round(100 * (c.paid_rs || 0) / max)}%"></i></span>
-            <span class="sb-split">${['finished', 'guarantee', 'paid'].map(st => `<span><i class="sx ${STATUS[st].cls}" aria-hidden="true"></i>${(c[st] || 0).toLocaleString('en-IN')} ${STATUS[st].label.toLowerCase()}</span>`).join('')}</span></li>`;
+            <span class="sb-split">${['finished', 'guarantee', 'paid'].map(st => `<span>${icon(STATUS[st].icon, STATUS[st].cls)}${(c[st] || 0).toLocaleString('en-IN')} ${STATUS[st].label.toLowerCase()}</span>`).join('')}</span></li>`;
         }).join('')}</ul>
         <p>"Completed" means a completion certificate gives a date. "Paid, completion not recorded" means we found bills but no completion record. It does not mean the work was left unfinished.</p>
         <p>${M.works_without_ward.toLocaleString('en-IN')} of these works are recorded against a department, such as the lakes division, not a ward. They are counted here but appear on no ward page.</p>
@@ -28,7 +28,7 @@ export async function vBig(p, main) {
       <aside class="side">
         <section>
           <h3>Questions</h3>
-          <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}"><span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
+          <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}">${icon(q.icon)}<span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
         </section>
       </aside>
     </div>
@@ -79,11 +79,54 @@ const ANSWERS = {
     learn: ['tender-exemptions', 'When a work need not be tendered'] }),
 
   'money-source': async M => ({
-    a: 'Every BBMP bill names a budget head: the line in the city budget that pays for the work. Each work page shows its heads. These are the most common:',
-    fig: 'A work can be paid from more than one head, so the counts overlap.',
-    body: `<table class="qtable"><thead><tr><th>Budget head</th><th>Works</th></tr></thead><tbody>${M.budget_heads.map(h =>
-      `<tr><td>${esc(h.plain || h.official)}<span class="fine">${esc(h.code)}${h.plain ? `: ${esc(h.official)}` : ''}</span></td><td>${n(h.works)}</td></tr>`).join('')}</tbody></table>`,
+    a: 'Every BBMP bill names a budget head: the line in the city budget that pays for the work. Each work page shows its head. One state grant, Amrutha Nagarothana, paid for more than all the other heads together.',
+    fig: 'The six heads that paid the most, for road, park and lake works on this site.',
+    body: `<table class="qtable"><thead><tr><th>Budget head</th><th>Works</th><th>Paid</th></tr></thead><tbody>${M.budget_heads.map(h =>
+      `<tr><td>${h.code === 'P3877' ? `<a class="textlink" href="#/q/amrutha">${esc(h.plain || h.official)}</a>` : esc(h.plain || h.official)}<span class="fine">${esc(h.code)}${h.plain ? `: ${esc(h.official)}` : ''}</span></td><td>${n(h.works)}</td><td>${money(h.paid_rs, { short: true })}</td></tr>`).join('')}</tbody></table>`,
     learn: ['funding-and-approval', 'What a budget head is'], ward: true }),
+
+  'amrutha': async M => {
+    const N = M.nagarothana, ward = M.budget_heads.find(h => h.code === 'P3726');
+    const pct = Math.round(100 * N.paid_rs / M.city_paid_rs);
+    return {
+      a: 'Amrutha Nagarothana is a grant from the Karnataka government to Bengaluru. The Chief Minister announced ₹6,000 crore on 15 August 2021, for roads, drains, lakes, schools, hospitals and flyovers, to be spent from 2022-23 to 2024-25. ₹3,698 crore of it was shared across the city\'s 28 assembly constituencies. BBMP bills pay it from budget head P-3877.',
+      fig: `It is the largest budget head on this site: ${money(N.paid_rs, { short: true })} paid for ${n(N.works)} works, ${pct}% of all the money on this site.${ward ? ` For comparison, the ward's own road budget paid ${money(ward.paid_rs, { short: true })} for ${n(ward.works)} works.` : ''}`,
+      body: `<p>${Object.entries(N.by_sector).map(([s, k]) => `${n(k)} ${{ roads: 'road', parks: 'park', lakes: 'lake' }[s] || s} works`).join(', ')}. Most are large packages that cover many roads and drains in one contract.</p>
+        <section class="group"><h3>The ten largest Amrutha Nagarothana works</h3><p>By amount paid.</p><ul class="works">${N.top.map(w => `<li><a href="#/work/${encodeURIComponent(w.key)}"><span class="w-title">${esc(w.title)}</span>
+          <span class="w-sub">${money(w.paid_rs, { short: true })} paid. ${esc(name(w))}.</span></a></li>`).join('')}</ul></section>
+        <p class="fine">${n(N.nava_works)} further works (${money(N.nava_paid_rs, { short: true })}) are paid from "CM Nava Nagarothana" heads. These are a separate allocation and are not counted above.</p>`,
+      learn: ['amrutha-nagarothana', 'Amrutha Nagarothana: the full note, with the government orders'], ward: true };
+  },
+
+  'why-built': async M => {
+    const O = M.origin;
+    return {
+      a: 'The sanction order is the letter that approves a work and its cost. It sometimes says who asked for the work: an engineer who inspected the site, the council or its standing committee, a state government order, an MLA, a minister or a corporator. Each road work page shows what its order says.',
+      fig: `We read a sanction order for ${n(O.read)} of ${n(O.roads)} road works. ${n(O.stated)} of those orders say who asked for the work. We have not read these orders for parks and lakes yet.`,
+      body: `<table class="qtable"><thead><tr><th>Who asked, as the order says</th><th>Road works</th></tr></thead><tbody>${O.by.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${n(v)}</td></tr>`).join('')}</tbody></table>
+        <p class="fine">A work can name more than one source. "Other" means the order names a source outside these groups. An AI model read each order and sorted it into a group; a person has not checked them. An order that does not say who asked does not mean there was no reason.</p>
+        <p>BBMP has had no elected council since September 2020. In that time, an administrator appointed by the state took the council's decisions.</p>
+        <p>Several orders that name an MLA or a minister cite the government order that shared <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> money across the city's assembly constituencies.</p>`,
+      learn: ['funding-and-approval', 'Who paid for a work, who approved it, and why'], ward: true };
+  },
+
+  'ktpp': async M => {
+    const rows = [
+      ['Section 5', 'An office may not buy works except by inviting tenders, unless an exception in Section 4 applies.', `Partly. We link ${n(M.tender_linked)} of ${n(total(M))} works to a tender. A missing link is not evidence of a skipped tender.`],
+      ['Since 2019', 'Every tender must run on the state portal, KPPP.', 'Yes, for the tenders we link.'],
+      ['Rule 17', 'Bidders get at least 15 days for works up to ₹2 crore, 30 days above. A senior officer may shorten this, with written reasons, but never below 7 days.', 'Not yet.'],
+      ['Rule 28', 'Works over ₹50 lakh use two covers. The price cover opens only for bidders who pass the technical cover.', 'No.'],
+      ['Rules 18–19', 'Bids are opened at the stated time. Bidder names and prices are read out, and minutes are kept.', 'No. Our tender data names the winning bidder only.'],
+      ['Rule 25', 'The lowest valid price wins, after arithmetic errors are corrected.', 'No. We do not have the other bids.'],
+      ['Section 13', 'The office may negotiate with the lowest bidder only. It must publish a comparison of bids and its reasons for the award.', 'No.'],
+    ];
+    return {
+      a: 'The Karnataka Transparency in Public Procurements (KTPP) Act, 1999, says public works must go to open tender, so any qualified contractor can bid. The KTPP Rules, 2000, set the steps. The law also lists exceptions, such as works up to ₹5 lakh and declared emergencies.',
+      fig: 'What the law requires, and whether the records on this site can check it.',
+      body: `<table class="qtable text"><thead><tr><th>Where</th><th>What it says</th><th>Can this site check it?</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <p>For the exceptions, see <a class="textlink" href="#/q/skip-tender">Can a work skip tendering?</a></p>`,
+      learn: ['tendering-process', 'How a work is tendered, step by step'], link: ['#/coming', 'See awarded works'] };
+  },
 
   'how-tender': async () => ({
     a: 'A contractor must first be registered with the city in a class. The class sets the largest work they may bid for. The work is then tendered on the state portal, KPPP. The office checks the bids and usually awards the work to the lowest valid bid. It may negotiate with the lowest bidder before it accepts.',
