@@ -25,10 +25,14 @@ import { vSitemap } from './views/sitemap.js';
 const main = document.getElementById('main');
 
 function parse() {
-  const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-  const [route, anchor] = raw.split('#');   // #/about#method: a section of a page
+  // Split before decoding: an encoded return route (?from=%23%2Fward%2F…)
+  // holds a "#" that must not be read as a section anchor.
+  const raw = location.hash.replace(/^#\/?/, '');
+  const cut = raw.indexOf('#');   // #/about#method: a section of a page
+  const route = cut < 0 ? raw : raw.slice(0, cut);
+  const anchor = cut < 0 ? undefined : decodeURIComponent(raw.slice(cut + 1));
   const [path, qs] = route.split('?');
-  const parts = path.split('/').filter(Boolean);
+  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   return { parts, query: new URLSearchParams(qs || ''), anchor };
 }
 

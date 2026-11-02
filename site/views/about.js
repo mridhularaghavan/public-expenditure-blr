@@ -35,7 +35,7 @@ export async function vAbout(p, main) {
     ['limits', 'Limits and disclaimers', `
       <ul>
         <li>This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</li>
-        <li>Many works are known only to an old ward that now lies across several new wards. Ward pages separate works that lie fully in the ward from works that only may. Money for the second group is not this ward's spending.</li>
+        <li>Many works are known only to an old ward that now lies across several new wards. Ward pages separate works from old wards that lie mostly (90% or more) in the ward from works in old wards that only partly overlap it. Even in the first group, a work may lie outside the ward. Money in the second group is not this ward's spending.</li>
         <li>A payment does not show that a work was completed. "Completion not recorded" does not show that it was left unfinished.</li>
         <li>For awarded works, the records give the time allowed, not a start date. We do not know whether construction has started.</li>
         <li>AI readings can be wrong. Where it matters, open the source document linked beside the fact.</li>

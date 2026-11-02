@@ -36,7 +36,7 @@ export async function vWork(p, main) {
   // about completion. "Ended" only for a date that has passed.
   const dlpRuns = w.dlp_to && w.dlp_to >= TODAY;
   const dlpSay = !w.dlp_to ? 'Not known' : dlpRuns ? `Runs to ${niceDate(w.dlp_to)}` : `Ended ${niceDate(w.dlp_to)}`;
-  const dlpWhy = !w.dlp_to ? 'No repair period dates found.'
+  const dlpWhy = !w.dlp_to ? (w.missing.some(m => m.what === 'dlp' && /not plausible/.test(m.why)) ? 'The dates read from the Road History sheet are not plausible, so we do not use them.' : 'No repair period dates found.')
     : `${w.dlp_source === 'calculated' ? 'Calculated from the completion date and the period in the agreement. Not printed on any document.' : 'Printed on the Road History sheet.'}${!w.finish ? ' We have no completion record for this work, so we cannot confirm when the period started.' : ''}`;
   const facts = `
   <dl class="facts">
@@ -46,6 +46,10 @@ export async function vWork(p, main) {
       : w.contractor_from ? `The payment records cut this name. Full name from this work's ${esc(w.contractor_from)}.`
       : w.contractor_cut ? 'The payment records cut this name. The full name is not in the documents we read.'
       : 'From BBMP payment records.'}</span></dd></div>
+    <div><dt>Tender</dt><dd><b>${w.tender ? esc(w.tender.number) : 'Not linked'}</b><span>${w.tender
+      ? `How we linked it: ${esc(w.tender.method || 'not recorded')}${w.tender.confidence ? ` (${esc(w.tender.confidence)} confidence)` : ''}. Our dataset names the winning bidder only, not the other bidders or their prices.`
+      : 'We could not link this work to a tender. That does not show a tender was skipped: most BBMP documents do not print the tender number.'}
+      ${learnLink(w.tender ? 'contractor-selection' : 'tender-exemptions', w.tender ? 'How a contractor is chosen' : 'When a work need not be tendered', here)}</span></dd></div>
     <div><dt>Completion</dt><dd><b>${w.finish ? niceDate(w.finish) : 'Not recorded'}</b><span>${w.finish ? 'From the completion certificate.' : 'We found no completion certificate date. Bills alone do not show whether the work was completed.'}</span></dd></div>
     <div><dt>Repair period</dt><dd><b>${dlpSay}</b><span>${dlpWhy} ${learnLink('repair-obligations-dlp', 'What a repair period means', here)}</span></dd></div>
   </dl>`;
@@ -67,11 +71,6 @@ export async function vWork(p, main) {
 
   // Context beside the data.
   const ctx = [];
-  ctx.push(`<section><h3>The tender</h3><p>${w.tender
-    ? `Linked to tender <b>${esc(w.tender.number)}</b>. How we linked it: ${esc(w.tender.method || 'not recorded')}${w.tender.confidence ? ` (${esc(w.tender.confidence)} confidence)` : ''}.`
-    : 'We could not link this work to a tender. That does not show a tender was skipped: most BBMP documents do not print the tender number.'}</p>
-    <p>${w.tender ? 'Our dataset names the winning bidder only. It does not include the other bidders or their prices.' : 'Without a tender link, we cannot say who else bid.'}</p>
-    ${learnLink(w.tender ? 'contractor-selection' : 'tender-exemptions', w.tender ? 'How a contractor is chosen' : 'When a work need not be tendered', here)}</section>`);
   const heads = w.budget_heads || [];
   if (heads.length) {
     const nag = heads.some(h => h.nagarothana);
@@ -86,7 +85,7 @@ export async function vWork(p, main) {
     <p class="fine">Files open on BBMP's accounts server. Contractor identity papers (PAN, GST, licences) are not linked.</p>` : '<p>No documents listed with the bills.</p>';
 
   const where = w.department ? `Recorded against a department (${esc(w.old_ward.name || 'not named')}), not a ward. It has no ward page.`
-    : w.wards.length ? `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${w.old_ward.scheme}-ward map). ${w.in_ward && W ? `That old ward lies in ${esc(W.name)}.` : `That old ward now lies across ${w.wards.length} wards. We cannot tell which part of it the work was in.`}`
+    : w.wards.length ? `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${w.old_ward.scheme}-ward map). ${w.in_ward && W ? `Most of that old ward (${Math.round(w.wards.find(x => x.ward === w.in_ward)?.pct ?? 90)}%) lies in ${esc(W.name)}. The work itself may be outside it.` : `That old ward now lies across ${w.wards.length} wards. We cannot tell which part of it the work was in.`}`
     : 'Ward not recorded.';
   const wardLinks = w.wards.length > 1 ? `<ul class="wardshare">${w.wards.map(x => `<li><a href="#/ward/${x.ward}">${esc(wname(x.ward))} <span>${Math.round(x.pct)}% of the old ward</span></a></li>`).join('')}</ul>` : '';
 
@@ -100,20 +99,17 @@ export async function vWork(p, main) {
       <p class="place"><b>Where:</b> ${where}</p>
       ${wardLinks}
       ${w.key_warning ? `<p class="warn"><b>Note:</b> ${esc(w.key_warning)}</p>` : ''}
+      <div class="toolbar">
+        <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
+        <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
+        <span class="fine">Excel: this work's timeline, with sources and review status.</span>
+      </div>
+      <p class="say" id="say" role="status"></p>
     </header>
     <div class="side">
       <section class="w-facts">${facts}</section>
       <section class="w-ctx">
         ${ctx.join('')}
-        <section>
-          <h3>Download and share</h3>
-          <p class="fine">Excel file for this work only: every timeline row with its source and review status.</p>
-          <div class="toolbar">
-            <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
-            <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
-          </div>
-          <p class="say" id="say" role="status"></p>
-        </section>
       </section>
     </div>
     <section class="w-main">

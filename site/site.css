@@ -169,10 +169,12 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .wardname{font-size:var(--fs-6);line-height:1.05;letter-spacing:-.03em;margin:var(--s2) 0 var(--s1)}
 .kn{font-size:var(--fs-4);color:var(--gray);margin:0 0 var(--s2)}
 .wardmeta{color:var(--gray);font-size:var(--fs-2)}
-.summary{list-style:none;margin:var(--s4) 0;padding:0;max-width:var(--measure)}
-.summary li{padding:var(--s2) 0;border-top:1px solid var(--rule)}
-.summary li:last-child{border-bottom:1px solid var(--rule)}
-.summary b{font-variant-numeric:tabular-nums}
+.wardlede{margin:var(--s3) 0 0;max-width:var(--measure)}
+.wardlede b{font-variant-numeric:tabular-nums}
+.oldfold{margin-top:var(--s2);max-width:var(--measure)}
+.toolbar .fine{align-self:center;margin:0}
+.scope{margin:0 0 var(--s2);padding:var(--s2) 0;border-bottom:1px solid var(--rule)}
+.error{color:var(--error,#B42318)}
 
 .timenav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);border-bottom:1px solid var(--rule);margin:var(--s5) 0 0}
 .timenav a{display:flex;flex-direction:column;padding:var(--s2) 0 var(--s3);min-height:44px;text-decoration:none;color:var(--gray);border-bottom:3px solid transparent;margin-bottom:-1px}

@@ -46,7 +46,7 @@ import re
 import shutil
 import urllib.parse
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -74,6 +74,9 @@ FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 KPPP_URL = "https://tendersir.bengawalk.com/tender/"
 PRIVATE_SLOTS = {"WO-11", "WO-12", "WO-13"}
 SINGLE_PCT = 90.0
+# The longest repair period in the agreements and tender files is 3 years.
+# A read span longer than 5 years is a misread, not a contract term.
+MAX_DLP = timedelta(days=5 * 366)
 SECTOR_OF = {"Roads and footpaths": "roads", "Parks, trees and landscaping": "parks",
              "Lakes and water bodies": "lakes"}
 CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Bengaluru North",
@@ -574,6 +577,17 @@ def main():
             d = delivery.get(j, {})
             if not dlp_to and d.get("dlp_to") and d.get("dlp_source") == "estimated":
                 dlp_to, dlp_src = d["dlp_to"], "calculated"
+        dlp_note = None
+        if dlp_to:
+            start = dlp_from or finish
+            bad = (date.fromisoformat(dlp_to) - date.fromisoformat(start) > MAX_DLP or dlp_to < start) if start and dlp_from \
+                else date.fromisoformat(dlp_to) - date.fromisoformat(start or TODAY) > MAX_DLP
+            if bad:
+                missing.append(("dlp", f"repair period dates read from the document are not plausible "
+                                       f"({dlp_from or '?'} to {dlp_to}), so we do not use them"))
+                dlp_to = dlp_from = dlp_src = None
+            elif finish and dlp_to < finish:
+                dlp_note = "This end date is before the completion date on the certificate. The documents disagree."
         if dlp_to:
             rh_file = s(rhx.get("source_file")) if dlp_src == "documented" else None
             # source_file is a sheet id (job__n) unless it carries a BBMP slot prefix
@@ -586,8 +600,9 @@ def main():
                                 method="printed on the Road History sheet, read by a model", rev=review(ai=True)))
             ev.append(event("dlp_to", dlp_to, "Repair period ends", source=src,
                             method="printed on the Road History sheet, read by a model" if dlp_src == "documented"
-                            else "calculated, not printed", rev=review(ai=True, check="date arithmetic" if dlp_src == "calculated" else None)))
-        else:
+                            else "calculated, not printed", rev=review(ai=True, check="date arithmetic" if dlp_src == "calculated" else None),
+                            note=dlp_note))
+        elif not any(m[0] == "dlp" for m in missing):
             missing.append(("dlp", "repair period dates not known"))
 
         # status

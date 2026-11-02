@@ -9,7 +9,7 @@ import { timelineRows, TIMELINE_HEAD } from './work.js';
 const TIMES = {
   past: ['Past', 'Paid works'],
   present: ['Present', 'Repair periods running'],
-  future: ['Future', 'Awarded works'],
+  future: ['Future', 'Awarded, whole corporation'],
 };
 const SHOW = 20;   // rows per group before "Show all"
 
@@ -22,7 +22,8 @@ const ending = (until, from = TODAY) => until && until >= from;
 
 export async function vWard(p, main) {
   const key = p.parts[1];
-  const [W, C] = await Promise.all([get(`ward/${key}.json`), get('coming.json').catch(() => ({ corporations: {} }))]);
+  // Award data failing to load must read as an error, never as zero awards.
+  const [W, C] = await Promise.all([get(`ward/${key}.json`), get('coming.json').catch(() => null)]);
   // Old links: #/ward/<key>/<sector> meant the past view of that sector.
   let [time, sector] = [p.parts[2], p.parts[3]];
   if (SECTORS[time]) [time, sector] = ['past', time];
@@ -37,34 +38,46 @@ export async function vWard(p, main) {
   const all = W.works;
   const rows = all.filter(inSector);
   const completed = w => w.status === 'guarantee' || w.status === 'finished';
-  const awarded = (C.corporations[W.corp] || []);
+  const awarded = C ? (C.corporations[W.corp] || []) : [];
   const future = awarded.filter(t => sector === 'all' || t.sectors.some(s => sectorOf(s) === sector));
   const present = rows.filter(repairRunning);
-  const count = { past: rows.length, present: present.length, future: future.length };
+  const count = { past: rows.length, present: present.length, future: C ? future.length : 'not loaded' };
   const sum = a => a.reduce((t, w) => t + w.paid_rs, 0);
 
   // ---- head and cross-sector summary ----
   const own = all.filter(w => w.in_ward), near = all.filter(w => !w.in_ward);
+  const n = (list, where) => list.length
+    ? `<b>${list.length} work${list.length === 1 ? '' : 's'}, ${money(sum(list), { short: true })},</b> ${list.length === 1 ? 'comes' : 'come'} from old wards ${where}`
+    : `No work comes from old wards ${where.split(',')[0].replace(/\.$/, '')}.`;
+  const oldList = `
+    <ul class="oldwards">${W.old_wards.filter(o => o.pct_of_new >= 2).map(o => `
+      <li><span class="ow-name">${esc(o.name)} <small>old ward ${o.number}, ${o.scheme}-ward map</small></span>
+      <span class="ow-pct">${Math.round(o.pct_of_new)}% of this ward</span>
+      <span class="bar" aria-hidden="true"><i style="width:${Math.min(100, o.pct_of_new)}%"></i></span></li>`).join('')}</ul>
+    <p>An old ward counts as "mostly in this ward" when 90% or more of its area lies here. A work in an old ward is listed on every new ward that old ward overlaps. Bills do not say which part of the old ward the work was in.</p>`;
   const head = `
   <header class="wardhead">
     ${backBar('#/', 'Change ward')}
     <h1 class="wardname">${esc(W.name)}</h1>
     ${W.name_kn ? `<p class="kn" lang="kn">${esc(W.name_kn)}</p>` : ''}
     <p class="wardmeta">Ward ${W.id}, ${esc(CORPS[W.corp])}${W.ac ? `. Assembly constituency ${esc(W.ac)}` : ''}. Drawn in 2025.</p>
-  </header>
-  <ul class="summary">
-    <li>${own.length
-      ? `<b>${own.length} work${own.length === 1 ? '' : 's'}, ${money(sum(own))}</b> recorded in an old ward that lies fully inside this ward.`
-      : `<b>No work</b> is recorded as lying fully inside this ward.`}</li>
-    <li><b>${near.length} work${near.length === 1 ? '' : 's'}, ${money(sum(near))}</b> recorded in old wards that only partly overlap this ward. Some of this money was spent outside this ward, so it is not this ward's spending.</li>
-    <li><b>${all.filter(repairRunning).length}</b> with a repair period running today. <b>${awarded.length}</b> works awarded in ${esc(CORPS[W.corp])} ${esc(awardWindow(C))}.</li>
-  </ul>`;
+    <p class="wardlede">Bills name an old ward, not this one. ${n(own, 'mostly in this ward.')} ${n(near, 'that only partly overlap it, so some of that money was spent elsewhere.')}</p>
+    <details class="fold oldfold"><summary><span>Which old wards make up this ward</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+      <div class="fold-body">${oldList}</div></details>
+    <div class="toolbar wardacts">
+      <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
+      <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
+      <span class="fine">Excel: all sectors, past, present and awarded works.</span>
+    </div>
+    <p class="say" id="say" role="status"></p>
+  </header>`;
 
   const timenav = `<nav class="timenav" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub]]) =>
     `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}><b>${label}</b><small>${sub}: ${count[t]}</small></a>`).join('')}</nav>`;
 
   const secCount = s => {
     const f = w => s === 'all' || w.sector === s;
+    if (time === 'future' && !C) return '–';
     if (time === 'future') return awarded.filter(t => s === 'all' || t.sectors.some(x => sectorOf(x) === s)).length;
     if (time === 'present') return all.filter(f).filter(repairRunning).length;
     return all.filter(f).length;
@@ -93,18 +106,11 @@ export async function vWard(p, main) {
       + group('Repair period recorded, completion not recorded', 'st-paid', present.filter(w => !completed(w)),
         `A document gives a repair period that ends today or later, but we found no completion record for these works.`, sort, true);
   } else {
-    body = futureView(W, future, C, here, noun);
+    body = C ? futureView(W, future, C, here, noun)
+      : '<p class="empty error">The awarded-works data did not load. Reload the page to try again. This does not mean no works were awarded.</p>';
   }
 
-  // ---- supporting context: map, record origins, downloads, explainers ----
-  const oldList = `
-    <p>Bills name the ward in use when the work was ordered. That is an old ward on the 198, 225 or 243-ward map. This ward was drawn in 2025 and takes land from these old wards:</p>
-    <ul class="oldwards">${W.old_wards.filter(o => o.pct_of_new >= 2).map(o => `
-      <li><span class="ow-name">${esc(o.name)} <small>old ward ${o.number}, ${o.scheme}-ward map</small></span>
-      <span class="ow-pct">${Math.round(o.pct_of_new)}% of this ward</span>
-      <span class="bar" aria-hidden="true"><i style="width:${Math.min(100, o.pct_of_new)}%"></i></span></li>`).join('')}</ul>
-    <p>A work in an old ward that lies across several new wards is listed on each of them. We cannot tell which part of the old ward it was in.</p>`;
-
+  // ---- supporting context: map and explainers ----
   const side = `
   <aside class="side">
     <section>
@@ -114,19 +120,6 @@ export async function vWard(p, main) {
         <p class="mapsay" id="mapsay">The 2025 ward outline, with neighbouring wards.</p>
         <a class="textlink" href="${here}?view=map">Open a zoomable map</a>
       </details>
-    </section>
-    <section>
-      <h3>Where these records come from</h3>
-      ${oldList}
-    </section>
-    <section>
-      <h3>Download</h3>
-      <p class="fine">One Excel file for this ward: all sectors, all ${all.length} past and present works linked to it, with each work's timeline and review status, and the ${awarded.length} works awarded in ${esc(CORPS[W.corp])}.</p>
-      <div class="toolbar">
-        <button class="btn ghost small" id="xl" type="button">${icon('download')}<span>Download Excel</span></button>
-        <button class="btn ghost small" id="sh" type="button">${icon('share')}<span>Share</span></button>
-      </div>
-      <p class="say" id="say" role="status"></p>
     </section>
     <section>
       <h3>Background</h3>
@@ -194,12 +187,12 @@ function group(title, cls, list, why, sort, quiet = false) {
   return `<section class="group">
     <h3><span class="sx ${cls}" aria-hidden="true"></span>${esc(title)}<span class="n">${list.length} works${list.length ? `, ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</span></h3>
     <p>${why}</p>
-    ${list.length ? part('Recorded in this ward', inW) + part('Recorded in old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
+    ${list.length ? part('From old wards mostly in this ward', inW) + part('From old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
   </section>`;
 }
 
 function row(w, hidden) {
-  const where = w.in_ward ? `Old ward ${esc(w.old_ward.name || w.old_ward.number)} lies fully in this ward.`
+  const where = w.in_ward ? `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${esc(w.old_ward.scheme)}-ward map). ${Math.round(w.share)}% of that old ward lies in this ward.`
     : `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${esc(w.old_ward.scheme)}-ward map). ${Math.round(w.share)}% of that old ward lies in this ward.`;
   const src = w.dlp_source === 'calculated' ? ', calculated from the completion date' : '';
   const state = w.finish
@@ -215,7 +208,8 @@ function row(w, hidden) {
 function futureView(W, list, C, here, noun) {
   const corp = esc(CORPS[W.corp]);
   return `
-  <p class="note">These are works whose tender was <b>awarded</b> to a contractor in ${corp} ${esc(awardWindow(C))}. They are shown for the whole corporation, because tender records do not reliably name a ward. Some may be in other wards.</p>
+  <p class="scope"><b>All of ${corp}, not only this ward.</b> Tender records do not reliably name a ward.</p>
+  <p class="note">Works whose tender was awarded to a contractor ${esc(awardWindow(C))}.</p>
   <p class="note">The tender files give the time allowed to build, not a start date. We do not know whether construction has started.</p>
   ${list.length ? `<ul class="coming-list">${list.map(t => `
     <li>
@@ -249,7 +243,7 @@ async function wardExcel(W, awarded, C, say) {
   const byKey = Object.fromEntries(works.filter(Boolean).map(w => [w.key, w]));
   const head = ['Job number', 'Record key', 'Sector', 'Name of work', 'Status', 'Contractor', 'Paid (₹, gross)', 'Bills paid', 'Bills not yet paid',
     'Completion date', 'Repair period ends', 'Repair period end: source', 'Repair period running on download date', 'Tender number', 'Tender link method', 'Tender link confidence',
-    'Recorded ward (on the bills)', 'Ward map of the record', 'Old ward lies fully in this ward', 'Share of the old ward in this ward (%)', 'Not found in our records', 'Detail loaded', 'Link'];
+    'Recorded ward (on the bills)', 'Ward map of the record', 'Old ward mostly in this ward (90% or more)', 'Share of the old ward in this ward (%)', 'Not found in our records', 'Detail loaded', 'Link'];
   const base = location.href.split('#')[0];
   const rows = W.works.map(r => {
     const w = byKey[r.key] || {};
@@ -269,11 +263,11 @@ async function wardExcel(W, awarded, C, say) {
       widths: [34, 60, 12, 12, 30, 14, 10, 14, 10, 10, 10, 34, 10, 50] },
     { name: 'About', freeze: false, widths: [26, 110], rows: [
       ['Public works in Bengaluru'], [`${W.name}, ward ${W.id}, ${CORPS[W.corp]}`], [`Downloaded ${TODAY}.`], [''],
-      ['What this file covers', `All sectors (roads, parks, lakes). ${W.works.length} past and present works recorded in old wards that overlap this 2025 ward, whatever filter was selected on the page. Awarded works: all ${awarded.length} for ${CORPS[W.corp]}, awarded ${awardWindow(C)}, not only this ward.`],
+      ['What this file covers', `All sectors (roads, parks, lakes). ${W.works.length} past and present works recorded in old wards that overlap this 2025 ward, whatever filter was selected on the page. ${C ? `Awarded works: all ${awarded.length} for ${CORPS[W.corp]}, awarded ${awardWindow(C)}, not only this ward.` : 'Awarded works: NOT INCLUDED. The awarded-works data did not load. Download again to retry.'}`],
       ...(failed.length ? [['Incomplete', `${failed.length} of ${W.works.length} works could not be loaded in full. Their Works row has summary fields only and they have no Timeline rows. See the "Detail loaded" column. Download again to retry.`]] : []),
-      ['Location', 'Bills name an old ward. "Old ward lies fully in this ward" is Yes only when 90% or more of the old ward lies in this ward. Other works may have been built outside this ward. Do not add ward files together: a work can appear in several.'],
+      ['Location', 'Bills name an old ward. "Old ward mostly in this ward" is Yes when 90% or more of the old ward lies in this ward. Even then, the work itself may be outside this ward. Do not add ward files together: a work can appear in several.'],
       ['Paid', 'Gross amount of bills with a payment date, in rupees. Bills run to 31 Jul 2026.'],
-      ['Status', 'Completed: a completion certificate date. Completed, repair period running: also a repair period ending on or after the build date. Paid, completion not recorded: bills only. A payment does not show the work was completed.'],
+      ['Status', 'Completed: a completion certificate date. Completed, repair period running: also a repair period ending on or after the build date. Repair dates that are not plausible (for example, an end date decades away) are not used. Paid, completion not recorded: bills only. A payment does not show the work was completed.'],
       ['Review columns', 'Three separate things, for each timeline row: AI-extracted (a model read it from a scan), Auto-checked (a named rule checked it), Human-reviewed (a person checked it). They apply to that row only.'],
       ['Tender', 'A blank tender number means we did not link one. It does not mean the work skipped tendering.'],
       ['Awarded works', 'Start dates are not in the records. We do not know whether construction has started.'],
@@ -282,5 +276,5 @@ async function wardExcel(W, awarded, C, say) {
   ], `ward-${W.key}-all-sectors-${TODAY}.xlsx`);
   say.textContent = failed.length
     ? `Excel file saved, but ${failed.length} of ${W.works.length} works could not be loaded in full. Their rows have summary fields only. Download again to retry.`
-    : `Excel file saved: ${W.works.length} works, all sectors, and ${awarded.length} awarded works.`;
+    : `Excel file saved: ${W.works.length} works, all sectors, and ${C ? `${awarded.length} awarded works` : 'no awarded works, because that data did not load'}.`;
 }
