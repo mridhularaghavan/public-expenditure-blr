@@ -45,11 +45,19 @@
       <tr><td>Job numbers in the payments file, financial years 2023–26</td><td class="num">4,581</td><td>All work types</td></tr>
       <tr><td>Road jobs</td><td class="num">2,133</td><td>654 road only; 1,479 mixed packages that include road work</td></tr>
       <tr><td>Road jobs linked to a KPPP tender</td><td class="num">468</td><td>22% of road jobs. Read from documents.</td></tr>
-      <tr><td>Official work orders found</td><td class="num">1,759</td><td>On 1,035 jobs. Read from Work Order letters (<code>WO-7</code>).</td></tr>
       <tr><td>Works on the public map</td><td class="num">847</td><td>177 wards, 10,235 road segments</td></tr>
-      <tr><td>Road jobs with no document list</td><td class="num">1,132</td><td>No document can be read for these jobs</td></tr>
     </tbody>
   </table></div>
+  <p>Official work orders, on the same 2,133 road jobs. The three rows add up to 2,133.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Road jobs</th><th class="num">Count</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Work order found</td><td class="num">989</td><td>1,591 distinct work orders. Read from Work Order letters (<code>WO-7</code>). 14 of these jobs have no document list; their letters came from the Govindarajanagar test of 28 October.</td></tr>
+      <tr><td>Document list, but no work order found</td><td class="num">26</td><td>16 letters read with no number found; 10 jobs not read</td></tr>
+      <tr><td>No document list, no work order</td><td class="num">1,118</td><td>No document can be read for these jobs</td></tr>
+    </tbody>
+  </table></div>
+  <p>1,132 road jobs have no document list in the job codes file. 14 of them are in the first row above. The register also covers jobs outside the road list: over all jobs it holds 1,802 work orders on 1,177 jobs.</p>
   <div class="caution">
     <p><b>Caution:</b> a missing tender link does not mean the work had no tender. 1,665 road jobs have no link yet. Report them as unknown.</p>
   </div>
@@ -67,7 +75,7 @@
         <td>468 road jobs linked. Work Order letter (<code>WO-7</code>) and text search: 255. Agreement (<code>WO-6</code>): 170 more. Tender notification (<code>WO-9</code>): 43 more.</td>
         <td>Confidence compares the tender winner with the agreement signer, or the tender title with the bill. 36 low-confidence links are not hand-checked.</td></tr>
       <tr><td>Work orders</td><td class="state warn">Not reviewed</td>
-        <td>1,759 official work orders on 1,035 jobs.</td>
+        <td>989 of 2,133 road jobs have an official work order: 1,591 distinct orders.</td>
         <td>Read by a model from Work Order letters. No hand check.</td></tr>
       <tr><td>Road identity</td><td class="state">Agreed rule</td>
         <td>The street id in section 3 of the Road History sheet names the road. The page-1 list covers the whole ward.</td>
@@ -106,7 +114,7 @@
       <tr><td>Snap road stretches to a road network</td><td>6,663 stretches should become far fewer roads</td><td class="state">In progress</td></tr>
       <tr><td>Hand-check 334 Unclear and 118 address-only jobs</td><td>Confirms which jobs belong in the road list</td><td class="state">Open</td></tr>
       <tr><td>Split the 541 job numbers with more than one office or ward scheme</td><td>Stops two works merging into one record</td><td class="state">Open</td></tr>
-      <tr><td>Find documents for the 1,132 road jobs with no document list</td><td>No extraction can reach these jobs until then</td><td class="state">Open</td></tr>
+      <tr><td>Find documents for the 1,118 road jobs with no document list and no work order</td><td>No extraction can reach these jobs until then</td><td class="state">Open</td></tr>
       <tr><td>Read the Measurement Book and Quality Control reports</td><td>They record what was actually built</td><td class="state">Open</td></tr>
       <tr><td>Build one permanent crosswalk table</td><td>Links road, job, work order, agreement, tender, bills and documents in one place</td><td class="state">Open</td></tr>
     </tbody>
@@ -119,7 +127,7 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Level</th><th>Meaning</th><th>Applies to</th></tr></thead>
     <tbody>
-      <tr><td>Counted from files</td><td>A script recounted the figure from the output files.</td><td>Table sizes; 4,581 jobs; version 1 split; 468 tender links; 1,759 work orders; document read counts; public map counts</td></tr>
+      <tr><td>Counted from files</td><td>A script recounted the figure from the output files.</td><td>Table sizes; 4,581 jobs; version 1 split; 468 tender links; 989 road jobs with work orders; document read counts; public map counts</td></tr>
       <tr><td class="state warn">Not reviewed</td><td>A model read the field from a scanned document. No person has checked it.</td><td>Every extracted field. Check the job on the <a href="/wiki/review">review page</a> before you quote it.</td></tr>
       <tr><td class="state bad">Unknown</td><td>No source found yet.</td><td>Tenders for 1,665 road jobs; total work orders for jobs with no document list</td></tr>
       <tr><td>Retired</td><td>Replaced. Do not use.</td><td>2,135 road jobs and the 1,093 / 835 / 207 split of 13 October. The script is lost.</td></tr>
