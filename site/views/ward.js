@@ -78,8 +78,8 @@ export async function vWard(p, main) {
     <p class="say" id="say" role="status"></p>
   </header>`;
 
-  const timenav = `<nav class="timenav" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub, ic]]) =>
-    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}><b>${icon(ic)}${label}</b><small>${sub}: ${count[t]}</small></a>`).join('')}</nav>`;
+  const timenav = `<nav class="timenav pills" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub, ic]]) =>
+    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}>${icon(ic)}<b>${label}</b><span class="sub">${sub.toLowerCase()}</span><small>${count[t]}</small></a>`).join('')}</nav>`;
 
   const secCount = s => {
     const f = w => s === 'all' || w.sector === s;
@@ -127,6 +127,9 @@ export async function vWard(p, main) {
         <a class="textlink" href="${here}?view=map">Open a zoomable map</a>
       </details>
     </section>
+  </aside>`;
+  const background = `
+  <aside class="side wardbg">
     <section>
       ${heading('h3', 'book', 'Background')}
       <ul class="links">
@@ -140,16 +143,17 @@ export async function vWard(p, main) {
   const view = p.query.get('view') === 'map';
   main.innerHTML = `
   <section class="page ward">
-    ${head}
-    <div class="cols">
-      <div class="records">
-        ${timenav}
-        <div class="filters">${chips}${sorter}</div>
-        ${view ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">A work appears on this map only where its Road History sheet gives its line. Most works are known only to the ward.</p>' : ''}
-        ${body}
-      </div>
+    <div class="cols wardtop">
+      ${head}
       ${side}
     </div>
+    <div class="records">
+      ${timenav}
+      <div class="filters">${chips}${sorter}</div>
+      ${view ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">A work appears on this map only where its Road History sheet gives its line. Most works are known only to the ward.</p>' : ''}
+      ${body}
+    </div>
+    ${background}
   </section>`;
 
   main.querySelector('#sort')?.addEventListener('change', e => { location.hash = `${here}?sort=${e.target.value}`; });
@@ -189,7 +193,7 @@ function group(title, st, list, why, sort, quiet = false) {
   const sorted = [...list].sort(SORTS[sort][1]);
   const inW = sorted.filter(w => w.in_ward), out = sorted.filter(w => !w.in_ward);
   const part = (h, a) => a.length ? `<p class="where-h">${h} (${a.length})</p>
-    <ul class="works">${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="btn ghost small more" type="button">Show all ${a.length}</button>` : ''}` : '';
+    <ul class="works wtable">${HEAD}${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="btn ghost small more" type="button">Show all ${a.length}</button>` : ''}` : '';
   return `<section class="group">
     <h3 class="sh"><span class="tile ${STATUS[st].cls}">${icon(STATUS[st].icon)}</span><span>${esc(title)}</span><span class="n">${list.length} works${list.length ? `, ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</span></h3>
     <p>${why}</p>
@@ -197,19 +201,26 @@ function group(title, st, list, why, sort, quiet = false) {
   </section>`;
 }
 
+// Column heads for the works table. Hidden on a phone, where each row is a card.
+const HEAD = `<li class="wt-head" aria-hidden="true"><span>Job number</span><span>Work</span><span>Contractor</span><span>Status</span><span class="r">Paid</span></li>`;
+
 function row(w, hidden) {
-  const where = w.in_ward ? `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${esc(w.old_ward.scheme)}-ward map). ${Math.round(w.share)}% of that old ward lies in this ward.`
-    : `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${esc(w.old_ward.scheme)}-ward map). ${Math.round(w.share)}% of that old ward lies in this ward.`;
-  const src = w.dlp_source === 'calculated' ? ', calculated from the completion date' : '';
-  const state = w.finish
-    ? `Completed ${monthYear(w.finish)}${repairRunning(w) ? `. Repair period to ${niceDate(w.dlp_to)}${src}` : ''}`
-    : repairRunning(w) ? `Completion not recorded. Repair period to ${niceDate(w.dlp_to)}${src}` : 'Completion not recorded';
-  return `<li${hidden ? ' hidden' : ''}><a class="iw" href="#/work/${encodeURIComponent(w.key)}">
-    <span class="w-ic" title="${SECTORS[w.sector]}">${icon(SECTOR_ICON[w.sector])}</span>
-    <span class="w-title">${esc(w.lake ? `${w.lake}: ` : '')}${esc(w.title)}</span>
-    <span class="w-money">${money(w.paid_rs, { short: true })}</span>
-    <span class="w-sub">${SECTORS[w.sector]}. ${state}. ${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Contractor not named')}.</span>
-    <span class="w-where">${where}</span></a></li>`;
+  const ow = w.old_ward.scheme === 'special' ? esc(w.old_ward.name || 'Department')
+    : `${esc(w.old_ward.name || w.old_ward.number)} <span class="dim">(${esc(w.old_ward.scheme)}-ward map, ${Math.round(w.share)}% in this ward)</span>`;
+  const src = w.dlp_source === 'calculated' ? ' (calculated)' : '';
+  const running = repairRunning(w);
+  const [cls, label] = running ? ['st-guarantee', 'Repair period running']
+    : w.finish ? ['st-finished', 'Completed'] : ['st-paid', 'Completion not recorded'];
+  const when = running ? [w.finish ? `Completed ${monthYear(w.finish)}` : '', `Repair to ${niceDate(w.dlp_to)}${src}`].filter(Boolean).join('. ') : monthYear(w.finish);
+  return `<li${hidden ? ' hidden' : ''}><a class="wt" href="#/work/${encodeURIComponent(w.key)}">
+    <span class="wt-job">${esc(w.job)}</span>
+    <span class="wt-work">
+      <span class="w-title">${esc(w.lake ? `${w.lake}: ` : '')}${esc(w.title)}</span>
+      <span class="wt-meta"><span class="wt-sec">${icon(SECTOR_ICON[w.sector])}${SECTORS[w.sector]}</span><span>Old ward: ${ow}</span></span>
+    </span>
+    <span class="wt-con"><span class="lbl">Contractor </span>${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Not named')}</span>
+    <span class="wt-st"><span class="stdot ${cls}"><i aria-hidden="true"></i>${label}</span>${when ? `<small>${when}</small>` : ''}</span>
+    <span class="wt-paid">${money(w.paid_rs, { short: true })}</span></a></li>`;
 }
 
 function futureView(W, list, C, here, noun) {
