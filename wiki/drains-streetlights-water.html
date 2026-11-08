@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Drains, streetlights and water · PED wiki</title>
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="Wiki pages"></nav>
+
+<main>
+<h1>Drains, streetlights and water</h1>
+<p class="meta">Updated 8 November 2026</p>
+
+<p>Five core documents were read for every drains, streetlights and water job that has a document list. The run used the same prompts and loop as parks and lakes, so the results compare. It ran on the other Mac (<code>pipeline/sectors_next/</code>).</p>
+
+<section id="dsw-summary">
+  <h2>Coverage</h2>
+  <p>Jobs come from the primary sector in <code>data/lists/sector_job_list_v1.csv</code>. Fact-sheet IDs are in brackets.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Measure</th><th class="num">Drains</th><th class="num">Streetlights</th><th class="num">Water</th></tr></thead>
+    <tbody>
+      <tr><td>Jobs (primary sector)</td><td class="num">605 (N9c)</td><td class="num">408 (N9i)</td><td class="num">372 (N9d)</td></tr>
+      <tr><td>Jobs with a document list</td><td class="num">426 (N10a)</td><td class="num">79 (N10b)</td><td class="num">129 (N10c)</td></tr>
+      <tr><td>Jobs linked to a KPPP tender</td><td class="num">222 (N10s)</td><td class="num">36 (N10t)</td><td class="num">77 (N10u)</td></tr>
+      <tr><td>Jobs with no tender link</td><td class="num">383</td><td class="num">372</td><td class="num">295</td></tr>
+    </tbody>
+  </table></div>
+  <p>5,033 files: 3,565 read, 1,446 duplicates of a file already read, 1 missing, 1 timed out. About $1.50. A job with no tender link is unknown, not proof that there was no tender.</p>
+  <p><b>Streetlights is thin.</b> Most streetlights jobs are yearly maintenance packages with no document list.</p>
+</section>
+
+<section id="dsw-docs">
+  <h2>Documents read, by type</h2>
+  <p>Jobs with at least one document of that type read. A document counts when it was read and its type is not "other". A job can be in several rows, so the rows do not add up.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Document</th><th class="num">Drains (of 605)</th><th class="num">Streetlights (of 408)</th><th class="num">Water (of 372)</th></tr></thead>
+    <tbody>
+      <tr><td>Work Order (<code>WO-7</code>)</td><td class="num">390</td><td class="num">79</td><td class="num">129</td></tr>
+      <tr><td>Agreement (<code>WO-6</code>)</td><td class="num">379</td><td class="num">78</td><td class="num">128</td></tr>
+      <tr><td>Tender notification (<code>WO-9</code>)</td><td class="num">219</td><td class="num">40</td><td class="num">93</td></tr>
+      <tr><td>Administrative sanction (<code>WO-2</code>)</td><td class="num">376</td><td class="num">79</td><td class="num">126</td></tr>
+      <tr><td>Completion (<code>WB-CC</code>)</td><td class="num">261</td><td class="num">76</td><td class="num">108</td></tr>
+    </tbody>
+  </table></div>
+  <p>Fact sheet: N10d–N10h (drains), N10i–N10m (streetlights), N10n–N10r (water).</p>
+</section>
+
+<section id="dsw-fields">
+  <h2>Fields extracted</h2>
+  <p>Jobs with each field, out of jobs with a document list. From <code>summary.json</code>; internal only, not on the fact sheet.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Field</th><th class="num">Drains (of 426)</th><th class="num">Streetlights (of 79)</th><th class="num">Water (of 129)</th></tr></thead>
+    <tbody>
+      <tr><td>Work-order number</td><td class="num">421</td><td class="num">79</td><td class="num">128</td></tr>
+      <tr><td>Contract value</td><td class="num">422</td><td class="num">79</td><td class="num">129</td></tr>
+      <tr><td>Sanctioned amount</td><td class="num">416</td><td class="num">77</td><td class="num">125</td></tr>
+      <tr><td>Asset name (the drain, borewell, RO plant, light package)</td><td class="num">425</td><td class="num">79</td><td class="num">128</td></tr>
+      <tr><td>Tender indent printed</td><td class="num">257</td><td class="num">42</td><td class="num">95</td></tr>
+      <tr><td>Final cost</td><td class="num">250</td><td class="num">75</td><td class="num">102</td></tr>
+      <tr><td>Completion date</td><td class="num">229</td><td class="num">65</td><td class="num">91</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Amounts can be misread by 10x or 1,000x</b> (lakhs). Check against the bills before use.</li>
+    <li>No phone numbers, emails, PAN, GST or addresses were asked for.</li>
+  </ul>
+</section>
+
+<section id="dsw-tenders">
+  <h2>Tender links</h2>
+  <p>An indent counts only when exactly one BBMP tender carries it. These sectors use a <b>looser contractor-name check</b> than parks and lakes.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Drains</th><th class="num">Streetlights</th><th class="num">Water</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td>High</td><td class="num">159</td><td class="num">33</td><td class="num">58</td><td>Names nearly the same, or every word of one name is in the other</td></tr>
+      <tr><td>Medium</td><td class="num">40</td><td class="num">3</td><td class="num">15</td><td>Names share one word</td></tr>
+      <tr><td class="state bad">Low</td><td class="num">23</td><td class="num">0</td><td class="num">4</td><td>Names differ. Treat as a lead, not a fact.</td></tr>
+      <tr class="total"><td>Linked</td><td class="num">222 of 605</td><td class="num">36 of 408</td><td class="num">77 of 372</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>39 links moved up under the new check, none down. All 39 were checked by hand.</li>
+    <li>Jobs with a link from each document (some have more than one): drains <code>WO-7</code> 148, <code>WO-6</code> 56, <code>WO-9</code> 37; streetlights <code>WO-6</code> 15, <code>WO-7</code> 14, <code>WO-9</code> 10; water <code>WO-9</code> 31, <code>WO-7</code> 27, <code>WO-6</code> 21.</li>
+    <li>30 jobs link to more than one tender (drains 22, water 5, streetlights 3). Not yet checked.</li>
+    <li>“Low” here is stricter than “low” for parks and lakes. Parks and lakes were not re-run with the new check.</li>
+  </ul>
+</section>
+
+<section id="dsw-site">
+  <h2>On the public site</h2>
+  <ul>
+    <li>Added to the ward pages on 8 Nov 2026 as Drains, Streetlights and Water supply. Not reviewed by a person.</li>
+    <li>The site shows 362 streetlights works, not 408. 46 of these jobs are parks (42) or lakes (4) on the older category list the site uses for those two sectors. Each job shows once.</li>
+    <li>Awarded (upcoming) works cover roads, parks and lakes only. No awarded drains, streetlights or water tenders are on the site yet.</li>
+    <li>Who asked for the work (request source) is not read for these sectors.</li>
+  </ul>
+</section>
+
+<section id="dsw-files">
+  <h2>Files</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><code>pipeline/sectors_next/README.md</code></td><td>The run card</td></tr>
+      <tr><td><code>pipeline/sectors_next/state.json</code></td><td>Every file read, with the model’s answer</td></tr>
+      <tr><td><code>pipeline/sectors_next/tender_links.json</code></td><td>Tender links, with method and confidence</td></tr>
+      <tr><td><code>pipeline/sectors_next/summary.json</code></td><td>The field counts on this page</td></tr>
+      <tr><td><code>pipeline/sectors_next/link_tenders.py</code></td><td>Builds the two files above</td></tr>
+      <tr><td><code>nov8-facts-mac.md</code></td><td>Documents read across all six sectors, with caveats</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+</div>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>

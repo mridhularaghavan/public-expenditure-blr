@@ -70,11 +70,11 @@ A job can be in several rows, so **the rows do not add up**.
 
 | ID | Number | What it counts | Source |
 |---|---:|---|---|
-| N7 | **214** | Road tenders awarded 1 Apr – 29 Oct 2026. Issuer BBMP, a city corporation or GBA; works; road or footpath topic | `data/tenders_2026-10-29.parquet` (KPPP copy, 29 Oct) |
-| N7a | 175 | Of N7, tenders whose time allowed was read from the tender files (all awarded from 29 Apr) | `pipeline/nit_period_awarded/tender_periods.json` |
+| N7 | **218** | Road tenders awarded 1 Apr – 29 Oct 2026. Issuer BBMP, a city corporation or GBA; works; road or footpath topic | `data/tenders_2026-10-29.parquet` (KPPP copy, 29 Oct) |
+| N7a | 177 | Of N7, tenders whose time allowed was read from the tender files (all awarded from 29 Apr) | `pipeline/nit_period_awarded/tender_periods.json` |
 
 - The site's "awarded" count uses 29 Apr – 29 Oct (6 months), so it shows
-  175 road tenders. N7 starts on 1 Apr. Say which window you mean.
+  177 road tenders. N7 starts on 1 Apr. Say which window you mean.
 - This is the one number expected to change: weekly, as new awards come in.
   Each refresh gets a change-log line.
 
@@ -105,6 +105,46 @@ Source: `data/lists/sector_job_list_v1.csv` (built 8 Nov 2026 by
 - Primary sector = the sector with the most bill money, read from each
   bill's description. Never from the work-order title.
 
+## Drains, streetlights and water: documents and tender links
+
+From the 8 Nov run on the other Mac (`pipeline/sectors_next/`). The base for
+each sector is its primary-sector jobs in N9 (drains 605, streetlights 408,
+water 372). Only jobs with a document list could be read.
+A document counts when it was read and its type is not "other".
+A job can be in several document rows, so **the rows do not add up**.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N10a | 426 | Drains jobs with a document list | of 605 (N9c) |
+| N10b | 79 | Streetlights jobs with a document list | of 408 (N9i) |
+| N10c | 129 | Water jobs with a document list | of 372 (N9d) |
+| N10d | 390 | Drains jobs with a Work Order letter read (WO-7) | of 605 |
+| N10e | 379 | Drains jobs with an Agreement read (WO-6) | of 605 |
+| N10f | 219 | Drains jobs with a tender notice read (WO-9) | of 605 |
+| N10g | 376 | Drains jobs with a sanction read (WO-2) | of 605 |
+| N10h | 261 | Drains jobs with a completion document read (WB-CC) | of 605 |
+| N10i | 79 | Streetlights jobs with a Work Order letter read (WO-7) | of 408 |
+| N10j | 78 | Streetlights jobs with an Agreement read (WO-6) | of 408 |
+| N10k | 40 | Streetlights jobs with a tender notice read (WO-9) | of 408 |
+| N10l | 79 | Streetlights jobs with a sanction read (WO-2) | of 408 |
+| N10m | 76 | Streetlights jobs with a completion document read (WB-CC) | of 408 |
+| N10n | 129 | Water jobs with a Work Order letter read (WO-7) | of 372 |
+| N10o | 128 | Water jobs with an Agreement read (WO-6) | of 372 |
+| N10p | 93 | Water jobs with a tender notice read (WO-9) | of 372 |
+| N10q | 126 | Water jobs with a sanction read (WO-2) | of 372 |
+| N10r | 108 | Water jobs with a completion document read (WB-CC) | of 372 |
+| N10s | 222 | Drains jobs linked to a KPPP tender | of 605 |
+| N10t | 36 | Streetlights jobs linked to a KPPP tender | of 408 |
+| N10u | 77 | Water jobs linked to a KPPP tender | of 372 |
+
+- Tender links here use a looser contractor-name check than parks and lakes
+  (`pipeline/sectors_next/link_tenders.py`). A job with no link is unknown,
+  not "no tender".
+- Streetlights is thin: most of its jobs are yearly maintenance packages with no document list.
+- Amounts read from these documents can be off by 10x or 1,000x (lakhs). Check against the bills.
+- The site shows 362 streetlights works, not 408: 46 of these jobs are listed
+  as parks or lakes on the older category list the site uses for those sectors. Each job shows once.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -115,5 +155,7 @@ Source: `data/lists/sector_job_list_v1.csv` (built 8 Nov 2026 by
 
 | Date | Change | Why |
 |---|---|---|
+| 8 Nov 2026 | Added N10a–N10u: drains, streetlights and water documents read and tender links (`pipeline/sectors_next/`, other Mac). Same document rule as that run | The three sectors are now on the public ward pages |
+| 8 Nov 2026 | N7 214 → 218, N7a 175 → 177. Source data unchanged; the sector rule changed. The KPPP topic "Park & Garden" no longer makes a tender a park or blocks "road"; only "park", "open gym", "playground" or "children's equipment" in the text does (`run_awarded.py`) | The topic fired on place names ("Sommanna garden", "Javarayaiah Garden"), hiding road packages under Parks |
 | 8 Nov 2026 | Added N9a–N9n: all 4,581 jobs by sector (`sector_job_list_v1.csv`). N1, N2 unchanged | Plan extraction for sectors beyond roads |
 | 2 Nov 2026 | Fact sheet created. 18 numbers fixed. 1,118 and 1,759/1,035 retired | Numbers had been quoted under similar names with different meanings |

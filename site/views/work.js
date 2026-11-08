@@ -37,7 +37,7 @@ export async function vWork(p, main) {
   // English gloss where the model gave one: "<Kannada> [<English>]".
   const gloss = x => { const m = /\[([^\]]+)\]?\s*$/.exec(x || ''); return m ? m[1] : x; };
   const originWhy = w => {
-    if (w.sector !== 'roads') return 'We have not read sanction orders for parks and lakes yet.';
+    if (w.sector !== 'roads') return 'We have not yet read who asked for works in this sector.';
     if (!w.origin.length) return w.sanction_read ? 'The sanction order we read does not say who asked for the work.' : 'We have not read a sanction order for this work.';
     return 'An AI reading of the sanction order; a person has not checked it. ' + w.origin.map(o => [o.reference && `The order cites: ${esc(gloss(o.reference))}.`, o.reason && `Reason given: "${esc(gloss(o.reason))}"`,
       o.source?.url ? `<a href="${esc(o.source.url)}" target="_blank" rel="noopener">${icon('doc')}${esc(o.source.document)}</a>` : ''].filter(Boolean).join(' ')).join(' ');

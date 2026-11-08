@@ -15,7 +15,7 @@ Built by `build_site.py`. The site reads only these files. Change a shape here f
 
 ## Ward (`wards.json` `wards[]`, and the head of `ward/<key>.json`)
 `key` (`west-85`), `corp`, `id`, `name`, `name_kn`, `ac`, `zone`, `area_km2`,
-`sectors: {roads|parks|lakes: {works, paid_rs, guarantee, finished, paid}}`,
+`sectors: {roads|parks|lakes|drains|streetlights|water: {works, paid_rs, guarantee, finished, paid}}`,
 `old_wards[]: {scheme, number, name, pct_of_old, pct_of_new}`.
 - The sector counts include works from old wards that only partly overlap this ward. Label them "in old wards that overlap this ward". **Never add ward totals together.** The city total is in `meta.json`.
 
@@ -28,7 +28,7 @@ Built by `build_site.py`. The site reads only these files. Change a shape here f
 | Field | Meaning |
 |---|---|
 | `key`, `job` | record key; BBMP job number |
-| `sector` | `roads`, `parks` or `lakes` |
+| `sector` | `roads`, `parks`, `lakes`, `drains`, `streetlights` or `water` (last three added 8 Nov 2026) |
 | `status` | `guarantee` (completion evidence and DLP end ≥ build date), `finished` (completion evidence), `paid` (bills only). No "in progress". |
 | `title`, `category`, `contractor` | from the bills |
 | `paid_rs`, `bills`, `unpaid_bills` | integer rupees; bills with an RTGS date only |

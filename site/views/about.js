@@ -12,7 +12,7 @@ export async function vAbout(p, main) {
   const works = Object.values(M.city).reduce((a, c) => a + c.works, 0);
   const sections = [
     ['purpose', 'What this site is for', `
-      <p>This site follows public money spent on roads, parks and lakes in Bengaluru. Start with a ward or a question. See which works were paid for, who was paid, whether completion is recorded, and which works were awarded recently.</p>
+      <p>This site follows public money spent on roads, parks, lakes, drains, streetlights and water supply in Bengaluru. Start with a ward or a question. See which works were paid for, who was paid, whether completion is recorded, and which works were awarded recently.</p>
       <p>It is prepared by Janaagraha from public records.</p>
       ${TODO('Who maintains the site day to day, and how to reach them.')}`],
     ['coverage', 'What it covers, and how current it is', `
@@ -20,7 +20,7 @@ export async function vAbout(p, main) {
         <li><b>Past works:</b> ${works.toLocaleString('en-IN')} road, park and lake works with BBMP bills, ${money(M.city_paid_rs)} in total. Bills run from ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}. This part is fixed: no newer bills are included.</li>
         <li><b>Repair periods:</b> worked out from completion certificates, Road History sheets and agreements read for these works. "Running" means the end date is today or later.</li>
         <li><b>Awarded works:</b> tenders awarded to a contractor${C ? ` ${esc(awardWindow(C))}` : ''}. Source: the Tendersir copy of the state portal KPPP, and the tender files. Latest update: ${niceDate(M.tenders_as_of)}.</li>
-        <li><b>Sectors:</b> roads (including packages that also cover drains and footpaths), parks and lakes. Playgrounds are not included: we have no playground records yet.</li>
+        <li><b>Sectors:</b> roads (including packages that also cover drains and footpaths), parks, lakes, drains, streetlights and water supply. Playgrounds are not included: we have no playground records yet. Awarded works cover roads, parks and lakes only so far.</li>
         <li><b>Wards:</b> the 369 wards drawn in 2025. Older records name a ward on the 198, 225 or 243-ward map. We place them by the area each old ward shares with each new ward, never by name.</li>
       </ul>
       ${TODO('How often awarded works will be updated.')}`],

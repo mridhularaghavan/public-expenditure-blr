@@ -91,7 +91,7 @@ const ANSWERS = {
     return {
       a: 'Amrutha Nagarothana is a grant from the Karnataka government to Bengaluru. The Chief Minister announced ₹6,000 crore on 15 August 2021, for roads, drains, lakes, schools, hospitals and flyovers, to be spent from 2022-23 to 2024-25. ₹3,698 crore of it was shared across the city\'s 28 assembly constituencies. BBMP bills pay it from budget head P-3877.',
       fig: `It is the largest budget head on this site: ${money(N.paid_rs, { short: true })} paid for ${n(N.works)} works, ${pct}% of all the money on this site.${ward ? ` For comparison, the ward's own road budget paid ${money(ward.paid_rs, { short: true })} for ${n(ward.works)} works.` : ''}`,
-      body: `<p>${Object.entries(N.by_sector).map(([s, k]) => `${n(k)} ${{ roads: 'road', parks: 'park', lakes: 'lake' }[s] || s} works`).join(', ')}. Most are large packages that cover many roads and drains in one contract.</p>
+      body: `<p>${Object.entries(N.by_sector).map(([s, k]) => `${n(k)} ${{ roads: 'road', parks: 'park', lakes: 'lake', drains: 'drain', streetlights: 'streetlight', water: 'water supply' }[s] || s} works`).join(', ')}. Most are large packages that cover many roads and drains in one contract.</p>
         <section class="group"><h3>The ten largest Amrutha Nagarothana works</h3><p>By amount paid.</p><ul class="works">${N.top.map(w => `<li><a href="#/work/${encodeURIComponent(w.key)}"><span class="w-title">${esc(w.title)}</span>
           <span class="w-sub">${money(w.paid_rs, { short: true })} paid. ${esc(name(w))}.</span></a></li>`).join('')}</ul></section>
         <p class="fine">${n(N.nava_works)} further works (${money(N.nava_paid_rs, { short: true })}) are paid from "CM Nava Nagarothana" heads. These are a separate allocation and are not counted above.</p>`,
@@ -102,7 +102,7 @@ const ANSWERS = {
     const O = M.origin;
     return {
       a: 'The sanction order is the letter that approves a work and its cost. It sometimes says who asked for the work: an engineer who inspected the site, the council or its standing committee, a state government order, an MLA, a minister or a corporator. Each road work page shows what its order says.',
-      fig: `We read a sanction order for ${n(O.read)} of ${n(O.roads)} road works. ${n(O.stated)} of those orders say who asked for the work. We have not read these orders for parks and lakes yet.`,
+      fig: `We read a sanction order for ${n(O.read)} of ${n(O.roads)} road works. ${n(O.stated)} of those orders say who asked for the work. We have not read these orders for the other sectors yet.`,
       body: `<table class="qtable"><thead><tr><th>Who asked, as the order says</th><th>Road works</th></tr></thead><tbody>${O.by.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${n(v)}</td></tr>`).join('')}</tbody></table>
         <p class="fine">A work can name more than one source. "Other" means the order names a source outside these groups. An AI model read each order and sorted it into a group; a person has not checked them. An order that does not say who asked does not mean there was no reason.</p>
         <p>BBMP has had no elected council since September 2020. In that time, an administrator appointed by the state took the council's decisions.</p>

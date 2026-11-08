@@ -16,7 +16,11 @@ WHICH TENDERS
   Issuer : BBMP, the 5 city corporations, GBA
   Kind   : category WORKS, and one of these sectors
              road  - topic Road or Footpath, and no building/school/toilet/park/health topic
-             park  - topic Park & Garden, or "park" in title or description
+             park  - "park", "open gym", "playground" or "children's equipment"
+                     in title or description. The KPPP topic "Park & Garden" is
+                     NOT used: it fires on place names ("Wilson Garden",
+                     "Sommanna garden"). Changed 8 Nov 2026.
+             A park tag only blocks "road" when the title itself says park.
              lake  - topic Irrigation & Tank, or lake / kere / tank in title or description
   The sector is a keyword match. It is a first pass, not a checked fact.
   A tender can carry more than one sector.
@@ -50,11 +54,16 @@ def topics(s):
         return set()
 
 
+PARK = re.compile(r"\bpark\b|open\s*gym|play\s*ground|children'?s?\s+(?:play\s+)?equipment", re.I)
+
+
 def sectors(tp: set, text: str) -> list[str]:
     out = []
-    if tp & ROAD and not tp & NOT_ROAD:
+    is_park = bool(PARK.search(text))
+    blocks = tp & NOT_ROAD if is_park else tp & (NOT_ROAD - {"Park & Garden"})
+    if tp & ROAD and not blocks:
         out.append("road")
-    if "Park & Garden" in tp or re.search(r"\bpark\b", text, re.I):
+    if is_park:
         out.append("park")
     if "Irrigation & Tank" in tp or re.search(r"\blake|\bkere\b|\btank\b", text, re.I):
         out.append("lake")

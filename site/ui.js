@@ -41,9 +41,9 @@ export function daysWords(days) {
   return `${days} days`;
 }
 
-export const SECTORS = { roads: 'Roads', parks: 'Parks', lakes: 'Lakes' };
+export const SECTORS = { roads: 'Roads', parks: 'Parks', lakes: 'Lakes', drains: 'Drains', streetlights: 'Streetlights', water: 'Water supply' };
 // coming.json names sectors in the singular.
-export const sectorOf = s => (s.endsWith('s') ? s : s + 's');
+export const sectorOf = s => (s === 'water' || s.endsWith('s') ? s : s + 's');
 // Explainer titles sometimes carry a file number: "07 — Types of road work".
 export const cleanTitle = t => String(t || '').replace(/^\d+\s*[—-]\s*/, '');
 export const CORPS = { central: 'Bengaluru Central', east: 'Bengaluru East', north: 'Bengaluru North', south: 'Bengaluru South', west: 'Bengaluru West', bbmp: 'BBMP (before the split)', gba: 'Greater Bengaluru Authority' };
@@ -114,6 +114,9 @@ export function icon(name, cls = '') {
     road: '<path d="M2.5 14.5L6 1.5M13.5 14.5L10 1.5"/><path d="M8 2.5v2M8 7v2M8 11.5v2.5" stroke-width="1.4"/>',
     park: '<circle cx="8" cy="6" r="3.8"/><path d="M8 9.8v4.7M5.5 14.5h5"/>',
     lake: '<path d="M2 6c1.5-1.3 2.5-1.3 4 0s2.5 1.3 4 0 2.5-1.3 4 0M2 10c1.5-1.3 2.5-1.3 4 0s2.5 1.3 4 0 2.5-1.3 4 0"/>',
+    drain: '<path d="M2 4h12M3.5 4v6.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5V4"/><path d="M6 8.5c.7-.6 1.3-.6 2 0s1.3.6 2 0"/>',
+    light: '<path d="M5 14.5V5.5a3 3 0 0 1 6 0"/><path d="M11 5.5l2 1.5h-4z"/><path d="M3.5 14.5h3"/>',
+    water: '<path d="M8 1.8C6 4.8 4.2 7 4.2 9.6a3.8 3.8 0 0 0 7.6 0C11.8 7 10 4.8 8 1.8z"/>',
     // Time and status
     past: '<path d="M2.8 8a5.2 5.2 0 101.6-3.7"/><path d="M3.8 2.2v2.6h2.6M8 5.2V8l2 1.4"/>',
     done: '<circle cx="8" cy="8" r="6"/><path d="M5.3 8.2l1.8 1.8 3.6-3.8"/>',
@@ -134,7 +137,7 @@ export function icon(name, cls = '') {
   };
   return `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ''}</svg>`;
 }
-export const SECTOR_ICON = { roads: 'road', parks: 'park', lakes: 'lake' };
+export const SECTOR_ICON = { roads: 'road', parks: 'park', lakes: 'lake', drains: 'drain', streetlights: 'light', water: 'water' };
 export const EVENT_ICON = { bill: 'rupee', work_order: 'doc', agreement: 'sign', start: 'start', dlp_from: 'repair', dlp_to: 'repair',
   sanction: 'stamp', completion: 'done', tender: 'tender', award: 'award' };
 // A heading with its icon in a small tile. Same shape on every page.

@@ -32,8 +32,8 @@ EXPECTED = {
     "N5 road jobs with an official work order": 989,
     "N5a distinct official work orders on road jobs": 1591,
     "N6 road jobs linked to a KPPP tender": 468,
-    "N7 road tenders awarded 1 Apr - 29 Oct 2026": 214,
-    "N7a of which time allowed read": 175,
+    "N7 road tenders awarded 1 Apr - 29 Oct 2026": 218,
+    "N7a of which time allowed read": 177,
     "N8a road jobs with a Work Order letter read (WO-7)": 1005,
     "N8b road jobs with an Agreement read (WO-6)": 984,
     "N8c road jobs with a Completion Certificate read": 848,
@@ -54,6 +54,14 @@ EXPECTED = {
     "N9m jobs naming more than one sector": 1848,
     "N9n v1 road jobs resting on work-order title only": 33,
 }
+N10 = {"Drains, SWD and flood control": ("Drains", ["N10a", "N10d", "N10e", "N10f", "N10g", "N10h", "N10s"]),
+       "Streetlights, electrical works and signs": ("Streetlights", ["N10b", "N10i", "N10j", "N10k", "N10l", "N10m", "N10t"]),
+       "Water supply and borewells": ("Water", ["N10c", "N10n", "N10o", "N10p", "N10q", "N10r", "N10u"])}
+N10_WHAT = ["jobs with a document list", "WO-7", "WO-6", "WO-9", "WO-2", "WB-CC", "jobs linked to a KPPP tender"]
+EXPECTED.update({f"{ids[i]} {name}: {N10_WHAT[i]}": v for name, ids, vals in (
+    ("Drains", N10["Drains, SWD and flood control"][1], [426, 390, 379, 219, 376, 261, 222]),
+    ("Streetlights", N10["Streetlights, electrical works and signs"][1], [79, 79, 78, 40, 79, 76, 36]),
+    ("Water", N10["Water supply and borewells"][1], [129, 129, 128, 93, 126, 108, 77])) for i, v in enumerate(vals)})
 READ = {"N8a road jobs with a Work Order letter read (WO-7)": "04_work_order_wo7.csv",
         "N8b road jobs with an Agreement read (WO-6)": "05_agreement_wo6.csv",
         "N8c road jobs with a Completion Certificate read": "02_completion_certificate.csv",
@@ -117,6 +125,19 @@ def count() -> dict[str, int]:
     c["N9m jobs naming more than one sector"] = int((sj.multi_sector == "True").sum())
     c["N9n v1 road jobs resting on work-order title only"] = int((sj.road_from_wo_title_only == "True").sum())
     c["_N9 total"] = len(sj)
+
+    # N10: the 8 Nov drains / streetlights / water run. "Real" = read and type not "other".
+    sn = MAP / "pipeline" / "sectors_next"
+    targets = json.loads((sn / "targets.json").read_text())
+    state = json.loads((sn / "state.json").read_text())
+    links = json.loads((sn / "tender_links.json").read_text())
+    for cat, (name, ids) in N10.items():
+        base = set(sj[sj.primary_sector == cat].job_number)
+        c[f"{ids[0]} {name}: {N10_WHAT[0]}"] = len({t["job"] for t in targets if t["category"] == cat} & base)
+        for i, slot in enumerate(["WO-7", "WO-6", "WO-9", "WO-2", "WB-CC"], start=1):
+            c[f"{ids[i]} {name}: {slot}"] = len({v["job"] for v in state.values() if v.get("category") == cat and v.get("slot") == slot
+                                                 and v.get("read") == "ok" and (v.get("doc") or {}).get("document_type") != "other"} & base)
+        c[f"{ids[6]} {name}: {N10_WHAT[6]}"] = len(set(links) & base)
     c["_N9 road set"] = set(sj[sj.primary_sector == "Roads and footpaths"].job_number) == jobs
     return c
 

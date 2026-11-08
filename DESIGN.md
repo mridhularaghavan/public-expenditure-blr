@@ -51,13 +51,20 @@ The previous design is kept on branch `archive/frontend-v1-2026-11-08`.
 ### Type
 - Font stack: `"Segoe UI","Segoe UI Variable",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif`.
 - Body 16–17 px, line height 1.6.
-| Role | Phone | Desktop | Weight |
-|---|---|---|---|
-| H1 | 38 px | ~76 px (fluid) | 700, tight tracking |
-| H2 | 26 px | ~40 px | 700 |
-| Kicker | 13 px caps, wide tracking, yellow dot | same | 600 |
-| Body | 17 px | 17–18 px | 400 |
-| Caption / source | 13–14 px | same | 400, `--mu` |
+Ward page scale (from `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4, agreed 8 Nov):
+| Role | Phone | Desktop | Treatment |
+|---|---:|---:|---|
+| Ward name (H1) | 32–38 px | 40–52 px | 700, line height 1.1, -0.015em. Name only, no "ward" |
+| Kannada name | ~60% of H1 | ~60% of H1 | 400, `--mu` |
+| Section question (H2) | 26–30 px | 32–40 px | 700, line height 1.15 |
+| Subsection (H3) | 19–22 px | 20–24 px | 650–700 |
+| Headline figure | 26–30 px | 28–34 px | 700, tabular numerals |
+| Body | 16–17 px | 17–18 px | 400, line height 1.6 |
+| Button / filter | 14–16 px | 14–16 px | 600 |
+| Kicker | 12–13 px caps, 0.12em, yellow dot | same | 700 |
+| Caption / source | 12.5–14 px | same | 400, `--mu` |
+- The 70–76 px hero size is for a city-level story opener only. Never on a ward page.
+- Make levels with weight, measure, space and grey. Not with ever-bigger headings.
 
 ### Space
 - Base step 8 px. Section padding 72 px top and bottom.
@@ -77,13 +84,27 @@ The previous design is kept on branch `archive/frontend-v1-2026-11-08`.
 - **Tables become stacked cards** under 600 px. No four-column tables on a phone.
 - Tap targets at least 44 px. Map zoom buttons too.
 - Sticky header stays. On a phone it gets a menu button so sections are reachable.
-- Maps: full width, max 60% of screen height, with a "list" alternative.
+- Maps: full width, max 45% of screen height on a phone, with a "list" alternative.
+- Ward maps show ward polygons only. No road lines, no work pins. Caption:
+  "Locations are available at ward level."
+
+## 4a. Ward page layout (8 Nov)
+- Opening block only: kicker, ward name, admin line, one "Change location"
+  action, 2 × 2 figures, map with caption. Desktop: 1120 px frame,
+  48% text / 52% map, 40 px gap, map 480–560 px tall, top aligned with kicker.
+- Then a short old-ward caveat (full method on request).
+- Then a 88–112 px pause (64–72 px on a phone), then "Public works in this ward".
+- Tabs **Past · Ongoing · Upcoming** and sector chips sit with the works list.
+  Ongoing = repair period running (a repair duty, not construction).
+  Upcoming = awarded tenders; ward inferred from the tender's place list where possible.
+- Download and Share come after the works list. One filled button at a time.
+- Phone: work cards. Desktop: table. Job number only on desktop and in the work view.
 
 ## 5. Components to build
 | Component | From | Note |
 |---|---|---|
 | Kicker + heading + lede | Reference | Section opener |
-| Stat row | Reference | 2 per row on phone, 4 on desktop |
+| Stat grid | Reference | Always 2 × 2. No box. Thin top rule per figure |
 | Pill button (dark, light) | Reference | Main actions |
 | Step card with Prev / Play / Next | Reference | "How one work gets paid for" |
 | Colour band | Reference | Story step backgrounds |

@@ -12,6 +12,9 @@ WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
 * Past works: the frozen 2,133 road jobs (out/road_job_list/road_job_list_v1.csv,
   Road + Mixed road package) plus the 518 park and lake jobs
   (out/road_job_list/job_categories_v1.csv). Bills end 31 Jul 2026. Accepted.
+* Added 8 Nov 2026: drains, streetlights and water jobs, by primary sector in
+  data/lists/sector_job_list_v1.csv (the list the pipeline/sectors_next run
+  read). A job already counted as road, park or lake keeps that sector.
 * Coming up: tenders AWARDED in the 6 months to the tender file date, with the
   completion period from the tender files (pipeline/nit_period_awarded/).
   Shown by corporation, never by ward.
@@ -65,6 +68,8 @@ TENDERS = ROOT / "data/tenders_2026-10-29.parquet"
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
+SECTORS_NEXT = HERE / "pipeline/sectors_next"
+SECTOR_LIST = HERE / "data/lists/sector_job_list_v1.csv"
 AWARDED = HERE / "pipeline/nit_period_awarded"
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = ROOT / "data/wards_raw/opencity_GBA_369_wards.geojson"
@@ -79,6 +84,10 @@ SINGLE_PCT = 90.0
 MAX_DLP = timedelta(days=5 * 366)
 SECTOR_OF = {"Roads and footpaths": "roads", "Parks, trees and landscaping": "parks",
              "Lakes and water bodies": "lakes"}
+# 8 Nov sectors, taken from the primary sector in SECTOR_LIST only.
+SECTOR_NEXT = {"Drains, SWD and flood control": "drains",
+               "Streetlights, electrical works and signs": "streetlights",
+               "Water supply and borewells": "water"}
 CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Bengaluru North",
         "south": "Bengaluru South", "west": "Bengaluru West"}
 JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")
@@ -346,6 +355,9 @@ def main():
     jl["sector"] = jl.category.map(SECTOR_OF)
     roads_mask = jl.status.isin(["Road", "Mixed road package"])
     jl.loc[roads_mask, "sector"] = "roads"
+    nxt = pd.read_csv(SECTOR_LIST, dtype=str).set_index("job_number").primary_sector.map(SECTOR_NEXT)
+    fill = jl.sector.isna()
+    jl.loc[fill, "sector"] = jl.loc[fill, "job_number"].map(nxt)
     jl = jl[jl.sector.notna() & ~jl.job_number.isin(held)].copy()
     n_by_sector = jl.sector.value_counts().to_dict()
     print("jobs:", n_by_sector)
@@ -387,10 +399,14 @@ def main():
 
     # --- parks and lakes reads ----------------------------------------------
     pstate = defaultdict(list)
-    for v in json.loads((PARKS / "state.json").read_text()).values():
-        if v.get("read") == "ok" and v.get("doc"):
-            pstate[v["job"]].append(v)
-    plinks = json.loads((PARKS / "tender_links.json").read_text())
+    # Drains, streetlights and water (pipeline/sectors_next) use the same
+    # prompts, loop and file shapes as parks and lakes, so they merge here.
+    for src in (PARKS, SECTORS_NEXT):
+        for v in json.loads((src / "state.json").read_text()).values():
+            if v.get("read") == "ok" and v.get("doc"):
+                pstate[v["job"]].append(v)
+    plinks = {**json.loads((SECTORS_NEXT / "tender_links.json").read_text()),
+              **json.loads((PARKS / "tender_links.json").read_text())}
     lakes = json.loads((PARKS / "lakes.json").read_text())
     lake_of = {j: L["name"] for L in lakes["lakes"] for j in L["jobs"]}
 
@@ -773,6 +789,9 @@ def main():
     tg = {t["tender_number"]: t for t in json.loads((AWARDED / "targets.json").read_text())}
     per = {t["tender_number"]: t for t in json.loads((AWARDED / "tender_periods.json").read_text())}
     coming = defaultdict(list)
+    # Ward per tender, inferred from its own place list. See place_awarded.py.
+    from place_awarded import Placer, load_places, place_tender, METHOD as WARD_METHOD
+    placer, tplaces = Placer(ovkey_to_w), load_places()
     for tno, t in tg.items():
         p_ = per.get(tno, {})
         base = re.sub(r"/CALL-?\d+$", "", tno)
@@ -790,11 +809,12 @@ def main():
             "completion_source": p_.get("completion_source"),
             "dlp_days": p_.get("dlp_days"), "kppp": KPPP_URL + tl.slug if tl is not None and s(tl.slug) else None,
             "start": None,
-            "review": review(check="read by text search of KPPP tender files" if p_.get("completion_days") else None)})
+            "review": review(check="read by text search of KPPP tender files" if p_.get("completion_days") else None),
+            **place_tender(placer, tplaces, tno, ck)})
     for v in coming.values():
         v.sort(key=lambda x: x["awarded"], reverse=True)
     dump(OUT / "coming.json", {"as_of": "2026-10-29", "window": "awarded 29 Apr - 29 Oct 2026",
-                               "corporations": coming})
+                               "ward_method": WARD_METHOD, "corporations": coming})
 
     # ---------------------------------------------------------------- explainers
     learn = []

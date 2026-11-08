@@ -7,6 +7,7 @@ const PAGES = [
   ["tenders", "Tenders and work orders"],
   ["roads", "Roads and the map"],
   ["parks-lakes", "Parks and lakes"],
+  ["drains-streetlights-water", "Drains, streetlights and water"],
   ["documents", "Documents"],
   ["build", "Product options"]
 ];

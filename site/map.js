@@ -38,5 +38,5 @@ export async function wardMap(el, W, rows) {
     }
     drawn++;
   }
-  el.insertAdjacentHTML('afterend', `<p class="fine">${drawn} of ${rows.length} works have a line from a Road History sheet.</p>`);
+  if (rows.length) el.insertAdjacentHTML('afterend', `<p class="fine">${drawn} of ${rows.length} works have a line from a Road History sheet.</p>`);
 }

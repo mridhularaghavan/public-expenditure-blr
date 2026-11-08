@@ -60,7 +60,7 @@ export async function vHome(p, main) {
   <section class="page home">
     <header class="home-head">
       <h1>Public works across Bengaluru</h1>
-      <p class="lead">Roads, parks and lakes paid for by BBMP and the new city corporations. See what was paid, who was paid, whether completion is recorded, and which works were awarded recently.</p>
+      <p class="lead">Roads, parks, lakes, drains, streetlights and water supply paid for by BBMP and the new city corporations. See what was paid, who was paid, whether completion is recorded, and which works were awarded recently.</p>
     </header>
     <div class="home-grid">
       <form class="finder panel" role="search" autocomplete="off">
