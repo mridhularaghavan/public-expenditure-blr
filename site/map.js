@@ -2,7 +2,7 @@
 import { get, esc, money } from './ui.js';
 
 let leaflet = null;
-function loadLeaflet() {
+export function loadLeaflet() {
   if (leaflet) return leaflet;
   leaflet = new Promise((ok, fail) => {
     const css = document.createElement('link');

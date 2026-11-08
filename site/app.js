@@ -6,6 +6,7 @@
 //                           sector: all|roads|parks|lakes
 //   #/work/<key>            a work (key: job number, or job~scheme)
 //   #/coming[/<corp>]       awarded works by corporation
+//   #/map                   works near a place: a list beside a map
 //   #/big                   city totals
 //   #/how[/<slug>]          How it works: explainers; ?from=<route> returns there
 //                           (#/learn/... is the old name and still works)
@@ -21,6 +22,7 @@ import { vAbout } from './views/about.js';
 import { vComing } from './views/coming.js';
 import { vBig, vQuestion } from './views/big.js';
 import { vSitemap } from './views/sitemap.js';
+import { vMap } from './views/map.js';
 
 const main = document.getElementById('main');
 
@@ -41,7 +43,7 @@ const ROUTES = {
   work: [vWork, 'explore'], coming: [vComing, 'explore'], big: [vBig, 'big'],
   how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
   learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
-  about: [vAbout, 'about'], q: [vQuestion, 'explore'], sitemap: [vSitemap, ''],
+  map: [vMap, 'map'], about: [vAbout, 'about'], q: [vQuestion, 'explore'], sitemap: [vSitemap, ''],
 };
 
 let seq = 0;
