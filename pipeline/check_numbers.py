@@ -39,6 +39,20 @@ EXPECTED = {
     "N8c road jobs with a Completion Certificate read": 848,
     "N8d road jobs with a Road History sheet read": 791,
     "N8e road jobs with an estimate or sanction read (WO-1, WO-2)": 569,
+    "N9a sector: Roads and footpaths": 2133,
+    "N9b sector: Roads and footpaths (not in v1 road list)": 19,
+    "N9c sector: Drains, SWD and flood control": 605,
+    "N9d sector: Water supply and borewells": 372,
+    "N9e sector: Parks, trees and landscaping": 111,
+    "N9f sector: Lakes and water bodies": 332,
+    "N9g sector: Buildings and public facilities": 344,
+    "N9h sector: Labour, vehicles and operations": 110,
+    "N9i sector: Streetlights, electrical works and signs": 408,
+    "N9j sector: Waste, sanitation and debris": 68,
+    "N9k sector: Consultancy and surveys": 3,
+    "N9l sector: Other or unclear": 76,
+    "N9m jobs naming more than one sector": 1848,
+    "N9n v1 road jobs resting on work-order title only": 33,
 }
 READ = {"N8a road jobs with a Work Order letter read (WO-7)": "04_work_order_wo7.csv",
         "N8b road jobs with an Agreement read (WO-6)": "05_agreement_wo6.csv",
@@ -93,6 +107,17 @@ def count() -> dict[str, int]:
     for k, f in READ.items():
         d = pd.read_csv(EXT / f, dtype=str, usecols=["job_number", "read_status"])
         c[k] = d[(d.read_status == "read") & d.job_number.isin(jobs)].job_number.nunique()
+
+    sj = pd.read_csv(MAP / "data" / "lists" / "sector_job_list_v1.csv", dtype=str, keep_default_na=False)
+    assert sj.job_number.is_unique
+    n = sj.primary_sector.value_counts()
+    for k in EXPECTED:
+        if k.startswith("N9") and " sector: " in k:
+            c[k] = int(n.get(k.split(" sector: ", 1)[1], 0))
+    c["N9m jobs naming more than one sector"] = int((sj.multi_sector == "True").sum())
+    c["N9n v1 road jobs resting on work-order title only"] = int((sj.road_from_wo_title_only == "True").sum())
+    c["_N9 total"] = len(sj)
+    c["_N9 road set"] = set(sj[sj.primary_sector == "Roads and footpaths"].job_number) == jobs
     return c
 
 
@@ -105,6 +130,10 @@ def main():
     assert got["N2a road only"] + got["N2b mixed road package"] == got["N2 road jobs"]
     assert got["N3 road jobs with a document list"] + got["N3x road jobs with no document list"] == got["N2 road jobs"]
     assert got["N4 road jobs with a document found, any source"] + got["N4x road jobs with no document found"] == got["N2 road jobs"]
+    n9 = sum(got[k] for k in EXPECTED if k.startswith("N9") and " sector: " in k)
+    assert n9 == got["_N9 total"] == got["N1 job numbers in payments, FY 2023-26"], "N9 sectors must add up to N1"
+    assert got["_N9 road set"], "N9a must be exactly the N2 road jobs"
+    assert got["N9a sector: Roads and footpaths"] == got["N2 road jobs"]
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 

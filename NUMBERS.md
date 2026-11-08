@@ -7,7 +7,7 @@ note to people outside must use these figures and these words.
   It recounts every number from its source file and stops if one has moved.
 - **A number here never changes silently.** It changes only when its source
   data changes, and then it gets a dated line in the change log below.
-- Last checked: **2 Nov 2026**. All 18 numbers recounted and unchanged.
+- Last checked: **8 Nov 2026**. All 32 numbers recounted.
 
 ## Road jobs
 
@@ -78,6 +78,33 @@ A job can be in several rows, so **the rows do not add up**.
 - This is the one number expected to change: weekly, as new awards come in.
   Each refresh gets a change-log line.
 
+## All 4,581 jobs by sector
+
+One primary sector per job, of N1 = 4,581. The rows add up to 4,581.
+Source: `data/lists/sector_job_list_v1.csv` (built 8 Nov 2026 by
+`out/sector_job_list/build_sector_job_list.py`). Rule-based, not hand-checked.
+
+| ID | Number | What it counts |
+|---|---:|---|
+| N9a | 2,133 | Roads and footpaths: the v1 road list (= N2) |
+| N9b | 19 | Road work the v1 road list missed. **Not** in the 2,133 |
+| N9c | 605 | Drains, storm-water drains and flood control |
+| N9d | 372 | Water supply and borewells |
+| N9e | 111 | Parks, trees and landscaping |
+| N9f | 332 | Lakes and water bodies |
+| N9g | 344 | Buildings and public facilities |
+| N9h | 110 | Labour, vehicles and operations |
+| N9i | 408 | Streetlights, electrical works and signs |
+| N9j | 68 | Waste, sanitation and debris |
+| N9k | 3 | Consultancy and surveys |
+| N9l | 76 | Other or unclear |
+| N9m | 1,848 | Jobs whose bills name more than one sector (any primary sector) |
+| N9n | 33 | v1 road jobs whose road status rests on the work-order title only. Internal only |
+
+- **N9b is not a road job.** The road denominator stays 2,133 until a v2 list.
+- Primary sector = the sector with the most bill money, read from each
+  bill's description. Never from the work-order title.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -88,4 +115,5 @@ A job can be in several rows, so **the rows do not add up**.
 
 | Date | Change | Why |
 |---|---|---|
+| 8 Nov 2026 | Added N9a–N9n: all 4,581 jobs by sector (`sector_job_list_v1.csv`). N1, N2 unchanged | Plan extraction for sectors beyond roads |
 | 2 Nov 2026 | Fact sheet created. 18 numbers fixed. 1,118 and 1,759/1,035 retired | Numbers had been quoted under similar names with different meanings |

@@ -40,6 +40,7 @@
     <thead><tr><th>Output</th><th>File</th><th>Contains</th><th class="num">Size</th></tr></thead>
     <tbody>
       <tr><td>Road job list, version 1</td><td><code>data/lists/road_job_list_v1.csv</code></td><td>One status per job, 2023–26. Frozen.</td><td class="num">4,581 jobs</td></tr>
+      <tr><td>Sector job list, version 1</td><td><a href="https://github.com/mridhularaghavan/public-expenditure/blob/main/data/lists/sector_job_list_v1.csv"><code>data/lists/sector_job_list_v1.csv</code></a></td><td>One primary sector per job, 2023–26, with a multi-sector flag</td><td class="num">4,581 jobs</td></tr>
       <tr><td>Extracted documents</td><td><code>data/lists/extracted/0*.csv</code></td><td>One file per document type: Road History, Completion, Sanction, Work Order, Agreement</td><td class="num">2,133 jobs</td></tr>
       <tr><td>Roads for the public map</td><td><code>data/roads.json</code></td><td>Roads, segments, coordinates, street ids, defect liability dates, works</td><td class="num">847 works<br>10,235 segments</td></tr>
       <tr><td>Work orders</td><td><code>data/work_orders.json</code></td><td>Work orders read from <code>WO-7</code>, with tender links. Built 20 October on the old 2,105 road list. The newer register is <code>out/wo_register/work_order_register.csv</code>.</td><td class="num">1,759 orders</td></tr>
@@ -63,26 +64,45 @@
     </tbody>
   </table></div>
 
-  <h3>All 4,581 jobs by work type</h3>
-  <p>Road and Mixed jobs form one row. Every other job takes the first work type whose rule matches its bill description. The rules are not hand-checked.</p>
+  <h3 id="sectors">All 4,581 jobs by sector</h3>
+  <p>Every job has one primary sector. Use this list to plan document reading for sectors beyond roads. Built 8 November 2026. Rule-based, not hand-checked.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Work type</th><th class="num">Jobs</th><th class="num">Paid (₹ crore)</th></tr></thead>
+    <thead><tr><th>Primary sector</th><th class="num">Jobs</th><th class="num">Paid (₹ crore)</th><th class="num">Multi-sector</th></tr></thead>
     <tbody>
-      <tr><td>Roads and footpaths</td><td class="num">2,133</td><td class="num">6,060</td></tr>
-      <tr><td>Drains, storm-water drains and flood control</td><td class="num">648</td><td class="num">1,740</td></tr>
-      <tr><td>Water supply and borewells</td><td class="num">394</td><td class="num">275</td></tr>
-      <tr><td>Parks, trees and landscaping</td><td class="num">159</td><td class="num">293</td></tr>
-      <tr><td>Lakes and water bodies</td><td class="num">359</td><td class="num">313</td></tr>
-      <tr><td>Buildings and public facilities</td><td class="num">332</td><td class="num">426</td></tr>
-      <tr><td>Labour, vehicles and operations</td><td class="num">105</td><td class="num">37</td></tr>
-      <tr><td>Streetlights, electrical works and signs</td><td class="num">291</td><td class="num">72</td></tr>
-      <tr><td>Waste, sanitation and debris</td><td class="num">54</td><td class="num">12</td></tr>
-      <tr><td>Consultancy and surveys</td><td class="num">4</td><td class="num">29</td></tr>
-      <tr><td class="state warn">Other or unclear</td><td class="num">102</td><td class="num">99</td></tr>
-      <tr class="total"><td>Total</td><td class="num">4,581</td><td class="num">9,356</td></tr>
+      <tr><td>Roads and footpaths (v1 road list)</td><td class="num">2,133</td><td class="num">6,060</td><td class="num">1,491</td></tr>
+      <tr><td class="state warn">Road work the v1 list missed (not in the 2,133)</td><td class="num">19</td><td class="num">37</td><td class="num">3</td></tr>
+      <tr><td>Drains, storm-water drains and flood control</td><td class="num">605</td><td class="num">1,627</td><td class="num">92</td></tr>
+      <tr><td>Water supply and borewells</td><td class="num">372</td><td class="num">201</td><td class="num">63</td></tr>
+      <tr><td>Parks, trees and landscaping</td><td class="num">111</td><td class="num">235</td><td class="num">32</td></tr>
+      <tr><td>Lakes and water bodies</td><td class="num">332</td><td class="num">314</td><td class="num">13</td></tr>
+      <tr><td>Buildings and public facilities</td><td class="num">344</td><td class="num">561</td><td class="num">34</td></tr>
+      <tr><td>Labour, vehicles and operations</td><td class="num">110</td><td class="num">52</td><td class="num">36</td></tr>
+      <tr><td>Streetlights, electrical works and signs</td><td class="num">408</td><td class="num">138</td><td class="num">57</td></tr>
+      <tr><td>Waste, sanitation and debris</td><td class="num">68</td><td class="num">60</td><td class="num">26</td></tr>
+      <tr><td>Consultancy and surveys</td><td class="num">3</td><td class="num">16</td><td class="num">1</td></tr>
+      <tr><td class="state warn">Other or unclear</td><td class="num">76</td><td class="num">54</td><td class="num">0</td></tr>
+      <tr class="total"><td>Total</td><td class="num">4,581</td><td class="num">9,356</td><td class="num">1,848</td></tr>
     </tbody>
   </table></div>
-  <p class="meta">Source: <code>out/road_job_list/build_job_categories.py</code>, output <code>job_categories_v1.csv</code>. Paid is the gross amount of bills in the payments working copy, to 31 July 2026.</p>
+  <p class="meta">Fact sheet IDs N9a–N9m. Per-job file: <a href="https://github.com/mridhularaghavan/public-expenditure/blob/main/data/lists/sector_job_list_v1.csv"><code>data/lists/sector_job_list_v1.csv</code></a> (one row per job: job number, paying office, v1 status, primary sector, multi-sector flag, all sectors named, method, confidence). Script and notes: <code>out/sector_job_list/</code>. Paid is the gross amount of bills to 31 July 2026.</p>
+
+  <h3>How a job gets its sector</h3>
+  <ul>
+    <li>Road and Mixed jobs keep “Roads and footpaths”. The road list stays frozen at 2,133.</li>
+    <li>Every other job is read bill by bill, from the bill’s own work description. The work-order title is never used: on a contractor’s bill it often carries the consultant’s title.</li>
+    <li>In a description, the first sector word that is not an address wins. “Drains at Kere Road” is a drain job.</li>
+    <li>A bill paid to a consultant firm does not set the sector unless every bill on the job is consultancy.</li>
+    <li>The sector with the most bill money is the primary sector. “Multi-sector” counts jobs whose bills name more than one, such as roads plus drains.</li>
+    <li>No sector word at all: the payee’s name, then the paying office (Electrical, Horticulture, Storm-water drains, Lakes), then the budget line. Otherwise “Other or unclear”.</li>
+  </ul>
+
+  <h3>Check before a version 2 road list</h3>
+  <ul>
+    <li>19 jobs are road work that the v1 list missed: the spelling “Foothpath”, “Cement Concrete to” a lane, “C C Road”, one rail overbridge, one walking and cycling project. They are not added to the 2,133.</li>
+    <li>33 road jobs in v1 rest on the work-order title alone. Their bills say “Engaging labours, tippers …” or “Emergency works in ward”. Internal only (N9n).</li>
+    <li>76 jobs name no asset: mostly “Comprehensive development works in …” and “Basic infrastructure programme”.</li>
+    <li>The Parks and lakes page and the public site still use the 31 October split (parks 159, lakes 359). 106 of those 518 jobs now fall in another sector, mostly streetlights in parks (46) and fencing or buildings (39).</li>
+  </ul>
 
   <h3>Rules for this list</h3>
   <ul>
