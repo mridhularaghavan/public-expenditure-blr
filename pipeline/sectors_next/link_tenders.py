@@ -3,8 +3,11 @@
 
     python3 pipeline/sectors_next/link_tenders.py     needs data/tenders.parquet
 
-Copy of pipeline/parks_lakes/link_tenders.py, same rules. Only change: jobs
-come from data/lists/sector_job_list_v1.csv (primary_sector).
+Copy of pipeline/parks_lakes/link_tenders.py. Two changes:
+    - Jobs come from data/lists/sector_job_list_v1.csv (primary_sector).
+    - Looser contractor-name check (8 Nov), see name_match(). Same person
+      written differently (initials, name order, firm + proprietor) is no
+      longer "low". So "low" here is stricter than in parks and lakes.
 Reads state.json (run_sectors_next.py). Writes tender_links.json and summary.json.
 
 Same rules as the road runs (export_doc_csvs.py, wo6/wo9_tender_links):
@@ -38,6 +41,36 @@ def norm_name(s):
     s = re.sub(r"[^a-z ]", " ", str(s).lower())
     s = re.sub(r"\b(m s|ms|sri|shri|prop|pvt|ltd|private|limited|constructions?|and|co|the)\b", "", s)
     return s.replace(" ", "")
+
+
+NAME_STOP = set("""m s ms sri shri smt prop proprietor pvt ltd private limited construction
+constructions and co company the enterprises enterprise infra infrastructure infrastructures
+formerly known as builders developers engineers engineering associates contractor contractors
+electricals electrical projects services class i ii""".split())
+
+
+def name_tokens(s):
+    return {w for w in re.sub(r"[^a-z]", " ", str(s).lower()).split()
+            if len(w) >= 3 and w not in NAME_STOP}
+
+
+def name_match(names, signed):
+    """high: near-identical, or every word of one name is in the other (2+ words).
+    medium: one word in common (a single shared name can be a coincidence).
+    low: nothing in common."""
+    best = "low"
+    for n in names:
+        if difflib.SequenceMatcher(None, norm_name(n), norm_name(signed)).ratio() >= 0.7:
+            return "high", "KPPP winner matches contractor"
+        a, b = name_tokens(n), name_tokens(signed)
+        short, long_ = sorted((a, b), key=len)
+        if short and short <= long_ and len(short) >= 2:
+            return "high", "KPPP winner matches contractor (same words, other order or extra words)"
+        if a & b:
+            best = "medium"
+    if best == "medium":
+        return "medium", "KPPP winner shares one name with contractor"
+    return "low", "KPPP winner differs from contractor"
 
 
 def norm_text(s):
@@ -98,9 +131,7 @@ def main():
             if not names or not signed:
                 conf, check = "medium", "no KPPP bidder data"
             else:
-                sim = max(difflib.SequenceMatcher(None, norm_name(n), norm_name(signed)).ratio() for n in names)
-                conf, check = ("high", "KPPP winner matches contractor") if sim >= 0.7 \
-                    else ("low", "KPPP winner differs from contractor")
+                conf, check = name_match(names, signed)
         prev = out[r["job"]].get(tn)
         if not prev or RANK.index(conf) < RANK.index(prev["confidence"]):
             out[r["job"]][tn] = {"tender_number": tn, "method": f"{how}; {check}",
