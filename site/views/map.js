@@ -110,11 +110,14 @@ export async function vMap(p, main) {
     const keep = new Set(rows.map(x => x.w.k));
     for (const [k, l] of Object.entries(layer)) l.g.setStyle({ opacity: keep.has(k) ? .9 : .12 });
     const paid = rows.reduce((t, x) => t + x.w.p, 0);
-    $('#stats').innerHTML = `
-      <div><dt>Works on the map</dt><dd>${all.length} <small>of ${M.total_works}</small></dd></div>
-      <div><dt>${S.pt ? 'Within ' + RADII.find(r => r[0] === S.r)[1] : S.q ? 'Matching' : 'Listed'}</dt><dd>${rows.length}</dd></div>
-      <div><dt>Paid on these works</dt><dd>${money(paid, { short: true })}</dd></div>`;
-    $('#lh').textContent = `Works (${rows.length} of ${all.length})`;
+    // Totals only for a spot or a search. City-wide totals are not on the
+    // NUMBERS.md fact sheet, so the page does not show them (8 Nov 2026).
+    const local = S.pt || S.q;
+    $('#stats').hidden = !local;
+    $('#stats').innerHTML = local ? `
+      <div><dt>${S.pt ? 'Within ' + RADII.find(r => r[0] === S.r)[1] : 'Matching'}</dt><dd>${rows.length}</dd></div>
+      <div><dt>Paid on these works</dt><dd>${money(paid, { short: true })}</dd></div>` : '';
+    $('#lh').textContent = local ? `Works (${rows.length})` : 'Works';
     $('#say').textContent = !rows.length ? (S.pt ? 'No mapped work this close. Try a larger distance.' : 'No mapped work matches. Try another word, or search by ward.') : '';
     $('#list').innerHTML = rows.slice(0, S.shown).map(({ w, m }) => {
       const [cls, label] = state(w);

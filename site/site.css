@@ -589,3 +589,4 @@ h3.sh .tile .ic{width:18px;height:18px}
 .ma-search input{min-width:0;width:100%}
 @media (max-width:767px){.ma-find .btn span{white-space:nowrap}.ma-key{font-size:12px;padding:6px 10px}.ma-key .dim{display:none}}
 @media (max-width:959px){.ma-radius{right:56px}}
+.ma-stats[hidden]{display:none}
