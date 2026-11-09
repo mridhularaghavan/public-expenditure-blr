@@ -3,36 +3,76 @@ import { QUESTIONS } from './home.js';
 
 export async function vBig(p, main) {
   setTitle('Big picture');
-  const [M, C] = await Promise.all([get('meta.json'), get('coming.json')]);
-  const coming = Object.values(C.corporations).reduce((a, v) => a + v.length, 0);
-  const max = Math.max(...Object.values(M.city).map(c => c.paid_rs));
+  const [M, C] = await Promise.all([get('meta.json'), get('coming.json').catch(() => null)]);
+  const coming = C ? Object.values(C.corporations).reduce((a, v) => a + v.length, 0) : null;
+  const secs = Object.keys(SECTORS).filter(s => M.city[s]).sort((a, b) => M.city[b].paid_rs - M.city[a].paid_rs);
+  const works = secs.reduce((a, s) => a + M.city[s].works, 0);
+  const sumOf = k => secs.reduce((a, s) => a + (M.city[s][k] || 0), 0);
+  const cr = rs => `₹${Math.round(rs / 1e7).toLocaleString('en-IN')} cr`;
+  const crore = Math.round(M.city_paid_rs / 1e7).toLocaleString('en-IN');
+  const doneRs = sumOf('paid_rs_finished') + sumOf('paid_rs_guarantee');
+  const n = x => x.toLocaleString('en-IN');
+  const sec = (id, kick, h, body, cls = '') => `
+    <section class="v2-sec ${cls}" id="${id}" aria-labelledby="h-${id}"><div class="v2-in">
+      <p class="kick"><i class="dot" aria-hidden="true"></i>${kick}</p>
+      <h2 id="h-${id}">${h}</h2>
+      ${body}
+    </div></section>`;
+
   main.innerHTML = `
-  <section class="page big">
-    <h1>Public works across Bengaluru</h1>
-    <p class="lead">${money(M.city_paid_rs)} paid for ${Object.values(M.city).reduce((a, c) => a + c.works, 0).toLocaleString('en-IN')} road, park and lake works, with bills up to ${niceDate(M.bills_to)}. Each work is counted once here, even where it appears on several ward pages.</p>
-    <div class="cols">
-      <div>
-        <ul class="sectorbars">${Object.entries(SECTORS).map(([s, label]) => {
-          const c = M.city[s] || {};
-          return `<li><span class="sb-name">${icon(SECTOR_ICON[s])}${label}</span>
-            <span class="sb-fig"><b>${money(c.paid_rs, { short: true })}</b> paid for ${(c.works || 0).toLocaleString('en-IN')} works</span>
-            <span class="sb-bar" aria-hidden="true"><i style="width:${Math.round(100 * (c.paid_rs || 0) / max)}%"></i></span>
-            <span class="sb-split">${['finished', 'guarantee', 'paid'].map(st => `<span>${icon(STATUS[st].icon, STATUS[st].cls)}${(c[st] || 0).toLocaleString('en-IN')} ${STATUS[st].label.toLowerCase()}</span>`).join('')}</span></li>`;
-        }).join('')}</ul>
-        <p>"Completed" means a completion certificate gives a date. "Paid, completion not recorded" means we found bills but no completion record. It does not mean the work was left unfinished.</p>
-        <p>${M.works_without_ward.toLocaleString('en-IN')} of these works are recorded against a department, such as the lakes division, not a ward. They are counted here but appear on no ward page.</p>
-        <p>Playgrounds are not included. We have no playground records yet.</p>
-        <h2>Awarded works</h2>
-        <p>${coming} road, park and lake works were awarded ${esc(awardWindow(C))}. The records give the time allowed to build each one, not a start date. <a class="textlink" href="#/coming">See awarded works by corporation</a></p>
-      </div>
-      <aside class="side">
-        <section>
-          <h3>Questions</h3>
-          <ul class="links">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}">${icon(q.icon)}<span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
-        </section>
-      </aside>
-    </div>
-  </section>`;
+  <article class="v2 big">
+    <header class="v2-in v2-hero">
+      <p class="kick">Bengaluru · public works · bills to ${niceDate(M.bills_to)}</p>
+      <h1>Public works across Bengaluru</h1>
+      <p class="lede">Every road, park, lake, drain, streetlight and water-supply work that BBMP and the city corporations paid bills for, from ${niceDate(M.bills_from)}. Each work is counted once here, even where it appears on several ward pages.</p>
+      <dl class="v2-stats">
+        <div><dd>${money(M.city_paid_rs, { short: true })}</dd><dt>paid in bills, gross</dt></div>
+        <div><dd>${n(works)}</dd><dt>works with bills</dt></div>
+        <div><dd>${n(M.contractor_names)}</dd><dt>contractor names on the bills</dt></div>
+        <div><dd>${coming == null ? '–' : n(coming)}</dd><dt>works awarded ${C ? esc(awardWindow(C)) : 'recently'}</dt></div>
+      </dl>
+      <div class="v2-btns"><a class="pill dark" href="#/">Go to your ward</a><a class="pill" href="#where">Where the money went ↓</a></div>
+    </header>
+
+    ${sec('where', 'Where the money went', `Where ₹${crore} crore of public works bills went`, `
+      <p class="lede">Roads took most of it. The second split shows how much of the money went to works with a completion record.</p>
+      <div class="sk" id="sk"></div>
+      <div class="cap"><span class="fine"><span class="wide">Hover a flow to follow it. </span>₹ crore, gross bills paid, ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}.</span><span class="fine">Source: BBMP payment records (IFMS) and completion documents read by AI.</span></div>
+      <div class="facts">
+        <div><b>${Math.round(100 * doneRs / M.city_paid_rs)}%</b><span>of the money went to works with a completion record</span></div>
+        <div><b>${n(sumOf('paid'))}</b><span>works paid with no completion record. That does not mean they were left unfinished.</span></div>
+        <div><b>${n(M.works_without_ward)}</b><span>works recorded against a department, such as the lakes division, not a ward. They appear on no ward page.</span></div>
+      </div>`)}
+
+    ${sec('sectors', 'By sector', 'What each sector was paid, and what is recorded as completed', `
+      <p class="lede">"Completed" means a completion document gives a date. A repair period running means the contractor must still fix defects at their own cost.</p>
+      <table class="gapt stack">
+        <thead><tr><th>Sector</th><th class="r">Works</th><th class="r">Paid</th><th class="r">Completed</th><th class="r">Repair running</th><th class="r">No completion record</th></tr></thead>
+        <tbody>${secs.map(s => { const c = M.city[s]; return `<tr><td><b>${SECTORS[s]}</b></td><td class="r num" data-l="Works">${n(c.works)}</td><td class="r num" data-l="Paid">${cr(c.paid_rs)}</td>
+          <td class="r num" data-l="Completed">${n(c.finished || 0)}</td><td class="r num" data-l="Repair running">${n(c.guarantee || 0)}</td><td class="r num" data-l="No completion record">${n(c.paid || 0)}</td></tr>`; }).join('')}</tbody>
+      </table>
+      <p class="fine">Playgrounds are not included: we have no playground records yet. Drains, streetlights and water supply were added on 8 Nov 2026 and are not yet reviewed by a person.</p>`)}
+
+    ${sec('awarded', 'Coming next', 'Works awarded to a contractor', `
+      <p class="lede">${coming == null ? 'The awarded-works data did not load. This does not mean no works were awarded.' : `${n(coming)} road, park and lake works were awarded ${esc(awardWindow(C))}.`} The records give the time allowed to build each one, not a start date.</p>
+      <a class="pill" href="#/coming">See awarded works by corporation</a>`)}
+
+    ${sec('questions', 'Questions you may have', 'Start with a question', `
+      <ul class="v2-qlinks">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}">${icon(q.icon)}<span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
+      <p class="fine">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>`, 'paper')}
+  </article>`;
+
+  const { sankey } = await import('../sankey.js');
+  const ST = [['finished', 'Completed'], ['guarantee', 'Completed, repair period running'], ['paid', 'Paid, completion not recorded']];
+  sankey(main.querySelector('#sk'), {
+    label: `Bills paid for public works, ₹${crore} crore, by sector and by whether completion is recorded.`,
+    mid: { n: 'All bills paid', v: M.city_paid_rs },
+    left: secs.map((s, i) => ({ n: SECTORS[s], v: M.city[s].paid_rs, y: i === 0 })),
+    right: ST.map(([k, label]) => ({ n: label, v: sumOf(`paid_rs_${k}`), y: k === 'paid' })).filter(x => x.v > 0),
+    leftTitle: 'Paid, by sector', rightTitle: 'Paid, by completion record',
+    fmt: cr,
+  });
+  main.querySelector('a[href="#where"]').addEventListener('click', e => { e.preventDefault(); main.querySelector('#where').scrollIntoView({ behavior: 'smooth' }); });
 }
 
 const total = M => Object.values(M.city).reduce((a, c) => a + c.works, 0);

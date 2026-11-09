@@ -108,19 +108,25 @@ export async function vWard(p, main) {
     present: 'Ongoing here means a repair duty, not construction. These works are complete. Until the date shown, the contractor must repair defects at their own cost.',
     future: `Tenders awarded to a contractor. A tender is placed in this ward only where its own place list names a ward we can match. Others are listed for all of ${corpName}.`,
   };
-  const timenav = `<nav class="timenav pills" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub, ic]]) =>
-    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''}>${icon(ic)}<b>${label}</b><span class="sub">${sub}</span><small>${count[t]}</small></a>`).join('')}</nav>`;
+  const timenav = `<nav class="v2-tabs" aria-label="Time">${Object.entries(TIMES).map(([t, [label, sub]]) =>
+    `<a href="${route(t)}" ${t === time ? 'aria-current="page"' : ''} title="${sub}"><span>${label}</span><small>${count[t]}</small></a>`).join('')}</nav>`;
 
   const secCount = s => {
     if (time === 'future') return C ? placedAll.filter(tInSec(s)).length : '–';
     if (time === 'present') return all.filter(inSec(s)).filter(repairRunning).length;
     return all.filter(inSec(s)).length;
   };
-  const chips = `<nav class="chips" aria-label="Sector">${[['all', 'All'], ...Object.entries(SECTORS)].map(([s, label]) => {
+  // Sectors with no works in this view are left out, so the row stays short.
+  const chips = `<nav class="v2-secs" aria-label="Sector">${[['all', 'All'], ...Object.entries(SECTORS)].map(([s, label]) => {
     const c = secCount(s);
-    return `<a href="${route(time, s)}${time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''}" ${s === sector ? 'aria-current="page"' : ''} class="${c ? '' : 'off'}">${SECTOR_ICON[s] ? icon(SECTOR_ICON[s]) : ''}${label} <small>${c}</small></a>`;
+    if (!c && s !== sector && s !== 'all') return '';
+    return `<a href="${route(time, s)}${time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''}" ${s === sector ? 'aria-current="page"' : ''}>${label} <small>${c}</small></a>`;
   }).join('')}</nav>`;
-  const sorter = time === 'future' ? '' : `<label class="sort">Sort <select id="sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  // On a phone, seven sector chips wrap to three rows. One select replaces them there.
+  const secOpts = [['all', 'All sectors'], ...Object.entries(SECTORS)].filter(([s]) => s === 'all' || s === sector || secCount(s));
+  const secSelect = `<label class="v2-secsel">Sector <select id="secsel">${secOpts.map(([s, label]) =>
+    `<option value="${s}" ${s === sector ? 'selected' : ''}>${label} (${secCount(s)})</option>`).join('')}</select></label>`;
+  const sorter = time === 'future' ? '' : `<label class="v2-sort">Sorted by <select id="sort">${Object.entries(SORTS).map(([k, [t]]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${t.toLowerCase()}</option>`).join('')}</select></label>`;
 
   const noun = sector === 'all' ? '' : `${SECTORS[sector].toLowerCase().replace(/s$/, '')} `;
   const none = `<p class="empty">We found no matching recorded ${noun}works for this ward. This does not prove that no work happened here.</p>`;
@@ -179,8 +185,8 @@ export async function vWard(p, main) {
     <div class="v2-in">${open}</div>
     ${sec(0, 'Public works in this ward', `
       <p class="lede">${LEDE[time]}</p>
-      ${timenav}
-      <div class="filters">${chips}${sorter}</div>
+      <div class="v2-controls">${timenav}${chips}${secSelect}</div>
+      ${sorter}
       ${view ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">Locations are available at ward level. The map shows the ward, not where each work is.</p>' : ''}
       ${body}
       ${actions}`, 'v2-works')}
@@ -190,6 +196,7 @@ export async function vWard(p, main) {
   main.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
     main.querySelector(`#q-${b.dataset.jump}`).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }));
+  main.querySelector('#secsel')?.addEventListener('change', e => { location.hash = route(time, e.target.value) + (time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''); });
   main.querySelector('#sort')?.addEventListener('change', e => { location.hash = `${here}?sort=${e.target.value}`; });
   main.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
     b.previousElementSibling.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; });
@@ -216,11 +223,12 @@ function group(title, st, list, why, sort, quiet = false) {
   if (!list.length && quiet) return '';
   const sorted = [...list].sort(SORTS[sort][1]);
   const inW = sorted.filter(w => w.in_ward), out = sorted.filter(w => !w.in_ward);
-  const part = (h, a) => a.length ? `<p class="where-h">${h} (${a.length})</p>
-    <ul class="works wtable">${HEAD}${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="btn ghost small more" type="button">Show all ${a.length}</button>` : ''}` : '';
+  const part = (h, a) => a.length ? `<h4 class="where-h">${h}&nbsp;<span>${a.length}</span></h4>
+    <ul class="works wtable">${HEAD}${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="pill more" type="button">Show all ${a.length}</button>` : ''}` : '';
   return `<section class="group">
-    <h3 class="sh"><span class="tile ${STATUS[st].cls}">${icon(STATUS[st].icon)}</span><span>${esc(title)}</span><span class="n">${list.length} works${list.length ? `, ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</span></h3>
-    <p>${why}</p>
+    <h3>${esc(title)}</h3>
+    <p class="gn">${plural(list.length, 'work')}${list.length ? ` · ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</p>
+    <p class="why">${why}</p>
     ${list.length ? part('From old wards mostly in this ward', inW) + part('From old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
   </section>`;
 }
@@ -266,8 +274,9 @@ function futureView(W, name, placed, elsewhere, C, here, noun) {
   return `
   <p class="note">Works whose tender was awarded to a contractor ${esc(awardWindow(C))}. The tender files give the time allowed to build, not a start date. We do not know whether construction has started.</p>
   <section class="group">
-    <h3 class="sh"><span>Placed in this ward (inferred)</span><span class="n">${plural(placed.length, 'work')}</span></h3>
-    <p>The tender names a ward number and a place that matches that ward. This is an inference, not a recorded location.</p>
+    <h3>Placed in this ward (inferred)</h3>
+    <p class="gn">${plural(placed.length, 'work')}</p>
+    <p class="why">The tender names a ward number and a place that matches that ward. This is an inference, not a recorded location.</p>
     ${placed.length ? `<ul class="coming-list">${placed.map(t => item(t, true)).join('')}</ul>`
       : `<p class="empty">No awarded ${noun}tender could be placed in this ward. This does not prove that none was awarded here.</p>`}
   </section>

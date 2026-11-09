@@ -206,7 +206,8 @@ def full_contractor(raw, docs, pool):
         if len(_norm_name(name)) > len(key) and _norm_name(name).startswith(key):
             return name, src, False
     longer = {}
-    for name in pool.get(key[:12], ()):
+    # sorted: the pool is a set, and two spellings can share one key. Pick the same one every run.
+    for name in sorted(pool.get(key[:12], ())):
         k = _norm_name(name)
         if len(k) > len(key) and k.startswith(key):
             longer.setdefault(k, name)
@@ -714,6 +715,7 @@ def main():
         city[sector]["works"] += 1
         city[sector]["paid_rs"] += gross_paid
         city[sector][status] += 1
+        city[sector][f"paid_rs_{status}"] += gross_paid      # for the /big sankey
         for k, p in pl:
             rows_by_ward[k].append(key)
 

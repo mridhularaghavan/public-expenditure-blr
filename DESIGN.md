@@ -88,6 +88,20 @@ Ward page scale (from `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4, agree
 - Ward maps show ward polygons only. No road lines, no work pins. Caption:
   "Locations are available at ward level."
 
+## 3a. Reference values used in `site/v2.css` (9 Nov)
+Taken from the reference's own stylesheet, not re-invented:
+| Part | Value |
+|---|---|
+| Kicker | 12.5 px, 700, 0.12em caps, grey, 10 px yellow dot |
+| Section heading | clamp(26px, 3.2vw, 40px), line height 1.15; lede 17 px, 12 px below |
+| Section padding | 72 px top and bottom, every screen size |
+| Figures | one 1 px rule over the row; number clamp(22–32 px); label 13.5 px |
+| Buttons and tabs | 1 px black outline pill; chosen tab black, count yellow |
+| Tables | 14 px; 11.5 px caps headers; alternate rows `--pa` |
+| Fine print | 12.5 px grey |
+| City opener (/big) | H1 clamp(38px, 5.4vw, 76px). Ward page stays 40–52 px |
+| Sankey (/big) | Reference drawing code (`site/sankey.js`). On a phone: two bar lists, no sideways scroll |
+
 ## 4a. Ward page layout (8 Nov)
 - Opening block only: kicker, ward name, admin line, one "Change location"
   action, 2 × 2 figures, map with caption. Desktop: 1120 px frame,
@@ -98,6 +112,11 @@ Ward page scale (from `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4, agree
   Ongoing = repair period running (a repair duty, not construction).
   Upcoming = awarded tenders; ward inferred from the tender's place list where possible.
 - Download and Share come after the works list. One filled button at a time.
+- Controls (8 Nov, second pass): time = quiet text tabs, underlined when chosen.
+  Sector = chips on 600 px and wider (empty sectors hidden); one "Sector"
+  select on a phone. Sort = a quiet "Sorted by" line above the list.
+- Group headings: plain H3, a grey count line, one sentence. No icon tiles,
+  no uppercase labels inside the list.
 - Phone: work cards. Desktop: table. Job number only on desktop and in the work view.
 
 ## 5. Components to build
