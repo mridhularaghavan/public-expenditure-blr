@@ -6,8 +6,10 @@ export const SITE = {
   // the hidden field "page" (add a hidden field named "page" in Tally).
   reportForm: 'https://tally.so/r/NqDG10',
   owner: 'Janaagraha',           // who publishes the site
-  contact: null,                 // e.g. a team e-mail address, shown on About
+  contact: 'publicexpenditure2026@gmail.com', // shown on About
   licence: null,                 // e.g. { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
+  // People outside the owner who contributed, named on About.
+  credits: ['Ayush', 'Sriram', 'Vivek Matthew'],
   terms: null,                   // Terms of use, as agreed with Janaagraha: an HTML string of <p> paragraphs
 };
 

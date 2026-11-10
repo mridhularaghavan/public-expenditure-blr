@@ -8,16 +8,33 @@ export async function vComing(p, main) {
   if (corp && !C.corporations[corp]) return notFound(main);
   if (!corp) {
     setTitle('Awarded works');
+    const count = c => (C.corporations[c] || []).length;
     main.innerHTML = `
     <section class="page narrow">
       <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
       <h1>Awarded works</h1>
       ${tenderDated(C)}
-      <p class="lead">Road, park and lake works awarded ${esc(awardWindow(C))}. Only works with a chosen contractor are listed. Open tenders are not included.</p>
-      <p>The records give the time allowed to build, not a start date. We do not know whether construction has started.</p>
-      <ul class="links">${ORDER.filter(c => C.corporations[c]).map(c => `<li><a href="#/coming/${c}"><span>${esc(CORPS[c])}<small>${C.corporations[c].length} works</small></span>${icon('next')}</a></li>`).join('')}</ul>
+      <p class="lead">Road, park and lake works awarded ${esc(awardWindow(C))}. Tender records do not reliably name a ward, so works are shown by city corporation. Tap a corporation on the map.</p>
+      <div class="citywrap" id="city"><p class="loading">Drawing the corporations…</p></div>
+      <div class="pick" id="pick" aria-live="polite"><span class="hint">No corporation selected yet.</span></div>
+      <ul class="links corp-key">${ORDER.filter(c => C.corporations[c]).map(c => `<li><a href="#/coming/${c}"><span><i class="sw sw-${c}" aria-hidden="true"></i>${esc(CORPS[c])}<small>${count(c)} works</small></span>${icon('next')}</a></li>`).join('')}</ul>
+      <p>Only works with a chosen contractor are listed. Open tenders are not included. The records give the time allowed to build, not a start date. We do not know whether construction has started.</p>
       <p class="fine">Big projects such as flyovers and corridors are tendered by B-SMILE, a company under the Greater Bengaluru Authority. Its tenders are not yet in these lists. ${learnLink('b-smile', 'What is B-SMILE?', '#/coming')}</p>
     </section>`;
+    const [W, shapes, { cityMap }] = await Promise.all([get('wards.json'), get('wardshapes.json'), import('../svgmap.js')]);
+    const city = main.querySelector('#city'), pick = main.querySelector('#pick');
+    if (!city.isConnected) return;
+    city.innerHTML = cityMap(shapes, W.wards);
+    const svg = city.querySelector('svg');
+    svg.classList.add('bycorp');
+    svg.setAttribute('aria-label', 'Map of the five city corporations. Tap one to see its awarded works.');
+    svg.addEventListener('click', e => {
+      const c = e.target.dataset?.corp;
+      if (!c) return;
+      svg.dataset.corp = c;
+      pick.innerHTML = `<span><b>${esc(CORPS[c])}</b><span class="hint">${count(c)} works awarded ${esc(awardWindow(C))}.</span></span>
+        <a class="btn small" href="#/coming/${c}">See the works${icon('next')}</a>`;
+    });
     return;
   }
   const list = C.corporations[corp];

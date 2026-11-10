@@ -567,3 +567,26 @@ h3.sh .tile .ic{width:18px;height:18px}
 .h-corps{font-size:var(--fs-3,18px);margin:var(--s5,32px) 0 var(--s2)}
 .wardlist .wname small{display:block;font-weight:400}
 .report{margin-top:var(--s4,24px);font-size:15px}
+
+/* City map: pick a ward (Find a ward) or a corporation (Awarded works). */
+.citywrap{padding:var(--s2) 0}
+.citymap{display:block;width:100%;height:auto;max-height:70vh}
+.citymap path{fill:var(--map-city);stroke:var(--page);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .12s,opacity .12s}
+.citymap path:hover{fill:var(--rule-2)}
+.citymap[data-corp="central"] path:not([data-corp="central"]),
+.citymap[data-corp="east"] path:not([data-corp="east"]),
+.citymap[data-corp="north"] path:not([data-corp="north"]),
+.citymap[data-corp="south"] path:not([data-corp="south"]),
+.citymap[data-corp="west"] path:not([data-corp="west"]){opacity:.35}
+.citymap path.on{fill:var(--navy);stroke:var(--navy);stroke-width:3;opacity:1}
+.citymap.bycorp path{stroke-width:.4}
+.citymap.bycorp path[data-corp="central"],.sw-central{fill:#C9D3EC;background:#C9D3EC}
+.citymap.bycorp path[data-corp="east"],.sw-east{fill:#DCCDE6;background:#DCCDE6}
+.citymap.bycorp path[data-corp="north"],.sw-north{fill:#CBE0CF;background:#CBE0CF}
+.citymap.bycorp path[data-corp="south"],.sw-south{fill:#EED9BE;background:#EED9BE}
+.citymap.bycorp path[data-corp="west"],.sw-west{fill:#EBCBCB;background:#EBCBCB}
+.citymap.bycorp path:hover{filter:brightness(.92)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:var(--s2);vertical-align:-2px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;min-height:64px;border-top:1px solid var(--rule)}
+.pick b,.pick .hint{display:block}
+.sw-bbmp,.sw-gba{background:var(--paper-3)}

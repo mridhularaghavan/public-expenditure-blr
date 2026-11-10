@@ -4,7 +4,7 @@ import { QUESTIONS } from './home.js';
 export async function vBig(p, main) {
   setTitle('');
   const M = await get('meta.json');
-  const S = M.story, P = S.promises, O = M.origin;
+  const S = M.story, P = S.promises, O = M.origin, G = S.signed_by;
   const secs = Object.keys(SECTORS).filter(s => M.city[s]).sort((a, b) => M.city[b].paid_rs - M.city[a].paid_rs);
   const works = secs.reduce((a, s) => a + M.city[s].works, 0);
   const sumOf = k => secs.reduce((a, s) => a + (M.city[s][k] || 0), 0);
@@ -28,8 +28,7 @@ export async function vBig(p, main) {
       <span class="b-t" aria-hidden="true"><i style="width:${Math.max(1, 100 * val(r) / max).toFixed(1)}%"></i></span></li>`).join('')}</ul>`;
   };
   const restLabel = (r, what) => r.rest ? `${r.label} ${what}` : null;
-  const cats = S.categories.rows.map(r => ({ ...r, label: restLabel(r, 'categories') || r.label }));
-  const heads = S.heads.rows.map(r => {
+    const heads = S.heads.rows.map(r => {
     if (r.rest) return { ...r, label: restLabel(r, 'heads') };
     const [code, ...rest] = r.label.split(': ');
     const name = rest.join(': ').replace(/\.$/, '');
@@ -48,30 +47,10 @@ export async function vBig(p, main) {
       <p class="v2-say">Roads are being white-topped. Lakes are being restored. Parks are being renovated.</p>
       <p class="lede">But what is actually happening on the ground? Who is doing the work, how much does it cost, and how do we know whether it is being done well?</p>
       <p class="v2-say">Follow the money. Explore the work behind the numbers.</p>
-      <div class="v2-btns"><a class="pill dark" href="#/wards">Find your ward</a><a class="pill" href="#money">Start the story ↓</a></div>
+      <div class="v2-btns"><a class="pill dark" href="#/wards">Find your ward</a><a class="pill" href="#spent">Start the story ↓</a></div>
     </header>
 
-    ${sec('money', '1 · Where the money came from', 'Which funds and budget lines paid the bills', `
-      <p class="lede">Each bill is filed under a <b>payment category</b>, such as a state grant or the corporation's own fund. It is also charged to a <b>budget head</b>: a line in the city budget. Both are printed on the bill.</p>
-      <div class="two">
-        <div><h3>By payment category</h3>${bars(cats, r => r.paid_rs, r => cr(r.paid_rs), r => `${n(r.works)} works`)}</div>
-        <div><h3>By budget head</h3>${bars(heads, r => r.paid_rs, r => cr(r.paid_rs), r => `${r.code ? esc(r.code) + ' · ' : ''}${n(r.works)} works`)}</div>
-      </div>
-      <p class="note">One state grant, <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> (head P3877), paid ${cr(S.heads.rows[0].paid_rs)} of the ₹${crore} crore here. The ward's own road budget (P3726) paid for the most works, but in small amounts.</p>
-      <p class="fine">${n(S.categories.kinds)} payment categories and ${n(S.heads.kinds)} budget heads appear on the bills. Names are as BBMP prints them. A work paid from two heads is split between them, so each list adds up to ₹${crore} crore. Source: BBMP payment records (IFMS).</p>`)}
-
-    ${sec('asked', '2 · Who asked for it', 'Who asked for each road work, as its sanction order says', `
-      <p class="lede">Before a work starts, a <b>sanction order</b> approves it and its cost. Some orders also say who asked for the work. We read a sanction order for <b>${n(O.read)} of ${n(O.roads)}</b> road works. <b>${n(O.stated)}</b> of those orders say who asked. One work can name more than one source.</p>
-      ${bars(O.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
-      <p class="note">This shows where requests came from, as the orders state them. It is not a full measure of who was involved in a work.</p>
-      <p class="fine">"Other" means the order names a source outside these groups. An AI model read each order and sorted it into a group; a person has not checked them. An order that does not say who asked does not mean there was no reason. We have not read these orders for the other sectors yet.</p>
-      <ul class="v2-qlinks">
-        <li><a href="#/q/why-built">${icon('question')}<span>Why was this work built? More on who asked</span>${icon('next')}</a></li>
-        <li><a href="#/q/who-signed">${icon('stamp')}<span>Who signed the sanction order for each work</span>${icon('next')}</a></li>
-        <li><a href="#/how/approval-powers?from=${encodeURIComponent(here)}">${icon('stamp')}<span>Which office may approve how much</span>${icon('next')}</a></li>
-      </ul>`, 'paper')}
-
-    ${sec('spent', '3 · How it was spent', `Where ₹${crore} crore of public works bills went`, `
+    ${sec('spent', '1 · Where it went', `Where ₹${crore} crore of public works bills went`, `
       <p class="lede">Roads took most of it. The second split shows how much of the money went to works with a completion record.</p>
       <div class="sk" id="sk"></div>
       <div class="cap"><span class="fine"><span class="wide">Tap, hover or tab to a flow to follow it. </span>₹ crore, gross bills paid, ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}.</span><span class="fine">Source: BBMP payment records (IFMS) and completion documents read by AI.</span></div>
@@ -87,6 +66,30 @@ export async function vBig(p, main) {
           <td class="r num" data-l="Completed">${n(c.finished || 0)}</td><td class="r num" data-l="Repair running">${n(c.guarantee || 0)}</td><td class="r num" data-l="No completion record">${n(c.paid || 0)}</td></tr>`; }).join('')}</tbody>
       </table>
       <p class="fine">"Completed" means a completion document gives a date. A repair period running means the contractor must still fix defects at their own cost. Playgrounds are not included: we have no playground records yet. ${n(M.contractor_names)} contractor names appear on these bills.</p>`)}
+
+    ${sec('money', '2 · Who paid and who approved', 'Which budget lines paid, and who sanctioned the works', `
+      <p class="lede">Each bill is charged to a <b>budget head</b>: a line in the city budget. Before a work starts, a <b>sanction order</b> approves it and its cost. The more a work costs, the more senior the office that must sign.</p>
+      <div class="two">
+        <div><h3>By budget head</h3>${bars(heads, r => r.paid_rs, r => cr(r.paid_rs), r => `${r.code ? esc(r.code) + ' · ' : ''}${n(r.works)} works`)}
+          <p class="fine">${n(S.heads.kinds)} budget heads appear on the bills. A work paid from two heads is split between them, so the list adds up to ₹${crore} crore.</p></div>
+        <div><h3>Who signed the sanction order</h3>${bars(G.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
+          <p class="fine">The most senior office that signed. We read this order for ${n(G.read)} of ${n(G.works)} works. For the others, we have not read it. That does not mean there was none.</p></div>
+      </div>
+      <p class="note">One state grant, <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> (head P3877), paid ${cr(S.heads.rows[0].paid_rs)} of the ₹${crore} crore here. The ward's own road budget (P3726) paid for the most works, but in small amounts.</p>
+      <p class="fine">Names are as BBMP prints them. An AI model read each sanction order; a person has not checked them. BBMP has had no elected council since September 2020. Source: BBMP payment records (IFMS) and sanction orders.</p>
+      <ul class="v2-qlinks">
+        <li><a href="#/q/money-source">${icon('stamp')}<span>Where does the money for a work come from?</span>${icon('next')}</a></li>
+        <li><a href="#/how/approval-powers?from=${encodeURIComponent(here)}">${icon('stamp')}<span>Which office may approve how much</span>${icon('next')}</a></li>
+      </ul>`, 'paper')}
+
+    ${sec('asked', '3 · Who asked for it', 'Who asked for each road work, as its sanction order says', `
+      <p class="lede">Before a work starts, a <b>sanction order</b> approves it and its cost. Some orders also say who asked for the work. We read a sanction order for <b>${n(O.read)} of ${n(O.roads)}</b> road works. <b>${n(O.stated)}</b> of those orders say who asked. One work can name more than one source.</p>
+      ${bars(O.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
+      <p class="note">This shows where requests came from, as the orders state them. It is not a full measure of who was involved in a work.</p>
+      <p class="fine">"Other" means the order names a source outside these groups. An AI model read each order and sorted it into a group; a person has not checked them. An order that does not say who asked does not mean there was no reason. We have not read these orders for the other sectors yet.</p>
+      <ul class="v2-qlinks">
+        <li><a href="#/q/why-built">${icon('question')}<span>Why was this work built? More on who asked</span>${icon('next')}</a></li>
+      </ul>`)}
 
     ${sec('promises', '4 · Promises and tenders', 'Did this year\'s budget promises reach a tender?', `
       <p class="draft"><b>Early finding, being checked.</b> A model and a set of rules matched each promise to tenders. A person has not checked every match yet.</p>
