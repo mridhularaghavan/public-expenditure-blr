@@ -297,6 +297,94 @@ def origin_of(rows):
     return out
 
 
+# Who signed a sanction order, grouped. The order prints a title, in English or
+# Kannada. First match wins, so the more specific titles come first. Rank:
+# lower = more senior; a work with several orders counts under its most
+# senior signer.
+SIGNERS = [
+    ("Council or Standing Committee", r"standing\s*committee|council|\u0cb8\u0ccd\u0ca5\u0cbe\u0caf\u0cbf \u0cb8\u0cae\u0cbf\u0ca4\u0cbf|\u0c95\u0ccc\u0ca8\u0ccd\u0cb8\u0cbf\u0cb2\u0ccd"),
+    ("State government", r"government|secretary|empowered|cabinet|urban development|\bUDD\b|\u0cb8\u0cb0\u0ccd\u0c95\u0cbe\u0cb0|\u0c95\u0cbe\u0cb0\u0ccd\u0caf\u0ca6\u0cb0\u0ccd\u0cb6\u0cbf|\u0c85\u0ca7\u0cbf\u0c95\u0cbe\u0cb0\u0caf\u0cc1\u0c95\u0ccd\u0ca4"),
+    ("Administrator", r"administrator|\u0c86\u0ca1\u0cb3\u0cbf\u0ca4\u0c97\u0cbe\u0cb0"),
+    ("Chief Commissioner", r"chief\s*commissioner|\u0cae\u0cc1\u0c96\u0ccd\u0caf \u0c86\u0caf\u0cc1\u0c95\u0ccd\u0ca4"),
+    ("Commissioner", r"commissioner|\u0c86\u0caf\u0cc1\u0c95\u0ccd\u0ca4"),
+    ("Chief Engineer", r"chief\s*engineer|engineer.in.chief|\bC\.?\s?E\b|\u0cae\u0cc1\u0c96\u0ccd\u0caf \u0c85\u0cad\u0cbf\u0caf\u0c82\u0ca4"),
+    ("Superintending Engineer", r"superintend|\bS\.?\s?E\b|\u0c85\u0ca7\u0cc0\u0c95\u0ccd\u0cb7\u0c95 \u0c85\u0cad\u0cbf\u0caf\u0c82\u0ca4"),
+    ("Executive Engineer", r"executive\s*engineer|exe\.?\s*engineer|\bE\.?\s?E\b|\u0c95\u0cbe\u0cb0\u0ccd\u0caf\u0caa\u0cbe\u0cb2\u0c95 \u0c85\u0cad\u0cbf\u0caf\u0c82\u0ca4"),
+]
+SIGNER_OTHER = "Not printed, or not readable"
+
+
+def signer_of(texts):
+    """Most senior signer named in a work's own sanction orders, or SIGNER_OTHER."""
+    best = len(SIGNERS)
+    for x in texts:
+        for i, (_, rx) in enumerate(SIGNERS):
+            if x and re.search(rx, x, re.I):
+                best = min(best, i)
+                break
+    return SIGNERS[best][0] if best < len(SIGNERS) else SIGNER_OTHER
+
+
+def top_rest(rows, key, n=6):
+    """Group (label, rs) rows: the n largest by rupees, then one 'rest' row. Totals add up."""
+    agg = defaultdict(lambda: {"paid_rs": 0, "works": set()})
+    for r in rows:
+        a = agg[r[key]]
+        a["paid_rs"] += r["rs"]
+        a["works"].add(r["work"])
+    ranked = sorted(agg.items(), key=lambda kv: -kv[1]["paid_rs"])
+    out = [{"label": k, "paid_rs": v["paid_rs"], "works": len(v["works"])} for k, v in ranked[:n]]
+    rest = ranked[n:]
+    if rest:
+        out.append({"label": f"{len(rest)} other", "rest": True, "paid_rs": sum(v["paid_rs"] for _, v in rest),
+                    "works": len(set().union(*(v["works"] for _, v in rest)))})
+    return {"total_rs": sum(r["rs"] for r in rows), "kinds": len(agg), "rows": out}
+
+
+def story_facts(works, money_rows, signed):
+    """The start page's money story: where it came from, and who approved it."""
+    ws = list(works.values())
+    seen = [w for w in ws if w["key"] in signed]
+    return {
+        "categories": top_rest(money_rows, "category"),
+        "heads": top_rest(money_rows, "head"),
+        "signed_by": {"works": len(ws), "read": len(seen),
+                      "by": Counter(signed[w["key"]] for w in seen).most_common(),
+                      "by_sector": {s_: sum(1 for w in seen if w["sector"] == s_) for s_ in sorted({w["sector"] for w in ws})}},
+    }
+
+
+def promise_facts():
+    """Budget promises vs tenders, as published in NUMBERS.md (N11). Not human-reviewed."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check_numbers", HERE / "pipeline" / "check_numbers.py")
+    cn = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cn)
+    E = cn.EXPECTED
+    v = {i: n for i, _, n in cn.N11_VERDICTS}
+    return {"promises": E["N11 budget works promises, five speeches"],
+            "tendered": E["N11l promises with a tender of some kind"],
+            "named_or_same_kind": v["N11a"] + v["N11b"],
+            "before_speech_only": v["N11d"], "recalled": v["N11f"],
+            "none_found": v["N11h"], "not_tender_item": v["N11i"], "too_broad": v["N11j"],
+            "by_gba_bsmile_bbmp": E["N11m of which tendered by GBA, B-SMILE or BBMP"],
+            "cr_before_speech_only": E["N11n Rs crore promised, tendered before the speech only"],
+            "cr_recalled": E["N11o Rs crore promised, tendered then recalled"],
+            "cr_none_found": E["N11p Rs crore promised, no tender found"],
+            "park_tenders_recalled": E["N11q park-maintenance tenders since 1 Apr 2026, recalled"],
+            "reviewed_by_person": False, "ids": "N11, N11a-q"}
+
+
+def bsmile_facts(tn):
+    """B-SMILE (Bengaluru Smart Infrastructure Limited) tenders on KPPP, from the Tendersir copy."""
+    b = tn[tn.department == "Bengaluru Smart Infrastructure Limited"]
+    st = b.status.astype(str).str.upper()
+    return {"tenders": len(b), "awarded": int((st == "AWARDED").sum()),
+            "recalled": int((st == "RECALLED").sum()),
+            "first": str(b.publishedDate.min())[:10], "last": str(b.publishedDate.max())[:10],
+            "as_of": "2026-10-29", "ids": "N13, N13a, N13b"}
+
+
 def answer_facts(works):
     """City-wide figures that the question pages quote."""
     ws = list(works.values())
@@ -368,7 +456,7 @@ def main():
     # --- bills -----------------------------------------------------------
     pay = pd.read_parquet(PAYMENTS, columns=[
         "job_number", "work_description", "contractor_name", "gross_amount", "rtgs_date",
-        "rtgs_number", "bill_type", "budget_head", "approver_name", "approval_date",
+        "rtgs_number", "bill_type", "budget_head", "category", "approver_name", "approval_date",
         "ward_scheme", "ward_number", "ward_name", "zone", "files", "work_order_date"])
     pay = pay[pay.job_number.isin(jobs)].copy()
     pay["gross"] = pd.to_numeric(pay.gross_amount, errors="coerce").fillna(0).round().astype("int64")
@@ -441,6 +529,7 @@ def main():
 
     # ---------------------------------------------------------------- works
     works, rows_by_ward = {}, defaultdict(list)
+    money_rows, signed = [], {}     # for the start page's money story
     city = defaultdict(lambda: Counter())
     expanded = []
     for r in jl.to_dict("records"):
@@ -632,6 +721,10 @@ def main():
                                                         "nagarothana": bool(re.search(r"nagarothana|nagarotthana", official or "", re.I))})
                 if x["paid_on"]:
                     gross_paid += int(x["gross"])
+                    money_rows.append({"work": key, "sector": sector, "rs": int(x["gross"]),
+                                       "category": re.sub(r"\s+", " ", s(x.get("category")) or "") or "Category not printed",
+                                       "head": (f"{code}: {BUDGET_HEADS[code]}" if code in BUDGET_HEADS else
+                                                f"{code}: {official}" if code and official else code or official or "Head not printed")})
                 ev.append(event("bill", x["paid_on"], f"Bill paid ({s(x.get('bill_type')) or 'bill'})" if x["paid_on"]
                                 else f"Bill raised, not yet paid ({s(x.get('bill_type')) or 'bill'})",
                                 value=int(x["gross"]) or None,
@@ -712,6 +805,15 @@ def main():
             "documents": documents_for(b),
         }
         works[key] = rec
+        if sector == "roads":
+            sig = [s(x.get("sanctioning_authority")) for x in sn.get(j, [])
+                   if x.get("read_status") == "read" and s(x.get("is_this_jobs_work")) == "yes"]
+            if rec["sanction_read"]:
+                signed[key] = signer_of(sig)
+        else:
+            docs = [v["doc"] for v in pstate.get(j, []) if v["slot"] == "WO-2" and v["doc"].get("document_type") != "other"]
+            if docs:
+                signed[key] = signer_of([s(d.get("sanctioning_authority") or d.get("sanction_authority") or d.get("sanction_ing_authority")) for d in docs])
         city[sector]["works"] += 1
         city[sector]["paid_rs"] += gross_paid
         city[sector][status] += 1
@@ -834,11 +936,14 @@ def main():
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
             "learn": learn, **answer_facts(works),
+            "story": {**story_facts(works, money_rows, signed),
+                      "promises": promise_facts(), "bsmile": bsmile_facts(tn)},
             "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026",
                         "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
                         "documents": "BBMP IFMS uploaded documents, read by a model",
                         "tenders": "Tendersir copy of KPPP, 29 Oct 2026; tender files from KPPP",
                         "wards": "GBA 369 wards (OpenCity 2025); old wards 198/243/225 by area overlap"}}
+    assert meta["story"]["categories"]["total_rs"] == city_paid == meta["story"]["heads"]["total_rs"], "money story must add up to city paid"
     dump(OUT / "meta.json", meta)
 
     # privacy and shape checks over everything written

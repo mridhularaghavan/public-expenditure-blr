@@ -15,7 +15,7 @@ export async function vSitemap(p, main) {
   const [M, C] = await Promise.all([get('meta.json'), get('coming.json').catch(() => null)]);
   const corps = C ? ORDER.filter(k => C.corporations[k]?.length) : [];
   const sections = [
-    ['Explore', [['#/', 'Start: find a ward or pick a question'], ['#/wards', 'All 369 wards, by corporation'],
+    ['Explore', [['#/', 'Big picture: where the money came from, who approved it, how it was spent'], ['#/wards', 'All 369 wards, by corporation'],
       ['#/coming', 'Awarded works'], ...corps.map(k => [`#/coming/${k}`, `Awarded works: ${CORPS[k] || k}`])]],
     ['Questions', QUESTIONS.map(q => [`#/q/${q.id}`, q.q])],
     ['Big picture', [['#/big', 'Public works across Bengaluru']]],

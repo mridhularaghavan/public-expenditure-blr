@@ -137,26 +137,10 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .st-paid{background:transparent;box-shadow:inset 0 0 0 2px var(--pending)}
 
 /* ---- home ---- */
-.home-head h1{font-size:var(--fs-6);line-height:1.08;letter-spacing:-.03em;margin-top:var(--s5);max-width:14em}
-.home-grid{display:grid;gap:var(--s6)}
-.finder{margin:0}
-.finder h2,.asks h2{margin-top:0}
 .field{display:flex;align-items:center;gap:var(--s2);background:var(--paper);border-radius:var(--r-control);padding:0 var(--s4);min-height:50px;box-shadow:inset 0 0 0 1px var(--rule-2)}
 .field:focus-within{box-shadow:inset 0 0 0 2px var(--navy)}
 .field input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);min-width:0;padding:var(--s3) 0}
 .field input:focus{outline:none}
-.hits{list-style:none;margin:var(--s2) 0 0;padding:0}
-.hits:empty{display:none}
-.hits a{display:block;padding:var(--s3) 0;text-decoration:none;border-bottom:1px solid var(--rule)}
-.hits b{font-weight:600}
-.hit-sub{display:block;font-size:var(--fs-2);color:var(--gray)}
-.oldhit{padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
-.hit-wards{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);margin-top:var(--s1)}
-.hit-wards a{display:inline-flex;align-items:center;min-height:36px;font-size:var(--fs-2);font-weight:500;text-underline-offset:3px}
-.nohit{padding:var(--s3) 0;color:var(--gray);font-size:var(--fs-2)}
-.finder-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s3)}
-.cityfold{margin-top:var(--s4)}
-.facts-line{font-size:var(--fs-2);color:var(--gray);margin-top:var(--s5)}
 
 /* ---- wards list ---- */
 .wardlist{list-style:none;margin:0;padding:0}
@@ -335,20 +319,6 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .prose th{border-top:0;color:var(--gray);font-weight:500}
 .about section{scroll-margin-top:72px}
 
-/* ---- home city map ---- */
-.citywrap{padding:var(--s2) 0}
-.citymap{display:block;width:100%;height:auto;max-height:70vh}
-.citymap path{fill:var(--map-city);stroke:var(--page);stroke-width:.8;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .12s}
-.citymap path:hover{fill:var(--rule-2)}
-.citymap[data-corp="central"] path:not([data-corp="central"]),
-.citymap[data-corp="east"] path:not([data-corp="east"]),
-.citymap[data-corp="north"] path:not([data-corp="north"]),
-.citymap[data-corp="south"] path:not([data-corp="south"]),
-.citymap[data-corp="west"] path:not([data-corp="west"]){opacity:.35}
-.citymap path.on{fill:var(--navy);stroke:var(--navy);stroke-width:3;opacity:1}
-.pick{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;min-height:64px;border-top:1px solid var(--rule)}
-.pick b{display:block}
-.pick .hint{display:block}
 
 /* ---- footer ---- */
 .foot{border-top:1px solid var(--rule);font-size:var(--fs-2);color:var(--gray)}
@@ -383,7 +353,7 @@ h3.sh .tile .ic{width:18px;height:18px}
 .stats dt{display:flex;align-items:center;gap:6px;font-size:var(--fs-1);color:var(--gray)}
 .stats dt .ic{color:var(--navy)}
 .stats dd{margin:var(--s1) 0 0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
-.wardhead .fold summary .ic,.cityfold summary .ic,.w-main .fold summary .ic{color:var(--navy)}
+.wardhead .fold summary .ic,.w-main .fold summary .ic{color:var(--navy)}
 
 .timenav a{padding-left:var(--s2);padding-right:var(--s2);border-radius:10px 10px 0 0}
 .timenav a b{display:flex;align-items:center;gap:6px}
@@ -447,7 +417,6 @@ h3.sh .tile .ic{width:18px;height:18px}
 /* ---- desktop: side-by-side where it helps ---- */
 @media (min-width:960px){
   :root{--fs-6:42px}
-  .home-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s7);align-items:start}
   .cols{grid-template-columns:minmax(0,1fr) 22rem;gap:var(--s7);align-items:start}
   .mapfold>summary{display:none}
   .work-page{display:grid;grid-template-columns:minmax(0,1fr) 22rem;column-gap:var(--s7);align-items:start}

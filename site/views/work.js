@@ -26,7 +26,7 @@ export async function vWork(p, main) {
   const wname = k => WL.wards.find(x => x.key === k)?.name || k;
   const W = w.in_ward ? { name: wname(w.in_ward) } : null;
   const backWard = sessionStorage.getItem('lastWard');
-  const back = backWard ? `<a class="backbar" href="${esc(backWard)}">${icon('back')}<span>Back to ward</span></a>` : `<a class="backbar" href="#/">${icon('back')}<span>Find your area</span></a>`;
+  const back = backWard ? `<a class="backbar" href="${esc(backWard)}">${icon('back')}<span>Back to ward</span></a>` : `<a class="backbar" href="#/wards">${icon('back')}<span>Find your ward</span></a>`;
 
   const paidBills = w.events.filter(e => e.type === 'bill' && e.date);
   const maxBill = Math.max(1, ...paidBills.map(e => e.value || 0));

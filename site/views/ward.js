@@ -69,7 +69,7 @@ export async function vWard(p, main) {
       <h1>${esc(name)}</h1>
       ${W.name_kn ? `<p class="kn" lang="kn">${esc(placeName(W.name_kn))}</p>` : ''}
       <p class="admin">${admin}</p>
-      <a class="pill" href="#/">${icon('search')}<span>Change location</span></a>
+      <a class="pill" href="#/wards">${icon('search')}<span>Change ward</span></a>
       <dl class="v2-stats">
         <div><dd>${all.length}</dd><dt>recorded ${all.length === 1 ? 'work' : 'works'}</dt></div>
         <div><dd>${money(sum(all), { short: true })}</dd><dt>paid, gross</dt></div>

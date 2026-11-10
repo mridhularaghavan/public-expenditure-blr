@@ -1,10 +1,10 @@
-import { get, esc, icon, money, niceDate, SECTORS, STATUS, CORPS, TODAY, learnLink, setTitle, awardWindow, SECTOR_ICON } from '../ui.js';
+import { get, esc, icon, money, niceDate, SECTORS, CORPS, TODAY, learnLink, setTitle, awardWindow } from '../ui.js';
 import { QUESTIONS } from './home.js';
 
 export async function vBig(p, main) {
-  setTitle('Big picture');
-  const [M, C] = await Promise.all([get('meta.json'), get('coming.json').catch(() => null)]);
-  const coming = C ? Object.values(C.corporations).reduce((a, v) => a + v.length, 0) : null;
+  setTitle('');
+  const M = await get('meta.json');
+  const S = M.story, P = S.promises, B = S.bsmile, G = S.signed_by;
   const secs = Object.keys(SECTORS).filter(s => M.city[s]).sort((a, b) => M.city[b].paid_rs - M.city[a].paid_rs);
   const works = secs.reduce((a, s) => a + M.city[s].works, 0);
   const sumOf = k => secs.reduce((a, s) => a + (M.city[s][k] || 0), 0);
@@ -12,29 +12,65 @@ export async function vBig(p, main) {
   const crore = Math.round(M.city_paid_rs / 1e7).toLocaleString('en-IN');
   const doneRs = sumOf('paid_rs_finished') + sumOf('paid_rs_guarantee');
   const n = x => x.toLocaleString('en-IN');
+  const here = '#/';
   const sec = (id, kick, h, body, cls = '') => `
     <section class="v2-sec ${cls}" id="${id}" aria-labelledby="h-${id}"><div class="v2-in">
       <p class="kick"><i class="dot" aria-hidden="true"></i>${kick}</p>
       <h2 id="h-${id}">${h}</h2>
       ${body}
     </div></section>`;
+  // A bar list. Bars are scaled to the largest row; the figure carries the meaning.
+  const bars = (rows, val, fig, sub) => {
+    const max = Math.max(...rows.map(val));
+    return `<ul class="bars">${rows.map(r => `<li${r.rest ? ' class="rest"' : ''}>
+      <span class="b-l">${r.html || esc(r.label)}${sub(r) ? `<small>${sub(r)}</small>` : ''}</span>
+      <span class="b-v num">${fig(r)}</span>
+      <span class="b-t" aria-hidden="true"><i style="width:${Math.max(1, 100 * val(r) / max).toFixed(1)}%"></i></span></li>`).join('')}</ul>`;
+  };
+  const restLabel = (r, what) => r.rest ? `${r.label} ${what}` : null;
+  const cats = S.categories.rows.map(r => ({ ...r, label: restLabel(r, 'categories') || r.label }));
+  const heads = S.heads.rows.map(r => {
+    if (r.rest) return { ...r, label: restLabel(r, 'heads') };
+    const [code, ...rest] = r.label.split(': ');
+    const name = rest.join(': ').replace(/\.$/, '');
+    return { ...r, label: name, html: `${code === 'P3877' ? `<a class="textlink" href="#/q/amrutha">${esc(name)}</a>` : esc(name)}`, code };
+  });
 
   main.innerHTML = `
   <article class="v2 big">
     <header class="v2-in v2-hero">
       <p class="kick">Bengaluru · public works · bills to ${niceDate(M.bills_to)}</p>
-      <h1>Public works across Bengaluru</h1>
-      <p class="lede">Every road, park, lake, drain, streetlight and water-supply work that BBMP and the city corporations paid bills for, from ${niceDate(M.bills_from)}. Each work is counted once here, even where it appears on several ward pages.</p>
+      <h1>Where Bengaluru's public works money came from, and where it went</h1>
+      <p class="lede">Roads, parks, lakes, drains, streetlights and water supply paid for by BBMP and the city corporations, from ${niceDate(M.bills_from)}. Who approved the spending, how it was spent, and whether this year's budget promises reached a tender.</p>
       <dl class="v2-stats">
         <div><dd>${money(M.city_paid_rs, { short: true })}</dd><dt>paid in bills, gross</dt></div>
         <div><dd>${n(works)}</dd><dt>works with bills</dt></div>
         <div><dd>${n(M.contractor_names)}</dd><dt>contractor names on the bills</dt></div>
-        <div><dd>${coming == null ? '–' : n(coming)}</dd><dt>works awarded ${C ? esc(awardWindow(C)) : 'recently'}</dt></div>
+        <div><dd>${n(P.promises)}</dd><dt>works promised in the 2026-27 budget speeches</dt></div>
       </dl>
-      <div class="v2-btns"><a class="pill dark" href="#/">Go to your ward</a><a class="pill" href="#where">Where the money went ↓</a></div>
+      <div class="v2-btns"><a class="pill dark" href="#/wards">Find your ward</a><a class="pill" href="#money">Start the story ↓</a></div>
     </header>
 
-    ${sec('where', 'Where the money went', `Where ₹${crore} crore of public works bills went`, `
+    ${sec('money', '1 · Where the money came from', 'Which funds and budget lines paid the bills', `
+      <p class="lede">Each bill is filed under a <b>payment category</b>, such as a state grant or the corporation's own fund. It is also charged to a <b>budget head</b>: a line in the city budget. Both are printed on the bill.</p>
+      <div class="two">
+        <div><h3>By payment category</h3>${bars(cats, r => r.paid_rs, r => cr(r.paid_rs), r => `${n(r.works)} works`)}</div>
+        <div><h3>By budget head</h3>${bars(heads, r => r.paid_rs, r => cr(r.paid_rs), r => `${r.code ? esc(r.code) + ' · ' : ''}${n(r.works)} works`)}</div>
+      </div>
+      <p class="note">One state grant, <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> (head P3877), paid ${cr(S.heads.rows[0].paid_rs)} of the ₹${crore} crore here. The ward's own road budget (P3726) paid for the most works, but in small amounts.</p>
+      <p class="fine">${n(S.categories.kinds)} payment categories and ${n(S.heads.kinds)} budget heads appear on the bills. Names are as BBMP prints them. A work paid from two heads is split between them, so each list adds up to ₹${crore} crore. Source: BBMP payment records (IFMS).</p>`)}
+
+    ${sec('approved', '2 · Who approved it', 'Who signed the order that approved each work', `
+      <p class="lede">Before a work starts, a <b>sanction order</b> approves it and its cost. The more a work costs, the more senior the office that must sign. We read this order for <b>${n(G.read)} of ${n(G.works)}</b> works. The list shows the most senior office that signed.</p>
+      ${bars(G.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
+      <p class="note">BBMP has had no elected council since September 2020. In that time, an administrator appointed by the state took the council's decisions. Some Standing Committee orders say the administrator used the committee's powers.</p>
+      <p class="fine">An AI model read each order. We grouped the titles it read; a person has not checked them. For the other works, we have not read a sanction order. That does not mean there was none.</p>
+      <ul class="v2-qlinks">
+        <li><a href="#/q/why-built">${icon('question')}<span>Who asked for each work: an engineer, the council, an MLA?</span>${icon('next')}</a></li>
+        <li><a href="#/how/approval-powers?from=${encodeURIComponent(here)}">${icon('stamp')}<span>Which office may approve how much</span>${icon('next')}</a></li>
+      </ul>`, 'paper')}
+
+    ${sec('spent', '3 · How it was spent', `Where ₹${crore} crore of public works bills went`, `
       <p class="lede">Roads took most of it. The second split shows how much of the money went to works with a completion record.</p>
       <div class="sk" id="sk"></div>
       <div class="cap"><span class="fine"><span class="wide">Hover a flow to follow it. </span>₹ crore, gross bills paid, ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}.</span><span class="fine">Source: BBMP payment records (IFMS) and completion documents read by AI.</span></div>
@@ -42,24 +78,41 @@ export async function vBig(p, main) {
         <div><b>${Math.round(100 * doneRs / M.city_paid_rs)}%</b><span>of the money went to works with a completion record</span></div>
         <div><b>${n(sumOf('paid'))}</b><span>works paid with no completion record. That does not mean they were left unfinished.</span></div>
         <div><b>${n(M.works_without_ward)}</b><span>works recorded against a department, such as the lakes division, not a ward. They appear on no ward page.</span></div>
-      </div>`)}
-
-    ${sec('sectors', 'By sector', 'What each sector was paid, and what is recorded as completed', `
-      <p class="lede">"Completed" means a completion document gives a date. A repair period running means the contractor must still fix defects at their own cost.</p>
+      </div>
+      <details class="more"><summary>Each sector, in a table</summary>
       <table class="gapt stack">
         <thead><tr><th>Sector</th><th class="r">Works</th><th class="r">Paid</th><th class="r">Completed</th><th class="r">Repair running</th><th class="r">No completion record</th></tr></thead>
         <tbody>${secs.map(s => { const c = M.city[s]; return `<tr><td><b>${SECTORS[s]}</b></td><td class="r num" data-l="Works">${n(c.works)}</td><td class="r num" data-l="Paid">${cr(c.paid_rs)}</td>
           <td class="r num" data-l="Completed">${n(c.finished || 0)}</td><td class="r num" data-l="Repair running">${n(c.guarantee || 0)}</td><td class="r num" data-l="No completion record">${n(c.paid || 0)}</td></tr>`; }).join('')}</tbody>
       </table>
-      <p class="fine">Playgrounds are not included: we have no playground records yet. Drains, streetlights and water supply were added on 8 Nov 2026 and are not yet reviewed by a person.</p>`)}
+      <p class="fine">"Completed" means a completion document gives a date. A repair period running means the contractor must still fix defects at their own cost. Playgrounds are not included: we have no playground records yet.</p></details>`)}
 
-    ${sec('awarded', 'Coming next', 'Works awarded to a contractor', `
-      <p class="lede">${coming == null ? 'The awarded-works data did not load. This does not mean no works were awarded.' : `${n(coming)} road, park and lake works were awarded ${esc(awardWindow(C))}.`} The records give the time allowed to build each one, not a start date.</p>
-      <a class="pill" href="#/coming">See awarded works by corporation</a>`)}
+    ${sec('promises', '4 · Promises and tenders', 'Did this year\'s budget promises reach a tender?', `
+      <p class="draft"><b>Early finding, being checked.</b> A model and a set of rules matched each promise to tenders. A person has not checked every match yet.</p>
+      <p class="lede">In the 2026-27 budget speeches, the five city corporations promised <b>${n(P.promises)}</b> works. We looked for a tender for each one on the state portal, KPPP, up to 29 Oct 2026.</p>
+      <ol class="funnel">
+        <li><b class="num">${n(P.promises)}</b><span>works promised</span></li>
+        <li><b class="num">${n(P.tendered)}</b><span>have a tender of some kind</span></li>
+        <li><b class="num">${n(P.named_or_same_kind)}</b><span>match the named work, or the same kind of work</span></li>
+      </ol>
+      <div class="facts">
+        <div><b>₹${n(P.cr_before_speech_only)} cr</b><span>promised for works whose only tender came <em>before</em> the speech.</span></div>
+        <div><b>₹${n(P.cr_recalled)} cr</b><span>promised for works that were tendered, then recalled.</span></div>
+        <div><b>₹${n(P.cr_none_found)} cr</b><span>promised for works with no tender found. ${n(P.none_found)} promises in all.</span></div>
+      </div>
+      <p class="note">${n(P.park_tenders_recalled)} park-maintenance tenders that the corporations published from 9 Jun to 16 Jul 2026 now show as recalled. ${n(P.by_gba_bsmile_bbmp)} of the ${n(P.tendered)} tendered promises were tendered by GBA, <a class="textlink" href="#bsmile">B-SMILE</a> or BBMP, not by the corporation that made the promise.</p>
+      <p class="fine">"No tender found" does not prove there is no tender. A work can sit inside a broad ward package. ${n(P.not_tender_item)} promises are not tender items (staff, training, grants, land) and ${n(P.too_broad)} are too broad to match. Rupee figures add the amounts each speech prints. Sources: the five 2026-27 budget speeches; KPPP tender records (Tendersir copy).</p>`, 'paper')}
 
-    ${sec('questions', 'Questions you may have', 'Start with a question', `
-      <ul class="v2-qlinks">${QUESTIONS.map(q => `<li><a href="#/q/${q.id}">${icon(q.icon)}<span>${esc(q.q)}</span>${icon('next')}</a></li>`).join('')}</ul>
-      <p class="fine">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>`, 'paper')}
+    ${sec('bsmile', 'Who is who', 'What is B-SMILE?', `
+      <p class="lede"><b>B-SMILE</b> is Bengaluru Smart Infrastructure Limited, a company under the Greater Bengaluru Authority. It runs big projects, such as flyovers and corridors. The city corporations do maintenance and small works.</p>
+      <div class="facts">
+        <div><b>${n(B.tenders)}</b><span>tenders it published on KPPP, ${niceDate(B.first)} to ${niceDate(B.last)}</span></div>
+        <div><b>${n(B.awarded)}</b><span>of them awarded by ${niceDate(B.as_of)}, all small: office interiors, engineers and a consultant</span></div>
+        <div><b>${n(B.recalled)}</b><span>recalled, including the Outer Ring Road works from Silk Board to K.R. Puram</span></div>
+      </div>
+      <p class="fine">B-SMILE does not appear as a paying office in the bills above. Its tenders are not yet in this site's lists of awarded works. ${learnLink('b-smile', 'More about B-SMILE', here)}</p>`)}
+
+    <p class="v2-in fine endnote">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
   </article>`;
 
   const { sankey } = await import('../sankey.js');
@@ -72,7 +125,10 @@ export async function vBig(p, main) {
     leftTitle: 'Paid, by sector', rightTitle: 'Paid, by completion record',
     fmt: cr,
   });
-  main.querySelector('a[href="#where"]').addEventListener('click', e => { e.preventDefault(); main.querySelector('#where').scrollIntoView({ behavior: 'smooth' }); });
+  main.querySelectorAll('a[href^="#"]:not([href^="#/"])').forEach(a => a.addEventListener('click', e => {
+    const t = main.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  }));
 }
 
 const total = M => Object.values(M.city).reduce((a, c) => a + c.works, 0);
@@ -184,12 +240,12 @@ export async function vQuestion(p, main) {
   const here = `#/q/${id}`;
   main.innerHTML = `
   <article class="page narrow question">
-    <a class="backbar" href="#/">${icon('back')}<span>Start</span></a>
+    <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
     <h1>${esc(q.q)}</h1>
     <p class="lead">${esc(A.a)}</p>
     <p class="figure">${esc(A.fig)}</p>
     ${A.body || ''}
-    <p class="toolbar">${A.ward ? `<a class="btn" href="#/">${icon('pin')}<span>See this in your ward</span></a>` : ''}
+    <p class="toolbar">${A.ward ? `<a class="btn" href="#/wards">${icon('pin')}<span>See this in your ward</span></a>` : ''}
     ${A.link ? `<a class="btn" href="${A.link[0]}"><span>${esc(A.link[1])}</span></a>` : ''}</p>
     <p>${learnLink(A.learn[0], A.learn[1], here)}</p>
   </article>`;

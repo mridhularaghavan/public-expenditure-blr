@@ -181,6 +181,70 @@ Internal only until reviewed. One repeated promise is left out of every row.
 - N11q: title says maintenance and park or horticulture. The data shows when
   each was published, not when it was recalled.
 
+## Money story on the start page: payment categories, budget heads, who signed
+
+Added 10 Nov 2026. Base: every work on the public site, six sectors (roads,
+drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
+`build_site.py` into `data/site/meta.json` `story`. Not the 2,133 road base.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N12 | 8,626 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
+| N12a | 4,267 | Works on the public site (a job number plus its paying office), six sectors | same |
+| N12b | 2,271 | Rs crore paid under payment category “GOKN - Ward” (345 works) | of N12 |
+| N12c | 1,102 | Rs crore paid under payment category “Corp_GOK Fund” (284 works) | of N12 |
+| N12d | 1,003 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (177 works) | of N12 |
+| N12e | 822 | Rs crore paid under payment category “Amrutha Nagrothana” (200 works) | of N12 |
+| N12f | 670 | Rs crore paid under payment category “Corp_Corporation Fund” (1,234 works) | of N12 |
+| N12g | 288 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (62 works) | of N12 |
+| N12h | 2,470 | Rs crore paid under payment categories outside the top six (2,920 works) | of N12 |
+| N12i | 59 | Payment categories printed on the bills of N12a | of N12a |
+| N12j | 4,288 | Rs crore paid from budget head P3877 (333 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12k | 1,367 | Rs crore paid from budget head P3879 (90 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12l | 561 | Rs crore paid from budget head P3726 (1,874 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12m | 331 | Rs crore paid from budget head P3867 (26 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12n | 284 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12o | 228 | Rs crore paid from budget head P3803 (93 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12p | 1,569 | Rs crore paid from budget heads outside the top six (1,787 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12q | 71 | Budget heads printed on the bills of N12a | of N12a |
+
+- Counted bill by bill. A work paid from two heads splits across them, so
+  N12b–h and N12j–p each add up to N12 (the checker asserts it).
+- Category and head names are as BBMP prints them on the bill.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N14 | 1,617 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
+| N14a | 513 | Works whose most senior sanction signer is: Commissioner | of N14 |
+| N14b | 405 | Works whose most senior sanction signer is: Executive Engineer | of N14 |
+| N14c | 269 | Works whose most senior sanction signer is: Chief Engineer | of N14 |
+| N14d | 105 | Works whose most senior sanction signer is: Chief Commissioner | of N14 |
+| N14e | 84 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
+| N14f | 82 | Works whose most senior sanction signer is: Not printed, or not readable | of N14 |
+| N14g | 75 | Works whose most senior sanction signer is: State government | of N14 |
+| N14h | 69 | Works whose most senior sanction signer is: Administrator | of N14 |
+| N14i | 15 | Works whose most senior sanction signer is: Superintending Engineer | of N14 |
+
+- The signer is the title printed on the order, read by a model, grouped by
+  a fixed word list (English and Kannada) in `build_site.py` `SIGNERS`. A
+  work with several orders counts under its most senior signer. Not
+  human-reviewed.
+- No elected council since Sep 2020. Some Standing Committee orders say the
+  administrator used the committee's powers.
+
+## B-SMILE tenders
+
+B-SMILE = Bengaluru Smart Infrastructure Limited, a company under GBA for big
+projects. Its tenders are **not** in N7 or the awarded lists: the issuer
+filter there does not match its name.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N13 | 74 | Tenders by Bengaluru Smart Infrastructure Limited (B-SMILE) on KPPP, published 5 Jul 2025 – 28 Oct 2026 | `data/tenders_2026-10-29.parquet` |
+| N13a | 3 | Of N13, status Awarded | of N13 |
+| N13b | 17 | Of N13, status Recalled | of N13 |
+
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -191,6 +255,7 @@ Internal only until reviewed. One repeated promise is left out of every row.
 
 | Date | Change | Why |
 |---|---|---|
+| 10 Nov 2026 | Added N12–N12q (money by payment category and budget head, all site works), N13–N13b (B-SMILE tenders), N14–N14i (who signed the sanction). Budget-head totals now counted bill by bill; the old work-level head table credited a work's full amount to every head | Start page becomes the money story
 | 10 Nov 2026 | Added N11–N11q: budget speech promises 2026-27 vs tenders (`pipeline/budget_promises/`). Not human-reviewed | New wiki page, Budget promises |
 | 8 Nov 2026 | Added N10a–N10u: drains, streetlights and water documents read and tender links (`pipeline/sectors_next/`, other Mac). Same document rule as that run | The three sectors are now on the public ward pages |
 | 8 Nov 2026 | N7 214 → 218, N7a 175 → 177. Source data unchanged; the sector rule changed. The KPPP topic "Park & Garden" no longer makes a tender a park or blocks "road"; only "park", "open gym", "playground" or "children's equipment" in the text does (`run_awarded.py`) | The topic fired on place names ("Sommanna garden", "Javarayaiah Garden"), hiding road packages under Parks |

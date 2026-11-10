@@ -9,7 +9,7 @@ export async function vComing(p, main) {
     setTitle('Awarded works');
     main.innerHTML = `
     <section class="page narrow">
-      <a class="backbar" href="#/">${icon('back')}<span>Start</span></a>
+      <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
       <h1>Awarded works</h1>
       <p class="lead">Road, park and lake works awarded ${esc(awardWindow(C))}. Only works with a chosen contractor are listed. Open tenders are not included.</p>
       <p>The records give the time allowed to build, not a start date. We do not know whether construction has started.</p>

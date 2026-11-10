@@ -14,7 +14,7 @@
 //   #/q/<id>                a question
 //   #/sitemap               every page, in one list
 import { esc } from './ui.js';
-import { vHome, vWards } from './views/home.js';
+import { vWards } from './views/home.js';
 import { vWard } from './views/ward.js';
 import { vWork } from './views/work.js';
 import { vLearnList, vLearn } from './views/learn.js';
@@ -39,11 +39,14 @@ function parse() {
 }
 
 const ROUTES = {
-  '': [vHome, 'explore'], wards: [vWards, 'explore'], ward: [vWard, 'explore'],
-  work: [vWork, 'explore'], coming: [vComing, 'explore'], big: [vBig, 'big'],
-  how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
-  learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), 'how'],
-  map: [vMap, 'map'], about: [vAbout, 'about'], q: [vQuestion, 'explore'], sitemap: [vSitemap, ''],
+  // Menu (10 Nov 2026): Big picture (the start page), Map, About. The other
+  // routes stay as deep links; the old Explore start page is on branch
+  // archive/homepage-explore-2026-11-10.
+  '': [vBig, 'big'], big: [vBig, 'big'], map: [vMap, 'map'], about: [vAbout, 'about'],
+  wards: [vWards, ''], ward: [vWard, ''], work: [vWork, ''], coming: [vComing, ''],
+  how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
+  learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
+  q: [vQuestion, ''], sitemap: [vSitemap, ''],
 };
 
 let seq = 0;

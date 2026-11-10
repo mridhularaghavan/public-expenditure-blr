@@ -63,7 +63,7 @@ export async function vMap(p, main) {
         </div>
       </div>
     </div>
-    <p class="ma-note fine">Only works whose Road History sheet gives a line can be placed. Most works are known only to their ward: <a href="#/">find them by ward</a>. A line shows where the sheet says the work was done. It is not a survey.</p>
+    <p class="ma-note fine">Only works whose Road History sheet gives a line can be placed. Most works are known only to their ward: <a href="#/wards">find them by ward</a>. A line shows where the sheet says the work was done. It is not a survey.</p>
   </section>`;
 
   const [L, M] = await Promise.all([loadLeaflet(), get('map.json')]);

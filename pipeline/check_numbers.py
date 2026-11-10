@@ -84,6 +84,42 @@ EXPECTED.update({"N11k promises with verdict set by hand": 153,
                  "N11p Rs crore promised, no tender found": 1055,
                  "N11q park-maintenance tenders since 1 Apr 2026, recalled": 307})
 
+# N12-N14: the start page's money story (10 Nov 2026), counted from the built
+# site data, and B-SMILE tenders, counted from the tender table.
+EXPECTED.update({
+    "N12 Rs crore gross paid, works on the site": 8626,
+    "N12a works on the site": 4267,
+    "N12b Rs crore by payment category: GOKN - Ward": 2271,
+    "N12c Rs crore by payment category: Corp_GOK Fund": 1102,
+    "N12d Rs crore by payment category: GOK-Commissioner Discretionary Category": 1003,
+    "N12e Rs crore by payment category: Amrutha Nagrothana": 822,
+    "N12f Rs crore by payment category: Corp_Corporation Fund": 670,
+    "N12g Rs crore by payment category: GBA_GOK CC Discretionary Category": 288,
+    "N12h Rs crore by payment category: 53 other": 2470,
+    "N12i payment categories on site bills": 59,
+    "N12j Rs crore by budget head: P3877": 4288,
+    "N12k Rs crore by budget head: P3879": 1367,
+    "N12l Rs crore by budget head: P3726": 561,
+    "N12m Rs crore by budget head: P3867": 331,
+    "N12n Rs crore by budget head: P2902": 284,
+    "N12o Rs crore by budget head: P3803": 228,
+    "N12p Rs crore by budget head: 65 other": 1569,
+    "N12q budget heads on site bills": 71,
+    "N13 B-SMILE tenders on KPPP, to 29 Oct 2026": 74,
+    "N13a B-SMILE tenders awarded": 3,
+    "N13b B-SMILE tenders recalled": 17,
+    "N14 works with their own sanction order read": 1617,
+    "N14a most senior sanction signer: Commissioner": 513,
+    "N14b most senior sanction signer: Executive Engineer": 405,
+    "N14c most senior sanction signer: Chief Engineer": 269,
+    "N14d most senior sanction signer: Chief Commissioner": 105,
+    "N14e most senior sanction signer: Council or Standing Committee": 84,
+    "N14f most senior sanction signer: Not printed, or not readable": 82,
+    "N14g most senior sanction signer: State government": 75,
+    "N14h most senior sanction signer: Administrator": 69,
+    "N14i most senior sanction signer: Superintending Engineer": 15,
+})
+
 
 def count() -> dict[str, int]:
     c = {}
@@ -175,14 +211,37 @@ def count() -> dict[str, int]:
           & (t.publishedDate.astype(str).str[:10] >= "2026-04-01")]
     park = t.title.str.contains("maint", case=False, na=False) & t.title.str.contains(r"\bparks?\b|horticulture", case=False, na=False)
     c["N11q park-maintenance tenders since 1 Apr 2026, recalled"] = int((park & (t.status == "RECALLED")).sum())
+
+    # N12, N14: from data/site/meta.json, built by build_site.py.
+    M = json.loads((MAP / "data" / "site" / "meta.json").read_text())
+    S = M["story"]
+    c["N12 Rs crore gross paid, works on the site"] = round(M["city_paid_rs"] / 1e7)
+    c["N12a works on the site"] = sum(v["works"] for v in M["city"].values())
+    for name, rows, kinds, first, kind_id in (("payment category", S["categories"]["rows"], S["categories"]["kinds"], "b", "N12i payment categories on site bills"),
+                                              ("budget head", S["heads"]["rows"], S["heads"]["kinds"], "j", "N12q budget heads on site bills")):
+        for i, r in enumerate(rows):
+            lab = r["label"] if name == "payment category" or r.get("rest") else r["label"].split(":")[0]
+            c[f"N12{chr(ord(first) + i)} Rs crore by {name}: {lab}"] = round(r["paid_rs"] / 1e7)
+        c[kind_id] = kinds
+    c["N14 works with their own sanction order read"] = S["signed_by"]["read"]
+    for i, (lab, n) in enumerate(S["signed_by"]["by"]):
+        c[f"N14{chr(ord('a') + i)} most senior sanction signer: {lab}"] = n
+    c["_N12 total_rs"] = (S["categories"]["total_rs"], S["heads"]["total_rs"], M["city_paid_rs"])
+
+    # N13: B-SMILE tenders.
+    tb = pd.read_parquet(TOP / "data" / "tenders_2026-10-29.parquet", columns=["department", "status"])
+    tb = tb[tb.department == "Bengaluru Smart Infrastructure Limited"]
+    c["N13 B-SMILE tenders on KPPP, to 29 Oct 2026"] = len(tb)
+    c["N13a B-SMILE tenders awarded"] = int((tb.status.str.upper() == "AWARDED").sum())
+    c["N13b B-SMILE tenders recalled"] = int((tb.status.str.upper() == "RECALLED").sum())
     return c
 
 
 def main():
     got = count()
-    bad = [(k, v, got[k]) for k, v in EXPECTED.items() if got[k] != v]
+    bad = [(k, v, got.get(k)) for k, v in EXPECTED.items() if got.get(k) != v]
     for k in EXPECTED:
-        print(f"{'OK  ' if got[k] == EXPECTED[k] else 'MOVED'} {k}: {got[k]:,}" + ("" if got[k] == EXPECTED[k] else f" (published {EXPECTED[k]:,})"))
+        print(f"{'OK  ' if got.get(k) == EXPECTED[k] else 'MOVED'} {k}: {got.get(k)}" + ("" if got.get(k) == EXPECTED[k] else f" (published {EXPECTED[k]:,})"))
     # Parts must add up to their whole.
     assert got["N2a road only"] + got["N2b mixed road package"] == got["N2 road jobs"]
     assert got["N3 road jobs with a document list"] + got["N3x road jobs with no document list"] == got["N2 road jobs"]
@@ -193,6 +252,8 @@ def main():
     assert got["N9a sector: Roads and footpaths"] == got["N2 road jobs"]
     assert sum(got[f"{i} promises: {v}"] for i, v, _ in N11_VERDICTS) == got["N11 budget works promises, five speeches"], "N11a-j must add up to N11"
     assert sum(got[f"{i} promises: {v}"] for i, v, _ in N11_VERDICTS[:7]) == got["N11l promises with a tender of some kind"], "N11l must equal N11a-g"
+    assert len(set(got["_N12 total_rs"])) == 1, "N12 categories and heads must add up to N12"
+    assert got["N12a works on the site"] >= got["N14 works with their own sanction order read"]
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 

@@ -278,3 +278,30 @@ main:has(> .v2){background:#fff}
   .v2-sec.v2-works{padding-top:104px}
 }
 @media (prefers-reduced-motion:reduce){.v2 *{transition:none!important}.v2 .pill:hover{transform:none}}
+
+/* ---- start page money story (10 Nov 2026) ---- */
+/* bar list: label and figure on one line, the bar under them */
+.v2 .bars{list-style:none;margin:16px 0 24px;padding:0;max-width:720px}
+.v2 .bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:10px 0;border-top:1px solid var(--ln)}
+.v2 .bars .b-l{font-size:15px;line-height:1.35;color:var(--k);overflow-wrap:anywhere}
+.v2 .bars .b-l small{display:block;margin-top:2px;font-size:13px;color:var(--mu)}
+.v2 .bars .b-v{font-size:15px;font-weight:600;white-space:nowrap}
+.v2 .bars .b-t{grid-column:1/-1;height:8px;margin-top:8px;background:var(--ln2)}
+.v2 .bars .b-t i{display:block;height:100%;background:var(--k)}
+.v2 .bars li.rest .b-t i{background:var(--mu)}
+.v2 .two h3{font-size:18px;margin-top:8px}
+/* draft badge: a finding not yet checked by a person */
+.v2 .draft{display:inline-block;max-width:720px;margin:0 0 4px;padding:8px 12px;font-size:14px;line-height:1.45;
+  background:var(--y2);border:1px solid var(--k);color:var(--k)}
+/* three-step funnel: promised, tendered, matched */
+.v2 .funnel{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:0;max-width:720px}
+.v2 .funnel li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--k)}
+.v2 .funnel b{font-size:32px;line-height:1;min-width:3.2ch}
+.v2 .funnel span{font-size:15px;color:var(--k2)}
+.v2 .endnote{padding-block:32px 48px;color:var(--mu)}
+.v2 .more{margin-top:28px}
+@media (min-width:760px){
+  .v2 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .v2 .funnel{grid-template-columns:repeat(3,1fr);gap:24px}
+  .v2 .funnel li{flex-direction:column;gap:6px}
+}

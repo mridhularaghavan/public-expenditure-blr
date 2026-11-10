@@ -70,7 +70,7 @@ export async function vLearn(p, main) {
       </div>
       ${rel.length ? `<aside class="related"><h2 class="fine" style="font-weight:600;margin:0 0 var(--s2)">Related records</h2>
         <ul class="links">${rel.map(([h, t]) => `<li><a href="${h}"><span>${esc(t)}</span>${icon('next')}</a></li>`).join('')}
-        <li><a href="#/"><span>Find your ward</span>${icon('next')}</a></li></ul></aside>` : ''}
+        <li><a href="#/wards"><span>Find your ward</span>${icon('next')}</a></li></ul></aside>` : ''}
     </div>
   </article>`;
   // Contents: open beside the article on a wide screen, folded on a phone.
