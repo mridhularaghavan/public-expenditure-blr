@@ -56,6 +56,11 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   ward", and kept out of totals. 160 of 369 wards then show ₹0 at the top
   (e.g. Austin Town). Accepted: an empty headline is more honest than a
   package counted on three wards.
+- **City page "Who paid" section — 10 Nov 2026.** Two columns: **By budget
+  head** (left) and **Who asked for it** (right, from the sanction order).
+  **Do not show who signed the sanction order.** It is procedural: seniority
+  follows cost. The question that matters to a citizen is who can get a work
+  ordered (citizens, elected representatives, the budget, engineers).
 - Roads, parks and playgrounds are the proposed sector structure. Availability
   and delivery scope remain for the separate scope discussion.
 - Before redesigning, preserve the current version and uncommitted work on a

@@ -67,34 +67,26 @@ export async function vBig(p, main) {
       </table>
       <p class="fine">"Completed" means a completion document gives a date. A repair period running means the contractor must still fix defects at their own cost. Playgrounds are not included: we have no playground records yet. ${n(M.contractor_names)} contractor names appear on these bills.</p>`)}
 
-    ${sec('money', '2 · Who paid and who approved', 'Which budget lines paid, and who sanctioned the works', `
-      <p class="lede">Each bill is charged to a <b>budget head</b>: a line in the city budget. Before a work starts, a <b>sanction order</b> approves it and its cost. The more a work costs, the more senior the office that must sign.</p>
+    ${sec('money', '2 · Who paid and who asked', 'Which budget lines paid, and who asked for the works', `
+      <p class="lede">Each bill is charged to a <b>budget head</b>: a line in the city budget. Before a work starts, a <b>sanction order</b> approves it and its cost. Some orders also say who asked for the work.</p>
       <div class="two">
         <div><h3>By budget head</h3>${bars(heads, r => r.paid_rs, r => cr(r.paid_rs), r => `${r.code ? esc(r.code) + ' · ' : ''}${n(r.works)} works`)}
           <p class="fine">${n(S.heads.kinds)} budget heads appear on the bills. A work paid from two heads is split between them, so the list adds up to ₹${crore} crore.</p></div>
-        <div><h3>Who signed the sanction order</h3>${bars(G.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
-          <p class="fine">The most senior office that signed. We read this order for ${n(G.read)} of ${n(G.works)} works. For the others, we have not read it. That does not mean there was none.</p></div>
+        <div><h3>Who asked for it</h3>${bars(O.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
+          <p class="fine">We read a sanction order for ${n(O.read)} of ${n(O.roads)} road works. ${n(O.stated)} of those orders say who asked. One work can name more than one source. "Other" means the order names a source outside these groups. An order that does not say who asked does not mean there was no reason. We have not read these orders for the other sectors yet.</p></div>
       </div>
       <p class="note">One state grant, <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> (head P3877), paid ${cr(S.heads.rows[0].paid_rs)} of the ₹${crore} crore here. The ward's own road budget (P3726) paid for the most works, but in small amounts.</p>
-      <p class="fine">Names are as BBMP prints them. An AI model read each sanction order; a person has not checked them. BBMP has had no elected council since September 2020. Source: BBMP payment records (IFMS) and sanction orders.</p>
+      <p class="note">This shows where requests came from, as the orders state them. It is not a full measure of who was involved in a work.</p>
+      <p class="fine">Names are as BBMP prints them. An AI model read each sanction order and sorted it into a group; a person has not checked them. BBMP has had no elected council since September 2020. Source: BBMP payment records (IFMS) and sanction orders.</p>
       <ul class="v2-qlinks">
         <li><a href="#/q/money-source">${icon('stamp')}<span>Where does the money for a work come from?</span>${icon('next')}</a></li>
-        <li><a href="#/how/approval-powers?from=${encodeURIComponent(here)}">${icon('stamp')}<span>Which office may approve how much</span>${icon('next')}</a></li>
+        <li><a href="#/q/why-built">${icon('question')}<span>Why was this work built? More on who asked</span>${icon('next')}</a></li>
       </ul>`, 'paper')}
 
-    ${sec('asked', '3 · Who asked for it', 'Who asked for each road work, as its sanction order says', `
-      <p class="lede">Before a work starts, a <b>sanction order</b> approves it and its cost. Some orders also say who asked for the work. We read a sanction order for <b>${n(O.read)} of ${n(O.roads)}</b> road works. <b>${n(O.stated)}</b> of those orders say who asked. One work can name more than one source.</p>
-      ${bars(O.by.map(([label, v]) => ({ label, v })), r => r.v, r => `${n(r.v)} works`, () => '')}
-      <p class="note">This shows where requests came from, as the orders state them. It is not a full measure of who was involved in a work.</p>
-      <p class="fine">"Other" means the order names a source outside these groups. An AI model read each order and sorted it into a group; a person has not checked them. An order that does not say who asked does not mean there was no reason. We have not read these orders for the other sectors yet.</p>
-      <ul class="v2-qlinks">
-        <li><a href="#/q/why-built">${icon('question')}<span>Why was this work built? More on who asked</span>${icon('next')}</a></li>
-      </ul>`)}
-
-    ${sec('promises', '4 · Promises and tenders', 'Did this year\'s budget promises reach a tender?', `
+    ${sec('promises', '3 · Promises and tenders', 'Did this year\'s budget promises reach a tender?', `
       <p class="draft"><b>Early finding, being checked.</b> A model and a set of rules matched each promise to tenders. A person has not checked every match yet.</p>
       <p class="lede">In the 2026-27 budget speeches, the five city corporations promised <b>${n(P.promises)}</b> works. We looked for a tender for each one on the state portal, KPPP, up to ${niceDate(M.tenders_as_of)}.</p>
-      <p class="fine">Tender data updated ${niceDate(M.tenders_as_of)}. Awards made after ${niceDate(M.awards_to)} may be missing: our copy of the state portal was last updated on ${niceDate(M.tenders_copy)}.</p>
+      <p class="fine">Tenders published up to 8 Nov 2026. Tenders from 2 to 8 Nov were checked by hand on the state portal. Earlier ones come from our copy taken on 1 Nov 2026.</p>
       <ol class="funnel">
         <li><b class="num">${n(P.promises)}</b><span>works promised</span></li>
         <li><b class="num">${n(P.tendered)}</b><span>have a tender of some kind</span></li>

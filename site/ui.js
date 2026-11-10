@@ -65,7 +65,7 @@ export const STATUS = {
 // One date treatment for every tender surface. C = coming.json (or meta, which carries the same dates).
 export const tenderDated = C => {
   const checked = C?.checked_to || C?.tenders_as_of, awards = C?.as_of || C?.awards_to, copy = C?.copy || C?.tenders_copy;
-  return checked ? `<p class="dated"><b>Tender data updated ${niceDate(checked)}.</b> Awards made after ${niceDate(awards)} may be missing: our copy of the state portal was last updated on ${niceDate(copy)}.</p>` : '';
+  return awards ? `<p class="dated"><b>Awarded tenders shown up to ${niceDate(awards)}</b>, from our copy of the state portal taken on ${niceDate(copy)}.</p>` : '';
 };
 export const awardWindow = C => (C?.window ? `between ${C.window.replace(/^awarded /, '').replace(' - ', ' and ')}` : 'in recent months');
 

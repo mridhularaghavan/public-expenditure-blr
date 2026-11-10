@@ -20,6 +20,21 @@ every reply, every session.**
   repo. Always give the denominator and its source. Never change the site as a
   side effect of a data task.
 
+## Stay inside the ask — added 10 Nov 2026
+**Do only what Mridhula asked. Nothing extra, nothing "while I'm here".**
+- Touch only the files, pages and data the request names.
+- **Ask first** before you add or change any of these:
+  - site wording, labels, banners, notes or disclaimers;
+  - a section, tab, filter, page or feature;
+  - a number, date or count shown anywhere;
+  - a rule or decision in `CONTEXT.md`.
+- A new line of site text needs her OK. Reuse words already on the site.
+- Something else looks wrong or worth adding? Say it in one line at the
+  end. Do not do it.
+- Not sure it is in scope? It is not. Ask.
+- Follow the decisions in `CONTEXT.md` as written. Do not reinterpret,
+  extend or "improve" them.
+
 ## Where this context lives (split 10 Nov 2026)
 - `ped-map/CLAUDE.md` (this file) = **essentials**: how to work with
   Mridhula, git, quoted numbers, hard rules. Keep it short.
