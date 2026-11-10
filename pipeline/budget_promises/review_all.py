@@ -64,7 +64,8 @@ OVERRIDES = {
     "Central-p015-01": (NOT_TENDER, "Master plan by GBA, not the corporation."),
     "Central-p015-02": (EARLY, "Only a survey and land-acquisition consultancy (Rs 93 lakh, Aug 2026) for widening 1.855 km. No widening work tendered."),
     "Central-p022-12": (REPEAT, "Same Russell Market Rs 70 cr as p010-06."),
-    "Central-p022-15": (POSSIBLE, "Matched to a road-marking and signage tender. Check it includes raised pedestrian crossings."),
+    "Central-p022-15": (KIND, "Footpath repair tenders Jul-Aug 2026. High-rise pedestrian crossings (HRPC) named in "
+                        "road-safety tender BCCC/2026-27/RD/WORK_INDENT596/CALL-2, published 2 Nov 2026, open for bids."),
     "Central-p025-06": (NONE, "Model matched debris removal under one flyover. Wrong match."),
     "Central-p035-25": (NONE, "Model matched debris removal under one flyover. Wrong match."),
     "Central-p025-10": (NOT_TENDER, "A rule for apartments."),
@@ -72,6 +73,9 @@ OVERRIDES = {
     "Central-p028-22": (NOT_TENDER, "Grant to BSWML, the waste company."),
     "Central-p029-26": (BEFORE, "Kalyani construction tender Feb 2026. The Aug 2026 award is festival lighting, not this work."),
     "Central-p035-22": (RECALLED, PARK_RECALL_NOTE),
+    "Central-p029-25": (EXACT, "Ulsoor Lake: bund, desilting and Kalyani tenders Dec 2025 - May 2026. The seating "
+                        "plaza and civic centre tender (WORK_INDENT251) is on call 7 (2 Nov 2026); calls 1-6 were "
+                        "retendered or got no bids."),
     # ---- East
     "East-p048-01": (NOT_TENDER, "Khata conversion."),
     "East-p050-04": (NOT_TENDER, "Land acquisition compensation."),
@@ -114,6 +118,8 @@ OVERRIDES = {
     "North-p063-14": (KIND, "Promise is to buy sweepers. Tender is to hire 10 sweepers for 7 years (Jul 2026, under evaluation)."),
     "North-p071-15": (RECALLED, "Three arterial-road tenders of 25 May 2026 all recalled. Rs 248.7 cr programme."),
     "North-p073-29": (KIND, "1 of 4 roads: Gas Pipeline Road new 30 m link road, works tendered Feb 2026, PMC Jul 2026. The other 3 roads not found."),
+    "North-p074-01": (PROG, "Before the speech: 4 lake-maintenance tenders, Mar 2026. After: 6 annual-maintenance "
+                      "tenders covering 20 lakes (BNCC/2026-27/OW/WORK_INDENT676-682), published 3 Nov 2026, open for bids."),
     "North-p074-05": (NONE, "Only match is poles and cables at Singapura Lake. No revival plan for the five lakes."),
     # ---- City-wide agencies (GBA, B-SMILE, BBMP), checked after adding them to the matcher
     "Central-p015-01": (KIND, "Tendered by GBA for the city: GIS master plan, first call recalled Dec 2025, re-tendered Jun 2026 (evaluation completed)."),
@@ -217,7 +223,7 @@ def main():
         money.reset_index().to_excel(xw, sheet_name="Rs crore by verdict", index=False)
         agency.reset_index().to_excel(xw, sheet_name="Tendered by", index=False)
         pd.DataFrame({"Read me": [
-            "Five GBA city corporations, budget speeches 2026-27 (English part), against KPPP tenders Nov 2025 - 29 Oct 2026.",
+            "Five GBA city corporations, budget speeches 2026-27 (English part), against KPPP tenders Nov 2025 - 29 Oct 2026, plus works tenders published 29 Oct - 8 Nov 2026 (match_new_tenders.py).",
             "Only works promises are listed: new allocations, plans and ongoing works. IT, welfare, health and education items are left out.",
             "Promises: extracted by Gemini from the speech text. Page and exact quote given for each.",
             "model_status / model_matched_tenders: proposed by Gemini from tender titles (descriptions for number-only titles).",

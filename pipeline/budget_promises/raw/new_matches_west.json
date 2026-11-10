@@ -1,0 +1,22 @@
+{
+ "model": "gemini-flash-latest",
+ "text": "{\n  \"matches\": [\n    {\n      \"tender\": \"N002\",\n      \"promise_id\": \"West-p036-21\",\n      \"strength\": \"medium\",\n      \"reason\": \"Greening and beautification of urban junctions, circles, and islands.\"\n    },\n    {\n      \"tender\": \"N040\",\n      \"promise_id\": \"West-p040-16\",\n      \"strength\": \"strong\",\n      \"reason\": \"Development and upgrading works for Ganesha Playground in Kengeri.\"\n    },\n    {\n      \"tender\": \"N041\",\n      \"promise_id\": \"West-p038-09\",\n      \"strength\": \"strong\",\n      \"reason\": \"Development and construction works for the electric crematorium in Kumbalagodu.\"\n    }\n  ]\n}",
+ "usage": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 201,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 8563,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 8563
+   }
+  ],
+  "thoughts_token_count": 2995,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 11759,
+  "traffic_type": null
+ }
+}

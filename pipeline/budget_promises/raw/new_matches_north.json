@@ -1,0 +1,22 @@
+{
+ "model": "gemini-flash-latest",
+ "text": "{\n  \"matches\": [\n    {\n      \"tender\": \"N003\",\n      \"promise_id\": \"North-p072-19\",\n      \"strength\": \"programme\",\n      \"reason\": \"Traffic signs, markings, and safety furniture carry out division-level traffic engineering maintenance works.\"\n    },\n    {\n      \"tender\": \"N011\",\n      \"promise_id\": \"North-p074-01\",\n      \"strength\": \"programme\",\n      \"reason\": \"Annual maintenance package for Hebbal, Nagavara, and Kacharakanahalli lakes under developed lakes maintenance program.\"\n    },\n    {\n      \"tender\": \"N012\",\n      \"promise_id\": \"North-p074-01\",\n      \"strength\": \"programme\",\n      \"reason\": \"Annual maintenance package for Venkateshapura and Jakkur lakes under developed lakes maintenance program.\"\n    },\n    {\n      \"tender\": \"N013\",\n      \"promise_id\": \"North-p074-01\",\n      \"strength\": \"programme\",\n      \"reason\": \"Annual maintenance package for five developed lakes under corporation lake maintenance program.\"\n    },\n    {\n      \"tender\": \"N014\",\n      \"promise_id\": \"North-p074-01\",\n      \"strength\": \"programme\",\n      \"reason\": \"Annual maintenance package for Vaderahalli, Chikka Bettahalli, and Avalahalli lakes under maintenance program.\"\n    },\n    {\n      \"tender\": \"N015\",\n      \"promise_id\": \"North-p074-01\",\n      \"strength\": \"programme\",\n      \"reason\": \"Annual maintenance package for four developed lakes under corporation lake maintenance program.\"\n    },\n    {\n      \"tender\": \"N016\",\n      \"promise_id\": \"North-p074-01\",\n      \"strength\": \"programme\",\n      \"reason\": \"Annual maintenance package for Yelahanka, Veerasagara, and Attur lakes under developed lakes maintenance.\"\n    }\n  ]\n}",
+ "usage": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 485,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 5712,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 5712
+   }
+  ],
+  "thoughts_token_count": 2881,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 9078,
+  "traffic_type": null
+ }
+}

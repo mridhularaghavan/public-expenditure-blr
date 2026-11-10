@@ -148,7 +148,8 @@ A job can be in several document rows, so **the rows do not add up**.
 ## Budget speech promises 2026-27 vs tenders
 
 The five city corporations' budget speeches (English part), read by Gemini,
-matched to KPPP tenders Nov 2025 – 29 Oct 2026. Works promises only.
+matched to KPPP tenders Nov 2025 – 29 Oct 2026, plus works tenders published
+29 Oct – 8 Nov 2026 (`match_new_tenders.py`). Works promises only.
 Source: `pipeline/budget_promises/review_all.csv` (built 10 Nov 2026 by
 `review_all.py`). Verdicts by rule or by Claude; **not human-reviewed**.
 Internal only until reviewed. One repeated promise is left out of every row.
@@ -157,19 +158,19 @@ Internal only until reviewed. One repeated promise is left out of every row.
 |---|---:|---|---|
 | N11 | 369 | Works promises in the five speeches | Central 83, East 72, North 66, South 71, West 77 |
 | N11a | 16 | Tendered: the named work | of 369 |
-| N11b | 50 | Tendered: the same kind of work | of 369 |
-| N11c | 19 | Tendered: part of a programme | of 369 |
-| N11d | 51 | Tendered before the speech only | of 369 |
+| N11b | 51 | Tendered: the same kind of work | of 369 |
+| N11c | 20 | Tendered: part of a programme | of 369 |
+| N11d | 50 | Tendered before the speech only | of 369 |
 | N11e | 8 | Early step only (consultancy or study) | of 369 |
 | N11f | 6 | Tendered, then recalled | of 369 |
-| N11g | 15 | Possible match inside a package; to check | of 369 |
+| N11g | 14 | Possible match inside a package; to check | of 369 |
 | N11h | 126 | No tender found | of 369 |
 | N11i | 41 | Not a tender item (staff, training, grants, land) | of 369 |
 | N11j | 37 | Too broad to match | of 369 |
-| N11k | 153 | Promises whose verdict Claude set by hand | of 369 |
+| N11k | 155 | Promises whose verdict Claude set by hand | of 369 |
 | N11l | 165 | Promises with a tender of some kind (N11a–g) | of 369 |
 | N11m | 21 | Of N11l, tendered by GBA, B-SMILE or BBMP, not the corporation | of 165 |
-| N11n | 3,291 | Rs crore promised, tendered before the speech only | promise amounts as printed |
+| N11n | 3,283 | Rs crore promised, tendered before the speech only | promise amounts as printed |
 | N11o | 812 | Rs crore promised, tendered then recalled | same |
 | N11p | 1,055 | Rs crore promised, no tender found | same |
 | N11q | 307 | Park-maintenance tenders by the five corporations, published 1 Apr – 29 Oct 2026, now RECALLED (published 9 Jun – 16 Jul) | `data/tenders_2026-10-29.parquet` |
@@ -255,6 +256,7 @@ filter there does not match its name.
 
 | Date | Change | Why |
 |---|---|---|
+| 10 Nov 2026 | N11b 50→51, N11c 19→20, N11d 51→50, N11g 15→14, N11k 153→155, N11n 3,291→3,283. Matched 143 tenders published 29 Oct – 8 Nov (1 Nov mirror + KPPP pull). North lake maintenance: before-speech-only → programme (6 tenders, 3 Nov). Central high-rise pedestrian crossings: possible → same kind (named in a 2 Nov tender). Ulsoor note set by hand | New tenders since the 29 Oct copy |
 | 10 Nov 2026 | Added N12–N12q (money by payment category and budget head, all site works), N13–N13b (B-SMILE tenders), N14–N14i (who signed the sanction). Budget-head totals now counted bill by bill; the old work-level head table credited a work's full amount to every head | Start page becomes the money story
 | 10 Nov 2026 | Added N11–N11q: budget speech promises 2026-27 vs tenders (`pipeline/budget_promises/`). Not human-reviewed | New wiki page, Budget promises |
 | 8 Nov 2026 | Added N10a–N10u: drains, streetlights and water documents read and tender links (`pipeline/sectors_next/`, other Mac). Same document rule as that run | The three sectors are now on the public ward pages |

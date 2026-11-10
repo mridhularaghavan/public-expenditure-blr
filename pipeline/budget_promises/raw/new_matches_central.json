@@ -1,0 +1,22 @@
+{
+ "model": "gemini-flash-latest",
+ "text": "{\n  \"matches\": [\n    {\n      \"tender\": \"N007\",\n      \"promise_id\": \"Central-p029-25\",\n      \"strength\": \"strong\",\n      \"reason\": \"Development and civic works at Ulsoor Lake directly carries out the Ulsoor comprehensive development project.\"\n    },\n    {\n      \"tender\": \"N009\",\n      \"promise_id\": \"Central-p022-15\",\n      \"strength\": \"medium\",\n      \"reason\": \"Includes installing High-Rise Pedestrian Crossings (HRPC) and pedestrian safety furniture.\"\n    }\n  ]\n}",
+ "usage": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 148,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 6119,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 6119
+   }
+  ],
+  "thoughts_token_count": 2925,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 9192,
+  "traffic_type": null
+ }
+}

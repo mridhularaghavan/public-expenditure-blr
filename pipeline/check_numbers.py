@@ -69,17 +69,17 @@ READ = {"N8a road jobs with a Work Order letter read (WO-7)": "04_work_order_wo7
         "N8e road jobs with an estimate or sanction read (WO-1, WO-2)": "03_sanction.csv"}
 
 
-N11_VERDICTS = [("N11a", "Tendered: named work", 16), ("N11b", "Tendered: same kind of work", 50),
-                ("N11c", "Tendered: part of a programme", 19), ("N11d", "Tendered before the speech only", 51),
+N11_VERDICTS = [("N11a", "Tendered: named work", 16), ("N11b", "Tendered: same kind of work", 51),
+                ("N11c", "Tendered: part of a programme", 20), ("N11d", "Tendered before the speech only", 50),
                 ("N11e", "Early step only (consultancy / study)", 8), ("N11f", "Tendered, then recalled", 6),
-                ("N11g", "Possible: inside a package, check", 15), ("N11h", "No tender found", 126),
+                ("N11g", "Possible: inside a package, check", 14), ("N11h", "No tender found", 126),
                 ("N11i", "Not a tender item", 41), ("N11j", "Too broad to match", 37)]
 EXPECTED.update({"N11 budget works promises, five speeches": 369})
 EXPECTED.update({f"{i} promises: {v}": n for i, v, n in N11_VERDICTS})
-EXPECTED.update({"N11k promises with verdict set by hand": 153,
+EXPECTED.update({"N11k promises with verdict set by hand": 155,
                  "N11l promises with a tender of some kind": 165,
                  "N11m of which tendered by GBA, B-SMILE or BBMP": 21,
-                 "N11n Rs crore promised, tendered before the speech only": 3291,
+                 "N11n Rs crore promised, tendered before the speech only": 3283,
                  "N11o Rs crore promised, tendered then recalled": 812,
                  "N11p Rs crore promised, no tender found": 1055,
                  "N11q park-maintenance tenders since 1 Apr 2026, recalled": 307})
