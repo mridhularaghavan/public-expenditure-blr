@@ -19,7 +19,7 @@
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <aside class="beta" aria-label="Site status">
-  <p><b>Beta.</b> This site is being checked for quality (QA). Figures, wording and links may change. <a href="#/about#corrections">Report a mistake</a></p>
+  <p><b>Beta.</b> <span class="beta-long">This site is being checked for quality (QA). </span>Figures, wording and links may change. <a href="#/about#corrections" data-report>Report an issue</a></p>
 </aside>
 <header class="top">
   <div class="top-in">
@@ -28,9 +28,12 @@
   <a href="#/" data-tab="big">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 14V9M10 14V4M15 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Big picture</span></a>
-  <a href="#/map" data-tab="map">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5l5-2 5 2 5-2v12l-5 2-5-2-5 2z M7.5 3v12 M12.5 5v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-    <span>Map</span></a>
+  <a href="#/wards" data-tab="wards">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Find a ward</span></a>
+  <a href="#/coming" data-tab="coming">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z M12 3v3h3 M7.5 11l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Awarded works</span></a>
   <a href="#/about" data-tab="about">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>
     <span>About</span></a>
@@ -40,18 +43,21 @@
 <main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
 <footer class="foot">
   <div class="foot-in">
-    <p>Prepared by Janaagraha from BBMP bills, the documents uploaded with them, and KPPP tender records. Ward maps from OpenCity and DataMeet. Bills run to 31 Jul 2026.</p>
+    <p>Prepared by Janaagraha from BBMP bills, the documents uploaded with them, and KPPP tender records. Ward maps from OpenCity and DataMeet. Bill data to 31 Jul 2026.</p>
     <p>This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
-    <p><a href="#/about">About this site</a> <a href="#/about#method">How the data was prepared</a> <a href="#/about#corrections">Report a mistake</a> <a href="#/sitemap">Sitemap</a></p>
+    <p><a href="#/about">About this site</a> <a href="#/about#method">How the data was prepared</a> <a href="#/map">Map of works with a known location</a> <a href="#/about#corrections" data-report>Report an issue</a> <a href="#/sitemap">Sitemap</a></p>
   </div>
 </footer>
 <nav class="tabs" aria-label="Sections">
   <a href="#/" data-tab="big">
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 14V9M10 14V4M15 14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     <span>Big picture</span></a>
-  <a href="#/map" data-tab="map">
-    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5l5-2 5 2 5-2v12l-5 2-5-2-5 2z M7.5 3v12 M12.5 5v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-    <span>Map</span></a>
+  <a href="#/wards" data-tab="wards">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.6 12.6L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Find a ward</span></a>
+  <a href="#/coming" data-tab="coming">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h7l3 3v11H5z M12 3v3h3 M7.5 11l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <span>Awarded works</span></a>
   <a href="#/about" data-tab="about">
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>
     <span>About</span></a>

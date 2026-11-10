@@ -1,4 +1,5 @@
-import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow, SECTOR_ICON, heading } from '../ui.js';
+import { SITE, reportHref } from '../config.js';
+import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow, tenderDated, SECTOR_ICON, heading } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
 import { timelineRows, TIMELINE_HEAD } from './work.js';
 
@@ -57,7 +58,9 @@ export async function vWard(p, main) {
   const corpShort = esc(CORPS[W.corp].replace('Bengaluru ', ''));
 
   // ---- 1. opening: who, four figures, the ward shape ----
-  const own = all.filter(w => w.in_ward), near = all.filter(w => !w.in_ward);
+  // Totals count only works whose old ward lies mostly (more than half) in this
+  // ward. The rest are listed with their full package value, kept out of totals.
+  const own = all.filter(w => w.majority), near = all.filter(w => !w.majority);
   const n = (list, where) => list.length
     ? `<b>${plural(list.length, 'work')}, ${money(sum(list), { short: true })},</b> ${list.length === 1 ? 'comes' : 'come'} from old wards ${where}`
     : `No work comes from old wards ${where.split(',')[0].replace(/\.$/, '')}.`;
@@ -71,11 +74,13 @@ export async function vWard(p, main) {
       <p class="admin">${admin}</p>
       <a class="pill" href="#/wards">${icon('search')}<span>Change ward</span></a>
       <dl class="v2-stats">
-        <div><dd>${all.length}</dd><dt>recorded ${all.length === 1 ? 'work' : 'works'}</dt></div>
-        <div><dd>${money(sum(all), { short: true })}</dd><dt>paid, gross</dt></div>
+        <div><dd>${own.length}</dd><dt>${own.length === 1 ? 'work' : 'works'} from old wards mostly in this ward</dt></div>
+        <div><dd>${own.length ? money(sum(own), { short: true }) : '–'}</dd><dt>paid, gross, for those works</dt></div>
         <div><dd>${running}</dd><dt>ongoing: contractor must still repair</dt></div>
         <div><dd>${C ? placedAll.length : '–'}</dd><dt>upcoming: awarded, placed here</dt></div>
       </dl>
+      ${own.length ? '' : `<p class="note">No work is recorded mostly in this ward.</p>`}
+      ${near.length ? `<p class="fine">Also listed: ${plural(near.length, 'work')} from old wards that only partly overlap ${esc(name)}. Their full package value is ${money(sum(near), { short: true })}. That is not spending in this ward, so it is not in the figures above.</p>` : ''}
     </div>
     <figure class="v2-open-map">
       <div class="wardpic" id="wardpic"><p class="loading">Drawing the ward…</p></div>
@@ -93,7 +98,7 @@ export async function vWard(p, main) {
         <li><span class="ow-name">${esc(o.name)} <small>old ward ${o.number}, ${o.scheme}-ward map</small></span>
         <span class="ow-pct">${Math.round(o.pct_of_new)}% of this ward</span>
         <span class="bar" aria-hidden="true"><i style="width:${Math.min(100, o.pct_of_new)}%"></i></span></li>`).join('')}</ul>
-      <p>An old ward counts as "mostly in this ward" when 90% or more of its area lies here. A work in an old ward is listed on every new ward that old ward overlaps. Bills do not say which part of the old ward the work was in. Ward drawn in 2025.</p>
+      <p>An old ward counts as "mostly in this ward" when more than half of its area lies here. Only those works count towards this ward's totals. A work in an old ward is listed on every new ward that old ward overlaps. Bills do not say which part of the old ward the work was in. Ward drawn in 2025.</p>
     </details>
   </div>`;
 
@@ -189,7 +194,8 @@ export async function vWard(p, main) {
       ${sorter}
       ${view ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">Locations are available at ward level. The map shows the ward, not where each work is.</p>' : ''}
       ${body}
-      ${actions}`, 'v2-works')}
+      ${actions}
+      <p class="report">Some works have a known location on the <a class="textlink" href="#/map">map of works</a>. Something wrong on this page? <a class="textlink" data-report href="${esc(reportHref())}"${SITE.reportForm ? ' target="_blank" rel="noopener"' : ''}>Report an issue</a>.</p>`, 'v2-works')}
     ${sec(1, 'Questions you may have', bg, 'paper')}
   </article>`;
 
@@ -222,12 +228,12 @@ export async function vWard(p, main) {
 function group(title, st, list, why, sort, quiet = false) {
   if (!list.length && quiet) return '';
   const sorted = [...list].sort(SORTS[sort][1]);
-  const inW = sorted.filter(w => w.in_ward), out = sorted.filter(w => !w.in_ward);
+  const inW = sorted.filter(w => w.majority), out = sorted.filter(w => !w.majority);
   const part = (h, a) => a.length ? `<h4 class="where-h">${h}&nbsp;<span>${a.length}</span></h4>
     <ul class="works wtable">${HEAD}${a.map((w, i) => row(w, i >= SHOW)).join('')}</ul>${a.length > SHOW ? `<button class="pill more" type="button">Show all ${a.length}</button>` : ''}` : '';
   return `<section class="group">
     <h3>${esc(title)}</h3>
-    <p class="gn">${plural(list.length, 'work')}${list.length ? ` · ${money(list.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid` : ''}</p>
+    <p class="gn">${plural(list.length, 'work')}${inW.length ? ` · ${money(inW.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid for works mostly in this ward` : ''}${out.length ? ` · ${money(out.reduce((t, w) => t + w.paid_rs, 0), { short: true })} full package value of works that partly overlap, not spending in this ward` : ''}</p>
     <p class="why">${why}</p>
     ${list.length ? part('From old wards mostly in this ward', inW) + part('From old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
   </section>`;
@@ -252,7 +258,7 @@ function row(w, hidden) {
     </span>
     <span class="wt-con"><span class="lbl">Contractor </span>${esc(w.contractor ? w.contractor + (w.contractor_cut ? '…' : '') : 'Not named')}</span>
     <span class="wt-st"><span class="stdot ${cls}"><i aria-hidden="true"></i>${label}</span>${when ? `<small>${when}</small>` : ''}</span>
-    <span class="wt-paid"><span class="lbl">Paid </span>${money(w.paid_rs, { short: true })}</span></a></li>`;
+    <span class="wt-paid"><span class="lbl">${w.majority ? 'Paid ' : 'Full package value '}</span>${money(w.paid_rs, { short: true })}${w.majority ? '' : '<small>Full package, not this ward\'s spending</small>'}</span></a></li>`;
 }
 
 function futureView(W, name, placed, elsewhere, C, here, noun) {
@@ -264,14 +270,15 @@ function futureView(W, name, placed, elsewhere, C, here, noun) {
       <dl class="mini">
         <div><dt>Contractor</dt><dd>${esc(t.contractor || 'Not named in the record')}</dd></div>
         ${t.value_rs ? `<div><dt>Tender value</dt><dd>${money(t.value_rs)}</dd></div>` : ''}
-        <div><dt>Time allowed</dt><dd>${t.completion_days ? `${daysWords(t.completion_days)} to complete` : 'Not found in the tender files'}</dd></div>
+        <div><dt>Time allowed</dt><dd>${t.completion_days ? `${daysWords(t.completion_days)} to complete` : t.files_read === false ? 'Tender files not read yet' : 'Not found in the tender files'}</dd></div>
         <div><dt>Start date</dt><dd>Not in the records</dd></div>
-        <div><dt>Repair period</dt><dd>${t.dlp_days ? `${daysWords(t.dlp_days)} after completion` : 'Not found in the tender files'}</dd></div>
+        <div><dt>Repair period</dt><dd>${t.dlp_days ? `${daysWords(t.dlp_days)} after completion` : t.files_read === false ? 'Tender files not read yet' : 'Not found in the tender files'}</dd></div>
         ${inWard ? `<div><dt>Location</dt><dd>Ward inferred from the tender's place list. ${t.wards.length > 1 ? `The old ward it names covers ${t.wards.length} current wards; ${t.wards.find(x => x.key === W.key).share}% of it lies in ${esc(name)}.` : ''}</dd></div>` : ''}
       </dl>
       <p class="c-foot">${t.kppp ? `<a href="${esc(t.kppp)}" target="_blank" rel="noopener">Tender ${esc(t.tender)}</a>` : esc(t.tender)}${t.completion_days ? `<span>Time allowed: ${esc(reviewSay(t.review))}</span>` : ''}</p>
     </li>`;
   return `
+  ${tenderDated(C)}
   <p class="note">Works whose tender was awarded to a contractor ${esc(awardWindow(C))}. The tender files give the time allowed to build, not a start date. We do not know whether construction has started.</p>
   <section class="group">
     <h3>Placed in this ward (inferred)</h3>
@@ -303,7 +310,7 @@ async function wardExcel(W, awarded, placedAll, C, say) {
   const byKey = Object.fromEntries(works.filter(Boolean).map(w => [w.key, w]));
   const head = ['Job number', 'Record key', 'Sector', 'Name of work', 'Status', 'Contractor', 'Paid (₹, gross)', 'Bills paid', 'Bills not yet paid',
     'Completion date', 'Repair period ends', 'Repair period end: source', 'Repair period running on download date', 'Tender number', 'Tender link method', 'Tender link confidence',
-    'Recorded ward (on the bills)', 'Ward map of the record', 'Old ward mostly in this ward (90% or more)', 'Share of the old ward in this ward (%)', 'Not found in our records', 'Detail loaded', 'Link'];
+    'Recorded ward (on the bills)', 'Ward map of the record', 'Old ward mostly in this ward (more than half)', 'Share of the old ward in this ward (%)', 'Not found in our records', 'Detail loaded', 'Link'];
   const base = location.href.split('#')[0];
   const rows = W.works.map(r => {
     const w = byKey[r.key] || {};
@@ -311,7 +318,7 @@ async function wardExcel(W, awarded, placedAll, C, say) {
       r.finish || '', r.dlp_to || '', r.dlp_source || '', r.dlp_to ? (repairRunning(r) ? 'Yes' : 'No') : 'Not known',
       w.tender?.number || '', w.tender?.method || '', w.tender?.confidence || '',
       r.old_ward.name || r.old_ward.number || '', r.old_ward.scheme === 'special' ? 'Department' : `${r.old_ward.scheme}-ward map`,
-      r.in_ward ? 'Yes' : 'No, partly', r.share, (w.missing || []).map(m => m.why).join('; '), byKey[r.key] ? 'Yes' : 'No: could not load', `${base}#/work/${encodeURIComponent(r.key)}`];
+      r.majority ? 'Yes, mostly' : 'No, partly: package value not counted in ward totals', r.share, (w.missing || []).map(m => m.why).join('; '), byKey[r.key] ? 'Yes' : 'No: could not load', `${base}#/work/${encodeURIComponent(r.key)}`];
   });
   const tl = W.works.flatMap(r => byKey[r.key] ? timelineRows(byKey[r.key]) : []);
   // Every tender of this corporation, plus tenders from other issuers (e.g. BBMP) placed in this ward.
@@ -330,8 +337,8 @@ async function wardExcel(W, awarded, placedAll, C, say) {
       ['Public works in Bengaluru'], [`${placeName(W.name)}, ward ${W.id}, ${CORPS[W.corp]}`], [`Downloaded ${TODAY}.`], [''],
       ['What this file covers', `All sectors (roads, parks, lakes, drains, streetlights, water supply). ${W.works.length} past and present works recorded in old wards that overlap this 2025 ward, whatever filter was selected on the page. ${C ? `Awarded works: all ${awarded.length} for ${CORPS[W.corp]}, awarded ${awardWindow(C)}, plus any from other issuers placed in this ward. ${placedAll.length} are placed in this ward.` : 'Awarded works: NOT INCLUDED. The awarded-works data did not load. Download again to retry.'}`],
       ...(failed.length ? [['Incomplete', `${failed.length} of ${W.works.length} works could not be loaded in full. Their Works row has summary fields only and they have no Timeline rows. See the "Detail loaded" column. Download again to retry.`]] : []),
-      ['Location', 'Bills name an old ward. "Old ward mostly in this ward" is Yes when 90% or more of the old ward lies in this ward. Even then, the work itself may be outside this ward. Do not add ward files together: a work can appear in several.'],
-      ['Paid', 'Gross amount of bills with a payment date, in rupees. Bills run to 31 Jul 2026.'],
+      ['Location', 'Bills name an old ward. "Old ward mostly in this ward" is Yes when more than half of the old ward lies in this ward. Only those works count towards the ward totals on the page. For the others, the amount is the full package value, not spending in this ward. Even a "Yes" work may lie outside this ward. Do not add ward files together: a work can appear in several.'],
+      ['Paid', 'Gross amount of bills with a payment date, in rupees. Bill data to 31 Jul 2026.'],
       ['Status', 'Completed: a completion certificate date. Completed, repair period running: also a repair period ending on or after the build date. Repair dates that are not plausible (for example, an end date decades away) are not used. Paid, completion not recorded: bills only. A payment does not show the work was completed.'],
       ['Review columns', 'Three separate things, for each timeline row: AI-extracted (a model read it from a scan), Auto-checked (a named rule checked it), Human-reviewed (a person checked it). They apply to that row only.'],
       ['Tender', 'A blank tender number means we did not link one. It does not mean the work skipped tendering.'],

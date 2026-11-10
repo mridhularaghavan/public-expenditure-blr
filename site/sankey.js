@@ -17,7 +17,7 @@ function el(tag, attrs, parent) {
 
 export function sankey(host, cfg) {
   const W = 1000, H = cfg.h || 460, nw = 14, pad = cfg.pad || 14, LX = 230, RX = W - 230 - nw, MX = (LX + RX) / 2;
-  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': cfg.label }, host);
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': cfg.label }, host);
   const tot = cfg.mid.v, usable = H - 40;
   const sc = Math.min(usable - pad * (cfg.left.length - 1), usable - pad * (cfg.right.length - 1)) / tot;
   const midH = tot * sc, midY = (H - midH) / 2;
@@ -50,7 +50,9 @@ export function sankey(host, cfg) {
     el('text', { x, y: n.ly + 14, 'text-anchor': anchor, class: 'v' }, gt).textContent = `${cfg.fmt(n.i.v)} · ${Math.round(n.i.v / tot * 100)}%`;
   };
   const node = (n, anchor, x) => {
-    const r = el('rect', { x: n.x, y: n.y, width: nw, height: n.h, class: 'nd' + (n.i.y ? ' y' : '') }, gn);
+    // Each end node can take keyboard focus and a tap, and names its figure.
+    const r = el('rect', { x: n.x, y: n.y, width: nw, height: n.h, class: 'nd' + (n.i.y ? ' y' : ''), tabindex: 0, role: 'button',
+      'aria-label': `${n.i.n}: ${cfg.fmt(n.i.v)}, ${Math.round(n.i.v / tot * 100)}%. Follow this flow.` }, gn);
     r._n = n; label(n, anchor, x);
   };
   L.forEach(n => node(n, 'end', n.x - 10));
@@ -58,10 +60,19 @@ export function sankey(host, cfg) {
   el('rect', { x: mx, y: midY, width: nw, height: midH, class: 'nd' }, gn);
   el('text', { x: mx + nw / 2, y: midY - 26, 'text-anchor': 'middle', class: 'b' }, gt).textContent = cfg.mid.n;
   el('text', { x: mx + nw / 2, y: midY - 10, 'text-anchor': 'middle', class: 'v' }, gt).textContent = cfg.fmt(tot);
-  // Hover a flow or a node to follow it.
+  // Hover, tap or tab to a flow or a node to follow it. A second tap clears it.
+  let held = null;
   const on = n => { svg.classList.add('hov'); links.forEach(p => p.classList.toggle('on', p._n === n)); };
-  const off_ = () => { svg.classList.remove('hov'); links.forEach(p => p.classList.remove('on')); };
-  [...links, ...gn.querySelectorAll('rect')].forEach(e => { if (!e._n) return; e.addEventListener('mouseenter', () => on(e._n)); e.addEventListener('mouseleave', off_); });
+  const off_ = () => { if (held) return on(held); svg.classList.remove('hov'); links.forEach(p => p.classList.remove('on')); };
+  [...links, ...gn.querySelectorAll('rect')].forEach(e => {
+    if (!e._n) return;
+    e.addEventListener('mouseenter', () => on(e._n));
+    e.addEventListener('mouseleave', off_);
+    e.addEventListener('focus', () => { held = e._n; on(e._n); });
+    e.addEventListener('blur', () => { held = null; off_(); });
+    e.addEventListener('click', () => { held = held === e._n ? null : e._n; held ? on(held) : off_(); });
+    e.addEventListener('keydown', ev => { if (ev.key === 'Escape') { held = null; off_(); } });
+  });
 
   // Phone: the same numbers as two bar lists.
   const max = Math.max(...cfg.left.map(i => i.v), ...cfg.right.map(i => i.v));

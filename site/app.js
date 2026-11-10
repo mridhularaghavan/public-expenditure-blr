@@ -13,7 +13,8 @@
 //   #/about                 About this site
 //   #/q/<id>                a question
 //   #/sitemap               every page, in one list
-import { esc } from './ui.js';
+import { esc, notFound } from './ui.js';
+import { SITE, reportHref } from './config.js';
 import { vWards } from './views/home.js';
 import { vWard } from './views/ward.js';
 import { vWork } from './views/work.js';
@@ -39,11 +40,12 @@ function parse() {
 }
 
 const ROUTES = {
-  // Menu (10 Nov 2026): Big picture (the start page), Map, About. The other
-  // routes stay as deep links; the old Explore start page is on branch
+  // Menu (10 Nov 2026): Big picture (the start page), Find a ward, Awarded
+  // works, About. The map is a secondary tool, linked from the footer and the
+  // ward pages. The old Explore start page is on branch
   // archive/homepage-explore-2026-11-10.
-  '': [vBig, 'big'], big: [vBig, 'big'], map: [vMap, 'map'], about: [vAbout, 'about'],
-  wards: [vWards, ''], ward: [vWard, ''], work: [vWork, ''], coming: [vComing, ''],
+  '': [vBig, 'big'], big: [vBig, 'big'], map: [vMap, ''], about: [vAbout, 'about'],
+  wards: [vWards, 'wards'], ward: [vWard, 'wards'], work: [vWork, ''], coming: [vComing, 'coming'],
   how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
   learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
   q: [vQuestion, ''], sitemap: [vSitemap, ''],
@@ -52,7 +54,12 @@ const ROUTES = {
 let seq = 0;
 async function render() {
   const p = parse();
-  const [view, tab] = ROUTES[p.parts[0] || ''] || ROUTES[''];
+  const [view, tab] = ROUTES[p.parts[0] || ''] || [(_, m) => notFound(m), ''];
+  // "Report an issue" carries the page the reader is on.
+  document.querySelectorAll('a[data-report]').forEach(a => {
+    a.href = reportHref();
+    if (SITE.reportForm) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
   document.querySelectorAll('.tabs a, .topnav a').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === tab));
   const mine = ++seq;
   main.setAttribute('aria-busy', 'true');
@@ -64,6 +71,7 @@ async function render() {
   } catch (e) {
     if (mine !== seq) return;
     console.error(e);
+    if (e.status === 404) { notFound(main); return; }
     main.innerHTML = `<section class="page"><h1>This page could not be loaded</h1><p>${esc(e.message)}</p><p><a class="btn" href="#/">Go to the start</a></p></section>`;
   } finally {
     main.removeAttribute('aria-busy');

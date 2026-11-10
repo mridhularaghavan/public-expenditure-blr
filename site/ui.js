@@ -4,11 +4,18 @@ const cache = new Map();
 export function get(path) {
   if (!cache.has(path)) {
     cache.set(path, fetch(`data/site/${path}`).then(r => {
-      if (!r.ok) throw new Error(`${path}: ${r.status}`);
+      if (!r.ok) throw Object.assign(new Error(`${path}: ${r.status}`), { status: r.status });
       return r.json();
     }).catch(e => { cache.delete(path); throw e; }));
   }
   return cache.get(path);
+}
+// A page that does not exist: say so, never fall back to the start page.
+export function notFound(main) {
+  document.title = 'Page not found · Public works Bengaluru';
+  main.innerHTML = `<section class="page narrow notfound"><h1>Page not found</h1>
+    <p class="lead">There is no page at this address. The link may be mistyped, or the page may have moved.</p>
+    <ul class="links"><li><a href="#/">Big picture</a></li><li><a href="#/wards">Find a ward</a></li><li><a href="#/coming">Awarded works</a></li><li><a href="#/sitemap">Every page, in one list</a></li></ul></section>`;
 }
 export const workFile = key => `work/${key.replace('~', '_')}.json`;
 
@@ -55,6 +62,11 @@ export const STATUS = {
 };
 
 // coming.json says "awarded 29 Apr - 29 Oct 2026". Pages say "between 29 Apr and 29 Oct 2026".
+// One date treatment for every tender surface. C = coming.json (or meta, which carries the same dates).
+export const tenderDated = C => {
+  const checked = C?.checked_to || C?.tenders_as_of, awards = C?.as_of || C?.awards_to, copy = C?.copy || C?.tenders_copy;
+  return checked ? `<p class="dated"><b>Tender data updated ${niceDate(checked)}.</b> Awards made after ${niceDate(awards)} may be missing: our copy of the state portal was last updated on ${niceDate(copy)}.</p>` : '';
+};
 export const awardWindow = C => (C?.window ? `between ${C.window.replace(/^awarded /, '').replace(' - ', ' and ')}` : 'in recent months');
 
 export const TODAY = new Date().toISOString().slice(0, 10);

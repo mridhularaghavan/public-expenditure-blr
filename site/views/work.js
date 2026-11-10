@@ -1,3 +1,4 @@
+import { SITE, reportHref } from '../config.js';
 import { get, workFile, esc, icon, money, niceDate, SECTORS, STATUS, TODAY, review, reviewSay, fold, learnLink, share, setTitle, SECTOR_ICON, EVENT_ICON, heading } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
 
@@ -91,7 +92,7 @@ export async function vWork(p, main) {
   const docs = (w.documents || []).filter(d => !d.looks_empty);
   const byType = {};
   for (const d of docs) (byType[d.type] ||= []).push(d);
-  const papers = docs.length ? `<ul class="docs">${Object.entries(byType).map(([t, ds]) => `<li><b>${esc(t)}</b> ${ds.slice(0, 6).map((d, i) => `<a href="${esc(d.url)}" target="_blank" rel="noopener">${ds.length > 1 ? `file ${i + 1}` : 'open'}</a>`).join(' ')}${ds.length > 6 ? ` <small>and ${ds.length - 6} more</small>` : ''}</li>`).join('')}</ul>
+  const papers = docs.length ? `<ul class="docs">${Object.entries(byType).map(([t, ds]) => `<li><b>${esc(t)}</b> ${ds.slice(0, 6).map((d, i) => `<a href="${esc(d.url)}" target="_blank" rel="noopener" aria-label="${esc(t)}, ${ds.length > 1 ? `file ${i + 1} of ${ds.length}` : 'open the file'} (opens on BBMP's server)">${ds.length > 1 ? `file ${i + 1}` : 'open'}</a>`).join(' ')}${ds.length > 6 ? ` <small>and ${ds.length - 6} more</small>` : ''}</li>`).join('')}</ul>
     <p class="fine">Files open on BBMP's accounts server. Contractor identity papers (PAN, GST, licences) are not linked.</p>` : '<p>No documents listed with the bills.</p>';
 
   const where = w.department ? `Recorded against a department (${esc(w.old_ward.name || 'not named')}), not a ward. It has no ward page.`
@@ -127,7 +128,8 @@ export async function vWork(p, main) {
       <p class="hint">Under each step: where it comes from, and whether AI read it, a rule checked it, or a person checked it.${paidBills.length ? ` Bills come from BBMP payment records (${esc(reviewSay(w.events.find(e => e.type === 'bill').review).replace(/\.$/, ''))}). The bar under each bill shows its size against the largest.` : ''}</p>
       ${timeline}
       ${fold(`${icon('doc')}Source documents`, papers)}
-      ${fold(`${icon('book')}About these sources`, `<p>Payments: BBMP IFMS bills, to 31 Jul 2026. Documents: uploaded with the bills and read by an AI model. A person has checked a step only where the step says so. Tenders: KPPP, from the Tendersir copy.</p><p>This is not an audit. A missing document does not show wrongdoing.</p>`)}
+      ${fold(`${icon('book')}About these sources`, `<p>Payments: BBMP IFMS bills. Bill data to 31 Jul 2026. Documents: uploaded with the bills and read by an AI model. A person has checked a step only where the step says so. Tenders: KPPP, from the Tendersir copy.</p><p>This is not an audit. A missing document does not show wrongdoing.</p>`)}
+      <p class="report">Something wrong on this page? <a class="textlink" data-report href="${esc(reportHref())}"${SITE.reportForm ? ' target="_blank" rel="noopener"' : ''}>Report an issue</a>. Quote job number ${esc(w.job)}.</p>
     </section>
   </article>`;
 

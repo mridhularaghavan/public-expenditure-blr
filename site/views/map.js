@@ -41,20 +41,15 @@ export async function vMap(p, main) {
         <p>Find works near a place: what was done, who did it, what was paid, and the official papers.</p>
       </div>
       <div class="ma-find">
-        <label class="field ma-search">${icon('search')}<input id="q" type="search" placeholder="Search ward, place, work, contractor" autocomplete="off" aria-label="Search works"></label>
+        <label class="field ma-search">${icon('search')}<input id="q" type="search" placeholder="Search a ward or locality, a work or a contractor" autocomplete="off" aria-label="Search works by ward, locality, work or contractor"></label>
         <button class="btn" id="near" type="button">${icon('pin')}<span>Near me</span></button>
       </div>
     </header>
+    <p class="ma-note">Only works whose Road History sheet gives a line can be placed on this map. Most works are known only to their ward: <a class="textlink" href="#/wards">find them by ward</a>. A line shows where the sheet says the work was done. It is not a survey.</p>
     <dl class="ma-stats" id="stats"></dl>
     <div class="ma-body">
-      <div class="ma-list">
-        <div class="ma-listhead"><h2 id="lh">Works</h2>
-          <label class="sort">Sort <select id="sort"><option value="near">Nearest</option><option value="paid">Largest payment</option></select></label></div>
-        <p class="ma-say" id="say" role="status"></p>
-        <ul class="ma-works" id="list"></ul>
-      </div>
       <div class="ma-mapwrap">
-        <div id="bigmap" class="ma-map" aria-label="Map of works with a Road History line"><p class="loading">Loading the map…</p></div>
+        <div id="bigmap" class="ma-map" aria-label="Map of works with a Road History line. Pick a spot on the map, use Near me, or search; the works are listed after the map."><p class="loading">Loading the map…</p></div>
         <div class="ma-radius" id="radius" hidden></div>
         <div class="ma-key">
           <span><i class="k-line"></i>Road History line</span>
@@ -62,8 +57,13 @@ export async function vMap(p, main) {
           <span class="dim">Tap the map to pick a spot</span>
         </div>
       </div>
+      <div class="ma-list">
+        <div class="ma-listhead"><h2 id="lh">Works</h2>
+          <label class="sort">Sort <select id="sort"><option value="paid">Largest payment</option><option value="near" disabled>Nearest (pick a spot first)</option></select></label></div>
+        <p class="ma-say" id="say" role="status"></p>
+        <ul class="ma-works" id="list"></ul>
+      </div>
     </div>
-    <p class="ma-note fine">Only works whose Road History sheet gives a line can be placed. Most works are known only to their ward: <a href="#/wards">find them by ward</a>. A line shows where the sheet says the work was done. It is not a survey.</p>
   </section>`;
 
   const [L, M] = await Promise.all([loadLeaflet(), get('map.json')]);
@@ -71,7 +71,7 @@ export async function vMap(p, main) {
   if (!el.isConnected) return;
   el.innerHTML = '';
   const all = M.works;
-  const S = { pt: null, r: 1000, q: '', sort: 'near', shown: PAGE, sel: null };
+  const S = { pt: null, r: 1000, q: '', sort: 'paid', shown: PAGE, sel: null };
 
   const map = L.map(el, { zoomControl: false, preferCanvas: true }).setView([12.97, 77.59], 11);
   L.control.zoom({ position: 'topright' }).addTo(map);
@@ -106,19 +106,24 @@ export async function vMap(p, main) {
   }
 
   function draw({ fit = false } = {}) {
-    const rows = current();
-    const keep = new Set(rows.map(x => x.w.k));
+    const local = S.pt || S.q;
+    // Start with a place: nothing is listed until a spot or a search is chosen.
+    const rows = local ? current() : [];
+    const keep = local ? new Set(rows.map(x => x.w.k)) : new Set(Object.keys(layer));
     for (const [k, l] of Object.entries(layer)) l.g.setStyle({ opacity: keep.has(k) ? .9 : .12 });
     const paid = rows.reduce((t, x) => t + x.w.p, 0);
     // Totals only for a spot or a search. City-wide totals are not on the
     // NUMBERS.md fact sheet, so the page does not show them (8 Nov 2026).
-    const local = S.pt || S.q;
     $('#stats').hidden = !local;
     $('#stats').innerHTML = local ? `
       <div><dt>${S.pt ? 'Within ' + RADII.find(r => r[0] === S.r)[1] : 'Matching'}</dt><dd>${rows.length}</dd></div>
       <div><dt>Paid on these works</dt><dd>${money(paid, { short: true })}</dd></div>` : '';
     $('#lh').textContent = local ? `Works (${rows.length})` : 'Works';
-    $('#say').textContent = !rows.length ? (S.pt ? 'No mapped work this close. Try a larger distance.' : 'No mapped work matches. Try another word, or search by ward.') : '';
+    $('#say').textContent = !local ? 'Choose a place first: search a ward or locality, tap the map, or use Near me. The works are then listed here.'
+      : !rows.length ? (S.pt ? 'No mapped work this close. Try a larger distance.' : 'No mapped work matches. Try another word, or search by ward.') : '';
+    const near = $('#sort').querySelector('[value="near"]');
+    near.disabled = !S.pt; near.textContent = S.pt ? 'Nearest' : 'Nearest (pick a spot first)';
+    if (!S.pt && S.sort === 'near') { S.sort = 'paid'; $('#sort').value = 'paid'; }
     $('#list').innerHTML = rows.slice(0, S.shown).map(({ w, m }) => {
       const [cls, label] = state(w);
       return `<li data-k="${esc(w.k)}"${w.k === S.sel ? ' class="on"' : ''}>
@@ -179,7 +184,7 @@ export async function vMap(p, main) {
     box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
       S.r = +b.dataset.r; circle.setRadius(S.r); map.fitBounds(circle.getBounds(), { padding: [20, 20] }); radiusBar(); draw();
     });
-    box.querySelector('.x').onclick = () => { S.pt = null; pin?.remove(); circle?.remove(); radiusBar(); draw(); map.fitBounds(bounds, { padding: [20, 20] }); };
+    box.querySelector('.x').onclick = () => { S.pt = null; S.sort = 'paid'; pin?.remove(); circle?.remove(); radiusBar(); draw(); map.fitBounds(bounds, { padding: [20, 20] }); };
   }
 
   map.on('click', e => setPoint(e.latlng, 'this spot'));
