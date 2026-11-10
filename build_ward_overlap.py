@@ -23,7 +23,9 @@ METHOD
 RULES (agreed 31 Oct 2026)
 * Old -> 369 is by area overlap, never by ward name.
 * A work recorded in an old ward that splits is shown on every overlapping
-  369 ward, with the share. Its money is not added to those wards' totals.
+  369 ward, with the share. Its money counts towards a ward's totals only
+  when that ward holds more than half of the old ward (build_site.py
+  MAJORITY_PCT, 10 Nov 2026). Otherwise it is listed as a package value.
 * The share is of AREA. It says nothing about where along the ward the work was.
 """
 from __future__ import annotations

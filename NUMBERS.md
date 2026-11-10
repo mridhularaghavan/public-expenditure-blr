@@ -73,8 +73,12 @@ A job can be in several rows, so **the rows do not add up**.
 | N7 | **218** | Road tenders awarded 1 Apr – 29 Oct 2026. Issuer BBMP, a city corporation or GBA; works; road or footpath topic | `data/tenders_2026-10-29.parquet` (KPPP copy, 29 Oct) |
 | N7a | 177 | Of N7, tenders whose time allowed was read from the tender files (all awarded from 29 Apr) | `pipeline/nit_period_awarded/tender_periods.json` |
 
-- The site's "awarded" count uses 29 Apr – 29 Oct (6 months), so it shows
-  177 road tenders. N7 starts on 1 Apr. Say which window you mean.
+- The site's awarded list is not N7. Since 10 Nov 2026 it uses the 1 Nov
+  copy and awards 1 May – 31 Oct 2026 (6 months): 199 works, 183 of them
+  road. The time allowed is read for 189 of 199; 10 awarded 29–31 Oct are not
+  read yet. N7 starts on 1 Apr and stays on the 29 Oct copy. Say which you mean.
+- Site label: "Tender data updated 8 Nov 2026" (new tenders checked by hand on
+  KPPP to 8 Nov; none awarded). Awards are known to 31 Oct only.
 - This is the one number expected to change: weekly, as new awards come in.
   Each refresh gets a change-log line.
 
@@ -142,6 +146,9 @@ A job can be in several document rows, so **the rows do not add up**.
   not "no tender".
 - Streetlights is thin: most of its jobs are yearly maintenance packages with no document list.
 - Amounts read from these documents can be off by 10x or 1,000x (lakhs). Check against the bills.
+- Since 10 Nov 2026 the site also lists 8 jobs as streetlights that the
+  category list puts under parks ("garden" in a place name). Hand fix in
+  `data/lists/sector_overrides.csv`. N9 is unchanged.
 - The site shows 362 streetlights works, not 408: 46 of these jobs are listed
   as parks or lakes on the older category list the site uses for those sectors. Each job shows once.
 
@@ -190,24 +197,24 @@ drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N12 | 8,626 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
-| N12a | 4,267 | Works on the public site (a job number plus its paying office), six sectors | same |
+| N12 | 8,622 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
+| N12a | 4,263 | Works on the public site (a job number plus its paying office), six sectors | same |
 | N12b | 2,271 | Rs crore paid under payment category “GOKN - Ward” (345 works) | of N12 |
-| N12c | 1,102 | Rs crore paid under payment category “Corp_GOK Fund” (284 works) | of N12 |
+| N12c | 1,102 | Rs crore paid under payment category “Corp_GOK Fund” (283 works) | of N12 |
 | N12d | 1,003 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (177 works) | of N12 |
 | N12e | 822 | Rs crore paid under payment category “Amrutha Nagrothana” (200 works) | of N12 |
 | N12f | 670 | Rs crore paid under payment category “Corp_Corporation Fund” (1,234 works) | of N12 |
-| N12g | 288 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (62 works) | of N12 |
-| N12h | 2,470 | Rs crore paid under payment categories outside the top six (2,920 works) | of N12 |
-| N12i | 59 | Payment categories printed on the bills of N12a | of N12a |
-| N12j | 4,288 | Rs crore paid from budget head P3877 (333 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12g | 286 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (61 works) | of N12 |
+| N12h | 2,468 | Rs crore paid under payment categories outside the top six (2,917 works) | of N12 |
+| N12i | 58 | Payment categories printed on the bills of N12a | of N12a |
+| N12j | 4,285 | Rs crore paid from budget head P3877 (332 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12k | 1,367 | Rs crore paid from budget head P3879 (90 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12l | 561 | Rs crore paid from budget head P3726 (1,874 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12m | 331 | Rs crore paid from budget head P3867 (26 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12n | 284 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12o | 228 | Rs crore paid from budget head P3803 (93 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12p | 1,569 | Rs crore paid from budget heads outside the top six (1,787 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12q | 71 | Budget heads printed on the bills of N12a | of N12a |
+| N12p | 1,566 | Rs crore paid from budget heads outside the top six (1,784 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12q | 70 | Budget heads printed on the bills of N12a | of N12a |
 
 - Counted bill by bill. A work paid from two heads splits across them, so
   N12b–h and N12j–p each add up to N12 (the checker asserts it).
@@ -215,14 +222,14 @@ drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N14 | 1,617 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
+| N14 | 1,614 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
 | N14a | 513 | Works whose most senior sanction signer is: Commissioner | of N14 |
 | N14b | 405 | Works whose most senior sanction signer is: Executive Engineer | of N14 |
 | N14c | 269 | Works whose most senior sanction signer is: Chief Engineer | of N14 |
 | N14d | 105 | Works whose most senior sanction signer is: Chief Commissioner | of N14 |
-| N14e | 84 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
+| N14e | 83 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
 | N14f | 82 | Works whose most senior sanction signer is: Not printed, or not readable | of N14 |
-| N14g | 75 | Works whose most senior sanction signer is: State government | of N14 |
+| N14g | 73 | Works whose most senior sanction signer is: State government | of N14 |
 | N14h | 69 | Works whose most senior sanction signer is: Administrator | of N14 |
 | N14i | 15 | Works whose most senior sanction signer is: Superintending Engineer | of N14 |
 
@@ -241,10 +248,37 @@ filter there does not match its name.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N13 | 74 | Tenders by Bengaluru Smart Infrastructure Limited (B-SMILE) on KPPP, published 5 Jul 2025 – 28 Oct 2026 | `data/tenders_2026-10-29.parquet` |
+| N13 | 76 | Tenders by Bengaluru Smart Infrastructure Limited (B-SMILE) on KPPP, in the 1 Nov 2026 copy | `data/tenders_2026-11-01.parquet` |
 | N13a | 3 | Of N13, status Awarded | of N13 |
 | N13b | 17 | Of N13, status Recalled | of N13 |
 
+
+## Who asked for a road work (start page)
+
+Added 10 Nov 2026. Base: **road works on the site**, a job number plus its
+paying office (2,337). This is **not** the 2,133 road-job list (N2). Built by
+`build_site.py` into `data/site/meta.json` `origin`. Not human-reviewed.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N15 | 2,337 | Road works on the site (a job number plus its paying office) | `data/site/meta.json` |
+| N15r | 647 | Road works with their own sanction order read | of N15 |
+| N15s | 482 | Of those, orders that say who asked for the work | of N15r |
+| N15a | 174 | Orders naming: An engineer inspected the site | of N15s |
+| N15b | 137 | Orders naming: Other | of N15s |
+| N15c | 96 | Orders naming: State government order | of N15s |
+| N15d | 91 | Orders naming: Council or standing committee | of N15s |
+| N15e | 40 | Orders naming: Minister | of N15s |
+| N15f | 28 | Orders naming: MLA | of N15s |
+| N15g | 4 | Orders naming: Corporator | of N15s |
+| N15h | 3 | Orders naming: Citizens or residents' association | of N15s |
+| N15i | 1 | Orders naming: Mayor | of N15s |
+
+- One order can name more than one source, so N15a–i add up to more than N15s.
+- A model read each order and sorted the source into a group. "Other" is a
+  source outside these groups.
+- It shows where requests came from, as the orders state them. It is not a
+  full measure of who was involved.
 
 ## How to quote
 
@@ -256,6 +290,8 @@ filter there does not match its name.
 
 | Date | Change | Why |
 |---|---|---|
+| 10 Nov 2026 | N12 8,626 → 8,622, N12a 4,267 → 4,263, N12g 288 → 286, N12h 2,470 → 2,468, N12i 59 → 58, N12j 4,288 → 4,285, N12p 1,569 → 1,566, N12q 71 → 70, N14 1,617 → 1,614, N14e 84 → 83, N14g 75 → 73. Source data unchanged. Four works the parks rule caught on "garden" in a place name are buildings (crematorium, school, Shishuvihara, sanitary line), so they leave the site (`data/lists/sector_overrides.csv`). N9 unchanged | Approved by Mridhula, 10 Nov 2026 |
+| 10 Nov 2026 | Added N15–N15i (who asked for a road work, from sanction orders; base 2,337 site road works). N13 74 → 76: B-SMILE now counted in the 1 Nov copy, not 29 Oct. Site awarded list moved to the 1 Nov copy (awards 1 May – 31 Oct). N7, N7a unchanged (29 Oct copy). 8 parks works shown as streetlights on the site; N9 unchanged | Start page leads with "Who asked for it"; tender surfaces refreshed; place-name "garden" fix |
 | 10 Nov 2026 | N11b 50→51, N11c 19→20, N11d 51→50, N11g 15→14, N11k 153→155, N11n 3,291→3,283. Matched 143 tenders published 29 Oct – 8 Nov (1 Nov mirror + KPPP pull). North lake maintenance: before-speech-only → programme (6 tenders, 3 Nov). Central high-rise pedestrian crossings: possible → same kind (named in a 2 Nov tender). Ulsoor note set by hand | New tenders since the 29 Oct copy |
 | 10 Nov 2026 | Added N12–N12q (money by payment category and budget head, all site works), N13–N13b (B-SMILE tenders), N14–N14i (who signed the sanction). Budget-head totals now counted bill by bill; the old work-level head table credited a work's full amount to every head | Start page becomes the money story
 | 10 Nov 2026 | Added N11–N11q: budget speech promises 2026-27 vs tenders (`pipeline/budget_promises/`). Not human-reviewed | New wiki page, Budget promises |

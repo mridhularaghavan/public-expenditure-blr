@@ -49,6 +49,13 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
     old → 2025 ward by area overlap). Marked *inferred*. Unplaced tenders stay
     corporation-level.
   - Design rules: `ped-map/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` and `ped-map/DESIGN.md`.
+- **Ward totals — 10 Nov 2026 (kept after review).** A ward's headline and
+  sector totals count a work only when the ward holds **more than half** of
+  the work's old ward (`build_site.py` `MAJORITY_PCT = 50`). Other works are
+  listed with their **full package value**, labelled "not spending in this
+  ward", and kept out of totals. 160 of 369 wards then show ₹0 at the top
+  (e.g. Austin Town). Accepted: an empty headline is more honest than a
+  package counted on three wards.
 - Roads, parks and playgrounds are the proposed sector structure. Availability
   and delivery scope remain for the separate scope discussion.
 - Before redesigning, preserve the current version and uncommitted work on a

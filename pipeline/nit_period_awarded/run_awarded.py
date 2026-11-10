@@ -11,8 +11,8 @@ so this run reads the awarded ones instead.
 
 WHICH TENDERS
 -------------
-  Source : data/tenders_2026-10-29.parquet (tendersir copy of KPPP, 29 Oct 2026)
-  Awarded: awardedDate in the 6 months before the file date (29 Apr - 29 Oct 2026)
+  Source : data/tenders_2026-11-01.parquet (tendersir copy of KPPP, 1 Nov 2026; was 29 Oct until 10 Nov 2026)
+  Awarded: awardedDate in the 6 months before the file date (1 May - 1 Nov 2026)
   Issuer : BBMP, the 5 city corporations, GBA
   Kind   : category WORKS, and one of these sectors
              road  - topic Road or Footpath, and no building/school/toilet/park/health topic
@@ -41,7 +41,7 @@ nit.STATE = HERE / "state.json"
 nit.TARGETS = HERE / "targets.json"
 nit.RAW = HERE.parent / "nit_period_awarded_raw"     # ignored by git
 
-FILE_DATE = "2026-10-29"
+FILE_DATE = "2026-11-01"
 ISSUER = r"Bruhat Bengaluru Mahanagara Palike|City Corporation|Greater Bengaluru"
 ROAD = {"Road", "Footpath"}
 NOT_ROAD = {"Building", "School & Education", "Toilet", "Park & Garden", "Health & Medical"}

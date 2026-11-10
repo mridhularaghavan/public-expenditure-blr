@@ -64,12 +64,22 @@ TODAY = date.today().isoformat()
 JOB_LIST = ROOT / "out/road_job_list/road_job_list_v1.csv"
 CATEGORIES = ROOT / "out/road_job_list/job_categories_v1.csv"
 PAYMENTS = ROOT / "data/payments_live.parquet"
-TENDERS = ROOT / "data/tenders_2026-10-29.parquet"
+TENDERS = ROOT / "data/tenders_2026-11-01.parquet"   # Tendersir copy, 1 Nov 2026
+# Tender dates shown on the site. Awards are known to the copy's newest award;
+# new tenders were checked by hand on KPPP to TENDERS_CHECKED_TO
+# (pipeline/tender_refresh/2026-11-10_kppp_check.md).
+AWARDS_TO = "2026-10-31"
+TENDERS_COPY = "2026-11-01"
+TENDERS_CHECKED_TO = "2026-11-08"
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
 SECTORS_NEXT = HERE / "pipeline/sectors_next"
 SECTOR_LIST = HERE / "data/lists/sector_job_list_v1.csv"
+# Hand-checked sector fixes, by work key (job, or job~scheme for twins).
+# The rule lists are frozen; fixes go here. Found 10 Nov 2026: the parks
+# rule fired on "garden" in place names.
+SECTOR_OVERRIDES = HERE / "data/lists/sector_overrides.csv"
 AWARDED = HERE / "pipeline/nit_period_awarded"
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = ROOT / "data/wards_raw/opencity_GBA_369_wards.geojson"
@@ -79,6 +89,10 @@ FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 KPPP_URL = "https://tendersir.bengawalk.com/tender/"
 PRIVATE_SLOTS = {"WO-11", "WO-12", "WO-13"}
 SINGLE_PCT = 90.0
+# Ward totals count a work only when the ward holds more than this share of
+# the work's old ward. Agreed 10 Nov 2026 (Austin Town counted a package
+# with 4% overlap).
+MAJORITY_PCT = 50.0
 # The longest repair period in the agreements and tender files is 3 years.
 # A read span longer than 5 years is a misread, not a contract term.
 MAX_DLP = timedelta(days=5 * 366)
@@ -382,7 +396,7 @@ def bsmile_facts(tn):
     return {"tenders": len(b), "awarded": int((st == "AWARDED").sum()),
             "recalled": int((st == "RECALLED").sum()),
             "first": str(b.publishedDate.min())[:10], "last": str(b.publishedDate.max())[:10],
-            "as_of": "2026-10-29", "ids": "N13, N13a, N13b"}
+            "as_of": AWARDS_TO, "ids": "N13, N13a, N13b"}
 
 
 def answer_facts(works):
@@ -551,8 +565,16 @@ def main():
                                   "Documents may belong to either work.")
             bb = b_all[b_all.ward_scheme.astype(str) == sc] if b_all is not None else None
             expanded.append((f"{r['job_number']}~{sc}", rr, bb if bb is not None and len(bb) else None))
+    fix = pd.read_csv(SECTOR_OVERRIDES, dtype=str).set_index("key").sector.to_dict()
+    site_sectors = {"roads", "parks", "lakes", "drains", "streetlights", "water"}
+    off_site = []
     for key, r, b in expanded:
-        j, sector = r["job_number"], r["sector"]
+        j, sector = r["job_number"], fix.get(key, r["sector"])
+        # A hand fix can move a work to a sector the site does not cover yet
+        # (e.g. buildings). Such a work leaves the site.
+        if sector not in site_sectors:
+            off_site.append(key)
+            continue
         paid = b[b.paid_on.notna()] if b is not None else None
         title = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
         # The main payee: the one paid the most. A job's first bill is often a
@@ -831,14 +853,23 @@ def main():
         p = f["properties"]
         k = wkey(p)
         ids = rows_by_ward.get(k, [])
-        rows, sect = [], defaultdict(lambda: Counter())
+        rows, sect, partial = [], defaultdict(lambda: Counter()), Counter()
         for j in ids:
             w = works[j]
             share = next(x["pct"] for x in w["wards"] if x["ward"] == k)
+            # A work's old ward is placed by area. Its money counts towards this
+            # ward's totals only when this ward holds most of the old ward
+            # (MAJORITY_PCT). Otherwise it is listed with its full package value
+            # and kept out of the totals: that value is not this ward's spending.
+            majority = share > MAJORITY_PCT
             rows.append({"key": j, "job": w["job"], "sector": w["sector"], "title": w["title"], "status": w["status"],
                          "contractor": w["contractor"], "contractor_cut": w["contractor_cut"], "paid_rs": w["paid_rs"], "finish": w["finish"],
                          "dlp_to": w["dlp_to"], "dlp_source": w["dlp_source"], "in_ward": w["in_ward"] == k,
-                         "share": share, "old_ward": w["old_ward"], "lake": w["lake"]})
+                         "share": share, "majority": majority, "old_ward": w["old_ward"], "lake": w["lake"]})
+            if not majority:
+                partial["works"] += 1
+                partial["paid_rs"] += w["paid_rs"]
+                continue
             sect[w["sector"]]["works"] += 1
             sect[w["sector"]]["paid_rs"] += w["paid_rs"]
             sect[w["sector"]][w["status"]] += 1
@@ -857,7 +888,8 @@ def main():
                 "name_kn": re.sub(r"^\d+\s*-\s*", "", p.get("ward_name_kn") or "").strip() or None,
                 "ac": p.get("Assembly") or p.get("ac"), "zone": p.get("zone_name"),
                 "area_km2": ov["new_wards"].get(ovk, {}).get("area_km2"),
-                "sectors": {sc: dict(c) for sc, c in sect.items()}, "old_wards": old}
+                "sectors": {sc: dict(c) for sc, c in sect.items()},
+                "partial": {"works": partial["works"], "package_rs": partial["paid_rs"]}, "old_wards": old}
         dump(OUT / "ward" / f"{k}.json", {**info, "works": rows})
         wards.append(info)
     wards.sort(key=lambda w: (w["corp"], w["id"]))
@@ -909,6 +941,7 @@ def main():
             "tender": tno, "title": short_title(t["title"]), "sectors": t["sectors"],
             "issuer": t["department"], "published": t["published"], "awarded": t["awarded"],
             "contractor": winner, "value_rs": rupees(tl.value) if tl is not None else None,
+            "files_read": tno in per,
             "completion_days": p_.get("completion_days"), "completion_text": p_.get("completion_text"),
             "completion_source": p_.get("completion_source"),
             "dlp_days": p_.get("dlp_days"), "kppp": KPPP_URL + tl.slug if tl is not None and s(tl.slug) else None,
@@ -917,7 +950,7 @@ def main():
             **place_tender(placer, tplaces, tno, ck)})
     for v in coming.values():
         v.sort(key=lambda x: x["awarded"], reverse=True)
-    dump(OUT / "coming.json", {"as_of": "2026-10-29", "window": "awarded 29 Apr - 29 Oct 2026",
+    dump(OUT / "coming.json", {"as_of": AWARDS_TO, "checked_to": TENDERS_CHECKED_TO, "copy": TENDERS_COPY, "window": "awarded 1 May - 31 Oct 2026",
                                "ward_method": WARD_METHOD, "corporations": coming})
 
     # ---------------------------------------------------------------- explainers
@@ -932,7 +965,7 @@ def main():
     city_paid = sum(c["paid_rs"] for c in city.values())
     assert city_paid == sum(w["paid_rs"] for w in works.values())
     no_place = sum(1 for w in works.values() if not w["wards"])
-    meta = {"built": TODAY, "bills_to": "2026-07-31", "tenders_as_of": "2026-10-29",
+    meta = {"built": TODAY, "bills_to": "2026-07-31", "tenders_as_of": TENDERS_CHECKED_TO, "awards_to": AWARDS_TO, "tenders_copy": TENDERS_COPY,
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
             "learn": learn, **answer_facts(works),
@@ -941,7 +974,7 @@ def main():
             "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026",
                         "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
                         "documents": "BBMP IFMS uploaded documents, read by a model",
-                        "tenders": "Tendersir copy of KPPP, 29 Oct 2026; tender files from KPPP",
+                        "tenders": "Tendersir copy of KPPP, 1 Nov 2026 (awards to 31 Oct); new tenders checked on KPPP to 8 Nov 2026; tender files from KPPP",
                         "wards": "GBA 369 wards (OpenCity 2025); old wards 198/243/225 by area overlap"}}
     assert meta["story"]["categories"]["total_rs"] == city_paid == meta["story"]["heads"]["total_rs"], "money story must add up to city paid"
     dump(OUT / "meta.json", meta)
@@ -959,6 +992,7 @@ def main():
 
     sizes = sorted(((f.stat().st_size, f.relative_to(OUT)) for f in OUT.rglob("*.json")), reverse=True)
     print(f"works {len(works)}  by sector {dict(Counter(w['sector'] for w in works.values()))}")
+    print(f"left the site by hand fix (sector not on the site): {off_site}")
     print(f"status {dict(Counter(w['status'] for w in works.values()))}")
     print(f"city paid Rs {city_paid:,}  works with no ward page {no_place}")
     print(f"coming up {sum(len(v) for v in coming.values())} in {dict((k, len(v)) for k, v in coming.items())}")
