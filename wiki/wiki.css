@@ -60,7 +60,9 @@ td code { white-space: nowrap; }
 
 /* A state is a word first; colour only repeats it. */
 .state { white-space: nowrap; }
+.state.ok { color: var(--state-ok); }
 .state.warn { color: var(--state-warn); }
+.note { color: var(--ink-muted, inherit); font-size: 0.9em; }
 .state.bad { color: var(--state-bad); }
 
 /* Sidebar: the only navigation. Pages, with the open page's sections under it. */

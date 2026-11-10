@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Budget promises · PED wiki</title>
+<link rel="stylesheet" href="/wiki/wiki.css">
+</head>
+<body>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="Wiki pages"></nav>
+
+<main>
+<h1>Budget promises 2026-27</h1>
+<p class="meta">Updated 10 November 2026</p>
+
+<p>Each of the five city corporations gave a budget speech in March 2026. We listed the works each speech promises and checked whether a tender exists for each one. The tenders come from KPPP, from November 2025 to 29 October 2026.</p>
+
+<div class="caution">
+  <p><b>Not reviewed by a person.</b> A model listed the promises and proposed the tender matches. Claude checked 153 of 369 by hand (N11k); a rule set the rest. Do not quote these outside until someone has reviewed the sheet.</p>
+</div>
+
+<section id="bp-sheet">
+  <h2>The review sheet</h2>
+  <p><a href="https://github.com/mridhularaghavan/public-expenditure/blob/main/pipeline/budget_promises/review_all.xlsx"><code>pipeline/budget_promises/review_all.xlsx</code></a>. One row per works promise.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
+    <tbody>
+      <tr><td>Review</td><td>The promise, the speech page and an exact quote. Then the verdict, who set it (rule or Claude), who tendered the work, a note, and the matched tenders. Two yellow columns are for the human reviewer: <i>your_verdict</i> (Agree, Disagree, Unsure) and <i>your_note</i>.</td></tr>
+      <tr><td>Count by verdict</td><td>Promises per verdict, per corporation.</td></tr>
+      <tr><td>Rs crore by verdict</td><td>Promised money per verdict, per corporation.</td></tr>
+      <tr><td>Tendered by</td><td>Who tendered the work: the corporation itself, GBA, B-SMILE or BBMP.</td></tr>
+      <tr><td>Read me</td><td>Definitions and limits.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Only works are listed: new money, plans and ongoing works. IT, welfare, health and education items are left out. A plain CSV copy, <code>review_all.csv</code>, feeds the fact-sheet check.</p>
+</section>
+
+<section id="bp-verdicts">
+  <h2>What was tendered</h2>
+  <p>Promises per verdict. The <i>All</i> column is on the fact sheet (ID after each verdict). The per-corporation columns are internal only.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Verdict</th><th class="num">Central</th><th class="num">East</th><th class="num">North</th><th class="num">South</th><th class="num">West</th><th class="num">All</th></tr></thead>
+    <tbody>
+      <tr><td>Tendered: the named work <span class="meta">N11a</span></td><td class="num">6</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="num">5</td><td class="num">16</td></tr>
+      <tr><td>Tendered: the same kind of work <span class="meta">N11b</span></td><td class="num">16</td><td class="num">6</td><td class="num">9</td><td class="num">10</td><td class="num">9</td><td class="num">50</td></tr>
+      <tr><td>Tendered: part of a programme <span class="meta">N11c</span></td><td class="num">2</td><td class="num">4</td><td class="num">8</td><td class="num">1</td><td class="num">4</td><td class="num">19</td></tr>
+      <tr><td>Tendered before the speech only <span class="meta">N11d</span></td><td class="num">11</td><td class="num">21</td><td class="num">8</td><td class="num">4</td><td class="num">7</td><td class="num">51</td></tr>
+      <tr><td>Early step only (study or consultancy) <span class="meta">N11e</span></td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">2</td><td class="num">8</td></tr>
+      <tr><td class="state bad">Tendered, then recalled <span class="meta">N11f</span></td><td class="num">1</td><td class="num">2</td><td class="num">2</td><td class="num">0</td><td class="num">1</td><td class="num">6</td></tr>
+      <tr><td class="state warn">Possible match inside a package; to check <span class="meta">N11g</span></td><td class="num">5</td><td class="num">2</td><td class="num">0</td><td class="num">5</td><td class="num">3</td><td class="num">15</td></tr>
+      <tr><td class="state warn">No tender found <span class="meta">N11h</span></td><td class="num">25</td><td class="num">26</td><td class="num">21</td><td class="num">26</td><td class="num">28</td><td class="num">126</td></tr>
+      <tr><td>Not a tender item (staff, training, grants, land) <span class="meta">N11i</span></td><td class="num">8</td><td class="num">5</td><td class="num">10</td><td class="num">9</td><td class="num">9</td><td class="num">41</td></tr>
+      <tr><td>Too broad to match <span class="meta">N11j</span></td><td class="num">8</td><td class="num">3</td><td class="num">6</td><td class="num">11</td><td class="num">9</td><td class="num">37</td></tr>
+      <tr class="total"><td>Works promises <span class="meta">N11</span></td><td class="num">83</td><td class="num">72</td><td class="num">66</td><td class="num">71</td><td class="num">77</td><td class="num">369</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>"No tender found" is not proof of no tender.</b> The work can sit inside a broad ward package, or it was tendered before November 2025.</li>
+    <li><b>"Before the speech only"</b> means every matching tender came before the speech. The speech reports old work as if it were new.</li>
+    <li>One promise appears twice in Central's speech (Russell Market, Rs 70 crore). It is counted once.</li>
+  </ul>
+</section>
+
+<section id="bp-findings">
+  <h2>Findings</h2>
+  <ul>
+    <li><b>Every 2026-27 park-maintenance tender was recalled.</b> 307 park-maintenance tenders by the five corporations were published between 9 June and 16 July 2026. All are now recalled (N11q). None was re-published by 29 October. Contracts tendered before April may still be running.</li>
+    <li><b>Much of the speech money is old work.</b> Rs 3,291 crore of promises match only tenders from before the speech (N11n). Example: the World Bank storm-water drain works (KWSRP) were tendered by BBMP in July 2025.</li>
+    <li><b>Big works were recalled.</b> Rs 812 crore of promises have tenders that were all recalled (N11o).
+      <ul>
+        <li>Outer Ring Road, Silk Board to K.R. Puram (East): tendered twice by B-SMILE, in March and June. All four tenders were recalled.</li>
+        <li>North's 187 km main-roads programme: three tenders in May, all recalled.</li>
+      </ul></li>
+    <li><b>Road widening barely moved.</b> Most named road widenings have no tender. Ittamadu (West) and Padarayanapura (Central) have only a survey and land-acquisition consultancy. North has one works tender: a new 30 m link road on Gas Pipeline Road.</li>
+    <li><b>Clear deliveries:</b> Russell Market (Central); Hebbal Lake phase 2 (North, by GBA); Ejipura elevated corridor (South, by B-SMILE, published 28 October); LED streetlights (East, awarded June); Kempegowda Bhavan and Kumbalagodu crematorium (West).</li>
+    <li>Rs 1,055 crore of promises have no tender found (N11p).</li>
+  </ul>
+  <p class="meta">Rupee figures add each promise's amount as its speech prints it. A promise without a printed amount adds nothing.</p>
+</section>
+
+<section id="bp-agency">
+  <h2>Who tenders the work</h2>
+  <p>Not every promise is tendered by the corporation that made it. City-wide bodies tender many big works. A citizen chasing a work needs to know which body to ask.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Body</th><th>What it is</th><th>What it tendered here</th></tr></thead>
+    <tbody>
+      <tr><td><b>The five city corporations</b> (Central, East, North, South, West)</td><td>Each gave its own budget speech. Most promises are tendered by the corporation itself.</td><td>Ward works, parks, lakes, buildings, maintenance.</td></tr>
+      <tr><td><b>GBA</b> (Greater Bengaluru Authority)</td><td>The city-wide authority above the five corporations. It is not a corporation itself.</td><td>The GIS master plan; Hebbal Lake phase 2; supervision (PMC) of the World Bank drain works.</td></tr>
+      <tr><td><b>B-SMILE</b> (Bengaluru Smart Infrastructure Limited)</td><td>A company under GBA that builds big projects for the corporations.</td><td>Outer Ring Road; Ejipura corridor; white-topping; the DPR for new corporation office buildings; Ittamadu Road widening survey.</td></tr>
+      <tr><td><b>BBMP</b></td><td>The single city corporation before the five were formed in 2025. Older tenders, and re-calls of them, still carry its name.</td><td>World Bank storm-water drain works (KWSRP), July 2025.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Of 165 promises with a tender of some kind (N11l), 21 were tendered by GBA, B-SMILE or BBMP (N11m).</p>
+  <p class="meta">Descriptions come from the tender data, not from reading the law. Check them against the Greater Bengaluru Governance Act before quoting.</p>
+  <p class="meta">The waste company (BSWML) is not matched. The speeches fund it as a grant, so those promises are marked "Not a tender item".</p>
+</section>
+
+<section id="bp-method">
+  <h2>How it was built</h2>
+  <ol>
+    <li><b>Speeches.</b> The English budget speech of each corporation, from OpenCity's "GBA Corporation Budgets 2026-27". East, South and North print Kannada first; only the English part was read. The PDFs have a text layer, so no images were read.</li>
+    <li><b>Promises.</b> Gemini Flash listed every work, plan and allocation, with the page and an exact quote.</li>
+    <li><b>Matching.</b> Gemini compared each corporation's works promises with that corporation's tenders and the city-wide bodies' tenders. Where a tender title is only a reference number, its description was used.</li>
+    <li><b>Verdicts.</b> A rule turned the matches into a verdict, using strength, date and status. Claude then read promises and tenders and overrode wrong matches by hand.</li>
+  </ol>
+  <ul>
+    <li>Speech dates: East and West 27 March 2026, South and North 28 March. Central prints no date; 27 March is assumed.</li>
+    <li>Gemini's matches shift a little between runs. The hand-set verdicts do not.</li>
+    <li>Cost: about $1.60 in model calls.</li>
+    <li>The budget Excels on OpenCity give money by budget head, not by named work. They were not used for matching. They do confirm one point: West's Rs 667.74 crore roads line is listed as "pending and spillover", which is old work.</li>
+  </ul>
+</section>
+
+<section id="bp-files">
+  <h2>Files</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td><code>pipeline/budget_promises/README.md</code></td><td>The run card, with limits</td></tr>
+      <tr><td><code>pipeline/budget_promises/review_all.xlsx</code></td><td>The review sheet</td></tr>
+      <tr><td><code>pipeline/budget_promises/promises_&lt;corp&gt;.jsonl</code></td><td>Every item Gemini listed from each speech</td></tr>
+      <tr><td><code>pipeline/budget_promises/promise_status_&lt;corp&gt;.csv</code></td><td>Model matches per promise</td></tr>
+      <tr><td><code>pipeline/budget_promises/review_all.py</code></td><td>Verdict rule, Claude's hand verdicts, the sheet</td></tr>
+      <tr><td><code>data/budgets_2026_27/</code> (outside git)</td><td>Source PDFs and Excels</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+</main>
+</div>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>

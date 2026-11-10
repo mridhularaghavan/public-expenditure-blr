@@ -69,6 +69,22 @@ READ = {"N8a road jobs with a Work Order letter read (WO-7)": "04_work_order_wo7
         "N8e road jobs with an estimate or sanction read (WO-1, WO-2)": "03_sanction.csv"}
 
 
+N11_VERDICTS = [("N11a", "Tendered: named work", 16), ("N11b", "Tendered: same kind of work", 50),
+                ("N11c", "Tendered: part of a programme", 19), ("N11d", "Tendered before the speech only", 51),
+                ("N11e", "Early step only (consultancy / study)", 8), ("N11f", "Tendered, then recalled", 6),
+                ("N11g", "Possible: inside a package, check", 15), ("N11h", "No tender found", 126),
+                ("N11i", "Not a tender item", 41), ("N11j", "Too broad to match", 37)]
+EXPECTED.update({"N11 budget works promises, five speeches": 369})
+EXPECTED.update({f"{i} promises: {v}": n for i, v, n in N11_VERDICTS})
+EXPECTED.update({"N11k promises with verdict set by hand": 153,
+                 "N11l promises with a tender of some kind": 165,
+                 "N11m of which tendered by GBA, B-SMILE or BBMP": 21,
+                 "N11n Rs crore promised, tendered before the speech only": 3291,
+                 "N11o Rs crore promised, tendered then recalled": 812,
+                 "N11p Rs crore promised, no tender found": 1055,
+                 "N11q park-maintenance tenders since 1 Apr 2026, recalled": 307})
+
+
 def count() -> dict[str, int]:
     c = {}
     cat = pd.read_csv(TOP / "out" / "road_job_list" / "job_categories_v1.csv", dtype=str)
@@ -139,6 +155,26 @@ def count() -> dict[str, int]:
                                                  and v.get("read") == "ok" and (v.get("doc") or {}).get("document_type") != "other"} & base)
         c[f"{ids[6]} {name}: {N10_WHAT[6]}"] = len(set(links) & base)
     c["_N9 road set"] = set(sj[sj.primary_sector == "Roads and footpaths"].job_number) == jobs
+
+    # N11: budget speech promises vs tenders (10 Nov 2026). The repeated promise is left out.
+    bp = pd.read_csv(MAP / "pipeline" / "budget_promises" / "review_all.csv")
+    bp = bp[bp.verdict != "Repeat of another promise"]
+    c["N11 budget works promises, five speeches"] = len(bp)
+    for i, v, _ in N11_VERDICTS:
+        c[f"{i} promises: {v}"] = int((bp.verdict == v).sum())
+    c["N11k promises with verdict set by hand"] = int((bp.verdict_source != "rule").sum())
+    by = bp.tendered_by.fillna("")
+    c["N11l promises with a tender of some kind"] = int((by != "").sum())
+    c["N11m of which tendered by GBA, B-SMILE or BBMP"] = int(by.str.contains("GBA|B-SMILE|BBMP").sum())
+    for key, v in (("N11n Rs crore promised, tendered before the speech only", "Tendered before the speech only"),
+                   ("N11o Rs crore promised, tendered then recalled", "Tendered, then recalled"),
+                   ("N11p Rs crore promised, no tender found", "No tender found")):
+        c[key] = int(round(bp[bp.verdict == v].amount_cr.sum()))
+    t = pd.read_parquet(TOP / "data" / "tenders_2026-10-29.parquet", columns=["department", "publishedDate", "status", "title"])
+    t = t[t.department.str.match(r"Bengaluru (Central|East|North|South|West) City Corporation", na=False)
+          & (t.publishedDate.astype(str).str[:10] >= "2026-04-01")]
+    park = t.title.str.contains("maint", case=False, na=False) & t.title.str.contains(r"\bparks?\b|horticulture", case=False, na=False)
+    c["N11q park-maintenance tenders since 1 Apr 2026, recalled"] = int((park & (t.status == "RECALLED")).sum())
     return c
 
 
@@ -155,6 +191,8 @@ def main():
     assert n9 == got["_N9 total"] == got["N1 job numbers in payments, FY 2023-26"], "N9 sectors must add up to N1"
     assert got["_N9 road set"], "N9a must be exactly the N2 road jobs"
     assert got["N9a sector: Roads and footpaths"] == got["N2 road jobs"]
+    assert sum(got[f"{i} promises: {v}"] for i, v, _ in N11_VERDICTS) == got["N11 budget works promises, five speeches"], "N11a-j must add up to N11"
+    assert sum(got[f"{i} promises: {v}"] for i, v, _ in N11_VERDICTS[:7]) == got["N11l promises with a tender of some kind"], "N11l must equal N11a-g"
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 

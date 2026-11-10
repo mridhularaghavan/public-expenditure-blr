@@ -1,0 +1,30 @@
+{
+ "model": "gemini-flash-latest",
+ "pages": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "text": "{\n  \"items\": [\n    {\n      \"page\": 5,\n      \"para_no\": 4,\n      \"kind\": \"plan_only\",\n      \"sector\": \"it_systems\",\n      \"what\": \"Develop digital IT application for renting corporation buildings and booking facilities\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"we are developing a digital IT application for permissions related to community halls, renting corporation buildings, land leases, booking stadiums and film shooting locations\"\n    },\n    {\n      \"page\": 6,\n      \"para_no\": 5,\n      \"kind\": \"plan_only\",\n      \"sector\": \"it_systems\",\n      \"what\": \"Purchase 122 computers and 83 printers to strengthen e-Office system\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"we plan to purchase 122 computers and 83 printers through tender. This will increase the speed and efficiency of operations and facilitate smoother implementation of online services\"\n    },\n    {\n      \"page\": 6,\n      \"para_no\": 7,\n      \"kind\": \"plan_only\",\n      \"sector\": \"it_systems\",\n      \"what\": \"Conduct comprehensive digital survey and GIS tracking of Corporation assets\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"We will conduct a comprehensive survey of the Corporation's assets. All assets will be documented digitally and a tracking system will be established using GIS facilities\"\n    }\n  ]\n}",
+ "usage": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 517,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 2870,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2870
+   }
+  ],
+  "thoughts_token_count": 4520,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 7907,
+  "traffic_type": null
+ }
+}

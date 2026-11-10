@@ -66,24 +66,31 @@
 
   <h3 id="sectors">All 4,581 jobs by sector</h3>
   <p>Every job has one primary sector. Use this list to plan document reading for sectors beyond roads. Built 8 November 2026. Rule-based, not hand-checked.</p>
+  <p>“✓ Read” means AI has read the documents of this sector’s jobs. It does not mean every job had documents, or that a person has checked them. Only jobs with a document list can be read.</p>
   <div class="tablewrap"><table>
-    <thead><tr><th>Primary sector</th><th class="num">Jobs</th><th class="num">Paid (₹ crore)</th><th class="num">Multi-sector</th></tr></thead>
+    <thead><tr><th>Primary sector</th><th class="num">Jobs</th><th class="num">Paid (₹ crore)</th><th class="num">Multi-sector</th><th>Read?</th></tr></thead>
     <tbody>
-      <tr><td>Roads and footpaths (v1 road list)</td><td class="num">2,133</td><td class="num">6,060</td><td class="num">1,491</td></tr>
-      <tr><td class="state warn">Road work the v1 list missed (not in the 2,133)</td><td class="num">19</td><td class="num">37</td><td class="num">3</td></tr>
-      <tr><td>Drains, storm-water drains and flood control</td><td class="num">605</td><td class="num">1,627</td><td class="num">92</td></tr>
-      <tr><td>Water supply and borewells</td><td class="num">372</td><td class="num">201</td><td class="num">63</td></tr>
-      <tr><td>Parks, trees and landscaping</td><td class="num">111</td><td class="num">235</td><td class="num">32</td></tr>
-      <tr><td>Lakes and water bodies</td><td class="num">332</td><td class="num">314</td><td class="num">13</td></tr>
-      <tr><td>Buildings and public facilities</td><td class="num">344</td><td class="num">561</td><td class="num">34</td></tr>
-      <tr><td>Labour, vehicles and operations</td><td class="num">110</td><td class="num">52</td><td class="num">36</td></tr>
-      <tr><td>Streetlights, electrical works and signs</td><td class="num">408</td><td class="num">138</td><td class="num">57</td></tr>
-      <tr><td>Waste, sanitation and debris</td><td class="num">68</td><td class="num">60</td><td class="num">26</td></tr>
-      <tr><td>Consultancy and surveys</td><td class="num">3</td><td class="num">16</td><td class="num">1</td></tr>
-      <tr><td class="state warn">Other or unclear</td><td class="num">76</td><td class="num">54</td><td class="num">0</td></tr>
-      <tr class="total"><td>Total</td><td class="num">4,581</td><td class="num">9,356</td><td class="num">1,848</td></tr>
+      <tr><td>Roads and footpaths (v1 road list)</td><td class="num">2,133</td><td class="num">6,060</td><td class="num">1,491</td><td class="state ok">✓ Read</td></tr>
+      <tr><td class="state warn">Road work the v1 list missed (not in the 2,133)</td><td class="num">19</td><td class="num">37</td><td class="num">3</td><td class="state">— Not yet</td></tr>
+      <tr><td>Drains, storm-water drains and flood control</td><td class="num">605</td><td class="num">1,627</td><td class="num">92</td><td class="state ok">✓ Read</td></tr>
+      <tr><td>Water supply and borewells</td><td class="num">372</td><td class="num">201</td><td class="num">63</td><td class="state ok">✓ Read</td></tr>
+      <tr><td>Parks, trees and landscaping</td><td class="num">111</td><td class="num">235</td><td class="num">32</td><td class="state ok">✓ Read</td></tr>
+      <tr><td>Lakes and water bodies</td><td class="num">332</td><td class="num">314</td><td class="num">13</td><td class="state ok">✓ Read</td></tr>
+      <tr><td>Buildings and public facilities</td><td class="num">344</td><td class="num">561</td><td class="num">34</td><td class="state">— Not yet</td></tr>
+      <tr><td>Labour, vehicles and operations</td><td class="num">110</td><td class="num">52</td><td class="num">36</td><td class="state">— Not yet</td></tr>
+      <tr><td>Streetlights, electrical works and signs</td><td class="num">408</td><td class="num">138</td><td class="num">57</td><td class="state ok">✓ Read</td></tr>
+      <tr><td>Waste, sanitation and debris</td><td class="num">68</td><td class="num">60</td><td class="num">26</td><td class="state">— Not yet</td></tr>
+      <tr><td>Consultancy and surveys</td><td class="num">3</td><td class="num">16</td><td class="num">1</td><td class="state">— Not yet</td></tr>
+      <tr><td class="state warn">Other or unclear</td><td class="num">76</td><td class="num">54</td><td class="num">0</td><td class="state">— Not yet</td></tr>
+      <tr class="total"><td>Total</td><td class="num">4,581</td><td class="num">9,356</td><td class="num">1,848</td><td>6 of 12</td></tr>
     </tbody>
   </table></div>
+  <ul>
+    <li><strong>Roads:</strong> all main document types read (N8a–N8e).</li>
+    <li><strong>Drains, water, streetlights:</strong> read 8 Nov on the other Mac (N10a–N10u). Streetlights is thin: most jobs have no document list.</li>
+    <li><strong>Parks and lakes:</strong> read on the 31 October split (parks 159, lakes 359), not the sector counts above. See Parks and lakes.</li>
+    <li><strong>Not yet read:</strong> buildings, labour, waste, consultancy, other, and the 19 missed road jobs.</li>
+  </ul>
   <p class="meta">Fact sheet IDs N9a–N9m. Per-job file: <a href="https://github.com/mridhularaghavan/public-expenditure/blob/main/data/lists/sector_job_list_v1.csv"><code>data/lists/sector_job_list_v1.csv</code></a> (one row per job: job number, paying office, v1 status, primary sector, multi-sector flag, all sectors named, method, confidence). Script and notes: <code>out/sector_job_list/</code>. Paid is the gross amount of bills to 31 July 2026.</p>
 
   <h3>How a job gets its sector</h3>

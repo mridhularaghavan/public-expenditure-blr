@@ -1,0 +1,30 @@
+{
+ "model": "gemini-flash-latest",
+ "pages": [
+  41,
+  42,
+  43,
+  44,
+  45,
+  46
+ ],
+ "text": "{\n  \"items\": [\n    {\n      \"page\": 44,\n      \"para_no\": 1,\n      \"kind\": \"plan_only\",\n      \"sector\": \"buildings\",\n      \"what\": \"Establish Ward Offices in each of the 72 new wards\",\n      \"asset_type\": \"ward office\",\n      \"count\": 72,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"Steps will be taken to establish Ward Offices in each ward to ensure that the Corporation's functions are carried out effectively at the ward level.\"\n    },\n    {\n      \"page\": 45,\n      \"para_no\": 2,\n      \"kind\": \"plan_only\",\n      \"sector\": \"it_systems\",\n      \"what\": \"Manage files through e-Office system for paperless administration\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"necessary measures will be undertaken to manage files through the e-Office system.\"\n    },\n    {\n      \"page\": 45,\n      \"para_no\": 3,\n      \"kind\": \"plan_only\",\n      \"sector\": \"other\",\n      \"what\": \"Provide training to officers and staff in technical and professional competencies\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"Appropriate measures will be taken to enhance the efficiency of the Corporation's officers and staff by providing training in technical and professional competencies.\"\n    },\n    {\n      \"page\": 45,\n      \"para_no\": 4,\n      \"kind\": \"plan_only\",\n      \"sector\": \"education\",\n      \"what\": \"Provide internship opportunities for research scholars from universities and colleges\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"Opportunities will be provided for internship to research scholars from various universities and reputed colleges in the Corporation\"\n    },\n    {\n      \"page\": 45,\n      \"para_no\": 5,\n      \"kind\": \"new_allocation\",\n      \"sector\": \"buildings\",\n      \"what\": \"Construct Bengaluru South City Corporation building in front of Banashankari Temple\",\n      \"asset_type\": \"corporation building\",\n      \"count\": 1,\n      \"amount\": \"₹150.00 crore\",\n      \"amount_rs\": 1500000000,\n      \"financial_year\": \"2026-27\",\n      \"places\": [\n        \"Banashankari Temple\"\n      ],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"An action plan has been prepared to construct the Bengaluru South City Corporation's own building in front of the Banashankari Temple at an estimated cost of ₹150.00 crore\"\n    },\n    {\n      \"page\": 45,\n      \"para_no\": 6,\n      \"kind\": \"plan_only\",\n      \"sector\": \"it_systems\",\n      \"what\": \"Develop and implement software to manage attendance of Corporation employees\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"New software will be developed and implemented to maintain and manage the attendance of staff/employees in the offices\"\n    },\n    {\n      \"page\": 46,\n      \"para_no\": 7,\n      \"kind\": \"ongoing\",\n      \"sector\": \"waste\",\n      \"what\": \"Regularize 1,929 direct wage Pourakarmikas as permanent Pourakarmikas\",\n      \"asset_type\": null,\n      \"count\": 1929,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"Action has been initiated to regularize 1,929 direct wage Pourakarmikas by appointing them as permanent Pourakarmikas.\"\n    },\n    {\n      \"page\": 46,\n      \"para_no\": 8,\n      \"kind\": \"plan_only\",\n      \"sector\": \"other\",\n      \"what\": \"Form special vigilance squad to detect tax evasions and evict encroachments\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"A special vigilance squad consisting of officials from the Revenue, Engineering, and Health departments will be formed to detect Tax evasions\"\n    },\n    {\n      \"page\": 46,\n      \"para_no\": 9,\n      \"kind\": \"plan_only\",\n      \"sector\": \"other\",\n      \"what\": \"Constitute high-level expert committee for overall development of Corporation\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": null,\n      \"amount_rs\": null,\n      \"financial_year\": null,\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"Steps will be taken to constitute a high-level expert committee comprising experts from various fields within the Corporation jurisdiction.\"\n    }\n  ]\n}",
+ "usage": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 1456,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 2726,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 2726
+   }
+  ],
+  "thoughts_token_count": 2505,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 6687,
+  "traffic_type": null
+ }
+}

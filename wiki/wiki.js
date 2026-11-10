@@ -5,6 +5,7 @@ const PAGES = [
   ["terms", "Terms and keys"],
   ["data", "Data and scope"],
   ["tenders", "Tenders and work orders"],
+  ["budget-promises", "Budget promises"],
   ["roads", "Roads and the map"],
   ["parks-lakes", "Parks and lakes"],
   ["drains-streetlights-water", "Drains, streetlights and water"],

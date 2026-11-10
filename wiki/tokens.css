@@ -29,6 +29,7 @@
   --rule-strong: #a9a9a1;
   --head-bg: #f5f5f2;
   --link: #1f4fb8;
+  --state-ok: #2e6b2e;
   --state-warn: #8a5800;
   --state-bad: #a8231b;
   --select: #e8eefb;    /* the selected row in a list */
@@ -37,11 +38,11 @@
   :root:not([data-theme="light"]) {
     --bg: #171716; --text: #ececea; --text-2: #b0b0a9;
     --rule: #3a3a36; --rule-strong: #6a6a64; --head-bg: #1f1f1d;
-    --link: #8fb0ff; --state-warn: #f0c060; --state-bad: #ff9a90; --select: #24304a;
+    --link: #8fb0ff; --state-ok: #8fd18f; --state-warn: #f0c060; --state-bad: #ff9a90; --select: #24304a;
   }
 }
 :root[data-theme="dark"] {
   --bg: #171716; --text: #ececea; --text-2: #b0b0a9;
   --rule: #3a3a36; --rule-strong: #6a6a64; --head-bg: #1f1f1d;
-  --link: #8fb0ff; --state-warn: #f0c060; --state-bad: #ff9a90; --select: #24304a;
+  --link: #8fb0ff; --state-ok: #8fd18f; --state-warn: #f0c060; --state-bad: #ff9a90; --select: #24304a;
 }

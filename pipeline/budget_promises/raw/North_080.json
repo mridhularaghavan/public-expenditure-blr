@@ -1,0 +1,26 @@
+{
+ "model": "gemini-flash-latest",
+ "pages": [
+  80,
+  81
+ ],
+ "text": "{\n  \"items\": [\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"scheme_service\",\n      \"sector\": \"other\",\n      \"what\": \"Establishment expenses\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"47697.50\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"1 Establishment expenses 47697.50 10.99\"\n    },\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"scheme_service\",\n      \"sector\": \"other\",\n      \"what\": \"Administrative Expenses\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"11069.00\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"2 Administrative Expenses 11069.00 2.55\"\n    },\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"scheme_service\",\n      \"sector\": \"waste\",\n      \"what\": \"Solid Waste Management Expenses\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"30127.50\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"3 Solid Waste Management Expenses 30127.50 6.94\"\n    },\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"scheme_service\",\n      \"sector\": \"other\",\n      \"what\": \"Operation & Maintenance Expenses\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"31210.60\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"4 Operation & Maintenance Expenses 31210.60 7.19\"\n    },\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"scheme_service\",\n      \"sector\": \"welfare\",\n      \"what\": \"Programme Expenses for Health, Education and Welfare\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"32134.77\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"5 Programme Expenses (Health, Education and Welfare 32134.77 7.40\"\n    },\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"new_allocation\",\n      \"sector\": \"other\",\n      \"what\": \"Development works\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"268157.53\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"6 Development works 268157.53 61.77\"\n    },\n    {\n      \"page\": 80,\n      \"para_no\": null,\n      \"kind\": \"scheme_service\",\n      \"sector\": \"other\",\n      \"what\": \"Refund of Deposit and Cess\",\n      \"asset_type\": null,\n      \"count\": null,\n      \"amount\": \"13723.75\",\n      \"amount_rs\": null,\n      \"financial_year\": \"2026-27\",\n      \"places\": [],\n      \"constituencies\": [],\n      \"wards\": [],\n      \"quote\": \"7 Refund of Deposit and Cess 13723.75 3.16\"\n    }\n  ]\n}",
+ "usage": {
+  "cache_tokens_details": null,
+  "cached_content_token_count": null,
+  "candidates_token_count": 1101,
+  "candidates_tokens_details": null,
+  "prompt_token_count": 956,
+  "prompt_tokens_details": [
+   {
+    "modality": "TEXT",
+    "token_count": 956
+   }
+  ],
+  "thoughts_token_count": 2048,
+  "tool_use_prompt_token_count": null,
+  "tool_use_prompt_tokens_details": null,
+  "total_token_count": 4105,
+  "traffic_type": null
+ }
+}

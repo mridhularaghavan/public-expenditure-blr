@@ -7,7 +7,7 @@ note to people outside must use these figures and these words.
   It recounts every number from its source file and stops if one has moved.
 - **A number here never changes silently.** It changes only when its source
   data changes, and then it gets a dated line in the change log below.
-- Last checked: **8 Nov 2026**. All 32 numbers recounted.
+- Last checked: **10 Nov 2026**. All numbers recounted.
 
 ## Road jobs
 
@@ -145,6 +145,42 @@ A job can be in several document rows, so **the rows do not add up**.
 - The site shows 362 streetlights works, not 408: 46 of these jobs are listed
   as parks or lakes on the older category list the site uses for those sectors. Each job shows once.
 
+## Budget speech promises 2026-27 vs tenders
+
+The five city corporations' budget speeches (English part), read by Gemini,
+matched to KPPP tenders Nov 2025 – 29 Oct 2026. Works promises only.
+Source: `pipeline/budget_promises/review_all.csv` (built 10 Nov 2026 by
+`review_all.py`). Verdicts by rule or by Claude; **not human-reviewed**.
+Internal only until reviewed. One repeated promise is left out of every row.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N11 | 369 | Works promises in the five speeches | Central 83, East 72, North 66, South 71, West 77 |
+| N11a | 16 | Tendered: the named work | of 369 |
+| N11b | 50 | Tendered: the same kind of work | of 369 |
+| N11c | 19 | Tendered: part of a programme | of 369 |
+| N11d | 51 | Tendered before the speech only | of 369 |
+| N11e | 8 | Early step only (consultancy or study) | of 369 |
+| N11f | 6 | Tendered, then recalled | of 369 |
+| N11g | 15 | Possible match inside a package; to check | of 369 |
+| N11h | 126 | No tender found | of 369 |
+| N11i | 41 | Not a tender item (staff, training, grants, land) | of 369 |
+| N11j | 37 | Too broad to match | of 369 |
+| N11k | 153 | Promises whose verdict Claude set by hand | of 369 |
+| N11l | 165 | Promises with a tender of some kind (N11a–g) | of 369 |
+| N11m | 21 | Of N11l, tendered by GBA, B-SMILE or BBMP, not the corporation | of 165 |
+| N11n | 3,291 | Rs crore promised, tendered before the speech only | promise amounts as printed |
+| N11o | 812 | Rs crore promised, tendered then recalled | same |
+| N11p | 1,055 | Rs crore promised, no tender found | same |
+| N11q | 307 | Park-maintenance tenders by the five corporations, published 1 Apr – 29 Oct 2026, now RECALLED (published 9 Jun – 16 Jul) | `data/tenders_2026-10-29.parquet` |
+
+- **"No tender found" is not proof of no tender.** Work can sit inside a
+  broad ward package, or predate the data (Nov 2025).
+- Rupee figures add amounts as each speech prints them. A promise without a
+  printed amount adds nothing.
+- N11q: title says maintenance and park or horticulture. The data shows when
+  each was published, not when it was recalled.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -155,6 +191,7 @@ A job can be in several document rows, so **the rows do not add up**.
 
 | Date | Change | Why |
 |---|---|---|
+| 10 Nov 2026 | Added N11–N11q: budget speech promises 2026-27 vs tenders (`pipeline/budget_promises/`). Not human-reviewed | New wiki page, Budget promises |
 | 8 Nov 2026 | Added N10a–N10u: drains, streetlights and water documents read and tender links (`pipeline/sectors_next/`, other Mac). Same document rule as that run | The three sectors are now on the public ward pages |
 | 8 Nov 2026 | N7 214 → 218, N7a 175 → 177. Source data unchanged; the sector rule changed. The KPPP topic "Park & Garden" no longer makes a tender a park or blocks "road"; only "park", "open gym", "playground" or "children's equipment" in the text does (`run_awarded.py`) | The topic fired on place names ("Sommanna garden", "Javarayaiah Garden"), hiding road packages under Parks |
 | 8 Nov 2026 | Added N9a–N9n: all 4,581 jobs by sector (`sector_job_list_v1.csv`). N1, N2 unchanged | Plan extraction for sectors beyond roads |
