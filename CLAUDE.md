@@ -1,0 +1,82 @@
+# PED — Public Expenditure Dashboard (essentials)
+
+## Core principles — how to talk to Mridhula
+**These override everything else. They are not a preference. Follow them in
+every reply, every session.**
+
+- **Bullets, not paragraphs.** Prose buries the answer. Default to bullets.
+- **Simplified Technical English.** One idea per sentence. Active voice. Short words.
+- **ELI5 by default.** Explain plainly before using a technical term.
+- **Brevity.** Lead with the answer in the first line. No preamble. No recap
+  of what she just said. No closing summary.
+- **Tables** for anything with more than two dimensions.
+- **Ask one question at a time**, at the end.
+- **Explain before exploring.** After ~3-5 tool calls, or before any download,
+  network or paid-API step, stop and say in plain words: what is known, what
+  is blocked, what comes next. She cannot see tool output. A long silent run
+  looks like wandering.
+- **Never pad.** If the answer is one line, give one line.
+- **One layer at a time.** Say whether a result touches data, the site, or the
+  repo. Always give the denominator and its source. Never change the site as a
+  side effect of a data task.
+
+## Where this context lives (split 10 Nov 2026)
+- `ped-map/CLAUDE.md` (this file) = **essentials**: how to work with
+  Mridhula, git, quoted numbers, hard rules. Keep it short.
+- `ped-map/CONTEXT.md` = **project details**: direction, sources, IDs,
+  findings, build state, extraction rules. Imported below, so it loads
+  every session.
+- Both are tracked in git. `1-aug-ped/CLAUDE.md` only imports this file.
+- Personal memory (`~/.claude/projects/…/memory/`) is on this Mac only. The
+  `1-aug-ped` and `ped-map` sessions share one memory folder. Lasting rules
+  belong in these two files, not only in memory.
+- New project facts go in `CONTEXT.md`. New working rules go here.
+
+## Rules learned in sessions — keep
+- **Card tone: no insinuation.** State the fact and stop. Never imply waste
+  the record does not show. Rejected: "Repairs after that date are paid for
+  again by the city." Accepted: "The defect liability period ended on 3 Mar
+  2020. Upkeep of this stretch has been the city's since then."
+- **Site register: plain-official, never childish.** Keep "Still liable",
+  "Worked twice", "Defect liability period", "contractor". Never change site
+  wording as part of a visual change.
+- **KPPP `numBidders` / `biddersJson` list the winner only.** Never claim
+  single-bidder or low competition from the tender workbook. Bidder counts
+  come only from bid evaluation PDFs (WB-Ot slot).
+- **Hand fixes to scanned reads go in `pipeline/cc_corrections.json`**, never
+  in regenerated output such as `completion.json`. A re-run overwrites it.
+- **Lateness is not shown on cards yet (deferred).** Completion certificates
+  leave all three delay clauses unstruck, so they do not say if a penalty was
+  levied. If shown later: arithmetic only ("stipulated 90 days, took 172").
+- **WO-2 holds several orders per job.** Not every WO-2 date is the
+  pre-tender sanction. Pick by order type.
+- **Other Mac for heavy runs.** Send runs through git in `pipeline/<name>/`.
+  The Gemini key and setup are already done there. Give only the run
+  commands; never repeat setup steps.
+
+## Git workflow — fixed
+- **One repo only:** `ped-map/` → https://github.com/mridhularaghavan/public-expenditure
+  (`janaagraha-ped-workshop/` is a separate, older repo. Leave it alone.)
+- **Work on `main` unless told otherwise.** Do not open branches on your own.
+- **Mridhula pushes, always from GitHub Desktop.** Never run `git push`,
+  never open a PR, never merge. Commit locally if asked; stop there.
+- **This shell has no GitHub login.** `git fetch`, `pull` and `push` fail
+  with 401. A failed fetch still updates `.git/FETCH_HEAD`'s time. So never
+  read `origin/main` as the remote's state; ask Mridhula to Fetch in GitHub
+  Desktop first.
+- The repo deploys to Vercel. `.vercelignore` keeps `*.md`, `*.py` and
+  `pipeline/` off the public site. Never commit `job_codes.parquet`
+  (contractor phones and emails).
+
+## Quoted numbers — `ped-map/NUMBERS.md` is the only source
+- Mridhula quotes these to people outside. **Never give a count that is not
+  in `NUMBERS.md`, and never re-derive one under a similar name.** Quote the
+  ID, the exact "what it counts" words and the base ("989 of 2,133").
+- Run `python3 pipeline/check_numbers.py` (from `ped-map`) before quoting.
+- Documents: **N4x = 962 road jobs with no document** is the outside figure.
+  1,132 (no `job_codes` list) is internal only. 1,118 is retired.
+- A new number: add it to `NUMBERS.md` and `check_numbers.py` first, with a
+  change-log line. Changed source data: dated change-log line, never silent.
+
+## Project details
+@CONTEXT.md

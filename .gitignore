@@ -59,6 +59,9 @@ pipeline/all_tender_link/
 # session notes live outside the repo
 PROGRESS-*.md
 *.md
+# project context for Claude sessions: tracked (10 Nov 2026)
+!/CLAUDE.md
+!/CONTEXT.md
 
 # local python environment
 .venv/

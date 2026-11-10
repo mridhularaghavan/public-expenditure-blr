@@ -1,0 +1,310 @@
+# PED — project context (details)
+Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
+
+## Current direction and deadline — agreed 31 Oct 2026
+- **Under review (10 Nov 2026).** Mridhula will revisit decisions in this
+  section in the next session and may set a new direction. Edit this file
+  with the outcome; do not keep both old and new rules.
+- **Target: 10 November 2026.** Work towards the ward-first overhaul and the
+  internal extraction/review workflow by this date. Detailed scope and priorities
+  will be settled in a separate `/grill-me` session; do not treat every idea as
+  committed scope. This target does not authorize public deployment.
+- **First priority: overhaul the road-segment-first approach.** Make the public
+  experience ward-first and mobile-first, with storytelling and contextual
+  explainer links. Exact road matching must not block showing a ward's records.
+- Homepage entry points: **start with a ward** or **start with a question**.
+  Explain old/current ward relationships and uncertain placement.
+- Past works need completion evidence. Keep recorded payments visible even
+  when completion is unknown. DLP is a repair obligation on a completed work,
+  not evidence of construction in progress.
+- Future works means **awarded works with their contractual duration**, not
+  open tender notices. Show start dates only when supported by records.
+- Keep the work timeline and Excel download, including sources and review
+  status. Distinguish AI extraction, automatic checks and human review.
+- **Data freshness — settled 31 Oct 2026. Do not raise this again.**
+  | Part | Source | How current |
+  |---|---|---|
+  | Past works (paid, completed, DLP) | Payments Excel + its documents | **Ends 31 Jul 2026. Known limitation. Accepted.** |
+  | Future works | Tenders **awarded**, plus the contractual duration printed in the tender/agreement documents | **As current as the preceding week** |
+  - Past works = the frozen **2,133 road jobs** plus **parks and playgrounds**
+    (`pipeline/parks_lakes/`). That is what we feature. No new payments pull.
+  - "Preceding week" applies **only** to awarded tenders and their duration.
+    Source: Tendersir (award status and date) + KPPP tender files (duration),
+    `pipeline/nit_period_awarded/`.
+  - Never flag payment staleness as a gap. Never offer a fresh payments pull.
+- **Ward-page decisions — 31 Oct 2026:**
+  - Sectors: **Roads, Parks, Lakes.** Playgrounds skipped (no data).
+  - **No "construction in progress" section.** The only ongoing state shown
+    is DLP: a completed work still under its repair obligation.
+  - Awarded (future) works: show **by corporation** for now, not by ward.
+  - Timeline CSV/Excel dump carries a **human-reviewed** column per
+    field/event, beside AI-extracted and automatically checked.
+  - DLP explainer: Claude writes it (`explainers/`).
+- **Ward-page decisions — 8 Nov 2026 (override the 31 Oct ones above where they differ):**
+  - Status tabs per ward: **Past · Ongoing · Upcoming** (the 8 Nov wireframe).
+  - **Ongoing = repair period running** (DLP). Say plainly it is a repair duty,
+    not construction.
+  - **Upcoming = awarded tenders placed in the ward** where the tender's
+    `placesJson` "Ward N" can be placed (scheme checked by place-name agreement,
+    old → 2025 ward by area overlap). Marked *inferred*. Unplaced tenders stay
+    corporation-level.
+  - Design rules: `ped-map/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` and `ped-map/DESIGN.md`.
+- Roads, parks and playgrounds are the proposed sector structure. Availability
+  and delivery scope remain for the separate scope discussion.
+- Before redesigning, preserve the current version and uncommitted work on a
+  clearly named branch, then continue the redesign on `main`. This is the
+  explicit exception to the no-new-branches default below. Do not push or deploy.
+
+## Extraction, internal wiki and publication workflow
+1. Start with the source Excel dumps and their linked documents.
+2. Extract document data with **Gemini**. Some extraction runs use the other
+   machine when this machine has disk-storage constraints.
+3. Bring those extraction outputs back onto this machine for integration and
+   frontend work. Preserve source identifiers, provenance and extraction/check
+   status so imports can be reconciled without duplicate or conflicting records.
+4. Surface the extracted data in the **internal wiki**. It is the team's shared
+   place to understand what was extracted, the source documents and fields,
+   coverage, gaps and checks. It must also help a new maintainer catch up.
+5. Support a **possible review/approval step before public publication**. The
+   exact gate, reviewers and approval granularity are still to be agreed. Do
+   not assume wiki visibility means human approval or automatic publication.
+6. The public site consumes the records cleared for publication under the
+   agreed process. Keep raw extraction separate from public-ready output.
+
+## What the project is
+Follow public money for **BBMP road works** in Bengaluru.
+A citizen starts with a ward or a question and sees the works, payments,
+contractors and proof documents. Road-level detail is secondary where reliable.
+The older V1 scope was road works paid **2024 to Sep 2025**. It is historical,
+not the scope of the November overhaul; see the current direction above.
+
+## The three source workbooks (top level, as of 2026-07-30)
+| File | Rows | What it is |
+|---|---|---|
+| `1. karnataka-tenders-*.xlsx` → `data/tenders.parquet` | 130,769 | KPPP tenders. Who was invited, who bid, tender value. |
+| `2. payments-*.xlsx` → `data/payments.parquet` | 89,254 | Bill payments. Ward, zone, contractor, RTGS date. |
+| `3. BBMP_job_codes_merged.xlsx` → `data/job_codes.parquet` | 54,032 | Works + their document lists. The spine. |
+
+Other sources: BBMP portal PDFs (down since 5 Sep 2025), the `tendersir.pages.dev`
+mirror by Vivek Matthew, and Road History PDFs.
+
+## The older repo (history — not the live site)
+`janaagraha-ped-workshop/` — two decoupled workstreams. The live site is `ped-map/`.
+- `data_backend/` — builds the data. `build_work_json.py` is the main pipeline.
+- `dashboard/` — what citizens see. Reads `data_backend/json/works.manifest.json`.
+- **The only contract between them is `data_schema.md`.** Read it before changing shapes.
+
+## Key entities and IDs
+- **`job_number`** (e.g. `115-23-000014`) = **primary key of a work**. Format: ward-FY-serial.
+- **`ward_number` is meaningless without `ward_scheme`** (198 / 225 / 243 / 369 / special).
+- **A `job_number` is NOT unique on its own.** Its ward part repeats across
+  schemes, so one number can be two works. `149-23-000001` is Kaveripura
+  (243, Govindarajanagar) and Varthuru (198, Mahadevapura). 1,688 of 63,714
+  job numbers carry more than one paying office (DDO). Join on job number
+  **plus office family**. An EE and their AEEs bill one work under one number
+  (e.g. ddo259 + ddo267 + ddo488 = Govindarajanagar civil), so key on the
+  family, not the single DDO. Found 28 Oct 2026, `out/ac166/`.
+- **Bill files do not share `id`.** In `payments_live` it is a row counter.
+  Deduplicate bills by content, with amounts cast to integers
+  (`29764118.0` ≠ `29764118` as text).
+- **`payments_live` drops bills with no RTGS date.** `bills-filtered-*.xlsx`
+  keeps them. 33 of 229 Govindarajanagar road jobs are billed but not yet paid.
+- **The payments `work_order_number` (`WO-000084`) is an IFMS counter, not the
+  work order.** The real number is on WO-7 or the Road History sheet.
+- **`tender_number`** (`BBMP/2020-21/OW/WORK_INDENT46586`) = KPPP key. Joins tenders.
+- **`tender_notification_number`** (`BBMP/EE/BD/Tend-09/2022-23`) = BBMP internal. **Does not join KPPP.** Never confuse the two.
+- `WORK_INDENT<n>` is a per-department counter, not a global id.
+
+## Decisions already made
+- **Superseded:** the 19 Sep 2026 road-centric decision. As of 31 Oct,
+  the primary public browsing unit is the **ward**. Preserve work identities
+  and source relationships; road/segment geometry is optional supporting detail.
+- **Road membership belongs on the SEGMENT, not the work.** A work touches
+  several roads. 19 of 19 pilot works did.
+- Output is chunked JSON (max 10 MB per file) so plain Git works. No Git LFS.
+- **All amounts are integers in rupees.** The old CityDocs DB is in lakhs — convert at ingest.
+- Every derived link must carry a `method` and a `confidence`. Never show a fuzzy match as a fact.
+- `tender: null` is **not** evidence the work never happened. Record `link_failure_reason`.
+- Map works to tenders using the **tender indent number**, from the contract agreement or BoQ first.
+
+## Current build state
+**Pipeline (`works.manifest.json`)** — 8,203 works, 19,172 bills, 494,195 documents
+(53,934 placeholders). Tender links 0. Locations ward-level. Status: 7,346
+completed, 42 in progress, 815 unknown. This build predates the findings below.
+
+**Live site (checked 31 Oct 2026)** — https://public-expenditure.vercel.app, repo `ped-map/`.
+**Road-centric, and uses the section-3 street id.** `ped-map/data/roads.json`
+(built 29 Oct 2026): 847 works (737 on the v1 road list), 10,235 segments,
+**6,663 roads** in 177 wards. Road identity: 1,110 by BBMP street id, 97
+unconfirmed, 80 conflicting, **5,376 by geometry only**. 716 works span more
+than one road. The review gate (`review_gate.py`) holds flagged jobs off.
+Old 19-work pilot files (`roads_scale.json`, `pipeline/testset/`) are history.
+- Open problem: geometry "roads" are stretches, not whole roads (6,663 for
+  847 works). Snapping to a road network (Haji's or OSM) is the open option.
+
+## Solved — do not re-derive these
+- **The road-job list is frozen. Denominator = 2,133.** v1, 28 Oct 2026,
+  `out/road_job_list/`. All 4,581 FY23–26 jobs in `payments_live` (bills to
+  31 Jul 2026), one status each: Road 654, Mixed road package 1,479,
+  Non-road 2,114, Unclear 334. **Road + Mixed = 2,133.**
+  - Mixed stays in. A job is not dropped for also having drains, lights or buildings.
+  - "Road" as an address ("drains at 5th Main Road") is not road work.
+  - Replaces ~2,105 (old keyword filter, `build_targets.py`) and 2,135
+    (13 Oct run; script lost, cannot be reproduced).
+  - Never edit v1. A new payments file makes v2.
+  - Not yet hand-checked: 118 address-only Non-road rows and 334 Unclear.
+    541 job numbers have >1 office or ward scheme (`key_warning`); not split.
+- **Road identity exists, and there is a rule for reading it.** The sheet
+  prints Street ID **twice** and the two mean different things:
+  - page-1 header = **every street in the ward**, up to 25. Ward context only.
+    **Never use this as identity.** The old `works.json` did, and that is why
+    road grouping did nothing.
+  - section 3, Contractor Details = **one** street. That is the road.
+  Cross-check it against the street inside `Segment_No`
+  (`103/S-W0316/S12667`). Agreed 5 times out of 5 on the text-layer pilot
+  PDFs. Accept the key only when both agree.
+- **The sheet's street id names the work's PRIMARY road only.** Segments on
+  the work's other roads have no id on the page. Recover those by geometry.
+- **One PDF can hold several complete Road History sheets.** ~1 in 5. Split by
+  sheet before extracting, or the later sheets are silently dropped.
+- **Document types are free.** Every BBMP filename starts with a slot code
+  (`WB-RH`, `WO-6`, `WO-4` …). It parses 99% of 132,288 files, no model and no
+  downloads. Full table in `ped-map/build_documents.py`.
+- **All three old ward maps are on disk** (31 Oct 2026), in `data/wards_raw/`:
+  198 (datameet 2012), 243 (datameet 2022), **225 (OpenCity "BBMP Final
+  Wards Map – 2023", `opencity_BBMP_225_wards_2023.geojson`, raw KML in
+  `opencity_225_dl/`)**, and 369 (OpenCity GBA 2025). The 225 map's `id` is
+  the ward number: 208 of 208 ward names on 225-scheme road bills agree
+  (14 differ by spelling only). Old → 369 must use area overlap, never
+  name matching (name match placed only ~50% and hides splits).
+- **Never publish slots WO-11, WO-12, WO-13.** Contractor PAN cards, GST
+  certificates and trade licences — 16,583 files. A PAN card carries a photo
+  and a date of birth. Contractor name and reg number stay; they are public.
+- **DLP dates exist.** Page 2 of the same PDF prints *Defect Liability Period
+  From* and *To*. Found on 83% of clearly-named Road History documents.
+- **Estimates are reachable without the Agreement PDF.** The same page prints
+  *Sanctioned Amount* in rupees (93% of bucket A).
+- **A partial tender join works.** `Package-GRN-N` appears in both
+  `work_description` (bills) and `description` (tenders). Match with
+  `package\s*-?\s*GRN\s*-?\s*(\d+)` — spacing varies. Covers 12 jobs only.
+- **Tender ward numbers are already extracted**, in `placesJson` (85%). Do not
+  parse tender titles; that adds 58 rows over what the column already gives.
+
+## Known uncertainties
+- **The tender join: read WO-7 first. It links ~1 in 4 jobs.** Measured
+  2026-10-19. WO-7 is the Work Order letter. Earlier work never tried it.
+  | Method | Jobs tested | Linked | Rate |
+  |---|---|---|---|
+  | Filenames | 19 | 1 | 5% |
+  | Contractor + ward + date | 19 | 0 | 0% |
+  | `Package-GRN-N` match | not recorded | 12 | — |
+  | Vision on WO-4 / WO-6 / WO-9 | 19 | 2 | 11% |
+  | Text pass on WO-4 / WO-9 | 1,038 | 82 | 8% |
+  | WO-7, 50-job pilot | 50 | 15 | 30% |
+  | WO-7, full run | 1,029 | 220 (173 high conf.) | 21% |
+  | **WO-7 + text pass** | ~1,029 | **253** | **~25%** |
+  - WO-7 adds **+171 jobs** over the text pass alone. WO-7 and the text pass
+    agree on 40 of the 49 jobs they both link.
+  - WO-7 also gives the **work-order number** for 1,013 of 1,029 jobs
+    (e.g. `EE/BG/WO/53/2022-23`). 1,720 distinct WOs. 19 of 50 pilot jobs
+    have 2–4 work orders, so the register has one row per WO, not per job.
+  - **WO-6 (Agreement) gives 0 WO numbers.** It prints the agreement number.
+  - **Denominator caveat:** only 1,038 of ~2,105 road jobs (FY23–26) have a
+    document list. Real reach is **~253 of 2,105 = 12%** of all road jobs.
+    Measured on the old 2,105 list.
+  - **Re-based on the frozen 2,133 (28 Oct 2026): 255 linked = 12%.**
+    | Step | Jobs |
+    |---|---:|
+    | Road + Mixed (v1) | 2,133 |
+    | Have a document list in `job_codes` | 1,001 |
+    | Read by WO-7 | 1,001 (all) |
+    | Linked to a KPPP tender (WO-7 ∪ text) | 255 (25% of read) |
+    - 14 of the old 254 linked jobs left: they are drains, culverts, schools,
+      horticulture. Correctly not road work.
+    - The 52 jobs new to v1 were read on 28 Oct 2026 (74 WO-7 files, ~$0.06).
+      15 linked; 51 gave a WO number. Targets: `out/road_job_list/wo_targets_new52.csv`.
+      Pre-run outputs kept as `*.before-v1new52.*` in `out/wo_register/`.
+    - **The ceiling is the document list.** 1,132 of 2,133 road jobs have none.
+  - **WO-6 full read (29 Oct 2026) lifts it to 425 of 2,133 = 20%.** +170 jobs.
+    The agreement prints the indent on 318 reads, the full KPPP number on 97.
+    Confidence = KPPP winner vs signer: 123 high, 13 medium, 34 low (winner
+    differs; not a fact). Agrees with WO-7/text on 65 of 87 overlaps.
+    `pipeline/cc_wo6_all/tender_links_wo6.json`; key columns in
+    `data/lists/extracted/*.csv` via `pipeline/export_doc_csvs.py`.
+    Earlier "WO-6 gives 0 WO numbers" still holds; it gives tenders.
+  - **WO-9 scan (31 Oct 2026) lifts it to 468 of 2,133 = 22%.** +43 jobs.
+    622 scanned WO-9 files for the 388 unlinked jobs; 62 print an indent,
+    43 match one BBMP tender. No contractor on a WO-9, so confidence =
+    KPPP title vs bill description: 41 high, 2 low.
+    `pipeline/wo9_scan/tender_links_wo9.json`. Page: `/wiki` (was `/internal`).
+  - Scripts and outputs: `out/wo_register/wo_pilot.py`, `wo_full.py`,
+    `work_order_register.csv`, `tender_links_wo7.csv`.
+  - Still treat an unlinked work as unknown. Never imply it had no tender.
+- **Earlier tender-join findings (19-work pilot, before WO-7).** 73 documents
+  across `WO-4`, `WO-6`, `WO-9`:
+  - **2 of 19 jobs linked.** `149-23-000001` -> indent 49172 (from WO-9),
+    `155-23-000005` -> indent 54884 (from **WO-6, the Agreement**).
+  - 62 of 73 documents are scans. The text layer yields **nothing** — do not
+    plan a grep-based run.
+  - `WORK_INDENT` appears in only **2 of 64** documents read by vision.
+  - Page depth is NOT the reason. A second pass at 10 pages plus the last page
+    re-read 23 documents more deeply, including ones of 74, 52 and 46 pages,
+    and found **zero** additional indents.
+  - What the documents print instead: the **BBMP notification number**
+    (`EE(GRN)/TN/GL-16/2022-23`) in 39 of 64, contractor name in 41,
+    agreement value in 30.
+  - **The notification number does not join either.** The tender workbook
+    holds only 96 such keys in 41,401 rows, and one notification covers a
+    whole package family — `GL-10-01` through `GL-10-21`, 21 tenders.
+  - Filenames give 1 of 19. Contractor + ward + date gives **0 of 19**.
+- **Geometry gives a stretch, not a road.** BBMP records short disconnected
+  pieces. Clustering will not produce "Vinayaka Layout Main Road" on its own.
+  Landmark names group to **localities**, not roads. A road centreline network
+  to snap to (Haji's, or OSM) is the open option.
+- `placesJson` ward numbers carry **no scheme**. Infer from `publishedDate` and
+  mark it as inferred, never as fact.
+- Point-level locations from GPS burnt into site photos: ~57% yield in one test.
+  Second test, 28 Oct 2026 (`out/ac166/alt_test/`): **EXIF GPS is gone** — 0 of
+  2,690 images in BBMP photo PDFs. The **printed stamp, read by vision, pages
+  1–8**, placed 10 of 16 works; 3 of 5 checkable works within 2 m of their Road
+  History, 1 at 188 m, 1 at 813 m. The best option for works with no Road History.
+- **Names do not place roads.** Bill description → OSM name: 13 of 68, median
+  817 m (locality level). BBMP street names ("Om Shakthi Lyt 3rd Crs") → OSM
+  street: 2 of 58, both wrong. Do not read estimates for road names to match OSM.
+- **Completion Certificates are read** (29 Oct 2026, with the WO-6 run). 2,215
+  files; 836 of 2,133 jobs have a completion date or final cost.
+  `ped-map/data/lists/extracted/02_completion_certificate.csv`.
+- Measurement Book and Quality Control are classified but their **contents** are unread.
+
+## Extraction rules learned the hard way
+- **Placeholders exist in Kannada.** `kali.pdf` is ಖಾಲಿ, "empty". An English
+  filter undercounts them. Also `Not App.pdf`, `LETTR.jpg`.
+- A missing file returns an **Apache 404 page saved as `.pdf`** (~283 bytes).
+  A file-size check does not catch it.
+- **Deduplicate by SHA-256, not filename.** 12% of a 100-document sample were
+  byte-identical duplicates.
+- Never trust a text layer. Some are scanner OCR with mangled labels.
+- Validate coordinates by arithmetic: distance between the two points must
+  agree with the length printed on the same page. Never ask a model for its
+  confidence.
+- Skip documents whose filename says LETTER or is unclear — measured 0% yield
+  across 34 such documents.
+- **The hyphen between latitude and longitude breaks JSON two ways.** Models
+  emit `13.04093905488-` (trailing) and `12.9491863-77.5219331` (fused pair).
+  Repair both before parsing. A JSON number can never contain an internal
+  hyphen, so neither repair can corrupt a good value.
+- **`work_type` is a tick box.** "Others" means read `other_work` instead.
+- **Place names: a consonant swap is a different place.** "Kundalahalli" ≠
+  "Kundanahalli", "Ambalipura Kelagina" ≠ "Melina" (lower/upper lake).
+  Merge spellings only on typos (letters dropped, vowel swaps). A plain
+  similarity score merged both wrong pairs. `pipeline/parks_lakes/merge_lake_names.py`.
+- **WO-9 lists a whole package.** Its asset names belong to other works too.
+- **Never use `work_order_title` in `payments_live` to classify a bill.** On a
+  contractor's bill it often carries the consultant's (DPR / PMC) work-order title
+  for the same job. Classify by payee (`contractor_name`) instead. Found 31 Oct 2026.
+- **Extracted dates are ISO (`YYYY-MM-DD`).** Parse with `format="%Y-%m-%d"`.
+  `dayfirst=True` silently swaps day and month and wrecked an on-time count once.
+
+## People
+Ayush — road history lat-long. Sriram — geospatial overlay. Haji — digitized road networks.
+Vivek Matthew — scraping.
