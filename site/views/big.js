@@ -1,5 +1,6 @@
 import { get, esc, icon, money, niceDate, SECTORS, CORPS, TODAY, learnLink, setTitle, awardWindow, notFound } from '../ui.js';
 import { QUESTIONS } from './home.js';
+import { mountChat } from '../chat.js';
 
 export async function vBig(p, main) {
   setTitle('');
@@ -48,6 +49,7 @@ export async function vBig(p, main) {
       <p class="lede">But what is actually happening on the ground? Who is doing the work, how much does it cost, and how do we know whether it is being done well?</p>
       <p class="v2-say">Follow the money. Explore the work behind the numbers.</p>
       <div class="v2-btns"><a class="pill dark" href="#/wards">Find your ward</a><a class="pill" href="#spent">Start the story ↓</a></div>
+      <div class="v2-chat" id="chat"></div>
     </header>
 
     ${sec('spent', '1 · Where it went', `Where ₹${crore} crore of public works bills went`, `
@@ -102,6 +104,7 @@ export async function vBig(p, main) {
 
     <p class="v2-in fine endnote">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
   </article>`;
+  mountChat(main.querySelector('#chat'), get);
 
   const { sankey } = await import('../sankey.js');
   const ST = [['finished', 'Completed'], ['guarantee', 'Completed, repair period running'], ['paid', 'Paid, completion not recorded']];

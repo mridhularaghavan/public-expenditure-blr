@@ -66,3 +66,7 @@ PROGRESS-*.md
 # local python environment
 .venv/
 !data/lists/*.csv
+
+# Ask about your ward: local prototype store and downloaded questions (citizens' text)
+chat/local_store.json
+chat/questions-*.csv
