@@ -45,19 +45,18 @@ export async function vWards(p, main) {
     <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
     <h1>Find a ward</h1>
     <p class="lead">Since 2025 Bengaluru has 369 wards in five city corporations. Tap a ward on the map, or type its name below.</p>
+    <form class="wsearch" role="search" onsubmit="return false">
+      <label for="wq">Type a ward, a locality or an old ward name</label>
+      <input id="wq" type="search" autocomplete="off" placeholder="For example: Austin Town, Jayanagar, 85" aria-describedby="wq-say">
+      <p id="wq-say" class="fine" aria-live="polite"></p>
+    </form>
+    <ul class="wardlist" id="wres"></ul>
     <div class="chips" role="group" aria-label="Show one corporation">
       <button type="button" aria-pressed="true" data-corp="">All</button>
       ${corps.map(c => `<button type="button" aria-pressed="false" data-corp="${c}">${esc(CORPS[c].replace('Bengaluru ', ''))}</button>`).join('')}
     </div>
     <div class="citywrap" id="city"><p class="loading">Drawing the wards…</p></div>
-    <div class="pick" id="pick" aria-live="polite"><span class="hint">No ward selected yet.</span></div>
     <p><button class="btn ghost" type="button" id="locate">${icon('pin')}<span>Use my location</span></button> <span class="fine" id="locsay" aria-live="polite"></span></p>
-    <form class="wsearch" role="search" onsubmit="return false">
-      <label for="wq">Or type a ward, a locality or an old ward name</label>
-      <input id="wq" type="search" autocomplete="off" placeholder="For example: Austin Town, Jayanagar, 85" aria-describedby="wq-say">
-      <p id="wq-say" class="fine" aria-live="polite"></p>
-    </form>
-    <ul class="wardlist" id="wres"></ul>
     <h2 class="h-corps">Or browse by corporation</h2>
     ${corps.map(c => `
       <details class="fold corp"><summary><span>${esc(CORPS[c])} <small>${by[c].length} wards</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
@@ -65,7 +64,6 @@ export async function vWards(p, main) {
     <p class="fine">"Mostly here": works from old wards that lie mostly in this ward. These make up the ward's totals. "Partly": works from old wards that only partly overlap it.</p>
   </section>`;
   const q = main.querySelector('#wq'), res = main.querySelector('#wres'), say = main.querySelector('#wq-say');
-  const pick = main.querySelector('#pick');
   const run = () => {
     const t = norm(q.value);
     if (!t) { res.innerHTML = ''; say.textContent = ''; return; }
@@ -104,11 +102,7 @@ export async function vWards(p, main) {
   svg.addEventListener('click', e => {
     const k = e.target.dataset?.key;
     if (!k) return;
-    svg.querySelector('.on')?.classList.remove('on');
-    e.target.classList.add('on');
-    const w = byKey[k];
-    pick.innerHTML = `<span><b>${esc(w.name)}</b><span class="hint">Ward ${w.id}, ${esc(CORPS[w.corp])}. ${esc(counts(w))}.</span></span>
-      <a class="btn small" href="#/ward/${k}">Open<span class="sr"> ${esc(w.name)}</span>${icon('next')}</a>`;
+    location.hash = `#/ward/${k}`;
   });
   main.querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
     main.querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
