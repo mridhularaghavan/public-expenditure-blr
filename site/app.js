@@ -1,6 +1,6 @@
 // Ward-first public site. Plain hash routes, one view per route.
 //   #/                      home: find your area, or start with a question
-//   #/wards                 every ward, by corporation
+//   #/wards[?q=A-D&ward=<key>] Find a ward: one sentence, two pills (13 Nov 2026)
 //   #/ward/<key>[/<time>][/<sector>]
 //                           a ward (key: west-85). time: past|present|future;
 //                           sector: all|roads|parks|lakes
@@ -12,10 +12,10 @@
 //                           (#/learn/... is the old name and still works)
 //   #/about                 About this site
 //   #/q/<id>                a question
+//   #/ask                   the same page
 //   #/sitemap               every page, in one list
 import { esc, notFound } from './ui.js';
 import { SITE, reportHref } from './config.js';
-import { vWards } from './views/home.js';
 import { vWard } from './views/ward.js';
 import { vWork } from './views/work.js';
 import { vLearnList, vLearn } from './views/learn.js';
@@ -24,6 +24,7 @@ import { vComing } from './views/coming.js';
 import { vBig, vQuestion } from './views/big.js';
 import { vSitemap } from './views/sitemap.js';
 import { vMap } from './views/map.js';
+import { vAsk } from './views/ask.js';
 
 const main = document.getElementById('main');
 
@@ -45,10 +46,10 @@ const ROUTES = {
   // ward pages. The old Explore start page is on branch
   // archive/homepage-explore-2026-11-10.
   '': [vBig, 'big'], big: [vBig, 'big'], map: [vMap, ''], about: [vAbout, 'about'],
-  wards: [vWards, 'wards'], ward: [vWard, 'wards'], work: [vWork, ''], coming: [vComing, 'coming'],
+  wards: [vAsk, 'wards'], ward: [vWard, 'wards'], work: [vWork, ''], coming: [vComing, 'coming'],
   how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
   learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
-  q: [vQuestion, ''], sitemap: [vSitemap, ''],
+  q: [vQuestion, ''], sitemap: [vSitemap, ''], ask: [vAsk, 'wards'],
 };
 
 let seq = 0;
