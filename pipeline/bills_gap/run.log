@@ -1,0 +1,109 @@
+2135 files to do, 41 already read
+/Users/mridhularaghavan/Downloads/1-aug-ped/ped-map/.venv/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/mridhularaghavan/Downloads/1-aug-ped/ped-map/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mridhularaghavan/Downloads/1-aug-ped/ped-map/.venv/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+key: .env.docs
+  25/2135  {'ok': 25}
+  50/2135  {'ok': 49, 'duplicate': 1}
+  75/2135  {'ok': 73, 'duplicate': 2}
+  100/2135  {'ok': 98, 'duplicate': 2}
+  125/2135  {'ok': 123, 'duplicate': 2}
+  150/2135  {'ok': 148, 'duplicate': 2}
+  175/2135  {'ok': 172, 'duplicate': 3}
+  200/2135  {'ok': 196, 'duplicate': 4}
+  225/2135  {'ok': 218, 'duplicate': 7}
+  250/2135  {'ok': 236, 'duplicate': 14}
+  275/2135  {'ok': 255, 'duplicate': 20}
+  300/2135  {'ok': 280, 'duplicate': 20}
+  325/2135  {'ok': 305, 'duplicate': 20}
+  350/2135  {'ok': 330, 'duplicate': 20}
+  375/2135  {'ok': 354, 'duplicate': 20, 'no_file': 1}
+  400/2135  {'ok': 379, 'duplicate': 20, 'no_file': 1}
+  425/2135  {'ok': 404, 'duplicate': 20, 'no_file': 1}
+  450/2135  {'ok': 429, 'duplicate': 20, 'no_file': 1}
+  475/2135  {'ok': 453, 'duplicate': 21, 'no_file': 1}
+  500/2135  {'ok': 477, 'duplicate': 22, 'no_file': 1}
+  525/2135  {'ok': 501, 'duplicate': 23, 'no_file': 1}
+  550/2135  {'ok': 513, 'duplicate': 36, 'no_file': 1}
+  575/2135  {'ok': 533, 'duplicate': 41, 'no_file': 1}
+  600/2135  {'ok': 558, 'duplicate': 41, 'no_file': 1}
+  625/2135  {'ok': 583, 'duplicate': 41, 'no_file': 1}
+  650/2135  {'ok': 607, 'duplicate': 42, 'no_file': 1}
+  675/2135  {'ok': 625, 'duplicate': 49, 'no_file': 1}
+  700/2135  {'ok': 643, 'duplicate': 56, 'no_file': 1}
+  725/2135  {'ok': 668, 'duplicate': 56, 'no_file': 1}
+  750/2135  {'ok': 693, 'duplicate': 56, 'no_file': 1}
+  775/2135  {'ok': 717, 'duplicate': 57, 'no_file': 1}
+  800/2135  {'ok': 736, 'duplicate': 63, 'no_file': 1}
+  825/2135  {'ok': 752, 'duplicate': 72, 'no_file': 1}
+  850/2135  {'ok': 767, 'duplicate': 82, 'no_file': 1}
+  875/2135  {'ok': 773, 'duplicate': 101, 'no_file': 1}
+  900/2135  {'ok': 773, 'duplicate': 126, 'no_file': 1}
+  925/2135  {'ok': 791, 'duplicate': 130, 'no_file': 4}
+  950/2135  {'ok': 810, 'duplicate': 135, 'no_file': 5}
+  975/2135  {'ok': 831, 'duplicate': 137, 'no_file': 6, 'error': 1}
+  1000/2135  {'ok': 855, 'duplicate': 138, 'no_file': 6, 'error': 1}
+  1025/2135  {'ok': 880, 'duplicate': 138, 'no_file': 6, 'error': 1}
+  1050/2135  {'ok': 905, 'duplicate': 138, 'no_file': 6, 'error': 1}
+  1075/2135  {'ok': 930, 'duplicate': 138, 'no_file': 6, 'error': 1}
+  1100/2135  {'ok': 952, 'duplicate': 141, 'no_file': 6, 'error': 1}
+  1125/2135  {'ok': 960, 'duplicate': 158, 'no_file': 6, 'error': 1}
+  1150/2135  {'ok': 984, 'duplicate': 159, 'no_file': 6, 'error': 1}
+  1175/2135  {'ok': 1008, 'duplicate': 160, 'no_file': 6, 'error': 1}
+  1200/2135  {'ok': 1030, 'duplicate': 163, 'no_file': 6, 'error': 1}
+  1225/2135  {'ok': 1049, 'duplicate': 169, 'no_file': 6, 'error': 1}
+  1250/2135  {'ok': 1067, 'duplicate': 176, 'no_file': 6, 'error': 1}
+  1275/2135  {'ok': 1092, 'duplicate': 176, 'no_file': 6, 'error': 1}
+  1300/2135  {'ok': 1117, 'duplicate': 176, 'no_file': 6, 'error': 1}
+  1325/2135  {'ok': 1142, 'duplicate': 176, 'no_file': 6, 'error': 1}
+  1350/2135  {'ok': 1167, 'duplicate': 176, 'no_file': 6, 'error': 1}
+  1375/2135  {'ok': 1192, 'duplicate': 176, 'no_file': 6, 'error': 1}
+  1400/2135  {'ok': 1204, 'duplicate': 189, 'no_file': 6, 'error': 1}
+  1425/2135  {'ok': 1211, 'duplicate': 207, 'no_file': 6, 'error': 1}
+  1450/2135  {'ok': 1215, 'duplicate': 228, 'no_file': 6, 'error': 1}
+  1475/2135  {'ok': 1226, 'duplicate': 241, 'no_file': 7, 'error': 1}
+  1500/2135  {'ok': 1243, 'duplicate': 249, 'no_file': 7, 'error': 1}
+  1525/2135  {'ok': 1252, 'duplicate': 264, 'no_file': 8, 'error': 1}
+  1550/2135  {'ok': 1270, 'duplicate': 271, 'no_file': 8, 'error': 1}
+  1575/2135  {'ok': 1295, 'duplicate': 271, 'no_file': 8, 'error': 1}
+  1600/2135  {'ok': 1320, 'duplicate': 271, 'no_file': 8, 'error': 1}
+  1625/2135  {'ok': 1342, 'duplicate': 274, 'no_file': 8, 'error': 1}
+  1650/2135  {'ok': 1363, 'duplicate': 277, 'no_file': 9, 'error': 1}
+  1675/2135  {'ok': 1375, 'duplicate': 290, 'no_file': 9, 'error': 1}
+  1700/2135  {'ok': 1400, 'duplicate': 290, 'no_file': 9, 'error': 1}
+  1725/2135  {'ok': 1425, 'duplicate': 290, 'no_file': 9, 'error': 1}
+  1750/2135  {'ok': 1449, 'duplicate': 291, 'no_file': 9, 'error': 1}
+  1775/2135  {'ok': 1468, 'duplicate': 297, 'no_file': 9, 'error': 1}
+  1800/2135  {'ok': 1485, 'duplicate': 305, 'no_file': 9, 'error': 1}
+  1825/2135  {'ok': 1501, 'duplicate': 314, 'no_file': 9, 'error': 1}
+  1850/2135  {'ok': 1507, 'duplicate': 333, 'no_file': 9, 'error': 1}
+  1875/2135  {'ok': 1507, 'duplicate': 358, 'no_file': 9, 'error': 1}
+  1900/2135  {'ok': 1523, 'duplicate': 367, 'no_file': 9, 'error': 1}
+  1925/2135  {'ok': 1544, 'duplicate': 370, 'no_file': 9, 'error': 2}
+  1950/2135  {'ok': 1566, 'duplicate': 373, 'no_file': 9, 'error': 2}
+  1975/2135  {'ok': 1591, 'duplicate': 373, 'no_file': 9, 'error': 2}
+  2000/2135  {'ok': 1615, 'duplicate': 374, 'no_file': 9, 'error': 2}
+  2025/2135  {'ok': 1637, 'duplicate': 376, 'no_file': 10, 'error': 2}
+  2050/2135  {'ok': 1660, 'duplicate': 378, 'no_file': 10, 'error': 2}
+  2075/2135  {'ok': 1675, 'duplicate': 387, 'no_file': 10, 'error': 3}
+  2100/2135  {'ok': 1691, 'duplicate': 393, 'no_file': 13, 'error': 3}
+  2125/2135  {'ok': 1701, 'duplicate': 407, 'no_file': 13, 'error': 4}
+  2135/2135  {'ok': 1708, 'duplicate': 410, 'no_file': 13, 'error': 4}
+run: {'ok': 1708, 'duplicate': 410, 'no_file': 13, 'error': 4}
+
+WO-7: 987 target files, 987 done, 824 real documents, 810 jobs
+   {'ok': 844, 'duplicate': 138, 'no_file': 5}
+
+WO-6: 978 target files, 978 done, 715 real documents, 700 jobs
+   {'ok': 737, 'error': 2, 'no_file': 4, 'duplicate': 235}
+
+WB-CC: 133 target files, 133 done, 114 real documents, 90 jobs
+   {'ok': 124, 'duplicate': 8, 'no_file': 1}
+
+WB-RH: 81 target files, 81 done, 8 real documents, 7 jobs
+   {'ok': 44, 'error': 2, 'duplicate': 32, 'no_file': 3}
+
+tokens in 4,461,923 out 447,343  ~$0.63
