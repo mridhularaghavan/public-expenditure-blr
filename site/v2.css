@@ -373,3 +373,11 @@ main:has(> .v2){background:#fff}
 .v2 .ask-out li a:hover{text-decoration-color:var(--k)}
 .v2 .ask-out li small{display:inline-block;margin-top:4px;color:var(--mu);font-size:14px}
 @media (prefers-reduced-motion:reduce){.v2 .ask-pill{transition:none}}
+
+/* Homepage hero: the 369 ward outlines behind the text. No figures, no hover. */
+.v2-hero{position:relative;overflow:hidden;isolation:isolate}
+.v2-hero > :not(.v2-hero-map){position:relative;z-index:1}
+.v2-hero-map{position:absolute;z-index:0;pointer-events:none;top:8px;right:-38vw;width:115vw;opacity:.6}
+.v2-hero-map .citymap{max-height:none}
+.v2-hero-map .citymap path{fill:none;stroke:var(--k);stroke-width:.6;opacity:.35;cursor:default;transition:none}
+@media (min-width:860px){.v2-hero-map{top:50%;bottom:auto;right:max(-4vw,-60px);width:min(52vw,720px);transform:translateY(-50%);opacity:.7}}

@@ -38,6 +38,7 @@ export async function vBig(p, main) {
   main.innerHTML = `
   <article class="v2 big">
     <header class="v2-in v2-hero">
+      <div class="v2-hero-map" aria-hidden="true"></div>
       <h1>Where is Bengaluru's public money going?</h1>
       <dl class="v2-stats two">
         <div><dd>₹${crore} crore</dd><dt>paid in bills for public works: roads, drains, water supply, streetlights, lakes and parks, ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}</dt></div>
@@ -103,6 +104,11 @@ export async function vBig(p, main) {
     <p class="v2-in fine endnote">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
   </article>`;
 
+  // Hero background: the 369 ward outlines, no figures. Decoration only.
+  Promise.all([get('wardshapes.json'), get('wards.json'), import('../svgmap.js')]).then(([shapes, W, { cityMap }]) => {
+    const box = main.querySelector('.v2-hero-map');
+    if (box) box.innerHTML = cityMap(shapes, W.wards);
+  }).catch(() => {});
   const { sankey } = await import('../sankey.js');
   const ST = [['finished', 'Completed'], ['guarantee', 'Completed, repair period running'], ['paid', 'Paid, completion not recorded']];
   sankey(main.querySelector('#sk'), {
