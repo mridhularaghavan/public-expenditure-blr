@@ -107,6 +107,7 @@ CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Beng
 JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")
 
 # Plain-words labels for the document slots. Same table as build_documents.py.
+from twin_sectors import work_sector  # noqa: E402
 from build_documents import SLOTS, PLACEHOLDER, split_budget_head, BUDGET_HEADS  # noqa: E402
 
 
@@ -461,7 +462,11 @@ def main():
     nxt = pd.read_csv(SECTOR_LIST, dtype=str).set_index("job_number").primary_sector.map(SECTOR_NEXT)
     fill = jl.sector.isna()
     jl.loc[fill, "sector"] = jl.loc[fill, "job_number"].map(nxt)
-    jl = jl[jl.sector.notna() & ~jl.job_number.isin(held)].copy()
+    # A job number shared by two works keeps its place even when the job's
+    # sector is off the site: each work is read on its own below (twin_sectors.py).
+    twin = jl.ward_scheme.fillna("").str.contains(r"\|\|")
+    on_road_list = set(jl.job_number[roads_mask])
+    jl = jl[(jl.sector.notna() | twin) & ~jl.job_number.isin(held)].copy()
     n_by_sector = jl.sector.value_counts().to_dict()
     print("jobs:", n_by_sector)
     assert n_by_sector.get("roads", 0) + len(held & set(jl.job_number)) >= 2133 - len(held), n_by_sector
@@ -567,9 +572,16 @@ def main():
             expanded.append((f"{r['job_number']}~{sc}", rr, bb if bb is not None and len(bb) else None))
     fix = pd.read_csv(SECTOR_OVERRIDES, dtype=str).set_index("key").sector.to_dict()
     site_sectors = {"roads", "parks", "lakes", "drains", "streetlights", "water"}
-    off_site = []
+    off_site, twin_log = [], []
     for key, r, b in expanded:
-        j, sector = r["job_number"], fix.get(key, r["sector"])
+        j, sector = r["job_number"], r["sector"] if isinstance(r["sector"], str) else None
+        if "~" in key:
+            # Two works, one job number: each gets the sector of its own bills.
+            was = sector
+            sector, how, why = work_sector(b, s(r.get("ward_name")), sector, j in on_road_list)
+            twin_log.append({"key": key, "job_sector": was or "", "work_sector": sector or "(off the site)",
+                             "method": how, "reader_said": why, "hand_fix": fix.get(key, "")})
+        sector = fix.get(key, sector)
         # A hand fix can move a work to a sector the site does not cover yet
         # (e.g. buildings). Such a work leaves the site.
         if sector not in site_sectors:
@@ -992,7 +1004,12 @@ def main():
 
     sizes = sorted(((f.stat().st_size, f.relative_to(OUT)) for f in OUT.rglob("*.json")), reverse=True)
     print(f"works {len(works)}  by sector {dict(Counter(w['sector'] for w in works.values()))}")
-    print(f"left the site by hand fix (sector not on the site): {off_site}")
+    print(f"left the site (sector not on the site): {off_site}")
+    tl = pd.DataFrame(twin_log)
+    tl.to_csv(HERE / "data/lists/twin_work_sectors.csv", index=False)
+    ch = tl[tl.job_sector != tl.work_sector]
+    print(f"shared job numbers: {len(tl)} works, sector changed for {len(ch)}: "
+          f"{dict(Counter(zip(ch.job_sector, ch.work_sector)).most_common(12))}")
     print(f"status {dict(Counter(w['status'] for w in works.values()))}")
     print(f"city paid Rs {city_paid:,}  works with no ward page {no_place}")
     print(f"coming up {sum(len(v) for v in coming.values())} in {dict((k, len(v)) for k, v in coming.items())}")

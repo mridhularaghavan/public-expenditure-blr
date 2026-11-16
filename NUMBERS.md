@@ -197,24 +197,24 @@ drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N12 | 8,622 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
-| N12a | 4,263 | Works on the public site (a job number plus its paying office), six sectors | same |
-| N12b | 2,271 | Rs crore paid under payment category “GOKN - Ward” (345 works) | of N12 |
-| N12c | 1,102 | Rs crore paid under payment category “Corp_GOK Fund” (283 works) | of N12 |
-| N12d | 1,003 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (177 works) | of N12 |
-| N12e | 822 | Rs crore paid under payment category “Amrutha Nagrothana” (200 works) | of N12 |
-| N12f | 670 | Rs crore paid under payment category “Corp_Corporation Fund” (1,234 works) | of N12 |
+| N12 | 8,470 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
+| N12a | 4,221 | Works on the public site (a job number plus its paying office), six sectors | same |
+| N12b | 2,250 | Rs crore paid under payment category “GOKN - Ward” (334 works) | of N12 |
+| N12c | 1,050 | Rs crore paid under payment category “Corp_GOK Fund” (274 works) | of N12 |
+| N12d | 993 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (174 works) | of N12 |
+| N12e | 767 | Rs crore paid under payment category “Amrutha Nagrothana” (192 works) | of N12 |
+| N12f | 670 | Rs crore paid under payment category “Corp_Corporation Fund” (1,233 works) | of N12 |
 | N12g | 286 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (61 works) | of N12 |
-| N12h | 2,468 | Rs crore paid under payment categories outside the top six (2,917 works) | of N12 |
+| N12h | 2,455 | Rs crore paid under payment categories outside the top six (2,896 works) | of N12 |
 | N12i | 58 | Payment categories printed on the bills of N12a | of N12a |
-| N12j | 4,285 | Rs crore paid from budget head P3877 (332 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12j | 4,145 | Rs crore paid from budget head P3877 (317 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12k | 1,367 | Rs crore paid from budget head P3879 (90 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12l | 561 | Rs crore paid from budget head P3726 (1,874 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12l | 560 | Rs crore paid from budget head P3726 (1,868 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12m | 331 | Rs crore paid from budget head P3867 (26 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12n | 284 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12o | 228 | Rs crore paid from budget head P3803 (93 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12p | 1,566 | Rs crore paid from budget heads outside the top six (1,784 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12q | 70 | Budget heads printed on the bills of N12a | of N12a |
+| N12o | 230 | Rs crore paid from budget head P3803 (96 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12p | 1,553 | Rs crore paid from budget heads outside the top six (1,766 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12q | 64 | Budget heads printed on the bills of N12a | of N12a |
 
 - Counted bill by bill. A work paid from two heads splits across them, so
   N12b–h and N12j–p each add up to N12 (the checker asserts it).
@@ -222,16 +222,16 @@ drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N14 | 1,614 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
-| N14a | 513 | Works whose most senior sanction signer is: Commissioner | of N14 |
-| N14b | 405 | Works whose most senior sanction signer is: Executive Engineer | of N14 |
-| N14c | 269 | Works whose most senior sanction signer is: Chief Engineer | of N14 |
-| N14d | 105 | Works whose most senior sanction signer is: Chief Commissioner | of N14 |
-| N14e | 83 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
-| N14f | 82 | Works whose most senior sanction signer is: Not printed, or not readable | of N14 |
-| N14g | 73 | Works whose most senior sanction signer is: State government | of N14 |
-| N14h | 69 | Works whose most senior sanction signer is: Administrator | of N14 |
-| N14i | 15 | Works whose most senior sanction signer is: Superintending Engineer | of N14 |
+| N14 | 1,509 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
+| N14a | 475 | Works whose most senior sanction signer is: Commissioner | of N14 |
+| N14b | 382 | Works whose most senior sanction signer is: Executive Engineer | of N14 |
+| N14c | 259 | Works whose most senior sanction signer is: Chief Engineer | of N14 |
+| N14d | 96 | Works whose most senior sanction signer is: Chief Commissioner | of N14 |
+| N14e | 81 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
+| N14f | 71 | Works whose most senior sanction signer is: Not printed, or not readable | of N14 |
+| N14g | 67 | Works whose most senior sanction signer is: State government | of N14 |
+| N14h | 66 | Works whose most senior sanction signer is: Administrator | of N14 |
+| N14i | 12 | Works whose most senior sanction signer is: Superintending Engineer | of N14 |
 
 - The signer is the title printed on the order, read by a model, grouped by
   a fixed word list (English and Kannada) in `build_site.py` `SIGNERS`. A
@@ -256,22 +256,22 @@ filter there does not match its name.
 ## Who asked for a road work (start page)
 
 Added 10 Nov 2026. Base: **road works on the site**, a job number plus its
-paying office (2,337). This is **not** the 2,133 road-job list (N2). Built by
+paying office (2,194). This is **not** the 2,133 road-job list (N2). Built by
 `build_site.py` into `data/site/meta.json` `origin`. Not human-reviewed.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N15 | 2,337 | Road works on the site (a job number plus its paying office) | `data/site/meta.json` |
-| N15r | 647 | Road works with their own sanction order read | of N15 |
-| N15s | 482 | Of those, orders that say who asked for the work | of N15r |
-| N15a | 174 | Orders naming: An engineer inspected the site | of N15s |
-| N15b | 137 | Orders naming: Other | of N15s |
-| N15c | 96 | Orders naming: State government order | of N15s |
-| N15d | 91 | Orders naming: Council or standing committee | of N15s |
-| N15e | 40 | Orders naming: Minister | of N15s |
-| N15f | 28 | Orders naming: MLA | of N15s |
+| N15 | 2,194 | Road works on the site (a job number plus its paying office) | `data/site/meta.json` |
+| N15r | 566 | Road works with their own sanction order read | of N15 |
+| N15s | 414 | Of those, orders that say who asked for the work | of N15r |
+| N15a | 150 | Orders naming: An engineer inspected the site | of N15s |
+| N15b | 118 | Orders naming: Other | of N15s |
+| N15c | 79 | Orders naming: State government order | of N15s |
+| N15d | 79 | Orders naming: Council or standing committee | of N15s |
+| N15e | 35 | Orders naming: Minister | of N15s |
+| N15f | 23 | Orders naming: MLA | of N15s |
 | N15g | 4 | Orders naming: Corporator | of N15s |
-| N15h | 3 | Orders naming: Citizens or residents' association | of N15s |
+| N15h | 2 | Orders naming: Citizens or residents' association | of N15s |
 | N15i | 1 | Orders naming: Mayor | of N15s |
 
 - One order can name more than one source, so N15a–i add up to more than N15s.
@@ -315,7 +315,9 @@ read by a model from the speech (page and para as extracted). Not human-reviewed
 
 | Date | Change | Why |
 |---|---|---|
+| 16 Nov 2026 | N12a 4,227 → 4,221, N14 1,515 → 1,509, N14a 478 → 475, N14f 73 → 71, N14g Administrator 67 → State government 67, N14h State government 67 → Administrator 66 (order swapped). Source data unchanged. 6 works tagged Lakes only because their title says "tank" leave the site (`data/lists/sector_overrides.csv`): 4 Ganesha idol immersion tanks (other) and 2 school sump tanks (buildings), ₹70 lakh. N12 (₹8,470 crore) and N9 unchanged | Mridhula found 006-23-000006 under Lakes. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | Added N16a–N16k: per-ward amounts in the five 2026-27 budget speeches, as printed. No existing number changed | Ward page budget section shows what the corporation's speech sets aside per ward. Approved by Mridhula, 16 Nov 2026 |
+| 16 Nov 2026 | N12 8,622 → 8,470, N12a 4,263 → 4,227, N12b 2,271 → 2,250, N12c 1,102 → 1,050, N12d 1,003 → 993, N12e 822 → 767, N12h 2,468 → 2,455, N12j 4,285 → 4,145, N12l 561 → 560, N12o 228 → 230, N12p 1,566 → 1,553 (now "58 other"), N12q 70 → 64, N14 1,614 → 1,515, N14a 513 → 478, N14b 405 → 382, N14c 269 → 259, N14d 105 → 96, N14e 83 → 81, N14f 82 → 73, N14g State government 73 → Administrator 67, N14h Administrator 69 → State government 67 (tied, order swapped), N14i 15 → 12, N15 2,337 → 2,194, N15r 647 → 566, N15s 482 → 414, N15a 174 → 150, N15b 137 → 118, N15c 96 → 79, N15d 91 → 79, N15e 40 → 35, N15f 28 → 23, N15h 3 → 2. Source data unchanged; the sector rule changed. A job number shared by two works on different ward maps (591 works) gave both works one sector. Each such work now takes the sector of its own bills (`twin_sectors.py`, log in `data/lists/twin_work_sectors.csv`): 231 changed sector, 84 left the site (buildings, halls, labour). N1, N2 (2,133) and N9 unchanged | 5-AC sector check found 15 of 20 mismatches were such works. Approved by Mridhula, 16 Nov 2026 |
 | 10 Nov 2026 | N12 8,626 → 8,622, N12a 4,267 → 4,263, N12g 288 → 286, N12h 2,470 → 2,468, N12i 59 → 58, N12j 4,288 → 4,285, N12p 1,569 → 1,566, N12q 71 → 70, N14 1,617 → 1,614, N14e 84 → 83, N14g 75 → 73. Source data unchanged. Four works the parks rule caught on "garden" in a place name are buildings (crematorium, school, Shishuvihara, sanitary line), so they leave the site (`data/lists/sector_overrides.csv`). N9 unchanged | Approved by Mridhula, 10 Nov 2026 |
 | 10 Nov 2026 | Added N15–N15i (who asked for a road work, from sanction orders; base 2,337 site road works). N13 74 → 76: B-SMILE now counted in the 1 Nov copy, not 29 Oct. Site awarded list moved to the 1 Nov copy (awards 1 May – 31 Oct). N7, N7a unchanged (29 Oct copy). 8 parks works shown as streetlights on the site; N9 unchanged | Start page leads with "Who asked for it"; tender surfaces refreshed; place-name "garden" fix |
 | 10 Nov 2026 | N11b 50→51, N11c 19→20, N11d 51→50, N11g 15→14, N11k 153→155, N11n 3,291→3,283. Matched 143 tenders published 29 Oct – 8 Nov (1 Nov mirror + KPPP pull). North lake maintenance: before-speech-only → programme (6 tenders, 3 Nov). Central high-rise pedestrian crossings: possible → same kind (named in a 2 Nov tender). Ulsoor note set by hand | New tenders since the 29 Oct copy |
