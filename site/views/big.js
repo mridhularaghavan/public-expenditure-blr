@@ -104,10 +104,26 @@ export async function vBig(p, main) {
     <p class="v2-in fine endnote">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
   </article>`;
 
-  // Hero background: the 369 ward outlines, no figures. Decoration only.
+  // Hero background: the 369 ward outlines, no figures. Hover shows the ward name; a click opens the ward page.
   Promise.all([get('wardshapes.json'), get('wards.json'), import('../svgmap.js')]).then(([shapes, W, { cityMap }]) => {
-    const box = main.querySelector('.v2-hero-map');
-    if (box) box.innerHTML = cityMap(shapes, W.wards);
+    const box = main.querySelector('.v2-hero-map'), hero = main.querySelector('.v2-hero');
+    if (!box || !hero) return;
+    box.innerHTML = cityMap(shapes, W.wards);
+    const svg = box.querySelector('svg');
+    svg.querySelectorAll('title').forEach(t => t.remove());
+    const names = Object.fromEntries(W.wards.map(w => [w.key, w.name]));
+    const tip = document.createElement('div'); tip.className = 'v2-hero-tip'; tip.hidden = true; tip.setAttribute('aria-hidden', 'true'); hero.appendChild(tip);
+    svg.addEventListener('pointermove', e => {
+      const k = e.target.dataset?.key;
+      if (!k || e.pointerType !== 'mouse') { tip.hidden = true; return; }
+      tip.textContent = names[k] || ''; tip.hidden = false;
+      const r = hero.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      let x = e.clientX - r.left + 14, y = e.clientY - r.top - h - 12;
+      if (x + w > r.width) x = e.clientX - r.left - w - 14; if (y < 0) y = e.clientY - r.top + 18;
+      tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    });
+    svg.addEventListener('pointerleave', () => { tip.hidden = true; });
+    svg.addEventListener('click', e => { const k = e.target.dataset?.key; if (k) location.hash = `#/ward/${k}`; });
   }).catch(() => {});
   const { sankey } = await import('../sankey.js');
   const ST = [['finished', 'Completed'], ['guarantee', 'Completed, repair period running'], ['paid', 'Paid, completion not recorded']];
