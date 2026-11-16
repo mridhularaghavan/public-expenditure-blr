@@ -77,6 +77,9 @@ export async function vBig(p, main) {
           <p class="fine">We read a sanction order for ${n(O.read)} of ${n(O.roads)} road works. ${n(O.stated)} of those orders say who asked. One work can name more than one source. "Other" means the order names a source outside these groups. An order that does not say who asked does not mean there was no reason. We have not read these orders for the other sectors yet.</p></div>
       </div>
       <p class="note">One state grant, <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> (head P3877), paid ${cr(S.heads.rows[0].paid_rs)} of the ₹${crore} crore here. The ward's own road budget (P3726) paid for the most works, but in small amounts.</p>
+      ${(() => { const P = S.park_heads; if (!P) return ''; const h = c => P.rows.find(r => !r.rest && r.label.startsWith(c + ':'));
+        const a = h('P3877'), b = h('P3918'), crr = rs => `₹${Math.round(rs / 1e7).toLocaleString('en-IN')} crore`;
+        return a && b ? `<p class="note">For parks, <a class="textlink" href="#/q/amrutha">Amrutha Nagarothana</a> (head P3877) paid ${crr(a.paid_rs)} of ${crr(P.total_rs)}. Brand Bengaluru – Green Bengaluru (head P3918) paid ${crr(b.paid_rs)}, on ${n(b.works)} works${P.fy.P3918.join() === '25' ? ', all from 2024-25' : ''}.</p>` : ''; })()}
       <p class="note">This shows where requests came from, as the orders state them. It is not a full measure of who was involved in a work.</p>
       <p class="fine">Names are as BBMP prints them. An AI model read each sanction order and sorted it into a group; a person has not checked them. BBMP has had no elected council since September 2020. Source: BBMP payment records (IFMS) and sanction orders.</p>
       <ul class="v2-qlinks">

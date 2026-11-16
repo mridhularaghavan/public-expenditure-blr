@@ -305,6 +305,25 @@ read by a model from the speech (page and para as extracted). Not human-reviewed
   figure per ward. Each corporation splits the money differently.
 - West prints ₹75 lakh per ward and a total of ₹85.50 crore; 112 wards × ₹75 lakh is ₹84 crore. Quote the per-ward figure as printed.
 
+## Parks money by budget head (start page)
+
+Added 16 Nov 2026. Base: **park works on the site** (157), bills to 31 Jul 2026.
+This is **not** the 159-job parks list in `job_categories_v1.csv`. Built by
+`build_site.py` into `data/site/meta.json` `story.park_heads`. Counted bill by
+bill, so heads add up to N17.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N17 | 323 | Rs crore gross paid in bills, park works on the site | `data/site/meta.json` |
+| N17a | 246 | Rs crore paid to park works from budget head P3877 Amrutha Nagarothana (27 works) | of N17 |
+| N17b | 28 | Rs crore paid to park works from budget head P3803 15th Finance Commission (20 works) | of N17 |
+| N17c | 23 | Rs crore paid to park works from budget head P3918 Brand Bengaluru – Green Bengaluru (26 works) | of N17 |
+| N17d | 26 | Rs crore paid to park works from the other 13 budget heads (84 works) | of N17 |
+| N17e | 26 | Park works paid from P3918, all with a 2024-25 job number | of N17c |
+
+- The ₹35 crore Brand Bengaluru allotment printed in the 2024-25 sanction
+  orders is **not** a quoted number. It is an allotment, not money paid.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -315,6 +334,7 @@ read by a model from the speech (page and para as extracted). Not human-reviewed
 
 | Date | Change | Why |
 |---|---|---|
+| 16 Nov 2026 | Added N17–N17e: park works on the site by budget head. No existing number changed | Start page calls out the largest heads for parks. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | N12a 4,227 → 4,221, N14 1,515 → 1,509, N14a 478 → 475, N14f 73 → 71, N14g Administrator 67 → State government 67, N14h State government 67 → Administrator 66 (order swapped). Source data unchanged. 6 works tagged Lakes only because their title says "tank" leave the site (`data/lists/sector_overrides.csv`): 4 Ganesha idol immersion tanks (other) and 2 school sump tanks (buildings), ₹70 lakh. N12 (₹8,470 crore) and N9 unchanged | Mridhula found 006-23-000006 under Lakes. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | Added N16a–N16k: per-ward amounts in the five 2026-27 budget speeches, as printed. No existing number changed | Ward page budget section shows what the corporation's speech sets aside per ward. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | N12 8,622 → 8,470, N12a 4,263 → 4,227, N12b 2,271 → 2,250, N12c 1,102 → 1,050, N12d 1,003 → 993, N12e 822 → 767, N12h 2,468 → 2,455, N12j 4,285 → 4,145, N12l 561 → 560, N12o 228 → 230, N12p 1,566 → 1,553 (now "58 other"), N12q 70 → 64, N14 1,614 → 1,515, N14a 513 → 478, N14b 405 → 382, N14c 269 → 259, N14d 105 → 96, N14e 83 → 81, N14f 82 → 73, N14g State government 73 → Administrator 67, N14h Administrator 69 → State government 67 (tied, order swapped), N14i 15 → 12, N15 2,337 → 2,194, N15r 647 → 566, N15s 482 → 414, N15a 174 → 150, N15b 137 → 118, N15c 96 → 79, N15d 91 → 79, N15e 40 → 35, N15f 28 → 23, N15h 3 → 2. Source data unchanged; the sector rule changed. A job number shared by two works on different ward maps (591 works) gave both works one sector. Each such work now takes the sector of its own bills (`twin_sectors.py`, log in `data/lists/twin_work_sectors.csv`): 231 changed sector, 84 left the site (buildings, halls, labour). N1, N2 (2,133) and N9 unchanged | 5-AC sector check found 15 of 20 mismatches were such works. Approved by Mridhula, 16 Nov 2026 |

@@ -363,6 +363,11 @@ def story_facts(works, money_rows, signed):
     return {
         "categories": top_rest(money_rows, "category"),
         "heads": top_rest(money_rows, "head"),
+        # Parks only, by budget head (N17). fy: the FY parts of each head's job numbers.
+        "park_heads": {**top_rest([r for r in money_rows if r["sector"] == "parks"], "head", n=3),
+                       "fy": {h: sorted({works[r["work"]]["job"][4:6] for r in money_rows
+                                         if r["sector"] == "parks" and r["head"].split(":")[0] == h})
+                              for h in ("P3877", "P3918")}},
         "signed_by": {"works": len(ws), "read": len(seen),
                       "by": Counter(signed[w["key"]] for w in seen).most_common(),
                       "by_sector": {s_: sum(1 for w in seen if w["sector"] == s_) for s_ in sorted({w["sector"] for w in ws})}},

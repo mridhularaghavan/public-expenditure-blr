@@ -5,7 +5,7 @@ Built by `build_site.py`. The site reads only these files. Change a shape here f
 ## Files
 | File | When the site loads it | Contents |
 |---|---|---|
-| `meta.json` | start | build date, bills end date, tender date, city counts per sector and status, rupees per sector and status (`paid_rs_<status>`), explainer list, sources |
+| `meta.json` | start | build date, bills end date, tender date, city counts per sector and status, rupees per sector and status (`paid_rs_<status>`), explainer list, sources. `story.park_heads` (16 Nov 2026): park bills by budget head, top 3 + rest, `{total_rs, kinds, rows[], fy: {P3877, P3918: [job-number FY parts]}}` (N17) |
 | `wards.json` | start | `wards[]`: 369 wards (no work rows). `old[]`: old ward names for search |
 | `ward/<corp>-<id>.json` | ward page | ward info + `works[]` rows (own and overlapping) |
 | `work/<key>.json` | work page | one full work record with timeline. `key` = job number, or `job_scheme` for a split job (`~` becomes `_`) |
