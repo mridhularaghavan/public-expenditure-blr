@@ -237,6 +237,15 @@ Old 19-work pilot files (`roads_scale.json`, `pipeline/testset/`) are history.
       15 linked; 51 gave a WO number. Targets: `out/road_job_list/wo_targets_new52.csv`.
       Pre-run outputs kept as `*.before-v1new52.*` in `out/wo_register/`.
     - **The ceiling is the document list.** 1,132 of 2,133 road jobs have none.
+    - **Correction (17 Nov 2026): `job_codes` is not the only document list.**
+      The bills file lists each job's papers too: `files` in `payments_live`,
+      `source_document_urls` in `bills-filtered-*.xlsx`. All 2,133 road jobs
+      have a listing there. Files sit at
+      `https://accounts.bbmp.gov.in/vssIFMS/Files1/<file name>`. Our runs took
+      targets from `job_codes` only, so papers for the 962 N4x jobs were never
+      downloaded or read. Most list a WO-7, WO-6 and WO-9; few list a
+      completion certificate or Road History. A listed file is not a file we
+      hold. Source: "Crosscheck with Mridhulas Dataset.xlsx" (Downloads).
   - **WO-6 full read (29 Oct 2026) lifts it to 425 of 2,133 = 20%.** +170 jobs.
     The agreement prints the indent on 318 reads, the full KPPP number on 97.
     Confidence = KPPP winner vs signer: 123 high, 13 medium, 34 low (winner
