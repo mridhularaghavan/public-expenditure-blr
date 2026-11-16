@@ -79,6 +79,7 @@ export async function vWard(p, main) {
         <div><dd>${running}</dd><dt>ongoing: contractor must still repair</dt></div>
         <div><dd>${C ? placedAll.length : '–'}</dd><dt>upcoming: awarded, placed here</dt></div>
       </dl>
+      ${sectorDonut(own, sector, route)}
       ${own.length ? '' : `<p class="note">No work is recorded mostly in this ward.</p>`}
       ${near.length ? `<p class="fine">Also listed: ${plural(near.length, 'work')} from old wards that only partly overlap ${esc(name)}. Their full package value is ${money(sum(near), { short: true })}. That is not spending in this ward, so it is not in the figures above.</p>` : ''}
     </div>
@@ -196,6 +197,8 @@ export async function vWard(p, main) {
       ${body}
       ${actions}
       <p class="report">Some works have a known location on the <a class="textlink" href="#/map">map of works</a>. Something wrong on this page? <a class="textlink" data-report href="${esc(reportHref())}"${SITE.reportForm ? ' target="_blank" rel="noopener"' : ''}>Report an issue</a>.</p>`, 'v2-works')}
+    ${V1_ROLES}
+    ${V1_BUDGET(speechBlock(W.corp))}
     ${sec(1, 'Questions you may have', bg, 'paper')}
   </article>`;
 
@@ -222,6 +225,97 @@ export async function vWard(p, main) {
     const pic = main.querySelector('#wardpic');
     if (pic) pic.innerHTML = '<p class="hint">The map did not load. The list of works below is complete without it.</p>';
   });
+}
+
+// ---- From PED_Interface_v1.html (ward page), copied as written: roles, and the budget calendar ----
+const V1_ROLES = `
+    <section class="v2-sec v1-sec" id="roles"><div class="v2-in">
+      <h2>Roles and responsibilities</h2>
+      <p class="flowcap">Start at the top. If an issue is not resolved, follow the arrows.</p>
+      <div class="org" role="img" aria-label="Flow chart of who is responsible, from residents up to the MLA">
+        <span class="lane l1">Elected</span><span class="lane l2">Officials</span>
+        <span class="lvl">Street</span>
+        <div class="nd you"><b>Residents: you and your neighbours</b>Report on Sahaaya (1533), join ward consultations, send budget suggestions in January, and seek missing records under the RTI Act.</div>
+        <span class="lvl">Neighbourhood</span>
+        <div class="nd wc"><b>Ward Committee and RWAs</b><span class="nm">Name: Unknown</span>The Ward Committee, chaired by the corporator, holds consultations and prepares the Ward Development Plan; its advice is not binding. Resident welfare associations bring neighbours’ priorities to it and to the AEE.</div>
+        <span class="lvl">Ward</span>
+        <div class="nd el gh"><b>Corporator</b><span class="nm ne">Not elected since 2020</span>Once elected, raises the ward’s works in the council and follows them up until they are done.</div>
+        <div class="nd of"><b>Ward engineer (AEE)</b><span class="nm">Name: Unknown</span>Prepares estimates, supervises works, records the Measurement Book and certifies bills. The first person to ask about any work.</div>
+        <span class="lvl">Corporation and zone</span>
+        <div class="nd el gh"><b>Council</b><span class="nm ne">Not elected since 2020</span>Until elections, officials and appointed administrators decide what corporators and Ward Committees would otherwise shape.</div>
+        <div class="nd of last"><b>Zonal and corporation officials</b><span class="nm">Name: Unknown</span>The Zonal Commissioner and Joint Commissioner oversee works across wards and settle complaints not resolved in the ward.</div>
+        <span class="lvl">State and constituency</span>
+        <div class="nd el last"><b>MLA</b><span class="nm">Name: Unknown</span>Raises issues with the state, which funds large grants such as Nagarothana. Can issue a <mark>letter of intent</mark> recommending works to ward engineers.</div>
+        <div class="nd emp"></div>
+      </div>
+    </div></section>`;
+const V1_BUDGET = speech => `
+    <section class="v2-sec v1-sec paper" id="budget"><div class="v2-in">
+      <h2>How to get your ward’s needs into GBA’s next year’s budget?</h2>
+      <p class="pk">Under the Greater Bengaluru Governance Act, 2024, a city corporation’s budget cannot be prepared without consulting Ward Committees, and Ward Committees must first hold public consultations (Section 181).</p>
+      <p class="mand">However, the law sets no dates for public consultation, does not require the draft budget to be shown to the public, and treats Ward Committee recommendations as advice, not decisions. Until corporation elections bring Ward Committees and Ward Sabhas to life, residents can still speak up directly: in January 2026, all five corporations invited suggestions from citizens, RWAs, and civil society groups for their 2026-27 budgets.</p>
+      ${speech}
+      <div class="tline">
+        <div class="ph"><span class="p1">Before the budget is decided</span><span class="p2">After the budget is announced</span></div>
+        <ol class="tl">
+          <li data-m="10,11"><b class="mo">November–December</b><span class="dot"></span><h3>Review your AEE’s work</h3><p class="apl">Action points</p>
+            <ul><li>Talk to your ward engineer (AEE).</li><li>Ask which works were approved for the ward, which have started and how much is spent.</li><li>Ask what can still be finished before March.</li></ul></li>
+          <li data-m="11"><b class="mo">December</b><span class="dot"></span><h3>Make a plan with your ward committee</h3><p class="apl">Action points</p>
+            <ul><li>Meet neighbours, RWAs, traders and local groups.</li><li>Agree one short, prioritised Neighbourhood Investment Plan.</li><li>Note the problem each work will solve.</li></ul></li>
+          <li data-m="0"><b class="mo">January</b><span class="dot"></span><h3>Submit your asks to the city corporation</h3><p class="apl">Action points</p>
+            <ul><li>Send them to your corporation’s call for budget suggestions.</li><li>Give the exact location, who benefits, photos and earlier complaint numbers.</li><li>Mark each ask urgent, important or desirable, with residents’ support.</li></ul></li>
+          <li data-m="2" class="aft"><b class="mo">March</b><span class="dot"></span><h3>Check the budget for your corporation</h3><p class="apl">Action points</p>
+            <ul><li>Read your corporation’s budget book; ask your AEE.</li><li>Find the budget head, amount and year for your ward’s works.</li><li>Ask whether the money has been released.</li></ul></li>
+        </ol>
+      </div>
+    </div></section>`;
+// What each corporation's 2026-27 budget speech sets aside per ward, in its own words.
+// Figures and words: NUMBERS.md N16a–N16k (checked by pipeline/check_numbers.py). Never add them up.
+const SPEECH = {
+  central: ['page 22, para 40', [[15000000, 'for development programs'], [7500000, 'for maintenance works such as filling potholes and desilting drains']]],
+  east: ['page 63, para 61', [[22500000, 'for development and annual maintenance of all roads and drainage systems']]],
+  north: ['page 72, paras 122–123', [[15000000, 'for development works including ward-level roads and major road repairs and maintenance'], [2000000, 'for desilting drains'], [1000000, 'for filling potholes'], [2000000, 'for repair and maintenance of traffic engineering works'], [2500000, 'for pedestrian path repair and reconstruction']]],
+  south: ['page 53, para 37', [[22500000, 'for capital and maintenance works, emergency repair works and infrastructure']]],
+  west: ['page 36, para 95', [[15000000, 'for capital works'], [7500000, 'for maintenance works']]],
+};
+function speechBlock(corp) {
+  const S = SPEECH[corp];
+  if (!S) return '';
+  return `<div class="speech">
+        <h3>What ${esc(CORPS[corp])}’s 2026-27 budget speech sets aside per ward</h3>
+        <ul>${S[1].map(([rs, what]) => `<li><b>${money(rs, { short: true })}</b> ${esc(what)}</li>`).join('')}</ul>
+        <p class="fine">Budget speech 2026-27, ${S[0]}. A promise in the speech; it does not show the money was released or spent.</p>
+      </div>`;
+}
+// Sector wise expenditure (V1 donut): works counted in this ward's totals, by sector.
+const V1_COL = { roads: '#FEDA0A', drains: '#2ACAD9', lakes: '#138f9b', parks: '#49B171', streetlights: '#F6A424', water: '#7FDDE7' };
+function sectorDonut(own, sector, route) {
+  const by = {}; let tot = 0;
+  own.forEach(w => { by[w.sector] = (by[w.sector] || 0) + w.paid_rs; tot += w.paid_rs; });
+  if (!tot) return '';
+  const items = Object.keys(SECTORS).map(k => [k, by[k] || 0]);
+  const top = items.slice().sort((a, b) => b[1] - a[1])[0];
+  let a0 = -Math.PI / 2, h = '';
+  const R = 100, r = 60;
+  items.forEach(([k, val]) => {
+    if (!val) return;
+    const f = val / tot; let a1 = a0 + f * 2 * Math.PI; if (f >= 0.9999) a1 = a0 + 2 * Math.PI - 1e-4;
+    const lg = f > 0.5 ? 1 : 0, q = [Math.cos(a0) * R, Math.sin(a0) * R, Math.cos(a1) * R, Math.sin(a1) * R, Math.cos(a1) * r, Math.sin(a1) * r, Math.cos(a0) * r, Math.sin(a0) * r].map(x => x.toFixed(2));
+    h += `<a href="${route('past', k)}"><path data-s="${k}" fill="${V1_COL[k]}"${sector !== 'all' && sector !== k ? ' opacity=".25"' : ''} d="M${q[0]},${q[1]} A${R},${R} 0 ${lg} 1 ${q[2]},${q[3]} L${q[4]},${q[5]} A${r},${r} 0 ${lg} 0 ${q[6]},${q[7]}Z"><title>${SECTORS[k]}: ${money(val, { short: true })}</title></path></a>`;
+    a0 = a1;
+  });
+  h += `<text x="0" y="-4" text-anchor="middle" font-size="12" fill="#5C5F57">Paid</text><text x="0" y="16" text-anchor="middle" font-size="19" font-weight="800" fill="#0E0F0F">${money(tot, { short: true })}</text>`;
+  const n = k => own.filter(w => w.sector === k).length;
+  const key = items.map(([k, val]) => val
+    ? `<li${k === sector ? ' class="sel"' : ''}><a href="${route('past', k)}"><i style="background:${V1_COL[k]}"></i><span>${SECTORS[k]} <small>${n(k)}</small></span><b>${money(val, { short: true })}</b><span class="p">${Math.round(val / tot * 100)}%</span></a></li>`
+    : `<li class="z"><span class="a"><i style="background:${V1_COL[k]}"></i><span>${SECTORS[k]}</span><b>—</b><span class="p"></span></span></li>`).join('');
+  return `
+      <div class="sexp">
+        <h3>Sector wise expenditure</h3>
+        <p class="sub">Of ${money(tot, { short: true })} paid for works in this ward, ${SECTORS[top[0]].toLowerCase()} took the largest share.</p>
+        <div class="donut"><svg viewBox="-110 -110 220 220" role="img" aria-label="Donut chart of spending by sector">${h}</svg><ul class="dkey">${key}</ul></div>
+        <p class="fine">Tap a sector to filter the works. Sorted from each work’s description; a work that combines roads and drains is counted under roads.</p>
+      </div>`;
 }
 
 // One group of works, split by how sure we are that they lie in this ward.

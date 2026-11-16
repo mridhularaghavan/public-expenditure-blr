@@ -280,6 +280,31 @@ paying office (2,337). This is **not** the 2,133 road-job list (N2). Built by
 - It shows where requests came from, as the orders state them. It is not a
   full measure of who was involved.
 
+## Per-ward amounts in the 2026-27 budget speeches (ward page)
+
+Added 16 Nov 2026. What each corporation's English budget speech says it sets
+aside **per ward**, in the speech's own words. Source: `pipeline/budget_promises/promises_<corp>.jsonl`,
+read by a model from the speech (page and para as extracted). Not human-reviewed.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N16a | ₹1.5 crore | Central, per ward, for development programs (p22, para 40) | `promises_central.jsonl` |
+| N16b | ₹75 lakh | Central, per ward, for maintenance works such as filling potholes and desilting drains (p22, para 40) | same |
+| N16c | ₹2.25 crore | East, per ward, for development and annual maintenance of all roads and drainage systems (p63, para 61) | `promises_east.jsonl` |
+| N16d | ₹1.5 crore | North, per ward, for development works including ward-level roads and major road repairs and maintenance (p72, para 122) | `promises_north.jsonl` |
+| N16e | ₹20 lakh | North, per ward, for desilting drains (p72, para 122) | same |
+| N16f | ₹10 lakh | North, per ward, for filling potholes (p72, para 122) | same |
+| N16g | ₹20 lakh | North, per ward, for repair and maintenance of traffic engineering works (p72, para 122) | same |
+| N16h | ₹25 lakh | North, per ward, for pedestrian path repair and reconstruction (p72, para 123) | same |
+| N16i | ₹2.25 crore | South, per ward, for capital and maintenance works, emergency repair works and infrastructure (p53, para 37) | `promises_south.jsonl` |
+| N16j | ₹1.5 crore | West, per ward, for capital works (p36, para 95) | `promises_west.jsonl` |
+| N16k | ₹75 lakh | West, per ward, for maintenance works (p36, para 95) | same |
+
+- These are **promises in a speech**. They do not show the money was released or spent.
+- **Never call these "the ward's budget"**, and do not add them up into one
+  figure per ward. Each corporation splits the money differently.
+- West prints ₹75 lakh per ward and a total of ₹85.50 crore; 112 wards × ₹75 lakh is ₹84 crore. Quote the per-ward figure as printed.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -290,6 +315,7 @@ paying office (2,337). This is **not** the 2,133 road-job list (N2). Built by
 
 | Date | Change | Why |
 |---|---|---|
+| 16 Nov 2026 | Added N16a–N16k: per-ward amounts in the five 2026-27 budget speeches, as printed. No existing number changed | Ward page budget section shows what the corporation's speech sets aside per ward. Approved by Mridhula, 16 Nov 2026 |
 | 10 Nov 2026 | N12 8,626 → 8,622, N12a 4,267 → 4,263, N12g 288 → 286, N12h 2,470 → 2,468, N12i 59 → 58, N12j 4,288 → 4,285, N12p 1,569 → 1,566, N12q 71 → 70, N14 1,617 → 1,614, N14e 84 → 83, N14g 75 → 73. Source data unchanged. Four works the parks rule caught on "garden" in a place name are buildings (crematorium, school, Shishuvihara, sanitary line), so they leave the site (`data/lists/sector_overrides.csv`). N9 unchanged | Approved by Mridhula, 10 Nov 2026 |
 | 10 Nov 2026 | Added N15–N15i (who asked for a road work, from sanction orders; base 2,337 site road works). N13 74 → 76: B-SMILE now counted in the 1 Nov copy, not 29 Oct. Site awarded list moved to the 1 Nov copy (awards 1 May – 31 Oct). N7, N7a unchanged (29 Oct copy). 8 parks works shown as streetlights on the site; N9 unchanged | Start page leads with "Who asked for it"; tender surfaces refreshed; place-name "garden" fix |
 | 10 Nov 2026 | N11b 50→51, N11c 19→20, N11d 51→50, N11g 15→14, N11k 153→155, N11n 3,291→3,283. Matched 143 tenders published 29 Oct – 8 Nov (1 Nov mirror + KPPP pull). North lake maintenance: before-speech-only → programme (6 tenders, 3 Nov). Central high-rise pedestrian crossings: possible → same kind (named in a 2 Nov tender). Ulsoor note set by hand | New tenders since the 29 Oct copy |

@@ -11,6 +11,7 @@ a changed number needs a dated entry in the NUMBERS.md change log first.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -129,6 +130,24 @@ EXPECTED.update({
     "N15s of which the order says who asked": 482,
     **{f"N15{i} orders naming: {lab}": n for i, lab, n in N15_SOURCES},
 })
+
+
+# N16: per-ward amounts in the 2026-27 budget speeches (16 Nov 2026). Rupees, read
+# from the phrase that must appear in the speech quote at that page and para.
+N16_LINES = [
+    ("N16a", "central", 22, 40, "₹1.5 crores per ward", 15000000),
+    ("N16b", "central", 22, 40, "₹75 lakhs per ward", 7500000),
+    ("N16c", "east", 63, 61, "Rs.2.25 crore per ward", 22500000),
+    ("N16d", "north", 72, 122, "₹1.50 crores per ward", 15000000),
+    ("N16e", "north", 72, 122, "₹20 lakhs per ward have been allocated for desilting drains", 2000000),
+    ("N16f", "north", 72, 122, "₹10 lakhs per ward for filling potholes", 1000000),
+    ("N16g", "north", 72, 122, "₹20 lakhs per ward for repair and maintenance of traffic", 2000000),
+    ("N16h", "north", 72, 123, "Rs. 25 lakh per ward", 2500000),
+    ("N16i", "south", 53, 37, "₹2.25 crores to each ward", 22500000),
+    ("N16j", "west", 36, 95, "Rs. 1.50 Crores for capital works", 15000000),
+    ("N16k", "west", 36, 95, "Rs. 75.00 Lakhs for maintenance works per ward", 7500000),
+]
+EXPECTED.update({f"{i} {corp} per ward, rupees (p{pg}, para {para})": rs for i, corp, pg, para, _, rs in N16_LINES})
 
 
 def count() -> dict[str, int]:
@@ -250,6 +269,14 @@ def count() -> dict[str, int]:
     c["N13 B-SMILE tenders on KPPP, to 1 Nov 2026"] = len(tb)
     c["N13a B-SMILE tenders awarded"] = int((tb.status.str.upper() == "AWARDED").sum())
     c["N13b B-SMILE tenders recalled"] = int((tb.status.str.upper() == "RECALLED").sum())
+
+    # N16: the phrase must be in the speech quote at that page and para; rupees read from it.
+    for i, corp, pg, para, phrase, _ in N16_LINES:
+        rows = [json.loads(l) for l in open(MAP / "pipeline" / "budget_promises" / f"promises_{corp}.jsonl")]
+        hit = any(r["page"] == pg and r["para_no"] == para and phrase in (r.get("quote") or "") for r in rows)
+        m = re.search(r"(?:₹|Rs\.?)\s*([\d.]+)\s*(crore|lakh)", phrase, re.I)
+        c[f"{i} {corp} per ward, rupees (p{pg}, para {para})"] = (
+            round(float(m.group(1)) * (1e7 if m.group(2).lower() == "crore" else 1e5)) if hit and m else None)
     return c
 
 
