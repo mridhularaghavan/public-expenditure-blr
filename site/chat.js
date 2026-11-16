@@ -83,27 +83,6 @@ export function matchWard(place, W) {
   return { kind: 'none' };
 }
 
-// Live search for the ward picker. Same idea as the Find a ward box:
-// every typed word must appear in the ward's number, names or old ward names.
-// Wards whose own name matches come first.
-export function searchWards(text, W, limit = 12) {
-  const t = clean(text);
-  if (!t) return [];
-  const oldOf = W._oldOf || (W._oldOf = W.old.reduce((m, o) => { for (const k of o.wards) (m[k] ||= []).push(o.name); return m; }, {}));
-  const words = t.split(' ');
-  const own = w => norm(`${w.id} ${placeName(w.name)} ${placeName(w.name_kn)}`);
-  const hits = W.wards.map(w => {
-    const mine = words.every(x => own(w).includes(x));
-    const via = mine ? null : (oldOf[w.key] || []).find(n => words.every(x => norm(n).includes(x)));
-    return mine || via ? { ward: w, via, exact: squash(norm(placeName(w.name))) === squash(t) || String(w.id) === t } : null;
-  }).filter(Boolean);
-  hits.sort((a, b) => (b.exact - a.exact) || (!a.via - !b.via) * -1 || a.ward.name.localeCompare(b.ward.name));
-  if (hits.length) return hits.slice(0, limit);
-  const m = matchWard(text, W);   // close spellings
-  return (m.wards || (m.ward ? [m.ward] : [])).map(ward => ({ ward, via: null })).slice(0, limit);
-}
-export { wardLine };
-
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const sum = a => a.reduce((t, w) => t + w.paid_rs, 0);
 const wardLine = W => `${esc(placeName(W.name))}, ward ${W.id}, ${esc(CORPS[W.corp])}`;
@@ -113,7 +92,7 @@ const contractorName = w => (w.contractor ? w.contractor + (w.contractor_cut ? '
 
 // Every answer: { html, figures: [{ what, rs }] }. figures lists each money amount
 // shown, so the test can check it against the ward page's own arithmetic.
-export function answer(qid, W, { C, M, kick = true } = {}) {
+export function answer(qid, W, { C, M } = {}) {
   const own = W.works.filter(w => w.majority), near = W.works.filter(w => !w.majority);
   const figures = [];
   const fig = (what, rs) => { figures.push({ what, rs }); return money(rs, { short: true }); };
@@ -166,7 +145,7 @@ export function answer(qid, W, { C, M, kick = true } = {}) {
     }
   }
 
-  const html = `${kick ? `<p class="kick">${esc(QUESTIONS[qid])} · ${wardLine(W)}</p>` : ''}${body}<p>${wardLink(W, qid === 'C' ? 'present' : qid === 'D' ? 'future' : 'past')}</p>`;
+  const html = `<p class="kick">${esc(QUESTIONS[qid])} · ${wardLine(W)}</p>${body}<p>${wardLink(W, qid === 'C' ? 'present' : qid === 'D' ? 'future' : 'past')}</p>`;
   return { html, figures };
 }
 
