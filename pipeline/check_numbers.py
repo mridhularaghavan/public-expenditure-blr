@@ -131,6 +131,16 @@ EXPECTED.update({
     **{f"N15{i} orders naming: {lab}": n for i, lab, n in N15_SOURCES},
 })
 
+# N17: park works on the site by budget head (16 Nov 2026), from meta.json story.park_heads.
+EXPECTED.update({
+    "N17 Rs crore gross paid, park works on the site": 323,
+    "N17a Rs crore, park works, budget head: P3877": 246,
+    "N17b Rs crore, park works, budget head: P3803": 28,
+    "N17c Rs crore, park works, budget head: P3918": 23,
+    "N17d Rs crore, park works, budget head: 13 other": 26,
+    "N17e park works paid from P3918, all with a 2024-25 job number": 26,
+})
+
 
 # N16: per-ward amounts in the 2026-27 budget speeches (16 Nov 2026). Rupees, read
 # from the phrase that must appear in the speech quote at that page and para.
@@ -262,6 +272,15 @@ def count() -> dict[str, int]:
     for i, lab, _ in N15_SOURCES:
         c[f"N15{i} orders naming: {lab}"] = dict(O["by"]).get(lab)
     c["_N12 total_rs"] = (S["categories"]["total_rs"], S["heads"]["total_rs"], M["city_paid_rs"])
+    # N17: park works by budget head.
+    P = S["park_heads"]
+    c["N17 Rs crore gross paid, park works on the site"] = round(P["total_rs"] / 1e7)
+    for i, r in enumerate(P["rows"]):
+        lab = r["label"] if r.get("rest") else r["label"].split(":")[0]
+        c[f"N17{chr(ord('a') + i)} Rs crore, park works, budget head: {lab}"] = round(r["paid_rs"] / 1e7)
+        if not r.get("rest") and lab == "P3918":
+            c["N17e park works paid from P3918, all with a 2024-25 job number"] = r["works"] if P["fy"]["P3918"] == ["25"] else None
+    c["_N17 total_rs"] = (sum(r["paid_rs"] for r in P["rows"]), P["total_rs"], M["city"]["parks"]["paid_rs"])
 
     # N13: B-SMILE tenders.
     tb = pd.read_parquet(TOP / "data" / "tenders_2026-11-01.parquet", columns=["department", "status"])
@@ -296,6 +315,7 @@ def main():
     assert sum(got[f"{i} promises: {v}"] for i, v, _ in N11_VERDICTS) == got["N11 budget works promises, five speeches"], "N11a-j must add up to N11"
     assert sum(got[f"{i} promises: {v}"] for i, v, _ in N11_VERDICTS[:7]) == got["N11l promises with a tender of some kind"], "N11l must equal N11a-g"
     assert len(set(got["_N12 total_rs"])) == 1, "N12 categories and heads must add up to N12"
+    assert len(set(got["_N17 total_rs"])) == 1, "N17 heads must add up to the parks total on the site"
     assert got["N12a works on the site"] >= got["N14 works with their own sanction order read"]
     assert got["N15s of which the order says who asked"] <= got["N15r road works with their own sanction order read"] <= got["N15 road works on the site"]
     if bad:
