@@ -398,3 +398,22 @@ main:has(> .v2){background:#fff}
 .v2.ward .speech ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}
 .v2.ward .speech li{margin:3px 0}
 .v2.ward .speech .fine{margin-top:8px}
+
+/* Ward page: place chips (names printed in work titles). Slim, one tint per row. */
+.v2 .places{margin:16px 0 4px}
+.v2 .prow{margin:0 0 10px}
+.v2 .plabel{font-size:12px;letter-spacing:.12em;color:var(--mu,#5f6368);font-weight:600;text-transform:uppercase;margin:0 0 6px}
+.v2 .pscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 2px 2px;margin-right:-16px}
+.v2 .pscroll::-webkit-scrollbar{display:none}
+.v2 .pchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.v2 .pchip svg{width:15px;height:15px;flex:none}
+.v2 .pchip .n{font-weight:400;opacity:.65}
+.v2 .pchip.area{background:#F1EAFB;border-color:#DCCBF5;color:#5B2A9E}
+.v2 .pchip.street{background:#FDF5D3;border-color:#F1E2A0;color:#7A5300}
+.v2 .pchip.park{background:#E3F6EC;border-color:#BFE6D0;color:#1E6B47}
+.v2 .pchip.lake{background:#E4F0FB;border-color:#BFD9F2;color:#1D4F86}
+.v2 .pchip.none{background:#F2F2F2;border-color:#E0E0E0;color:#555}
+.v2 .pchip[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}
+.v2 .pfilter{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mu,#5f6368);border-top:1px solid var(--rule,#e2e2e2);padding:12px 0 0;margin:12px 0 8px}
+.v2 .pfilter b{color:var(--ink,#111)}
+.v2 .pfilter button{all:unset;cursor:pointer;color:var(--ink,#111);text-decoration:underline}

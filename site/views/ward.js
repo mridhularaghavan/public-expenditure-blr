@@ -20,6 +20,33 @@ const SORTS = {
   recent: ['Most recent completion first', (a, b) => (b.finish || b.dlp_to || '').localeCompare(a.finish || a.dlp_to || '') || b.paid_rs - a.paid_rs],
   name: ['Name of work, A to Z', (a, b) => a.title.localeCompare(b.title)],
 };
+// Place chips: names printed in work titles (build_places.py). Not mapped locations.
+const PLACE_ROWS = [['area', 'Areas'], ['street', 'Streets'], ['park', 'Parks'], ['lake', 'Lakes']];
+const PLACE_ICON = {
+  area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+  street: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v2"/></svg>',
+  park: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 12h3l-4 6h14l-4-6h3l-6-9Z"/><path d="M12 18v3"/></svg>',
+  lake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9c3-2 6 2 9 0s6-2 9 0M3 15c3-2 6 2 9 0s6-2 9 0"/></svg>',
+};
+const placesOf = w => (w.places || []).filter(([t]) => PLACE_ICON[t]);
+const hasPlace = (w, pl) => !pl ? true : pl.t === 'none' ? !placesOf(w).length : placesOf(w).some(([t, n]) => t === pl.t && n === pl.name);
+function placeBar(pool, pl) {
+  const rows = PLACE_ROWS.map(([t, label]) => {
+    const c = {};
+    pool.forEach(w => placesOf(w).forEach(([tt, n]) => { if (tt === t) c[n] = (c[n] || 0) + 1; }));
+    const g = Object.entries(c).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (!g.length) return '';
+    return `<div class="prow"><p class="plabel">${label}</p><div class="pscroll">${g.map(([n, k]) =>
+      `<button type="button" class="pchip ${t}" data-t="${t}" data-n="${esc(n)}" aria-pressed="${!!pl && pl.t === t && pl.name === n}">${PLACE_ICON[t]}${esc(n)} <span class="n">${k}</span></button>`).join('')}</div></div>`;
+  }).join('');
+  if (!rows) return '';
+  const none = pool.filter(w => !placesOf(w).length).length;
+  const shown = pool.filter(w => hasPlace(w, pl)).length;
+  return `<div class="places">${rows}${none ? `<div class="prow"><div class="pscroll"><button type="button" class="pchip none" data-t="none" aria-pressed="${!!pl && pl.t === 'none'}">No place in the title <span class="n">${none}</span></button></div></div>` : ''}
+    <p class="fine">Places are as named in each work's title. They are not mapped locations.</p></div>
+    <div class="pfilter"><span>${shown} of ${plural(pool.length, 'work')}${pl ? (pl.t === 'none' ? ' with no place in the title' : ` naming <b>${esc(pl.name)}</b>`) : ''}</span>${pl ? '<button type="button" data-clear>Clear</button>' : ''}</div>`;
+}
+
 // "Raja Kempegowda ward" -> "Raja Kempegowda". The kicker already says "Ward 1".
 export const placeName = n => n.replace(/\s+(ward|ವಾರ್ಡ್)$/i, '');
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -136,13 +163,15 @@ export async function vWard(p, main) {
 
   const noun = sector === 'all' ? '' : `${SECTORS[sector].toLowerCase().replace(/s$/, '')} `;
   const none = `<p class="empty">We found no matching recorded ${noun}works for this ward. This does not prove that no work happened here.</p>`;
-  let body;
-  if (time === 'past') {
-    body = !rows.length ? none
-      : group('Completed', 'finished', rows.filter(completed), `A completion certificate gives a completion date.`, sort)
-      + group('Paid, completion not recorded', 'paid', rows.filter(w => !completed(w)),
+  const pastBody = list => !list.length ? none
+      : group('Completed', 'finished', list.filter(completed), `A completion certificate gives a completion date.`, sort)
+      + group('Paid, completion not recorded', 'paid', list.filter(w => !completed(w)),
         `Bills were paid, but we found no completion record. A payment does not show that the work was completed. It does not show that the work was left unfinished either.`, sort)
       + (sector === 'roads' || sector === 'all' ? `<p class="note">Road works here include packages that also cover drains and footpaths.</p>` : '');
+  const placeView = pl => placeBar(rows, pl) + pastBody(rows.filter(w => hasPlace(w, pl)));
+  let body;
+  if (time === 'past') {
+    body = `<div id="wpl">${placeView(null)}</div>`;
   } else if (time === 'present') {
     body = `
       <p class="note">${learnLink('repair-obligations-dlp', 'Who must fix a work after it is completed', here)}</p>
@@ -207,10 +236,24 @@ export async function vWard(p, main) {
   }));
   main.querySelector('#secsel')?.addEventListener('change', e => { location.hash = route(time, e.target.value) + (time !== 'future' && sort !== 'paid' ? `?sort=${sort}` : ''); });
   main.querySelector('#sort')?.addEventListener('change', e => { location.hash = `${here}?sort=${e.target.value}`; });
-  main.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
+  const bindMore = root => root.querySelectorAll('.more').forEach(b => b.addEventListener('click', () => {
     b.previousElementSibling.querySelectorAll('li[hidden]').forEach(li => { li.hidden = false; });
     b.remove();
   }));
+  bindMore(main);
+  // Place chips filter the past list in place; the page does not move.
+  const wpl = main.querySelector('#wpl');
+  let pl = null;
+  wpl?.addEventListener('click', e => {
+    const c = e.target.closest('.pchip'), clr = e.target.closest('[data-clear]');
+    if (!c && !clr) return;
+    const nx = clr ? null : c.dataset.t === 'none' ? { t: 'none' } : { t: c.dataset.t, name: c.dataset.n };
+    pl = nx && pl && pl.t === nx.t && pl.name === nx.name ? null : nx;
+    const sx = [...wpl.querySelectorAll('.pscroll')].map(x => x.scrollLeft);
+    wpl.innerHTML = placeView(pl);
+    wpl.querySelectorAll('.pscroll').forEach((x, i) => { x.scrollLeft = sx[i] || 0; });
+    bindMore(wpl);
+  });
   main.querySelector('#sh').onclick = async () => { main.querySelector('#say').textContent = await share(`${name}: public works`); };
   main.querySelector('#xl').onclick = () => wardExcel(W, awarded, placedAll, C, main.querySelector('#say'));
   if (view) import('../map.js').then(m => { m.wardMap(main.querySelector('#wardmap'), W, []); main.querySelector('#wardmap').scrollIntoView(); });

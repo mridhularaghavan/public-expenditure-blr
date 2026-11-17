@@ -1023,6 +1023,9 @@ def main():
     print(f"coming up {sum(len(v) for v in coming.values())} in {dict((k, len(v)) for k, v in coming.items())}")
     print(f"files {len(sizes)}, total {sum(x for x, _ in sizes) // 1024} KB, largest {[(str(p), x // 1024) for x, p in sizes[:4]]}")
 
+    import build_places  # place names from titles, for the ward page's place chips
+    build_places.main()
+
 
 def documents_for(b):
     """Document list from the bills' file names. Private slots dropped."""
