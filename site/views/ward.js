@@ -13,6 +13,7 @@ const TIMES = {
   present: ['Ongoing', 'repair period running', 'repair'],
   future: ['Upcoming', 'awarded works', 'future'],
 };
+let NONE_OWN = false;   // set per ward page: no work counted in this ward's totals
 const SHOW = 20;   // rows per group before "Show all"
 
 const SORTS = {
@@ -88,6 +89,10 @@ export async function vWard(p, main) {
   // Totals count only works whose old ward lies mostly (more than half) in this
   // ward. The rest are listed with their full package value, kept out of totals.
   const own = all.filter(w => w.majority), near = all.filter(w => !w.majority);
+  // No work counted in this ward's totals, but works are listed: lead with
+  // what can be inspected, not with a zero (17 Nov 2026, Mridhula's wording).
+  const noneOwn = !own.length && near.length > 0;
+  NONE_OWN = noneOwn;
   const n = (list, where) => list.length
     ? `<b>${plural(list.length, 'work')}, ${money(sum(list), { short: true })},</b> ${list.length === 1 ? 'comes' : 'come'} from old wards ${where}`
     : `No work comes from old wards ${where.split(',')[0].replace(/\.$/, '')}.`;
@@ -101,15 +106,24 @@ export async function vWard(p, main) {
       <p class="admin">${admin}</p>
       <a class="pill" href="#/wards">${icon('search')}<span>Change ward</span></a>
       <nav class="v2-parts" aria-label="Parts of this page"><a href="${here}#part-overview">1 · Ward overview</a><a href="${here}#q-records">2 · Recorded works</a><a href="${here}#act">3 · What residents can do</a></nav>
+      ${noneOwn ? `<h2 class="v2-may">${plural(near.length, 'recorded work')} may relate to ${esc(name)}</h2>
+      <p class="v2-may-p">These works were recorded under older ward boundaries that partly overlap today’s ${esc(name)} ward. None can be confidently counted as spending mainly within the present ward boundary.</p>
       <dl class="v2-stats">
+        <div><dd>${near.length}</dd><dt>potentially relevant works</dt></div>
+        <div><dd>0</dd><dt>confidently placed mainly in ${esc(name)}</dt></div>
+        <div><dd>${money(sum(near), { short: true })}</dd><dt>full package value<small class="v2-not">Not ${esc(name)}’s spending total—the packages cover wider areas.</small></dt></div>
+        <div><dd>${running}</dd><dt>ongoing: contractor must still repair</dt></div>
+        <div><dd>${C ? placedAll.length : '–'}</dd><dt>upcoming: awarded, placed here</dt></div>
+      </dl>
+` : `<dl class="v2-stats">
         <div><dd>${own.length}</dd><dt>${own.length === 1 ? 'work' : 'works'} from old wards mostly in this ward</dt></div>
         <div><dd>${own.length ? money(sum(own), { short: true }) : '–'}</dd><dt>paid, gross, for those works</dt></div>
         <div><dd>${running}</dd><dt>ongoing: contractor must still repair</dt></div>
         <div><dd>${C ? placedAll.length : '–'}</dd><dt>upcoming: awarded, placed here</dt></div>
-      </dl>
+      </dl>`}
       ${sectorDonut(own, sector, route)}
-      ${own.length ? '' : `<p class="note">No work is recorded mostly in this ward.</p>`}
-      ${near.length ? `<p class="fine">Also listed: ${plural(near.length, 'work')} from old wards that only partly overlap ${esc(name)}. Their full package value is ${money(sum(near), { short: true })}. That is not spending in this ward, so it is not in the figures above.</p>` : ''}
+      ${own.length ? '' : noneOwn ? `<p class="note">We cannot confidently assign any recorded work mainly to today’s ${esc(name)} boundary. However, ${plural(near.length, 'work')} recorded under older wards may partly cover this area.</p>` : `<p class="note">No work is recorded mostly in this ward.</p>`}
+      ${near.length && !noneOwn ? `<p class="fine">Also listed: ${plural(near.length, 'work')} from old wards that only partly overlap ${esc(name)}. Their full package value is ${money(sum(near), { short: true })}. That is not spending in this ward, so it is not in the figures above.</p>` : ''}
     </div>
     <figure class="v2-open-map">
       <div class="wardpic" id="wardpic"><p class="loading">Drawing the ward…</p></div>
@@ -171,7 +185,8 @@ export async function vWard(p, main) {
   const placeView = pl => placeBar(rows, pl) + pastBody(rows.filter(w => hasPlace(w, pl)));
   let body;
   if (time === 'past') {
-    body = `<div id="wpl">${placeView(null)}</div>`;
+    body = (noneOwn ? `<ol class="v2-split"><li>Mostly within today’s ward — <b>0</b></li><li>From older wards that partly overlap — <b>${near.length}</b></li></ol>` : '')
+      + `<div id="wpl">${placeView(null)}</div>`;
   } else if (time === 'present') {
     body = `
       <p class="note">${learnLink('repair-obligations-dlp', 'Who must fix a work after it is completed', here)}</p>
@@ -222,7 +237,7 @@ export async function vWard(p, main) {
     <section class="v2-sec ${cls}" id="q-${QS[i][0]}" aria-labelledby="h-${QS[i][0]}">
       <div class="v2-in">
         <p class="kick"><i class="dot" aria-hidden="true"></i>${kick}</p>
-        <h2 id="h-${QS[i][0]}">${QS[i][1]}</h2>
+        <h2 id="h-${QS[i][0]}">${noneOwn && time === 'past' ? `Works connected to ${esc(name)}` : QS[i][1]}</h2>
         ${inner}
         ${nextQ(i)}
       </div>
@@ -383,7 +398,7 @@ function group(title, st, list, why, sort, quiet = false) {
     <h3>${esc(title)}</h3>
     <p class="gn">${plural(list.length, 'work')}${inW.length ? ` · ${money(inW.reduce((t, w) => t + w.paid_rs, 0), { short: true })} paid for works mostly in this ward` : ''}${out.length ? ` · ${money(out.reduce((t, w) => t + w.paid_rs, 0), { short: true })} full package value of works that partly overlap, not spending in this ward` : ''}</p>
     <p class="why">${why}</p>
-    ${list.length ? part('From old wards mostly in this ward', inW) + part('From old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
+    ${list.length ? part('From old wards mostly in this ward', inW) + part(NONE_OWN ? 'From older wards that partly overlap' : 'From old wards that partly overlap this ward', out) : '<p class="empty">None recorded.</p>'}
   </section>`;
 }
 

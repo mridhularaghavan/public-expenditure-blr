@@ -56,6 +56,15 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   ward", and kept out of totals. 160 of 369 wards then show ₹0 at the top
   (e.g. Austin Town). Accepted: an empty headline is more honest than a
   package counted on three wards.
+  - **17 Nov 2026: those wards no longer lead with ₹0.** The rule above is
+    unchanged. Where no work counts but works are listed (161 of 369 on
+    17 Nov; internal count, not in `NUMBERS.md`), the page leads with what
+    a resident can inspect: "N recorded works may relate to <ward>", then
+    N potentially relevant works, 0 confidently placed mainly in the ward,
+    and the full package value marked "Not <ward>'s spending total". The
+    Past list is "Works connected to <ward>", split into "Mostly within
+    today's ward — 0" and "From older wards that partly overlap — N".
+    Wording is Mridhula's. Code: `site/views/ward.js` (`noneOwn`).
 - **City page "Who paid" section — 10 Nov 2026.** Two columns: **By budget
   head** (left) and **Who asked for it** (right, from the sanction order).
   **Do not show who signed the sanction order.** It is procedural: seniority
