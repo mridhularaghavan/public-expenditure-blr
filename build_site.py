@@ -55,6 +55,7 @@ from pathlib import Path
 import pandas as pd
 
 from review_gate import held_jobs
+from title_clean import display_title
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -593,7 +594,8 @@ def main():
             off_site.append(key)
             continue
         paid = b[b.paid_on.notna()] if b is not None else None
-        title = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
+        title_recorded = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
+        title = display_title(title_recorded)  # typos and case only; title_clean.py
         # The main payee: the one paid the most. A job's first bill is often a
         # small one, to a consultant or a side contractor.
         raw_c = b.groupby("contractor_name").gross.sum().idxmax() if b is not None and b.contractor_name.notna().any() else None
@@ -825,6 +827,7 @@ def main():
 
         rec = {
             "key": key, "job": j, "sector": sector, "title": title or "(no description on the bill)",
+            **({"title_recorded": title_recorded} if title != title_recorded else {}),
             "category": r.get("category"), "status": status, "contractor": contractor,
             "contractor_from": contractor_from, "contractor_cut": contractor_cut,
             "paid_rs": gross_paid, "bills": int(b.paid_on.notna().sum()) if b is not None else 0,
