@@ -15,7 +15,7 @@ export function notFound(main) {
   document.title = 'Page not found · Public works Bengaluru';
   main.innerHTML = `<section class="page narrow notfound"><h1>Page not found</h1>
     <p class="lead">There is no page at this address. The link may be mistyped, or the page may have moved.</p>
-    <ul class="links"><li><a href="#/">Big picture</a></li><li><a href="#/wards">Find a ward</a></li><li><a href="#/coming">Awarded works</a></li><li><a href="#/sitemap">Every page, in one list</a></li></ul></section>`;
+    <ul class="links"><li><a href="#/">Home</a></li><li><a href="#/wards">Find a ward</a></li><li><a href="#/coming">Awarded works</a></li><li><a href="#/sitemap">Every page, in one list</a></li></ul></section>`;
 }
 export const workFile = key => `work/${key.replace('~', '_')}.json`;
 
