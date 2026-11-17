@@ -645,3 +645,110 @@ body.fw-on .foot{display:none}
 @media (min-width:768px){.fw-sheet{bottom:calc(var(--s3) + 18px)}}
 .about-head{max-width:var(--measure);margin:0 0 var(--s5)}
 .about-head .lead{margin-top:var(--s3)}
+
+/* ---- Work page: "How long it took" (17 Nov 2026). One row on a wide
+   screen; one column on a phone, with each wait written under its step. ---- */
+.journey{--j-ink:#0E0F0F;--j-y:#FEDA0A;--j-mu:#6b6d66;--j-ln:#CFCEC6;--j-slow:#F6A424;--j-vslow:#E72463;
+  order:0;margin:var(--s4) 0 var(--s5);padding:20px 22px 16px;border:2px solid var(--j-ink);border-radius:20px;background:#fff;box-shadow:5px 5px 0 var(--j-ink)}
+@media (min-width:960px){.journey{grid-column:1}}
+.jy-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
+.jy-h h2{margin:0;font-size:20px;font-weight:800}
+.jy-h p{margin:0;color:var(--gray);font-size:14.5px}
+.jy-h b{color:var(--j-ink);font-weight:800}
+.jy-gaps{position:relative;height:20px;margin:20px 0 6px}
+.jy-gaps span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:13px;color:var(--j-ink);cursor:help}
+.jy-gaps .p-slow,.jy-route .gv.p-slow{color:#9A5A00}
+.jy-gaps .p-vslow,.jy-route .gv.p-vslow{color:var(--j-vslow)}
+.jy-route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.jy-route li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.jy-route li::before{content:"";position:absolute;top:16px;right:50%;width:100%;height:4px;border-radius:2px;background:var(--j-ln)}
+.jy-route li:first-child::before{display:none}
+.jy-route li.in-ok::before{background:var(--j-ink)}
+.jy-route li.in-slow::before{background:var(--j-slow)}
+.jy-route li.in-vslow::before{background:var(--j-vslow)}
+.jy-route li.in-pre::before{top:17px;height:0;border-top:3px dashed var(--j-ln);background:none;border-radius:0}
+.jy-route li.in-open::before{top:15px;height:0;border-top:4px dashed var(--j-ink);background:none;border-radius:0}
+.jy-route li.in-open.in-slow::before{border-top-color:var(--j-slow)}
+.jy-route li.in-open.in-vslow::before{border-top-color:var(--j-vslow)}
+.jy-route .mk{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--j-ink);background:var(--j-y);font-weight:800;font-size:15px;color:var(--j-ink);cursor:help}
+.jy-route li.n .mk{background:#fff;border-style:dashed;border-color:var(--j-mu);color:var(--j-mu)}
+/* Steps 1–3 are never dated in the records: smaller, so the dated steps lead. */
+.jy-route li.early .mk{width:28px;height:28px;margin-top:4px;font-size:13px}
+.jy-route li.early .tx b{color:var(--gray);font-weight:700}
+.jy-route .tx{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:8px;padding:0 3px;min-width:0}
+.jy-route .tx b{font-weight:800;font-size:14px;line-height:1.2}
+.jy-route .d{font-size:12.5px;color:var(--gray)}
+.jy-route .x{font-size:12px;color:var(--j-mu)}
+.jy-route .gv{display:none}
+.jy-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;font-size:12px;color:var(--gray)}
+.jy-key span::before{content:"";display:inline-block;margin-right:6px;vertical-align:-1px}
+.jy-key .k-y::before{width:10px;height:10px;border-radius:50%;border:2px solid var(--j-ink);background:var(--j-y)}
+.jy-key .k-n::before{width:10px;height:10px;border-radius:50%;border:2px dashed var(--j-mu);background:#fff}
+.jy-key .k-ok::before,.jy-key .k-slow::before,.jy-key .k-vslow::before{width:18px;height:4px;border-radius:2px;background:var(--j-ink);vertical-align:2px}
+.jy-key .k-slow::before{background:var(--j-slow)}
+.jy-key .k-vslow::before{background:var(--j-vslow)}
+.jy-key .dim{opacity:.45}
+.jy-key .k-f{color:var(--j-mu)}
+.jy-key .k-f::before{display:none}
+@media (max-width:640px){
+  .journey{padding:16px 14px 14px;box-shadow:3px 3px 0 var(--j-ink)}
+  .jy-gaps{display:none}
+  .jy-route{grid-template-columns:minmax(0,1fr);margin-top:16px}
+  .jy-route li{flex-direction:row;align-items:flex-start;text-align:left;gap:12px;padding-bottom:14px}
+  .jy-route li:last-child{padding-bottom:0}
+  .jy-route li::before{display:none}
+  .jy-route li::after{content:"";position:absolute;left:16px;top:36px;bottom:0;width:4px;background:var(--j-ln)}
+  .jy-route li.early::after{top:32px}
+  .jy-route li:last-child::after{display:none}
+  .jy-route li.out-ok::after{background:var(--j-ink)}
+  .jy-route li.out-slow::after{background:var(--j-slow)}
+  .jy-route li.out-vslow::after{background:var(--j-vslow)}
+  .jy-route li.out-pre::after{left:17px;width:0;border-left:3px dashed var(--j-ln);background:none}
+  .jy-route li.out-open::after{left:16px;width:0;border-left:4px dashed var(--j-ink);background:none}
+  .jy-route li.out-open.out-slow::after{border-left-color:var(--j-slow)}
+  .jy-route li.out-open.out-vslow::after{border-left-color:var(--j-vslow)}
+  .jy-route li.early .mk{margin:4px 4px 0}
+  .jy-route .mk{flex:none}
+  .jy-route .tx{align-items:flex-start;margin-top:0;padding:7px 0 0}
+  .jy-route .gv{display:block;font-weight:800;font-size:12.5px;color:var(--j-ink)}
+}
+
+/* ---- Work page: "How this surface works" (17 Nov 2026). A stack of layers;
+   each layer's name and job beside it, so it reads at phone width. ---- */
+.surface{margin:0 0 var(--s6)}
+.surface h2{margin:0 0 var(--s2)}
+.lay-fig{margin:var(--s3) 0 var(--s2)}
+.lay-fig figcaption{font-size:12px;color:var(--gray);margin-top:var(--s2)}
+.lay-stack{list-style:none;margin:0;padding:0;max-width:640px}
+.lay-stack li{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr);gap:14px;align-items:stretch}
+.lay-sw{display:block;width:100%;height:auto!important}
+.lay-stack li:first-child .lay-sw{border-radius:6px 6px 0 0}
+.lay-stack li:last-child .lay-sw{border-radius:0 0 6px 6px}
+.lay-sw.joints{background-image:repeating-linear-gradient(90deg,transparent 0 30px,#fff 30px 32px)}
+.lay-tx{font-size:14px;line-height:1.35;padding:6px 0;border-bottom:1px solid var(--rule)}
+.lay-stack li:last-child .lay-tx{border-bottom:0}
+.lay-tx b{font-weight:700}
+.lay-tx em{font-style:normal;font-size:11.5px;font-weight:700;background:#FEDA0A;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.lay-tx span{display:block;color:var(--gray);font-size:13px}
+.lay-svg svg{width:100%;max-width:460px;height:auto;display:block}
+.il-asph{fill:#2a2b28;background:#2a2b28}.il-dbm{fill:#4a4b45;background:#4a4b45}
+.il-conc{fill:#cfccc0;background:#cfccc0;stroke:#b9b6a9;stroke-width:1}.il-kerb{fill:#b9b6a9;background:#b9b6a9}
+.il-base{fill:#e4d7a7;background:#e4d7a7}.il-gsb{fill:#d8caa0;background:#d8caa0}.il-soil{fill:#c4ab7f;background:#c4ab7f}
+.il-water{fill:#8fd3df}.il-paver{fill:#e9b8a9;stroke:#fff;stroke-width:1}.il-joint{stroke:#fff;stroke-width:2}
+.il-cut{fill:none;stroke:#E72463;stroke-width:2;stroke-dasharray:4 3}
+.il-t{font-family:Verdana,sans-serif;font-size:13.5px;fill:var(--ink)}.il-s{font-family:Verdana,sans-serif;font-size:12px;fill:var(--gray)}.il-ln{stroke:var(--gray);stroke-width:1;fill:none}
+.lay-pm{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.lay-pm h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gray)}
+.lay-pm ul{margin:0;padding-left:18px;font-size:14px}
+@media (max-width:640px){.lay-stack li{grid-template-columns:72px minmax(0,1fr);gap:10px}.lay-pm{grid-template-columns:1fr}}
+
+/* ---- Awarded works: budget promises (17 Nov 2026) ---- */
+.c-jump{display:flex;flex-wrap:wrap;gap:8px;margin:var(--s3) 0}
+.c-jump a{border:1px solid var(--rule-2);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);text-decoration:none}
+.c-h2{margin:var(--s6) 0 var(--s2);scroll-margin-top:80px}
+.p-filter{display:flex;align-items:center;gap:var(--s2);margin:var(--s3) 0;font-size:var(--fs-2)}
+.p-filter select{font:inherit;padding:6px 8px;border:1px solid var(--rule-2);border-radius:6px;background:#fff;max-width:100%}
+.p-quote{margin:var(--s2) 0 0;padding:6px 0 6px 12px;border-left:3px solid #FEDA0A;font-size:var(--fs-2);color:var(--gray)}
+.p-quote cite{display:block;font-style:normal;font-size:12px;margin-top:4px}
+.promise-list .mini dd{min-width:0;overflow-wrap:anywhere}
+@media (max-width:640px){.promise-list .mini>div{grid-template-columns:1fr;gap:0}}

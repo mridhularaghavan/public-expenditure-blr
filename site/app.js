@@ -10,7 +10,9 @@
 //   #/big                   city totals
 //   #/how[/<slug>]          How it works: explainers; ?from=<route> returns there
 //                           (#/learn/... is the old name and still works)
-//   #/about                 About this site
+//   #/about                 About this site (footer link)
+//   #/faq                   FAQs: kinds of work by sector, roles, budget
+//   #/ask                   Ask about your ward (experimental; footer link)
 //   #/q/<id>                a question
 //   #/sitemap               every page, in one list
 import { esc, notFound } from './ui.js';
@@ -24,6 +26,8 @@ import { vComing } from './views/coming.js';
 import { vBig, vQuestion } from './views/big.js';
 import { vSitemap } from './views/sitemap.js';
 import { vMap } from './views/map.js';
+import { vFaq } from './views/faq.js';
+import { vAsk } from './views/ask.js';
 
 const main = document.getElementById('main');
 
@@ -41,14 +45,14 @@ function parse() {
 
 const ROUTES = {
   // Menu (10 Nov 2026): Big picture (the start page), Find a ward, Awarded
-  // works, About. The map is a secondary tool, linked from the footer and the
+  // works, FAQs (17 Nov 2026; About moved to the footer). The map is a secondary tool, linked from the footer and the
   // ward pages. The old Explore start page is on branch
   // archive/homepage-explore-2026-11-10.
   '': [vBig, 'big'], big: [vBig, 'big'], map: [vMap, ''], about: [vAbout, 'about'],
   wards: [vWards, 'wards'], ward: [vWard, 'wards'], work: [vWork, ''], coming: [vComing, 'coming'],
   how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
   learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
-  q: [vQuestion, ''], sitemap: [vSitemap, ''],
+  q: [vQuestion, ''], sitemap: [vSitemap, ''], faq: [vFaq, 'faq'], ask: [vAsk, ''],
 };
 
 let seq = 0;

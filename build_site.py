@@ -406,6 +406,39 @@ def bsmile_facts(tn):
             "as_of": AWARDS_TO, "ids": "N13, N13a, N13b"}
 
 
+def pace_facts(works):
+    """Typical waits for the work page's "How long it took" (17 Nov 2026).
+    Two waits, per sector, from every work with both dates: tender published
+    to work order ("tw"), and work order to final bill ("wf"). p50 and p75 in
+    days. The page uses a sector's figures only when n >= 30, else all works.
+    Arithmetic on recorded dates only; never set beside the time allowed."""
+    from datetime import date as _d
+    def days(a, b):
+        try:
+            return (_d.fromisoformat(b) - _d.fromisoformat(a)).days
+        except ValueError:   # an impossible date read from a scan (e.g. 30 Feb)
+            return None
+    acc = defaultdict(lambda: {"tw": [], "wf": []})
+    for w in works.values():
+        ev = w["events"]
+        first = lambda t: min((e["date"] for e in ev if e["type"] == t and e["date"]), default=None)
+        tp, wo = first("tender"), first("work_order")
+        fin = max((e["date"] for e in ev if e["type"] == "bill" and e["date"] and "final" in e["label"].lower()), default=None)
+        for g in (w["sector"], "all"):
+            if tp and wo and wo >= tp and days(tp, wo) is not None:
+                acc[g]["tw"].append(days(tp, wo))
+            if wo and fin and fin >= wo and days(wo, fin) is not None:
+                acc[g]["wf"].append(days(wo, fin))
+    q = lambda a, p: a[min(len(a) - 1, int(p * len(a)))]
+    out = {}
+    for g, o in acc.items():
+        out[g] = {}
+        for k, a in o.items():
+            a.sort()
+            out[g][k] = {"n": len(a), "p50": q(a, .5), "p75": q(a, .75)} if a else None
+    return out
+
+
 def answer_facts(works):
     """City-wide figures that the question pages quote."""
     ws = list(works.values())
@@ -988,7 +1021,7 @@ def main():
     meta = {"built": TODAY, "bills_to": "2026-07-31", "tenders_as_of": TENDERS_CHECKED_TO, "awards_to": AWARDS_TO, "tenders_copy": TENDERS_COPY,
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
-            "learn": learn, **answer_facts(works),
+            "learn": learn, **answer_facts(works), "pace": pace_facts(works),
             "story": {**story_facts(works, money_rows, signed),
                       "promises": promise_facts(), "bsmile": bsmile_facts(tn)},
             "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026",

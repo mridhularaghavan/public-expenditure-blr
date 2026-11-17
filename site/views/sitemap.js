@@ -19,6 +19,7 @@ export async function vSitemap(p, main) {
       ['#/coming', 'Awarded works'], ...corps.map(k => [`#/coming/${k}`, `Awarded works: ${CORPS[k] || k}`])]],
     ['Questions', QUESTIONS.map(q => [`#/q/${q.id}`, q.q])],
     ['Big picture', [['#/big', 'Public works across Bengaluru']]],
+    ['FAQs', [['#/faq#roads', 'Roads: the kinds of work'], ['#/faq#parks', 'Parks: the kinds of work'], ['#/faq#lakes', 'Lakes: the kinds of work'], ['#/faq#roles', 'Roles and responsibilities'], ['#/faq#budget', 'How to get your ward’s needs into GBA’s next year’s budget?']]],
     ['How it works', [['#/how', 'All explainers'], ...M.learn.map(l => [`#/how/${l.slug}`, cleanTitle(l.title)])]],
     ['About', [['#/about', 'About this site'], ...ABOUT.map(([id, t]) => [`#/about#${id}`, t])]],
   ];

@@ -1,6 +1,8 @@
 import { SITE, reportHref } from '../config.js';
 import { get, workFile, esc, icon, money, niceDate, SECTORS, STATUS, TODAY, review, reviewSay, fold, learnLink, share, setTitle, SECTOR_ICON, EVENT_ICON, heading } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
+import { journeyHtml } from '../journey.js';
+import { surfaceHtml } from '../illo.js';
 
 export const TIMELINE_HEAD = ['Job number', 'Record key', 'Event', 'Date', 'What it says', 'Amount (₹)', 'Source document', 'Source file', 'Source link',
   'How we know', 'AI-extracted', 'Auto-checked', 'Check applied', 'Human-reviewed', 'Note'];
@@ -40,7 +42,7 @@ export async function vWork(p, main) {
   const here = `#/work/${encodeURIComponent(key)}`;
   const from = p.query.get('from');
   setTitle(w.title);
-  const WL = await get('wards.json');
+  const [WL, M] = await Promise.all([get('wards.json'), get('meta.json').catch(() => ({}))]);
   const wname = k => WL.wards.find(x => x.key === k)?.name || k;
   const W = w.in_ward ? { name: wname(w.in_ward) } : null;
   const backWard = sessionStorage.getItem('lastWard');
@@ -155,6 +157,7 @@ export async function vWork(p, main) {
       <p class="say" id="say" role="status"></p>
       ${cta}
     </header>
+    ${journeyHtml(w, M.pace)}
     <div class="side">
       <section class="w-facts">${facts}</section>
       <section class="w-ctx">
@@ -162,6 +165,7 @@ export async function vWork(p, main) {
       </section>
     </div>
     <section class="w-main">
+      ${surfaceHtml(w)}
       ${heading('h2', 'calendar', 'What happened, in order')}
       <p class="hint">Under each step: where it comes from, and whether AI read it, a rule checked it, or a person checked it.${paidBills.length ? ` Bills come from BBMP payment records (${esc(reviewSay(w.events.find(e => e.type === 'bill').review).replace(/\.$/, ''))}). The bar under each bill shows its size against the largest.` : ''}</p>
       ${timeline}

@@ -159,7 +159,7 @@ matched to KPPP tenders Nov 2025 – 29 Oct 2026, plus works tenders published
 29 Oct – 8 Nov 2026 (`match_new_tenders.py`). Works promises only.
 Source: `pipeline/budget_promises/review_all.csv` (built 10 Nov 2026 by
 `review_all.py`). Verdicts by rule or by Claude; **not human-reviewed**.
-Internal only until reviewed. One repeated promise is left out of every row.
+Published 17 Nov 2026 on the Awarded works pages, each promise marked "Not yet checked by a person" (Mridhula's decision). One repeated promise is left out of every row.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
@@ -346,6 +346,7 @@ orders, not jobs, and not pages. AI reading; not human-reviewed.
 
 | Date | Change | Why |
 |---|---|---|
+| 17 Nov 2026 | N11 numbers unchanged. N11 promises now public on the Awarded works pages (`build_promises.py` → `data/site/promises.json`, 369 rows), each marked not checked by a person | Mridhula: show budget promises beside awarded tenders |
 | 17 Nov 2026 | Added N18, N18a, N18j: sanction orders that record a reason for the work. No existing number changed. Explainer "Funding and approval" now says "orders read", not "pages read" | The explainer quoted 301 of 963 without a fact-sheet entry. Approved by Mridhula, 17 Nov 2026 |
 | 16 Nov 2026 | Added N17–N17e: park works on the site by budget head. No existing number changed | Start page calls out the largest heads for parks. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | N12a 4,227 → 4,221, N14 1,515 → 1,509, N14a 478 → 475, N14f 73 → 71, N14g Administrator 67 → State government 67, N14h State government 67 → Administrator 66 (order swapped). Source data unchanged. 6 works tagged Lakes only because their title says "tank" leave the site (`data/lists/sector_overrides.csv`): 4 Ganesha idol immersion tanks (other) and 2 school sump tanks (buildings), ₹70 lakh. N12 (₹8,470 crore) and N9 unchanged | Mridhula found 006-23-000006 under Lakes. Approved by Mridhula, 16 Nov 2026 |
