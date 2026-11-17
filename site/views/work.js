@@ -115,10 +115,12 @@ export async function vWork(p, main) {
   }
 
   const docs = (w.documents || []).filter(d => !d.looks_empty);
+  const empties = (w.documents || []).length - docs.length;
   const byType = {};
   for (const d of docs) (byType[d.type] ||= []).push(d);
   const papers = docs.length ? `<ul class="docs">${Object.entries(byType).map(([t, ds]) => `<li><b>${esc(t)}</b> ${ds.slice(0, 6).map((d, i) => `<a href="${esc(d.url)}" target="_blank" rel="noopener" aria-label="${esc(t)}, ${ds.length > 1 ? `file ${i + 1} of ${ds.length}` : 'open the file'} (opens on BBMP's server)">${ds.length > 1 ? `file ${i + 1}` : 'open'}</a>`).join(' ')}${ds.length > 6 ? ` <small>and ${ds.length - 6} more</small>` : ''}</li>`).join('')}</ul>
-    <p class="fine">Files open on BBMP's accounts server. Contractor identity papers (PAN, GST, licences) are not linked.</p>` : '<p>No documents listed with the bills.</p>';
+    <p class="fine">Files open on BBMP's accounts server. Contractor identity papers (PAN, GST, licences) are not linked.</p>
+    <p class="fine">If a file does not open, BBMP's server may be down or the file may be missing there.</p>${empties ? `<p class="fine">${empties} more ${empties === 1 ? 'file was' : 'files were'} listed but empty (a blank or placeholder upload), so ${empties === 1 ? 'it is' : 'they are'} not linked.</p>` : ''}` : `<p>No documents listed with the bills.</p>${empties ? `<p class="fine">${empties} ${empties === 1 ? 'file was' : 'files were'} listed but empty (a blank or placeholder upload), so ${empties === 1 ? 'it is' : 'they are'} not linked.</p>` : ''}`;
 
   const where = w.department ? `Recorded against a department (${esc(w.old_ward.name || 'not named')}), not a ward. It has no ward page.`
     : w.wards.length ? `Recorded in old ward ${esc(w.old_ward.name || w.old_ward.number)} (${w.old_ward.scheme}-ward map). ${w.in_ward && W ? `Most of that old ward (${Math.round(w.wards.find(x => x.ward === w.in_ward)?.pct ?? 90)}%) lies in ${esc(W.name)}. The work itself may be outside it.` : `That old ward now lies across ${w.wards.length} wards. We cannot tell which part of it the work was in.`}`

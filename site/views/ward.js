@@ -1,5 +1,5 @@
 import { SITE, reportHref } from '../config.js';
-import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow, tenderDated, SECTOR_ICON, heading } from '../ui.js';
+import { get, workFile, esc, icon, money, niceDate, monthYear, daysWords, CORPS, SECTORS, STATUS, TODAY, repairRunning, sectorOf, fold, learnLink, share, setTitle, backBar, reviewSay, awardWindow, tenderDated, SECTOR_ICON, heading , tenderHead, tenderOfficial } from '../ui.js';
 import { saveXlsx } from '../xlsx.js';
 import { timelineRows, TIMELINE_HEAD } from './work.js';
 
@@ -93,13 +93,14 @@ export async function vWard(p, main) {
     : `No work comes from old wards ${where.split(',')[0].replace(/\.$/, '')}.`;
   const admin = [W.ac ? `${esc(W.ac.replace(/^\d+\s*-\s*/, ''))} constituency` : '', W.zone ? `${esc(W.zone)} zone` : '', corpName].filter(Boolean).join(' · ');
   const open = `
-  <header class="v2-open">
+  <header class="v2-open" id="part-overview">
     <div class="v2-open-txt">
-      <p class="kick"><i class="dot" aria-hidden="true"></i>Ward ${W.id} · ${corpShort}</p>
+      <p class="kick"><i class="dot" aria-hidden="true"></i>1 · Ward overview · Ward ${W.id} · ${corpShort}</p>
       <h1>${esc(name)}</h1>
       ${W.name_kn ? `<p class="kn" lang="kn">${esc(placeName(W.name_kn))}</p>` : ''}
       <p class="admin">${admin}</p>
       <a class="pill" href="#/wards">${icon('search')}<span>Change ward</span></a>
+      <nav class="v2-parts" aria-label="Parts of this page"><a href="${here}#part-overview">1 · Ward overview</a><a href="${here}#q-records">2 · Recorded works</a><a href="${here}#act">3 · What residents can do</a></nav>
       <dl class="v2-stats">
         <div><dd>${own.length}</dd><dt>${own.length === 1 ? 'work' : 'works'} from old wards mostly in this ward</dt></div>
         <div><dd>${own.length ? money(sum(own), { short: true }) : '–'}</dd><dt>paid, gross, for those works</dt></div>
@@ -133,7 +134,6 @@ export async function vWard(p, main) {
   // ---- 2. the works ----
   const QS = [
     ['records', time === 'future' ? 'What has been awarded next?' : time === 'present' ? 'Who must still fix what they built?' : 'What was paid for, and to whom?'],
-    ['background', 'What should I know before reading the records?'],
   ];
   const nextQ = i => QS[i + 1] ? `<button class="v2-next" type="button" data-jump="${QS[i + 1][0]}"><small>Next question</small><span>${QS[i + 1][1]}</span>${icon('next')}</button>` : '';
   const LEDE = {
@@ -197,6 +197,7 @@ export async function vWard(p, main) {
 
   // ---- 3. background ----
   const bg = `
+    <h3 class="v2-qh">Questions you may have</h3>
     <ul class="v2-qlinks">
       <li><a href="#/how/repair-obligations-dlp?from=${encodeURIComponent(here)}">${icon('repair')}<span>Who must fix a work after it is completed?</span>${icon('next')}</a></li>
       <li><a href="#/how/tendering-process?from=${encodeURIComponent(here)}">${icon('tender')}<span>How is a work tendered?</span>${icon('next')}</a></li>
@@ -204,6 +205,19 @@ export async function vWard(p, main) {
       <li><a href="#/how/what-counts-as-road-work?from=${encodeURIComponent(here)}">${icon('road')}<span>What do we count as a road work?</span>${icon('next')}</a></li>
     </ul>
     <p class="fine">This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>`;
+  // ---- 3. what residents can do ----
+  const act = `
+    <section class="v2-sec paper" id="act" aria-labelledby="h-act"><div class="v2-in">
+      <p class="kick"><i class="dot" aria-hidden="true"></i>3 · What residents can do</p>
+      <h2 id="h-act">What residents can do</h2>
+      <div class="v2-btns">
+        ${SITE.sahaaya ? `<a class="pill dark" href="${esc(SITE.sahaaya)}" target="_blank" rel="noopener">${icon('repair')}<span>Report on Sahaaya (1533)</span></a>` : ''}
+        <a class="pill" data-report href="${esc(reportHref())}"${SITE.reportForm ? ' target="_blank" rel="noopener"' : ''}>Report an issue</a>
+      </div>
+      <p class="fine">Report on Sahaaya (1533): problems with a work itself. Report an issue: mistakes on this site.</p>
+      ${fold('Roles and responsibilities', V1_ROLES, { cls: 'v2-fold' })}
+      ${fold('How to get your ward’s needs into GBA’s next year’s budget?', V1_BUDGET(speechBlock(W.corp)), { cls: 'v2-fold' })}
+    </div></section>`;
   const sec = (i, kick, inner, cls = '') => `
     <section class="v2-sec ${cls}" id="q-${QS[i][0]}" aria-labelledby="h-${QS[i][0]}">
       <div class="v2-in">
@@ -218,17 +232,16 @@ export async function vWard(p, main) {
   main.innerHTML = `
   <article class="v2 ward">
     <div class="v2-in">${open}</div>
-    ${sec(0, 'Public works in this ward', `
+    ${sec(0, '2 · Recorded works', `
       <p class="lede">${LEDE[time]}</p>
       <div class="v2-controls">${timenav}${chips}${secSelect}</div>
       ${sorter}
       ${view ? '<div id="wardmap" class="wardmap" aria-label="Zoomable map of this ward"></div><p class="fine">Locations are available at ward level. The map shows the ward, not where each work is.</p>' : ''}
       ${body}
       ${actions}
-      <p class="report">Some works have a known location on the <a class="textlink" href="#/map">map of works</a>. Something wrong on this page? <a class="textlink" data-report href="${esc(reportHref())}"${SITE.reportForm ? ' target="_blank" rel="noopener"' : ''}>Report an issue</a>.</p>`, 'v2-works')}
-    ${V1_ROLES}
-    ${V1_BUDGET(speechBlock(W.corp))}
-    ${sec(1, 'Questions you may have', bg, 'paper')}
+      <p class="report">Some works have a known location on the <a class="textlink" href="#/map">map of works</a>.</p>
+      ${bg}`, 'v2-works')}
+    ${act}
   </article>`;
 
   main.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {
@@ -272,8 +285,7 @@ export async function vWard(p, main) {
 
 // ---- From PED_Interface_v1.html (ward page), copied as written: roles, and the budget calendar ----
 const V1_ROLES = `
-    <section class="v2-sec v1-sec" id="roles"><div class="v2-in">
-      <h2>Roles and responsibilities</h2>
+    <div class="v1-sec" id="roles">
       <p class="flowcap">Start at the top. If an issue is not resolved, follow the arrows.</p>
       <div class="org" role="img" aria-label="Flow chart of who is responsible, from residents up to the MLA">
         <span class="lane l1">Elected</span><span class="lane l2">Officials</span>
@@ -291,10 +303,9 @@ const V1_ROLES = `
         <div class="nd el last"><b>MLA</b><span class="nm">Name: Unknown</span>Raises issues with the state, which funds large grants such as Nagarothana. Can issue a <mark>letter of intent</mark> recommending works to ward engineers.</div>
         <div class="nd emp"></div>
       </div>
-    </div></section>`;
+    </div>`;
 const V1_BUDGET = speech => `
-    <section class="v2-sec v1-sec paper" id="budget"><div class="v2-in">
-      <h2>How to get your ward’s needs into GBA’s next year’s budget?</h2>
+    <div class="v1-sec" id="budget">
       <p class="pk">Under the Greater Bengaluru Governance Act, 2024, a city corporation’s budget cannot be prepared without consulting Ward Committees, and Ward Committees must first hold public consultations (Section 181).</p>
       <p class="mand">However, the law sets no dates for public consultation, does not require the draft budget to be shown to the public, and treats Ward Committee recommendations as advice, not decisions. Until corporation elections bring Ward Committees and Ward Sabhas to life, residents can still speak up directly: in January 2026, all five corporations invited suggestions from citizens, RWAs, and civil society groups for their 2026-27 budgets.</p>
       ${speech}
@@ -311,7 +322,7 @@ const V1_BUDGET = speech => `
             <ul><li>Read your corporation’s budget book; ask your AEE.</li><li>Find the budget head, amount and year for your ward’s works.</li><li>Ask whether the money has been released.</li></ul></li>
         </ol>
       </div>
-    </div></section>`;
+    </div>`;
 // What each corporation's 2026-27 budget speech sets aside per ward, in its own words.
 // Figures and words: NUMBERS.md N16a–N16k (checked by pipeline/check_numbers.py). Never add them up.
 const SPEECH = {
@@ -403,7 +414,7 @@ function futureView(W, name, placed, elsewhere, C, here, noun) {
   const item = (t, inWard) => `
     <li>
       <p class="c-sec">${t.sectors.map(s => `${SECTOR_ICON[sectorOf(s)] ? icon(SECTOR_ICON[sectorOf(s)]) : ''}${SECTORS[sectorOf(s)] || s}`).join(', ')}. ${icon('award')}Awarded ${niceDate(t.awarded)}.</p>
-      <h3>${esc(t.title)}</h3>
+      ${tenderHead(t)}
       <dl class="mini">
         <div><dt>Contractor</dt><dd>${esc(t.contractor || 'Not named in the record')}</dd></div>
         ${t.value_rs ? `<div><dt>Tender value</dt><dd>${money(t.value_rs)}</dd></div>` : ''}
@@ -412,6 +423,7 @@ function futureView(W, name, placed, elsewhere, C, here, noun) {
         <div><dt>Repair period</dt><dd>${t.dlp_days ? `${daysWords(t.dlp_days)} after completion` : t.files_read === false ? 'Tender files not read yet' : 'Not found in the tender files'}</dd></div>
         ${inWard ? `<div><dt>Location</dt><dd>Ward inferred from the tender's place list. ${t.wards.length > 1 ? `The old ward it names covers ${t.wards.length} current wards; ${t.wards.find(x => x.key === W.key).share}% of it lies in ${esc(name)}.` : ''}</dd></div>` : ''}
       </dl>
+        ${tenderOfficial(t)}
       <p class="c-foot">${t.kppp ? `<a href="${esc(t.kppp)}" target="_blank" rel="noopener">Tender ${esc(t.tender)}</a>` : esc(t.tender)}${t.completion_days ? `<span>Time allowed: ${esc(reviewSay(t.review))}</span>` : ''}</p>
     </li>`;
   return `

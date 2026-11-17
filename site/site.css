@@ -643,3 +643,5 @@ body.fw-on .foot{display:none}
 .fw-full .leaflet-control-attribution{font-size:10px;line-height:1.4}
 .fw-sheet{bottom:calc(var(--s3) + 30px)}
 @media (min-width:768px){.fw-sheet{bottom:calc(var(--s3) + 18px)}}
+.about-head{max-width:var(--measure);margin:0 0 var(--s5)}
+.about-head .lead{margin-top:var(--s3)}

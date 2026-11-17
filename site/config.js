@@ -21,7 +21,9 @@ export const SITE = {
   licence: null,                 // e.g. { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
   // People outside the owner who contributed, named on About.
   credits: ['Ayush', 'Sriram', 'Vivek Matthew'],
-  terms: null,                   // Terms of use, as agreed with Janaagraha: an HTML string of <p> paragraphs
+  terms: null,                   // Terms of use, as agreed with Janaagraha: an HTML string of <p> paragraphs. Hidden until set.
+  // Corrections log, shown on About when not empty: [{ date: 'YYYY-MM-DD', what: 'plain words' }]
+  corrections: [],
 };
 
 // Link to the correction form, carrying the page the reader is on.

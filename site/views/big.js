@@ -39,14 +39,15 @@ export async function vBig(p, main) {
   <article class="v2 big">
     <header class="v2-in v2-hero">
       <div class="v2-hero-map" aria-hidden="true"></div>
+      <p class="v2-owner">A public-interest project by <b>Janaagraha</b>.</p>
       <h1>Where is Bengaluru's public money going?</h1>
       <dl class="v2-stats two">
         <div><dd>₹${crore} crore</dd><dt>paid in bills for public works: roads, drains, water supply, streetlights, lakes and parks, ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}</dt></div>
         <div><dd>${n(works)}</dd><dt>public works with bills in that time</dt></div>
       </dl>
       <p class="fine">Gross amounts, as BBMP's payment records (IFMS) show them. Bill data to ${niceDate(M.bills_to)}.</p>
-      <p class="v2-say">Roads are being white-topped. Lakes are being restored. Parks are being renovated.</p>
-      <p class="lede">But what is actually happening on the ground? Who is doing the work, how much does it cost, and how do we know whether it is being done well?</p>
+      <p class="v2-say wide-only">Roads are being white-topped. Lakes are being restored. Parks are being renovated.</p>
+      <p class="lede"><span class="wide-only">But what is actually happening on the ground? </span>Who is doing the work, how much does it cost, and how do we know whether it is being done well?</p>
       <p class="v2-say">Follow the money. Explore the work behind the numbers.</p>
       <div class="v2-btns"><a class="pill dark" href="#/wards">Find your ward</a><a class="pill" href="#spent">Start the story ↓</a></div>
     </header>
@@ -264,7 +265,6 @@ export async function vQuestion(p, main) {
   const here = `#/q/${id}`;
   main.innerHTML = `
   <article class="page narrow question">
-    <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
     <h1>${esc(q.q)}</h1>
     <p class="lead">${esc(A.a)}</p>
     <p class="figure">${esc(A.fig)}</p>

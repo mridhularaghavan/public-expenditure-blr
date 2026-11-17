@@ -161,3 +161,43 @@ export function backBar(href, text) {
 }
 
 export function shortJob(key) { return key.replace('~', ' (') + (key.includes('~') ? ' map)' : ''); }
+
+// Awarded works: a plain headline from the official tender title. Rules only,
+// no model. It names only an action and the assets the title itself names,
+// plus a ward number or year the title states. "Mysore Road" as an address is
+// not road work, and a park or lake counts only on a park or lake tender.
+// Anything it cannot read returns null; the page then shows the official
+// title as the headline.
+const ASSETS = [
+  ['road', /\broads\b|\b(?:cc|concrete|asphalt|bt|wbm|of|to|and)\s+roads?\b|,\s*roads?\b/i],
+  ['footpath', /\bfoot\s*paths?\b/i], ['drain', /\bdrains?\b|\bdesil/i], ['culvert', /\bculverts?\b/i]];
+// A park or lake counts only when the title opens with work on it.
+const SITE_WORK = /^(?:annual\s+)?(?:maint\w*|improve\w*|comprehensive\s+develop\w*)(?:\s+works?)?\s+(?:of|to)\s+[\w .'-]{0,40}?\b(park|lake)\b/i;
+const VERBS = [['Improve', /improv|develop|upgrad|rehabilit|renovat|restor/i], ['Maintain', /maint(?:e|ai)n|\bAMC\b/i]];
+export function plainTender(t) {
+  const s = String(t?.title || '').trim();
+  // One ward, named once, with no second ward or old number beside it.
+  const many = /\bward\s*(?:no\.?|nos?\.?)?\s*[-:.]?\s*\d{1,3}\s*(?:\(|&|,\s*\d|and\s+\d)/i.test(s);
+  const wards = [...new Set([...s.matchAll(/\bward\s*(?:no\.?|number|nos?\.?)?\s*[-:.]?\s*(\d{1,3})\b/gi)].map(m => String(+m[1])))];
+  const where = !many && wards.length === 1 ? ` in ward ${wards[0]}` : '';
+  const fy = s.match(/\b(20\d\d)\s*[-–/]\s*(\d\d)\b/);
+  const year = fy ? `${fy[1]}–${fy[2]}` : null;
+  if (/pot\s*holes?/i.test(s)) return { head: `Fill potholes${where}`, year };
+  const sw = s.match(SITE_WORK);
+  if (sw) return { head: `${/maint/i.test(s.slice(0, 20)) ? 'Maintain' : 'Improve'} ${sw[1].toLowerCase()}${where}`, year };
+  if (/re-?\s*surfac/i.test(s) && !/comprehensive/i.test(s)) return { head: `Resurface roads${where}`, year };
+  const hit = VERBS.map(([v, rx]) => [v, s.search(rx)]).filter(([, at]) => at >= 0).sort((a, b) => a[1] - b[1])[0];
+  const got = ASSETS.filter(([, rx]) => rx.test(s)).map(([a]) => a + 's');
+  if (!hit || !got.length) return null;
+  const things = got.length > 1 ? `${got.slice(0, -1).join(', ')} and ${got.at(-1)}` : got[0];
+  return { head: `${hit[0]} ${things}${where}`, year };
+}
+
+// Two levels: the plain headline (and the year the title states), then the
+// official wording, kept in full as the evidence.
+export function tenderHead(t) {
+  const P = plainTender(t);
+  if (!P) return `<h3>${esc(t.title)}</h3>`;
+  return `<h3>${esc(P.head)}</h3>${P.year ? `<p class="c-when">Awarded for ${esc(P.year)}</p>` : ''}`;
+}
+export const tenderOfficial = t => plainTender(t) ? `<p class="c-off"><span>Official description</span>${esc(t.title)}</p>` : '';

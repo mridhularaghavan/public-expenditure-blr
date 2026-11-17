@@ -83,6 +83,20 @@ async function render() {
   if (!keep) main.focus({ preventScroll: true });
 }
 
+// "Report an issue" always carries the page the reader is on at the moment
+// of the tap, never the page that was open when the link was drawn.
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[data-report]');
+  if (!a || !SITE.reportForm) return;
+  a.href = reportHref(); a.target = '_blank'; a.rel = 'noopener';
+}, true);
+
+// Freshness, in the footer: when the site was last rebuilt, and how far the bills go.
+import('./ui.js').then(({ get, niceDate }) => get('meta.json').then(M => {
+  const f = document.getElementById('fresh');
+  if (f && M.built) f.textContent = `Site last updated ${niceDate(M.built)}.`;
+})).catch(() => {});
+
 // Coming back from an explainer returns to the same place on the page.
 window.addEventListener('scroll', () => {
   try { sessionStorage.setItem('scroll:' + location.hash, String(Math.round(window.scrollY))); } catch { /* private mode */ }

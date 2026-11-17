@@ -417,3 +417,42 @@ main:has(> .v2){background:#fff}
 .v2 .pfilter{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mu,#5f6368);border-top:1px solid var(--rule,#e2e2e2);padding:12px 0 0;margin:12px 0 8px}
 .v2 .pfilter b{color:var(--ink,#111)}
 .v2 .pfilter button{all:unset;cursor:pointer;color:var(--ink,#111);text-decoration:underline}
+
+/* 17 Nov 2026: phone opening screen. Map off behind the text, figures
+   stacked, a shorter intro, and "Find your ward" kept above the tab bar. */
+.v2-owner{font-size:14px;color:var(--k2);margin:0 0 14px}
+.v2-owner b{color:var(--k)}
+@media (max-width:759px){
+  .v2-hero{display:flex;flex-direction:column;padding-block:28px 40px}
+  .v2-hero-map{display:none}
+  .v2-hero h1{font-size:clamp(32px,9vw,40px)}
+  .v2-hero .v2-stats.two{grid-template-columns:1fr;row-gap:0;margin-top:22px}
+  .v2-hero .v2-stats.two div{flex-direction:row;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+  .v2-hero .v2-stats.two dd{flex:none;font-size:30px}
+  .v2-hero .v2-stats.two dt{margin:0;font-size:13.5px}
+  .v2-hero .v2-btns{order:1;margin-top:20px}
+  .v2-hero > .fine{order:2}
+  .v2-hero .v2-say,.v2-hero .lede{order:3}
+  .v2-hero .wide-only{display:none}
+  .v2-hero .lede{margin-top:20px;font-size:17px}
+  .v2-hero .v2-say:not(.wide-only){margin-top:12px;font-size:19px}
+}
+/* Fixed tab bar on phones: content always ends above it. */
+@media (max-width:767px){body{padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 24px)}}
+
+/* 17 Nov 2026: ward page in three parts. */
+.v2-parts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 4px}
+.v2-parts a{font-size:13.5px;font-weight:600;color:var(--k);text-decoration:none;border:1px solid var(--ln);border-radius:999px;padding:6px 12px;background:#fff}
+.v2-parts a:hover{border-color:var(--k)}
+.v2 .v2-qh{margin:36px 0 10px;font-size:18px}
+.v2 #act .v2-btns{margin:16px 0 8px}
+.v2 .v2-fold{margin-top:18px;border-top:1px solid var(--ln)}
+.v2 .v2-fold > summary{font-size:18px;font-weight:700;padding:14px 0}
+.v2 .v2-fold .v1-sec{padding:4px 0 12px}
+.v2 .v2-fold .chev{display:none}
+.v2 .v2-fold > summary{justify-content:flex-start;gap:12px}
+
+/* 17 Nov 2026: awarded works, plain headline then the official wording. */
+.coming-list .c-when{margin:2px 0 8px;font-size:14px;font-weight:600;color:var(--k2,#3a3b37)}
+.coming-list .c-off{margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--k2,#3a3b37)}
+.coming-list .c-off span{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu,#6b6d66)}

@@ -1,4 +1,4 @@
-import { get, esc, icon, money, niceDate, daysWords, CORPS, SECTORS, sectorOf, reviewSay, learnLink, setTitle, awardWindow, tenderDated, notFound } from '../ui.js';
+import { get, esc, icon, money, niceDate, daysWords, CORPS, SECTORS, sectorOf, reviewSay, learnLink, setTitle, awardWindow, tenderDated, notFound , tenderHead, tenderOfficial } from '../ui.js';
 
 const ORDER = ['central', 'east', 'north', 'south', 'west', 'bbmp', 'gba'];
 
@@ -11,7 +11,6 @@ export async function vComing(p, main) {
     const count = c => (C.corporations[c] || []).length;
     main.innerHTML = `
     <section class="page narrow">
-      <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
       <h1>Awarded works</h1>
       ${tenderDated(C)}
       <p class="lead">Road, park and lake works awarded ${esc(awardWindow(C))}. Tender records do not reliably name a ward, so works are shown by city corporation. Tap a corporation on the map.</p>
@@ -48,10 +47,10 @@ export async function vComing(p, main) {
     <p class="lead">${list.length} works awarded ${esc(awardWindow(C))}. Tender records do not reliably name a ward, so they are listed for the whole corporation.</p>
     <p>The records give the time allowed to build, not a start date. We do not know whether construction has started.</p>
     ${corp === 'bbmp' ? '<p class="warn">These were issued by BBMP before the five corporations took over.</p>' : ''}
-    <ul class="coming-list">${list.map(t => `
-      <li>
+    <ul class="coming-list">${list.map((t, i) => `
+      <li${i >= 20 ? ' hidden' : ''}>
         <p class="c-sec">${t.sectors.map(s => SECTORS[sectorOf(s)] || s).join(', ')}</p>
-        <h3>${esc(t.title)}</h3>
+        ${tenderHead(t)}
         <dl class="mini">
           <div><dt>Awarded</dt><dd>${niceDate(t.awarded)}</dd></div>
           <div><dt>Contractor</dt><dd>${esc(t.contractor || 'Not named in the record')}</dd></div>
@@ -60,8 +59,14 @@ export async function vComing(p, main) {
           <div><dt>Start date</dt><dd>Not in the records</dd></div>
           <div><dt>Repair period</dt><dd>${t.dlp_days ? `${daysWords(t.dlp_days)} after completion` : t.files_read === false ? 'Tender files not read yet' : 'Not found in the tender files'}</dd></div>
         </dl>
+        ${tenderOfficial(t)}
         <p class="c-foot">${t.kppp ? `<a href="${esc(t.kppp)}" target="_blank" rel="noopener">Tender ${esc(t.tender)}</a>` : esc(t.tender)} ${t.completion_days ? `<span>Time allowed: ${esc(reviewSay(t.review))}</span>` : ''}</p>
       </li>`).join('')}</ul>
+    ${list.length > 20 ? `<button class="btn more" type="button">Show all ${list.length}</button>` : ''}
     <p class="aside">${learnLink('tendering-process', 'How a tender becomes a contract', here)}</p>
   </section>`;
+  main.querySelector('.more')?.addEventListener('click', e => {
+    main.querySelectorAll('.coming-list li[hidden]').forEach(li => { li.hidden = false; });
+    e.currentTarget.remove();
+  });
 }

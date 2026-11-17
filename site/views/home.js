@@ -125,11 +125,13 @@ export async function vWards(p, main) {
     const hits = W.wards.filter(w => words.every(x => hay[w.key].includes(x)));
     // Wards whose own name matches come first.
     hits.sort((a, b) => (norm(b.name).includes(t) - norm(a.name).includes(t)) || a.name.localeCompare(b.name));
+    let split = 0;
     res.innerHTML = hits.slice(0, 30).map(w => {
       const viaOld = !norm(`${w.id} ${w.name} ${w.name_kn}`).includes(words[0]) && (oldOf[w.key] || []).find(n => norm(n).includes(words[0]));
+      if (viaOld) split++;
       return item(byKey[w.key], viaOld ? ` <small class="dim">overlaps old ward ${esc(viaOld)}</small>` : ` <small class="dim">${esc(CORPS[w.corp])}</small>`);
     }).join('');
-    say.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'ward' : 'wards'} found${hits.length > 30 ? '. Showing the first 30' : ''}.` : 'No ward found. Press Search to look for an address or landmark.';
+    say.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'ward' : 'wards'} found${hits.length > 30 ? '. Showing the first 30' : ''}.${split > 1 ? ' This name belongs to an old ward that now lies across several wards. Pick the one you mean, or search an address.' : ''}` : 'No ward found. Press Search to look for an address or landmark.';
   };
   q.addEventListener('input', run);
   const start = p.query.get('q');
@@ -248,7 +250,9 @@ export async function vWards(p, main) {
     }, err => {
       hint.textContent = err.code === 1
         ? 'Location is blocked for this site. Allow it in your browser or phone settings, then tap the location button. Or type your ward.'
-        : 'Your location could not be found. Tap the location button to try again, or type your ward.';
+        : err.code === 3
+          ? 'Finding your location took too long. Tap the location button to try again, or type your ward.'
+          : 'Your location is not available right now. Tap the location button to try again, or type your ward.';
     }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
   }
   $('#locate').addEventListener('click', locate);
@@ -263,7 +267,9 @@ export async function vWards(p, main) {
     say.textContent = 'Searching places…';
     try {
       const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=in&bounded=1&viewbox=${BOX}&accept-language=en&q=${encodeURIComponent(text)}`;
-      const found = await (await fetch(url)).json();
+      const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 10000);
+      const found = await (await fetch(url, { signal: ctl.signal })).json();
+      clearTimeout(stop);
       if (q.value.trim() !== text) return;
       // Places outside the 369 wards are not offered.
       const places = found.map(f => ({ name: f.display_name.split(', ').slice(0, 3).join(', '), lat: +f.lat, lng: +f.lon }))
@@ -281,8 +287,11 @@ export async function vWards(p, main) {
         q.blur();
         setPoint(f.lat, f.lng, 'this place');
       });
-    } catch {
-      say.textContent = 'The place search did not answer. Type a ward name instead.';
+    } catch (err) {
+      if (q.value.trim() !== text) return;
+      say.textContent = err?.name === 'AbortError'
+        ? 'The place search took too long. Try again, or type a ward name instead.'
+        : 'The place search did not answer. Type a ward name instead.';
     }
   });
 
