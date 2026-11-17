@@ -61,6 +61,23 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   **Do not show who signed the sanction order.** It is procedural: seniority
   follows cost. The question that matters to a citizen is who can get a work
   ordered (citizens, elected representatives, the budget, engineers).
+- **Find a ward, work page — 17 Nov 2026.**
+  - Find a ward is a **full-screen street map**, held to the 369-ward outline.
+    It asks for location on load and centres on the reader. Radius steps
+    200 m → 800 m → 2 km → 5 km list the wards the circle touches. Ward and
+    corporation outlines are optional layers. Search on the map (ward,
+    locality, address via OSM Nominatim) is the fallback.
+  - **No corporation list** on that page. Map results show ward name, number
+    and corporation only; "mostly here / partly" counts stay on the ward page.
+  - Work timeline shows **durations**: start → completion, and repair period
+    start → end. Arithmetic only, end day counted. Never set beside the time
+    allowed (lateness stays deferred).
+  - Work page has **two different report links. Keep both.** "Report an
+    issue" = internal QA, mistakes on this site (Tally). "Report on Sahaaya
+    (1533)" = the quality of the work itself (BBMP Sahaaya).
+  - "Add a photo" opens an upload form. Photos are **reviewed before any
+    appear**. Showing photos on the page needs a server and a moderation
+    plan: a separate decision. "Photos coming soon" placeholder until then.
 - Roads, parks and playgrounds are the proposed sector structure. Availability
   and delivery scope remain for the separate scope discussion.
 - Before redesigning, preserve the current version and uncommitted work on a

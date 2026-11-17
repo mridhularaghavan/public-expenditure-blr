@@ -13,6 +13,23 @@ export function timelineRows(w) {
   return rows;
 }
 
+// How long between two ISO dates, in plain words: "1 yr 7 mo", "3 mo",
+// "12 days". Null when either date is missing or the end comes first.
+// The end day counts, as in a contract period: 21 Dec 2023 to 20 Dec 2026 is 3 yr.
+export function span(a, b) {
+  if (!a || !b || b < a) return null;
+  const [y1, m1, d1] = a.split('-').map(Number);
+  const e = new Date(Date.UTC(...b.split('-').map((v, i) => +v - (i === 1 ? 1 : 0))) + 864e5);
+  const [y2, m2, d2] = [e.getUTCFullYear(), e.getUTCMonth() + 1, e.getUTCDate()];
+  const mo = (y2 - y1) * 12 + (m2 - m1) - (d2 < d1 ? 1 : 0);
+  if (mo < 1) {
+    const days = Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 864e5);
+    return `${days} day${days === 1 ? '' : 's'}`;
+  }
+  const y = Math.floor(mo / 12), m = mo % 12;
+  return [y && `${y} yr`, m && `${m} mo`].filter(Boolean).join(' ');
+}
+
 const MISSING_TEXT = {
   sanction: 'Sanction order', tender: 'Tender', work_order: 'Work order', completion: 'Completion certificate', dlp: 'Repair period dates',
 };
@@ -64,6 +81,14 @@ export async function vWork(p, main) {
     <div><dt>${icon('repair')}Repair period</dt><dd><b>${dlpSay}</b><span>${dlpWhy} ${learnLink('repair-obligations-dlp', 'What a repair period means', here)}</span></dd></div>
   </dl>`;
 
+  // Durations beside the end dates: arithmetic on the two dates shown, nothing more.
+  const firstDate = t => w.events.find(e => e.type === t && e.date)?.date;
+  const begun = firstDate('start'), dlpFrom = firstDate('dlp_from');
+  const took = e => {
+    const d = e.type === 'completion' ? span(begun, e.date) : e.type === 'dlp_to' ? span(dlpFrom, e.date) : null;
+    if (!d) return '';
+    return ` <span class="ev-dur">${e.type === 'completion' ? `${d} after work started` : `${d} after the repair period started`}</span>`;
+  };
   const timeline = `
   <ol class="timeline">${w.events.map(e => {
     const bar = e.type === 'bill' && e.date && e.value ? `<span class="billbar" style="--w:${Math.max(2, Math.round(100 * e.value / maxBill))}%"></span>` : '';
@@ -71,7 +96,7 @@ export async function vWork(p, main) {
     const future = e.date && e.date > TODAY ? ' (a future date)' : '';
     return `<li class="ev ev-${e.type}${e.date ? '' : ' nodate'}">
       <span class="ev-dot">${icon(EVENT_ICON[e.type] || 'calendar')}</span>
-      <span class="ev-date">${e.date ? niceDate(e.date) + future : e.type === 'bill' ? 'Not paid yet' : 'Date not known'}</span>
+      <span class="ev-date">${e.date ? niceDate(e.date) + future + took(e) : e.type === 'bill' ? 'Not paid yet' : 'Date not known'}</span>
       <span class="ev-label">${esc(e.label)}${e.value ? ` <b>${money(e.value)}</b>` : ''}</span>
       ${bar}
       ${e.note ? `<span class="ev-note">${esc(e.note)}</span>` : ''}
@@ -100,6 +125,16 @@ export async function vWork(p, main) {
     : 'Ward not recorded.';
   const wardLinks = w.wards.length > 1 ? `<ul class="wardshare">${w.wards.map(x => `<li><a href="#/ward/${x.ward}">${esc(wname(x.ward))} <span>${Math.round(x.pct)}% of the old ward</span></a></li>`).join('')}</ul>` : '';
 
+  // Three actions for a reader at the work: report a problem with the work to
+  // BBMP Sahaaya, see photos (not yet), and send a photo (reviewed before use).
+  const photoHref = SITE.photoForm && `${SITE.photoForm}${SITE.photoForm.includes('?') ? '&' : '?'}job=${encodeURIComponent(w.job)}&page=${encodeURIComponent(location.href)}`;
+  const cta = `
+      <div class="w-cta">
+        ${SITE.sahaaya ? `<a class="btn" href="${esc(SITE.sahaaya)}" target="_blank" rel="noopener">${icon('repair')}<span>Report on Sahaaya (1533)</span></a>` : ''}
+        ${photoHref ? `<a class="btn ghost" href="${esc(photoHref)}" target="_blank" rel="noopener">${icon('pin')}<span>Add a photo</span></a>`
+          : `<button class="btn ghost" type="button" disabled>${icon('pin')}<span>Add a photo</span></button>`}
+        <div class="w-photos"><b>Photos coming soon</b><span>Photos of completed work will be added.</span></div>
+      </div>`;
   main.innerHTML = `
   <article class="page work-page">
     <header class="work-head">
@@ -116,6 +151,7 @@ export async function vWork(p, main) {
         <span class="fine">Excel: this work's timeline, with sources and review status.</span>
       </div>
       <p class="say" id="say" role="status"></p>
+      ${cta}
     </header>
     <div class="side">
       <section class="w-facts">${facts}</section>

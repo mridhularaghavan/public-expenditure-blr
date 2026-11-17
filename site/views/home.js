@@ -24,12 +24,13 @@ function inRing(pt, ring) {
   return inside;
 }
 
-// Find a ward, location first (17 Nov 2026). A street map is the main view.
-// The page asks for the reader's location, names the ward it falls in, and
-// lists the wards a circle around it touches: 200 m, 800 m, 2 km, 5 km. Each
-// step zooms the map out. Ward and corporation outlines are optional layers.
-// If location is not shared, search by ward name, or by address or landmark
-// (OpenStreetMap Nominatim, run only when the reader presses Search).
+// Find a ward, location first (17 Nov 2026; full-screen rebuild the same day).
+// A full-screen street map is the page, held to the 369-ward outline of
+// Bengaluru. The page asks for the reader's location on load, centres on it,
+// and lists the wards a circle around it touches: 200 m, 800 m, 2 km, 5 km.
+// Each step zooms the map out. Ward and corporation outlines are optional
+// layers. A search bar on the map takes a ward, a locality or an address
+// (OpenStreetMap Nominatim, only on Search) for when location is not shared.
 // The reader's location is never written to the URL or stored.
 const STEPS = [[200, '200 m'], [800, '800 m'], [2000, '2 km'], [5000, '5 km']];
 const CORP_FILL = { central: '#C9D3EC', east: '#DCCDE6', north: '#CBE0CF', south: '#EED9BE', west: '#EBCBCB' };
@@ -51,58 +52,74 @@ function edgeMetres([lng, lat], polys) {
   return best;
 }
 
+// The map fills the screen between the site header and the phone tab bar.
+function fullScreen(main) {
+  const fit = () => {
+    const top = document.querySelector('.top')?.getBoundingClientRect().bottom || 0;
+    const tabs = document.querySelector('.tabs');
+    const bottom = tabs && getComputedStyle(tabs).display !== 'none' ? tabs.getBoundingClientRect().height : 0;
+    document.body.style.setProperty('--fw-top', `${Math.max(0, top)}px`);
+    document.body.style.setProperty('--fw-bottom', `${bottom}px`);
+  };
+  document.body.classList.add('fw-on');
+  fit();
+  addEventListener('resize', fit);
+  const off = () => {
+    if (location.hash.replace(/^#\/?/, '').split(/[/?#]/)[0] === 'wards') return;
+    document.body.classList.remove('fw-on');
+    removeEventListener('resize', fit);
+    removeEventListener('hashchange', off);
+  };
+  addEventListener('hashchange', off);
+}
+
 export async function vWards(p, main) {
   setTitle('Find a ward');
   const W = await get('wards.json');
-  const by = {};
-  for (const w of W.wards) (by[w.corp] ||= []).push(w);
   const byKey = Object.fromEntries(W.wards.map(w => [w.key, w]));
-  const corps = Object.keys(by).filter(c => by[c].length);
   // Old ward names (198, 225 and 243-ward maps) lead to every 2025 ward they overlap.
   const oldOf = {};
   for (const o of W.old) for (const k of o.wards) (oldOf[k] ||= []).push(o.name);
   const norm = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const hay = Object.fromEntries(W.wards.map(w => [w.key, norm([w.id, w.name, w.name_kn, CORPS[w.corp], ...(oldOf[w.key] || [])].join(' '))]));
-  const counts = w => {
-    const n = Object.values(w.sectors).reduce((a, s) => a + s.works, 0), part = w.partial?.works || 0;
-    return n || part ? `${n} mostly here${part ? ` · ${part} partly` : ''}` : 'no works on record';
-  };
-  const item = (w, why = '') => `<li><a href="#/ward/${w.key}"><span class="wn">${w.id}</span><span class="wname">${esc(w.name)}${why}</span><span class="wc">${counts(w)}</span></a></li>`;
+  const item = (w, why = '') => `<li><a href="#/ward/${w.key}"><span class="wn">${w.id}</span><span class="wname">${esc(w.name)}${why}</span></a></li>`;
   main.innerHTML = `
-  <section class="page narrow fw">
-    <a class="backbar" href="#/">${icon('back')}<span>Big picture</span></a>
-    <h1>Find a ward</h1>
-    <p class="lead">Since 2025 Bengaluru has 369 wards in five city corporations. Share your location to see your ward and the wards near you, or type a ward, a locality or an address below.</p>
-    <div class="fw-mapwrap">
-      <div id="fwmap" class="fw-map" aria-label="Street map. Your location and the wards near it are listed after the map."><p class="loading">Loading the map…</p></div>
-      <div class="ma-radius fw-radius" id="radius" hidden></div>
-      <div class="fw-layers" role="group" aria-label="Map layers">
+  <section class="fw-full" aria-label="Find a ward">
+    <h1 class="sr-only">Find a ward</h1>
+    <div id="fwmap" class="fw-map" aria-label="Street map of Bengaluru. Your location and the wards near it are listed in the panel."><p class="loading">Loading the map…</p></div>
+    <div class="fw-top">
+      <form class="fw-search" id="wform" role="search">
+        <label for="wq" class="sr-only">Type a ward, a locality, an old ward name or an address</label>
+        <span class="fw-ic">${icon('search')}</span>
+        <input id="wq" type="search" autocomplete="off" placeholder="Search a ward, locality or address" aria-describedby="wq-say">
+        <button class="fw-go" type="submit">Search</button>
+        <button class="fw-me" type="button" id="locate" aria-label="Use my location">${icon('pin')}</button>
+      </form>
+      <div class="fw-drop" id="drop" hidden>
+        <p id="wq-say" class="fine" aria-live="polite"></p>
+        <ul class="wardlist" id="pres"></ul>
+        <ul class="wardlist" id="wres"></ul>
+      </div>
+      <details class="fw-layers"><summary>Layers</summary>
         <label><input type="checkbox" id="lyWards"> Ward boundaries</label>
         <label><input type="checkbox" id="lyCorps"> Corporation boundaries</label>
-      </div>
+      </details>
     </div>
-    <p><button class="btn ghost" type="button" id="locate">${icon('pin')}<span>Use my location</span></button> <span class="fine" id="locsay" aria-live="polite"></span></p>
-    <ul class="wardlist" id="near"></ul>
-    <form class="wsearch" id="wform" role="search">
-      <label for="wq">Type a ward, a locality, an old ward name or an address</label>
-      <div class="fw-row"><input id="wq" type="search" autocomplete="off" placeholder="For example: Austin Town, Jayanagar, 85" aria-describedby="wq-say"><button class="btn" type="submit">${icon('search')}<span>Search</span></button></div>
-      <p id="wq-say" class="fine" aria-live="polite"></p>
-    </form>
-    <ul class="wardlist" id="wres"></ul>
-    <ul class="wardlist" id="pres"></ul>
-    <h2 class="h-corps">Or browse by corporation</h2>
-    ${corps.map(c => `
-      <details class="fold corp"><summary><span>${esc(CORPS[c])} <small>${by[c].length} wards</small></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
-      <ul class="wardlist">${by[c].map(w => item(w)).join('')}</ul></details>`).join('')}
-    <p class="fine">"Mostly here": works from old wards that lie mostly in this ward. These make up the ward's totals. "Partly": works from old wards that only partly overlap it.</p>
+    <div class="fw-sheet" id="sheet">
+      <p class="fw-say" id="locsay" aria-live="polite"></p>
+      <div id="radius" hidden></div>
+      <ul class="wardlist fw-list" id="near"></ul>
+    </div>
   </section>`;
+  fullScreen(main);
   const $ = s => main.querySelector(s);
-  const q = $('#wq'), res = $('#wres'), pres = $('#pres'), say = $('#wq-say'), hint = $('#locsay');
+  const q = $('#wq'), res = $('#wres'), pres = $('#pres'), say = $('#wq-say'), hint = $('#locsay'), drop = $('#drop');
 
   // Ward names: matched on this page as the reader types.
   const run = () => {
     const t = norm(q.value);
     pres.innerHTML = '';
+    drop.hidden = !t;
     if (!t) { res.innerHTML = ''; say.textContent = ''; return; }
     const words = t.split(' ');
     const hits = W.wards.filter(w => words.every(x => hay[w.key].includes(x)));
@@ -130,12 +147,22 @@ export async function vWards(p, main) {
     for (const poly of shapes[k]) for (const [x, y] of poly[0]) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); }
     return [k, b];
   }));
+  const city = keys.reduce((a, k) => [Math.min(a[0], box[k][0]), Math.min(a[1], box[k][1]), Math.max(a[2], box[k][2]), Math.max(a[3], box[k][3])], [Infinity, Infinity, -Infinity, -Infinity]);
+  const cityBounds = L.latLngBounds([city[1], city[0]], [city[3], city[2]]);
   const wardAt = pt => keys.find(k => shapes[k].some(poly => inRing(pt, poly[0])));
 
-  const map = L.map(el, { zoomControl: false }).setView([12.97, 77.59], 11);
-  L.control.zoom({ position: 'topright' }).addTo(map);
+  // Held to Bengaluru: panning stops at the city's box, and the land outside
+  // the 369 wards is veiled and takes no taps.
+  const map = L.map(el, { zoomControl: false, zoomSnap: 0.25, maxBounds: cityBounds.pad(0.05), maxBoundsViscosity: 1 });
+  map.fitBounds(cityBounds);
+  map.setMinZoom(map.getZoom());
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
+  const page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim() || '#FAFAF7';
+  const world = [[-89, -179], [-89, 179], [89, 179], [89, -179]];
+  L.polygon([world, ...keys.flatMap(k => shapes[k].map(pp => ll(pp[0])))],
+    { stroke: false, fillColor: page, fillOpacity: .82, interactive: true, bubblingMouseEvents: false }).addTo(map);
   const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#1B1D22';
   const poly = (k, style) => L.polygon(shapes[k].map(pp => pp.map(ll)), style);
   const tip = k => `${byKey[k].name}, ward ${byKey[k].id}`;
@@ -143,8 +170,10 @@ export async function vWards(p, main) {
   const wardsLayer = L.layerGroup(keys.map(k => poly(k, { color: ink, weight: 1, opacity: .55, fill: true, fillOpacity: 0 })
     .bindTooltip(tip(k), { sticky: true }).on('click', () => { location.hash = `#/ward/${k}`; })));
   const corpsLayer = L.layerGroup(keys.map(k => poly(k, { stroke: false, fillColor: CORP_FILL[byKey[k].corp] || '#E4E4DD', fillOpacity: .55, interactive: false })));
+  map.on('click movestart', () => { drop.hidden = true; });
+  q.addEventListener('focus', () => { if (q.value.trim()) drop.hidden = false; });
   $('#lyWards').onchange = e => { e.target.checked ? wardsLayer.addTo(map) : wardsLayer.remove(); };
-  $('#lyCorps').onchange = e => { e.target.checked ? corpsLayer.addTo(map).bringToBack?.() : corpsLayer.remove(); };
+  $('#lyCorps').onchange = e => { e.target.checked ? corpsLayer.addTo(map) : corpsLayer.remove(); };
 
   const S = { pt: null, r: STEPS[0][0], why: '' };
   let pin = null, circle = null, hits = null;
@@ -167,8 +196,8 @@ export async function vWards(p, main) {
   }
 
   function draw() {
-    const box2 = $('#radius'), list = $('#near');
-    box2.hidden = !S.pt;
+    const bar = $('#radius'), list = $('#near');
+    bar.hidden = !S.pt;
     hits?.remove(); hits = null;
     if (!S.pt) { list.innerHTML = ''; return; }
     const { home, rows } = touched();
@@ -176,41 +205,46 @@ export async function vWards(p, main) {
       ? { color: ink, weight: 3, fillColor: ink, fillOpacity: .06 }
       : { color: ink, weight: 1.5, dashArray: '5 5', fill: false })
       .bindTooltip(tip(k), { sticky: true }).on('click', () => { location.hash = `#/ward/${k}`; }))).addTo(map);
-    pin?.bringToFront();
     const n = rows.length;
-    box2.innerHTML = `<span class="fw-sum"><b>${n} ward${n === 1 ? '' : 's'}</b> within ${STEPS.find(s => s[0] === S.r)[1]} of ${S.why}
+    bar.innerHTML = `<span class="fw-sum"><b>${n} ward${n === 1 ? '' : 's'}</b> within ${STEPS.find(s => s[0] === S.r)[1]} of ${S.why}
       <button type="button" class="x" aria-label="Clear the spot">×</button></span>
       <span class="fw-steps">${STEPS.map(([m, t]) => `<button type="button" data-r="${m}" aria-pressed="${m === S.r}">${t}</button>`).join('')}</span>`;
-    box2.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { S.r = +b.dataset.r; circle.setRadius(S.r); zoom(); draw(); });
-    box2.querySelector('.x').onclick = clear;
-    list.innerHTML = (home ? '' : `<li class="fine fw-out">This location is outside the 369 wards.</li>`) +
-      rows.map(({ k, m }) => item(byKey[k], k === home
-        ? ` <small class="dim">Your ward. ${esc(CORPS[byKey[k].corp])}</small>`
-        : ` <small class="dim">${m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m away` : `${(m / 1000).toFixed(1)} km away`}. ${esc(CORPS[byKey[k].corp])}</small>`)).join('');
+    bar.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { S.r = +b.dataset.r; circle.setRadius(S.r); draw(); zoom(); });
+    bar.querySelector('.x').onclick = clear;
+    list.innerHTML = rows.map(({ k, m }) => item(byKey[k], k === home
+      ? ` <small class="dim">Your ward. ${esc(CORPS[byKey[k].corp])}</small>`
+      : ` <small class="dim">${m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m away` : `${(m / 1000).toFixed(1)} km away`}. ${esc(CORPS[byKey[k].corp])}</small>`)).join('');
   }
   // Each step zooms the map out to show the whole circle.
-  const zoom = () => map.fitBounds(circle.getBounds(), { padding: [24, 24] });
+  // Room is left for the search bar above and the panel below.
+  const zoom = () => {
+    const top = $('.fw-search').getBoundingClientRect().bottom - el.getBoundingClientRect().top + 12;
+    const sheet = $('#sheet'), wide = matchMedia('(min-width:768px)').matches;
+    const low = wide ? 24 : el.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top + 12;
+    map.fitBounds(circle.getBounds(), { paddingTopLeft: [wide ? sheet.offsetWidth + 40 : 16, top], paddingBottomRight: [16, Math.max(24, low)] });
+  };
   function setPoint(lat, lng, why) {
+    if (!wardAt([lng, lat])) { hint.textContent = 'This location is outside the 369 wards. Type a ward name instead.'; return; }
+    hint.textContent = '';
     S.pt = [lng, lat]; S.why = why; S.r = STEPS[0][0];
     pin?.remove(); circle?.remove();
     circle = L.circle([lat, lng], { radius: S.r, color: ink, weight: 1.5, fillColor: ink, fillOpacity: .05, interactive: false }).addTo(map);
     pin = L.circleMarker([lat, lng], { radius: 8, color: '#fff', weight: 3, fillColor: '#1A73E8', fillOpacity: 1, interactive: false }).addTo(map);
-    zoom();
     draw();
+    zoom();
   }
   function clear() {
     S.pt = null; pin?.remove(); circle?.remove(); pin = circle = null; draw();
-    map.setView([12.97, 77.59], 11);
+    map.fitBounds(cityBounds);
   }
 
   // Location first: ask as soon as the map is ready.
   function locate() {
-    if (!navigator.geolocation) { hint.textContent = 'This browser cannot share a location. Type your ward instead.'; q.focus(); return; }
+    if (!navigator.geolocation) { hint.textContent = 'This browser cannot share a location. Type your ward instead.'; return; }
     hint.textContent = 'Finding your ward…';
     navigator.geolocation.getCurrentPosition(pos => {
-      hint.textContent = '';
       setPoint(pos.coords.latitude, pos.coords.longitude, 'your location');
-    }, () => { hint.textContent = 'Location was not shared. Type your ward instead.'; q.focus({ preventScroll: true }); },
+    }, () => { hint.textContent = 'Location was not shared. Type your ward instead.'; },
     { enableHighAccuracy: true, timeout: 10000 });
   }
   $('#locate').addEventListener('click', locate);
@@ -227,19 +261,21 @@ export async function vWards(p, main) {
       const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=in&bounded=1&viewbox=${BOX}&accept-language=en&q=${encodeURIComponent(text)}`;
       const found = await (await fetch(url)).json();
       if (q.value.trim() !== text) return;
+      // Places outside the 369 wards are not offered.
       const places = found.map(f => ({ name: f.display_name.split(', ').slice(0, 3).join(', '), lat: +f.lat, lng: +f.lon }))
         .filter((f, i, all) => all.findIndex(g => g.name === f.name) === i)
-        .map(f => ({ ...f, k: wardAt([f.lng, f.lat]) }));
+        .map(f => ({ ...f, k: wardAt([f.lng, f.lat]) })).filter(f => f.k);
       const wardHits = res.children.length;
       say.textContent = places.length ? `${places.length} ${places.length === 1 ? 'place' : 'places'} found${wardHits ? `, and ${wardHits} ${wardHits === 1 ? 'ward' : 'wards'}` : ''}.`
-        : wardHits ? say.textContent.replace('Searching places…', '') || `${wardHits} wards found.` : 'No ward or place found. Try another spelling, or browse by corporation below.';
+        : wardHits ? `${wardHits} ${wardHits === 1 ? 'ward' : 'wards'} found.` : 'No ward or place found. Try another spelling.';
       pres.innerHTML = places.map((f, i) => `<li><a href="#" data-i="${i}"><span class="wn">${icon('pin')}</span><span class="wname">${esc(f.name)}
-        <small class="dim">${f.k ? `In ${esc(byKey[f.k].name)}, ward ${byKey[f.k].id}` : 'Outside the 369 wards'}</small></span><span class="wc"></span></a></li>`).join('');
+        <small class="dim">In ${esc(byKey[f.k].name)}, ward ${byKey[f.k].id}</small></span></a></li>`).join('');
       pres.querySelectorAll('a[data-i]').forEach(a => a.onclick = ev => {
         ev.preventDefault();
         const f = places[+a.dataset.i];
+        drop.hidden = true;
+        q.blur();
         setPoint(f.lat, f.lng, 'this place');
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     } catch {
       say.textContent = 'The place search did not answer. Type a ward name instead.';
