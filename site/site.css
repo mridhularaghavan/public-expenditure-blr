@@ -590,3 +590,30 @@ h3.sh .tile .ic{width:18px;height:18px}
 .pick{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) 0;min-height:64px;border-top:1px solid var(--rule)}
 .pick b,.pick .hint{display:block}
 .sw-bbmp,.sw-gba{background:var(--paper-3)}
+
+/* Find a ward, location first (17 Nov 2026): a street map is the main view. */
+.fw-mapwrap{position:relative;isolation:isolate;margin:var(--s3) 0 var(--s2)}
+.fw-map{height:62vh;min-height:340px;border-radius:var(--r-card);overflow:hidden;background:var(--map-city);border:1px solid var(--rule)}
+.fw-map .loading{padding:var(--s4)}
+.fw-radius{right:56px}
+.fw-layers{position:absolute;z-index:500;left:var(--s2);bottom:var(--s4);display:flex;flex-direction:column;gap:2px;padding:6px 12px;background:var(--paper);border-radius:12px;box-shadow:var(--lift);font-size:var(--fs-1)}
+.fw-layers label{display:flex;align-items:center;gap:8px;min-height:36px;cursor:pointer}
+.fw-layers input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
+.fw-row{display:flex;gap:var(--s2)}
+.fw-row input{flex:1;min-width:0}
+.fw-row .btn{flex:none}
+.fw-out{padding:var(--s2) 0}
+#pres .wn .ic{width:16px;height:16px;vertical-align:-2px}
+@media (min-width:768px){.fw-radius{right:auto}}
+.fw-radius{flex-direction:column;align-items:stretch;gap:4px;flex-wrap:nowrap}
+.fw-sum{display:flex;align-items:center;gap:var(--s2)}
+.fw-sum .x{margin-left:auto;min-height:36px}
+.fw-steps{display:flex;gap:4px}
+.fw-steps button{flex:1;min-height:40px;padding:2px 8px}
+@media (min-width:960px){.fw-radius{transform:none;left:var(--s2)}}
+@media (max-width:767px){
+  .fw-radius{right:var(--s2);font-size:14px;padding:6px 10px}
+  .fw-map .leaflet-control-zoom{display:none}
+  .fw-layers{padding:4px 10px;bottom:var(--s3)}
+  .fw-layers label{min-height:32px}
+}
