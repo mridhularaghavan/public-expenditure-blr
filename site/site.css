@@ -640,3 +640,6 @@ body.fw-on .foot{display:none}
 .w-photos{flex:1 1 100%;display:flex;flex-direction:column;gap:2px;padding:var(--s3);border:1px dashed var(--rule-2);border-radius:var(--r-card);background:var(--paper-2);font-size:var(--fs-2)}
 .w-photos span{color:var(--gray)}
 @media (max-width:767px){.w-cta .btn{flex:1 1 100%;justify-content:center}}
+.fw-full .leaflet-control-attribution{font-size:10px;line-height:1.4}
+.fw-sheet{bottom:calc(var(--s3) + 30px)}
+@media (min-width:768px){.fw-sheet{bottom:calc(var(--s3) + 18px)}}

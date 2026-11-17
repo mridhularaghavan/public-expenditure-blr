@@ -1,5 +1,5 @@
 import { get, esc, icon, CORPS, setTitle } from '../ui.js';
-import { loadLeaflet } from '../map.js';
+import { loadLeaflet, streetLayer } from '../map.js';
 
 export const QUESTIONS = [
   { id: 'who-was-paid', q: 'Who was paid for works in my ward?', icon: 'rupee' },
@@ -157,8 +157,7 @@ export async function vWards(p, main) {
   map.fitBounds(cityBounds);
   map.setMinZoom(map.getZoom());
   L.control.zoom({ position: 'bottomright' }).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
+  (await streetLayer(L)).addTo(map);
   const page = getComputedStyle(document.documentElement).getPropertyValue('--page').trim() || '#FAFAF7';
   const world = [[-89, -179], [-89, 179], [89, 179], [89, -179]];
   L.polygon([world, ...keys.flatMap(k => shapes[k].map(pp => ll(pp[0])))],
@@ -238,14 +237,19 @@ export async function vWards(p, main) {
     map.fitBounds(cityBounds);
   }
 
-  // Location first: ask as soon as the map is ready.
+  // Location first: ask as soon as the map is ready. Normal accuracy is
+  // enough to place a ward; high-accuracy GPS often timed out indoors on
+  // phones, and the page then wrongly said location was not shared.
   function locate() {
     if (!navigator.geolocation) { hint.textContent = 'This browser cannot share a location. Type your ward instead.'; return; }
     hint.textContent = 'Finding your ward…';
     navigator.geolocation.getCurrentPosition(pos => {
       setPoint(pos.coords.latitude, pos.coords.longitude, 'your location');
-    }, () => { hint.textContent = 'Location was not shared. Type your ward instead.'; },
-    { enableHighAccuracy: true, timeout: 10000 });
+    }, err => {
+      hint.textContent = err.code === 1
+        ? 'Location is blocked for this site. Allow it in your browser or phone settings, then tap the location button. Or type your ward.'
+        : 'Your location could not be found. Tap the location button to try again, or type your ward.';
+    }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
   }
   $('#locate').addEventListener('click', locate);
 

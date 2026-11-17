@@ -16,6 +16,31 @@ export function loadLeaflet() {
   return leaflet;
 }
 
+// The street map as on the 5 Oct 2026 site: OpenFreeMap "Liberty" in its own
+// colours, drawn inside Leaflet by the MapLibre plugin. Free, no key. If it
+// fails to load, plain OpenStreetMap tiles are used instead.
+let vector = null;
+const add = (tag, attrs) => new Promise((ok, fail) => {
+  const el = Object.assign(document.createElement(tag), attrs);
+  el.onload = ok; el.onerror = fail;
+  document.head.appendChild(el);
+});
+export async function streetLayer(L) {
+  try {
+    vector ||= (async () => {
+      add('link', { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css' }).catch(() => {});
+      await add('script', { src: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js' });
+      await add('script', { src: 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js' });
+    })();
+    await vector;
+    if (!L.maplibreGL) throw new Error('no plugin');
+    return L.maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty',
+      attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
+  } catch {
+    return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' });
+  }
+}
+
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 export async function wardMap(el, W, rows) {

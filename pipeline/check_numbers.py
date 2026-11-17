@@ -141,6 +141,15 @@ EXPECTED.update({
     "N17e park works paid from P3918, all with a 2024-25 job number": 26,
 })
 
+# N18: does the sanction order give a reason for the work? (17 Nov 2026,
+# explainer "Funding and approval"). From 03_sanction.csv, the N2 road jobs.
+# One row per order read; a job can have several.
+EXPECTED.update({
+    "N18 sanction orders read that are the job's own work": 963,
+    "N18a of which the order records a reason": 301,
+    "N18j road jobs these orders cover": 534,
+})
+
 
 # N16: per-ward amounts in the 2026-27 budget speeches (16 Nov 2026). Rupees, read
 # from the phrase that must appear in the speech quote at that page and para.
@@ -282,6 +291,13 @@ def count() -> dict[str, int]:
             c["N17e park works paid from P3918, all with a 2024-25 job number"] = r["works"] if P["fy"]["P3918"] == ["25"] else None
     c["_N17 total_rs"] = (sum(r["paid_rs"] for r in P["rows"]), P["total_rs"], M["city"]["parks"]["paid_rs"])
 
+    # N18: reasons in sanction orders.
+    so = pd.read_csv(EXT / "03_sanction.csv", dtype=str)
+    own = so[so.is_this_jobs_work == "yes"]
+    c["N18 sanction orders read that are the job's own work"] = len(own)
+    c["N18a of which the order records a reason"] = int((own.reason_stated == "True").sum())
+    c["N18j road jobs these orders cover"] = own.job_number.nunique()
+
     # N13: B-SMILE tenders.
     tb = pd.read_parquet(TOP / "data" / "tenders_2026-11-01.parquet", columns=["department", "status"])
     tb = tb[tb.department == "Bengaluru Smart Infrastructure Limited"]
@@ -318,6 +334,8 @@ def main():
     assert len(set(got["_N17 total_rs"])) == 1, "N17 heads must add up to the parks total on the site"
     assert got["N12a works on the site"] >= got["N14 works with their own sanction order read"]
     assert got["N15s of which the order says who asked"] <= got["N15r road works with their own sanction order read"] <= got["N15 road works on the site"]
+    assert got["N18a of which the order records a reason"] <= got["N18 sanction orders read that are the job's own work"]
+    assert got["N18j road jobs these orders cover"] <= got["N2 road jobs"]
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 

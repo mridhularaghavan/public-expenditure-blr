@@ -324,6 +324,18 @@ bill, so heads add up to N17.
 - The ₹35 crore Brand Bengaluru allotment printed in the 2024-25 sanction
   orders is **not** a quoted number. It is an allotment, not money paid.
 
+## Does the sanction order give a reason? (explainer)
+
+Added 17 Nov 2026. From `data/lists/extracted/03_sanction.csv` (the N2 road
+jobs). One row per sanction order read; a job can have several. Counts
+orders, not jobs, and not pages. AI reading; not human-reviewed.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N18 | 963 | Sanction orders read that are the job's own work | `03_sanction.csv` |
+| N18a | 301 | Of those, orders that record a reason for the work | of N18 |
+| N18j | 534 | Road jobs these orders cover | of N2 (2,133) |
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -334,6 +346,7 @@ bill, so heads add up to N17.
 
 | Date | Change | Why |
 |---|---|---|
+| 17 Nov 2026 | Added N18, N18a, N18j: sanction orders that record a reason for the work. No existing number changed. Explainer "Funding and approval" now says "orders read", not "pages read" | The explainer quoted 301 of 963 without a fact-sheet entry. Approved by Mridhula, 17 Nov 2026 |
 | 16 Nov 2026 | Added N17–N17e: park works on the site by budget head. No existing number changed | Start page calls out the largest heads for parks. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | N12a 4,227 → 4,221, N14 1,515 → 1,509, N14a 478 → 475, N14f 73 → 71, N14g Administrator 67 → State government 67, N14h State government 67 → Administrator 66 (order swapped). Source data unchanged. 6 works tagged Lakes only because their title says "tank" leave the site (`data/lists/sector_overrides.csv`): 4 Ganesha idol immersion tanks (other) and 2 school sump tanks (buildings), ₹70 lakh. N12 (₹8,470 crore) and N9 unchanged | Mridhula found 006-23-000006 under Lakes. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | Added N16a–N16k: per-ward amounts in the five 2026-27 budget speeches, as printed. No existing number changed | Ward page budget section shows what the corporation's speech sets aside per ward. Approved by Mridhula, 16 Nov 2026 |
