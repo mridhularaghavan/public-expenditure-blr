@@ -265,6 +265,9 @@ small{font-weight:400;color:var(--gray);font-size:var(--fs-1)}
 .billbar{display:block;height:6px;width:var(--w);background:var(--gray-2);border-radius:3px;margin:var(--s1) 0}
 .nodate .billbar{background:var(--paper-3)}
 .ev-note{display:block;font-size:var(--fs-2);color:var(--ink);overflow-wrap:anywhere}
+.ev-pkg{display:inline-block;font-size:var(--fs-2);font-weight:500;color:var(--gray);border:1px solid var(--gray-2);border-radius:3px;padding:0 6px;margin-left:4px}
+.ev-pkg-list{margin:2px 0 0;padding-left:1.1em;font-size:var(--fs-2);overflow-wrap:anywhere}
+.ev-pkg-list a{color:var(--ink)}
 .ev-src{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s1) var(--s3);font-size:var(--fs-2);margin-top:2px}
 .ev-src a{display:inline-flex;gap:4px;align-items:center;min-height:28px;color:var(--ink)}
 .missing ul{margin:0;padding-left:1.1em;font-size:var(--fs-2)}

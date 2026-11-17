@@ -99,7 +99,10 @@ export async function vWork(p, main) {
     return `<li class="ev ev-${e.type}${e.date ? '' : ' nodate'}">
       <span class="ev-dot">${icon(EVENT_ICON[e.type] || 'calendar')}</span>
       <span class="ev-date">${e.date ? niceDate(e.date) + future + took(e) : e.type === 'bill' ? 'Not paid yet' : 'Date not known'}</span>
-      <span class="ev-label">${esc(e.label)}${e.value ? ` <b>${money(e.value)}</b>` : ''}</span>
+      <span class="ev-label">${esc(e.label)}${e.value ? ` <b>${money(e.value)}</b>` : ''}${e.package ? ' <span class="ev-pkg">Full package value</span>' : ''}</span>
+      ${e.package ? `<span class="ev-note">This document covers ${e.package.works} works. The amount is not this work's spending. This work was paid ${money(w.paid_rs)}.</span>
+      <span class="ev-note">Other works in this package:</span>
+      <ul class="ev-pkg-list">${e.package.others.map(o => `<li><a href="#/work/${encodeURIComponent(o.key)}">${esc(o.job)}</a> ${esc(o.title || '')} · paid ${money(o.paid_rs)}</li>`).join('')}</ul>` : ''}
       ${bar}
       ${e.note ? `<span class="ev-note">${esc(e.note)}</span>` : ''}
       ${e.type === 'bill' ? '' : `<span class="ev-src">${src}</span>${review(e.review)}`}

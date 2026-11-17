@@ -22,6 +22,8 @@ Output (pipeline/package_check/):
 Counts here are internal. They are not in NUMBERS.md. Do not quote them.
 
 Run from ped-map/:  python3 pipeline/package_check.py
+Add notes to built pages:  python3 pipeline/package_check.py --apply
+(build_site.py calls add_package_notes() on every build.)
 """
 from __future__ import annotations
 
@@ -30,6 +32,7 @@ import glob
 import json
 import os
 import re
+import sys
 from collections import defaultdict
 from datetime import date
 
@@ -122,9 +125,16 @@ def near_factor(a, b, tol=0.02):
 
 
 def load():
-    works = {}
+    pages = {}
     for f in sorted(glob.glob(os.path.join(WORK_DIR, "*.json"))):
         d = json.load(open(f))
+        pages[d["key"]] = d
+    return pages
+
+
+def from_pages(pages):
+    works = {}
+    for d in pages.values():
         docs = {}
         for e in d.get("events", []):
             if e["type"] in DOC_TYPES and e.get("value"):
@@ -145,8 +155,9 @@ def load():
     return works
 
 
-def main():
-    works = load()
+def analyse(pages):
+    """All checks. pages = {key: built work page}. Returns (rows, summary)."""
+    works = from_pages(pages)
 
     # ---- (a) sibling links ------------------------------------------------
     links = defaultdict(lambda: defaultdict(set))  # key -> sibling -> {reasons}
@@ -238,7 +249,7 @@ def main():
             else:
                 why = "unexplained"
             amount_flags.append({"doc": typ, "amount_rs": v, "x_paid": round(v / w["paid_rs"], 1),
-                                 "why": why})
+                                 "why": why, "shared_with": shared_with if why.startswith("package:") else []})
         if amount_flags:
             flags.append("b")
         # For each shared amount: is it a package (this job paid well under
@@ -312,6 +323,57 @@ def main():
         "c_tender_year_far_from_job": sum(1 for r in rows if "far from job year" in (r["tender_flag"] or "")),
         "note": "Internal counts. Not in NUMBERS.md. Do not quote. A work can be in more than one bucket.",
     }
+    return rows, summary
+
+
+def package_notes(pages):
+    """For the work page: {key: {event type: note}} for document amounts that
+    cover a package. Only the clear case: the amount is over 2x this job's pay,
+    it is not a likely unit slip, and other job numbers share the tender,
+    work-order number or amount. Wording approved by Mridhula 17 Nov 2026."""
+    rows, _ = analyse(pages)
+    out = {}
+    for r in rows:
+        for a in r["amount_flags"]:
+            if not a["why"].startswith("package:"):
+                continue
+            others = [{"key": k, "job": pages[k]["job"], "title": pages[k].get("title"),
+                       "paid_rs": pages[k].get("paid_rs")} for k in a["shared_with"]]
+            out.setdefault(r["key"], {})[a["doc"]] = {"works": 1 + len(others), "others": others}
+    return out
+
+
+def add_package_notes(pages):
+    """Put package notes on the matching timeline events. Returns pages changed."""
+    notes = package_notes(pages)
+    for k, by_type in notes.items():
+        for e in pages[k]["events"]:
+            if e["type"] in by_type:
+                e["package"] = by_type[e["type"]]
+    return set(notes)
+
+
+def apply_to_built():
+    """Add package notes to the work pages already built, without a full
+    rebuild. build_site.py does the same step on every build."""
+    pages = load()
+    for d in pages.values():
+        for e in d["events"]:
+            e.pop("package", None)
+    changed = add_package_notes(pages)
+    for k, d in pages.items():
+        path = os.path.join(WORK_DIR, k.replace("~", "_") + ".json")
+        old = open(path).read()
+        new = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+        if new != old:
+            open(path, "w").write(new)
+    print(f"package notes on {len(changed)} work pages")
+
+
+def main():
+    if "--apply" in sys.argv:
+        return apply_to_built()
+    rows, summary = analyse(load())
     os.makedirs(OUT_DIR, exist_ok=True)
     json.dump({"summary": summary, "works": rows}, open(os.path.join(OUT_DIR, "report.json"), "w"),
               indent=1, ensure_ascii=False)

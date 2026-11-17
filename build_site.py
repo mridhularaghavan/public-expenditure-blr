@@ -54,6 +54,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from pipeline.package_check import add_package_notes
+
 from review_gate import held_jobs
 from title_clean import display_title
 
@@ -897,6 +899,9 @@ def main():
             rows_by_ward[k].append(key)
 
     # ---------------------------------------------------------------- write works
+    # Document amounts that cover a package of several works: note them on
+    # the timeline event, with the other works (pipeline/package_check.py).
+    add_package_notes(works)
     for k, w in works.items():
         dump(OUT / "work" / f"{fname(k)}.json", w)
 

@@ -52,19 +52,22 @@
      "doc": "work_order",
      "amount_rs": 88578262,
      "x_paid": 56.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 15778787,
      "x_paid": 10.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 99060000,
      "x_paid": 62.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -95,7 +98,8 @@
      "doc": "work_order",
      "amount_rs": 38048729,
      "x_paid": 3.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -127,7 +131,8 @@
      "doc": "agreement",
      "amount_rs": 93500000,
      "x_paid": 59.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52206",
@@ -159,7 +164,8 @@
      "doc": "completion",
      "amount_rs": 10031267,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -191,7 +197,8 @@
      "doc": "agreement",
      "amount_rs": 24999182,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -249,7 +256,8 @@
      "doc": "agreement",
      "amount_rs": 8724359,
      "x_paid": 3.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52208",
@@ -284,7 +292,8 @@
      "doc": "sanction",
      "amount_rs": 50000000,
      "x_paid": 40.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/EL/WORK_INDENT52564",
@@ -372,7 +381,8 @@
      "doc": "work_order",
      "amount_rs": 88222198,
      "x_paid": 8.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2010-11/OW/WORK_INDENT2343 | BWSSB/2016-17/WS/WORK_INDENT2343 | BBMP/2023-24/OW/WORK_INDENT2343 | BWSSB/2025-26/WS/WORK_INDENT2343",
@@ -407,13 +417,15 @@
      "doc": "work_order",
      "amount_rs": 88222198,
      "x_paid": 55.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 10258800,
      "x_paid": 6.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2010-11/OW/WORK_INDENT2343 | BWSSB/2016-17/WS/WORK_INDENT2343 | BBMP/2023-24/OW/WORK_INDENT2343 | BWSSB/2025-26/WS/WORK_INDENT2343",
@@ -446,13 +458,15 @@
      "doc": "agreement",
      "amount_rs": 177661718,
      "x_paid": 124.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 177661718,
      "x_paid": 124.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52173",
@@ -485,7 +499,8 @@
      "doc": "completion",
      "amount_rs": 43980000,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -517,7 +532,8 @@
      "doc": "agreement",
      "amount_rs": 6855183,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -551,13 +567,15 @@
      "doc": "agreement",
      "amount_rs": 53018393,
      "x_paid": 26.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 53018393,
      "x_paid": 26.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2021-22/OW/WORK_INDENT48374",
@@ -590,7 +608,8 @@
      "doc": "work_order",
      "amount_rs": 10255610,
      "x_paid": 2.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BD/WORK_INDENT53743",
@@ -625,19 +644,22 @@
      "doc": "sanction",
      "amount_rs": 10000000,
      "x_paid": 6.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 87572105,
      "x_paid": 58.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 87572105,
      "x_paid": 58.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52485",
@@ -671,7 +693,8 @@
      "doc": "agreement",
      "amount_rs": 95754063,
      "x_paid": 36.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52486",
@@ -703,7 +726,8 @@
      "doc": "agreement",
      "amount_rs": 84616900,
      "x_paid": 24.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52832",
@@ -737,7 +761,8 @@
      "doc": "work_order",
      "amount_rs": 78418360,
      "x_paid": 95.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52487",
@@ -769,7 +794,8 @@
      "doc": "completion",
      "amount_rs": 7858547,
      "x_paid": 2.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54320",
@@ -801,13 +827,15 @@
      "doc": "agreement",
      "amount_rs": 3552425,
      "x_paid": 2.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3552424,
      "x_paid": 2.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT3614",
@@ -841,7 +869,8 @@
      "doc": "work_order",
      "amount_rs": 87121129,
      "x_paid": 37.9,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54249",
@@ -873,7 +902,8 @@
      "doc": "agreement",
      "amount_rs": 199572170,
      "x_paid": 84.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54252",
@@ -904,7 +934,8 @@
      "doc": "work_order",
      "amount_rs": 92277086,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -936,7 +967,8 @@
      "doc": "agreement",
      "amount_rs": 40081327,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54332",
@@ -968,7 +1000,8 @@
      "doc": "agreement",
      "amount_rs": 126411683,
      "x_paid": 13.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52453",
@@ -1001,19 +1034,22 @@
      "doc": "sanction",
      "amount_rs": 7000000,
      "x_paid": 4.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 5168284,
      "x_paid": 3.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5168283,
      "x_paid": 3.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51839",
@@ -1046,7 +1082,8 @@
      "doc": "work_order",
      "amount_rs": 5901814,
      "x_paid": 2.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52876",
@@ -1079,13 +1116,15 @@
      "doc": "agreement",
      "amount_rs": 5642110,
      "x_paid": 3.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5642110,
      "x_paid": 3.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT55811/CALL-2",
@@ -1118,13 +1157,15 @@
      "doc": "sanction",
      "amount_rs": 6000000,
      "x_paid": 4.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 5326234,
      "x_paid": 3.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -1157,7 +1198,8 @@
      "doc": "completion",
      "amount_rs": 98981900,
      "x_paid": 20.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/EL/WORK_INDENT2399",
@@ -1192,19 +1234,22 @@
      "doc": "agreement",
      "amount_rs": 1954224,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 1954224,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 2284736,
      "x_paid": 2.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -1239,7 +1284,8 @@
      "doc": "completion",
      "amount_rs": 3803760,
      "x_paid": 4.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -1272,13 +1318,15 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 4.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 2790020,
      "x_paid": 3.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -1313,7 +1361,8 @@
      "doc": "completion",
      "amount_rs": 18257876,
      "x_paid": 3.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55088",
@@ -1380,19 +1429,22 @@
      "doc": "sanction",
      "amount_rs": 8800000,
      "x_paid": 15.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 7452000,
      "x_paid": 13.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 8792697,
      "x_paid": 15.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/EL/WORK_INDENT2649",
@@ -1427,13 +1479,15 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 11.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 3982119,
      "x_paid": 11.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51964",
@@ -1499,13 +1553,15 @@
      "doc": "work_order",
      "amount_rs": 4190887,
      "x_paid": 5.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 4186070,
      "x_paid": 5.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT55137",
@@ -1540,7 +1596,8 @@
      "doc": "sanction",
      "amount_rs": 5000000,
      "x_paid": 5.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT55135",
@@ -1575,19 +1632,22 @@
      "doc": "sanction",
      "amount_rs": 5000000,
      "x_paid": 5.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4189989,
      "x_paid": 4.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4189989,
      "x_paid": 4.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT55148",
@@ -1620,7 +1680,8 @@
      "doc": "sanction",
      "amount_rs": 3125000,
      "x_paid": 2.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51848",
@@ -1651,7 +1712,8 @@
      "doc": "agreement",
      "amount_rs": 2059174,
      "x_paid": 2.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51870",
@@ -1686,7 +1748,8 @@
      "doc": "agreement",
      "amount_rs": 14591922,
      "x_paid": 4.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51385",
@@ -1720,19 +1783,22 @@
      "doc": "agreement",
      "amount_rs": 87708892,
      "x_paid": 37.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 87708892,
      "x_paid": 37.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 87582086,
      "x_paid": 37.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52498",
@@ -1816,7 +1882,8 @@
      "doc": "work_order",
      "amount_rs": 87777126,
      "x_paid": 37.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55034",
@@ -1849,19 +1916,22 @@
      "doc": "sanction",
      "amount_rs": 6700000,
      "x_paid": 3.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5928469,
      "x_paid": 2.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 5671012,
      "x_paid": 2.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54934",
@@ -1941,13 +2011,15 @@
      "doc": "work_order",
      "amount_rs": 3000000,
      "x_paid": 4.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2176317,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52881",
@@ -2053,7 +2125,8 @@
      "doc": "completion",
      "amount_rs": 351333482,
      "x_paid": 134.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -2112,19 +2185,22 @@
      "doc": "agreement",
      "amount_rs": 87739815,
      "x_paid": 40.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 87739815,
      "x_paid": 40.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 87502000,
      "x_paid": 40.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52507",
@@ -2268,13 +2344,15 @@
      "doc": "sanction",
      "amount_rs": 2500000,
      "x_paid": 2.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2500000,
      "x_paid": 2.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55046",
@@ -2307,13 +2385,15 @@
      "doc": "sanction",
      "amount_rs": 4700000,
      "x_paid": 4.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2720140,
      "x_paid": 2.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51884",
@@ -2346,19 +2426,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 4.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 1745612,
      "x_paid": 2.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3000000,
      "x_paid": 4.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51872",
@@ -2418,19 +2501,22 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 5.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3388873,
      "x_paid": 4.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 3388873,
      "x_paid": 4.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51873",
@@ -2463,19 +2549,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 4.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2062343,
      "x_paid": 2.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2062343,
      "x_paid": 2.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51874",
@@ -2509,7 +2598,8 @@
      "doc": "work_order",
      "amount_rs": 393751998,
      "x_paid": 48.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52608",
@@ -2567,7 +2657,8 @@
      "doc": "sanction",
      "amount_rs": 2000000,
      "x_paid": 2.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -2600,7 +2691,8 @@
      "doc": "work_order",
      "amount_rs": 89896558,
      "x_paid": 15.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT- 55761",
@@ -2635,19 +2727,22 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 5.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2654385,
      "x_paid": 3.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 3126553,
      "x_paid": 3.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -2679,7 +2774,8 @@
      "doc": "agreement",
      "amount_rs": 2626840,
      "x_paid": 3.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT-52827",
@@ -2713,13 +2809,15 @@
      "doc": "agreement",
      "amount_rs": 4948325,
      "x_paid": 2.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 5835890,
      "x_paid": 3.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT- 55753",
@@ -2750,7 +2848,8 @@
      "doc": "work_order",
      "amount_rs": 44903269,
      "x_paid": 7.9,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT- 55754",
@@ -2785,13 +2884,15 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 4.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3310364,
      "x_paid": 3.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -2826,13 +2927,15 @@
      "doc": "sanction",
      "amount_rs": 5200000,
      "x_paid": 6.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 85392800,
      "x_paid": 100.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55760",
@@ -2867,7 +2970,8 @@
      "doc": "completion",
      "amount_rs": 85392800,
      "x_paid": 17.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55760",
@@ -2898,13 +3002,15 @@
      "doc": "agreement",
      "amount_rs": 94564673,
      "x_paid": 121.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 94564673,
      "x_paid": 121.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT - 52440",
@@ -2936,7 +3042,8 @@
      "doc": "work_order",
      "amount_rs": 183728335,
      "x_paid": 32.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT - 52436",
@@ -3063,13 +3170,15 @@
      "doc": "agreement",
      "amount_rs": 86646165,
      "x_paid": 29.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 86646165,
      "x_paid": 29.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52455",
@@ -3101,13 +3210,15 @@
      "doc": "agreement",
      "amount_rs": 7140359,
      "x_paid": 2.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 7140359,
      "x_paid": 2.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53453",
@@ -3182,7 +3293,8 @@
      "doc": "agreement",
      "amount_rs": 1537808,
      "x_paid": 2.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -3214,13 +3326,15 @@
      "doc": "work_order",
      "amount_rs": 8350326,
      "x_paid": 5.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 9852559,
      "x_paid": 7.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT - 51375",
@@ -3340,7 +3454,8 @@
      "doc": "work_order",
      "amount_rs": 143519202,
      "x_paid": 103.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51876",
@@ -3374,7 +3489,8 @@
      "doc": "work_order",
      "amount_rs": 143519202,
      "x_paid": 100.3,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51876",
@@ -3742,7 +3858,8 @@
      "doc": "agreement",
      "amount_rs": 487000000,
      "x_paid": 6.9,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -3773,7 +3890,8 @@
      "doc": "agreement",
      "amount_rs": 3381881,
      "x_paid": 3.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -3805,7 +3923,8 @@
      "doc": "agreement",
      "amount_rs": 88125336,
      "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -3837,7 +3956,8 @@
      "doc": "work_order",
      "amount_rs": 18747932,
      "x_paid": 6.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51892",
@@ -3871,7 +3991,8 @@
      "doc": "work_order",
      "amount_rs": 420069416,
      "x_paid": 170.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52609",
@@ -3906,13 +4027,15 @@
      "doc": "sanction",
      "amount_rs": 2500000,
      "x_paid": 2.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2184572,
      "x_paid": 2.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54766",
@@ -3946,13 +4069,15 @@
      "doc": "agreement",
      "amount_rs": 2216804,
      "x_paid": 2.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 2615828,
      "x_paid": 3.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54786",
@@ -3984,7 +4109,8 @@
      "doc": "work_order",
      "amount_rs": 99197348,
      "x_paid": 38.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54807",
@@ -4017,7 +4143,8 @@
      "doc": "completion",
      "amount_rs": 89039700,
      "x_paid": 100.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52013",
@@ -4050,7 +4177,8 @@
      "doc": "completion",
      "amount_rs": 89039700,
      "x_paid": 34.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52013",
@@ -4082,7 +4210,8 @@
      "doc": "agreement",
      "amount_rs": 218035299,
      "x_paid": 85.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54800",
@@ -4330,13 +4459,15 @@
      "doc": "agreement",
      "amount_rs": 130454827,
      "x_paid": 45.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 130454827,
      "x_paid": 45.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2012-13/RD/WORK_INDENT5398 | BBMP/2012-13/RD/WORK_INDENT5398/CALL-2 | BBMP/2012-13/RD/WORK_INDENT5398/CALL-3 | BBMP/2012-13/RD/WORK_INDENT5398/CALL-4 | BBMP/2012-13/RD/WORK_INDENT5398/CALL-5 | BBMP/2012-13/RD/WORK_INDENT5398/CALL-6 | BWSSB/2019-20/OW/WORK_INDENT5398 | BWSSB/2019-20/OW/WORK_INDENT5398/CALL-2 | BBMP/2024-25/OW/WORK_INDENT5398",
@@ -4411,7 +4542,8 @@
      "doc": "agreement",
      "amount_rs": 20841800,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53992",
@@ -4581,7 +4713,8 @@
      "doc": "agreement",
      "amount_rs": 209311600,
      "x_paid": 104.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -4616,13 +4749,15 @@
      "doc": "agreement",
      "amount_rs": 8619430,
      "x_paid": 4.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 8619430,
      "x_paid": 4.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2021-22/WS/WORK_INDENT49693",
@@ -4655,7 +4790,8 @@
      "doc": "agreement",
      "amount_rs": 16933093,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55587",
@@ -4688,7 +4824,8 @@
      "doc": "agreement",
      "amount_rs": 310658259,
      "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55594",
@@ -4720,7 +4857,8 @@
      "doc": "agreement",
      "amount_rs": 14459730,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55605",
@@ -4751,7 +4889,8 @@
      "doc": "work_order",
      "amount_rs": 205686408,
      "x_paid": 85.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -4784,7 +4923,8 @@
      "doc": "agreement",
      "amount_rs": 169454176,
      "x_paid": 115.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55610/CALL-2",
@@ -4816,7 +4956,8 @@
      "doc": "work_order",
      "amount_rs": 253706502,
      "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -4848,7 +4989,8 @@
      "doc": "agreement",
      "amount_rs": 231977850,
      "x_paid": 84.9,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT55618",
@@ -4916,7 +5058,8 @@
      "doc": "work_order",
      "amount_rs": 174349402,
      "x_paid": 67.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -4949,13 +5092,15 @@
      "doc": "agreement",
      "amount_rs": 5000000,
      "x_paid": 3.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5774801,
      "x_paid": 4.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51827",
@@ -4988,7 +5133,8 @@
      "doc": "work_order",
      "amount_rs": 8502031,
      "x_paid": 5.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51828",
@@ -5020,13 +5166,15 @@
      "doc": "agreement",
      "amount_rs": 20313357,
      "x_paid": 7.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 20313357,
      "x_paid": 7.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2021-22/OW/WORK_INDENT50184",
@@ -5061,13 +5209,15 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 5.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4000000,
      "x_paid": 5.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52624",
@@ -5099,7 +5249,8 @@
      "doc": "work_order",
      "amount_rs": 199383448,
      "x_paid": 84.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5131,7 +5282,8 @@
      "doc": "work_order",
      "amount_rs": 9868067,
      "x_paid": 4.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5162,7 +5314,8 @@
      "doc": "work_order",
      "amount_rs": 76291853,
      "x_paid": 10.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5194,7 +5347,8 @@
      "doc": "work_order",
      "amount_rs": 24598389,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5226,7 +5380,8 @@
      "doc": "sanction",
      "amount_rs": 5000000,
      "x_paid": 2.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5258,7 +5413,8 @@
      "doc": "work_order",
      "amount_rs": 374719695,
      "x_paid": 2.1,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5291,13 +5447,15 @@
      "doc": "agreement",
      "amount_rs": 87922122,
      "x_paid": 32.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 87922122,
      "x_paid": 32.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5332,13 +5490,15 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 2.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 3552517,
      "x_paid": 2.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5371,13 +5531,15 @@
      "doc": "agreement",
      "amount_rs": 3700000,
      "x_paid": 2.4,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3235050,
      "x_paid": 2.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5412,7 +5574,8 @@
      "doc": "completion",
      "amount_rs": 3632149,
      "x_paid": 2.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -5446,7 +5609,8 @@
      "doc": "work_order",
      "amount_rs": 119067226,
      "x_paid": 40.2,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2021-22/RD/WORK_INDENT47996",
@@ -5511,7 +5675,8 @@
      "doc": "agreement",
      "amount_rs": 125713176,
      "x_paid": 3.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52284",
@@ -5638,7 +5803,11 @@
      "doc": "agreement",
      "amount_rs": 1156413500,
      "x_paid": 11.8,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "160-23-000003~198",
+      "160-23-000003~243"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52450",
@@ -5672,7 +5841,8 @@
      "doc": "work_order",
      "amount_rs": 97451887,
      "x_paid": 2.2,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52451",
@@ -5706,7 +5876,8 @@
      "doc": "work_order",
      "amount_rs": 97451887,
      "x_paid": 42.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52451",
@@ -5812,13 +5983,15 @@
      "doc": "agreement",
      "amount_rs": 107906898,
      "x_paid": 21.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 107906898,
      "x_paid": 21.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52446",
@@ -5852,7 +6025,8 @@
      "doc": "agreement",
      "amount_rs": 93364458,
      "x_paid": 31.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52444",
@@ -5928,7 +6102,8 @@
      "doc": "agreement",
      "amount_rs": 125622279,
      "x_paid": 85.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52514",
@@ -6007,13 +6182,19 @@
      "doc": "agreement",
      "amount_rs": 100542491,
      "x_paid": 70.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "154-23-000001~198"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 100542491,
      "x_paid": 70.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "154-23-000001~198"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52513",
@@ -6074,19 +6255,22 @@
      "doc": "agreement",
      "amount_rs": 94283696,
      "x_paid": 65.9,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 94283696,
      "x_paid": 65.9,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 95923416,
      "x_paid": 67.0,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53964 | BBMP/2022-23/RD/WORK_INDENT52504",
@@ -6117,7 +6301,8 @@
      "doc": "work_order",
      "amount_rs": 162113324,
      "x_paid": 151.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BD/WORK_INDENT52606",
@@ -6148,7 +6333,8 @@
      "doc": "agreement",
      "amount_rs": 86000000,
      "x_paid": 72.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BD/WORK_INDENT52604",
@@ -6180,13 +6366,15 @@
      "doc": "agreement",
      "amount_rs": 8944592400,
      "x_paid": 2859.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 89445924,
      "x_paid": 28.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52515 | BBMP/2022-23/OW/WORK_INDENT56007",
@@ -6218,13 +6406,15 @@
      "doc": "agreement",
      "amount_rs": 46000000,
      "x_paid": 7.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 212223661,
      "x_paid": 33.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BD/WORK_INDENT 52521",
@@ -6259,19 +6449,22 @@
      "doc": "agreement",
      "amount_rs": 5336458,
      "x_paid": 4.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5336458,
      "x_paid": 4.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 6251631,
      "x_paid": 4.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6321,7 +6514,10 @@
      "doc": "completion",
      "amount_rs": 2203907,
      "x_paid": 5.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "161-23-000008"
+     ]
     }
    ],
    "tender": null,
@@ -6355,7 +6551,8 @@
      "doc": "completion",
      "amount_rs": 103274070,
      "x_paid": 36.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6423,7 +6620,8 @@
      "doc": "sanction",
      "amount_rs": 5500000,
      "x_paid": 3.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6457,13 +6655,15 @@
      "doc": "work_order",
      "amount_rs": 150621094,
      "x_paid": 27.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 14800000,
      "x_paid": 2.7,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6497,7 +6697,8 @@
      "doc": "work_order",
      "amount_rs": 103623239,
      "x_paid": 36.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6529,7 +6730,8 @@
      "doc": "work_order",
      "amount_rs": 87473027,
      "x_paid": 55.9,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6564,7 +6766,8 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 2.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6598,7 +6801,8 @@
      "doc": "completion",
      "amount_rs": 186494895,
      "x_paid": 36.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6632,13 +6836,15 @@
      "doc": "agreement",
      "amount_rs": 2712577,
      "x_paid": 3.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2712577,
      "x_paid": 3.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6672,7 +6878,8 @@
      "doc": "sanction",
      "amount_rs": 3500000,
      "x_paid": 4.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6705,13 +6912,15 @@
      "doc": "agreement",
      "amount_rs": 135123334,
      "x_paid": 18.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 140933637,
      "x_paid": 19.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6743,13 +6952,15 @@
      "doc": "agreement",
      "amount_rs": 130299533,
      "x_paid": 47.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 130299533,
      "x_paid": 47.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6783,7 +6994,8 @@
      "doc": "work_order",
      "amount_rs": 147534348,
      "x_paid": 20.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT55652",
@@ -6816,13 +7028,15 @@
      "doc": "sanction",
      "amount_rs": 7000000,
      "x_paid": 2.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 7000000,
      "x_paid": 2.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT55650",
@@ -6856,7 +7070,8 @@
      "doc": "work_order",
      "amount_rs": 19064319,
      "x_paid": 7.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -6891,7 +7106,8 @@
      "doc": "completion",
      "amount_rs": 3273992,
      "x_paid": 2.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52019/CALL-2",
@@ -6991,7 +7207,8 @@
      "doc": "completion",
      "amount_rs": 38180390,
      "x_paid": 9.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7057,7 +7274,8 @@
      "doc": "work_order",
      "amount_rs": 103630422,
      "x_paid": 40.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7089,7 +7307,8 @@
      "doc": "work_order",
      "amount_rs": 91536162,
      "x_paid": 2.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7122,7 +7341,8 @@
      "doc": "work_order",
      "amount_rs": 103630155,
      "x_paid": 40.9,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7156,13 +7376,15 @@
      "doc": "agreement",
      "amount_rs": 103610108,
      "x_paid": 57.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 103610108,
      "x_paid": 57.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7196,7 +7418,8 @@
      "doc": "work_order",
      "amount_rs": 103629219,
      "x_paid": 40.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7230,7 +7453,8 @@
      "doc": "work_order",
      "amount_rs": 68233959,
      "x_paid": 24.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7263,7 +7487,8 @@
      "doc": "completion",
      "amount_rs": 8170851,
      "x_paid": 9.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7295,13 +7520,15 @@
      "doc": "agreement",
      "amount_rs": 91000000,
      "x_paid": 36.3,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 81552615,
      "x_paid": 32.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7463,7 +7690,8 @@
      "doc": "agreement",
      "amount_rs": 4000000,
      "x_paid": 2.7,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52021 | BBMP/2022-23/OW/WORK_INDENT52021/CALL-2",
@@ -7497,7 +7725,8 @@
      "doc": "agreement",
      "amount_rs": 13861244270,
      "x_paid": 83.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7531,7 +7760,8 @@
      "doc": "agreement",
      "amount_rs": 13861244270,
      "x_paid": 130.1,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7562,13 +7792,15 @@
      "doc": "agreement",
      "amount_rs": 7585141,
      "x_paid": 7.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 7585141,
      "x_paid": 7.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7601,13 +7833,15 @@
      "doc": "agreement",
      "amount_rs": 3972000,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3972000,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7642,7 +7876,8 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 2.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51832",
@@ -7699,7 +7934,8 @@
      "doc": "sanction",
      "amount_rs": 15600000,
      "x_paid": 9.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -7965,13 +8201,19 @@
      "doc": "agreement",
      "amount_rs": 1457400,
      "x_paid": 2.1,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "202-23-000009"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 1457400,
      "x_paid": 2.1,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "202-23-000009"
+     ]
     }
    ],
    "tender": null,
@@ -8212,7 +8454,8 @@
      "doc": "agreement",
      "amount_rs": 188401294,
      "x_paid": 84.9,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53070",
@@ -8244,7 +8487,8 @@
      "doc": "work_order",
      "amount_rs": 15000000,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT53082",
@@ -8276,7 +8520,8 @@
      "doc": "agreement",
      "amount_rs": 30515640,
      "x_paid": 89.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8308,7 +8553,8 @@
      "doc": "agreement",
      "amount_rs": 206365387,
      "x_paid": 85.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8341,7 +8587,8 @@
      "doc": "agreement",
      "amount_rs": 190423970,
      "x_paid": 85.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53105",
@@ -8372,7 +8619,8 @@
      "doc": "agreement",
      "amount_rs": 22067759,
      "x_paid": 8.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53468",
@@ -8404,7 +8652,8 @@
      "doc": "agreement",
      "amount_rs": 203039400,
      "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53478",
@@ -8436,7 +8685,8 @@
      "doc": "agreement",
      "amount_rs": 159928898,
      "x_paid": 85.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53489",
@@ -8468,7 +8718,8 @@
      "doc": "agreement",
      "amount_rs": 133381950,
      "x_paid": 84.9,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/RD/WORK_INDENT53237",
@@ -8535,7 +8786,8 @@
      "doc": "agreement",
      "amount_rs": 188339412,
      "x_paid": 85.3,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53256",
@@ -8627,7 +8879,8 @@
      "doc": "agreement",
      "amount_rs": 4481400,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53246",
@@ -8694,7 +8947,8 @@
      "doc": "work_order",
      "amount_rs": 28438600,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8726,7 +8980,8 @@
      "doc": "completion",
      "amount_rs": 464344900,
      "x_paid": 100.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8758,7 +9013,8 @@
      "doc": "work_order",
      "amount_rs": 78702900,
      "x_paid": 10.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53581",
@@ -8788,7 +9044,8 @@
      "doc": "work_order",
      "amount_rs": 209250000,
      "x_paid": 2.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8820,7 +9077,8 @@
      "doc": "agreement",
      "amount_rs": 2850099999,
      "x_paid": 17.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BD/WORK_INDENT53415",
@@ -8852,7 +9110,8 @@
      "doc": "agreement",
      "amount_rs": 1160000000,
      "x_paid": 15.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8883,7 +9142,8 @@
      "doc": "work_order",
      "amount_rs": 1076275575,
      "x_paid": 9.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RD/WORK_INDENT1726 | BWSSB/2024-25/OW/WORK_INDENT1726",
@@ -8915,7 +9175,8 @@
      "doc": "work_order",
      "amount_rs": 1229009636,
      "x_paid": 21.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -8946,13 +9207,15 @@
      "doc": "agreement",
      "amount_rs": 112871953,
      "x_paid": 2.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 112871953,
      "x_paid": 2.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT52106",
@@ -8984,13 +9247,15 @@
      "doc": "sanction",
      "amount_rs": 300000000,
      "x_paid": 4.1,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 242285227,
      "x_paid": 3.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BR/WORK_INDENT52084",
@@ -9021,13 +9286,15 @@
      "doc": "sanction",
      "amount_rs": 160000000,
      "x_paid": 2.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 151272034,
      "x_paid": 2.2,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -9076,7 +9343,11 @@
      "doc": "agreement",
      "amount_rs": 94914095,
      "x_paid": 2.5,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000039",
+      "307-23-000040"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT52127",
@@ -9192,7 +9463,8 @@
      "doc": "sanction",
      "amount_rs": 436500000,
      "x_paid": 4.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT52113",
@@ -9224,19 +9496,22 @@
      "doc": "sanction",
      "amount_rs": 165000000,
      "x_paid": 4.7,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 155518848,
      "x_paid": 4.4,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 155518848,
      "x_paid": 4.4,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT52323",
@@ -9331,19 +9606,28 @@
      "doc": "sanction",
      "amount_rs": 118000000,
      "x_paid": 3.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000051"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 112501990,
      "x_paid": 3.1,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000051"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 104754335,
      "x_paid": 2.9,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000051"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT52144",
@@ -9375,7 +9659,8 @@
      "doc": "sanction",
      "amount_rs": 260000000,
      "x_paid": 2.2,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/BR/WORK_INDENT52162",
@@ -9406,7 +9691,8 @@
      "doc": "agreement",
      "amount_rs": 177369959,
      "x_paid": 2.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT52137",
@@ -9437,7 +9723,8 @@
      "doc": "sanction",
      "amount_rs": 183000000,
      "x_paid": 2.2,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -9469,19 +9756,22 @@
      "doc": "sanction",
      "amount_rs": 20000000,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 18512478,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 16528997,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -9513,19 +9803,22 @@
      "doc": "sanction",
      "amount_rs": 94433000,
      "x_paid": 3.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 78577050,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 78577050,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51925",
@@ -9556,13 +9849,15 @@
      "doc": "sanction",
      "amount_rs": 80861000,
      "x_paid": 3.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 60561428,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51882",
@@ -9594,19 +9889,22 @@
      "doc": "sanction",
      "amount_rs": 80120000,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 66606933,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 66606933,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51926",
@@ -9637,13 +9935,15 @@
      "doc": "sanction",
      "amount_rs": 30627000,
      "x_paid": 4.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 22938148,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51907",
@@ -9674,13 +9974,15 @@
      "doc": "sanction",
      "amount_rs": 365200000,
      "x_paid": 37.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 30388000,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51906",
@@ -9752,7 +10054,8 @@
      "doc": "work_order",
      "amount_rs": 264999999,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51947",
@@ -9784,19 +10087,22 @@
      "doc": "sanction",
      "amount_rs": 38286330,
      "x_paid": 3.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 32124794,
      "x_paid": 3.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 32124794,
      "x_paid": 3.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51885",
@@ -9852,7 +10158,11 @@
      "doc": "sanction",
      "amount_rs": 80451000,
      "x_paid": 3.6,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-24-000014",
+      "307-26-000020"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51944",
@@ -9884,13 +10194,15 @@
      "doc": "sanction",
      "amount_rs": 30533000,
      "x_paid": 4.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 22800000,
      "x_paid": 3.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51915/CALL-2",
@@ -9931,7 +10243,10 @@
      "doc": "sanction",
      "amount_rs": 90014000,
      "x_paid": 3.6,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000011"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51941",
@@ -9980,13 +10295,17 @@
      "doc": "sanction",
      "amount_rs": 58704000,
      "x_paid": 3.6,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000021"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 48647000,
      "x_paid": 3.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51916",
@@ -10018,19 +10337,22 @@
      "doc": "sanction",
      "amount_rs": 50007215,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 50007215,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 50007215,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/CN/WORK_INDENT51903",
@@ -10062,19 +10384,22 @@
      "doc": "sanction",
      "amount_rs": 10398053,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 84950000,
      "x_paid": 30.5,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 8495000,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51886",
@@ -10106,19 +10431,22 @@
      "doc": "sanction",
      "amount_rs": 16116278,
      "x_paid": 3.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 11800000,
      "x_paid": 2.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 118000000,
      "x_paid": 27.7,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51890",
@@ -10150,19 +10478,22 @@
      "doc": "sanction",
      "amount_rs": 21603500,
      "x_paid": 4.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 17152698,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 17152698,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51887",
@@ -10193,13 +10524,15 @@
      "doc": "sanction",
      "amount_rs": 25800212,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 25800212,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51889",
@@ -10230,13 +10563,15 @@
      "doc": "sanction",
      "amount_rs": 27563208,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 27563208,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51888",
@@ -10268,19 +10603,22 @@
      "doc": "sanction",
      "amount_rs": 14547254,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 12055678,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 12055678,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT52461",
@@ -10321,19 +10659,28 @@
      "doc": "sanction",
      "amount_rs": 42289803,
      "x_paid": 3.7,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000004"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 34713000,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000004"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 34713000,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000004"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51945",
@@ -10365,19 +10712,22 @@
      "doc": "sanction",
      "amount_rs": 47373000,
      "x_paid": 4.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 385000005,
      "x_paid": 35.9,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 38500005,
      "x_paid": 3.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51924",
@@ -10418,19 +10768,28 @@
      "doc": "sanction",
      "amount_rs": 81545183,
      "x_paid": 3.6,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000006"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 67791000,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000006"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 67791000,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000006"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51940",
@@ -10462,19 +10821,22 @@
      "doc": "sanction",
      "amount_rs": 61802000,
      "x_paid": 4.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 49999999,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 49999999,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT51918",
@@ -10515,19 +10877,28 @@
      "doc": "sanction",
      "amount_rs": 22780085,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000003"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 22780085,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000003"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 22780085,
      "x_paid": 3.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000003"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51954",
@@ -10559,19 +10930,22 @@
      "doc": "sanction",
      "amount_rs": 43869000,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 35404865,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 35404865,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51921",
@@ -10603,19 +10977,22 @@
      "doc": "sanction",
      "amount_rs": 13217000,
      "x_paid": 3.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 10669750,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 10669750,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51922",
@@ -10645,7 +11022,8 @@
      "doc": "sanction",
      "amount_rs": 10000000,
      "x_paid": 148.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -10677,19 +11055,22 @@
      "doc": "sanction",
      "amount_rs": 15912000,
      "x_paid": 4.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 12829840,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 12829840,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51923",
@@ -10721,19 +11102,22 @@
      "doc": "sanction",
      "amount_rs": 31942000,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2657886800,
      "x_paid": 308.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 26578868,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51920",
@@ -10765,19 +11149,22 @@
      "doc": "sanction",
      "amount_rs": 9939000,
      "x_paid": 3.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 8084034,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 8084034,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51919/CALL-2",
@@ -10809,19 +11196,22 @@
      "doc": "sanction",
      "amount_rs": 58947000,
      "x_paid": 3.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 49048704,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 49048704,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51917",
@@ -10853,19 +11243,22 @@
      "doc": "sanction",
      "amount_rs": 340000000,
      "x_paid": 8.8,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 282775413,
      "x_paid": 7.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 282775413,
      "x_paid": 7.3,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/FP/WORK_INDENT53632",
@@ -10981,7 +11374,11 @@
      "doc": "work_order",
      "amount_rs": 67791000,
      "x_paid": 7.2,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000107",
+      "307-26-000018"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51940",
@@ -11055,19 +11452,35 @@
      "doc": "sanction",
      "amount_rs": 95543000,
      "x_paid": 8.7,
-     "why": "package: shared with 4 other work(s)"
+     "why": "package: shared with 4 other work(s)",
+     "shared_with": [
+      "307-23-000088",
+      "307-24-000009",
+      "307-24-000014",
+      "307-26-000023"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 26499999,
      "x_paid": 2.4,
-     "why": "package: shared with 3 other work(s)"
+     "why": "package: shared with 3 other work(s)",
+     "shared_with": [
+      "307-23-000088",
+      "307-24-000009",
+      "307-24-000014"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 79499999,
      "x_paid": 7.2,
-     "why": "package: shared with 3 other work(s)"
+     "why": "package: shared with 3 other work(s)",
+     "shared_with": [
+      "307-23-000088",
+      "307-24-000009",
+      "307-24-000014"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51950",
@@ -11116,19 +11529,28 @@
      "doc": "sanction",
      "amount_rs": 77386000,
      "x_paid": 8.7,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000088",
+      "307-24-000008"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 2146399997,
      "x_paid": 240.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 64391999,
      "x_paid": 7.2,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000088",
+      "307-24-000008"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51950",
@@ -11168,13 +11590,19 @@
      "doc": "agreement",
      "amount_rs": 24966667,
      "x_paid": 2.4,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000094"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 74900000,
      "x_paid": 7.2,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000094"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51941",
@@ -11240,19 +11668,32 @@
      "doc": "sanction",
      "amount_rs": 95543000,
      "x_paid": 10.3,
-     "why": "package: shared with 3 other work(s)"
+     "why": "package: shared with 3 other work(s)",
+     "shared_with": [
+      "307-23-000091",
+      "307-24-000008",
+      "307-26-000023"
+     ]
     },
     {
      "doc": "agreement",
      "amount_rs": 22314000,
      "x_paid": 2.4,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000091",
+      "307-24-000008"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 66942000,
      "x_paid": 7.2,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000091",
+      "307-24-000008"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51944",
@@ -11299,7 +11740,10 @@
      "doc": "sanction",
      "amount_rs": 58704000,
      "x_paid": 8.7,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000096"
+     ]
     }
    ],
    "tender": null,
@@ -11329,7 +11773,8 @@
      "doc": "sanction",
      "amount_rs": 13522636,
      "x_paid": 3.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11359,7 +11804,8 @@
      "doc": "work_order",
      "amount_rs": 30388000,
      "x_paid": 3.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51906",
@@ -11389,7 +11835,8 @@
      "doc": "work_order",
      "amount_rs": 22938148,
      "x_paid": 3.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51907",
@@ -11419,7 +11866,8 @@
      "doc": "work_order",
      "amount_rs": 60561428,
      "x_paid": 3.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51882",
@@ -11488,7 +11936,10 @@
      "doc": "work_order",
      "amount_rs": 67791000,
      "x_paid": 7.2,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-24-000006"
+     ]
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51940",
@@ -11535,7 +11986,10 @@
      "doc": "sanction",
      "amount_rs": 80451000,
      "x_paid": 6.2,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "307-23-000091"
+     ]
     }
    ],
    "tender": null,
@@ -11590,7 +12044,11 @@
      "doc": "sanction",
      "amount_rs": 95543000,
      "x_paid": 6.2,
-     "why": "package: shared with 2 other work(s)"
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-24-000008",
+      "307-24-000014"
+     ]
     }
    ],
    "tender": null,
@@ -11620,7 +12078,8 @@
      "doc": "sanction",
      "amount_rs": 27563208,
      "x_paid": 7.1,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11653,7 +12112,8 @@
      "doc": "agreement",
      "amount_rs": 259950922,
      "x_paid": 100.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11684,13 +12144,15 @@
      "doc": "sanction",
      "amount_rs": 80000000,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 81221489,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT54641",
@@ -11722,19 +12184,22 @@
      "doc": "sanction",
      "amount_rs": 4900000,
      "x_paid": 13.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4899132,
      "x_paid": 13.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4899132,
      "x_paid": 13.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11766,19 +12231,22 @@
      "doc": "sanction",
      "amount_rs": 3290000,
      "x_paid": 4.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 3300204,
      "x_paid": 4.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3300204,
      "x_paid": 4.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11810,19 +12278,22 @@
      "doc": "sanction",
      "amount_rs": 4500000,
      "x_paid": 5.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4511926,
      "x_paid": 5.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4511926,
      "x_paid": 5.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11924,19 +12395,22 @@
      "doc": "sanction",
      "amount_rs": 2470000,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2167513,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2167513,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -11968,7 +12442,8 @@
      "doc": "sanction",
      "amount_rs": 28420000,
      "x_paid": 11.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -12000,7 +12475,8 @@
      "doc": "agreement",
      "amount_rs": 414809438,
      "x_paid": 100.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RT/WORK_INDENT220",
@@ -12032,7 +12508,8 @@
      "doc": "agreement",
      "amount_rs": 13404676,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RT/WORK_INDENT221",
@@ -12064,7 +12541,8 @@
      "doc": "agreement",
      "amount_rs": 34703700,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RT/WORK_INDENT219",
@@ -12096,7 +12574,8 @@
      "doc": "sanction",
      "amount_rs": 2342000,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -12128,7 +12607,8 @@
      "doc": "sanction",
      "amount_rs": 2258000,
      "x_paid": 2.2,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -12160,19 +12640,22 @@
      "doc": "sanction",
      "amount_rs": 1758000,
      "x_paid": 3.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 1126785,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 1126785,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -12204,19 +12687,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 3.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2057741,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2428102,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RT/WORK_INDENT516/CALL-4",
@@ -12248,7 +12734,8 @@
      "doc": "sanction",
      "amount_rs": 2250000,
      "x_paid": 2.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/WT/WORK_INDENT603/CALL-2",
@@ -12314,19 +12801,22 @@
      "doc": "sanction",
      "amount_rs": 4800000,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4089669,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4089669,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4847",
@@ -12392,19 +12882,22 @@
      "doc": "sanction",
      "amount_rs": 4800000,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4072672,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4072672,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4846",
@@ -12436,19 +12929,22 @@
      "doc": "sanction",
      "amount_rs": 2000000,
      "x_paid": 7.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 1465131,
      "x_paid": 5.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 1465131,
      "x_paid": 5.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4752",
@@ -12480,7 +12976,8 @@
      "doc": "sanction",
      "amount_rs": 385000000,
      "x_paid": 122.8,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4844",
@@ -12512,7 +13009,8 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -12544,19 +13042,22 @@
      "doc": "sanction",
      "amount_rs": 5000000,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4593576,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4593576,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4702",
@@ -12588,19 +13089,22 @@
      "doc": "sanction",
      "amount_rs": 6500000,
      "x_paid": 8.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 5484496,
      "x_paid": 7.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4647878,
      "x_paid": 6.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4716",
@@ -12632,7 +13136,8 @@
      "doc": "sanction",
      "amount_rs": 2000000,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4697",
@@ -12664,19 +13169,22 @@
      "doc": "sanction",
      "amount_rs": 4500000,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 4360787,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4360787,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4696",
@@ -12708,7 +13216,8 @@
      "doc": "sanction",
      "amount_rs": 2500000,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT4712",
@@ -12824,13 +13333,15 @@
      "doc": "sanction",
      "amount_rs": 3500000,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 3500000,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT5720",
@@ -12862,19 +13373,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 3.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2166944,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2166944,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT5722",
@@ -12906,19 +13420,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 3.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2060290,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2060290,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT5472",
@@ -12950,7 +13467,8 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -12982,7 +13500,8 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 2.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13014,19 +13533,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2367002,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2367002,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13058,7 +13580,8 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 2.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13090,19 +13613,22 @@
      "doc": "sanction",
      "amount_rs": 3000000,
      "x_paid": 2.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2387325,
      "x_paid": 2.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2387325,
      "x_paid": 2.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13134,7 +13660,8 @@
      "doc": "sanction",
      "amount_rs": 3500000,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13166,7 +13693,8 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 2.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13198,13 +13726,15 @@
      "doc": "sanction",
      "amount_rs": 3500000,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 3500000,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13236,7 +13766,8 @@
      "doc": "sanction",
      "amount_rs": 2500000,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13268,7 +13799,8 @@
      "doc": "sanction",
      "amount_rs": 3300000,
      "x_paid": 2.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13300,19 +13832,22 @@
      "doc": "sanction",
      "amount_rs": 8000000,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 6694725,
      "x_paid": 2.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 6694725,
      "x_paid": 2.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT6568",
@@ -13344,13 +13879,15 @@
      "doc": "sanction",
      "amount_rs": 112000000,
      "x_paid": 142.9,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 101100071,
      "x_paid": 129.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13381,7 +13918,8 @@
      "doc": "sanction",
      "amount_rs": 1161000000,
      "x_paid": 14.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/OW/WORK_INDENT3517/CALL-2",
@@ -13413,7 +13951,8 @@
      "doc": "sanction",
      "amount_rs": 800000000,
      "x_paid": 24.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/OW/WORK_INDENT3135/CALL-3",
@@ -13445,7 +13984,8 @@
      "doc": "work_order",
      "amount_rs": 200000000,
      "x_paid": 10.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13510,7 +14050,8 @@
      "doc": "completion",
      "amount_rs": 8600282250,
      "x_paid": 83.6,
-     "why": "unit slip likely: over Rs 500 crore for one job"
+     "why": "unit slip likely: over Rs 500 crore for one job",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13542,7 +14083,8 @@
      "doc": "completion",
      "amount_rs": 1650109099,
      "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13573,7 +14115,8 @@
      "doc": "agreement",
      "amount_rs": 6329702585,
      "x_paid": 79.6,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13604,13 +14147,15 @@
      "doc": "agreement",
      "amount_rs": 115000000,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 115000000,
      "x_paid": 2.7,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13741,7 +14286,8 @@
      "doc": "work_order",
      "amount_rs": 836493103,
      "x_paid": 9.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13772,7 +14318,8 @@
      "doc": "work_order",
      "amount_rs": 766963385,
      "x_paid": 8.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13803,13 +14350,15 @@
      "doc": "agreement",
      "amount_rs": 775575981,
      "x_paid": 9.4,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 775575981,
      "x_paid": 9.4,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13841,7 +14390,8 @@
      "doc": "completion",
      "amount_rs": 2292213700,
      "x_paid": 99.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13873,7 +14423,8 @@
      "doc": "agreement",
      "amount_rs": 1166259379,
      "x_paid": 85.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13922,7 +14473,8 @@
      "doc": "work_order",
      "amount_rs": 23426208,
      "x_paid": 2.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -13954,7 +14506,8 @@
      "doc": "agreement",
      "amount_rs": 29403500,
      "x_paid": 3.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14084,7 +14637,8 @@
      "doc": "completion",
      "amount_rs": 28746900,
      "x_paid": 3.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14150,13 +14704,15 @@
      "doc": "agreement",
      "amount_rs": 47724400,
      "x_paid": 6.0,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 563100000,
      "x_paid": 70.2,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14188,7 +14744,8 @@
      "doc": "agreement",
      "amount_rs": 450000000,
      "x_paid": 10.2,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14219,7 +14776,8 @@
      "doc": "work_order",
      "amount_rs": 1032342123,
      "x_paid": 6.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14250,7 +14808,8 @@
      "doc": "work_order",
      "amount_rs": 983135015,
      "x_paid": 23.1,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RD/WORK_INDENT1972",
@@ -14304,7 +14863,8 @@
      "doc": "work_order",
      "amount_rs": 1624571608,
      "x_paid": 4.6,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RD/WORK_INDENT1814",
@@ -14335,13 +14895,15 @@
      "doc": "agreement",
      "amount_rs": 1030296693,
      "x_paid": 7.6,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 1030296693,
      "x_paid": 7.6,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/RD/WORK_INDENT1983",
@@ -14371,7 +14933,8 @@
      "doc": "work_order",
      "amount_rs": 14077008,
      "x_paid": 9.6,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14403,7 +14966,8 @@
      "doc": "sanction",
      "amount_rs": 5000000,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/RD/WORK_INDENT6300",
@@ -14574,13 +15138,15 @@
      "doc": "agreement",
      "amount_rs": 4843147,
      "x_paid": 2.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 4843147,
      "x_paid": 2.8,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14611,13 +15177,15 @@
      "doc": "agreement",
      "amount_rs": 163198529,
      "x_paid": 20.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 163198529,
      "x_paid": 20.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14689,13 +15257,15 @@
      "doc": "agreement",
      "amount_rs": 163207812,
      "x_paid": 20.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 163207812,
      "x_paid": 20.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14735,13 +15305,19 @@
      "doc": "agreement",
      "amount_rs": 130572000,
      "x_paid": 20.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-26-000018"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 130571142,
      "x_paid": 20.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-26-000018"
+     ]
     }
    ],
    "tender": "BBMP/2024-25/RD/WORK_INDENT5855",
@@ -14781,13 +15357,19 @@
      "doc": "agreement",
      "amount_rs": 122411000,
      "x_paid": 20.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-25-000068"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 122410093,
      "x_paid": 20.0,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-25-000068"
+     ]
     }
    ],
    "tender": "BBMP/2024-25/RD/WORK_INDENT5856",
@@ -14818,13 +15400,15 @@
      "doc": "agreement",
      "amount_rs": 122410069,
      "x_paid": 20.0,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 122410069,
      "x_paid": 20.0,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2024-25/RD/WORK_INDENT5853",
@@ -14855,7 +15439,8 @@
      "doc": "work_order",
      "amount_rs": 216219728,
      "x_paid": 441.3,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14886,13 +15471,15 @@
      "doc": "agreement",
      "amount_rs": 131361143,
      "x_paid": 291.9,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 131361143,
      "x_paid": 291.9,
-     "why": "package likely: a file name says 'package'; siblings not found"
+     "why": "package likely: a file name says 'package'; siblings not found",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14923,7 +15510,8 @@
      "doc": "agreement",
      "amount_rs": 132178393,
      "x_paid": 297.0,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -14987,13 +15575,15 @@
      "doc": "agreement",
      "amount_rs": 8724519,
      "x_paid": 3.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 8724519,
      "x_paid": 3.5,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -15024,13 +15614,15 @@
      "doc": "agreement",
      "amount_rs": 7000000,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 6960620,
      "x_paid": 2.9,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/OW/WORK_INDENT1469",
@@ -15061,13 +15653,15 @@
      "doc": "agreement",
      "amount_rs": 5398510,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5398510,
      "x_paid": 2.2,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -15107,13 +15701,19 @@
      "doc": "agreement",
      "amount_rs": 8500000,
      "x_paid": 2.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-25-000070"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 8469732,
      "x_paid": 2.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-25-000070"
+     ]
     }
    ],
    "tender": null,
@@ -15153,13 +15753,19 @@
      "doc": "agreement",
      "amount_rs": 8500000,
      "x_paid": 2.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-25-000068"
+     ]
     },
     {
      "doc": "work_order",
      "amount_rs": 8471094,
      "x_paid": 2.3,
-     "why": "package: shared with 1 other work(s)"
+     "why": "package: shared with 1 other work(s)",
+     "shared_with": [
+      "317-25-000068"
+     ]
     }
    ],
    "tender": null,
@@ -15190,7 +15796,8 @@
      "doc": "agreement",
      "amount_rs": 863311288,
      "x_paid": 156.4,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -15224,19 +15831,22 @@
      "doc": "sanction",
      "amount_rs": 6400000,
      "x_paid": 3.3,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 5476937,
      "x_paid": 2.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 5476937,
      "x_paid": 2.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -15271,25 +15881,29 @@
      "doc": "sanction",
      "amount_rs": 4000000,
      "x_paid": 3.6,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 3332947,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 3332947,
      "x_paid": 3.0,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 3371613,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/OW/WORK_INDENT487/CALL-3",
@@ -15321,7 +15935,8 @@
      "doc": "agreement",
      "amount_rs": 177493236,
      "x_paid": 84.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/OW/WORK_INDENT489",
@@ -15356,25 +15971,29 @@
      "doc": "sanction",
      "amount_rs": 3200000,
      "x_paid": 3.1,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 2469324,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 2469324,
      "x_paid": 2.4,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     },
     {
      "doc": "completion",
      "amount_rs": 2898865,
      "x_paid": 2.8,
-     "why": "documents agree: this job's documents say about the same; paid less so far"
+     "why": "documents agree: this job's documents say about the same; paid less so far",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2023-24/OW/WORK_INDENT425",
@@ -15406,7 +16025,8 @@
      "doc": "agreement",
      "amount_rs": 304231668,
      "x_paid": 88.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling"
+     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "shared_with": []
     }
    ],
    "tender": null,
@@ -15474,13 +16094,15 @@
      "doc": "sanction",
      "amount_rs": 18800000,
      "x_paid": 17.5,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     },
     {
      "doc": "agreement",
      "amount_rs": 17440434,
      "x_paid": 16.2,
-     "why": "unexplained"
+     "why": "unexplained",
+     "shared_with": []
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT51422",
@@ -15546,7 +16168,8 @@
      "doc": "sanction",
      "amount_rs": 11000000,
      "x_paid": 2.4,
-     "why": "stands out: over 2x every other document on this job (package or misread)"
+     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "shared_with": []
     }
    ],
    "tender": null,
