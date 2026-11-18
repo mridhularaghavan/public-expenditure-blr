@@ -1,0 +1,371 @@
+{
+ "note": "Amounts on the work-page timeline where a model read rupees-and-paise as rupees (decimal point dropped, 100x too high). Found by pipeline/package_check.py. Each fix is arithmetic, checked against another document; a person has NOT re-read the page. A fix applies only while the built amount still equals 'was'. Keyed by work key (job~scheme) and event type. build_site.py applies this file; never edit data/site/work/*.json by hand.",
+ "not_fixed": [
+  {
+   "key": "003-23-000007~243",
+   "event": "sanction",
+   "read": 50000000,
+   "why": "Rs 5 crore is a round sanction; probably real, not a misread."
+  },
+  {
+   "key": "055-23-000002~243",
+   "event": "completion",
+   "read": 351333482,
+   "why": "Divided by 100 it is 0.9% off the work order. Needs a person to read the page."
+  },
+  {
+   "key": "143-23-000003",
+   "event": "work_order",
+   "read": 374719695,
+   "why": "Divided by 100 it is 1% off the agreement. Needs a person to read the page."
+  },
+  {
+   "key": "317-23-000010",
+   "event": "completion",
+   "read": 8600282250,
+   "why": "Divided by 100 it is 9% off the agreement. Needs a person to read the page."
+  }
+ ],
+ "corrections": {
+  "002-23-000002~243": {
+   "agreement": {
+    "was": 93500000,
+    "value": 935000,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 93,500,000. Divided by 100 it is 935,000, which agrees with the work order on this work (Rs 935,000).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "009-23-000001~198": {
+   "agreement": {
+    "was": 84616900,
+    "value": 846169,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 84,616,900. Divided by 100 it is 846,169, which agrees with the work order on this work (Rs 846,169).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "011-23-000007": {
+   "agreement": {
+    "was": 199572170,
+    "value": 1995722,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 199,572,170. Divided by 100 it is 1,995,722, which agrees with the work order on this work (Rs 1,995,721).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "028-24-000006": {
+   "completion": {
+    "was": 98981900,
+    "value": 989819,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 98,981,900. Divided by 100 it is 989,819, which agrees with the agreement on this work (Rs 990,150).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "080-23-000001~198": {
+   "work_order": {
+    "was": 143519202,
+    "value": 1435192,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 143,519,202. Divided by 100 it is 1,435,192, which agrees with the completion certificate on this work (Rs 1,431,249).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "080-23-000001~243": {
+   "work_order": {
+    "was": 143519202,
+    "value": 1435192,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 143,519,202. Divided by 100 it is 1,435,192, which agrees with the completion certificate on this work (Rs 1,431,249).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "087-23-000015": {
+   "agreement": {
+    "was": 88125336,
+    "value": 881253,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 88,125,336. Divided by 100 it is 881,253, which agrees with the work order on this work (Rs 881,253).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "093-23-000003": {
+   "agreement": {
+    "was": 218035299,
+    "value": 2180353,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 218,035,299. Divided by 100 it is 2,180,353, which agrees with the work order on this work (Rs 2,180,352).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "113-23-000004": {
+   "agreement": {
+    "was": 209311600,
+    "value": 2093116,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 209,311,600. Divided by 100 it is 2,093,116, which agrees with the work order on this work (Rs 2,093,116).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "121-23-000007": {
+   "agreement": {
+    "was": 310658259,
+    "value": 3106583,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 310,658,259. Divided by 100 it is 3,106,583, which agrees with the work order on this work (Rs 3,106,582).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "123-23-000012": {
+   "agreement": {
+    "was": 169454176,
+    "value": 1694542,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 169,454,176. Divided by 100 it is 1,694,542, which agrees with the work order on this work (Rs 1,694,542).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "124-23-000010": {
+   "work_order": {
+    "was": 253706502,
+    "value": 2537065,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 253,706,502. Divided by 100 it is 2,537,065, which agrees with the agreement on this work (Rs 2,537,065).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "124-23-000012": {
+   "agreement": {
+    "was": 231977850,
+    "value": 2319778,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 231,977,850. Divided by 100 it is 2,319,778, which agrees with the work order on this work (Rs 2,319,778).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "164-23-000002~243": {
+   "agreement": {
+    "was": 8944592400,
+    "value": 89445924,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 8,944,592,400. Divided by 100 it is 89,445,924, which agrees with the work order on this work (Rs 89,445,924).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "196-23-000001~198": {
+   "agreement": {
+    "was": 13861244270,
+    "value": 138612443,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 13,861,244,270. Divided by 100 it is 138,612,443, which agrees with the work order on this work (Rs 138,612,442).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "196-23-000001~243": {
+   "agreement": {
+    "was": 13861244270,
+    "value": 138612443,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 13,861,244,270. Divided by 100 it is 138,612,443, which agrees with the work order on this work (Rs 138,612,442).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "217-23-000005": {
+   "agreement": {
+    "was": 188401294,
+    "value": 1884013,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 188,401,294. Divided by 100 it is 1,884,013, which agrees with the work order on this work (Rs 1,884,012).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "218-23-000013": {
+   "agreement": {
+    "was": 206365387,
+    "value": 2063654,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 206,365,387. Divided by 100 it is 2,063,654, which agrees with the work order on this work (Rs 2,063,653).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "219-23-000011": {
+   "agreement": {
+    "was": 190423970,
+    "value": 1904240,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 190,423,970. Divided by 100 it is 1,904,240, which agrees with the work order on this work (Rs 1,904,240).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "222-23-000001": {
+   "agreement": {
+    "was": 203039400,
+    "value": 2030394,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 203,039,400. Divided by 100 it is 2,030,394, which agrees with the work order on this work (Rs 2,030,394).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "223-23-000009": {
+   "agreement": {
+    "was": 159928898,
+    "value": 1599289,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 159,928,898. Divided by 100 it is 1,599,289, which agrees with the work order on this work (Rs 1,599,288).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "226-23-000002": {
+   "agreement": {
+    "was": 133381950,
+    "value": 1333820,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 133,381,950. Divided by 100 it is 1,333,820, which agrees with the work order on this work (Rs 1,333,819).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "227-23-000003": {
+   "agreement": {
+    "was": 188339412,
+    "value": 1883394,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 188,339,412. Divided by 100 it is 1,883,394, which agrees with the work order on this work (Rs 1,883,394).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "236-23-000007": {
+   "completion": {
+    "was": 464344900,
+    "value": 4643449,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 464,344,900. Divided by 100 it is 4,643,449, which agrees with the work order on this work (Rs 4,649,640).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "307-23-000133": {
+   "agreement": {
+    "was": 2657886800,
+    "value": 26578868,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 2,657,886,800. Divided by 100 it is 26,578,868, which agrees with the work order on this work (Rs 26,578,868).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "307-24-000009": {
+   "agreement": {
+    "was": 2146399997,
+    "value": 21464000,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 2,146,399,997. Divided by 100 it is 21,464,000, which agrees with the agreement of 307-23-000088 (Rs 21,463,999).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "308-23-000049": {
+   "agreement": {
+    "was": 259950922,
+    "value": 2599509,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 259,950,922. Divided by 100 it is 2,599,509, which agrees with the work order on this work (Rs 2,599,509).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "308-24-000072": {
+   "agreement": {
+    "was": 414809438,
+    "value": 4148094,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 414,809,438. Divided by 100 it is 4,148,094, which agrees with the work order on this work (Rs 4,148,094).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "317-23-000031": {
+   "completion": {
+    "was": 1650109099,
+    "value": 16501091,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 1,650,109,099. Divided by 100 it is 16,501,091, which agrees with the agreement on this work (Rs 16,510,170).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "317-23-000057": {
+   "agreement": {
+    "was": 6329702585,
+    "value": 63297026,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 6,329,702,585. Divided by 100 it is 63,297,026, which agrees with the work order on this work (Rs 63,297,025).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "317-23-000100": {
+   "agreement": {
+    "was": 1166259379,
+    "value": 11662594,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 1,166,259,379. Divided by 100 it is 11,662,594, which agrees with the work order on this work (Rs 11,662,593).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "317-26-000029": {
+   "agreement": {
+    "was": 863311288,
+    "value": 8633113,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 863,311,288. Divided by 100 it is 8,633,113, which agrees with the work order on this work (Rs 8,633,113).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "o008-24-000002": {
+   "agreement": {
+    "was": 177493236,
+    "value": 1774932,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 177,493,236. Divided by 100 it is 1,774,932, which agrees with the work order on this work (Rs 1,774,932).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  },
+  "o018-24-000002": {
+   "agreement": {
+    "was": 304231668,
+    "value": 3042317,
+    "why": "Decimal point dropped: the document prints rupees and paise, read as 304,231,668. Divided by 100 it is 3,042,317, which agrees with the work order on this work (Rs 3,042,316).",
+    "method": "arithmetic: read amount divided by 100, checked against another document",
+    "human_reviewed": false,
+    "found_on": "2026-11-17"
+   }
+  }
+ }
+}

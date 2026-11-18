@@ -13,11 +13,11 @@
   "a_shared_amount_package": 0,
   "a_shared_amount_same_paper": 37,
   "a_shared_amount_does_not_add_up": 11,
-  "b_works_amount_over_2x_paid": 316,
-  "b_unit_slip_likely": 38,
+  "b_works_amount_over_2x_paid": 285,
+  "b_unit_slip_likely": 4,
   "b_package": 25,
-  "b_stands_out": 115,
-  "b_package_word_only": 15,
+  "b_stands_out": 114,
+  "b_package_word_only": 16,
   "b_documents_agree": 75,
   "b_unexplained": 63,
   "c_works_with_tender_flag": 38,
@@ -104,39 +104,6 @@
    ],
    "tender": null,
    "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": true
-  },
-  {
-   "key": "002-23-000002~243",
-   "job": "002-23-000002",
-   "sector": "roads",
-   "title": "Improvements to balance roads and drians at Ananthapura village in Chowdeshwari ward no-02 of Yelahanka Sub division.",
-   "old_ward": "243/2.0",
-   "paid_rs": 1579000,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1579000,
-   "doc_amounts": {
-    "agreement": 93500000,
-    "work_order": 935000,
-    "completion": 189000
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 93500000,
-     "x_paid": 59.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT52206",
-   "tender_confidence": "high",
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": true
@@ -704,39 +671,6 @@
    "key_warning": true
   },
   {
-   "key": "009-23-000001~198",
-   "job": "009-23-000001",
-   "sector": "drains",
-   "title": "Works related to damaged caused due to Flood in ward No. 09 (Vidyaranyapura).",
-   "old_ward": "198/9.0",
-   "paid_rs": 3496955,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 3496955,
-   "doc_amounts": {
-    "agreement": 84616900,
-    "work_order": 846169,
-    "completion": 3496955
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 84616900,
-     "x_paid": 24.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT52832",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": true
-  },
-  {
    "key": "009-23-000002~243",
    "job": "009-23-000002",
    "sector": "water",
@@ -878,39 +812,6 @@
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": true
-  },
-  {
-   "key": "011-23-000007",
-   "job": "011-23-000007",
-   "sector": "roads",
-   "title": "Improvements to Roads and Drains of Buddha Jyothi Layout and surrounding areas in Ward No.11, Byatarayanapura",
-   "old_ward": "243/11.0",
-   "paid_rs": 2354100,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2354100,
-   "doc_amounts": {
-    "agreement": 199572170,
-    "work_order": 1995721,
-    "completion": 2354952
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 199572170,
-     "x_paid": 84.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT54252",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
   },
   {
    "key": "013-23-000003",
@@ -1170,40 +1071,6 @@
    ],
    "tender": null,
    "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "028-24-000006",
-   "job": "028-24-000006",
-   "sector": "water",
-   "title": "Drilling of 6 Nos Borewells and Erection of pump, Motor, Electrification and Providing New Pipeline at Pillanna Garden, SLN Enclave, Anupama School Visinity Nandagokula Badavane, Navilunagar, Balaji Layout at Karihobanahalli Village Limits in Ward No-40 Doddabidarakallu",
-   "old_ward": "243/28.0",
-   "paid_rs": 4783237,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 4783237,
-   "doc_amounts": {
-    "sanction": 5000000,
-    "agreement": 990150,
-    "work_order": 990150,
-    "completion": 98981900
-   },
-   "amount_flags": [
-    {
-     "doc": "completion",
-     "amount_rs": 98981900,
-     "x_paid": 20.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2023-24/EL/WORK_INDENT2399",
-   "tender_confidence": "medium",
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": false
@@ -3430,76 +3297,6 @@
    "key_warning": false
   },
   {
-   "key": "080-23-000001~198",
-   "job": "080-23-000001",
-   "sector": "roads",
-   "title": "Maintenance of road side drains and culverts at Murphy town Lakshmipura 1st main road lower michelpalya and Indiranagara 2nd stage in ward no.80 Hoysalanagara",
-   "old_ward": "198/80.0",
-   "paid_rs": 1390981,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [
-    "080-23-000001~243"
-   ],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1390981,
-   "doc_amounts": {
-    "work_order": 143519202,
-    "agreement": 1214998,
-    "completion": 1431249
-   },
-   "amount_flags": [
-    {
-     "doc": "work_order",
-     "amount_rs": 143519202,
-     "x_paid": 103.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT51876",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": true
-  },
-  {
-   "key": "080-23-000001~243",
-   "job": "080-23-000001",
-   "sector": "roads",
-   "title": "Improvements to Footpath and Drain at Sunders Road LHS and Surrounding area in Ward No 80 Pulikeshinagar",
-   "old_ward": "243/80.0",
-   "paid_rs": 1431249,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [
-    "080-23-000001~198"
-   ],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1431249,
-   "doc_amounts": {
-    "work_order": 143519202,
-    "agreement": 1214998,
-    "completion": 1431249
-   },
-   "amount_flags": [
-    {
-     "doc": "work_order",
-     "amount_rs": 143519202,
-     "x_paid": 100.3,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT51876",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": true
-  },
-  {
    "key": "081-23-000002~198",
    "job": "081-23-000002",
    "sector": "roads",
@@ -3901,39 +3698,6 @@
    "key_warning": true
   },
   {
-   "key": "087-23-000015",
-   "job": "087-23-000015",
-   "sector": "roads",
-   "title": "Improvements to Drains and Roads in SunShine Layout Surrounding in ward No-87 Medahalli",
-   "old_ward": "243/87.0",
-   "paid_rs": 1039878,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1039878,
-   "doc_amounts": {
-    "agreement": 88125336,
-    "work_order": 881253,
-    "completion": 1039878
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 88125336,
-     "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "088-23-000002~243",
    "job": "088-23-000002",
    "sector": "roads",
@@ -4186,39 +3950,6 @@
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": true
-  },
-  {
-   "key": "093-23-000003",
-   "job": "093-23-000003",
-   "sector": "roads",
-   "title": "Development of Roads and drains in Vinayakanagara 11th cross in ward no.93 HAL Airport",
-   "old_ward": "243/93.0",
-   "paid_rs": 2564482,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2564482,
-   "doc_amounts": {
-    "agreement": 218035299,
-    "work_order": 2180352,
-    "completion": 2564482
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 218035299,
-     "x_paid": 85.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT54800",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
   },
   {
    "key": "096-23-000003",
@@ -4679,7 +4410,7 @@
    "title": "Providing and engaging tractor and gang mans for maintenance of roads and drains in Panathuru extension and surrounding areas in Munnekollala ward no 113.",
    "old_ward": "243/113.0",
    "paid_rs": 2000000,
-   "flags": "ab",
+   "flags": "a",
    "siblings": [
     {
      "key": "112-23-000008",
@@ -4704,19 +4435,11 @@
    "cluster_size": 2,
    "cluster_paid_rs": 4953952,
    "doc_amounts": {
-    "agreement": 209311600,
+    "agreement": 2093116,
     "work_order": 2093116,
     "completion": 2090182
    },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 209311600,
-     "x_paid": 104.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
+   "amount_flags": [],
    "tender": null,
    "tender_confidence": null,
    "tender_flag": null,
@@ -4801,40 +4524,6 @@
    "key_warning": false
   },
   {
-   "key": "121-23-000007",
-   "job": "121-23-000007",
-   "sector": "drains",
-   "title": "Maintenance of drains at vulnerable and culverts in Ward no.121 Old Thippasandra",
-   "old_ward": "243/121.0",
-   "paid_rs": 3665758,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 3665758,
-   "doc_amounts": {
-    "sanction": 3500000,
-    "agreement": 310658259,
-    "work_order": 3106582,
-    "completion": 3106582
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 310658259,
-     "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT55594",
-   "tender_confidence": "medium",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "122-23-000004",
    "job": "122-23-000004",
    "sector": "roads",
@@ -4895,106 +4584,6 @@
    ],
    "tender": null,
    "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "123-23-000012",
-   "job": "123-23-000012",
-   "sector": "water",
-   "title": "Drilling of Borewell in ward no.123 Jalakanteshwara Nagara",
-   "old_ward": "243/123.0",
-   "paid_rs": 1467025,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1467025,
-   "doc_amounts": {
-    "sanction": 2000000,
-    "agreement": 169454176,
-    "work_order": 1694542,
-    "completion": 1467025
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 169454176,
-     "x_paid": 115.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT55610/CALL-2",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "124-23-000010",
-   "job": "124-23-000010",
-   "sector": "roads",
-   "title": "Improvements to roads and drains at Rustumbagh and Surrounding area in ward no.124",
-   "old_ward": "243/124.0",
-   "paid_rs": 2993727,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2993727,
-   "doc_amounts": {
-    "agreement": 2537065,
-    "work_order": 253706502,
-    "completion": 2526725
-   },
-   "amount_flags": [
-    {
-     "doc": "work_order",
-     "amount_rs": 253706502,
-     "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "124-23-000012",
-   "job": "124-23-000012",
-   "sector": "roads",
-   "title": "Improvements to Roads and Drains at KPWD Quarters Surrounding Area in Ward No.124 Jeevanbhima Nagara",
-   "old_ward": "243/124.0",
-   "paid_rs": 2733532,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2733532,
-   "doc_amounts": {
-    "work_order": 2319778,
-    "agreement": 231977850,
-    "completion": 2733532
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 231977850,
-     "x_paid": 84.9,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT55618",
-   "tender_confidence": "high",
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": false
@@ -6357,23 +5946,23 @@
    "cluster_size": 1,
    "cluster_paid_rs": 3127650,
    "doc_amounts": {
-    "agreement": 8944592400,
+    "agreement": 89445924,
     "work_order": 89445924,
     "completion": 494000
    },
    "amount_flags": [
     {
      "doc": "agreement",
-     "amount_rs": 8944592400,
-     "x_paid": 2859.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "amount_rs": 89445924,
+     "x_paid": 28.6,
+     "why": "package likely: a file name says 'package'; siblings not found",
      "shared_with": []
     },
     {
      "doc": "work_order",
      "amount_rs": 89445924,
      "x_paid": 28.6,
-     "why": "stands out: over 2x every other document on this job (package or misread)",
+     "why": "package likely: a file name says 'package'; siblings not found",
      "shared_with": []
     }
    ],
@@ -7701,76 +7290,6 @@
    "key_warning": true
   },
   {
-   "key": "196-23-000001~198",
-   "job": "196-23-000001",
-   "sector": "roads",
-   "title": "Comprehensive Development of roads, drains and other allied works at ward no 196 Anjanapura.",
-   "old_ward": "198/196.0",
-   "paid_rs": 166693254,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [
-    "196-23-000001~243"
-   ],
-   "cluster_size": 1,
-   "cluster_paid_rs": 166693254,
-   "doc_amounts": {
-    "agreement": 13861244270,
-    "work_order": 138612442,
-    "completion": 163527455
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 13861244270,
-     "x_paid": 83.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": true
-  },
-  {
-   "key": "196-23-000001~243",
-   "job": "196-23-000001",
-   "sector": "roads",
-   "title": "Comprehensive development of roads and Improvements to road side drains footpaths asphalting and concreting roads in ward No. 168 and 169 Jayanagara constituency (Package 01)",
-   "old_ward": "243/196.0",
-   "paid_rs": 106562361,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [
-    "196-23-000001~198"
-   ],
-   "cluster_size": 1,
-   "cluster_paid_rs": 106562361,
-   "doc_amounts": {
-    "agreement": 13861244270,
-    "work_order": 138612442,
-    "completion": 163527455
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 13861244270,
-     "x_paid": 130.1,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": true,
-   "key_warning": true
-  },
-  {
    "key": "198-23-000002~243",
    "job": "198-23-000002",
    "sector": "roads",
@@ -8432,39 +7951,6 @@
    "key_warning": false
   },
   {
-   "key": "217-23-000005",
-   "job": "217-23-000005",
-   "sector": "roads",
-   "title": "Maintenance and Repairs of Footpath in Ward No. 217 Uttarahalli",
-   "old_ward": "243/217.0",
-   "paid_rs": 2219800,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2219800,
-   "doc_amounts": {
-    "agreement": 188401294,
-    "work_order": 1884012,
-    "completion": 2219800
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 188401294,
-     "x_paid": 84.9,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT53070",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "217-23-000007",
    "job": "217-23-000007",
    "sector": "water",
@@ -8531,73 +8017,6 @@
    "key_warning": false
   },
   {
-   "key": "218-23-000013",
-   "job": "218-23-000013",
-   "sector": "roads",
-   "title": "Maintenance and Repairs of Footpath in Ward No 218 Subramanyapura",
-   "old_ward": "243/218.0",
-   "paid_rs": 2427000,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2427000,
-   "doc_amounts": {
-    "agreement": 206365387,
-    "work_order": 2063653,
-    "completion": 2427000
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 206365387,
-     "x_paid": 85.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "219-23-000011",
-   "job": "219-23-000011",
-   "sector": "water",
-   "title": "Construction of Sump and Providing Pump and Motor at Yadalam Nagar in Ward No.219 Vasanthapura",
-   "old_ward": "243/219.0",
-   "paid_rs": 2241460,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2241460,
-   "doc_amounts": {
-    "sanction": 2500000,
-    "agreement": 190423970,
-    "work_order": 1904240,
-    "completion": 2241460
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 190423970,
-     "x_paid": 85.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT53105",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "221-23-000006",
    "job": "221-23-000006",
    "sector": "roads",
@@ -8624,105 +8043,6 @@
     }
    ],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53468",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "222-23-000001",
-   "job": "222-23-000001",
-   "sector": "roads",
-   "title": "Maintenance of Footpath at Konanakunte ward Limits in ward no 222 RBI layout",
-   "old_ward": "243/222.0",
-   "paid_rs": 2395800,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2395800,
-   "doc_amounts": {
-    "agreement": 203039400,
-    "work_order": 2030394,
-    "completion": 2395800
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 203039400,
-     "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT53478",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "223-23-000009",
-   "job": "223-23-000009",
-   "sector": "roads",
-   "title": "Drilling of Borewells and Providing Missing links to water supply lines in ward no 223 Chunchaghatta",
-   "old_ward": "243/223.0",
-   "paid_rs": 1870000,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1870000,
-   "doc_amounts": {
-    "agreement": 159928898,
-    "work_order": 1599288,
-    "completion": 1887160
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 159928898,
-     "x_paid": 85.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT53489",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "226-23-000002",
-   "job": "226-23-000002",
-   "sector": "roads",
-   "title": "Construction of CC Road, Drain and Culverts near Nice Road at Chikka Kammanahalli in Ward No 226 Kalena Agrahara",
-   "old_ward": "243/226.0",
-   "paid_rs": 1570900,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 1570900,
-   "doc_amounts": {
-    "agreement": 133381950,
-    "work_order": 1333819,
-    "completion": 1331311
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 133381950,
-     "x_paid": 84.9,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/RD/WORK_INDENT53237",
    "tender_confidence": "high",
    "tender_flag": null,
    "file_says_package": false,
@@ -8758,39 +8078,6 @@
    },
    "amount_flags": [],
    "tender": "BBMP/2022-23/OW/WORK_INDENT53231",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "227-23-000003",
-   "job": "227-23-000003",
-   "sector": "roads",
-   "title": "Improvements to Roads and Drains at Patel Layout in Ward No 227 Begur",
-   "old_ward": "243/227.0",
-   "paid_rs": 2208100,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2208100,
-   "doc_amounts": {
-    "agreement": 188339412,
-    "work_order": 1883394,
-    "completion": 2208100
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 188339412,
-     "x_paid": 85.3,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2022-23/OW/WORK_INDENT53256",
    "tender_confidence": "high",
    "tender_flag": null,
    "file_says_package": false,
@@ -8948,39 +8235,6 @@
      "amount_rs": 28438600,
      "x_paid": 10.0,
      "why": "stands out: over 2x every other document on this job (package or misread)",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "236-23-000007",
-   "job": "236-23-000007",
-   "sector": "roads",
-   "title": "Improvements of roads and drains at Devarachikkanahalli and Raghavendra layout surrounding areas in Ward No. 236 Devarachikkanahalli.",
-   "old_ward": "243/236.0",
-   "paid_rs": 4643449,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 4643449,
-   "doc_amounts": {
-    "work_order": 4649640,
-    "agreement": 4649640,
-    "completion": 464344900
-   },
-   "amount_flags": [
-    {
-     "doc": "completion",
-     "amount_rs": 464344900,
-     "x_paid": 100.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
      "shared_with": []
     }
    ],
@@ -11094,7 +10348,7 @@
    "cluster_paid_rs": 8610564,
    "doc_amounts": {
     "sanction": 31942000,
-    "agreement": 2657886800,
+    "agreement": 26578868,
     "work_order": 26578868
    },
    "amount_flags": [
@@ -11107,9 +10361,9 @@
     },
     {
      "doc": "agreement",
-     "amount_rs": 2657886800,
-     "x_paid": 308.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
+     "amount_rs": 26578868,
+     "x_paid": 3.1,
+     "why": "documents agree: this job's documents say about the same; paid less so far",
      "shared_with": []
     },
     {
@@ -11521,7 +10775,7 @@
    "cluster_paid_rs": 101255332,
    "doc_amounts": {
     "sanction": 77386000,
-    "agreement": 2146399997,
+    "agreement": 21464000,
     "work_order": 64391999
    },
    "amount_flags": [
@@ -11537,10 +10791,13 @@
     },
     {
      "doc": "agreement",
-     "amount_rs": 2146399997,
-     "x_paid": 240.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
+     "amount_rs": 21464000,
+     "x_paid": 2.4,
+     "why": "package: shared with 2 other work(s)",
+     "shared_with": [
+      "307-23-000088",
+      "307-24-000008"
+     ]
     },
     {
      "doc": "work_order",
@@ -12089,40 +11346,6 @@
    "key_warning": false
   },
   {
-   "key": "308-23-000049",
-   "job": "308-23-000049",
-   "sector": "lakes",
-   "title": "Maintenance of Handrahalli Lake.",
-   "old_ward": "special/308.0",
-   "paid_rs": 2594767,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2594767,
-   "doc_amounts": {
-    "sanction": 2500000,
-    "agreement": 259950922,
-    "work_order": 2599509,
-    "completion": 2594767
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 259950922,
-     "x_paid": 100.2,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "308-23-000121",
    "job": "308-23-000121",
    "sector": "lakes",
@@ -12451,39 +11674,6 @@
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": false
-  },
-  {
-   "key": "308-24-000072",
-   "job": "308-24-000072",
-   "sector": "lakes",
-   "title": "Annual Maintenance of Venkojirao/Agara Lake",
-   "old_ward": "special/308.0",
-   "paid_rs": 4147959,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 4147959,
-   "doc_amounts": {
-    "sanction": 4800000,
-    "agreement": 414809438,
-    "work_order": 4148094
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 414809438,
-     "x_paid": 100.0,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2023-24/RT/WORK_INDENT220",
-   "tender_confidence": "medium",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": true
   },
   {
    "key": "308-24-000073",
@@ -14061,71 +13251,6 @@
    "key_warning": false
   },
   {
-   "key": "317-23-000031",
-   "job": "317-23-000031",
-   "sector": "roads",
-   "title": "Providing Micro surfacing of Bellary road from Hebbla Flyover to Windsor Manor under bridge",
-   "old_ward": "special/317.0",
-   "paid_rs": 19471287,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 19471287,
-   "doc_amounts": {
-    "agreement": 16510170,
-    "work_order": 16510170,
-    "completion": 1650109099
-   },
-   "amount_flags": [
-    {
-     "doc": "completion",
-     "amount_rs": 1650109099,
-     "x_paid": 84.7,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "317-23-000057",
-   "job": "317-23-000057",
-   "sector": "roads",
-   "title": "Restoration of Road cut portion done by BWSSB at Srirampura main road Kenchenahalli main road Major Sandeep Unnikrishnan main road Vidyaranayapura road GKVK road Rachenahalli road Mariyyannapalya road Bellahalli junction Bhadrappa Layout Sampigehalli amin road and Bagalur main road",
-   "old_ward": "special/317.0",
-   "paid_rs": 79566000,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 79566000,
-   "doc_amounts": {
-    "agreement": 6329702585,
-    "work_order": 63297025
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 6329702585,
-     "x_paid": 79.6,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "317-23-000059",
    "job": "317-23-000059",
    "sector": "roads",
@@ -14391,39 +13516,6 @@
      "amount_rs": 2292213700,
      "x_paid": 99.6,
      "why": "stands out: over 2x every other document on this job (package or misread)",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
-   "key": "317-23-000100",
-   "job": "317-23-000100",
-   "sector": "roads",
-   "title": "“Providing Thermoplastic Painting for Rumbler strips, Painting to existing Humps, Junction markings, Kerb and median Painting and all other allied road safety provision as per traffic police requirements in arterial and sub arterial roads of South, Bommanahalli, Dasarahalli and RR Nagara Zone Limits.”",
-   "old_ward": "special/317.0",
-   "paid_rs": 13646895,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 13646895,
-   "doc_amounts": {
-    "agreement": 1166259379,
-    "work_order": 11662593,
-    "completion": 13597042
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 1166259379,
-     "x_paid": 85.5,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
      "shared_with": []
     }
    ],
@@ -15775,38 +14867,6 @@
    "key_warning": false
   },
   {
-   "key": "317-26-000029",
-   "job": "317-26-000029",
-   "sector": "roads",
-   "title": "Annual Maintenance of Arterial and Sub Arterial roads including footpaths in RR Nagara Constituency area of RI-RR Nagar Division",
-   "old_ward": "special/317.0",
-   "paid_rs": 5518456,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 5518456,
-   "doc_amounts": {
-    "agreement": 863311288,
-    "work_order": 8633113
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 863311288,
-     "x_paid": 156.4,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "o006-24-000007~225",
    "job": "o006-24-000007",
    "sector": "water",
@@ -15913,39 +14973,6 @@
    "key_warning": true
   },
   {
-   "key": "o008-24-000002",
-   "job": "o008-24-000002",
-   "sector": "water",
-   "title": "Maintenance of Existing borewells in Rachenahalli village area in in ward no :08-Jakkur",
-   "old_ward": "243/8.0",
-   "paid_rs": 2092140,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 2092140,
-   "doc_amounts": {
-    "sanction": 200000,
-    "agreement": 177493236,
-    "work_order": 1774932
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 177493236,
-     "x_paid": 84.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": "BBMP/2023-24/OW/WORK_INDENT489",
-   "tender_confidence": "high",
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
-  },
-  {
    "key": "o008-24-000003~225",
    "job": "o008-24-000003",
    "sector": "streetlights",
@@ -16001,39 +15028,6 @@
    "tender_flag": null,
    "file_says_package": false,
    "key_warning": true
-  },
-  {
-   "key": "o018-24-000002",
-   "job": "o018-24-000002",
-   "sector": "water",
-   "title": "Drilling of Borewell and Erection of Pumpset, Electrification & pipeline work at Siddeshwara Layout, Sidedahalli, Soudaraya layout & Meenakshi Layout at Sidedahalli village & surrounding areas in W.No 14 T.Dasarahalli sub division.",
-   "old_ward": "243/18.0",
-   "paid_rs": 3425343,
-   "flags": "b",
-   "siblings": [],
-   "shared_amounts": [],
-   "same_job_other_map": [],
-   "cluster_size": 1,
-   "cluster_paid_rs": 3425343,
-   "doc_amounts": {
-    "sanction": 4000000,
-    "agreement": 304231668,
-    "work_order": 3042316
-   },
-   "amount_flags": [
-    {
-     "doc": "agreement",
-     "amount_rs": 304231668,
-     "x_paid": 88.8,
-     "why": "unit slip likely: x100 (paise or a dropped decimal point) vs another document on this job or a sibling",
-     "shared_with": []
-    }
-   ],
-   "tender": null,
-   "tender_confidence": null,
-   "tender_flag": null,
-   "file_says_package": false,
-   "key_warning": false
   },
   {
    "key": "o048-23-000005",
