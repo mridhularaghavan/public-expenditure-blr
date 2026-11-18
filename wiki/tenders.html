@@ -18,7 +18,7 @@
 
 <main>
 <h1>Tenders and work orders</h1>
-<p class="meta">Updated 31 October 2026</p>
+<p class="meta">Updated 19 November 2026</p>
 
 <section id="tenders">
   <h2>Tender links</h2>
@@ -33,9 +33,10 @@
       <tr><td>Linked by Work Order letter (<code>WO-7</code>) and text search</td><td class="num">255</td><td class="num">12%</td></tr>
       <tr><td>Linked after adding the Agreement (<code>WO-6</code>)</td><td class="num">425</td><td class="num">20%</td></tr>
       <tr><td>Linked after adding the Tender notification (<code>WO-9</code>)</td><td class="num">468</td><td class="num">22%</td></tr>
+      <tr><td>Linked after adding papers listed on the bills (<code>WO-7</code>, <code>WO-6</code>)</td><td class="num">735</td><td class="num">34%</td></tr>
     </tbody>
   </table></div>
-  <p>962 road jobs have no document (N4x in <code>NUMBERS.md</code>). No method that reads documents can link them.</p>
+  <p>140 road jobs have no document (N4x in <code>NUMBERS.md</code>). No method that reads documents can link them.</p>
 
   <h3>Results by method</h3>
   <div class="tablewrap"><table>
@@ -49,10 +50,11 @@
       <tr><td><code>WO-7</code> and text search together</td><td class="num">1,001</td><td class="num">255</td><td class="num">25%</td></tr>
       <tr><td>Adding the Agreement (<code>WO-6</code>)</td><td class="num">1,001</td><td class="num">425</td><td class="num">42%</td></tr>
       <tr><td>Tender notification (<code>WO-9</code>), scans of unlinked jobs</td><td class="num">388</td><td class="num">43</td><td class="num">11%</td></tr>
-      <tr class="total"><td>All methods</td><td class="num">1,001</td><td class="num">468</td><td class="num">47%</td></tr>
+      <tr><td>Papers listed on the bills (<code>WO-7</code>, <code>WO-6</code>), jobs with no document before 17 Nov</td><td class="num">—</td><td class="num">267</td><td class="num">—</td></tr>
+      <tr class="total"><td>All methods</td><td class="num">—</td><td class="num">735</td><td class="num">—</td></tr>
     </tbody>
   </table></div>
-  <p class="meta">Rates are of jobs tested. Of all 2,133 road jobs, 468 is 22%.</p>
+  <p class="meta">Rates are of jobs tested. Of all 2,133 road jobs, 735 is 34%.</p>
 
   <h3>Agreement links: confidence</h3>
   <p>The Agreement (<code>WO-6</code>) added 170 jobs. Confidence compares the KPPP winner with the person who signed the agreement.</p>
@@ -68,6 +70,17 @@
     <li>The Agreement prints the tender indent on 318 reads and the full KPPP number on 97.</li>
     <li>It agrees with <code>WO-7</code> or text search on 65 of the 87 jobs that both methods link.</li>
   </ul>
+
+  <h3>Papers listed on the bills: confidence</h3>
+  <p>Papers listed on the bills added 267 jobs (17 Nov 2026). Confidence uses the Agreement rule: it compares the KPPP winner with the contractor.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Confidence</th><th class="num">Jobs</th><th>Test</th></tr></thead>
+    <tbody>
+      <tr><td>High</td><td class="num">127</td><td>KPPP winner matches the contractor</td></tr>
+      <tr><td>Medium</td><td class="num">118</td><td>No KPPP bidder data, or a partial match</td></tr>
+      <tr><td class="state bad">Low</td><td class="num">22</td><td>Winner differs. Treat as a lead, not a fact.</td></tr>
+    </tbody>
+  </table></div>
 
   <h3>Tender notification links: confidence</h3>
   <p>The Tender notification (<code>WO-9</code>) added 43 jobs. It names no contractor, so confidence compares the KPPP title with the bill description.</p>
@@ -90,14 +103,14 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Measure</th><th class="num">Count</th><th>Notes</th></tr></thead>
     <tbody>
-      <tr><td>Road jobs with an official work order (N5)</td><td class="num">989</td><td>Of 2,133. First two pages of each Work Order letter</td></tr>
-      <tr><td>Distinct work orders (N5a)</td><td class="num">1,591</td><td>On those 989 jobs. One row per work order. Never add to a count of jobs.</td></tr>
+      <tr><td>Road jobs with an official work order (N5)</td><td class="num">1,719</td><td>Of 2,133. Read from Work Order letters (<code>WO-7</code>).</td></tr>
+      <tr><td>Distinct work orders (N5a)</td><td class="num">2,211</td><td>On those 1,719 jobs. One row per work order. Never add to a count of jobs.</td></tr>
     </tbody>
   </table></div>
   <ul>
-    <li>The register is <code>out/wo_register/work_order_register.csv</code>.</li>
+    <li>The register is <code>out/wo_register/work_order_register.csv</code>, plus <code>pipeline/bills_gap/state.json</code> for the letters read on 17 Nov 2026.</li>
     <li>The Agreement (<code>WO-6</code>) gives no work-order numbers. It prints the agreement number and the tender.</li>
-    <li>The count covers only jobs with a document list. The true total is higher.</li>
+    <li>The count covers jobs with a document list, plus Work Order letters listed on the bills (17 Nov 2026). Some letters were read but no number was found on them.</li>
   </ul>
 </section>
 

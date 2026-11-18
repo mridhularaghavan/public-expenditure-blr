@@ -18,7 +18,7 @@
 
 <main>
 <h1>Overview</h1>
-<p class="meta">Updated 31 October 2026</p>
+<p class="meta">Updated 19 November 2026</p>
 
 <p>This wiki records what the team has extracted from BBMP records, where each figure comes from and what is still unchecked. Use it to catch up on the project, or to check a figure before you quote it.</p>
 
@@ -44,16 +44,31 @@
     <tbody>
       <tr><td>Job numbers in the payments file, financial years 2023–26</td><td class="num">4,581</td><td>All work types</td></tr>
       <tr><td>Road jobs</td><td class="num">2,133</td><td>654 road only; 1,479 mixed packages that include road work</td></tr>
-      <tr><td>Road jobs linked to a KPPP tender</td><td class="num">468</td><td>22% of road jobs. Read from documents.</td></tr>
-      <tr><td>Works on the public map</td><td class="num">847</td><td>177 wards, 10,235 road segments</td></tr>
-      <tr><td>Road jobs with at least one document, any source (N4)</td><td class="num">1,171</td><td>Of 2,133</td></tr>
-      <tr><td>Road jobs with no document (N4x)</td><td class="num">962</td><td>We have none. That does not mean none exists.</td></tr>
-      <tr><td>Road jobs with an official work order (N5)</td><td class="num">989</td><td>Of 2,133. 1,591 distinct work orders (N5a). Read from Work Order letters (<code>WO-7</code>).</td></tr>
+      <tr><td>Road jobs linked to a KPPP tender</td><td class="num">735</td><td>34% of road jobs. Read from documents.</td></tr>
+      <tr><td>Works on the public site (N12a)</td><td class="num">4,221</td><td>Six sectors. A job number plus its paying office. Organised by ward: 369 wards.</td></tr>
+      <tr><td>Road jobs with at least one document, any source (N4)</td><td class="num">1,993</td><td>Of 2,133</td></tr>
+      <tr><td>Road jobs with no document (N4x)</td><td class="num">140</td><td>We have none. That does not mean none exists.</td></tr>
+      <tr><td>Road jobs with an official work order (N5)</td><td class="num">1,719</td><td>Of 2,133. 2,211 distinct work orders (N5a). Read from Work Order letters (<code>WO-7</code>).</td></tr>
     </tbody>
   </table></div>
   <p>These figures, their exact meaning and their sources are fixed in <code>ped-map/NUMBERS.md</code>. Quote from there. <code>python3 pipeline/check_numbers.py</code> recounts them.</p>
+  <p><b>What changed on 17 Nov 2026.</b> Papers listed on the bills were read for the 962 road jobs with no document (<code>pipeline/bills_gap/</code>). Base: 2,133 road jobs.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>ID</th><th>What it counts</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+    <tbody>
+      <tr><td>N4</td><td>Road jobs where we have at least one document</td><td class="num">1,171</td><td class="num"><b>1,993</b></td></tr>
+      <tr><td>N4x</td><td>Road jobs where we have no document at all</td><td class="num">962</td><td class="num"><b>140</b></td></tr>
+      <tr><td>N5</td><td>Road jobs with an official work-order number</td><td class="num">989</td><td class="num"><b>1,719</b></td></tr>
+      <tr><td>N5a</td><td>Distinct official work orders on those jobs</td><td class="num">1,591</td><td class="num"><b>2,211</b></td></tr>
+      <tr><td>N6</td><td>Road jobs linked to a KPPP tender</td><td class="num">468 (22%)</td><td class="num"><b>735 (34%)</b></td></tr>
+      <tr><td>N8a</td><td>Work Order letter (<code>WO-7</code>) read</td><td class="num">1,005</td><td class="num"><b>1,815</b></td></tr>
+      <tr><td>N8b</td><td>Agreement (<code>WO-6</code>) read</td><td class="num">984</td><td class="num"><b>1,684</b></td></tr>
+      <tr><td>N8c</td><td>Completion Certificate read</td><td class="num">848</td><td class="num"><b>938</b></td></tr>
+      <tr><td>N8d</td><td>Road History sheet read</td><td class="num">791</td><td class="num"><b>798</b></td></tr>
+    </tbody>
+  </table></div>
   <div class="caution">
-    <p><b>Caution:</b> a missing tender link does not mean the work had no tender. 1,665 road jobs have no link yet. Report them as unknown.</p>
+    <p><b>Caution:</b> a missing tender link does not mean the work had no tender. 1,398 road jobs have no link yet. Report them as unknown.</p>
   </div>
 </section>
 
@@ -66,17 +81,17 @@
         <td>2,133 jobs, version 1, 28 October.</td>
         <td>Every one of 4,581 jobs has one status. Not hand-checked: 334 Unclear jobs, and 118 jobs where “road” is only part of an address.</td></tr>
       <tr><td>Tender links</td><td class="state warn">Not reviewed</td>
-        <td>468 road jobs linked. Work Order letter (<code>WO-7</code>) and text search: 255. Agreement (<code>WO-6</code>): 170 more. Tender notification (<code>WO-9</code>): 43 more.</td>
-        <td>Confidence compares the tender winner with the agreement signer, or the tender title with the bill. 36 low-confidence links are not hand-checked.</td></tr>
+        <td>735 road jobs linked. Work Order letter (<code>WO-7</code>) and text search: 255. Agreement (<code>WO-6</code>): 170 more. Tender notification (<code>WO-9</code>): 43 more. Papers listed on the bills (<code>WO-7</code>, <code>WO-6</code>): 267 more.</td>
+        <td>Confidence compares the tender winner with the agreement signer, or the tender title with the bill. 58 low-confidence links are not hand-checked.</td></tr>
       <tr><td>Work orders</td><td class="state warn">Not reviewed</td>
-        <td>989 of 2,133 road jobs have an official work order: 1,591 distinct orders.</td>
+        <td>1,719 of 2,133 road jobs have an official work order: 2,211 distinct orders.</td>
         <td>Read by a model from Work Order letters. No hand check.</td></tr>
       <tr><td>Road identity</td><td class="state">Agreed rule</td>
         <td>The street id in section 3 of the Road History sheet names the road. The page-1 list covers the whole ward.</td>
         <td>Section 3 and the segment number agreed on 5 of 5 pilot sheets.</td></tr>
       <tr><td>Public map</td><td class="state">Live</td>
-        <td>847 works, 6,663 road stretches, 10,235 segments, 177 wards. Organised by road.</td>
-        <td>Counts from <code>roads.json</code>, built 29 October.</td></tr>
+        <td>4,221 works (N12a), six sectors, 369 wards. Organised by ward.</td>
+        <td>Counts from <code>data/site/meta.json</code>, built 19 November.</td></tr>
       <tr><td>Review gate</td><td class="state">Live</td>
         <td>Jobs marked “Has an issue” on the <a href="/wiki/review">review page</a> stay off the public site.</td>
         <td>Applied at build time by <code>review_gate.py</code>.</td></tr>
@@ -88,7 +103,7 @@
         <td>3 of 5 checkable works fell within 2 m of the Road History position.</td></tr>
       <tr><td>Snapping to roads</td><td class="state">In progress</td>
         <td>Matching to OpenStreetMap merges 183 stretches into 89 roads (6,663 → 6,569).</td>
-        <td>Local only. Not on the public map.</td></tr>
+        <td>In <code>roads.json</code>. It draws the map lines on ward pages.</td></tr>
       <tr><td>Work types</td><td class="state">Complete</td>
         <td>All 4,581 jobs given one primary sector, with a multi-sector flag (8 Nov). See <a href="/wiki/data#sectors">Data and scope</a>.</td>
         <td>Rule-based. No hand check recorded.</td></tr>
@@ -100,7 +115,7 @@
         <td>Looser contractor-name check than parks and lakes. Amounts can be misread by 10x or 1,000x.</td></tr>
       <tr><td>Budget promises 2026-27</td><td class="state warn">Not reviewed</td>
         <td>369 works promises from the five corporations' budget speeches, each checked against tenders (10 Nov). See <a href="/wiki/budget-promises">Budget promises</a>.</td>
-        <td>Claude set 153 verdicts by hand, a rule the rest. No human review yet.</td></tr>
+        <td>Claude set 155 verdicts by hand, a rule the rest. No human review yet.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -110,11 +125,11 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Task</th><th>Why it matters</th><th>State</th></tr></thead>
     <tbody>
-      <tr><td>Hand-check the 36 low-confidence tender links</td><td>They are leads, not facts, until a person checks them</td><td class="state">Open</td></tr>
+      <tr><td>Hand-check the 58 low-confidence tender links</td><td>They are leads, not facts, until a person checks them</td><td class="state">Open</td></tr>
       <tr><td>Snap road stretches to a road network</td><td>6,663 stretches should become far fewer roads</td><td class="state">In progress</td></tr>
       <tr><td>Hand-check 334 Unclear and 118 address-only jobs</td><td>Confirms which jobs belong in the road list</td><td class="state">Open</td></tr>
       <tr><td>Split the 541 job numbers with more than one office or ward scheme</td><td>Stops two works merging into one record</td><td class="state">Open</td></tr>
-      <tr><td>Find documents for the 962 road jobs with no document (N4x)</td><td>No extraction can reach these jobs until then</td><td class="state">Open</td></tr>
+      <tr><td>Find documents for the 962 road jobs with no document</td><td>Papers listed on their bills read, 17 Nov 2026. 140 road jobs still have none (N4x).</td><td class="state">Done</td></tr>
       <tr><td>Read the Measurement Book and Quality Control reports</td><td>They record what was actually built</td><td class="state">Open</td></tr>
       <tr><td>Build one permanent crosswalk table</td><td>Links road, job, work order, agreement, tender, bills and documents in one place</td><td class="state">Open</td></tr>
     </tbody>
@@ -127,9 +142,9 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Level</th><th>Meaning</th><th>Applies to</th></tr></thead>
     <tbody>
-      <tr><td>Counted from files</td><td>A script recounted the figure from the output files.</td><td>Table sizes; 4,581 jobs; version 1 split; 468 tender links; 989 road jobs with work orders; document read counts; public map counts</td></tr>
+      <tr><td>Counted from files</td><td>A script recounted the figure from the output files.</td><td>Table sizes; 4,581 jobs; version 1 split; 735 tender links; 1,719 road jobs with work orders; document read counts; public map counts</td></tr>
       <tr><td class="state warn">Not reviewed</td><td>A model read the field from a scanned document. No person has checked it.</td><td>Every extracted field. Check the job on the <a href="/wiki/review">review page</a> before you quote it.</td></tr>
-      <tr><td class="state bad">Unknown</td><td>No source found yet.</td><td>Tenders for 1,665 road jobs; total work orders for jobs with no document list</td></tr>
+      <tr><td class="state bad">Unknown</td><td>No source found yet.</td><td>Tenders for 1,398 road jobs; total work orders for jobs with no document list</td></tr>
       <tr><td>Retired</td><td>Replaced. Do not use.</td><td>2,135 road jobs and the 1,093 / 835 / 207 split of 13 October. The script is lost.</td></tr>
     </tbody>
   </table></div>
