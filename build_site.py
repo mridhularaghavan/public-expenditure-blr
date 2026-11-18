@@ -92,6 +92,10 @@ EXPLAINERS = ROOT / "explainers"
 FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 KPPP_URL = "https://tendersir.bengawalk.com/tender/"
 PRIVATE_SLOTS = {"WO-11", "WO-12", "WO-13"}
+# A PAN/GST/licence file can be uploaded under another slot; its name still
+# carries the private slot, e.g. "WB-RH--38410343-WO-12--57553750-GST Certificate".
+# Found 19 Nov 2026 on 11 work pages.
+PRIVATE_IN_NAME = re.compile(r"-WO-1[123]--")
 SINGLE_PCT = 90.0
 # Ward totals count a work only when the ward holds more than this share of
 # the work's old ward. Agreed 10 Nov 2026 (Austin Town counted a package
@@ -163,7 +167,7 @@ def doc_source(slot, filename=None, url=None):
     label = SLOTS.get(slot, ("Document", ""))[0] if slot else "Document"
     if filename and not url:
         url = FILES_URL + urllib.parse.quote(filename)
-    if url and any(f"/{p}--" in url for p in PRIVATE_SLOTS):
+    if url and (any(f"/{p}--" in url for p in PRIVATE_SLOTS) or PRIVATE_IN_NAME.search(url)):
         url = None
     return {"slot": slot, "document": label, "file": filename, "url": url}
 
@@ -1083,7 +1087,7 @@ def documents_for(b):
             name = it.get("name") or ""
             m = re.match(r"^(W[BO]|BA|Pmc)-([A-Za-z0-9]{0,9})-", name)
             slot = f"{m.group(1)}-{m.group(2)}".rstrip("-") if m else None
-            if slot in PRIVATE_SLOTS or name in seen:
+            if slot in PRIVATE_SLOTS or PRIVATE_IN_NAME.search(name) or name in seen:
                 continue
             seen.add(name)
             tail = re.sub(r"^[^-]+-[^-]*--?\d+-", "", name)
