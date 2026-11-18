@@ -28,17 +28,17 @@ EXPECTED = {
     "N2b mixed road package": 1479,
     "N3 road jobs with a document list": 1001,
     "N3x road jobs with no document list": 1132,
-    "N4 road jobs with a document found, any source": 1171,
-    "N4x road jobs with no document found": 962,
-    "N5 road jobs with an official work order": 989,
-    "N5a distinct official work orders on road jobs": 1591,
-    "N6 road jobs linked to a KPPP tender": 468,
+    "N4 road jobs with a document found, any source": 1993,
+    "N4x road jobs with no document found": 140,
+    "N5 road jobs with an official work order": 1719,
+    "N5a distinct official work orders on road jobs": 2211,
+    "N6 road jobs linked to a KPPP tender": 735,
     "N7 road tenders awarded 1 Apr - 29 Oct 2026": 218,
     "N7a of which time allowed read": 177,
-    "N8a road jobs with a Work Order letter read (WO-7)": 1005,
-    "N8b road jobs with an Agreement read (WO-6)": 984,
-    "N8c road jobs with a Completion Certificate read": 848,
-    "N8d road jobs with a Road History sheet read": 791,
+    "N8a road jobs with a Work Order letter read (WO-7)": 1815,
+    "N8b road jobs with an Agreement read (WO-6)": 1684,
+    "N8c road jobs with a Completion Certificate read": 938,
+    "N8d road jobs with a Road History sheet read": 798,
     "N8e road jobs with an estimate or sanction read (WO-1, WO-2)": 569,
     "N9a sector: Roads and footpaths": 2133,
     "N9b sector: Roads and footpaths (not in v1 road list)": 19,
@@ -194,7 +194,16 @@ def count() -> dict[str, int]:
     c["N4x road jobs with no document found"] = len(jobs - found)
 
     w = pd.read_csv(TOP / "out" / "wo_register" / "work_order_register.csv", dtype=str)
-    w = w[w.job.isin(jobs) & (w.work_order_number.fillna("").str.strip() != "")]
+    w = w[w.job.isin(jobs) & (w.work_order_number.fillna("").str.strip() != "")][["job", "work_order_number"]]
+    # + work orders read by the bills-file run (17 Nov 2026), for jobs job_codes missed
+    g = []
+    for r in json.loads((MAP / "pipeline" / "bills_gap" / "state.json").read_text()).values():
+        d = r.get("doc")
+        if r.get("slot") == "WO-7" and r.get("read") == "ok" and isinstance(d, dict) \
+                and "error" not in d and d.get("document_type") != "other" \
+                and (d.get("work_order_number") or "").strip() and r["job"] in jobs:
+            g.append((r["job"], d["work_order_number"].strip()))
+    w = pd.concat([w, pd.DataFrame(g, columns=["job", "work_order_number"])])
     c["N5 road jobs with an official work order"] = w.job.nunique()
     c["N5a distinct official work orders on road jobs"] = w.work_order_number.nunique()
 

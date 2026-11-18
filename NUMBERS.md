@@ -7,7 +7,7 @@ note to people outside must use these figures and these words.
   It recounts every number from its source file and stops if one has moved.
 - **A number here never changes silently.** It changes only when its source
   data changes, and then it gets a dated line in the change log below.
-- Last checked: **10 Nov 2026**. All numbers recounted.
+- Last checked: **17 Nov 2026**. All numbers recounted.
 
 ## Road jobs
 
@@ -24,16 +24,20 @@ Two different questions. **Do not mix them.**
 
 | ID | Number | What it counts | Quote outside? |
 |---|---:|---|---|
-| N4 | **1,171** | Road jobs where **we have at least one document**, from any source | **Yes** |
-| N4x | **962** | Road jobs where **we have no document at all** | **Yes** |
+| N4 | **1,993** | Road jobs where **we have at least one document**, from any source | **Yes** |
+| N4x | **140** | Road jobs where **we have no document at all** | **Yes** |
 | N3 | 1,001 | Road jobs with a document list in the job codes file (`job_codes`) | Internal only |
 | N3x | 1,132 | Road jobs with no document list in `job_codes` | Internal only |
 
 - N4 + N4x = 2,133. N3 + N3x = 2,133.
-- N4 is larger than N3 by 170 jobs. They have no `job_codes` list, but we
+- N4 is larger than N3 by 992 jobs. They have no `job_codes` list, but we
   have a document from elsewhere: 156 a Road History PDF (separate source),
-  14 a Work Order letter (Govindarajanagar test, 28 Oct).
+  14 a Work Order letter (Govindarajanagar test, 28 Oct), and 822 a paper
+  listed on their bills and read on 17 Nov (`pipeline/bills_gap/`).
+- A file that is a byte copy of a file on another job counts for the first
+  job only. Same rule as the earlier runs.
 - **"No document" means we have none.** It does not mean none exists.
+- Retired, do not use: **962** (N4x before 17 Nov) and **1,171** (N4 before 17 Nov).
 - Retired, do not use: **1,118**. It was N3x minus the 14 letters, and it
   left out the 156 Road History PDFs.
 
@@ -41,9 +45,9 @@ Two different questions. **Do not mix them.**
 
 | ID | Number | What it counts | Source |
 |---|---:|---|---|
-| N5 | **989** | Road jobs with an official work-order number, read from the Work Order letter (WO-7) | `out/wo_register/work_order_register.csv` |
-| N5a | **1,591** | Distinct official work orders on those 989 jobs. One job can have several | same |
-| N6 | **468** | Road jobs linked to a KPPP tender (22% of 2,133). WO-7, WO-6, WO-9 and text search | `data/lists/extracted/*.csv`, key columns |
+| N5 | **1,719** | Road jobs with an official work-order number, read from the Work Order letter (WO-7) | `out/wo_register/work_order_register.csv` + `pipeline/bills_gap/state.json` |
+| N5a | **2,211** | Distinct official work orders on those 1,719 jobs. One job can have several | same |
+| N6 | **735** | Road jobs linked to a KPPP tender (34% of 2,133). WO-7, WO-6, WO-9 and text search | `data/lists/extracted/*.csv`, key columns |
 
 - A work order is not a job. **Never add N5a to a count of jobs.**
 - A road job with no tender link is **unknown**, not "no tender".
@@ -57,14 +61,14 @@ A job can be in several rows, so **the rows do not add up**.
 
 | ID | Number | Document | Source |
 |---|---:|---|---|
-| N8a | 1,005 | Work Order letter (WO-7) | `data/lists/extracted/04_work_order_wo7.csv` |
-| N8b | 984 | Agreement (WO-6) | `05_agreement_wo6.csv` |
-| N8c | 848 | Completion Certificate | `02_completion_certificate.csv` |
-| N8d | 791 | Road History sheet | `01_road_history.csv` |
+| N8a | 1,815 | Work Order letter (WO-7) | `data/lists/extracted/04_work_order_wo7.csv` |
+| N8b | 1,684 | Agreement (WO-6) | `05_agreement_wo6.csv` |
+| N8c | 938 | Completion Certificate | `02_completion_certificate.csv` |
+| N8d | 798 | Road History sheet | `01_road_history.csv` |
 | N8e | 569 | Estimate or administrative sanction (WO-1, WO-2) | `03_sanction.csv` |
 
-- N8a (1,005 letters read) is not N5 (989 with a work-order number).
-  16 letters were read but no number was found on them.
+- N8a (1,815 jobs with a letter read) is not N5 (1,719 with a work-order
+  number). Some letters were read but no number was found on them.
 
 ## Awarded road tenders (future works)
 
@@ -348,6 +352,7 @@ orders, not jobs, and not pages. AI reading; not human-reviewed.
 |---|---|---|
 | 17 Nov 2026 | N11 numbers unchanged. N11 promises now public on the Awarded works pages (`build_promises.py` → `data/site/promises.json`, 369 rows), each marked not checked by a person | Mridhula: show budget promises beside awarded tenders |
 | 17 Nov 2026 | Added N18, N18a, N18j: sanction orders that record a reason for the work. No existing number changed. Explainer "Funding and approval" now says "orders read", not "pages read" | The explainer quoted 301 of 963 without a fact-sheet entry. Approved by Mridhula, 17 Nov 2026 |
+| 17 Nov 2026 | N4 1,171 → 1,993, N4x 962 → 140, N5 989 → 1,719, N5a 1,591 → 2,211, N6 468 → 735, N8a 1,005 → 1,815, N8b 984 → 1,684, N8c 848 → 938, N8d 791 → 798. Source data unchanged; new documents read. Earlier runs took their file lists from `job_codes` only (1,001 of 2,133 jobs). The bills file (`payments_live`, column `files`) lists papers for every road job. `pipeline/bills_gap/` read WO-7, WO-6, WB-CC and WB-RH for the 962 N4x jobs: 2,179 files. The new tender links (267 jobs) use the WO-6 rule: 127 high, 118 medium, 22 low. N2, N3 unchanged | Crosscheck workbook showed papers listed for the 962 jobs. Approved by Mridhula, 17 Nov 2026 |
 | 16 Nov 2026 | Added N17–N17e: park works on the site by budget head. No existing number changed | Start page calls out the largest heads for parks. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | N12a 4,227 → 4,221, N14 1,515 → 1,509, N14a 478 → 475, N14f 73 → 71, N14g Administrator 67 → State government 67, N14h State government 67 → Administrator 66 (order swapped). Source data unchanged. 6 works tagged Lakes only because their title says "tank" leave the site (`data/lists/sector_overrides.csv`): 4 Ganesha idol immersion tanks (other) and 2 school sump tanks (buildings), ₹70 lakh. N12 (₹8,470 crore) and N9 unchanged | Mridhula found 006-23-000006 under Lakes. Approved by Mridhula, 16 Nov 2026 |
 | 16 Nov 2026 | Added N16a–N16k: per-ward amounts in the five 2026-27 budget speeches, as printed. No existing number changed | Ward page budget section shows what the corporation's speech sets aside per ward. Approved by Mridhula, 16 Nov 2026 |

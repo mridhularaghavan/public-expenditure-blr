@@ -64,9 +64,41 @@ def join(values) -> str:
 
 TENDERS = TOP / "data" / "tenders.parquet"
 WO6_LINKS = PIPE / "cc_wo6_all" / "tender_links_wo6.json"
+# Bills-file run (17 Nov 2026): papers for the road jobs job_codes missed.
+GAP_STATE = PIPE / "bills_gap" / "state.json"
+GAP_LINKS = PIPE / "bills_gap" / "tender_links_bills_gap.json"
+GAP_READ_BY = "model, bills-file run (17 Nov 2026)"
 
 
-def wo6_tender_links() -> dict[str, list[dict]]:
+def gap_docs(slot: str):
+    """Real documents of one slot from the bills-file run."""
+    if not GAP_STATE.exists():
+        return
+    for r in json.loads(GAP_STATE.read_text()).values():
+        d = r.get("doc")
+        if r.get("slot") == slot and r.get("read") == "ok" and isinstance(d, dict) \
+                and "error" not in d and d.get("document_type") != "other":
+            yield r, d
+
+
+def same_job(page, job) -> bool:
+    import re
+    m = re.search(r"(\d{1,3})\s*-\s*(\d{2})\s*-\s*(\d{1,8})", str(page or ""))
+    if not m:
+        return False
+    w, fy, n = job.lstrip("o").split("-")
+    return (int(m[1]), m[2], int(m[3])) == (int(w), fy, int(n))
+
+
+def gap_tender_links() -> dict[str, list[dict]]:
+    """Tender links from the bills-file run's WO-6 and WO-7. Same rule and
+    confidence as wo6_tender_links (KPPP winner vs signed contractor)."""
+    return wo6_tender_links(GAP_STATE, ("WO-6", "WO-7"), GAP_LINKS, label=True)
+
+
+def wo6_tender_links(state_path: Path = PIPE / "cc_wo6_all" / "state.json",
+                     slots=("WO-6",), cache: Path = WO6_LINKS,
+                     label: bool = False) -> dict[str, list[dict]]:
     """Tender links from the agreement (WO-6). Built from tenders.parquet on
     the main Mac and cached to WO6_LINKS, so the other Mac can reuse them.
 
@@ -77,7 +109,9 @@ def wo6_tender_links() -> dict[str, list[dict]]:
     winner differs = low (a spelling variant or a wrong link; not a fact).
     """
     if not TENDERS.exists():
-        return json.loads(WO6_LINKS.read_text()) if WO6_LINKS.exists() else {}
+        return json.loads(cache.read_text()) if cache.exists() else {}
+    if not state_path.exists():
+        return {}
     import difflib
     import re
     import pandas as pd
@@ -103,19 +137,22 @@ def wo6_tender_links() -> dict[str, list[dict]]:
             return []
 
     out = defaultdict(dict)
-    for r in json.loads((PIPE / "cc_wo6_all" / "state.json").read_text()).values():
+    for r in json.loads(state_path.read_text()).values():
         d = r.get("doc") or {}
-        if r.get("slot") != "WO-6" or r.get("read") != "ok":
+        if r.get("slot") not in slots or r.get("read") != "ok" or not isinstance(d, dict):
             continue
+        paper = {"WO-6": "WO-6 agreement", "WO-7": "WO-7 work order"}[r["slot"]]
+        if label:
+            paper += ", bills-file run"
         tn = (d.get("tender_number") or "").replace(" ", "")
         ind = str(d.get("work_indent") or "").strip()
         if not ind.isdigit():
             m = re.search(r"INDENT\s*(\d+)", tn, re.I)
             ind = m.group(1) if m else ""
         if tn in t.index:
-            how = "WO-6 agreement, full tender number printed"
+            how = f"{paper}, full tender number printed"
         elif ind and len(by_indent.get(ind, ())) == 1:
-            tn, how = next(iter(by_indent[ind])), f"WO-6 agreement, indent {ind} (one BBMP tender)"
+            tn, how = next(iter(by_indent[ind])), f"{paper}, indent {ind} (one BBMP tender)"
         else:
             continue
         names = winners(tn)
@@ -131,7 +168,7 @@ def wo6_tender_links() -> dict[str, list[dict]]:
             out[r["job"]][tn] = {"tender_number": tn, "method": f"{how}; {check}",
                                  "confidence": conf, "filename": r["filename"]}
     links = {j: sorted(v.values(), key=lambda x: x["tender_number"]) for j, v in sorted(out.items())}
-    WO6_LINKS.write_text(json.dumps(links, indent=1, ensure_ascii=False))
+    cache.write_text(json.dumps(links, indent=1, ensure_ascii=False))
     return links
 
 
@@ -203,6 +240,8 @@ def key_columns() -> dict[str, dict]:
     wos = defaultdict(list)
     for r in read_csv(WO_REG):
         wos[r["job"]].append(r["work_order_number"])
+    for r, d in gap_docs("WO-7"):
+        wos[r["job"]].append(d.get("work_order_number"))
     tenders = {}
     for r in read_csv(WO7_LINKS):
         if r["in_kppp"] == "True":
@@ -213,7 +252,8 @@ def key_columns() -> dict[str, dict]:
             tenders.setdefault(r["job"], (r["tender_numbers"],
                                           f"text layer of {r['slot']}, indent {r['indent']}",
                                           "high" if r["printed_in_full"] == "True" else "medium"))
-    for job, links in [*wo6_tender_links().items(), *wo9_tender_links(jobs).items()]:
+    for job, links in [*wo6_tender_links().items(), *wo9_tender_links(jobs).items(),
+                       *gap_tender_links().items()]:
         if job in tenders:
             continue
         best = min(links, key=lambda x: ["high", "medium", "low"].index(x["confidence"]))
@@ -282,6 +322,16 @@ def road_history(jobs) -> dict:
                 "road_key": road.get("road_key"),
                 "road_key_method": road.get("road_key_method"),
                 "road_key_confidence": road.get("road_key_confidence")})
+    for r, d in gap_docs("WB-RH"):
+        if r["job"] not in jobs:
+            continue
+        for i, sh in enumerate(d.get("sheets") or [], 1):
+            if sh.get("is_road_history_sheet"):
+                out[r["job"]].append({
+                    "source_file": r["filename"], "sheet": i, "job_no": sh.get("job_no"),
+                    "work_name_on_sheet": sh.get("work_name"),
+                    **{k: sh.get(k) for k in RH_FIELDS if k in sh},
+                    "n_segments": len(sh.get("segments") or [])})
     return out
 
 
@@ -294,7 +344,7 @@ CC_FIELDS = ["filename", "url", "document_type", "job_number_on_page", "work_nam
 
 def completion(jobs) -> dict:
     out, seen = defaultdict(list), set()
-    for p in ("cc_wo6_all", "cc", "scale_cc"):
+    for p in ("cc_wo6_all", "cc", "scale_cc", "bills_gap"):
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
             if r.get("slot", "WB-CC") != "WB-CC":
                 continue
@@ -358,6 +408,20 @@ def wo7(jobs) -> dict:
     for r in read_csv(WO_REG):
         if r["job"] in jobs:
             out[r["job"]].append(r)
+    for r, d in gap_docs("WO-7"):
+        if r["job"] in jobs:
+            out[r["job"]].append({
+                "filename": r["filename"], "work_order_number": d.get("work_order_number"),
+                "office": d.get("issuing_office"), "wo_date": d.get("work_order_date"),
+                "contractor": d.get("contractor_name"),
+                "approved_amount_rs": d.get("tender_approved_amount"),
+                "percentage_vs_sr": d.get("percentage_above_below_sr"),
+                "tender_notification_number": d.get("tender_notification_number"),
+                "tender_number_printed": d.get("tender_number"),
+                "job_on_page": d.get("job_number"),
+                "job_on_page_matches": same_job(d.get("job_number"), r["job"])
+                if d.get("job_number") else "",
+                "method": GAP_READ_BY})
     return out
 
 
@@ -382,6 +446,13 @@ def wo6(jobs) -> dict:
                               "work_name_on_page": v.get("work_name"),
                               "job_number_on_page": v.get("job_number"),
                               "read_by": "model, full WO-6 run"})
+    for r, v in gap_docs("WO-6"):
+        if r["job"] in jobs and (r["job"], r.get("sha")) not in seen:
+            seen.add((r["job"], r.get("sha")))
+            out[r["job"]].append({"filename": r["filename"], "url": r["url"], **v,
+                                  "work_name_on_page": v.get("work_name"),
+                                  "job_number_on_page": v.get("job_number"),
+                                  "read_by": GAP_READ_BY})
     for p in ("tender_link_current", "tender_link", "scale_tender_link"):
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
             if r.get("slot") != "WO-6" or r["job"] not in jobs or (r["job"], r.get("sha")) in seen:

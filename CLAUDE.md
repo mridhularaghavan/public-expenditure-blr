@@ -35,6 +35,25 @@ every reply, every session.**
 - Follow the decisions in `CONTEXT.md` as written. Do not reinterpret,
   extend or "improve" them.
 
+## No page just to fill a slot — added 19 Nov 2026
+- Never build a page because a tab, route or plan has a slot for it.
+- Brief unclear? Before building, send Mridhula three lines:
+  - **what** you will build;
+  - **who** it is for;
+  - **what** it shows.
+- Build only after she confirms.
+
+## Data change → ask about the site — added 19 Nov 2026
+- Keep the principle: **never change the site as a side effect of a data task.**
+- But never stop silently. After any data change, end the same reply with
+  one question: "Rebuild the site with this data?"
+- Never write "the site will update next time it is built". Ask instead.
+- Say what is not committed. Uncommitted data lives on this Mac only.
+- **The wiki shows what the public site shows.** Never put a number on the
+  wiki that the site does not yet use. Update the wiki with the site rebuild.
+- Why: on 17 Nov 2026 the bills-file reads reached the data files and
+  `NUMBERS.md` but not the site. No one was asked.
+
 ## Where this context lives (split 10 Nov 2026)
 - `ped-map/CLAUDE.md` (this file) = **essentials**: how to work with
   Mridhula, git, quoted numbers, hard rules. Keep it short.
@@ -88,8 +107,9 @@ every reply, every session.**
   in `NUMBERS.md`, and never re-derive one under a similar name.** Quote the
   ID, the exact "what it counts" words and the base ("989 of 2,133").
 - Run `python3 pipeline/check_numbers.py` (from `ped-map`) before quoting.
-- Documents: **N4x = 962 road jobs with no document** is the outside figure.
-  1,132 (no `job_codes` list) is internal only. 1,118 is retired.
+- Documents: **N4x = 140 road jobs with no document** is the outside figure
+  (17 Nov 2026). 1,132 (no `job_codes` list) is internal only. 1,118, 962
+  and 1,171 are retired.
 - A new number: add it to `NUMBERS.md` and `check_numbers.py` first, with a
   change-log line. Changed source data: dated change-log line, never silent.
 
