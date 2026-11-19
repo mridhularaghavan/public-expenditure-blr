@@ -21,17 +21,23 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   open tender notices. Show start dates only when supported by records.
 - Keep the work timeline and Excel download, including sources and review
   status. Distinguish AI extraction, automatic checks and human review.
-- **Data freshness — settled 31 Oct 2026. Do not raise this again.**
+- **Data freshness — settled 31 Oct 2026; payments part updated 19 Nov 2026.**
   | Part | Source | How current |
   |---|---|---|
-  | Past works (paid, completed, DLP) | Payments Excel + its documents | **Ends 31 Jul 2026. Known limitation. Accepted.** |
+  | Past works (paid, completed, DLP) | Payments Excel + its documents | **Ends 31 Jul 2026. Known gap, fix planned before 28 Nov 2026.** |
   | Future works | Tenders **awarded**, plus the contractual duration printed in the tender/agreement documents | **As current as the preceding week** |
+  - **IFMS payments gap (19 Nov 2026).** Bills stop at 31 Jul 2026 because
+    the BBMP bill payment portal was down. It is back up. A fresh extraction
+    is approved and planned before the next demo on **28 Nov 2026**. State
+    it as a known gap with that planned fix date. Model answer to "why does
+    your data stop in July?": the portal was down; it is back; the refresh
+    is scheduled before 28 Nov 2026.
   - Past works = the frozen **2,133 road jobs** plus **parks and playgrounds**
-    (`pipeline/parks_lakes/`). That is what we feature. No new payments pull.
+    (`pipeline/parks_lakes/`). That is what we feature. A new payments file
+    makes road list v2; never edit v1.
   - "Preceding week" applies **only** to awarded tenders and their duration.
     Source: Tendersir (award status and date) + KPPP tender files (duration),
     `pipeline/nit_period_awarded/`.
-  - Never flag payment staleness as a gap. Never offer a fresh payments pull.
 - **Ward-page decisions — 31 Oct 2026:**
   - Sectors: **Roads, Parks, Lakes.** Playgrounds skipped (no data).
   - **No "construction in progress" section.** The only ongoing state shown

@@ -18,7 +18,7 @@
 
 <main>
 <h1>Data and scope</h1>
-<p class="meta">Updated 31 October 2026</p>
+<p class="meta">Updated 19 November 2026</p>
 
 <section id="data">
   <h2>Source files</h2>
@@ -35,6 +35,12 @@
       <tr><td>Selected tenders</td><td><code>tenders-filtered-2026-09-17.xlsx</code></td><td>The tender set used for matching</td><td class="num">41,401 rows</td></tr>
     </tbody>
   </table></div>
+  <h3>Sources and credits</h3>
+  <ul>
+    <li><b>Bills and payments:</b> <a href="https://github.com/Vonter/blr-municipal-accounts">blr-municipal-accounts</a>, by Vonter (Vivek Matthew). Source: BBMP IFMS and Works Bill portals.</li>
+    <li><b>Tenders:</b> <a href="https://github.com/Vonter/blr-tenders-bids">blr-tenders-bids</a>, by Vonter (Vivek Matthew), through <a href="https://tendersir.bengawalk.com">TenderSir</a>. Source: KPPP.</li>
+  </ul>
+  <p>This site contains information from these databases, made available under the <a href="https://opendatacommons.org/licenses/odbl/">Open Database License (ODbL)</a>.</p>
   <h3>Files built by this project</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Output</th><th>File</th><th>Contains</th><th class="num">Size</th></tr></thead>
@@ -42,9 +48,12 @@
       <tr><td>Road job list, version 1</td><td><code>data/lists/road_job_list_v1.csv</code></td><td>One status per job, 2023–26. Frozen.</td><td class="num">4,581 jobs</td></tr>
       <tr><td>Sector job list, version 1</td><td><a href="https://github.com/mridhularaghavan/public-expenditure/blob/main/data/lists/sector_job_list_v1.csv"><code>data/lists/sector_job_list_v1.csv</code></a></td><td>One primary sector per job, 2023–26, with a multi-sector flag</td><td class="num">4,581 jobs</td></tr>
       <tr><td>Extracted documents</td><td><code>data/lists/extracted/0*.csv</code></td><td>One file per document type: Road History, Completion, Sanction, Work Order, Agreement</td><td class="num">2,133 jobs</td></tr>
-      <tr><td>Roads for the public map</td><td><code>data/roads.json</code></td><td>Roads, segments, coordinates, street ids, defect liability dates, works</td><td class="num">847 works<br>10,235 segments</td></tr>
-      <tr><td>Work orders</td><td><code>data/work_orders.json</code></td><td>Work orders read from <code>WO-7</code>, with tender links. Built 20 October on the old 2,105 road list. The newer register is <code>out/wo_register/work_order_register.csv</code>.</td><td class="num">1,759 orders</td></tr>
-      <tr><td>Contracts</td><td><code>data/contracts.json</code></td><td>Completion, contract and tender fields</td><td class="num">1,120 jobs</td></tr>
+      <tr><td>Site data</td><td><code>data/site/</code></td><td>What the public site reads: wards, works, awarded tenders. Built by <code>build_site.py</code></td><td class="num">4,221 works<br>369 wards</td></tr>
+      <tr><td>Processed data</td><td><code>data/processed/*.csv</code></td><td>One CSV per entity, all 369 wards. Only what the site shows, with a review status on every row. Built by <code>pipeline/build_processed.py</code></td><td class="num">13 files</td></tr>
+      <tr><td>Data dictionary</td><td><code>data/DATA.md</code>, <code>data/datapackage.json</code></td><td>Columns, sources, joins and allowed values. <code>datapackage.json</code> is the source; <code>DATA.md</code> is generated from it</td><td class="num">—</td></tr>
+      <tr><td>Source file list</td><td><code>data/raw/MANIFEST.csv</code></td><td>Each source file with its date and SHA-256. The files themselves are not in git</td><td class="num">10 files</td></tr>
+      <tr><td>Ward maps</td><td><code>data/boundaries/</code></td><td>198, 225, 243 and 369-ward maps, and the old-to-new ward overlap</td><td class="num">4 maps</td></tr>
+      <tr><td>Retired: road-first site</td><td><code>data/roads.json</code>, <code>data/work_orders.json</code>, <code>data/contracts.json</code></td><td>Built for the road-first site before 31 October. The site does not use them. Kept for history</td><td class="num">—</td></tr>
       <tr><td>Review page</td><td><code>wiki/review.html</code></td><td>Everything extracted for the road jobs, with flags</td><td class="num">2,133 jobs</td></tr>
     </tbody>
   </table></div>

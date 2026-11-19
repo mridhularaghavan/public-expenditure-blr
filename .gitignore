@@ -70,3 +70,8 @@ PROGRESS-*.md
 # Ask about your ward: local prototype store and downloaded questions (citizens' text)
 chat/local_store.json
 chat/questions-*.csv
+
+# data folder (19 Nov 2026): processed CSVs, source manifest and dictionary are tracked
+!data/processed/*.csv
+!data/raw/MANIFEST.csv
+!data/DATA.md

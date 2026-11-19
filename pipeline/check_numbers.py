@@ -122,7 +122,7 @@ EXPECTED.update({
 })
 
 # N15: who asked for a road work, as its sanction order says (start page,
-# 10 Nov 2026). Base: road works on the site (job + paying office), not N2.
+# 10 Nov 2026). Base: road works on the site (job number, split by ward map where shared), not N2.
 N15_SOURCES = [('a', 'An engineer inspected the site', 150), ('b', 'Other', 118), ('c', 'State government order', 79), ('d', 'Council or standing committee', 79), ('e', 'Minister', 35), ('f', 'MLA', 23), ('g', 'Corporator', 4), ('h', "Citizens or residents' association", 0), ('i', 'Mayor', 1)]
 EXPECTED.update({
     "N15 road works on the site": 2194,
