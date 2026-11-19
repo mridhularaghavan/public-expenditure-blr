@@ -649,71 +649,72 @@ body.fw-on .foot{display:none}
 .about-head{max-width:var(--measure);margin:0 0 var(--s5)}
 .about-head .lead{margin-top:var(--s3)}
 
-/* ---- Work page: "How long it took" (17 Nov 2026). One row on a wide
-   screen; one column on a phone, with each wait written under its step. ---- */
-.journey{--j-ink:#0E0F0F;--j-y:#FEDA0A;--j-mu:#6b6d66;--j-ln:#CFCEC6;--j-slow:#F6A424;--j-vslow:#E72463;
-  order:0;margin:var(--s4) 0 var(--s5);padding:20px 22px 16px;border:2px solid var(--j-ink);border-radius:20px;background:#fff;box-shadow:5px 5px 0 var(--j-ink)}
+/* ---- Work page: "How long it took" (17 Nov 2026; restyled 19 Nov 2026 to the
+   site's own card, colours and type, as the facts panel and "What happened").
+   One row on a wide screen; one column on a phone, with each wait under its step.
+   Colour is on the line only; text stays ink or grey (DESIGN.md). ---- */
+.journey{--j-ln:var(--rule-2);--j-ok:var(--navy);--j-slow:#F6A424;--j-vslow:#E72463;
+  order:0;margin:var(--s4) 0 var(--s5);padding:var(--s4);border:1px solid var(--rule);border-radius:var(--r-card);background:var(--paper)}
 @media (min-width:960px){.journey{grid-column:1}}
-.jy-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px}
-.jy-h h2{margin:0;font-size:20px;font-weight:800}
-.jy-h p{margin:0;color:var(--gray);font-size:14.5px}
-.jy-h b{color:var(--j-ink);font-weight:800}
-.jy-gaps{position:relative;height:20px;margin:20px 0 6px}
-.jy-gaps span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:13px;color:var(--j-ink);cursor:help}
-.jy-gaps .p-slow,.jy-route .gv.p-slow{color:#9A5A00}
-.jy-gaps .p-vslow,.jy-route .gv.p-vslow{color:var(--j-vslow)}
+.jy-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px}
+.jy-h h2{margin:0;font-size:var(--fs-4);font-weight:600}
+.jy-h p{margin:0;color:var(--gray);font-size:var(--fs-2)}
+.jy-h b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.jy-gaps{position:relative;height:20px;margin:var(--s4) 0 6px}
+.jy-gaps span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-weight:600;font-size:var(--fs-1);color:var(--ink);cursor:help;font-variant-numeric:tabular-nums}
 .jy-route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
 .jy-route li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
-.jy-route li::before{content:"";position:absolute;top:16px;right:50%;width:100%;height:4px;border-radius:2px;background:var(--j-ln)}
+.jy-route li::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:2px;background:var(--j-ln)}
 .jy-route li:first-child::before{display:none}
-.jy-route li.in-ok::before{background:var(--j-ink)}
-.jy-route li.in-slow::before{background:var(--j-slow)}
-.jy-route li.in-vslow::before{background:var(--j-vslow)}
-.jy-route li.in-pre::before{top:17px;height:0;border-top:3px dashed var(--j-ln);background:none;border-radius:0}
-.jy-route li.in-open::before{top:15px;height:0;border-top:4px dashed var(--j-ink);background:none;border-radius:0}
+.jy-route li.in-ok::before{top:12px;height:4px;background:var(--j-ok)}
+.jy-route li.in-slow::before{top:12px;height:4px;background:var(--j-slow)}
+.jy-route li.in-vslow::before{top:12px;height:4px;background:var(--j-vslow)}
+.jy-route li.in-pre::before{top:13px;height:0;border-top:2px dashed var(--j-ln);background:none}
+.jy-route li.in-open::before{top:12px;height:0;border-top:4px dashed var(--j-ok);background:none}
 .jy-route li.in-open.in-slow::before{border-top-color:var(--j-slow)}
 .jy-route li.in-open.in-vslow::before{border-top-color:var(--j-vslow)}
-.jy-route .mk{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--j-ink);background:var(--j-y);font-weight:800;font-size:15px;color:var(--j-ink);cursor:help}
-.jy-route li.n .mk{background:#fff;border-style:dashed;border-color:var(--j-mu);color:var(--j-mu)}
+.jy-route .mk{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-weight:600;font-size:var(--fs-1);cursor:help}
+.jy-route li.n .mk{background:var(--page);color:var(--gray-2);box-shadow:inset 0 0 0 1.5px var(--pending)}
 /* Steps 1–3 are never dated in the records: smaller, so the dated steps lead. */
-.jy-route li.early .mk{width:28px;height:28px;margin-top:4px;font-size:13px}
-.jy-route li.early .tx b{color:var(--gray);font-weight:700}
-.jy-route .tx{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:8px;padding:0 3px;min-width:0}
-.jy-route .tx b{font-weight:800;font-size:14px;line-height:1.2}
-.jy-route .d{font-size:12.5px;color:var(--gray)}
-.jy-route .x{font-size:12px;color:var(--j-mu)}
+.jy-route li.early .mk{width:22px;height:22px;margin-top:3px;font-size:12px}
+.jy-route li.early .tx b{color:var(--gray);font-weight:500}
+.jy-route .tx{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:var(--s2);padding:0 3px;min-width:0}
+.jy-route .tx b{font-weight:600;font-size:var(--fs-2);line-height:1.25}
+.jy-route .d{font-size:var(--fs-1);color:var(--gray);font-variant-numeric:tabular-nums}
+.jy-route .x{font-size:var(--fs-1);color:var(--gray)}
 .jy-route .gv{display:none}
-.jy-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;font-size:12px;color:var(--gray)}
+.jy-more{margin:var(--s3) 0 0;font-size:var(--fs-2)}
+.jy-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:var(--s3) 0 0;padding-top:var(--s3);border-top:1px solid var(--rule);font-size:var(--fs-1);color:var(--gray)}
 .jy-key span::before{content:"";display:inline-block;margin-right:6px;vertical-align:-1px}
-.jy-key .k-y::before{width:10px;height:10px;border-radius:50%;border:2px solid var(--j-ink);background:var(--j-y)}
-.jy-key .k-n::before{width:10px;height:10px;border-radius:50%;border:2px dashed var(--j-mu);background:#fff}
-.jy-key .k-ok::before,.jy-key .k-slow::before,.jy-key .k-vslow::before{width:18px;height:4px;border-radius:2px;background:var(--j-ink);vertical-align:2px}
+.jy-key .k-y::before{width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.jy-key .k-n::before{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--pending);background:var(--page)}
+.jy-key .k-ok::before,.jy-key .k-slow::before,.jy-key .k-vslow::before{width:18px;height:4px;border-radius:2px;background:var(--j-ok);vertical-align:2px}
 .jy-key .k-slow::before{background:var(--j-slow)}
 .jy-key .k-vslow::before{background:var(--j-vslow)}
 .jy-key .dim{opacity:.45}
-.jy-key .k-f{color:var(--j-mu)}
+.jy-key .k-f{flex-basis:100%}
 .jy-key .k-f::before{display:none}
 @media (max-width:640px){
-  .journey{padding:16px 14px 14px;box-shadow:3px 3px 0 var(--j-ink)}
+  .journey{padding:var(--s3) var(--s3) var(--s3)}
   .jy-gaps{display:none}
-  .jy-route{grid-template-columns:minmax(0,1fr);margin-top:16px}
-  .jy-route li{flex-direction:row;align-items:flex-start;text-align:left;gap:12px;padding-bottom:14px}
+  .jy-route{grid-template-columns:minmax(0,1fr);margin-top:var(--s4)}
+  .jy-route li{flex-direction:row;align-items:flex-start;text-align:left;gap:12px;padding-bottom:var(--s3)}
   .jy-route li:last-child{padding-bottom:0}
   .jy-route li::before{display:none}
-  .jy-route li::after{content:"";position:absolute;left:16px;top:36px;bottom:0;width:4px;background:var(--j-ln)}
-  .jy-route li.early::after{top:32px}
+  .jy-route li::after{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--j-ln)}
+  .jy-route li.early::after{top:25px}
   .jy-route li:last-child::after{display:none}
-  .jy-route li.out-ok::after{background:var(--j-ink)}
-  .jy-route li.out-slow::after{background:var(--j-slow)}
-  .jy-route li.out-vslow::after{background:var(--j-vslow)}
-  .jy-route li.out-pre::after{left:17px;width:0;border-left:3px dashed var(--j-ln);background:none}
-  .jy-route li.out-open::after{left:16px;width:0;border-left:4px dashed var(--j-ink);background:none}
+  .jy-route li.out-ok::after{left:12px;width:4px;background:var(--j-ok)}
+  .jy-route li.out-slow::after{left:12px;width:4px;background:var(--j-slow)}
+  .jy-route li.out-vslow::after{left:12px;width:4px;background:var(--j-vslow)}
+  .jy-route li.out-pre::after{left:13px;width:0;border-left:2px dashed var(--j-ln);background:none}
+  .jy-route li.out-open::after{left:12px;width:0;border-left:4px dashed var(--j-ok);background:none}
   .jy-route li.out-open.out-slow::after{border-left-color:var(--j-slow)}
   .jy-route li.out-open.out-vslow::after{border-left-color:var(--j-vslow)}
-  .jy-route li.early .mk{margin:4px 4px 0}
+  .jy-route li.early .mk{margin:3px 3px 0}
   .jy-route .mk{flex:none}
-  .jy-route .tx{align-items:flex-start;margin-top:0;padding:7px 0 0}
-  .jy-route .gv{display:block;font-weight:800;font-size:12.5px;color:var(--j-ink)}
+  .jy-route .tx{align-items:flex-start;margin-top:0;padding:4px 0 0}
+  .jy-route .gv{display:block;font-weight:600;font-size:var(--fs-1);color:var(--ink)}
 }
 
 /* ---- Work page: "How this surface works" (17 Nov 2026). A stack of layers;

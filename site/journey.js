@@ -96,6 +96,7 @@ export function journeyHtml(w, pace) {
     <div class="jy-h"><h2 id="jy-h">How long it took</h2><p>${facts.join(' · ')}</p></div>
     <div class="jy-gaps" aria-hidden="true">${gl}</div>
     <ol class="jy-route" aria-label="The eight steps of this work, with the time between them">${li}</ol>
+    <p class="jy-more"><a class="textlink" href="#/how/how-a-work-gets-done?from=${encodeURIComponent(location.hash)}">What do these steps mean?</a></p>
     <p class="jy-key">${bw ? `<span class="k-f">Each wait is set against ${bw.bm.word} works in the city with the same two dates:</span>${['ok', 'slow', 'vslow'].map(p => `<span class="k-${p}${used.includes(p) ? '' : ' dim'}">${PACE[p]}</span>`).join('')}` : ''}<span class="k-y">Paper online</span><span class="k-n">No paper found</span></p>
   </section>`;
 }
