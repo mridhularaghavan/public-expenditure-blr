@@ -1,47 +1,67 @@
-// FAQs (17 Nov 2026): the kinds of work in each sector, who is responsible
-// for what, and how to engage. "Roles and responsibilities" and the budget
-// calendar moved here from the ward page, as written.
-import { esc, icon, money, CORPS, setTitle, fold } from '../ui.js';
+// FAQs (19 Nov 2026): one page for every explainer and every FAQ.
+// Explainers (data/site/learn/*.json) sit under five groups, named by what the
+// reader wants to know. Each answer shows the explainer's "In short", then
+// "Read more" opens the rest. #/how and #/how/<slug> open this page at that
+// answer (app.js), so links from work and ward pages keep working.
+// Kinds of work: roads only, in three groups. Parks and lakes have no
+// classification in our data, so they are not listed (19 Nov 2026).
+import { get, esc, icon, money, CORPS, setTitle, fold, cleanTitle } from '../ui.js';
 
-// ---- Kinds of work, by sector ----
-// Roads: the ten kinds the site reads from bill titles
-// (insights/build_insights_v2.py KIND) and explainers/07_types_of_road_work.md.
-// Parks and lakes: no classification in our data. Examples are from the
-// 2026-27 budget speeches (pipeline/budget_promises/review_all.csv).
-const SECTOR_FAQ = [
-  ['roads', 'Roads', 'road', [
-    ['Asphalting and resurfacing', `<p>A fresh top layer of tar (bitumen) mix on an old tar road. The road under it stays. For city roads the code suggests a top layer of 30–40 mm.</p>
-      <p>Words on a bill: <b>BC</b> (Bituminous Concrete), <b>SDBC</b> (a thinner top layer), <b>DBM</b> (a thicker layer under the top), <b>milling</b> (scraping off the worn top first).</p>
+// ---- Kinds of road work ----
+// The ten kinds the site reads from bill titles (insights/build_insights_v2.py
+// KIND), wording as on the site since 17 Nov. Ids k-<key> are linked from the
+// work page's "How this surface works" (site/illo.js).
+const KINDS = [
+  ['Build new', [
+    ['widen', 'Widening and new roads', '<p>Making a road wider, or building a road where there was none.</p>'],
+    ['foot', 'Footpaths and kerbs', '<p>Building or relaying footpaths (often with paver blocks) and the kerb stones at their edge.</p>'],
+    ['drain', 'Drains', '<p>Roadside drains that take rainwater off the road, with cover slabs. They often come in the same package as the road.</p>'],
+  ]],
+  ['Renew', [
+    ['asph', 'Asphalting and resurfacing', `<p>A fresh top layer of tar (bitumen) mix on an old tar road. The road under it stays. For city roads the code suggests a top layer of 30–40 mm.</p>
       <p>Fits a tar road that is still sound but worn.</p>`],
-    ['White-topping', `<p>A concrete layer, 100 mm or more thick, laid on top of an old tar road. It costs more than asphalting and is meant to last 15–20 years.</p>
+    ['wt', 'White-topping', `<p>A concrete layer, 100 mm or more thick, laid on top of an old tar road. It costs more than asphalting and is meant to last 15–20 years.</p>
       <p>BBMP packages often include footpaths and ducts for cables and pipes in the same cost.</p>`],
-    ['Concrete (CC) roads', '<p>A road built as a cement concrete slab, often on narrow residential streets. It is designed for heavy or long-term use.</p>'],
-    ['Potholes and patches', '<p>Repair of small damaged spots: hot mix, cold mix or other patching material. It is routine upkeep, not renewal of the road.</p>'],
-    ['Restoring dug-up roads', '<p>Making a road good again after a trench was cut for a pipe, cable or drain.</p>'],
-    ['Footpaths and kerbs', '<p>Building or relaying footpaths (often with paver blocks) and the kerb stones at their edge.</p>'],
-    ['Drains', '<p>Roadside drains that take rainwater off the road, with cover slabs. They often come in the same package as the road.</p>'],
-    ['Widening and new roads', '<p>Making a road wider, or building a road where there was none.</p>'],
-    ['Comprehensive development', '<p>One package that renews a whole street: road surface, drains, footpaths, and sometimes ducts and streetlights.</p>'],
-    ['Maintenance', '<p>Upkeep of roads already built, often under a yearly contract for a set of roads.</p>'],
+    ['conc', 'Concrete (CC) roads', '<p>A road built as a cement concrete slab, often on narrow residential streets. It is designed for heavy or long-term use.</p>'],
+    ['comp', 'Comprehensive development', '<p>One package that renews a whole street: road surface, drains, footpaths, and sometimes ducts and streetlights.</p>'],
   ]],
-  ['parks', 'Parks', 'park', [
-    ['Park development and upgrading', `<p>Building a new park, or upgrading an old one: walking paths, lawns, planting, benches, lighting.</p>
-      <p>Examples from the 2026-27 budget speeches: "Development of parks, medians, and lake parks"; "Develop and beautify parks handed over by BDA".</p>`],
-    ['Park maintenance', `<p>Upkeep of existing parks: gardening, cleaning, watering and small repairs. Often a yearly contract for a set of parks.</p>
-      <p>Example: "Maintenance of 336 parks and 38 road medians".</p>`],
-    ['Fencing', '<p>A fence or chain-link boundary to protect a park and keep out encroachment.</p><p>Example: "Erecting chain link fences along boundaries of city corporation parks".</p>'],
-    ['Play and exercise equipment', '<p>Children’s play equipment, outdoor gym equipment and walking tracks.</p><p>Example: "Equipping parks with children\'s play equipment, exercise equipment, and walking paths".</p>'],
-    ['Toilets and facilities', '<p>Public toilets, seating and other facilities for park visitors.</p><p>Example: "Constructing public toilets in 50 additional parks".</p>'],
-    ['Rainwater pits and sponge parks', '<p>Pits and low ground that let rainwater soak into the soil, to recharge groundwater and reduce flooding.</p><p>Examples: "Constructing rainwater harvesting pits in parks"; "Develop sponge parks to absorb excess rainwater and reduce urban flooding".</p>'],
+  ['Repair and upkeep', [
+    ['pot', 'Potholes and patches', '<p>Repair of small damaged spots: hot mix, cold mix or other patching material. It is routine upkeep, not renewal of the road.</p>'],
+    ['dug', 'Restoring dug-up roads', '<p>Making a road good again after a trench was cut for a pipe, cable or drain.</p>'],
+    ['maint', 'Maintenance', '<p>Upkeep of roads already built, often under a yearly contract for a set of roads.</p>'],
   ]],
-  ['lakes', 'Lakes', 'lake', [
-    ['Lake development and rejuvenation', `<p>Work to restore a lake: removing silt from the lake bed, strengthening the bund (the raised bank), fixing the channels that bring water in and take it out, and building a walking path around it.</p>
-      <p>Examples from the 2026-27 budget speeches: "Comprehensive development project for Ulsoor Lake"; "Development work on Hebbal Lake and Nagawara Lake".</p>`],
-    ['Water quality', '<p>Equipment and planting to keep the water clean, and treated water to fill a lake.</p><p>Examples: "Installation of aerators, floating wetlands, and equipment to improve lake water quality"; "Supplying treated water to fill five identified lakes".</p>'],
-    ['Fencing', '<p>A boundary fence to protect a lake and its land from encroachment.</p><p>Example: "Installing chain-link wire fencing for boundaries of 4 lakes".</p>'],
-    ['Lake maintenance', '<p>Upkeep of lakes already developed: cleaning, removing weeds, guarding, and repairs.</p><p>Example: "Annual lake maintenance works".</p>'],
-    ['Facilities for visitors', '<p>Walking paths, seating, toilets and, in some lakes, boating.</p><p>Example: "Implement boating facilities in municipal lakes".</p>'],
-  ]],
+];
+
+// ---- Explainers: where our data cannot answer, and records to read with them ----
+// (moved from views/learn.js, 19 Nov 2026)
+const GAPS = {
+  'contractor-selection': 'Our tender data names the winning bidder only. It does not include the other bidders or their prices.',
+  'tender-exemptions': 'A work with no tender link on this site may still have been tendered. Most BBMP documents do not print the tender number, so a missing link is not evidence of an exemption.',
+  'repair-obligations-dlp': 'For about half of the road works, we do not yet know the repair period dates.',
+  'funding-and-approval': 'We show the budget head printed on the bills. We have read the sanction order for about a quarter of road works.',
+};
+const RELATED = {
+  'repair-obligations-dlp': [['#/q/who-must-fix', 'Which completed works must still be repaired for free?'], ['#/big', 'Repair periods running, by sector']],
+  'contractor-selection': [['#/q/how-tender', 'How is a contractor chosen?'], ['#/coming', 'Awarded works by corporation']],
+  'tendering-process': [['#/q/ktpp', 'What does the tender law, the KTPP Act, say?'], ['#/coming', 'Awarded works by corporation'], ['#/q/skip-tender', 'Can a work skip tendering?']],
+  'tender-exemptions': [['#/q/skip-tender', 'Can a work skip tendering?'], ['#/q/ktpp', 'What does the tender law, the KTPP Act, say?']],
+  'funding-and-approval': [['#/q/why-built', 'Why was this work built? Who asked for it?'], ['#/q/money-source', 'Where does the money for a work come from?']],
+  'amrutha-nagarothana': [['#/q/amrutha', 'The largest Amrutha Nagarothana works'], ['#/q/money-source', 'Where does the money for a work come from?']],
+  'approval-powers': [['#/q/money-source', 'Where does the money for a work come from?']],
+  'what-counts-as-road-work': [['#/big', 'Road, park and lake works across Bengaluru']],
+  'types-of-road-work': [['#/big', 'Road, park and lake works across Bengaluru']],
+};
+
+// ---- The groups (five approved 19 Nov 2026; "steps" added at the top the same day) ----
+// Each entry: an explainer slug, 'kinds' (the types-of-road-work explainer
+// with the kinds of work), or 'roles' / 'budget'.
+const GROUPS = [
+  ['steps', 'How a public work gets done', 'list', ['how-a-work-gets-done']],
+  ['money', 'Where the money comes from', 'rupee', ['funding-and-approval', 'amrutha-nagarothana', 'brand-bengaluru', 'b-smile', 'approval-powers']],
+  ['contractor', 'How a contractor is chosen', 'tender', ['tendering-process', 'tender-exemptions', 'contractor-selection']],
+  ['after', 'After the work is done', 'repair', ['repair-obligations-dlp']],
+  ['kinds', 'What kind of work it was', 'road', ['kinds', 'what-counts-as-road-work']],
+  ['engage', 'How to get involved', 'person', ['roles', 'budget']],
 ];
 
 // ---- From PED_Interface_v1.html (was on the ward page), copied as written ----
@@ -105,32 +125,93 @@ function speechBlock(corp) {
 
 const item = (id, q, body) => `<div class="faq-item" id="${id}">${fold(esc(q), body, { cls: 'v2-fold' })}</div>`;
 
+function backLink(from) {
+  if (!from) return '';
+  const text = from.startsWith('#/work/') ? 'Back to this work' : from.startsWith('#/ward/') ? 'Back to the ward' : from.startsWith('#/q/') ? 'Back to the question' : 'Back';
+  return `<a class="backbar" href="${esc(from)}">${icon('back')}<span>${text}</span></a>`;
+}
+
+// Split an explainer into its "In short" part and the rest. Headings drop two
+// levels (h2 -> h4), because the page uses h2 for groups and h3 for answers.
+function split(html) {
+  const doc = document.createElement('div');
+  doc.innerHTML = html;
+  doc.querySelectorAll('h3').forEach(h => { const n = document.createElement('h5'); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+  doc.querySelectorAll('h2').forEach(h => { const n = document.createElement('h4'); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+  const nodes = [...doc.children];
+  const label = nodes.findIndex(n => /^in short$/i.test(n.textContent.trim()));
+  const firstHead = nodes.findIndex(n => n.tagName === 'H4');
+  const end = firstHead < 0 ? nodes.length : firstHead;
+  const short = [], rest = [];
+  nodes.forEach((n, i) => {
+    if (i === label) return;
+    // The note on source types belongs with the sources, not the short answer.
+    if (i > label && i < end && !/^Source type in brackets/.test(n.textContent.trim())) short.push(n.outerHTML);
+    else if (i >= end || /^Source type in brackets/.test(n.textContent.trim())) rest.push(n);
+  });
+  return { short: short.join(''), rest };
+}
+
+// "The words on a bill": the glossary part of the types-of-road-work explainer.
+function takeSection(rest, title) {
+  const i = rest.findIndex(n => n.tagName === 'H4' && n.textContent.trim() === title);
+  if (i < 0) return { section: '', rest };
+  let j = i + 1;
+  while (j < rest.length && rest[j].tagName !== 'H4') j++;
+  return { section: rest.slice(i + 1, j).map(n => n.outerHTML).join(''), heading: rest[i].textContent.trim(), rest: [...rest.slice(0, i), ...rest.slice(j)] };
+}
+
+function answer(slug, L, extra = '') {
+  const { short, rest: r0 } = split(L.html);
+  let rest = r0, words = '';
+  if (slug === 'types-of-road-work') {
+    const t = takeSection(rest, 'The words on a bill');
+    rest = t.rest;
+    if (t.section) words = `<div class="faq-words" id="bill-words"><h4>${esc(t.heading)}</h4><div class="prose">${t.section}</div></div>`;
+  }
+  const rel = RELATED[slug] || [];
+  return `<div class="faq-ans" id="${slug}">
+      <h3>${esc(cleanTitle(L.title))}</h3>
+      <div class="prose faq-short">${short}</div>
+      ${GAPS[slug] ? `<div class="limits"><h4>What our data can and cannot show</h4><p>${esc(GAPS[slug])}</p></div>` : ''}
+      ${extra}${words}
+      ${rest.length ? fold('Read more', `<div class="prose">${rest.map(n => n.outerHTML).join('')}</div>`, { cls: 'v2-fold faq-more' }) : ''}
+      ${rel.length ? `<div class="faq-rel"><h4>Related records</h4><ul class="links">${rel.map(([h, t]) => `<li><a href="${h}"><span>${esc(t)}</span>${icon('next')}</a></li>`).join('')}</ul></div>` : ''}
+    </div>`;
+}
+
+const kindsHtml = () => `<div class="faq-kinds">${KINDS.map(([g, items]) => `
+      <h4>${esc(g)}</h4>
+      ${items.map(([k, name, body]) => item(`k-${k}`, name, body)).join('')}`).join('')}
+    </div>`;
+
 export async function vFaq(p, main) {
   setTitle('FAQs');
   // Coming from a ward page, the budget answer shows that ward's corporation first.
   const corp = SPEECH[p.query.get('corp')] ? p.query.get('corp') : null;
-  const speeches = corp ? speechBlock(corp)
-    : Object.keys(SPEECH).map(speechBlock).join('');
-  const sectors = SECTOR_FAQ.map(([key, name, ic, items]) => `
-    <section class="faq-sec" id="${key}" aria-labelledby="h-${key}">
-      <h2 id="h-${key}">${icon(ic)}<span>${name}: the kinds of work</span></h2>
-      ${items.map(([q, a], i) => item(`${key}-${i + 1}`, q, a)).join('')}
-    </section>`).join('');
+  const speeches = corp ? speechBlock(corp) : Object.keys(SPEECH).map(speechBlock).join('');
+  const slugs = GROUPS.flatMap(g => g[3]).map(s => (s === 'kinds' ? 'types-of-road-work' : s)).filter(s => s !== 'roles' && s !== 'budget');
+  const L = Object.fromEntries(await Promise.all(slugs.map(s => get(`learn/${s}.json`).then(d => [s, d]).catch(() => [s, null]))));
+  const part = s => {
+    if (s === 'roles') return item('roles', 'Roles and responsibilities', V1_ROLES);
+    if (s === 'budget') return item('budget', 'How to get your ward’s needs into GBA’s next year’s budget?', V1_BUDGET(speeches));
+    if (s === 'kinds') return L['types-of-road-work'] ? answer('types-of-road-work', L['types-of-road-work'], kindsHtml()) : '';
+    return L[s] ? answer(s, L[s]) : '';
+  };
   main.innerHTML = `
   <article class="v2 faq page narrow">
+    ${backLink(p.query.get('from'))}
     <h1>FAQs</h1>
     <nav class="faq-jump" aria-label="Parts of this page">
-      <a href="#/faq#roads">Roads</a><a href="#/faq#parks">Parks</a><a href="#/faq#lakes">Lakes</a>
-      <a href="#/faq#roles">Roles and responsibilities</a><a href="#/faq#budget">Budget</a>
+      ${GROUPS.map(([id, name]) => `<a href="#/faq#${id}">${esc(name)}</a>`).join('')}
     </nav>
-    ${sectors}
-    <section class="faq-sec" id="engage" aria-labelledby="h-engage">
-      <h2 id="h-engage">${icon('person')}<span>Who is responsible, and how to engage</span></h2>
-      ${item('roles', 'Roles and responsibilities', V1_ROLES)}
-      ${item('budget', 'How to get your ward’s needs into GBA’s next year’s budget?', V1_BUDGET(speeches))}
-    </section>
+    ${GROUPS.map(([id, name, ic, items]) => `
+    <section class="faq-sec" id="${id}" aria-labelledby="h-${id}">
+      <h2 id="h-${id}">${icon(ic)}<span>${esc(name)}</span></h2>
+      ${items.map(part).join('')}
+    </section>`).join('')}
   </article>`;
-  // A link to one answer (#/faq#budget) opens it.
+  // A link to one answer (#/faq#budget, #/faq#k-wt) opens it.
   const target = p.anchor && main.querySelector(`#${CSS.escape(p.anchor)}`);
-  target?.querySelector('details')?.setAttribute('open', '');
+  (target?.tagName === 'DETAILS' ? target : target?.querySelector(':scope > details'))?.setAttribute('open', '');
 }

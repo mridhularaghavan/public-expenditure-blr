@@ -25,6 +25,9 @@ const NAME = {
   foot: 'Footpaths and kerbs', drain: 'Drains', rd: 'Road, drains and footpaths',
 };
 
+// The matching kind of work on the FAQs page (#/faq#k-<id>).
+const KIND_ID = { asph: 'asph', wt: 'wt', conc: 'conc', pot: 'pot', foot: 'foot', drain: 'drain', rd: 'comp' };
+
 // Layers, top to bottom: [fill class, height px, name, what it does, note]
 const STACK = {
   asph: [
@@ -102,7 +105,7 @@ export function surfaceHtml(w) {
   const whyBody = why ? `<p>${esc(why[1])}</p><div class="lay-pm"><div><h4>For</h4><ul>${why[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>Against</h4><ul>${why[3].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>${why[4] ? `<p class="fine">${esc(why[4])}</p>` : ''}` : '';
   return `<section class="surface" aria-labelledby="sf-h">
     <h2 id="sf-h">How this surface works</h2>
-    <p class="hint"><b>${esc(NAME[k])}</b>, going by the name of the work. What was actually built, how much and in which layers is in the work’s Schedule B and Measurement Book.</p>
+    <p class="hint"><a class="textlink" href="#/how/k-${KIND_ID[k]}?from=${encodeURIComponent(location.hash)}"><b>${esc(NAME[k])}</b></a>, going by the name of the work. What was actually built, how much and in which layers is in the work’s Schedule B and Measurement Book.</p>
     <figure class="lay-fig">${pic}<figcaption>${esc(CAPT[k])}</figcaption></figure>
     ${why ? fold(esc(why[0]), whyBody) : ''}
   </section>`;

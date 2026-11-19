@@ -8,11 +8,11 @@
 //   #/coming[/<corp>]       awarded works by corporation
 //   #/map                   works near a place: a list beside a map
 //   #/big                   city totals
-//   #/how[/<slug>]          How it works: explainers; ?from=<route> returns there
-//                           (#/learn/... is the old name and still works)
+//   #/how[/<slug>]          an explainer: opens the FAQs page at that answer;
+//                           ?from=<route> returns there (#/learn/... also works)
 //   #/about                 About this site (footer link)
-//   #/faq                   FAQs: kinds of work by sector, roles, budget
-//   #/ask                   Ask about your ward (experimental; footer link)
+//   #/faq                   FAQs: every explainer and FAQ, in five groups
+//   #/ask[?q=A-D&ward=<key>] Ask about your ward: one sentence, two pills (no AI)
 //   #/q/<id>                a question
 //   #/sitemap               every page, in one list
 import { esc, notFound } from './ui.js';
@@ -20,7 +20,6 @@ import { SITE, reportHref } from './config.js';
 import { vWards } from './views/home.js';
 import { vWard } from './views/ward.js';
 import { vWork } from './views/work.js';
-import { vLearnList, vLearn } from './views/learn.js';
 import { vAbout } from './views/about.js';
 import { vComing } from './views/coming.js';
 import { vBig, vQuestion } from './views/big.js';
@@ -30,6 +29,7 @@ import { vFaq } from './views/faq.js';
 import { vAsk } from './views/ask.js';
 
 const main = document.getElementById('main');
+const howToFaq = (p, m) => { if (p.parts[1]) p.anchor = p.parts[1]; return vFaq(p, m); };
 
 function parse() {
   // Split before decoding: an encoded return route (?from=%23%2Fward%2F…)
@@ -50,8 +50,8 @@ const ROUTES = {
   // archive/homepage-explore-2026-11-10.
   '': [vBig, 'big'], big: [vBig, 'big'], map: [vMap, ''], about: [vAbout, 'about'],
   wards: [vWards, 'wards'], ward: [vWard, 'wards'], work: [vWork, ''], coming: [vComing, 'coming'],
-  how: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
-  learn: [(p, m) => (p.parts[1] ? vLearn : vLearnList)(p, m), ''],
+  // Explainers live on the FAQs page (19 Nov 2026). #/how/<slug> opens it at that answer.
+  how: [howToFaq, 'faq'], learn: [howToFaq, 'faq'],
   q: [vQuestion, ''], sitemap: [vSitemap, ''], faq: [vFaq, 'faq'], ask: [vAsk, ''],
 };
 
