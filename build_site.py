@@ -538,6 +538,11 @@ def main():
         return out
     rh, cc, sn, wo, ag = (load_csv(n) for n in ["01_road_history", "02_completion_certificate",
                                                  "03_sanction", "04_work_order_wo7", "05_agreement_wo6"])
+    # Hand fixes to "who asked for it", read by eye (pipeline/origin_corrections.json, 19 Nov 2026).
+    for fx in json.loads((HERE / "pipeline" / "origin_corrections.json").read_text())["corrections"]:
+        for x in sn.get(fx["job"], []):
+            if x.get("filename") == fx["file"] and s(x.get("request_source")) == fx["was"]:
+                x["request_source"] = None
     delivery = {r["job_number"]: r for r in json.loads(DELIVERY.read_text())}
 
     # Every contractor name we hold, uncut where possible, to complete names

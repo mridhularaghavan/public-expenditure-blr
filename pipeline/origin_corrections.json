@@ -1,0 +1,17 @@
+{
+  "about": "Hand fixes to 'who asked for it' (request_source) in data/lists/extracted/03_sanction.csv. build_site.py drops the request source of a listed row while it still equals 'was', so a re-read that changes the value turns the fix off by itself. Each paper was read by eye.",
+  "corrections": [
+    {"job": "054-23-000003", "file": "WO-2--44952678-AS.pdf", "was": "citizen or association",
+     "checked": "2026-11-19",
+     "finding": "Administrative sanction, 8 Sep 2022: standard approval, Rs 30 lakh from ward POW grant P-3726. No mention of citizens or a request. The reason text read by the model is not on this page."},
+    {"job": "226-23-000002", "file": "WO-1--52983899-Estimate.pdf", "was": "citizen or association",
+     "checked": "2026-11-19",
+     "finding": "Estimate, engineers' work note: areas added to BBMP after 2007 lack basic roads; work needed 'in the public interest'. That is the engineers' reason. No one is named as asking."},
+    {"job": "044-23-000002", "file": "WO-2--92698857-AS.pdf", "was": "citizen or association",
+     "checked": "2026-11-19",
+     "finding": "Administrative sanction, 15 Oct 2022: standard approval, Rs 36.07 crore under the CM's Amrutha Nagarothana grant (P-3877). No mention of public demand. The reason text read by the model is not on this page."},
+    {"job": "160-23-000002", "file": "WO-2--98940374-P 8---52451---AS.pdf", "was": "citizen or association",
+     "checked": "2026-11-19",
+     "finding": "Administrative sanction, 20 Sep 2022: the Assistant Executive Engineers asked for approval, under government order 544 MNY 2022(E) of 14 Sep 2022. East West Colony residents are not mentioned."}
+  ]
+}

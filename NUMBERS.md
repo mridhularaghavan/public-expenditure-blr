@@ -267,7 +267,7 @@ paying office (2,194). This is **not** the 2,133 road-job list (N2). Built by
 |---|---:|---|---|
 | N15 | 2,194 | Road works on the site (a job number plus its paying office) | `data/site/meta.json` |
 | N15r | 566 | Road works with their own sanction order read | of N15 |
-| N15s | 414 | Of those, orders that say who asked for the work | of N15r |
+| N15s | 413 | Of those, orders that say who asked for the work | of N15r |
 | N15a | 150 | Orders naming: An engineer inspected the site | of N15s |
 | N15b | 118 | Orders naming: Other | of N15s |
 | N15c | 79 | Orders naming: State government order | of N15s |
@@ -275,7 +275,7 @@ paying office (2,194). This is **not** the 2,133 road-job list (N2). Built by
 | N15e | 35 | Orders naming: Minister | of N15s |
 | N15f | 23 | Orders naming: MLA | of N15s |
 | N15g | 4 | Orders naming: Corporator | of N15s |
-| N15h | 2 | Orders naming: Citizens or residents' association | of N15s |
+| N15h | 0 | Orders naming: Citizens or residents' association | of N15s |
 | N15i | 1 | Orders naming: Mayor | of N15s |
 
 - One order can name more than one source, so N15a–i add up to more than N15s.
@@ -350,6 +350,7 @@ orders, not jobs, and not pages. AI reading; not human-reviewed.
 
 | Date | Change | Why |
 |---|---|---|
+| 19 Nov 2026 | N15s 414 → 413, N15h 2 → 0. The two "citizens or residents' association" reads were checked by eye against the papers (054-23-000003, 226-23-000002; also 044-23-000002 and 160-23-000002, not on the site). None of the papers says citizens asked; the model's reason text is not on three of them. Fixes in `pipeline/origin_corrections.json`. Other N15 groups not yet checked | Mridhula: remove the wrong citizen rows from the site, 19 Nov 2026 |
 | 17 Nov 2026 | N11 numbers unchanged. N11 promises now public on the Awarded works pages (`build_promises.py` → `data/site/promises.json`, 369 rows), each marked not checked by a person | Mridhula: show budget promises beside awarded tenders |
 | 17 Nov 2026 | Added N18, N18a, N18j: sanction orders that record a reason for the work. No existing number changed. Explainer "Funding and approval" now says "orders read", not "pages read" | The explainer quoted 301 of 963 without a fact-sheet entry. Approved by Mridhula, 17 Nov 2026 |
 | 17 Nov 2026 | N4 1,171 → 1,993, N4x 962 → 140, N5 989 → 1,719, N5a 1,591 → 2,211, N6 468 → 735, N8a 1,005 → 1,815, N8b 984 → 1,684, N8c 848 → 938, N8d 791 → 798. Source data unchanged; new documents read. Earlier runs took their file lists from `job_codes` only (1,001 of 2,133 jobs). The bills file (`payments_live`, column `files`) lists papers for every road job. `pipeline/bills_gap/` read WO-7, WO-6, WB-CC and WB-RH for the 962 N4x jobs: 2,179 files. The new tender links (267 jobs) use the WO-6 rule: 127 high, 118 medium, 22 low. N2, N3 unchanged | Crosscheck workbook showed papers listed for the 962 jobs. Approved by Mridhula, 17 Nov 2026 |
