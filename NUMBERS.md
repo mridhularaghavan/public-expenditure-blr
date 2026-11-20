@@ -204,23 +204,23 @@ drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N12 | 8,470 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
-| N12a | 4,221 | Works on the public site (a job number, split in two where two ward maps use the same number), six sectors | same |
-| N12b | 2,250 | Rs crore paid under payment category “GOKN - Ward” (334 works) | of N12 |
-| N12c | 1,050 | Rs crore paid under payment category “Corp_GOK Fund” (274 works) | of N12 |
-| N12d | 993 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (174 works) | of N12 |
-| N12e | 767 | Rs crore paid under payment category “Amrutha Nagrothana” (192 works) | of N12 |
+| N12 | 8,586 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
+| N12a | 4,246 | Works on the public site (a job number, split in two where two ward maps use the same number), six sectors | same |
+| N12b | 2,269 | Rs crore paid under payment category “GOKN - Ward” (337 works) | of N12 |
+| N12c | 1,071 | Rs crore paid under payment category “Corp_GOK Fund” (281 works) | of N12 |
+| N12d | 1,000 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (175 works) | of N12 |
+| N12e | 778 | Rs crore paid under payment category “Amrutha Nagrothana” (200 works) | of N12 |
 | N12f | 670 | Rs crore paid under payment category “Corp_Corporation Fund” (1,233 works) | of N12 |
-| N12g | 286 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (61 works) | of N12 |
-| N12h | 2,455 | Rs crore paid under payment categories outside the top six (2,896 works) | of N12 |
+| N12g | 289 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (62 works) | of N12 |
+| N12h | 2,510 | Rs crore paid under payment categories outside the top six (2,903 works) | of N12 |
 | N12i | 58 | Payment categories printed on the bills of N12a | of N12a |
-| N12j | 4,145 | Rs crore paid from budget head P3877 (317 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12j | 4,202 | Rs crore paid from budget head P3877 (330 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12k | 1,367 | Rs crore paid from budget head P3879 (90 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12l | 560 | Rs crore paid from budget head P3726 (1,868 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12l | 561 | Rs crore paid from budget head P3726 (1,864 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12m | 331 | Rs crore paid from budget head P3867 (26 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12n | 284 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12o | 230 | Rs crore paid from budget head P3803 (96 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12p | 1,553 | Rs crore paid from budget heads outside the top six (1,766 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12o | 256 | Rs crore paid from budget head P3803 (98 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12p | 1,586 | Rs crore paid from budget heads outside the top six (1,774 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12q | 64 | Budget heads printed on the bills of N12a | of N12a |
 
 - Counted bill by bill. A work paid from two heads splits across them, so
@@ -324,12 +324,12 @@ bill, so heads add up to N17.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N17 | 323 | Rs crore gross paid in bills, park works on the site | `data/site/meta.json` |
-| N17a | 246 | Rs crore paid to park works from budget head P3877 Amrutha Nagarothana (27 works) | of N17 |
-| N17b | 28 | Rs crore paid to park works from budget head P3803 15th Finance Commission (20 works) | of N17 |
-| N17c | 23 | Rs crore paid to park works from budget head P3918 Brand Bengaluru – Green Bengaluru (26 works) | of N17 |
-| N17d | 26 | Rs crore paid to park works from the other 13 budget heads (84 works) | of N17 |
-| N17e | 26 | Park works paid from P3918, all with a 2024-25 job number | of N17c |
+| N17 | 389 | Rs crore gross paid in bills, park works on the site | `data/site/meta.json` |
+| N17a | 290 | Rs crore paid to park works from budget head P3877 Amrutha Nagarothana (38 works) | of N17 |
+| N17b | 49 | Rs crore paid to park works from budget head P3803 15th Finance Commission (21 works) | of N17 |
+| N17c | 23 | Rs crore paid to park works from budget head P3918 Brand Bengaluru – Green Bengaluru (27 works) | of N17 |
+| N17d | 27 | Rs crore paid to park works from the other 14 budget heads (88 works) | of N17 |
+| N17e | 27 | Park works paid from P3918, all with a 2024-25 job number | of N17c |
 
 - The ₹35 crore Brand Bengaluru allotment printed in the 2024-25 sanction
   orders is **not** a quoted number. It is an allotment, not money paid.
@@ -371,6 +371,7 @@ ward. The payments file marks these `ward_scheme` "special". Source:
 
 | Date | Change | Why |
 |---|---|---|
+| 20 Nov 2026 | N12 8,470 → 8,586, N12a 4,221 → 4,246, N12b 2,250 → 2,269, N12c 1,050 → 1,071, N12d 993 → 1,000, N12e 767 → 778, N12g 286 → 289, N12h 2,455 → 2,510, N12j 4,145 → 4,202, N12l 560 → 561, N12o 230 → 256, N12p 1,553 → 1,586, N17 323 → 389, N17a 246 → 290, N17b 28 → 49, N17d 26 → 27. N17d now "14 other" budget heads. N17e 26 → 27. Source data unchanged. 26 jobs fell between the two sector lists: the 31 Oct list put them outside the site sectors, the 8 Nov list calls them parks or lakes. The build now takes parks and lakes from the 8 Nov list for those jobs. 25 added (17 parks, 8 lakes); `308-25-000051` (leaf composting units) is waste, not parks (`data/lists/sector_overrides.csv`). N1, N2 (2,133) unchanged | Mridhula: why 4,581 jobs do not add up to 4,221 works; add the missed parks and lakes jobs, 20 Nov 2026 |
 | 20 Nov 2026 | N15s 413 → 330; N15a 150 → 196, N15b 118 → 0, N15c 79 → 91, N15d 79 → 3, N15e 35 → 50, N15f 23 → 52, N15g 4 → 0. Groups now from the two-pass re-read of the 506 labelled sanction papers (504 agree, 2 disagree and show nothing). "Minister and MLA" counts under both N15e and N15f. Administrator (89 papers) and Commissioner delegation orders (15) are approvals, not requests, so not stated. N15, N15r unchanged | Mridhula: QA re-read done on the other Mac; show Administrator and Commissioner as not stated, 20 Nov 2026 |
 | 20 Nov 2026 | Added N19: road jobs whose bills name a city-wide office, not a ward (202 of 2,133). No existing number changed | Demo slide on what we could not establish. Approved by Mridhula, 20 Nov 2026 |
 | 19 Nov 2026 | N15s 414 → 413, N15h 2 → 0. The two "citizens or residents' association" reads were checked by eye against the papers (054-23-000003, 226-23-000002; also 044-23-000002 and 160-23-000002, not on the site). None of the papers says citizens asked; the model's reason text is not on three of them. Fixes in `pipeline/origin_corrections.json`. Other N15 groups not yet checked | Mridhula: remove the wrong citizen rows from the site, 19 Nov 2026 |

@@ -316,7 +316,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/05_works.csv`](processed/05_works.csv)
 - **Each row is a work: a job number, split by ward scheme where one number is two works.**
-- **Rows in this build:** 4,221
+- **Rows in this build:** 4,246
 - **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts
@@ -366,7 +366,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/06_work_wards.csv`](processed/06_work_wards.csv)
 - **Each row is one work × one 2025 ward that overlaps its old ward.**
-- **Rows in this build:** 11,732
+- **Rows in this build:** 11,782
 - **Data as of:** bills to 31 Jul 2026
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
@@ -387,7 +387,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/07_work_timeline.csv`](processed/07_work_timeline.csv)
 - **Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).**
-- **Rows in this build:** 20,857
+- **Rows in this build:** 20,920
 - **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini), KPPP tenders
 - **Derives from:** blr-municipal-accounts, blr-tenders-bids
@@ -420,7 +420,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/08_bills.csv`](processed/08_bills.csv)
 - **Each row is one paid bill of a work.**
-- **Rows in this build:** 8,253
+- **Rows in this build:** 8,316
 - **Data as of:** bills to 31 Jul 2026 (first 19 Aug 2022)
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
@@ -500,7 +500,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/10_documents_part01.csv`](processed/10_documents_part01.csv), [`processed/10_documents_part02.csv`](processed/10_documents_part02.csv), [`processed/10_documents_part03.csv`](processed/10_documents_part03.csv)
 - **Each row is one BBMP document file listed for a work.**
-- **Rows in this build:** 159,142
+- **Rows in this build:** 160,294
 - **Data as of:** bills to 31 Jul 2026
 - **Source:** BBMP IFMS bills and payments, BBMP job codes workbook (document lists)
 - **Derives from:** blr-municipal-accounts
@@ -521,7 +521,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/11_funding_and_origin.csv`](processed/11_funding_and_origin.csv)
 - **Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.**
-- **Rows in this build:** 4,614
+- **Rows in this build:** 4,639
 - **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts

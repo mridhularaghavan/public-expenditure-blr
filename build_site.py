@@ -526,6 +526,12 @@ def main():
     nxt = pd.read_csv(SECTOR_LIST, dtype=str).set_index("job_number").primary_sector.map(SECTOR_NEXT)
     fill = jl.sector.isna()
     jl.loc[fill, "sector"] = jl.loc[fill, "job_number"].map(nxt)
+    # Jobs the 31 Oct list puts outside the site's sectors but the 8 Nov list
+    # calls parks or lakes fell between the two lists (26 jobs, found 20 Nov 2026).
+    # Take parks and lakes from the 8 Nov list for those. Hand fixes still apply.
+    late = pd.read_csv(SECTOR_LIST, dtype=str).set_index("job_number").primary_sector.map(SECTOR_OF)
+    fill = jl.sector.isna()
+    jl.loc[fill, "sector"] = jl.loc[fill, "job_number"].map(late.where(late.isin(["parks", "lakes"])))
     # A job number shared by two works keeps its place even when the job's
     # sector is off the site: each work is read on its own below (twin_sectors.py).
     twin = jl.ward_scheme.fillna("").str.contains(r"\|\|")
