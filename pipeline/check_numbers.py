@@ -175,6 +175,21 @@ N16_LINES = [
 EXPECTED.update({f"{i} {corp} per ward, rupees (p{pg}, para {para})": rs for i, corp, pg, para, _, rs in N16_LINES})
 
 
+# N20/N21: the 4,581 jobs (N1) against the site (N12a, N12), by sector (20 Nov 2026, demo slide).
+N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2194, 5778), ('N20c', 'N20i', 'drains', 'Drains', 719, 1644), ('N20d', 'N20j', 'water', 'Water supply', 416, 251), ('N20e', 'N20k', 'streetlights', 'Streetlights', 381, 163), ('N20f', 'N20l', 'parks', 'Parks', 174, 389), ('N20g', 'N20m', 'lakes', 'Lakes', 362, 362)]
+N21_CATS = [('N21a', 'N21g', 'Buildings and public facilities', 'Buildings and public facilities', 305, 442), ('N21b', 'N21h', 'Labour, vehicles and operations', 'Labour, vehicles and operations', 97, 33), ('N21c', 'N21i', 'Other or unclear', 'Other or unclear', 72, 53), ('N21d', 'N21j', 'Waste, sanitation and debris', 'Waste, sanitation and debris', 65, 38), ('N21e', 'N21k', 'Roads and footpaths (not in v1 road list)', 'Road work the v1 list missed', 19, 37), ('N21f', 'N21l', 'Consultancy and surveys', 'Consultancy and surveys', 2, 16)]
+EXPECTED.update({
+    "N20 job numbers on the site": 4021,
+    "N20a extra works: job numbers shown as two works": 225,
+    **{f"{a} works on the site: {lab}": w for a, _, _, lab, w, _ in N20_SECTORS},
+    **{f"{b} Rs crore, works on the site: {lab}": cr for _, b, _, lab, _, cr in N20_SECTORS},
+    "N20n Rs crore, other half of shared job numbers, off the site": 150,
+    "N21 job numbers not on the site": 560,
+    "N21r Rs crore paid to job numbers not on the site": 619,
+    **{f"{a} jobs not on the site: {lab}": j for a, _, _, lab, j, _ in N21_CATS},
+    **{f"{b} Rs crore, jobs not on the site: {lab}": cr for _, b, _, lab, _, cr in N21_CATS},
+})
+
 def count() -> dict[str, int]:
     c = {}
     cat = pd.read_csv(TOP / "out" / "road_job_list" / "job_categories_v1.csv", dtype=str)
@@ -333,6 +348,31 @@ def count() -> dict[str, int]:
         m = re.search(r"(?:₹|Rs\.?)\s*([\d.]+)\s*(crore|lakh)", phrase, re.I)
         c[f"{i} {corp} per ward, rupees (p{pg}, para {para})"] = (
             round(float(m.group(1)) * (1e7 if m.group(2).lower() == "crore" else 1e5)) if hit and m else None)
+
+    # N20/N21: the 4,581 jobs against the site works, by sector.
+    w5 = pd.read_csv(MAP / "data" / "processed" / "05_works.csv", dtype={"job_number": str, "paid_rs": float})
+    sl = pd.read_csv(MAP / "data" / "lists" / "sector_job_list_v1.csv", dtype=str)
+    sl["p"] = pd.to_numeric(sl.gross_paid_rs)
+    fix = {"waste": "Waste, sanitation and debris", "buildings": "Buildings and public facilities", "other": "Other or unclear"}
+    ov = pd.read_csv(MAP / "data" / "lists" / "sector_overrides.csv", dtype=str)
+    ov = {r.key: fix[r.sector] for r in ov.itertuples() if "~" not in r.key and r.sector in fix}
+    on = set(w5.job_number)
+    c["N20 job numbers on the site"] = len(on)
+    c["N20a extra works: job numbers shown as two works"] = len(w5) - len(on)
+    for a, b, k, lab, _, _ in N20_SECTORS:
+        s = w5[w5.sector == k]
+        c[f"{a} works on the site: {lab}"] = len(s)
+        c[f"{b} Rs crore, works on the site: {lab}"] = round(s.paid_rs.sum() / 1e7)
+    c["N20n Rs crore, other half of shared job numbers, off the site"] = round((sl[sl.job_number.isin(on)].p.sum() - w5.paid_rs.sum()) / 1e7)
+    off = sl[~sl.job_number.isin(on)].copy()
+    off["cat"] = [ov.get(j, s) for j, s in zip(off.job_number, off.primary_sector)]
+    c["N21 job numbers not on the site"] = len(off)
+    c["N21r Rs crore paid to job numbers not on the site"] = round(off.p.sum() / 1e7)
+    for a, b, k, lab, _, _ in N21_CATS:
+        s = off[off.cat == k]
+        c[f"{a} jobs not on the site: {lab}"] = len(s)
+        c[f"{b} Rs crore, jobs not on the site: {lab}"] = round(s.p.sum() / 1e7)
+    c["_N21 cats"] = set(off.cat) - {k for _, _, k, _, _, _ in N21_CATS}
     return c
 
 
@@ -358,6 +398,9 @@ def main():
     assert got["N18a of which the order records a reason"] <= got["N18 sanction orders read that are the job's own work"]
     assert got["N18j road jobs these orders cover"] <= got["N2 road jobs"]
     assert got["N19 road jobs whose bills name a city-wide office, not a ward"] <= got["N2 road jobs"]
+    assert got["N20 job numbers on the site"] + got["N21 job numbers not on the site"] == got["N1 job numbers in payments, FY 2023-26"], "N20 + N21 must equal N1"
+    assert got["N20 job numbers on the site"] + got["N20a extra works: job numbers shown as two works"] == got["N12a works on the site"]
+    assert not got["_N21 cats"], f"N21 misses categories: {got['_N21 cats']}"
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 

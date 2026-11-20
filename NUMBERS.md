@@ -361,6 +361,49 @@ ward. The payments file marks these `ward_scheme` "special". Source:
 - It means **the bills name no ward**. It does not mean the work has no
   location: a Road History sheet or another document may still place it.
 
+## The 4,581 jobs against the site, by sector (demo slide)
+
+Added 20 Nov 2026. Accounts for N1 (4,581 job numbers) against N12a (works on
+the site) and N12 (Rs crore). Site side: `data/processed/05_works.csv`. Jobs
+not on the site: `data/lists/sector_job_list_v1.csv` primary sector, with the
+hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N20 | 4,021 | Job numbers on the site | of N1 |
+| N20a | 225 | Extra works: job numbers shown as two works, because two ward maps use the same number | N20 + N20a = N12a |
+| N20b | 2,194 | Works on the site: Roads (roads, footpaths, and mixed road packages that also include drains, lights or buildings) | of N12a |
+| N20c | 719 | Works on the site: Drains (storm-water drains and flood control, on their own) | of N12a |
+| N20d | 416 | Works on the site: Water supply (water supply and borewells) | of N12a |
+| N20e | 381 | Works on the site: Streetlights (streetlights, electrical works and signs) | of N12a |
+| N20f | 174 | Works on the site: Parks (parks, trees, landscaping and playgrounds) | of N12a |
+| N20g | 362 | Works on the site: Lakes (lakes and water bodies, such as temple tanks) | of N12a |
+| N20h | 5,778 | Rs crore paid, works on the site: Roads | of N12 |
+| N20i | 1,644 | Rs crore paid, works on the site: Drains | of N12 |
+| N20j | 251 | Rs crore paid, works on the site: Water supply | of N12 |
+| N20k | 163 | Rs crore paid, works on the site: Streetlights | of N12 |
+| N20l | 389 | Rs crore paid, works on the site: Parks (= N17) | of N12 |
+| N20m | 362 | Rs crore paid, works on the site: Lakes | of N12 |
+| N20n | 150 | Rs crore paid to the other work of a shared job number, where that work is off the site | outside N12 |
+| N21 | 560 | Job numbers not on the site (sectors not read yet) | of N1 |
+| N21r | 619 | Rs crore paid to those jobs | outside N12 |
+| N21a | 305 | Jobs not on the site: Buildings and public facilities | of N21 |
+| N21b | 97 | Jobs not on the site: Labour, vehicles and operations | of N21 |
+| N21c | 72 | Jobs not on the site: Other or unclear | of N21 |
+| N21d | 65 | Jobs not on the site: Waste, sanitation and debris | of N21 |
+| N21e | 19 | Jobs not on the site: Road work the v1 list missed | of N21 |
+| N21f | 2 | Jobs not on the site: Consultancy and surveys | of N21 |
+| N21g | 442 | Rs crore, jobs not on the site: Buildings and public facilities | of N21r |
+| N21h | 33 | Rs crore, jobs not on the site: Labour, vehicles and operations | of N21r |
+| N21i | 53 | Rs crore, jobs not on the site: Other or unclear | of N21r |
+| N21j | 38 | Rs crore, jobs not on the site: Waste, sanitation and debris | of N21r |
+| N21k | 37 | Rs crore, jobs not on the site: Road work the v1 list missed | of N21r |
+| N21l | 16 | Rs crore, jobs not on the site: Consultancy and surveys | of N21r |
+
+- Jobs: N20 + N21 = N1 (4,021 + 560 = 4,581).
+- Money: N12 + N20n + N21r = Rs 9,356 crore paid to all 4,581 jobs (8,586 + 150 + 619 = 9,355, rounding).
+- Rs crore per row is rounded, so rows may differ from the total by 1.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -371,6 +414,7 @@ ward. The payments file marks these `ward_scheme` "special". Source:
 
 | Date | Change | Why |
 |---|---|---|
+| 20 Nov 2026 | Added N20–N20n and N21–N21l: the 4,581 jobs (N1) against the site works (N12a) and money (N12), by sector. No existing number changed | Demo slide "Sorting works into sectors". Asked for by Mridhula, 20 Nov 2026 |
 | 20 Nov 2026 | N12 8,470 → 8,586, N12a 4,221 → 4,246, N12b 2,250 → 2,269, N12c 1,050 → 1,071, N12d 993 → 1,000, N12e 767 → 778, N12g 286 → 289, N12h 2,455 → 2,510, N12j 4,145 → 4,202, N12l 560 → 561, N12o 230 → 256, N12p 1,553 → 1,586, N17 323 → 389, N17a 246 → 290, N17b 28 → 49, N17d 26 → 27. N17d now "14 other" budget heads. N17e 26 → 27. Source data unchanged. 26 jobs fell between the two sector lists: the 31 Oct list put them outside the site sectors, the 8 Nov list calls them parks or lakes. The build now takes parks and lakes from the 8 Nov list for those jobs. 25 added (17 parks, 8 lakes); `308-25-000051` (leaf composting units) is waste, not parks (`data/lists/sector_overrides.csv`). N1, N2 (2,133) unchanged | Mridhula: why 4,581 jobs do not add up to 4,221 works; add the missed parks and lakes jobs, 20 Nov 2026 |
 | 20 Nov 2026 | N15s 413 → 330; N15a 150 → 196, N15b 118 → 0, N15c 79 → 91, N15d 79 → 3, N15e 35 → 50, N15f 23 → 52, N15g 4 → 0. Groups now from the two-pass re-read of the 506 labelled sanction papers (504 agree, 2 disagree and show nothing). "Minister and MLA" counts under both N15e and N15f. Administrator (89 papers) and Commissioner delegation orders (15) are approvals, not requests, so not stated. N15, N15r unchanged | Mridhula: QA re-read done on the other Mac; show Administrator and Commissioner as not stated, 20 Nov 2026 |
 | 20 Nov 2026 | Added N19: road jobs whose bills name a city-wide office, not a ward (202 of 2,133). No existing number changed | Demo slide on what we could not establish. Approved by Mridhula, 20 Nov 2026 |
