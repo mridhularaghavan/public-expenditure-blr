@@ -1,0 +1,2239 @@
+{
+ "name": "ped-bengaluru-public-works",
+ "title": "Public Works Bengaluru: processed data",
+ "description": "What the public site shows, one CSV per entity, for all 369 wards. Private; see DATA.md.",
+ "version": "2026-11-19",
+ "created": "2026-11-19",
+ "homepage": "https://public-expenditure.vercel.app",
+ "x_licence_status": "Not released. The repo is private. If released, parts derived from Vonter's databases must be released under ODbL (share-alike).",
+ "contributors": [
+  {
+   "title": "Janaagraha",
+   "role": "publisher"
+  },
+  {
+   "title": "Vonter (Vivek Matthew)",
+   "role": "contributor",
+   "path": "https://github.com/Vonter"
+  }
+ ],
+ "sources": [
+  {
+   "name": "ifms",
+   "title": "BBMP IFMS bills and payments",
+   "path": "https://github.com/Vonter/blr-municipal-accounts",
+   "x_endpoint": "IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter)",
+   "x_file": "2. payments-2026-07-30.xlsx → data/payments_live.parquet",
+   "x_data_as_of": "bills to 31 Jul 2026",
+   "x_licence": "ODbL 1.0"
+  },
+  {
+   "name": "job-codes",
+   "title": "BBMP job codes workbook (document lists)",
+   "path": "",
+   "x_endpoint": "to confirm",
+   "x_file": "3. BBMP_job_codes_merged.xlsx",
+   "x_data_as_of": "30 Jul 2026",
+   "x_licence": "to confirm"
+  },
+  {
+   "name": "bbmp-documents",
+   "title": "BBMP work documents (PDF scans), read by a model (Gemini)",
+   "path": "https://accounts.bbmp.gov.in/vssIFMS/Files1/",
+   "x_endpoint": "`accounts.bbmp.gov.in/vssIFMS/Files1/{file name}`",
+   "x_file": "pipeline/ runs; data/lists/extracted/",
+   "x_data_as_of": "read to 17 Nov 2026",
+   "x_licence": "public record"
+  },
+  {
+   "name": "kppp",
+   "title": "KPPP tenders",
+   "path": "https://github.com/Vonter/blr-tenders-bids",
+   "x_endpoint": "kppp.karnataka.gov.in, via blr-tenders-bids (Vonter) and TenderSir (tender-sir.data.vonter.in/tenders/tenders.parquet)",
+   "x_file": "data/tenders_2026-11-01.parquet",
+   "x_data_as_of": "awards to 31 Oct 2026; checked to 8 Nov 2026",
+   "x_licence": "ODbL 1.0"
+  },
+  {
+   "name": "kppp-files",
+   "title": "KPPP tender files (time allowed, repair period), read by a model",
+   "path": "https://kppp.karnataka.gov.in",
+   "x_endpoint": "kppp.karnataka.gov.in tender documents",
+   "x_file": "pipeline/nit_period_awarded/",
+   "x_data_as_of": "awards to 31 Oct 2026",
+   "x_licence": "public record"
+  },
+  {
+   "name": "opencity-369",
+   "title": "OpenCity GBA 369-ward map (2025)",
+   "path": "https://data.opencity.in",
+   "x_endpoint": "OpenCity data portal",
+   "x_file": "data/boundaries/opencity_GBA_369_wards.geojson",
+   "x_data_as_of": "2025 map; copy 28 Oct 2026",
+   "x_licence": "to confirm"
+  },
+  {
+   "name": "opencity-225",
+   "title": "OpenCity BBMP Final Wards Map – 2023 (225 wards)",
+   "path": "https://data.opencity.in",
+   "x_endpoint": "OpenCity data portal",
+   "x_file": "data/boundaries/opencity_BBMP_225_wards_2023.geojson",
+   "x_data_as_of": "2023 map; copy 31 Oct 2026",
+   "x_licence": "to confirm"
+  },
+  {
+   "name": "datameet-198-243",
+   "title": "DataMeet Bangalore ward maps (198 and 243 wards)",
+   "path": "https://github.com/datameet/Municipal_Spatial_Data",
+   "x_endpoint": "DataMeet Municipal_Spatial_Data repo",
+   "x_file": "data/boundaries/datameet_*.geojson",
+   "x_data_as_of": "198: 2012 map; 243: 2022 delimitation; copy 28 Oct 2026",
+   "x_licence": "CC BY-SA 2.5 India"
+  },
+  {
+   "name": "osm",
+   "title": "OpenStreetMap streets",
+   "path": "https://www.openstreetmap.org",
+   "x_endpoint": "OSM extract",
+   "x_file": "data/osm_segment_streets.json",
+   "x_data_as_of": "30 Oct 2026",
+   "x_licence": "ODbL 1.0"
+  }
+ ],
+ "x_vocabularies": {
+  "review_status": {
+   "source record": "Copied from a BBMP or KPPP table. Not read by AI.",
+   "source record, rule checked": "Copied from a table, and a fixed rule checked it (e.g. bill amount and date from the payments table).",
+   "public map": "From a published ward map. Not extracted by us.",
+   "derived by rule": "Worked out from other rows by a fixed rule (formula in 'Derived fields').",
+   "AI read, not checked": "A model read it from a scanned document. No rule checked it.",
+   "AI read, rule checked": "A model read it, and a fixed rule checked it. Not a person.",
+   "AI read, failed rule check": "A model read it, and a rule found a problem (e.g. road stretch length does not match the printed length).",
+   "human reviewed": "A person checked it. None yet."
+  },
+  "kppp_tender_status": [
+   "Published",
+   "Under Evaluation",
+   "Evaluation Completed",
+   "Evaluation Suspended",
+   "Awarded",
+   "No Bids Received",
+   "Recalled",
+   "Retendered",
+   "Closed"
+  ]
+ },
+ "resources": [
+  {
+   "name": "ac",
+   "path": "processed/01_acs.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is an assembly constituency (AC).",
+   "x_data_as_of": "OpenCity GBA 369-ward map (2025); copy of 28 Oct 2026",
+   "x_sources": [
+    "opencity-369"
+   ],
+   "x_derived_from": [],
+   "x_review_status": "public map",
+   "schema": {
+    "fields": [
+     {
+      "name": "ac_no",
+      "type": "string",
+      "description": "Assembly constituency number. Primary key.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ac_name",
+      "type": "string",
+      "description": "AC name in English.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ac_name_kn",
+      "type": "string",
+      "description": "AC name in Kannada.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "corporation",
+      "type": "string",
+      "description": "City corporation(s) holding the AC's wards, pipe-separated. An AC can span two corporations (e.g. 155 Dasarahalli: West and North).",
+      "x_source": "OpenCity GBA 369-ward map (2025)",
+      "x_format": "North, East, Central, South, West; pipe-separated"
+     },
+     {
+      "name": "wards",
+      "type": "integer",
+      "description": "Number of 2025 wards in the AC.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "area_km2",
+      "type": "number",
+      "description": "Sum of ward areas.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "km²"
+     },
+     {
+      "name": "ward_keys",
+      "type": "string",
+      "description": "The AC's ward_keys, pipe-separated.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "ac_no"
+    ]
+   }
+  },
+  {
+   "name": "ward",
+   "path": "processed/02_wards.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is a 2025 ward (369-ward GBA map).",
+   "x_data_as_of": "same",
+   "x_sources": [
+    "opencity-369"
+   ],
+   "x_derived_from": [],
+   "x_review_status": "public map",
+   "schema": {
+    "fields": [
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "2025 ward id. Primary key. Corporation + ward number.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "e.g. central-1"
+     },
+     {
+      "name": "corporation",
+      "type": "string",
+      "description": "City corporation.",
+      "x_source": "OpenCity GBA 369-ward map (2025)",
+      "constraints": {
+       "enum": [
+        "North",
+        "East",
+        "Central",
+        "South",
+        "West"
+       ]
+      }
+     },
+     {
+      "name": "ward_no",
+      "type": "integer",
+      "description": "Ward number inside its corporation. Not unique city-wide.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ward_name",
+      "type": "string",
+      "description": "Ward name in English.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ward_name_kn",
+      "type": "string",
+      "description": "Ward name in Kannada.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ac_no",
+      "type": "string",
+      "description": "AC the ward belongs to. Joins 01_acs.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ac_name",
+      "type": "string",
+      "description": "AC name.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "zone",
+      "type": "string",
+      "description": "Administrative zone name.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "area_km2",
+      "type": "number",
+      "description": "Ward area.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "km²"
+     },
+     {
+      "name": "centroid_lat",
+      "type": "number",
+      "description": "Centre point of the ward, latitude. For labels and zoom only.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "WGS84"
+     },
+     {
+      "name": "centroid_lon",
+      "type": "number",
+      "description": "Centre point of the ward, longitude.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "WGS84"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "ward_key"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "ac_no",
+      "reference": {
+       "resource": "ac",
+       "fields": "ac_no"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "ward_boundary",
+   "path": "processed/03_ward_boundaries.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is the outline of one 2025 ward.",
+   "x_data_as_of": "same",
+   "x_sources": [
+    "opencity-369"
+   ],
+   "x_derived_from": [],
+   "x_review_status": "public map",
+   "schema": {
+    "fields": [
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "Joins 02_wards.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "boundary_wkt",
+      "type": "string",
+      "description": "Ward outline as WKT MULTIPOLYGON, longitude first. Public map, not extracted by us.",
+      "x_source": "OpenCity GBA 369-ward map (2025)",
+      "x_format": "WGS84 (EPSG:4326)"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "ward_key"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "ward_key",
+      "reference": {
+       "resource": "ward",
+       "fields": "ward_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "old_ward_overlap",
+   "path": "processed/04_old_ward_overlap.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one old ward × one 2025 ward that it overlaps.",
+   "x_data_as_of": "maps as above; computed 31 Oct 2026",
+   "x_sources": [
+    "datameet-198-243",
+    "opencity-225",
+    "opencity-369"
+   ],
+   "x_derived_from": [],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "old_scheme",
+      "type": "string",
+      "description": "Which old ward map the old ward number belongs to. Bills carry an old ward number; it means nothing without the scheme.",
+      "x_source": "DataMeet 198 and 243 maps; OpenCity 225 map",
+      "constraints": {
+       "enum": [
+        "198",
+        "225",
+        "243"
+       ]
+      }
+     },
+     {
+      "name": "old_ward_no",
+      "type": "string",
+      "description": "Old ward number in that scheme.",
+      "x_source": "same"
+     },
+     {
+      "name": "old_ward_name",
+      "type": "string",
+      "description": "Old ward name.",
+      "x_source": "same"
+     },
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "2025 ward that overlaps the old ward. Joins 02_wards.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "pct_of_old_ward",
+      "type": "number",
+      "description": "Share of the OLD ward's area that lies in this 2025 ward. Drives the more-than-half rule.",
+      "x_source": "Computed by Janaagraha (25 m grid overlap, build_ward_overlap.py)",
+      "x_format": "0-100"
+     },
+     {
+      "name": "pct_of_new_ward",
+      "type": "number",
+      "description": "Share of the 2025 ward's area covered by this old ward.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "0-100"
+     },
+     {
+      "name": "old_ward_outside_city_pct",
+      "type": "number",
+      "description": "Share of the old ward that no 2025 ward covers.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "0-100"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "ward_key",
+      "reference": {
+       "resource": "ward",
+       "fields": "ward_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "work",
+   "path": "processed/05_works.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is a work: a job number, split by ward scheme where one number is two works.",
+   "x_data_as_of": "bills to 31 Jul 2026; documents read to 17 Nov 2026",
+   "x_sources": [
+    "ifms",
+    "bbmp-documents"
+   ],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Work id. Primary key. The job number, plus '~scheme' when one job number is used by two works on different ward maps.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "e.g. 062-23-000001 or 001-23-000001~198"
+     },
+     {
+      "name": "job_number",
+      "type": "string",
+      "description": "BBMP job number: old ward - financial year - serial. NOT unique on its own.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "NNN-YY-NNNNNN"
+     },
+     {
+      "name": "sector",
+      "type": "string",
+      "description": "Sector used on the platform. Footpaths are inside roads.",
+      "x_source": "Computed by Janaagraha (rules on bill text + hand fixes)",
+      "constraints": {
+       "enum": [
+        "roads",
+        "drains",
+        "streetlights",
+        "water",
+        "parks",
+        "lakes"
+       ]
+      }
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Work name as written on the bills.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "paid = bills paid, no completion record; finished = completion recorded; guarantee = finished and repair period (DLP) still running. DLP is a repair duty, not construction.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "paid",
+        "finished",
+        "guarantee"
+       ]
+      }
+     },
+     {
+      "name": "contractor",
+      "type": "string",
+      "description": "Contractor name. Completed from documents where the payment system cut it.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026); Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "contractor_name_cut_in_source",
+      "type": "boolean",
+      "description": "The payment system cut the name and we could not complete it.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "paid_rs",
+      "type": "integer",
+      "description": "Total gross amount of paid bills.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "rupees"
+     },
+     {
+      "name": "bills_paid",
+      "type": "integer",
+      "description": "Number of paid bills.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "bills_unpaid",
+      "type": "integer",
+      "description": "Bills recorded with no payment date yet.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "completion_date",
+      "type": "date",
+      "description": "Date on the completion certificate.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "dlp_end_date",
+      "type": "date",
+      "description": "End of the defect liability (repair) period.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "dlp_source",
+      "type": "string",
+      "description": "documented = printed on a document; calculated = completion date + repair period from the agreement.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "documented",
+        "calculated"
+       ]
+      }
+     },
+     {
+      "name": "repair_period",
+      "type": "string",
+      "description": "Repair period stated in the agreement.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "time_allowed",
+      "type": "string",
+      "description": "Time allowed to finish the work, as stated.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "tender_number",
+      "type": "string",
+      "description": "KPPP tender number linked to the work. Blank = not linked. Blank does NOT mean the work had no tender.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini) (WO-7, WO-6, WO-9, text)",
+      "x_format": "e.g. BBMP/2022-23/OW/WORK_INDENT51940"
+     },
+     {
+      "name": "tender_link_method",
+      "type": "string",
+      "description": "How the tender was linked.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "tender_link_confidence",
+      "type": "string",
+      "description": "Confidence of the tender link. Show low as a candidate, never as fact.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "high",
+        "medium",
+        "low"
+       ]
+      }
+     },
+     {
+      "name": "tender_kppp_url",
+      "type": "string",
+      "description": "Link to the tender page, when known.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "x_format": "URL"
+     },
+     {
+      "name": "old_ward_scheme",
+      "type": "string",
+      "description": "Ward map of the old ward on the bills. 'special' is a BBMP department (CE Lakes, CE Major Roads ...), not a place: such works have no ward.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "constraints": {
+       "enum": [
+        "198",
+        "225",
+        "243",
+        "special"
+       ]
+      }
+     },
+     {
+      "name": "old_ward_no",
+      "type": "string",
+      "description": "Old ward number on the bills.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "old_ward_name",
+      "type": "string",
+      "description": "Old ward name on the bills.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "old_zone",
+      "type": "string",
+      "description": "Zone on the bills.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "lake_name",
+      "type": "string",
+      "description": "Lake the work belongs to (lakes only).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "owned_by_ac",
+      "type": "string",
+      "description": "AC(s) where a ward holds more than half of the work's old ward. Blank = no ward holds more than half, or no ward (special scheme, or old ward outside the 2025 map).",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "pipe-separated ac_no"
+     },
+     {
+      "name": "location_level",
+      "type": "string",
+      "description": "Finest place we can show. segment = at least one road line passes the checks in 09; ward = show in the ward list only.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "segment",
+        "ward"
+       ]
+      }
+     },
+     {
+      "name": "has_tender_link",
+      "type": "boolean",
+      "description": "Chain link 1: a tender is linked.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "has_start_record",
+      "type": "boolean",
+      "description": "Chain link 2: work order, agreement or start date on file.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "has_paid_bill",
+      "type": "boolean",
+      "description": "Chain link 3: at least one bill paid.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "has_completion_date",
+      "type": "boolean",
+      "description": "Chain link 4: completion date on file.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "has_dlp_end_date",
+      "type": "boolean",
+      "description": "Chain link 5: repair-period end date on file.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "has_full_story",
+      "type": "boolean",
+      "description": "All five chain links present: tender to repair period.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "missing_notes",
+      "type": "string",
+      "description": "What is missing and how to word it.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "key_warning",
+      "type": "string",
+      "description": "Set when the job number is shared by two works. Read before joining on job_number.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "work_key"
+    ]
+   },
+   "x_notes": [
+    "**Dropped: `category`** (19 Nov 2026). The site's work files carry a finer category from an older list. It is unverified and can disagree with `sector`, so it is left out. Use `sector`."
+   ]
+  },
+  {
+   "name": "work_ward",
+   "path": "processed/06_work_wards.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one work × one 2025 ward that overlaps its old ward.",
+   "x_data_as_of": "bills to 31 Jul 2026",
+   "x_sources": [
+    "ifms"
+   ],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "A 2025 ward that overlaps the work's old ward. Joins 02_wards.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "ac_no",
+      "type": "string",
+      "description": "AC of that ward.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "pct_of_old_ward_in_this_ward",
+      "type": "number",
+      "description": "Share of the work's old ward that lies in this ward. Area only; it says nothing about where the work was.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "0-100"
+     },
+     {
+      "name": "counts_in_ward_total",
+      "type": "boolean",
+      "description": "yes when the share is more than 50%. Only these rows add money to a ward's totals.",
+      "x_source": "Computed by Janaagraha (rule agreed 10 Nov 2026)",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "label_if_not_counted",
+      "type": "string",
+      "description": "Label to show when the work is listed but not counted. Show the full package value.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "not spending in this ward"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "work_key",
+     "ward_key"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_key",
+      "reference": {
+       "resource": "work",
+       "fields": "work_key"
+      }
+     },
+     {
+      "fields": "ward_key",
+      "reference": {
+       "resource": "ward",
+       "fields": "ward_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "work_event",
+   "path": "processed/07_work_timeline.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).",
+   "x_data_as_of": "bills to 31 Jul 2026; documents read to 17 Nov 2026",
+   "x_sources": [
+    "ifms",
+    "bbmp-documents",
+    "kppp"
+   ],
+   "x_derived_from": [
+    "blr-municipal-accounts",
+    "blr-tenders-bids"
+   ],
+   "x_review_status": "per row",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "event",
+      "type": "string",
+      "description": "Event type.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "sanction",
+        "tender",
+        "award",
+        "work_order",
+        "agreement",
+        "start",
+        "completion",
+        "dlp_from",
+        "dlp_to",
+        "bill"
+       ]
+      }
+     },
+     {
+      "name": "date",
+      "type": "date",
+      "description": "Event date.",
+      "x_source": "see source_document",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "label",
+      "type": "string",
+      "description": "Plain label for the event.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "value_rs",
+      "type": "integer",
+      "description": "Amount tied to the event (work order value, agreement value, final cost, bill amount).",
+      "x_source": "see source_document",
+      "x_format": "rupees"
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Extra detail, such as work order number or signer.",
+      "x_source": "see source_document"
+     },
+     {
+      "name": "source_slot",
+      "type": "string",
+      "description": "BBMP document slot code. See README for the slot list.",
+      "x_source": "BBMP job codes workbook (document lists)",
+      "x_format": "e.g. WO-7, WB-CC"
+     },
+     {
+      "name": "source_document",
+      "type": "string",
+      "description": "Document type in words.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "source_file",
+      "type": "string",
+      "description": "File name, or IFMS bill number for bills.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Link to the BBMP file (accounts.bbmp.gov.in). Some links may not open.",
+      "x_source": "BBMP job codes workbook (document lists)",
+      "x_format": "URL"
+     },
+     {
+      "name": "method",
+      "type": "string",
+      "description": "How the date was obtained.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "confidence",
+      "type": "string",
+      "description": "Confidence where set. 'none' = set, but no level given (some sanction orders).",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "high",
+        "medium",
+        "low",
+        "none"
+       ]
+      }
+     },
+     {
+      "name": "ai_extracted",
+      "type": "boolean",
+      "description": "Read by a model.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "auto_checked",
+      "type": "boolean",
+      "description": "Passed an automatic check.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "auto_check",
+      "type": "string",
+      "description": "Which check.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "human_reviewed",
+      "type": "boolean",
+      "description": "Checked by a person.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "reviewed_by",
+      "type": "string",
+      "description": "Reviewer, when reviewed.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "reviewed_on",
+      "type": "date",
+      "description": "Review date.",
+      "x_source": "Computed by Janaagraha",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_key",
+      "reference": {
+       "resource": "work",
+       "fields": "work_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "bill",
+   "path": "processed/08_bills.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one paid bill of a work.",
+   "x_data_as_of": "bills to 31 Jul 2026 (first 19 Aug 2022)",
+   "x_sources": [
+    "ifms"
+   ],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "source record",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works. Twin job numbers are split by the ward scheme on the bill.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "job_number",
+      "type": "string",
+      "description": "Job number on the bill.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "bill_type",
+      "type": "string",
+      "description": "Bill type.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "Running, First and Final, Second and Final ... Sixth and Final, Final, Mobilisation Advance"
+     },
+     {
+      "name": "payee",
+      "type": "string",
+      "description": "Payee as recorded (IFMS code + name).",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "gross_rs",
+      "type": "integer",
+      "description": "Gross bill amount.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "rupees"
+     },
+     {
+      "name": "net_rs",
+      "type": "integer",
+      "description": "Amount after deductions.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "rupees"
+     },
+     {
+      "name": "deductions_rs",
+      "type": "integer",
+      "description": "Deductions.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "rupees"
+     },
+     {
+      "name": "paid",
+      "type": "boolean",
+      "description": "yes = has an RTGS payment date.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "rtgs_date",
+      "type": "date",
+      "description": "Payment date.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "rtgs_number",
+      "type": "string",
+      "description": "Payment reference.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "budget_head",
+      "type": "string",
+      "description": "Budget head code and name.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "ward_scheme_on_bill",
+      "type": "string",
+      "description": "Ward map of the ward on the bill.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "constraints": {
+       "enum": [
+        "198",
+        "225",
+        "243",
+        "special"
+       ]
+      }
+     },
+     {
+      "name": "ward_no_on_bill",
+      "type": "string",
+      "description": "Old ward number on the bill.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "ward_name_on_bill",
+      "type": "string",
+      "description": "Old ward name on the bill.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "zone_on_bill",
+      "type": "string",
+      "description": "Zone on the bill.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "work_order_date_ifms",
+      "type": "date",
+      "description": "Work order date in IFMS. The IFMS work order number is a counter, not the real work order; use 07 for that.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "work_description_on_bill",
+      "type": "string",
+      "description": "Work description on the bill.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_key",
+      "reference": {
+       "resource": "work",
+       "fields": "work_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "road_segment",
+   "path": "processed/09_road_segments.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one road stretch printed on a Road History sheet.",
+   "x_data_as_of": "documents read to 17 Nov 2026; OSM 30 Oct 2026",
+   "x_sources": [
+    "bbmp-documents",
+    "osm"
+   ],
+   "x_derived_from": [],
+   "x_review_status": "per row",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "job_number",
+      "type": "string",
+      "description": "Job number on the Road History file.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "source_read",
+      "type": "string",
+      "description": "Id of the Road History read (job__file-number).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "sheet_no",
+      "type": "integer",
+      "description": "Sheet within the PDF. One PDF can hold several sheets.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "segment_no_in_sheet",
+      "type": "integer",
+      "description": "Row number of the stretch on the sheet.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "sheet_street_id",
+      "type": "string",
+      "description": "BBMP street id from section 3 of the sheet. Names the work's primary road only.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "sheet_segment_no",
+      "type": "string",
+      "description": "Segment number printed on the sheet (ward/S-street/series).",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "sheet_street_name",
+      "type": "string",
+      "description": "Street name printed on the sheet. Does not reliably match map names.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "sheet_ward_no",
+      "type": "string",
+      "description": "Ward number printed on the sheet (old scheme).",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "sheet_ward_name",
+      "type": "string",
+      "description": "Ward name printed on the sheet.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "sheet_landmark",
+      "type": "string",
+      "description": "Landmark printed on the sheet.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "from_landmark",
+      "type": "string",
+      "description": "Start landmark of the stretch.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "to_landmark",
+      "type": "string",
+      "description": "End landmark of the stretch.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "work_type",
+      "type": "string",
+      "description": "Work-type tick box. 'Others' means read other_work.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "other_work",
+      "type": "string",
+      "description": "Work type when 'Others' is ticked.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "start_lat",
+      "type": "number",
+      "description": "Start point latitude.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "WGS84"
+     },
+     {
+      "name": "start_lon",
+      "type": "number",
+      "description": "Start point longitude.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "WGS84"
+     },
+     {
+      "name": "end_lat",
+      "type": "number",
+      "description": "End point latitude.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "WGS84"
+     },
+     {
+      "name": "end_lon",
+      "type": "number",
+      "description": "End point longitude.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "WGS84"
+     },
+     {
+      "name": "printed_length_m",
+      "type": "number",
+      "description": "Length printed on the sheet.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "metres"
+     },
+     {
+      "name": "measured_length_m",
+      "type": "number",
+      "description": "Straight-line distance between start and end.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "metres"
+     },
+     {
+      "name": "length_ratio",
+      "type": "number",
+      "description": "measured / printed.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "check_length_ok",
+      "type": "boolean",
+      "description": "Ratio between 0.30 and 1.20.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "check_in_bengaluru",
+      "type": "boolean",
+      "description": "Both points fall in the Bengaluru box.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "check_near_work_wards",
+      "type": "boolean",
+      "description": "Midpoint inside, or within 300 m of, a 2025 ward the work's old ward overlaps. 'no' often means the sheet belongs to another work with the same job number, or bad coordinates.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "twin_job_number_resolved",
+      "type": "boolean",
+      "description": "Only for job numbers shared by two works: whether the stretch could be given to one of them by place.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "ward_key_at_midpoint",
+      "type": "string",
+      "description": "2025 ward that contains the midpoint.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "ac_no_within_300m",
+      "type": "string",
+      "description": "AC the midpoint falls in, or within 300 m of.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "osm_street_name",
+      "type": "string",
+      "description": "OpenStreetMap street the stretch runs along, when matched.",
+      "x_source": "OpenStreetMap (30 Oct 2026) + Computed by Janaagraha"
+     },
+     {
+      "name": "osm_highway",
+      "type": "string",
+      "description": "OSM road class.",
+      "x_source": "OpenStreetMap"
+     },
+     {
+      "name": "osm_share_on_street",
+      "type": "number",
+      "description": "Share of the stretch on that street.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "0-1"
+     },
+     {
+      "name": "check_on_osm_street",
+      "type": "boolean",
+      "description": "80% of the stretch lies within 10 m of a street running the same way.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "draw_on_map",
+      "type": "boolean",
+      "description": "Our suggestion: draw when length OK, in Bengaluru and near the work's wards.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_key",
+      "reference": {
+       "resource": "work",
+       "fields": "work_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "document",
+   "path": [
+    "processed/10_documents_part01.csv",
+    "processed/10_documents_part02.csv",
+    "processed/10_documents_part03.csv"
+   ],
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one BBMP document file listed for a work.",
+   "x_data_as_of": "bills to 31 Jul 2026",
+   "x_sources": [
+    "ifms",
+    "job-codes"
+   ],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "source record",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "slot",
+      "type": "string",
+      "description": "BBMP slot code from the file name. See 'Document slots'. WO-11/12/13 (PAN, GST, licences) are removed, also when filed under another slot.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "document_type",
+      "type": "string",
+      "description": "Document type in words.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "file_name",
+      "type": "string",
+      "description": "BBMP file name.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "url",
+      "type": "string",
+      "description": "BBMP file link (accounts.bbmp.gov.in). Some links may not open.",
+      "x_source": "BBMP job codes workbook (document lists)",
+      "x_format": "URL"
+     },
+     {
+      "name": "looks_empty",
+      "type": "boolean",
+      "description": "File name marks a placeholder (e.g. ಖಾಲಿ, 'Not App').",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_key",
+      "reference": {
+       "resource": "work",
+       "fields": "work_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "funding_origin",
+   "path": "processed/11_funding_and_origin.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.",
+   "x_data_as_of": "bills to 31 Jul 2026; documents read to 17 Nov 2026",
+   "x_sources": [
+    "ifms",
+    "bbmp-documents"
+   ],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "per row",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "budget_head = which budget paid; who_asked = who asked for the work, from the sanction order.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "budget_head",
+        "who_asked"
+       ]
+      }
+     },
+     {
+      "name": "code",
+      "type": "string",
+      "description": "Budget head code.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)",
+      "x_format": "e.g. P3877"
+     },
+     {
+      "name": "name_official",
+      "type": "string",
+      "description": "Official budget head name.",
+      "x_source": "BBMP IFMS payments Excel (bills to 31 Jul 2026)"
+     },
+     {
+      "name": "name_plain",
+      "type": "string",
+      "description": "Budget head in plain words.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "nagarothana_scheme",
+      "type": "boolean",
+      "description": "Paid from the state's Nagarothana grants.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "who_asked",
+      "type": "string",
+      "description": "Who asked for the work (citizens, elected representative, budget, engineers, state order...).",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "reference",
+      "type": "string",
+      "description": "Reference printed on the sanction order (may be Kannada).",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "reason",
+      "type": "string",
+      "description": "Reason stated, when printed.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "source_slot",
+      "type": "string",
+      "description": "Slot of the source document.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "source_document",
+      "type": "string",
+      "description": "Source document type.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "source_file",
+      "type": "string",
+      "description": "Source file name.",
+      "x_source": "BBMP job codes workbook (document lists)"
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Source link.",
+      "x_source": "BBMP job codes workbook (document lists)",
+      "x_format": "URL"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_key",
+      "reference": {
+       "resource": "work",
+       "fields": "work_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "upcoming_tender",
+   "path": "processed/12_upcoming_tenders.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one awarded tender × one 2025 ward it is placed in; or one corporation row when no ward could be placed.",
+   "x_data_as_of": "awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy)",
+   "x_sources": [
+    "kppp",
+    "kppp-files"
+   ],
+   "x_derived_from": [
+    "blr-tenders-bids"
+   ],
+   "x_review_status": "per row",
+   "schema": {
+    "fields": [
+     {
+      "name": "tender_number",
+      "type": "string",
+      "description": "KPPP tender number. Not unique per row: one tender placed in several wards has one row per ward.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files"
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Tender title.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files"
+     },
+     {
+      "name": "sectors",
+      "type": "string",
+      "description": "Sector(s) of the tender.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "issuer",
+      "type": "string",
+      "description": "Issuing body.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files"
+     },
+     {
+      "name": "issuer_corporation",
+      "type": "string",
+      "description": "Corporation that issued it. bbmp = the old single corporation.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "constraints": {
+       "enum": [
+        "north",
+        "east",
+        "central",
+        "south",
+        "west",
+        "bbmp"
+       ]
+      }
+     },
+     {
+      "name": "published_date",
+      "type": "date",
+      "description": "Tender published.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "awarded_date",
+      "type": "date",
+      "description": "Tender awarded. All rows are awarded tenders (1 May - 31 Oct 2026).",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "contractor",
+      "type": "string",
+      "description": "Winner. KPPP lists the winner only; never infer bidder counts.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files"
+     },
+     {
+      "name": "value_rs",
+      "type": "integer",
+      "description": "Tender value, when known.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "x_format": "rupees"
+     },
+     {
+      "name": "completion_days",
+      "type": "integer",
+      "description": "Contract duration in days.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini) (KPPP tender files)"
+     },
+     {
+      "name": "completion_text",
+      "type": "string",
+      "description": "Duration as printed.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "completion_source",
+      "type": "string",
+      "description": "Where the duration was read.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "dlp_days",
+      "type": "integer",
+      "description": "Repair period in days.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+     },
+     {
+      "name": "start_date",
+      "type": "date",
+      "description": "Start date, only when a record supports it.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "format": "%Y-%m-%d",
+      "x_format": "YYYY-MM-DD"
+     },
+     {
+      "name": "kppp_url",
+      "type": "string",
+      "description": "Tender page.",
+      "x_source": "Tendersir mirror of KPPP + KPPP tender files",
+      "x_format": "URL"
+     },
+     {
+      "name": "tender_files_read",
+      "type": "boolean",
+      "description": "Tender files were read for the duration.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "ai_extracted",
+      "type": "boolean",
+      "description": "Read by a model.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "auto_checked",
+      "type": "boolean",
+      "description": "Passed an automatic check.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "human_reviewed",
+      "type": "boolean",
+      "description": "Checked by a person.",
+      "x_source": "Computed by Janaagraha",
+      "trueValues": [
+       "yes"
+      ],
+      "falseValues": [
+       "no"
+      ]
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "place_level",
+      "type": "string",
+      "description": "ward = placed in a ward (inferred); corporation = no ward could be placed, show at corporation level.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "ward",
+        "corporation"
+       ]
+      }
+     },
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "Ward the tender is placed in. Joins 02_wards.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "ac_no",
+      "type": "string",
+      "description": "AC of that ward.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "ward_share_pct",
+      "type": "number",
+      "description": "Share of the tender's named old ward that falls in this ward.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "0-100"
+     },
+     {
+      "name": "placement_method",
+      "type": "string",
+      "description": "How the ward was placed (KPPP place list + area overlap).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "placement_confidence",
+      "type": "string",
+      "description": "'inferred' for ward rows. Blank for corporation rows.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "inferred"
+     },
+     {
+      "name": "why_not_placed",
+      "type": "string",
+      "description": "Reason, for corporation-level rows.",
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "foreignKeys": [
+     {
+      "fields": "ward_key",
+      "reference": {
+       "resource": "ward",
+       "fields": "ward_key"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "coverage",
+   "path": "processed/13_coverage.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one AC × one sector: what the data holds and what is missing.",
+   "x_data_as_of": "built with the site, 19 Nov 2026",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts",
+    "blr-tenders-bids"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "ac_no",
+      "type": "string",
+      "description": "AC.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "sector",
+      "type": "string",
+      "description": "Sector, or 'all'.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "works_listed_in_ac",
+      "type": "integer",
+      "description": "Works listed on any ward of the AC (including not-counted ones).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "works_owned_by_ac",
+      "type": "integer",
+      "description": "Works where an AC ward holds more than half of the old ward.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "owned_paid_rs",
+      "type": "integer",
+      "description": "Paid amount of owned works.",
+      "x_source": "Computed by Janaagraha",
+      "x_format": "rupees"
+     },
+     {
+      "name": "owned_with_map_line",
+      "type": "integer",
+      "description": "Owned works with location_level = segment.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "owned_with_tender_link",
+      "type": "integer",
+      "description": "Owned works with a tender link.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "owned_with_completion_date",
+      "type": "integer",
+      "description": "Owned works with a completion date.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "owned_with_dlp_end",
+      "type": "integer",
+      "description": "Owned works with a repair-period end date.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "owned_with_full_story",
+      "type": "integer",
+      "description": "Owned works with all five chain links.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "upcoming_tenders_distinct",
+      "type": "integer",
+      "description": "Distinct awarded tenders placed in the AC's wards.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "upcoming_tender_ward_placements",
+      "type": "integer",
+      "description": "Tender x ward rows in the AC. Higher than distinct: one tender can name several wards.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "All rows are internal working figures. Not in NUMBERS.md; not for quoting outside.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How far this row has been checked. See 'review_status'.",
+      "constraints": {
+       "enum": [
+        "source record",
+        "source record, rule checked",
+        "public map",
+        "derived by rule",
+        "AI read, not checked",
+        "AI read, rule checked",
+        "AI read, failed rule check",
+        "human reviewed"
+       ]
+      },
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "ac_no",
+     "sector"
+    ],
+    "foreignKeys": [
+     {
+      "fields": "ac_no",
+      "reference": {
+       "resource": "ac",
+       "fields": "ac_no"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

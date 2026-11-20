@@ -18,7 +18,7 @@
 
 <main>
 <h1>Terms and keys</h1>
-<p class="meta">Updated 31 October 2026</p>
+<p class="meta">Updated 19 November 2026</p>
 
 <section id="terms">
   <h2>Record types</h2>
@@ -49,7 +49,7 @@
   <div class="tablewrap"><table>
     <thead><tr><th>Identifier</th><th>Example</th><th>Rule</th></tr></thead>
     <tbody>
-      <tr><td>Job number</td><td><code>149-23-000001</code></td><td>Ward–year–serial. Not unique on its own: the ward part repeats across ward schemes. This example is two works, Kaveripura (243-ward scheme) and Varthuru (198-ward scheme). Join on the job number plus the office family: an Executive Engineer and the assistant engineers who bill under them.</td></tr>
+      <tr><td>Job number</td><td><code>149-23-000001</code></td><td>Ward–year–serial. Not unique on its own: the ward part repeats across ward schemes. This example is two works, Kaveripura (243-ward scheme) and Varthuru (198-ward scheme). On the site, a work is the job number, split in two where two ward maps use the same number (<code>149-23-000001~243</code>). The job lists also record the paying office family (an Executive Engineer and the assistant engineers who bill under them); the site does not split by it.</td></tr>
       <tr><td>Ward number</td><td><code>149</code></td><td>Has no meaning without its ward scheme: 198, 225, 243 or 369 wards.</td></tr>
       <tr><td>Payments counter (<code>work_order_number</code>)</td><td><code>WO-000084</code></td><td>A counter from the state finance system (IFMS), not the work order. 2,425 values; 869 are reused across jobs; <code>WO-000001</code> appears on 581 jobs. Never use it as a key.</td></tr>
       <tr><td>Official work-order number</td><td><code>EE/BG/WO/53/2022-23</code></td><td>Printed on the Work Order letter (<code>WO-7</code>). Store it with its office and year.</td></tr>
@@ -64,20 +64,21 @@
 
 <section id="model">
   <h2>Data model</h2>
-  <p>The model starts from the road, as agreed on 19 September. A road belongs to a segment, not to a work, because one work can touch several roads.</p>
-<pre class="tree">ROAD
-  └─ SEGMENT                    street id + coordinates
-       └─ JOB                   job number + office family
-            ├─ TENDER LINK      method + confidence + evidence
-            ├─ AGREEMENT        signed contract (WO-6)
-            ├─ WORK ORDER(S)    official start instruction (WO-7), one or more
-            ├─ BILLS            many rows, deduplicated by content
-            └─ DOCUMENTS        slot + file + SHA-256 + source URL</pre>
+  <p>The model starts from the ward, as agreed on 31 October. A work reaches a 2025 ward through the old ward on its bills, by area overlap. It counts in a ward's totals only when that ward holds more than half of the old ward. Road segments are optional detail. Every column is listed in <code>data/DATA.md</code>.</p>
+<pre class="tree">CORPORATION                     Central, East, North, South, West
+  └─ AC                         28; five span two corporations
+       └─ WARD                  369 (2025 map); key e.g. central-1
+            └─ WORK             job number; split by ward scheme where one number is two works
+                 ├─ BILLS       paid bills from IFMS, deduplicated by content
+                 ├─ TIMELINE    sanction, tender, work order, agreement, start, completion, repair period
+                 ├─ TENDER LINK method + confidence + evidence
+                 ├─ DOCUMENTS   slot + file + source URL
+                 └─ ROAD SEGMENTS  stretch coordinates from the Road History sheet, where read</pre>
   <div class="cols">
     <div>
       <h3>Keys to keep separate</h3>
       <ul>
-        <li><code>job_number</code> plus office family</li>
+        <li><code>job_number</code> plus ward scheme (<code>work_key</code>)</li>
         <li><code>official_work_order_number</code></li>
         <li><code>agreement_number</code></li>
         <li><code>full_tender_number</code></li>

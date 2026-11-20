@@ -122,12 +122,12 @@ EXPECTED.update({
 })
 
 # N15: who asked for a road work, as its sanction order says (start page,
-# 10 Nov 2026). Base: road works on the site (job + paying office), not N2.
-N15_SOURCES = [('a', 'An engineer inspected the site', 150), ('b', 'Other', 118), ('c', 'State government order', 79), ('d', 'Council or standing committee', 79), ('e', 'Minister', 35), ('f', 'MLA', 23), ('g', 'Corporator', 4), ('h', "Citizens or residents' association", 2), ('i', 'Mayor', 1)]
+# 10 Nov 2026). Base: road works on the site (job number, split by ward map where shared), not N2.
+N15_SOURCES = [('a', 'An engineer inspected the site', 150), ('b', 'Other', 118), ('c', 'State government order', 79), ('d', 'Council or standing committee', 79), ('e', 'Minister', 35), ('f', 'MLA', 23), ('g', 'Corporator', 4), ('h', "Citizens or residents' association", 0), ('i', 'Mayor', 1)]
 EXPECTED.update({
     "N15 road works on the site": 2194,
     "N15r road works with their own sanction order read": 566,
-    "N15s of which the order says who asked": 414,
+    "N15s of which the order says who asked": 413,
     **{f"N15{i} orders naming: {lab}": n for i, lab, n in N15_SOURCES},
 })
 
@@ -288,7 +288,7 @@ def count() -> dict[str, int]:
     c["N15r road works with their own sanction order read"] = O["read"]
     c["N15s of which the order says who asked"] = O["stated"]
     for i, lab, _ in N15_SOURCES:
-        c[f"N15{i} orders naming: {lab}"] = dict(O["by"]).get(lab)
+        c[f"N15{i} orders naming: {lab}"] = dict(O["by"]).get(lab, 0)
     c["_N12 total_rs"] = (S["categories"]["total_rs"], S["heads"]["total_rs"], M["city_paid_rs"])
     # N17: park works by budget head.
     P = S["park_heads"]

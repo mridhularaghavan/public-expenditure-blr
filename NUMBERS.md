@@ -153,8 +153,11 @@ A job can be in several document rows, so **the rows do not add up**.
 - Since 10 Nov 2026 the site also lists 8 jobs as streetlights that the
   category list puts under parks ("garden" in a place name). Hand fix in
   `data/lists/sector_overrides.csv`. N9 is unchanged.
-- The site shows 362 streetlights works, not 408: 46 of these jobs are listed
-  as parks or lakes on the older category list the site uses for those sectors. Each job shows once.
+- The site shows 381 streetlights works, not 408 (site build of 19 Nov 2026).
+  38 of the 408 jobs are listed as parks (34) or lakes (4) on the older
+  category list the site uses for those sectors. 11 site streetlights works
+  are not in the 408: each is a job number shared by two works, and the work
+  takes the sector of its own bills (16 Nov rule). Each work shows once.
 
 ## Budget speech promises 2026-27 vs tenders
 
@@ -202,7 +205,7 @@ drains, water, streetlights, lakes, parks), bills to 31 Jul 2026. Built by
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
 | N12 | 8,470 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Jul 2026 | `data/site/meta.json` |
-| N12a | 4,221 | Works on the public site (a job number plus its paying office), six sectors | same |
+| N12a | 4,221 | Works on the public site (a job number, split in two where two ward maps use the same number), six sectors | same |
 | N12b | 2,250 | Rs crore paid under payment category “GOKN - Ward” (334 works) | of N12 |
 | N12c | 1,050 | Rs crore paid under payment category “Corp_GOK Fund” (274 works) | of N12 |
 | N12d | 993 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (174 works) | of N12 |
@@ -259,15 +262,15 @@ filter there does not match its name.
 
 ## Who asked for a road work (start page)
 
-Added 10 Nov 2026. Base: **road works on the site**, a job number plus its
-paying office (2,194). This is **not** the 2,133 road-job list (N2). Built by
+Added 10 Nov 2026. Base: **road works on the site**, a job number, split in two where two ward maps use the same number
+(2,194). This is **not** the 2,133 road-job list (N2). Built by
 `build_site.py` into `data/site/meta.json` `origin`. Not human-reviewed.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N15 | 2,194 | Road works on the site (a job number plus its paying office) | `data/site/meta.json` |
+| N15 | 2,194 | Road works on the site (a job number, split in two where two ward maps use the same number) | `data/site/meta.json` |
 | N15r | 566 | Road works with their own sanction order read | of N15 |
-| N15s | 414 | Of those, orders that say who asked for the work | of N15r |
+| N15s | 413 | Of those, orders that say who asked for the work | of N15r |
 | N15a | 150 | Orders naming: An engineer inspected the site | of N15s |
 | N15b | 118 | Orders naming: Other | of N15s |
 | N15c | 79 | Orders naming: State government order | of N15s |
@@ -275,7 +278,7 @@ paying office (2,194). This is **not** the 2,133 road-job list (N2). Built by
 | N15e | 35 | Orders naming: Minister | of N15s |
 | N15f | 23 | Orders naming: MLA | of N15s |
 | N15g | 4 | Orders naming: Corporator | of N15s |
-| N15h | 2 | Orders naming: Citizens or residents' association | of N15s |
+| N15h | 0 | Orders naming: Citizens or residents' association | of N15s |
 | N15i | 1 | Orders naming: Mayor | of N15s |
 
 - One order can name more than one source, so N15a–i add up to more than N15s.
@@ -350,6 +353,9 @@ orders, not jobs, and not pages. AI reading; not human-reviewed.
 
 | Date | Change | Why |
 |---|---|---|
+| 19 Nov 2026 | N15s 414 → 413, N15h 2 → 0. The two "citizens or residents' association" reads were checked by eye against the papers (054-23-000003, 226-23-000002; also 044-23-000002 and 160-23-000002, not on the site). None of the papers says citizens asked; the model's reason text is not on three of them. Fixes in `pipeline/origin_corrections.json`. Other N15 groups not yet checked | Mridhula: remove the wrong citizen rows from the site, 19 Nov 2026 |
+| 19 Nov 2026 | Wording only, N12a and N15: "a job number plus its paying office" → "a job number, split in two where two ward maps use the same number". No figure changed. The site never split works by paying office; it splits a job number only when two ward maps use it. 1,437 job numbers have more than one paying office on one ward map; the site counts each as one work | DATA.md build found the mismatch. Approved by Mridhula, 19 Nov 2026 |
+| 19 Nov 2026 | Note under N10 only: site streetlights works 362 → 381. No numbered figure changed (N9i stays 408). 370 of the 408 jobs are on the site as streetlights, 38 as parks or lakes; 11 more are job numbers shared by two works, sectored by their own bills since 16 Nov. The 362 note dated from 8 Nov and missed the 10 Nov and 16 Nov sector changes | DATA.md build found the mismatch. Approved by Mridhula, 19 Nov 2026 |
 | 17 Nov 2026 | N11 numbers unchanged. N11 promises now public on the Awarded works pages (`build_promises.py` → `data/site/promises.json`, 369 rows), each marked not checked by a person | Mridhula: show budget promises beside awarded tenders |
 | 17 Nov 2026 | Added N18, N18a, N18j: sanction orders that record a reason for the work. No existing number changed. Explainer "Funding and approval" now says "orders read", not "pages read" | The explainer quoted 301 of 963 without a fact-sheet entry. Approved by Mridhula, 17 Nov 2026 |
 | 17 Nov 2026 | N4 1,171 → 1,993, N4x 962 → 140, N5 989 → 1,719, N5a 1,591 → 2,211, N6 468 → 735, N8a 1,005 → 1,815, N8b 984 → 1,684, N8c 848 → 938, N8d 791 → 798. Source data unchanged; new documents read. Earlier runs took their file lists from `job_codes` only (1,001 of 2,133 jobs). The bills file (`payments_live`, column `files`) lists papers for every road job. `pipeline/bills_gap/` read WO-7, WO-6, WB-CC and WB-RH for the 962 N4x jobs: 2,179 files. The new tender links (267 jobs) use the WO-6 rule: 127 high, 118 medium, 22 low. N2, N3 unchanged | Crosscheck workbook showed papers listed for the 962 jobs. Approved by Mridhula, 17 Nov 2026 |

@@ -24,6 +24,12 @@ export async function vAbout(p, main) {
     ['who', 'Who made this, and how to contact us', `
       <p>A public-interest project by ${esc(SITE.owner)}, prepared from public records${credits}.</p>
       ${SITE.contact ? `<p>Write to us at <a class="textlink" href="mailto:${esc(SITE.contact)}">${esc(SITE.contact)}</a>.</p>` : ''}`],
+    ['credits', 'Sources and credits', `
+      <ul>
+        <li><b>Bills and payments:</b> <a class="textlink" href="https://github.com/Vonter/blr-municipal-accounts" target="_blank" rel="noopener">blr-municipal-accounts</a>, by Vonter (Vivek Matthew). Source: BBMP IFMS and Works Bill portals.</li>
+        <li><b>Tenders:</b> <a class="textlink" href="https://github.com/Vonter/blr-tenders-bids" target="_blank" rel="noopener">blr-tenders-bids</a>, by Vonter (Vivek Matthew), through <a class="textlink" href="https://tendersir.bengawalk.com" target="_blank" rel="noopener">TenderSir</a>. Source: KPPP.</li>
+      </ul>
+      <p>This site contains information from these databases, made available under the <a class="textlink" href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</p>`],
     ['coverage', 'What data is covered, and to what date', `
       <ul>
         <li><b>Bills:</b> ${works.toLocaleString('en-IN')} works, ${money(M.city_paid_rs)} paid, ${niceDate(M.bills_from)} to ${niceDate(M.bills_to)}.</li>

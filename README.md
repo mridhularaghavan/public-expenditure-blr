@@ -158,3 +158,29 @@ build_*.py              turn pipeline output into the files in data/
   `tendersir.pages.dev` mirror by Vivek Matthew
 
 Built by Janaagraha.
+
+## Data
+
+This repo is private. The public site reads `data/site/` only.
+
+| Folder | Holds |
+|---|---|
+| `data/raw/MANIFEST.csv` | One row per source file: source, date, rows, SHA-256. The files are not in git: they are over 10 MB and some carry contractor phones and emails. |
+| `data/processed/` | One CSV per entity. Only what the public site shows, with a `review_status` column. |
+| `data/boundaries/` | Ward maps (198, 225, 243, 369) and the old-to-new ward overlap. |
+| `data/DATA.md`, `data/datapackage.json` | Data dictionary. |
+
+- **Raw extraction is kept apart from public-ready output.** AI readings and
+  pipeline outputs stay in `pipeline/` and `data/lists/`. Only records the site
+  shows go into `data/processed/`.
+- A review step before publication may come. Its reviewers and scope are not
+  yet agreed. A record in this repo is not human-reviewed unless its
+  `review_status` says so.
+- Each data refresh is tagged by date, for example `data-2026-11-19`.
+- Never commit `job_codes.parquet` or any file with contractor phones or emails.
+
+## Sources and credits
+
+- **Bills and payments:** [blr-municipal-accounts](https://github.com/Vonter/blr-municipal-accounts), by Vonter (Vivek Matthew). Source: BBMP IFMS and Works Bill portals.
+- **Tenders:** [blr-tenders-bids](https://github.com/Vonter/blr-tenders-bids), by Vonter (Vivek Matthew), through [TenderSir](https://tendersir.bengawalk.com). Source: KPPP.
+- This site contains information from these databases, made available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
