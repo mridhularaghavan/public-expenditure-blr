@@ -1016,6 +1016,20 @@
       "x_format": "rupees"
      },
      {
+      "name": "excess_rs",
+      "type": "integer",
+      "description": "Completion rows only. Excess as printed on the completion certificate, from the same certificate as the final cost. Empty = not printed. Never worked out by us.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "rupees"
+     },
+     {
+      "name": "savings_rs",
+      "type": "integer",
+      "description": "Completion rows only. Saving as printed on the completion certificate, from the same certificate as the final cost. Empty = not printed. Never worked out by us.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini)",
+      "x_format": "rupees"
+     },
+     {
       "name": "note",
       "type": "string",
       "description": "Extra detail, such as work order number or signer.",
@@ -1151,7 +1165,10 @@
       }
      }
     ]
-   }
+   },
+   "x_notes": [
+    "**Excess and saving (added 20 Nov 2026).** `excess_rs` and `savings_rs` are printed values only, on completion rows. `auto_check` says whether the printed figure agrees with sanctioned minus final cost on the same page (within 2% of the sanction). A figure that does not agree is kept as printed, and flagged."
+   ]
   },
   {
    "name": "bill",

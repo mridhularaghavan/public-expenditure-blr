@@ -257,7 +257,8 @@ for key, wk in sorted(works.items()):
     for e in wk["events"]:
         s, r = e.get("source") or {}, e.get("review") or {}
         rows07.append({"work_key": key, "event": e["type"], "date": e.get("date"), "label": e.get("label"),
-                       "value_rs": e.get("value"), "note": e.get("note"),
+                       "value_rs": e.get("value"), "excess_rs": e.get("excess"),
+                       "savings_rs": e.get("savings"), "note": e.get("note"),
                        "source_slot": s.get("slot"), "source_document": s.get("document"),
                        "source_file": s.get("file"), "source_url": s.get("url"),
                        "method": e.get("method"), "confidence": e.get("confidence"),

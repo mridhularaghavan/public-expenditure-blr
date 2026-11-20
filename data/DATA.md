@@ -392,6 +392,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 - **Derives from:** blr-municipal-accounts, blr-tenders-bids
 - **review_status:** per row
 - **Key:** none (several rows per work)
+- **Excess and saving (added 20 Nov 2026).** `excess_rs` and `savings_rs` are printed values only, on completion rows. `auto_check` says whether the printed figure agrees with sanctioned minus final cost on the same page (within 2% of the sanction). A figure that does not agree is kept as printed, and flagged.
 
 | Column | Type | Description |
 |---|---|---|
@@ -400,6 +401,8 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `date` | date (YYYY-MM-DD) | Event date. Format: YYYY-MM-DD. |
 | `label` | text | Plain label for the event. |
 | `value_rs` | integer | Amount tied to the event (work order value, agreement value, final cost, bill amount). Format: rupees. |
+| `excess_rs` | integer | Completion rows only. Excess as printed on the completion certificate, from the same certificate as the final cost. Empty = not printed. Never worked out by us. Format: rupees. |
+| `savings_rs` | integer | Completion rows only. Saving as printed on the completion certificate, from the same certificate as the final cost. Empty = not printed. Never worked out by us. Format: rupees. |
 | `note` | text | Extra detail, such as work order number or signer. |
 | `source_slot` | text | BBMP document slot code. See README for the slot list. Format: e.g. WO-7, WB-CC. |
 | `source_document` | text | Document type in words. |
