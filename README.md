@@ -183,4 +183,5 @@ This repo is private. The public site reads `data/site/` only.
 
 - **Bills and payments:** [blr-municipal-accounts](https://github.com/Vonter/blr-municipal-accounts), by Vonter (Vivek Matthew). Source: BBMP IFMS and Works Bill portals.
 - **Tenders:** [blr-tenders-bids](https://github.com/Vonter/blr-tenders-bids), by Vonter (Vivek Matthew), through [TenderSir](https://tendersir.bengawalk.com). Source: KPPP.
+- **Budget speeches:** read from [GBA corporation budgets 2026-27](https://data.opencity.in/dataset/gba-corporation-budgets-2026-27), on OpenCity.
 - This site contains information from these databases, made available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).

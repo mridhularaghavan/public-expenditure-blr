@@ -28,6 +28,7 @@ export async function vAbout(p, main) {
       <ul>
         <li><b>Bills and payments:</b> <a class="textlink" href="https://github.com/Vonter/blr-municipal-accounts" target="_blank" rel="noopener">blr-municipal-accounts</a>, by Vonter (Vivek Matthew). Source: BBMP IFMS and Works Bill portals.</li>
         <li><b>Tenders:</b> <a class="textlink" href="https://github.com/Vonter/blr-tenders-bids" target="_blank" rel="noopener">blr-tenders-bids</a>, by Vonter (Vivek Matthew), through <a class="textlink" href="https://tendersir.bengawalk.com" target="_blank" rel="noopener">TenderSir</a>. Source: KPPP.</li>
+        <li><b>Budget speeches:</b> read from <a class="textlink" href="https://data.opencity.in/dataset/gba-corporation-budgets-2026-27" target="_blank" rel="noopener">GBA corporation budgets 2026-27</a>, on OpenCity.</li>
       </ul>
       <p>This site contains information from these databases, made available under the <a class="textlink" href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</p>`],
     ['coverage', 'What data is covered, and to what date', `
