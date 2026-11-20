@@ -157,25 +157,6 @@ def review(ai=False, check=None, human=False, by=None, on=None):
             "human_reviewed": human, "by": by, "on": on}
 
 
-# A printed excess or saving must agree with sanctioned minus final on the
-# same page, to within 2% of the sanction (AGREE_TOL in pipeline/extract_cc.py).
-EXCESS_TOL = 0.02
-
-
-def excess_saving_check(x) -> str:
-    """Result of the excess/saving check, as text to add to auto_check ('' if nothing printed)."""
-    ex, sv = rupees(x.get("excess_amount")), rupees(x.get("savings_amount"))
-    if not (ex or sv):
-        return ""
-    what = "excess" if ex else "saving"
-    sanc, final = rupees(x.get("sanctioned_amount")), rupees(x.get("final_cost"))
-    if not (sanc and final):
-        return f"; printed {what} not checked: sanctioned amount or final cost not printed"
-    want = (final - sanc) if ex else (sanc - final)
-    ok = abs(want - (ex or sv)) <= EXCESS_TOL * sanc
-    return f"; printed {what} {'agrees' if ok else 'does not agree'} with sanctioned minus final"
-
-
 def event(type_, date_, label, value=None, source=None, method=None,
           confidence=None, rev=None, note=None):
     return {"type": type_, "date": date_, "label": label, "value": value,
@@ -835,8 +816,7 @@ def main():
                 v = good[0]
                 finish = iso(v["doc"]["completion_date"])
                 finish_src = {"filename": v.get("filename"), "url": v.get("url"),
-                              **{k: v["doc"].get(k) for k in ("final_cost", "sanctioned_amount",
-                                                              "excess_amount", "savings_amount")}}
+                              "final_cost": v["doc"].get("final_cost")}
                 if iso(v["doc"].get("commencement_date")):
                     ev.append(event("start", iso(v["doc"]["commencement_date"]), "Work started",
                                     source=doc_source("WB-CC", v.get("filename"), v.get("url")),
@@ -846,11 +826,7 @@ def main():
                             value=rupees(finish_src.get("final_cost")),
                             source=doc_source("WB-CC", finish_src.get("filename"), finish_src.get("url")),
                             method="read by a model from the completion certificate",
-                            rev=review(ai=True, check="page does not name another job"
-                                       + excess_saving_check(finish_src))))
-            # Excess and saving as printed on the same certificate; never worked out by us.
-            ev[-1]["excess"] = rupees(finish_src.get("excess_amount"))
-            ev[-1]["savings"] = rupees(finish_src.get("savings_amount"))
+                            rev=review(ai=True, check="page does not name another job")))
         else:
             missing.append(("completion", "no completion certificate date read"))
 
