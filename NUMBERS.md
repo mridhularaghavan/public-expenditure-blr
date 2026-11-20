@@ -7,7 +7,7 @@ note to people outside must use these figures and these words.
   It recounts every number from its source file and stops if one has moved.
 - **A number here never changes silently.** It changes only when its source
   data changes, and then it gets a dated line in the change log below.
-- Last checked: **17 Nov 2026**. All numbers recounted.
+- Last checked: **20 Nov 2026**. All numbers recounted.
 
 ## Road jobs
 
@@ -343,6 +343,21 @@ orders, not jobs, and not pages. AI reading; not human-reviewed.
 | N18a | 301 | Of those, orders that record a reason for the work | of N18 |
 | N18j | 534 | Road jobs these orders cover | of N2 (2,133) |
 
+## Road jobs booked to a city-wide office, not a ward
+
+Added 20 Nov 2026. Some bills are booked to a city-wide engineering office
+("CE Road Infra", "CE Project", "CE Major Roads", "CE Lakes") instead of a
+ward. The payments file marks these `ward_scheme` "special". Source:
+`data/payments_live.parquet` (bills to 31 Jul 2026), the N2 road jobs.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| N19 | 202 | Road jobs whose bills name a city-wide office, not a ward | of N2 (2,133) |
+
+- Counts a job only when **every** bill is booked this way.
+- It means **the bills name no ward**. It does not mean the work has no
+  location: a Road History sheet or another document may still place it.
+
 ## How to quote
 
 - Always give the base: "989 **of 2,133** road jobs", not "989 jobs".
@@ -353,6 +368,7 @@ orders, not jobs, and not pages. AI reading; not human-reviewed.
 
 | Date | Change | Why |
 |---|---|---|
+| 20 Nov 2026 | Added N19: road jobs whose bills name a city-wide office, not a ward (202 of 2,133). No existing number changed | Demo slide on what we could not establish. Approved by Mridhula, 20 Nov 2026 |
 | 19 Nov 2026 | N15s 414 → 413, N15h 2 → 0. The two "citizens or residents' association" reads were checked by eye against the papers (054-23-000003, 226-23-000002; also 044-23-000002 and 160-23-000002, not on the site). None of the papers says citizens asked; the model's reason text is not on three of them. Fixes in `pipeline/origin_corrections.json`. Other N15 groups not yet checked | Mridhula: remove the wrong citizen rows from the site, 19 Nov 2026 |
 | 19 Nov 2026 | Wording only, N12a and N15: "a job number plus its paying office" → "a job number, split in two where two ward maps use the same number". No figure changed. The site never split works by paying office; it splits a job number only when two ward maps use it. 1,437 job numbers have more than one paying office on one ward map; the site counts each as one work | DATA.md build found the mismatch. Approved by Mridhula, 19 Nov 2026 |
 | 19 Nov 2026 | Note under N10 only: site streetlights works 362 → 381. No numbered figure changed (N9i stays 408). 370 of the 408 jobs are on the site as streetlights, 38 as parks or lakes; 11 more are job numbers shared by two works, sectored by their own bills since 16 Nov. The 362 note dated from 8 Nov and missed the 10 Nov and 16 Nov sector changes | DATA.md build found the mismatch. Approved by Mridhula, 19 Nov 2026 |

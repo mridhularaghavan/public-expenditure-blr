@@ -150,6 +150,12 @@ EXPECTED.update({
     "N18j road jobs these orders cover": 534,
 })
 
+# N19: road jobs whose bills name a city-wide office, not a ward (20 Nov 2026).
+# payments_live ward_scheme == "special" on every bill of the job.
+EXPECTED.update({
+    "N19 road jobs whose bills name a city-wide office, not a ward": 202,
+})
+
 
 # N16: per-ward amounts in the 2026-27 budget speeches (16 Nov 2026). Rupees, read
 # from the phrase that must appear in the speech quote at that page and para.
@@ -307,6 +313,12 @@ def count() -> dict[str, int]:
     c["N18a of which the order records a reason"] = int((own.reason_stated == "True").sum())
     c["N18j road jobs these orders cover"] = own.job_number.nunique()
 
+    # N19: every bill of the road job is booked to a city-wide office (ward_scheme "special").
+    pl = pd.read_parquet(TOP / "data" / "payments_live.parquet", columns=["job_number", "ward_scheme"])
+    pl = pl[pl.job_number.isin(jobs)]
+    sch = pl.groupby("job_number").ward_scheme.apply(lambda x: set(x.astype(str)))
+    c["N19 road jobs whose bills name a city-wide office, not a ward"] = int(sum(v == {"special"} for v in sch))
+
     # N13: B-SMILE tenders.
     tb = pd.read_parquet(TOP / "data" / "tenders_2026-11-01.parquet", columns=["department", "status"])
     tb = tb[tb.department == "Bengaluru Smart Infrastructure Limited"]
@@ -345,6 +357,7 @@ def main():
     assert got["N15s of which the order says who asked"] <= got["N15r road works with their own sanction order read"] <= got["N15 road works on the site"]
     assert got["N18a of which the order records a reason"] <= got["N18 sanction orders read that are the job's own work"]
     assert got["N18j road jobs these orders cover"] <= got["N2 road jobs"]
+    assert got["N19 road jobs whose bills name a city-wide office, not a ward"] <= got["N2 road jobs"]
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 
