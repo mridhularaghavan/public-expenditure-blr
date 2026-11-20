@@ -9,6 +9,7 @@ Why: a hand check of 24 papers found 8 labels wrong (all 4 "citizens", and some
     RUN=all  python3 pipeline/origin_reread/run_origin_reread.py targets   every paper (963)
     RUN=all  python3 pipeline/origin_reread/run_origin_reread.py run       download, read twice, delete; resumable
     RUN=all  python3 pipeline/origin_reread/run_origin_reread.py csv       origin_reread_all.csv for cross-checking
+    RUN=labelled ...                                                       only the 506 papers that give a site label
 
 Run from the ped-map folder. Needs GEMINI_API_KEY. Targets come from
 data/lists/extracted/03_sanction.csv and data/site/work/, both in git, so the
@@ -174,6 +175,8 @@ def cmd_targets():
                          else "https://accounts.bbmp.gov.in/vssIFMS/Files1/" + quote(r["filename"]),
                          site_label=SITE_LABEL.get(str(r.get("request_source") or "").lower(), ""),
                          old_reason=str(r.get("reason_text") or "")[:500]))
+    if RUN == "labelled":   # only papers that give the site a "who asked" label (19 Nov 2026)
+        rows = [r for r in rows if r["site_label"]]
     TARGETS.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
     print(f"{len(rows)} papers for {len({r['job'] for r in rows})} jobs -> {TARGETS}")
 
