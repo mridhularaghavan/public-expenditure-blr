@@ -520,12 +520,13 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/11_funding_and_origin.csv`](processed/11_funding_and_origin.csv)
 - **Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.**
-- **Rows in this build:** 4,710
+- **Rows in this build:** 4,614
 - **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** per row
 - **Key:** none (several rows per work)
+- **Who asked: re-read by Gemini (applied 20 Nov 2026).** A second Gemini run re-read the 506 sanction papers that give a 'who asked' line. Each paper was read twice. A line is kept only where both passes agree on the group and find the quote on the page. `reason` is that quote, in English. Administrator and Commissioner approvals are left out: they approve, they do not ask. A person has not checked these rows.
 
 | Column | Type | Description |
 |---|---|---|
@@ -537,7 +538,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `nagarothana_scheme` | yes/no | Paid from the state's Nagarothana grants. |
 | `who_asked` | text | Who asked for the work (citizens, elected representative, budget, engineers, state order...). |
 | `reference` | text | Reference printed on the sanction order (may be Kannada). |
-| `reason` | text | Reason stated, when printed. |
+| `reason` | text | The words on the sanction order that say who asked, in English. |
 | `source_slot` | text | Slot of the source document. |
 | `source_document` | text | Source document type. |
 | `source_file` | text | Source file name. |
@@ -739,7 +740,7 @@ As printed on the bills. "Plain" is our wording, where written.
 
 ### Who asked for the work
 Groups for the source named on a sanction order (`11_funding_and_origin.who_asked`):
-`An engineer inspected the site`, `Corporator`, `Council or standing committee`, `MLA`, `Mayor`, `Minister`, `Other`, `State government order`.
+`An engineer inspected the site`, `Council or standing committee`, `MLA`, `Mayor`, `Minister`, `State government order`.
 
 ### Document slots
 The slot code starts every BBMP file name.

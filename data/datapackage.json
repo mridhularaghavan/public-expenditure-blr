@@ -1781,7 +1781,7 @@
       "name": "who_asked",
       "type": "string",
       "description": "Who asked for the work (citizens, elected representative, budget, engineers, state order...).",
-      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+      "x_source": "Read from BBMP PDFs by a model (Gemini), then re-read twice by Gemini"
      },
      {
       "name": "reference",
@@ -1792,8 +1792,8 @@
      {
       "name": "reason",
       "type": "string",
-      "description": "Reason stated, when printed.",
-      "x_source": "Read from BBMP PDFs by a model (Gemini)"
+      "description": "The words on the sanction order that say who asked, in English.",
+      "x_source": "Read from BBMP PDFs by a model (Gemini), then re-read twice by Gemini"
      },
      {
       "name": "source_slot",
@@ -1848,7 +1848,10 @@
       }
      }
     ]
-   }
+   },
+   "x_notes": [
+    "**Who asked: re-read by Gemini (applied 20 Nov 2026).** A second Gemini run re-read the 506 sanction papers that give a 'who asked' line. Each paper was read twice. A line is kept only where both passes agree on the group and find the quote on the page. `reason` is that quote, in English. Administrator and Commissioner approvals are left out: they approve, they do not ask. A person has not checked these rows."
+   ]
   },
   {
    "name": "upcoming_tender",

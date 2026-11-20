@@ -279,7 +279,11 @@ for key, wk in sorted(works.items()):
         rows11.append({"work_key": key, "kind": "budget_head", "code": b.get("code"),
                        "name_official": b.get("official"), "name_plain": b.get("plain"),
                        "nagarothana_scheme": yn(b.get("nagarothana")), "review_status": SOURCE})
+    prev = {}
     for o in wk.get("origin") or []:
+        if not o.get("source"):          # second label from the same paper (e.g. Minister, then MLA)
+            o = {**prev, "label": o.get("label")}
+        prev = o
         s = o.get("source") or {}
         rows11.append({"work_key": key, "kind": "who_asked", "who_asked": o.get("label"),
                        "reference": o.get("reference"), "reason": o.get("reason"),
