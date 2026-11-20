@@ -123,11 +123,11 @@ EXPECTED.update({
 
 # N15: who asked for a road work, as its sanction order says (start page,
 # 10 Nov 2026). Base: road works on the site (job number, split by ward map where shared), not N2.
-N15_SOURCES = [('a', 'An engineer inspected the site', 150), ('b', 'Other', 118), ('c', 'State government order', 79), ('d', 'Council or standing committee', 79), ('e', 'Minister', 35), ('f', 'MLA', 23), ('g', 'Corporator', 4), ('h', "Citizens or residents' association", 0), ('i', 'Mayor', 1)]
+N15_SOURCES = [('a', 'An engineer inspected the site', 196), ('b', 'Other', 0), ('c', 'State government order', 91), ('d', 'Council or standing committee', 3), ('e', 'Minister', 50), ('f', 'MLA', 52), ('g', 'Corporator', 0), ('h', "Citizens or residents' association", 0), ('i', 'Mayor', 1)]
 EXPECTED.update({
     "N15 road works on the site": 2194,
     "N15r road works with their own sanction order read": 566,
-    "N15s of which the order says who asked": 413,
+    "N15s of which the order says who asked": 330,
     **{f"N15{i} orders naming: {lab}": n for i, lab, n in N15_SOURCES},
 })
 

@@ -265,19 +265,22 @@ filter there does not match its name.
 Added 10 Nov 2026. Base: **road works on the site**, a job number, split in two where two ward maps use the same number
 (2,194). This is **not** the 2,133 road-job list (N2). Built by
 `build_site.py` into `data/site/meta.json` `origin`. Not human-reviewed.
+Since 20 Nov 2026 the groups come from a two-pass AI re-read of the
+sanction papers (`pipeline/origin_reread/`). Administrator and Commissioner
+approvals count as not stated: they approve, they do not ask.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
 | N15 | 2,194 | Road works on the site (a job number, split in two where two ward maps use the same number) | `data/site/meta.json` |
 | N15r | 566 | Road works with their own sanction order read | of N15 |
-| N15s | 413 | Of those, orders that say who asked for the work | of N15r |
-| N15a | 150 | Orders naming: An engineer inspected the site | of N15s |
-| N15b | 118 | Orders naming: Other | of N15s |
-| N15c | 79 | Orders naming: State government order | of N15s |
-| N15d | 79 | Orders naming: Council or standing committee | of N15s |
-| N15e | 35 | Orders naming: Minister | of N15s |
-| N15f | 23 | Orders naming: MLA | of N15s |
-| N15g | 4 | Orders naming: Corporator | of N15s |
+| N15s | 330 | Of those, orders that say who asked for the work | of N15r |
+| N15a | 196 | Orders naming: An engineer inspected the site | of N15s |
+| N15b | 0 | Orders naming: Other | of N15s |
+| N15c | 91 | Orders naming: State government order | of N15s |
+| N15d | 3 | Orders naming: Council or standing committee | of N15s |
+| N15e | 50 | Orders naming: Minister | of N15s |
+| N15f | 52 | Orders naming: MLA | of N15s |
+| N15g | 0 | Orders naming: Corporator | of N15s |
 | N15h | 0 | Orders naming: Citizens or residents' association | of N15s |
 | N15i | 1 | Orders naming: Mayor | of N15s |
 
@@ -368,6 +371,7 @@ ward. The payments file marks these `ward_scheme` "special". Source:
 
 | Date | Change | Why |
 |---|---|---|
+| 20 Nov 2026 | N15s 413 → 330; N15a 150 → 196, N15b 118 → 0, N15c 79 → 91, N15d 79 → 3, N15e 35 → 50, N15f 23 → 52, N15g 4 → 0. Groups now from the two-pass re-read of the 506 labelled sanction papers (504 agree, 2 disagree and show nothing). "Minister and MLA" counts under both N15e and N15f. Administrator (89 papers) and Commissioner delegation orders (15) are approvals, not requests, so not stated. N15, N15r unchanged | Mridhula: QA re-read done on the other Mac; show Administrator and Commissioner as not stated, 20 Nov 2026 |
 | 20 Nov 2026 | Added N19: road jobs whose bills name a city-wide office, not a ward (202 of 2,133). No existing number changed | Demo slide on what we could not establish. Approved by Mridhula, 20 Nov 2026 |
 | 19 Nov 2026 | N15s 414 → 413, N15h 2 → 0. The two "citizens or residents' association" reads were checked by eye against the papers (054-23-000003, 226-23-000002; also 044-23-000002 and 160-23-000002, not on the site). None of the papers says citizens asked; the model's reason text is not on three of them. Fixes in `pipeline/origin_corrections.json`. Other N15 groups not yet checked | Mridhula: remove the wrong citizen rows from the site, 19 Nov 2026 |
 | 19 Nov 2026 | Wording only, N12a and N15: "a job number plus its paying office" → "a job number, split in two where two ward maps use the same number". No figure changed. The site never split works by paying office; it splits a job number only when two ward maps use it. 1,437 job numbers have more than one paying office on one ward map; the site counts each as one work | DATA.md build found the mismatch. Approved by Mridhula, 19 Nov 2026 |

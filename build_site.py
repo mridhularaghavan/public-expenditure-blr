@@ -302,6 +302,20 @@ ORIGIN = {
     "mayor": "Mayor",
     "citizen or association": "Citizens or residents' association",
     "other": "Other",
+    "minister and mla": ("Minister", "MLA"),
+}
+
+# Two-pass re-read of the sanction papers that give a label (20 Nov 2026,
+# pipeline/origin_reread/origin_reread_labelled.csv). Re-read group -> the
+# request_source value above. Administrator and Commissioner are approvals,
+# not requests: shown as not stated (Mridhula, 20 Nov 2026). A paper the two
+# passes disagree on also shows nothing.
+REREAD_SOURCE = {
+    "engineer": "engineer inspection", "state_government": "government order",
+    "council": "council or standing committee resolution", "mla": "mla", "minister": "minister",
+    "minister_and_mla": "minister and mla", "mayor": "mayor", "corporator": "corporator",
+    "citizens": "citizen or association",
+    "administrator": None, "commissioner": None, "not_stated": None,
 }
 
 
@@ -311,13 +325,16 @@ def origin_of(rows):
     for x in rows:
         if x.get("read_status") != "read" or s(x.get("is_this_jobs_work")) != "yes":
             continue
-        label = ORIGIN.get((s(x.get("request_source")) or "").lower())
-        if not label or label in seen:
-            continue
-        seen.add(label)
-        out.append({"label": label, "reference": s(x.get("request_reference")),
-                    "reason": s(x.get("reason_text")),
-                    "source": doc_source(x.get("slot"), x.get("filename"), x.get("url"))})
+        labels = ORIGIN.get((s(x.get("request_source")) or "").lower())
+        first = True                         # one paper naming two sources: quote and link it once
+        for label in ([labels] if isinstance(labels, str) else labels or []):
+            if label in seen:
+                continue
+            seen.add(label)
+            out.append({"label": label, "reference": s(x.get("request_reference")) if first else None,
+                        "reason": s(x.get("reason_text")) if first else None,
+                        "source": doc_source(x.get("slot"), x.get("filename"), x.get("url")) if first else None})
+            first = False
     return out
 
 
@@ -544,6 +561,23 @@ def main():
         for x in sn.get(fx["job"], []):
             if x.get("filename") == fx["file"] and s(x.get("request_source")) == fx["was"]:
                 x["request_source"] = None
+    # The two-pass re-read replaces the first read on every paper it covers:
+    # its group, and its quote from the page as the reason. A paper counts only
+    # when both passes agree (same rule as verdict() in run_origin_reread.py).
+    reread = {(r["job"], r["filename"]): r for r in json.loads(
+        (HERE / "pipeline/origin_reread/state_labelled.json").read_text()).values()}
+    for rows in sn.values():
+        for x in rows:
+            r = reread.get((x.get("job_number"), x.get("filename")))
+            if r is None:
+                continue
+            a, b = r.get("a") or {}, r.get("b") or {}
+            ok = r.get("status") == "ok" and "group" in a and (
+                (a["group"] == "not_stated" and b.get("group") == "not_stated")
+                or (b.get("quote_found") == "yes" and b.get("agree_with_group") and b.get("group") == a["group"]))
+            x["request_source"] = REREAD_SOURCE[a["group"]] if ok else None
+            x["request_reference"] = None
+            x["reason_text"] = (a.get("quote_english") or None) if ok and x["request_source"] else None
     delivery = {r["job_number"]: r for r in json.loads(DELIVERY.read_text())}
 
     # Every contractor name we hold, uncut where possible, to complete names
