@@ -290,6 +290,9 @@ Old 19-work pilot files (`roads_scale.json`, `pipeline/testset/`) are history.
     43 match one BBMP tender. No contractor on a WO-9, so confidence =
     KPPP title vs bill description: 41 high, 2 low.
     `pipeline/wo9_scan/tender_links_wo9.json`. Page: `/wiki` (was `/internal`).
+  - **Bills-file papers (17 Nov 2026) lift it to 735 of 2,133 = 34%.** This
+    is `NUMBERS.md` N6, the current figure. Quote N6, not 468 or 22%.
+    +267 jobs. `pipeline/bills_gap/tender_links_bills_gap.json`.
   - Scripts and outputs: `out/wo_register/wo_pilot.py`, `wo_full.py`,
     `work_order_register.csv`, `tender_links_wo7.csv`.
   - Still treat an unlinked work as unknown. Never imply it had no tender.
