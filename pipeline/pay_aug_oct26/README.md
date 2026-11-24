@@ -1,11 +1,15 @@
 # Payments 1 Aug – 31 Oct 2026: road jobs, key documents
 
 ## Status (24 Nov 2026)
-- **Phase A done (main Mac, 16 Nov).** The file list is built: `targets.json`.
-- **Phase B built (24 Nov).** `run_aug_oct26.py`. Tested here on 2 files
-  (1 WO-9, 1 WO-7): both read, under $0.01. They are in `state.json` and are skipped.
-- `bills_aug_oct26.csv` = all 1,879 bills, with road status and a match to
-  bills before August (`match_to_old_bills`).
+- **Demo sectors only: Roads, Parks, Lakes** (Mridhula, 24 Nov 2026).
+  Other sectors are not read.
+- **Phase A done (main Mac).** Payments pulled 16 Nov. Sectors and park/lake
+  file lists added 24 Nov. File list: `targets.json`.
+- **Phase B built (24 Nov).** `run_aug_oct26.py`. Tested here on 4 files
+  (road WO-9 and WO-7, park WO-2, lake WO-7): all read, under $0.01.
+  They are in `state.json` and are skipped.
+- `bills_aug_oct26.csv` = all 1,879 bills, with sector, road status and a
+  match to bills before August (`match_to_old_bills`).
 - Phase C (merge into `data/lists/extracted/`) comes after Phase B.
 - Nothing here feeds the site. `CONTEXT.md` still says past works end on
   31 Jul 2026. That rule needs Mridhula's OK before this data is used.
@@ -18,10 +22,40 @@
 2. Commit `pipeline/pay_aug_oct26/state.json` and `run.log`, and push.
    (The CSV is made on the main Mac: `run_aug_oct26.py export`.
    `*.csv` is git-ignored.)
-- Cost: about $2–4 on Gemini (flash-lite). Time: a few hours.
+- Cost: about $2–5 on Gemini (flash-lite). Time: a few hours.
 - If it stops, run step 1 again. Finished files are skipped.
 - "server blocked us": BBMP is refusing requests. Wait an hour, run again.
 - Stopping early is fine: do step 2 anyway. Unread files show `not_run`.
+
+## Files to read (`targets.json`, 24 Nov)
+| Sector | Jobs | Files |
+|---|---:|---:|
+| Roads (Road + Mixed) | 613 | 1,886 |
+| Parks, trees and landscaping | 65 | 240 |
+| Lakes and water bodies | 46 | 169 |
+| **Total** | **724** | **2,295** |
+
+| Slot | Files | Read for |
+|---|---:|---|
+| WO-9 tender documents | 804 | all three |
+| WO-6 agreement | 553 | all three |
+| WO-7 work order | 553 | all three |
+| WB-CC completion certificate | 163 | all three |
+| WB-RH road history | 134 | roads only |
+| WO-2 admin sanction | 88 | parks and lakes only |
+
+- Road and park/lake slots follow the earlier runs (`bills_gap`, `wo9_scan`,
+  `parks_lakes`), with the same prompts. Park and lake reads add `asset_name`.
+- Road files fell from 1,935 (16 Nov) to 1,886: the 17 Nov run read 49 of them.
+- These are working counts for this run. They are not `NUMBERS.md` figures.
+
+## How a job gets its sector
+- Jobs on the frozen v1 list keep their v1 category
+  (`out/road_job_list/job_categories_v1.csv`).
+- New jobs: the v1 category rules unchanged (`build_job_categories.py`), on
+  this page's bill descriptions only. `sector_method` ends `_aug_oct26`.
+- All 1,676 jobs: Roads 613, out of scope (FY) 417, Drains 160,
+  Streetlights 158, Buildings 108, **Parks 65**, **Lakes 46**, others 109.
 
 ## Source
 - Public IFMS citizen page: https://accounts.bbmp.gov.in/vssWB/ (no login).
@@ -33,7 +67,7 @@
 - Names of WO-11/12/13 files (PAN, GST, licence) are not stored. They can
   carry a PAN number.
 
-## Phase A result
+## Phase A result (16 Nov, roads only)
 | Step | Count |
 |---|---:|
 | Payment rows (= bills) | 1,879 |

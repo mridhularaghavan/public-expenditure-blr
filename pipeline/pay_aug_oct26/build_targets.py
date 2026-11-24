@@ -44,7 +44,15 @@ DATE_FROM, DATE_TO = date(2026, 8, 1), date(2026, 10, 31)
 MONTHS = [("01-Aug-2026", "31-Aug-2026"), ("01-Sep-2026", "30-Sep-2026"), ("01-Oct-2026", "31-Oct-2026")]
 FYS = {"23", "24", "25", "26"}                       # same scope rule as v1
 ROAD_STATUSES = {"Road", "Mixed road package"}
-SLOTS = ("WO-7", "WO-6", "WO-9", "WB-CC", "WB-RH")
+SLOTS = ("WO-7", "WO-6", "WO-9", "WB-CC", "WB-RH", "WO-2")
+# Demo sectors only (24 Nov 2026): Roads, Parks, Lakes. Sector = the v1 category
+# (out/road_job_list/build_job_categories.py, imported, not modified).
+ROAD_CAT, PARKS, LAKES = "Roads and footpaths", "Parks, trees and landscaping", "Lakes and water bodies"
+SECTORS = (ROAD_CAT, PARKS, LAKES)
+# Road jobs: the road slots. Parks and lakes: the slots pipeline/parks_lakes read.
+SECTOR_SLOTS = {ROAD_CAT: ("WO-7", "WO-6", "WO-9", "WB-CC", "WB-RH"),
+                PARKS: ("WO-7", "WO-6", "WO-9", "WO-2", "WB-CC"),
+                LAKES: ("WO-7", "WO-6", "WO-9", "WO-2", "WB-CC")}
 PRIVATE = re.compile(r"^WO-1[123]-")                 # PAN / GST / licence: never fetched
 # Same placeholder rule as pipeline/cc_wo6_all, plus "NA" / "N.A" names.
 EMPTY = re.compile(r"not ?app|kali|ಖಾಲಿ|lettr|letter|\.gif$|\bnil\b|n\.a|blank|(^|[-_ ])na\.(pdf|jpe?g|png)$", re.I)
@@ -146,6 +154,8 @@ def cmd_classify():
     pays = load(PAYMENTS, None)["rows"]
     v1df = pd.read_csv(ROOT / "out" / "road_job_list" / "road_job_list_v1.csv", dtype=str).set_index("job_number")
     wards = ward_names()
+    c1 = pd.read_csv(ROOT / "out" / "road_job_list" / "job_categories_v1.csv", dtype=str, keep_default_na=False)
+    v1cat = dict(zip(c1.job_number, c1.category))
     by_job = {}
     for r in pays:
         by_job.setdefault(r["job_number"], []).append(r)
@@ -170,6 +180,7 @@ def cmd_classify():
             # Thinner text than v1 (no work-order title, no budget line): cap at low.
             base.update(status=st, method="description_aug_oct26", confidence="none" if conf == "none" else "low",
                         reason=why, source="new")
+        base["sector"], base["sector_method"] = sector_of(base, v1cat)
         jobs.append(base)
     c = Counter((j["source"], j["status"]) for j in jobs)
     road = [j for j in jobs if j["status"] in ROAD_STATUSES]
@@ -178,17 +189,34 @@ def cmd_classify():
                 "jobs": jobs})
     for k, n in sorted(c.items()):
         print(f"  {k[0]:5} {k[1]:22} {n}")
+    for k, n in Counter(j["sector"] for j in jobs).most_common():
+        print(f"  sector {k:42} {n}")
     print(f"{len(jobs)} jobs; road + mixed = {len(road)} "
           f"({sum(j['source'] == 'v1' for j in road)} on v1, {sum(j['source'] == 'new' for j in road)} new); "
           f"{sum(j['n_bills'] for j in road)} bills")
 
 
+def sector_of(job, v1cat):
+    """v1 jobs keep their v1 category. New jobs: the v1 category rules on this
+    page's descriptions only (no work-order title, no budget line)."""
+    from types import SimpleNamespace
+    import build_job_categories as cats
+    if job["status"] == "Out of scope (FY)":
+        return "Out of scope (FY)", "none"
+    if job["source"] == "v1" and job["job_number"] in v1cat:
+        return v1cat[job["job_number"]], "v1 category"
+    row = SimpleNamespace(status=job["status"], descriptions=" || ".join(job["descriptions"]),
+                          work_order_titles="", categories="")
+    cat, how = cats.categorise(row)
+    return cat, f"{how}_aug_oct26"
+
+
 def cmd_files():
     jobs = load(JOBS, None)["jobs"]
-    bills = sorted({b for j in jobs if j["status"] in ROAD_STATUSES for b in j["bill_ids"]})
+    bills = sorted({b for j in jobs if j.get("sector") in SECTORS for b in j["bill_ids"]})
     have = load(FILES, {})
     todo = [b for b in bills if b not in have]
-    print(f"{len(bills)} road bills, {len(todo)} to list", flush=True)
+    print(f"{len(bills)} road / park / lake bills, {len(todo)} to list", flush=True)
 
     def one(b):
         return b, get({"pAction": "LoadWBFiles", "pWorkBillID": b}, method="POST")
@@ -214,6 +242,8 @@ def already_read():
     import pandas as pd
     names = set()
     for p in (PED / "pipeline").glob("*/state.json"):
+        if p.parent == HERE:                         # this run's own reads are not "earlier"
+            continue
         for k, v in load(p, {}).items():
             if not k.startswith("_") and isinstance(v, dict) and v.get("filename"):
                 names.add(v["filename"].lower())
@@ -245,9 +275,9 @@ def slot_of(name):
 
 
 def cmd_targets():
-    jobs = {j["job_number"]: j for j in load(JOBS, None)["jobs"] if j["status"] in ROAD_STATUSES}
+    jobs = {j["job_number"]: j for j in load(JOBS, None)["jobs"] if j.get("sector") in SECTORS}
     bill_job = {b: j for j, v in jobs.items() for b in v["bill_ids"]}
-    files = load(FILES, {})
+    files = {b: fl for b, fl in load(FILES, {}).items() if b in bill_job}
     names, rh_jobs = already_read()
     why = Counter()
     seen, targets = set(), []
@@ -259,7 +289,8 @@ def cmd_targets():
             if f.get("type") == "private slot" or PRIVATE.match(n):
                 why["private slot (WO-11/12/13)"] += 1
                 continue
-            if not s:
+            j = jobs[job]
+            if not s or s not in SECTOR_SLOTS[j["sector"]]:
                 why["other slot"] += 1
                 continue
             if EMPTY.search(n):
@@ -275,16 +306,17 @@ def cmd_targets():
             if s == "WB-RH" and job in rh_jobs:
                 why[f"{s}: job's RH already read"] += 1
                 continue
-            j = jobs[job]
-            targets.append({"job": job, "bill_id": b, "slot": s, "file_type": f["type"], "filename": n,
+            targets.append({"job": job, "bill_id": b, "sector": j["sector"], "slot": s, "file_type": f["type"], "filename": n,
                             "url": FILE_URL.format(addl=f["addl"], name=quote(n)),
                             "job_status": j["status"], "job_source": j["source"],
                             "job_confidence": j["confidence"], "key_warning": j.get("key_warning", ""),
                             "name_of_work": (j["descriptions"] or [""])[0]})
     by_slot = Counter(t["slot"] for t in targets)
-    summary = {"built": datetime.now().isoformat(timespec="seconds"), "road_jobs": len(jobs),
-               "road_bills_listed": len(files), "targets": len(targets),
-               "targets_by_slot": dict(by_slot), "jobs_with_targets": len({t["job"] for t in targets}),
+    summary = {"built": datetime.now().isoformat(timespec="seconds"), "jobs": len(jobs),
+               "bills_listed": len(files), "targets": len(targets),
+               "targets_by_slot": dict(by_slot),
+               "targets_by_sector": dict(Counter(t["sector"] for t in targets)),
+               "jobs_by_sector": dict(Counter(j["sector"] for j in jobs.values())), "jobs_with_targets": len({t["job"] for t in targets}),
                "dropped": dict(sorted(why.items()))}
     save(TARGETS, targets)
     save(SUMMARY, summary)

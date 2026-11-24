@@ -1,31 +1,45 @@
 {
- "built": "2026-11-16T13:13:32",
- "road_jobs": 613,
- "road_bills_listed": 691,
- "targets": 1935,
+ "built": "2026-11-24T19:32:42",
+ "jobs": 724,
+ "bills_listed": 811,
+ "targets": 2295,
  "targets_by_slot": {
-  "WO-9": 681,
-  "WO-6": 489,
-  "WO-7": 488,
+  "WO-9": 804,
+  "WO-6": 553,
+  "WO-7": 553,
   "WB-RH": 134,
-  "WB-CC": 143
+  "WB-CC": 163,
+  "WO-2": 88
  },
- "jobs_with_targets": 537,
+ "targets_by_sector": {
+  "Roads and footpaths": 1886,
+  "Parks, trees and landscaping": 240,
+  "Lakes and water bodies": 169
+ },
+ "jobs_by_sector": {
+  "Roads and footpaths": 613,
+  "Lakes and water bodies": 46,
+  "Parks, trees and landscaping": 65
+ },
+ "jobs_with_targets": 624,
  "dropped": {
-  "WB-CC: already read": 57,
-  "WB-CC: placeholder": 9,
+  "WB-CC: already read": 60,
+  "WB-CC: placeholder": 10,
   "WB-RH: job's RH already read": 22,
   "WB-RH: placeholder": 28,
-  "WO-6: already read": 113,
-  "WO-6: placeholder": 59,
-  "WO-6: repeat on same job": 102,
-  "WO-7: already read": 124,
-  "WO-7: placeholder": 55,
-  "WO-7: repeat on same job": 119,
-  "WO-9: already read": 32,
-  "WO-9: placeholder": 85,
-  "WO-9: repeat on same job": 93,
-  "other slot": 9590,
-  "private slot (WO-11/12/13)": 1431
+  "WO-2: already read": 24,
+  "WO-2: placeholder": 2,
+  "WO-2: repeat on same job": 7,
+  "WO-6: already read": 160,
+  "WO-6: placeholder": 62,
+  "WO-6: repeat on same job": 109,
+  "WO-7: already read": 175,
+  "WO-7: placeholder": 56,
+  "WO-7: repeat on same job": 127,
+  "WO-9: already read": 68,
+  "WO-9: placeholder": 92,
+  "WO-9: repeat on same job": 103,
+  "other slot": 10860,
+  "private slot (WO-11/12/13)": 1669
  }
 }
