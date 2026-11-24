@@ -1,6 +1,9 @@
 # Payments 1 Aug – 31 Oct 2026: road jobs, key documents
 
 ## Status (24 Nov 2026)
+- **Cutoff stays 31 Oct 2026** (Mridhula, 24 Nov 2026). October is full except
+  1–7 Oct (3 payments). Label: "payments to 31 Oct 2026, as pulled 16 Nov".
+  Re-pull later from the laptop to catch late-posted bills.
 - **Demo sectors only: Roads, Parks, Lakes** (Mridhula, 24 Nov 2026).
   Other sectors are not read.
 - **Phase A done (main Mac).** Payments pulled 16 Nov. Sectors and park/lake
@@ -115,6 +118,16 @@ These are working counts for this run. They are not `NUMBERS.md` figures.
 | `bill_files.json` | Each road bill's file list, as the page gives it. |
 | `targets.json` | Files for Phase B, with job, slot, URL and job status. |
 | `summary.json` | Counts and drop reasons. |
+| `state.json` | Phase B reads, one entry per file. Source for the two files below. |
+| `merge_aug_oct26.py` | Old CSVs (`data/lists/extracted/`) + Aug–Oct reads → `merged_to_oct26.xlsx`. Does not touch `data/lists/extracted/`. |
+
+## Phase B result (24 Nov 2026, this Mac)
+- 2,292 of 2,295 files done: 1,906 read, 386 duplicates, 3 errors. ~$0.88, ~70 min.
+- The CSV and xlsx are git-ignored. Rebuild them on any Mac, from `ped-map`:
+  ```bash
+  .venv/bin/python pipeline/pay_aug_oct26/run_aug_oct26.py export
+  .venv/bin/python pipeline/pay_aug_oct26/merge_aug_oct26.py
+  ```
 
 ## Known limits
 - One job number can be two works (`key_warning`). The page gives no office,
