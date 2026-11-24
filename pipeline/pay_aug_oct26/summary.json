@@ -1,0 +1,31 @@
+{
+ "built": "2026-11-16T13:13:32",
+ "road_jobs": 613,
+ "road_bills_listed": 691,
+ "targets": 1935,
+ "targets_by_slot": {
+  "WO-9": 681,
+  "WO-6": 489,
+  "WO-7": 488,
+  "WB-RH": 134,
+  "WB-CC": 143
+ },
+ "jobs_with_targets": 537,
+ "dropped": {
+  "WB-CC: already read": 57,
+  "WB-CC: placeholder": 9,
+  "WB-RH: job's RH already read": 22,
+  "WB-RH: placeholder": 28,
+  "WO-6: already read": 113,
+  "WO-6: placeholder": 59,
+  "WO-6: repeat on same job": 102,
+  "WO-7: already read": 124,
+  "WO-7: placeholder": 55,
+  "WO-7: repeat on same job": 119,
+  "WO-9: already read": 32,
+  "WO-9: placeholder": 85,
+  "WO-9: repeat on same job": 93,
+  "other slot": 9590,
+  "private slot (WO-11/12/13)": 1431
+ }
+}
