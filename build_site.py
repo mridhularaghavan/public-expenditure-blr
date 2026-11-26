@@ -11,7 +11,7 @@ contract between this builder and the site.
 WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
 * Past works: the frozen 2,133 road jobs (out/road_job_list/road_job_list_v1.csv,
   Road + Mixed road package) plus the 518 park and lake jobs
-  (out/road_job_list/job_categories_v1.csv). Bills end 31 Jul 2026. Accepted.
+  (out/road_job_list/job_categories_v1.csv). Bills end 31 Oct 2026 (Aug-Oct added 25 Nov 2026, existing works only).
 * Added 8 Nov 2026: drains, streetlights and water jobs, by primary sector in
   data/lists/sector_job_list_v1.csv (the list the pipeline/sectors_next run
   read). A job already counted as road, park or lake keeps that sector.
@@ -79,6 +79,7 @@ TENDERS_CHECKED_TO = "2026-11-08"
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
+AUG_OCT = HERE / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
 SECTORS_NEXT = HERE / "pipeline/sectors_next"
 SECTOR_LIST = HERE / "data/lists/sector_job_list_v1.csv"
 # Hand-checked sector fixes, by work key (job, or job~scheme for twins).
@@ -547,6 +548,11 @@ def main():
         "job_number", "work_description", "contractor_name", "gross_amount", "rtgs_date",
         "rtgs_number", "bill_type", "budget_head", "category", "approver_name", "approval_date",
         "ward_scheme", "ward_number", "ward_name", "zone", "files", "work_order_date"])
+    # Aug-Oct 2026 bills for works already on the site (24 Nov 2026, Mridhula:
+    # existing works only). Built by pipeline/pay_aug_oct26/site_bills.py.
+    if AUG_OCT.exists():
+        extra = pd.DataFrame(json.loads(AUG_OCT.read_text()))
+        pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
     pay = pay[pay.job_number.isin(jobs)].copy()
     pay["gross"] = pd.to_numeric(pay.gross_amount, errors="coerce").fillna(0).round().astype("int64")
     pay["paid_on"] = pay.rtgs_date.map(iso)
@@ -1077,13 +1083,13 @@ def main():
     city_paid = sum(c["paid_rs"] for c in city.values())
     assert city_paid == sum(w["paid_rs"] for w in works.values())
     no_place = sum(1 for w in works.values() if not w["wards"])
-    meta = {"built": TODAY, "bills_to": "2026-07-31", "tenders_as_of": TENDERS_CHECKED_TO, "awards_to": AWARDS_TO, "tenders_copy": TENDERS_COPY,
+    meta = {"built": TODAY, "bills_to": "2026-10-31", "tenders_as_of": TENDERS_CHECKED_TO, "awards_to": AWARDS_TO, "tenders_copy": TENDERS_COPY,
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
             "learn": learn, **answer_facts(works), "pace": pace_facts(works),
             "story": {**story_facts(works, money_rows, signed),
                       "promises": promise_facts(), "bsmile": bsmile_facts(tn)},
-            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026",
+            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026; IFMS citizen page, bills 1 Aug - 31 Oct 2026 (pulled 16 Nov 2026), existing works only",
                         "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
                         "documents": "BBMP IFMS uploaded documents, read by a model",
                         "tenders": "Tendersir copy of KPPP, 1 Nov 2026 (awards to 31 Oct); new tenders checked on KPPP to 8 Nov 2026; tender files from KPPP",

@@ -88,23 +88,23 @@ EXPECTED.update({"N11k promises with verdict set by hand": 155,
 # N12-N14: the start page's money story (10 Nov 2026), counted from the built
 # site data, and B-SMILE tenders, counted from the tender table.
 EXPECTED.update({
-    "N12 Rs crore gross paid, works on the site": 8586,
+    "N12 Rs crore gross paid, works on the site": 8936,
     "N12a works on the site": 4246,
-    "N12b Rs crore by payment category: GOKN - Ward": 2269,
-    "N12c Rs crore by payment category: Corp_GOK Fund": 1071,
+    "N12b Rs crore by payment category: GOKN - Ward": 2283,
+    "N12c Rs crore by payment category: Corp_GOK Fund": 1080,
     "N12d Rs crore by payment category: GOK-Commissioner Discretionary Category": 1000,
     "N12e Rs crore by payment category: Amrutha Nagrothana": 778,
-    "N12f Rs crore by payment category: Corp_Corporation Fund": 670,
-    "N12g Rs crore by payment category: GBA_GOK CC Discretionary Category": 289,
-    "N12h Rs crore by payment category: 52 other": 2510,
-    "N12i payment categories on site bills": 58,
-    "N12j Rs crore by budget head: P3877": 4202,
-    "N12k Rs crore by budget head: P3879": 1367,
-    "N12l Rs crore by budget head: P3726": 561,
-    "N12m Rs crore by budget head: P3867": 331,
-    "N12n Rs crore by budget head: P2902": 284,
-    "N12o Rs crore by budget head: P3803": 256,
-    "N12p Rs crore by budget head: 58 other": 1586,
+    "N12f Rs crore by payment category: Corp_Corporation Fund": 720,
+    "N12g Rs crore by payment category: GBA_GOK CC Discretionary Category": 301,
+    "N12h Rs crore by payment category: 53 other": 2773,
+    "N12i payment categories on site bills": 59,
+    "N12j Rs crore by budget head: P3877": 4281,
+    "N12k Rs crore by budget head: P3879": 1472,
+    "N12l Rs crore by budget head: P3726": 574,
+    "N12m Rs crore by budget head: P3867": 354,
+    "N12n Rs crore by budget head: P2902": 308,
+    "N12o Rs crore by budget head: P3803": 270,
+    "N12p Rs crore by budget head: 58 other": 1677,
     "N12q budget heads on site bills": 64,
     "N13 B-SMILE tenders on KPPP, to 1 Nov 2026": 76,
     "N13a B-SMILE tenders awarded": 3,
@@ -133,11 +133,11 @@ EXPECTED.update({
 
 # N17: park works on the site by budget head (16 Nov 2026), from meta.json story.park_heads.
 EXPECTED.update({
-    "N17 Rs crore gross paid, park works on the site": 389,
-    "N17a Rs crore, park works, budget head: P3877": 290,
-    "N17b Rs crore, park works, budget head: P3803": 49,
+    "N17 Rs crore gross paid, park works on the site": 401,
+    "N17a Rs crore, park works, budget head: P3877": 299,
+    "N17b Rs crore, park works, budget head: P3803": 51,
     "N17c Rs crore, park works, budget head: P3918": 23,
-    "N17d Rs crore, park works, budget head: 14 other": 27,
+    "N17d Rs crore, park works, budget head: 14 other": 28,
     "N17e park works paid from P3918, all with a 2024-25 job number": 27,
 })
 
@@ -176,7 +176,7 @@ EXPECTED.update({f"{i} {corp} per ward, rupees (p{pg}, para {para})": rs for i, 
 
 
 # N20/N21: the 4,581 jobs (N1) against the site (N12a, N12), by sector (20 Nov 2026, demo slide).
-N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2194, 5778), ('N20c', 'N20i', 'drains', 'Drains', 719, 1644), ('N20d', 'N20j', 'water', 'Water supply', 416, 251), ('N20e', 'N20k', 'streetlights', 'Streetlights', 381, 163), ('N20f', 'N20l', 'parks', 'Parks', 174, 389), ('N20g', 'N20m', 'lakes', 'Lakes', 362, 362)]
+N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2194, 5982), ('N20c', 'N20i', 'drains', 'Drains', 719, 1763), ('N20d', 'N20j', 'water', 'Water supply', 416, 252), ('N20e', 'N20k', 'streetlights', 'Streetlights', 381, 169), ('N20f', 'N20l', 'parks', 'Parks', 174, 401), ('N20g', 'N20m', 'lakes', 'Lakes', 362, 367)]
 N21_CATS = [('N21a', 'N21g', 'Buildings and public facilities', 'Buildings and public facilities', 305, 442), ('N21b', 'N21h', 'Labour, vehicles and operations', 'Labour, vehicles and operations', 97, 33), ('N21c', 'N21i', 'Other or unclear', 'Other or unclear', 72, 53), ('N21d', 'N21j', 'Waste, sanitation and debris', 'Waste, sanitation and debris', 65, 38), ('N21e', 'N21k', 'Roads and footpaths (not in v1 road list)', 'Road work the v1 list missed', 19, 37), ('N21f', 'N21l', 'Consultancy and surveys', 'Consultancy and surveys', 2, 16)]
 EXPECTED.update({
     "N20 job numbers on the site": 4021,
@@ -363,7 +363,11 @@ def count() -> dict[str, int]:
         s = w5[w5.sector == k]
         c[f"{a} works on the site: {lab}"] = len(s)
         c[f"{b} Rs crore, works on the site: {lab}"] = round(s.paid_rs.sum() / 1e7)
-    c["N20n Rs crore, other half of shared job numbers, off the site"] = round((sl[sl.job_number.isin(on)].p.sum() - w5.paid_rs.sum()) / 1e7)
+    # The sector list counts bills to 31 Jul 2026. Take the Aug-Oct bills (25 Nov 2026) back out
+    # of the site total so N20n compares like with like.
+    ao = MAP / "pipeline" / "pay_aug_oct26" / "site_bills_aug_oct26.json"
+    ao = sum(int(b["gross_amount"]) for b in json.loads(ao.read_text()) if b["job_number"] in on) if ao.exists() else 0
+    c["N20n Rs crore, other half of shared job numbers, off the site"] = round((sl[sl.job_number.isin(on)].p.sum() - (w5.paid_rs.sum() - ao)) / 1e7)
     off = sl[~sl.job_number.isin(on)].copy()
     off["cat"] = [ov.get(j, s) for j, s in zip(off.job_number, off.primary_sector)]
     c["N21 job numbers not on the site"] = len(off)

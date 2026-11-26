@@ -27,7 +27,7 @@
   <p>The project joins three sources. A job number links them. A job number is BBMP’s code for one work, in the form ward–year–serial, for example <code>115-23-000014</code>.</p>
   <dl>
     <dt>Payments</dt>
-    <dd>Bills BBMP paid: the contractor, the amount and the payment date. File: <code>payments_live</code>, bills up to 31 July 2026.</dd>
+    <dd>Bills BBMP paid: the contractor, the amount and the payment date. File: <code>payments_live</code>, bills up to 31 July 2026. Bills 1 Aug – 31 Oct 2026 come from the IFMS citizen page (pulled 16 Nov 2026), for works already on the site only. Jobs first paid after July wait for a v2 list.</dd>
     <dt>Tenders</dt>
     <dd>Works BBMP invited bids for, from the Karnataka Public Procurement Portal (KPPP).</dd>
     <dt>Documents</dt>
@@ -91,7 +91,7 @@
         <td>Section 3 and the segment number agreed on 5 of 5 pilot sheets.</td></tr>
       <tr><td>Public map</td><td class="state">Live</td>
         <td>4,246 works (N12a), six sectors, 369 wards. Organised by ward.</td>
-        <td>Counts from <code>data/site/meta.json</code>, built 20 November.</td></tr>
+        <td>Counts from <code>data/site/meta.json</code>, built 25 November.</td></tr>
       <tr><td>Review gate</td><td class="state">Live</td>
         <td>Jobs marked “Has an issue” on the <a href="/wiki/review">review page</a> stay off the public site.</td>
         <td>Applied at build time by <code>review_gate.py</code>.</td></tr>

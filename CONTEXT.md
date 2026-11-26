@@ -21,17 +21,18 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   open tender notices. Show start dates only when supported by records.
 - Keep the work timeline and Excel download, including sources and review
   status. Distinguish AI extraction, automatic checks and human review.
-- **Data freshness — settled 31 Oct 2026; payments part updated 19 Nov 2026.**
+- **Data freshness — settled 31 Oct 2026; payments part updated 25 Nov 2026.**
   | Part | Source | How current |
   |---|---|---|
-  | Past works (paid, completed, DLP) | Payments Excel + its documents | **Ends 31 Jul 2026. Known gap, fix planned before 28 Nov 2026.** |
+  | Past works (paid, completed, DLP) | Payments Excel + its documents; IFMS citizen page for 1 Aug – 31 Oct 2026 | **Ends 31 Oct 2026** (pulled 16 Nov 2026) |
   | Future works | Tenders **awarded**, plus the contractual duration printed in the tender/agreement documents | **As current as the preceding week** |
-  - **IFMS payments gap (19 Nov 2026).** Bills stop at 31 Jul 2026 because
-    the BBMP bill payment portal was down. It is back up. A fresh extraction
-    is approved and planned before the next demo on **28 Nov 2026**. State
-    it as a known gap with that planned fix date. Model answer to "why does
-    your data stop in July?": the portal was down; it is back; the refresh
-    is scheduled before 28 Nov 2026.
+  - **Aug–Oct 2026 bills on the site (25 Nov 2026, Mridhula).** Bills
+    1 Aug – 31 Oct 2026 are added **only for works already on the site**
+    (`pipeline/pay_aug_oct26/site_bills.py`). Jobs first paid after July
+    wait for a v2 list. 65 bills are held out: their job number is two works
+    and the bill prints no ward map. Site label: "Bill data to 31 Oct 2026,
+    as pulled 16 Nov". 1–7 Oct 2026 shows only 3 payments; not yet checked.
+    Re-pull later to catch late-posted bills.
   - Past works = the frozen **2,133 road jobs** plus **parks and playgrounds**
     (`pipeline/parks_lakes/`). That is what we feature. A new payments file
     makes road list v2; never edit v1.

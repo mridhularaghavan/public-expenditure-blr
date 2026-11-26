@@ -400,6 +400,11 @@ pay = pd.read_parquet(ROOT / "data/payments_live.parquet", columns=[
     "job_number", "ward_scheme", "ward_number", "ward_name", "zone", "bill_type", "contractor_name",
     "gross_amount", "net_amount", "deduction_amount", "rtgs_number", "rtgs_date", "budget_head",
     "work_order_date", "work_description"])
+# Aug-Oct 2026 bills for works already on the site, as build_site.py adds them.
+AUG_OCT = PM / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
+if AUG_OCT.exists():
+    extra = pd.DataFrame(json.loads(AUG_OCT.read_text()))
+    pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
 jobs = set(jobs_to_keys)
 pay = pay[pay.job_number.isin(jobs)].copy()
 for c in ["gross_amount", "net_amount", "deduction_amount"]:
