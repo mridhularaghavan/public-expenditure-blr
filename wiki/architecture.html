@@ -7,7 +7,6 @@
 <title>Data architecture · PED wiki</title>
 <link rel="stylesheet" href="/wiki/wiki.css">
 <style>
-.callout { border-left: 3px solid var(--state-bad); padding: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0; }
 .diagram { overflow-x: auto; background: var(--head-bg); border-radius: 6px; padding: var(--sp-3); }
 .diagram pre.mermaid { margin: 0; }
 .diagram svg { min-width: 1100px; }
@@ -222,25 +221,11 @@ flowchart LR
     <tr><td>4</td><td>Road History read</td><td><code>pipeline/testset/131-23-000002.json</code></td><td>Street <code>W0182</code>, segment <code>131/S-W0182/S1063</code>, 628.51 m, DLP 20 Mar 2023 → 31 Mar 2024</td></tr>
     <tr><td>5</td><td>Agreement read</td><td><code>pipeline/cc_wo6_all/state.json</code> key <code>131-23-000002__dac566ed</code></td><td><code>WO-6--16387135-Agreement - p8.pdf</code>: ₹8,72,89,739, signed 23 Sep 2022, repair period "Three years"</td></tr>
     <tr><td>6</td><td>Tender link</td><td><code>pipeline/cc_wo6_all/tender_links_wo6.json</code></td><td>Indent 52270 → <code>BBMP/2022-23/OW/WORK_INDENT52270</code>. <b>High</b>: the KPPP winner matches the signer.</td></tr>
-    <tr><td>7</td><td>Completion read</td><td><code>data/lists/extracted/02_completion_certificate.csv</code></td><td><code>WB-CC--11103339</code>: start 1 Jun 2022, completed 1 Jul 2022. This is the DPR consultant's report, so the build now leaves it out (see below).</td></tr>
+    <tr><td>7</td><td>Completion read</td><td><code>data/lists/extracted/02_completion_certificate.csv</code></td><td><code>WB-CC--11103339</code>: start 1 Jun 2022, completed 1 Jul 2022. This is the DPR consultant's report, so the build leaves it out (<code>pipeline/consultant_papers.py</code>).</td></tr>
     <tr><td>8</td><td>Ward placement</td><td><code>data/ward_overlap.json</code></td><td>Old ward 198-#131 → <code>west-79</code> Nagarbhavi 55.2%, <code>west-81</code> Nayanda Halli 42.3%. Counts in west-79's totals only.</td></tr>
     <tr><td>9</td><td>Build</td><td><code>build_site.py</code></td><td>status <code>paid</code> (no completion evidence), 10 timeline events, each with source + review block. The agreement is <code>human_reviewed: true</code> (read by eye, 24 Sep 2026); the rest are false. Start and work order: 23 Sep 2022, <code>WO-7--28949835-WO- P8.pdf</code>.</td></tr>
     <tr><td>10</td><td>Site</td><td><code>#/work/…</code>, <code>#/ward/west-79</code>, <code>#/ward/west-81</code></td><td>Fetched as static JSON from Vercel</td></tr>
   </table></div>
-  <div class="callout">
-    <b>Defect found in this record, now fixed.</b> The completion certificate in row 7 belongs to the <b>DPR consultant</b>, not the road contractor. Its own read says "Consultancy Services for Preparation of DPR…", contractor "M/s. Civil Solutions Consultants". It passed the check because it prints the same job number.
-    <ul>
-      <li>Before the fix, the site showed "Completion certified 1 Jul 2022" and status "finished", both from the consultant's paper. The work-order event (1 Jun 2022, ₹10,00,000, file "wo DPR 8.pdf") was also the consultant's.</li>
-      <li>The fix: <code>pipeline/consultant_papers.py</code>, used by <code>build_site.py</code> and <code>pipeline/delivery/build_delivery.py</code>.
-        <ul>
-          <li>A completion report is left out when the work name printed on it says consultancy, DPR, project management or construction supervision.</li>
-          <li>A work order is left out when its file name says DPR, PMC or consult. It is also left out when there is a sign it is the consultant's (contractor name says "consult", or the same firm signed a consultant paper on the job) and it is under 15% of everything paid on the job.</li>
-          <li>An agreement is left out when the work name printed on it says so, by the same rule as completion reports.</li>
-        </ul></li>
-      <li>At scale: 66 road jobs took their completion date from a consultant's report. After the rebuilds, 80 work pages changed their completion event, 92 their work-order event and 107 their agreement event. 36 moved from "finished" to "paid", and 2 from "guarantee" to "paid".</li>
-      <li>Not changed: 2 tender links come from a consultant's paper (one agreement, one work order). Tender links feed <code>NUMBERS.md</code> N6, so they wait for a dated change-log entry.</li>
-    </ul>
-  </div>
 </section>
 
 
