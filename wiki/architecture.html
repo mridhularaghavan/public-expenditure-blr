@@ -170,7 +170,7 @@ flowchart LR
     <tr><td>Quoted numbers</td><td><code>pipeline/check_numbers.py</code></td><td>Exits on drift; run by hand</td><td><span class="note">[Manual]</span></td></tr>
     <tr><td>Hand fixes</td><td><code>agreement_corrections.json</code> (17), <code>origin_corrections.json</code> (4), <code>amount_corrections.json</code> (34), <code>cc_corrections.json</code> (1)</td><td><code>cc_corrections</code> reaches <code>contracts.json</code> only, not the site (inferred from code paths)</td><td><span class="note">[Impl]</span></td></tr>
     <tr><td>Review gate</td><td><code>review_gate.py</code> holds jobs marked "issue" in a CSV export from <code>/wiki/review</code></td><td><b>Off.</b> <code>1-aug-ped/review/</code> does not exist; <code>meta.json</code> held_back_by_review = 0</td><td><span class="note">[Off]</span></td></tr>
-    <tr><td>Human-reviewed flag</td><td><code>build_site.py:790</code> tests <code>read_by == "human"</code>. The CSV value is <code>"human, 2026-09-24 (wins over model rows)"</code></td><td>Never true. 0 of 4,246 work pages</td><td><span class="note">[Bug]</span></td></tr>
+    <tr><td>Human-reviewed flag</td><td>Agreement event in <code>build_site.py</code>. A hand reading (<code>read_by</code> starts with "human") wins over model reads and keeps the model read's file link</td><td>True on the 5 hand-read agreements, with the reading date. False everywhere else</td><td><span class="note">[Fixed]</span></td></tr>
     <tr><td>"start is before finish"</td><td>Label on the start event (<code>build_site.py:824</code>)</td><td>No code found that tests it</td><td><span class="note">[Label only]</span></td></tr>
   </table></div>
 
@@ -224,7 +224,7 @@ flowchart LR
     <tr><td>6</td><td>Tender link</td><td><code>pipeline/cc_wo6_all/tender_links_wo6.json</code></td><td>Indent 52270 → <code>BBMP/2022-23/OW/WORK_INDENT52270</code>. <b>High</b>: the KPPP winner matches the signer.</td></tr>
     <tr><td>7</td><td>Completion read</td><td><code>data/lists/extracted/02_completion_certificate.csv</code></td><td><code>WB-CC--11103339</code>: start 1 Jun 2022, completed 1 Jul 2022. This is the DPR consultant's report, so the build now leaves it out (see below).</td></tr>
     <tr><td>8</td><td>Ward placement</td><td><code>data/ward_overlap.json</code></td><td>Old ward 198-#131 → <code>west-79</code> Nagarbhavi 55.2%, <code>west-81</code> Nayanda Halli 42.3%. Counts in west-79's totals only.</td></tr>
-    <tr><td>9</td><td>Build</td><td><code>build_site.py</code></td><td>status <code>paid</code> (no completion evidence), 10 timeline events, each with source + review block, all <code>human_reviewed: false</code>. Start and work order: 23 Sep 2022, <code>WO-7--28949835-WO- P8.pdf</code>.</td></tr>
+    <tr><td>9</td><td>Build</td><td><code>build_site.py</code></td><td>status <code>paid</code> (no completion evidence), 10 timeline events, each with source + review block. The agreement is <code>human_reviewed: true</code> (read by eye, 24 Sep 2026); the rest are false. Start and work order: 23 Sep 2022, <code>WO-7--28949835-WO- P8.pdf</code>.</td></tr>
     <tr><td>10</td><td>Site</td><td><code>#/work/…</code>, <code>#/ward/west-79</code>, <code>#/ward/west-81</code></td><td>Fetched as static JSON from Vercel</td></tr>
   </table></div>
   <div class="callout">
@@ -235,8 +235,10 @@ flowchart LR
         <ul>
           <li>A completion report is left out when the work name printed on it says consultancy, DPR, project management or construction supervision.</li>
           <li>A work order is left out when its file name says DPR, PMC or consult. It is also left out when there is a sign it is the consultant's (contractor name says "consult", or the same firm signed a consultant paper on the job) and it is under 15% of everything paid on the job.</li>
+          <li>An agreement is left out when the work name printed on it says so, by the same rule as completion reports.</li>
         </ul></li>
-      <li>At scale: 66 road jobs took their completion date from a consultant's report. After the rebuild, 80 work pages changed their completion event and 92 their work-order event. 36 moved from "finished" to "paid", and 2 from "guarantee" to "paid".</li>
+      <li>At scale: 66 road jobs took their completion date from a consultant's report. After the rebuilds, 80 work pages changed their completion event, 92 their work-order event and 107 their agreement event. 36 moved from "finished" to "paid", and 2 from "guarantee" to "paid".</li>
+      <li>Not changed: 2 tender links come from a consultant's paper (one agreement, one work order). Tender links feed <code>NUMBERS.md</code> N6, so they wait for a dated change-log entry.</li>
     </ul>
   </div>
 </section>
@@ -246,8 +248,6 @@ flowchart LR
   <h2>Limitations and technical debt</h2>
   <h3>Correctness</h3>
   <ul>
-    <li><span class="note">[Bug]</span> <code>human_reviewed</code> is never true: an exact string match against <code>"human, 2026-09-24 (…)"</code> (<code>build_site.py:790</code>).</li>
-    <li><span class="note">[Fixed]</span> The completion check accepted the consultant's (DPR) certificate when it printed the same job number. Shown on job 131-23-000002. Consultant reports and work orders are now left out (<code>pipeline/consultant_papers.py</code>). The work-order rule uses name and size signs, not the work name, so a few borderline orders may still be misjudged.</li>
     <li><span class="note">[Off]</span> The review gate holds nothing: the folder it reads (<code>1-aug-ped/review/</code>) is missing.</li>
     <li>"start is before finish" is shown as a check, but no code tests it.</li>
     <li><code>cc_corrections.json</code> does not reach the site build (inferred from code paths).</li>

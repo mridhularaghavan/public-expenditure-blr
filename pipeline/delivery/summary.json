@@ -2,31 +2,31 @@
  "as_of": "2026-10-31",
  "jobs": 2133,
  "on_time": {
-  "cannot_tell": 1516,
-  "on_time": 377,
-  "late": 240
+  "cannot_tell": 1540,
+  "on_time": 375,
+  "late": 218
  },
  "cannot_tell_reasons": {
   "no completion certificate date": 687,
   "no start date": 650,
-  "no promised period on the agreement": 175,
+  "no promised period on the agreement": 199,
   "took over 3 years: check dates": 2,
   "finish before start": 2
  },
- "late_days_median": 108,
+ "late_days_median": 95,
  "start_source": {
   "work_order": 856,
   "completion_certificate": 627
  },
  "dlp_status": {
-  "unknown": 1147,
-  "expired": 927,
+  "unknown": 1148,
+  "expired": 926,
   "active": 59
  },
  "dlp_by_source": {
   "estimated": {
    "active": 11,
-   "expired": 213,
+   "expired": 212,
    "unknown": 0
   },
   "road_history": {
@@ -37,7 +37,7 @@
   "unknown": {
    "active": 0,
    "expired": 0,
-   "unknown": 1147
+   "unknown": 1148
   }
  },
  "dlp_active_ending_within_183_days": 46,

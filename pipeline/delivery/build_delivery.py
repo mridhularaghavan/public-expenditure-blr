@@ -142,6 +142,7 @@ def main() -> None:
                                         w6.astype(str).replace("nan", None), paid0)
     w7 = w7[[(j, f) not in wo_consult for j, f in zip(w7.job_number, w7.filename)]]
     cc = cc[~cc.work_name_on_page.map(is_consultant_report)]
+    w6 = w6[~w6.work_name_on_page.map(is_consultant_report)]
     cc = cc.assign(s=iso(cc.commencement_date), f=iso(cc.completion_date))
     g_cc = cc.groupby("job_number").agg(cc_start=("s", "min"), finish=("f", "max"))
     g_wo = w7.assign(d=iso(w7.wo_date)).groupby("job_number").d.min().rename("wo_date")

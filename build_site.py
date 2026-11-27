@@ -793,10 +793,25 @@ def main():
         # agreement
         period, dlp_len = None, None
         if sector == "roads":
-            got = first_read(ag, j, ["agreement_date"])
+            # A DPR / PMC consultant's agreement is not the road contract.
+            got = [x for x in first_read(ag, j, ["agreement_date"])
+                   if not is_consultant_report(x.get("work_name_on_page"))]
+            # A hand reading (pipeline/agreement_corrections.json, read_by
+            # "human, <date> (wins over model rows)") wins over model rows.
+            # It carries no file name or periods, so take those from the model
+            # read of the same paper (same agreement date), when there is one.
+            hand = [x for x in got if s(x.get("read_by") or "").startswith("human")]
+            human_on = None
+            if hand:
+                h = hand[0]
+                same = [x for x in got if x is not h and x.get("agreement_date") == h.get("agreement_date")]
+                x = {**(same[0] if same else {}), **{k: v for k, v in h.items() if s(v)}}
+                m = re.search(r"\d{4}-\d{2}-\d{2}", s(h.get("read_by")) or "")
+                human_on = m.group(0) if m else None
+                got = [x]
             if got:
                 x = got[0]
-                human = s(x.get("read_by")) == "human"
+                human = s(x.get("read_by") or "").startswith("human")
                 period, dlp_len = s(x.get("completion_period")), s(x.get("defect_liability_period"))
                 other = page_names_other_job(j, x.get("job_number_on_page"))
                 ev.append(event("agreement", iso(x.get("agreement_date")), "Agreement signed",
@@ -804,7 +819,7 @@ def main():
                                 source=doc_source("WO-6", x.get("filename"), x.get("url")),
                                 method="read by a person" if human else "read by a model from the agreement",
                                 rev=review(ai=not human, check=None if other else "page does not name another job",
-                                           human=human),
+                                           human=human, on=human_on if human else None),
                                 note="; ".join(p for p in [f"time allowed: {period}" if period else None,
                                                            f"repair period: {dlp_len}" if dlp_len else None,
                                                            "the page names a different job number" if other else None] if p) or None))
