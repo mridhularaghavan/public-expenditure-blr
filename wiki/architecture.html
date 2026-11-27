@@ -8,7 +8,9 @@
 <link rel="stylesheet" href="/wiki/wiki.css">
 <style>
 .callout { border-left: 3px solid var(--state-bad); padding: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0; }
-pre.tree { overflow-x: auto; }
+.diagram { overflow-x: auto; background: var(--head-bg); border-radius: 6px; padding: var(--sp-3); }
+.diagram pre.mermaid { margin: 0; }
+.diagram svg { min-width: 1100px; }
 </style>
 </head>
 <body>
@@ -27,35 +29,63 @@ pre.tree { overflow-x: auto; }
 
 <section id="diagram">
   <h2>End-to-end architecture</h2>
-<pre class="tree">
-SOURCES                               LOCAL MAC (Python, run by hand)                         GIT REPO -> VERCEL
--------                               -------------------------------                         ------------------
-TenderSir parquet (KPPP mirror) --manual download--+
-Payments xlsx (Vonter IFMS) ------converted*-------+--> ../data/*.parquet (outside git) ---+
-Job-codes xlsx ------------------------------------+                                       |
-IFMS portal (Aug-Oct 2026 only) --scraper----------+                                       |
-                                                                                           |
-BBMP file server /vssIFMS/Files1/ --> curl downloader --> pipeline/&lt;run&gt;_raw/ , _png/      |
-                                      (3 threads, SHA-256    (gitignored)                  |
-                                       dedup, 404 check)         |                         |
-                                                                 v                         |
-KPPP tender files API --text search, no model--+          Gemini vision (google-genai,     |
-                                               |          JSON mode, T=0, 3 threads)       |
-                                               v                 |                         |
-                                        state.json / per-doc JSON per run                  |
-                                                                 |                         |
-                                                                 v                         |
-                                   export_doc_csvs.py --> data/lists/extracted/01-05 CSV   |
-                                                                 |                         |
-                          tender linking + rule checks + corrections JSON + ward overlap   |
-                                                                 |                         |
-                                                                 v                         v
-                                                          build_site.py --> data/site/*.json --> static site (vanilla JS)
-                                                                                    |           wiki/ static pages
-                                                                                    +-- git push from GitHub Desktop
-
-* conversion script not on disk
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+  subgraph SRC["Sources"]
+    TS["TenderSir parquet<br/>Vonter mirror of KPPP"]
+    PX["Payments xlsx<br/>Vonter blr-municipal-accounts"]
+    JC["Job-codes xlsx"]
+    IFMS["BBMP IFMS portal<br/>vss00CvStatusData.php"]
+    FILES["accounts.bbmp.gov.in<br/>/vssIFMS/Files1/"]
+    KPPP["KPPP tender files API"]
+  end
+  subgraph MAC["Local Mac - Python, run by hand"]
+    PQ[("data/*.parquet<br/>outside git")]
+    DL["curl downloader<br/>3 threads, SHA-256 dedup,<br/>404-page check"]
+    RAW[("pipeline/run_raw/<br/>pipeline/run_png/<br/>gitignored")]
+    GEM["Gemini vision<br/>google-genai, JSON mode,<br/>T=0, 3 threads"]
+    ST[("state.json per run<br/>JSON per doc")]
+    CSV[("data/lists/extracted/<br/>01-05 CSV")]
+    LINK["Tender linking<br/>WO-7, text, WO-6, WO-9, bills"]
+    CHK["Rule checks +<br/>corrections JSON"]
+    OV["Ward overlap<br/>old ward to 369 by area"]
+    BS["build_site.py"]
+  end
+  subgraph OUT["Git repo to Vercel"]
+    SITE[("data/site/*.json<br/>4,246 work files, 64 MB")]
+    FE["Static site<br/>vanilla JS, hash router,<br/>Leaflet"]
+    WIKI["wiki/ static pages"]
+  end
+  TS -->|manual download| PQ
+  PX -->|converted, script not on disk| PQ
+  JC --> PQ
+  IFMS -->|Aug-Oct 2026 only| PQ
+  PQ -->|files column| DL
+  FILES --> DL
+  KPPP -->|text search, no model| ST
+  DL --> RAW --> GEM --> ST --> CSV
+  CSV --> LINK --> BS
+  CSV --> CHK --> BS
+  PQ --> BS
+  OV --> BS
+  BS --> SITE --> FE
+  SITE -.->|git push from GitHub Desktop| FE
 </pre>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+(function(){
+  var r=document.documentElement, dt=r.getAttribute('data-theme');
+  var dark = dt ? dt==='dark' : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  var cs=getComputedStyle(r), v=function(n){return cs.getPropertyValue(n).trim();};
+  try{
+    mermaid.initialize({startOnLoad:true, securityLevel:'strict', theme:'base', flowchart:{htmlLabels:true, curve:'basis'},
+      themeVariables:{darkMode:dark, fontFamily:v('--font-sans'), fontSize:'14px',
+        primaryColor:v('--bg'), primaryTextColor:v('--text'), primaryBorderColor:v('--text-2'),
+        lineColor:v('--text-2'), clusterBkg:v('--head-bg'), clusterBorder:v('--rule'),
+        edgeLabelBackground:v('--head-bg'), tertiaryColor:v('--head-bg')}});
+  }catch(e){}
+})();
+</script></div>
   <p class="note">Nothing runs on a schedule. Every step on the local Mac is a script someone runs by hand. Heavy runs also go to a second Mac through git.</p>
 </section>
 
