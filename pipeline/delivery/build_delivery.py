@@ -65,7 +65,12 @@ import json
 import re
 from pathlib import Path
 
+import sys
+
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from consultant_papers import consultant_work_orders, is_consultant_report  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 PED = HERE.parent.parent                 # ped-map/
@@ -75,10 +80,6 @@ AS_OF = pd.Timestamp("2026-10-31")
 
 PAYEE_CONSULT = re.compile(r"consult|associates|architect|design", re.I)
 TEXT_CONSULT = re.compile(r"consultan|\bDPR\b|detailed project report|project management", re.I)
-# Work name printed on a consultant's paper (DPR or project management).
-# Same rule as CONSULT_PAPER in build_site.py.
-CONSULT_PAPER = re.compile(r"consultan|\bDPR\b|detailed? project report|project ma+nagement|\bPMC\b"
-                           r"|construction supervision", re.I)
 TENDER_DPR = re.compile(r"\bDPR\b|detailed project report|project report", re.I)
 TENDER_PMC = re.compile(r"\bPMC\b|project management", re.I)
 TENDER_CONSULT = re.compile(r"consultan", re.I)
@@ -132,10 +133,15 @@ def main() -> None:
     w6 = pd.read_csv(EXT / "05_agreement_wo6.csv", low_memory=False)
     rh = pd.read_csv(EXT / "01_road_history.csv", low_memory=False)
 
-    # A DPR or project-management consultant's completion report prints the
-    # road job's number but certifies the consultancy, not the road work.
-    # Found 27 Nov 2026 on 131-23-000002 (66 road works). Leave those out.
-    cc = cc[~cc.work_name_on_page.fillna("").str.contains(CONSULT_PAPER)]
+    # A DPR or project-management consultant's completion report and work
+    # order print the road job's number but are about the consultancy.
+    # Found 27 Nov 2026 on 131-23-000002. Leave those out (consultant_papers.py).
+    paid0 = pd.read_parquet(ROOT / "data/payments_live.parquet", columns=["job_number", "gross_amount"])
+    paid0 = pd.to_numeric(paid0.gross_amount, errors="coerce").groupby(paid0.job_number).sum()
+    wo_consult = consultant_work_orders(w7.astype(str).replace("nan", None), cc.astype(str).replace("nan", None),
+                                        w6.astype(str).replace("nan", None), paid0)
+    w7 = w7[[(j, f) not in wo_consult for j, f in zip(w7.job_number, w7.filename)]]
+    cc = cc[~cc.work_name_on_page.map(is_consultant_report)]
     cc = cc.assign(s=iso(cc.commencement_date), f=iso(cc.completion_date))
     g_cc = cc.groupby("job_number").agg(cc_start=("s", "min"), finish=("f", "max"))
     g_wo = w7.assign(d=iso(w7.wo_date)).groupby("job_number").d.min().rename("wo_date")

@@ -115,12 +115,10 @@ SECTOR_NEXT = {"Drains, SWD and flood control": "drains",
 CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Bengaluru North",
         "south": "Bengaluru South", "west": "Bengaluru West"}
 JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")
-# A DPR or project-management consultant's completion report prints the road
-# job's number but certifies the consultancy, not the road work. Such a paper
-# is not completion evidence. Found 27 Nov 2026 on 131-23-000002.
-# Same rule as CONSULT_PAPER in pipeline/delivery/build_delivery.py.
-CONSULT_PAPER = re.compile(r"consultan|\bDPR\b|detailed? project report|project ma+nagement|\bPMC\b"
-                           r"|construction supervision", re.I)
+# A DPR or project-management consultant's completion report and work order
+# print the road job's number. They are not evidence about the road work.
+# Found 27 Nov 2026 on 131-23-000002. Rules in pipeline/consultant_papers.py.
+from pipeline.consultant_papers import is_consultant_report, consultant_work_orders  # noqa: E402
 
 # Plain-words labels for the document slots. Same table as build_documents.py.
 from twin_sectors import work_sector  # noqa: E402
@@ -574,6 +572,11 @@ def main():
         return out
     rh, cc, sn, wo, ag = (load_csv(n) for n in ["01_road_history", "02_completion_certificate",
                                                  "03_sanction", "04_work_order_wo7", "05_agreement_wo6"])
+    # Work orders that are the DPR / PMC consultant's, not the road contractor's.
+    wo_consult = consultant_work_orders(
+        *(pd.read_csv(EXTRACTED / f"{n}.csv", dtype=str)
+          for n in ["04_work_order_wo7", "02_completion_certificate", "05_agreement_wo6"]),
+        pay.groupby("job_number").gross.sum())
     # Hand fixes to "who asked for it", read by eye (pipeline/origin_corrections.json, 19 Nov 2026).
     for fx in json.loads((HERE / "pipeline" / "origin_corrections.json").read_text())["corrections"]:
         for x in sn.get(fx["job"], []):
@@ -763,7 +766,7 @@ def main():
         # work order
         wo_date = None
         if sector == "roads":
-            got = first_read(wo, j, ["wo_date"])
+            got = [x for x in first_read(wo, j, ["wo_date"]) if (j, x.get("filename")) not in wo_consult]
             if got:
                 x = got[0]
                 wo_date = iso(x.get("wo_date"))
@@ -819,7 +822,7 @@ def main():
         if sector == "roads":
             good = [x for x in first_read(cc, j, ["completion_date"])
                     if not page_names_other_job(j, x.get("job_number_on_page"))
-                    and not CONSULT_PAPER.search(s(x.get("work_name_on_page")) or "")]
+                    and not is_consultant_report(x.get("work_name_on_page"))]
             if good:
                 x = max(good, key=lambda x: iso(x.get("completion_date")) or "")
                 finish, finish_src = iso(x.get("completion_date")), x

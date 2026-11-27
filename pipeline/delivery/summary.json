@@ -2,44 +2,45 @@
  "as_of": "2026-10-31",
  "jobs": 2133,
  "on_time": {
-  "cannot_tell": 1528,
-  "on_time": 350,
-  "late": 255
+  "cannot_tell": 1516,
+  "on_time": 377,
+  "late": 240
  },
  "cannot_tell_reasons": {
-  "no start date": 1136,
-  "no completion certificate date": 237,
-  "no promised period on the agreement": 153,
-  "took over 3 years: check dates": 2
+  "no completion certificate date": 687,
+  "no start date": 650,
+  "no promised period on the agreement": 175,
+  "took over 3 years: check dates": 2,
+  "finish before start": 2
  },
- "late_days_median": 134,
+ "late_days_median": 108,
  "start_source": {
-  "completion_certificate": 623,
-  "work_order": 374
+  "work_order": 856,
+  "completion_certificate": 627
  },
  "dlp_status": {
-  "unknown": 1198,
-  "expired": 874,
-  "active": 61
+  "unknown": 1147,
+  "expired": 927,
+  "active": 59
  },
  "dlp_by_source": {
   "estimated": {
-   "active": 13,
-   "expired": 165,
+   "active": 11,
+   "expired": 213,
    "unknown": 0
   },
   "road_history": {
    "active": 48,
-   "expired": 709,
+   "expired": 714,
    "unknown": 0
   },
   "unknown": {
    "active": 0,
    "expired": 0,
-   "unknown": 1198
+   "unknown": 1147
   }
  },
- "dlp_active_ending_within_183_days": 45,
+ "dlp_active_ending_within_183_days": 46,
  "consultancy_jobs": 142,
  "consultancy_rs": 192411898,
  "consultancy_tenders_by_kind": {
@@ -67,5 +68,5 @@
   "2025": 26,
   "2026": 22
  },
- "reread_targets": 2
+ "reread_targets": 4
 }
