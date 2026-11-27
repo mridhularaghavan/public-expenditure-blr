@@ -75,6 +75,10 @@ AS_OF = pd.Timestamp("2026-10-31")
 
 PAYEE_CONSULT = re.compile(r"consult|associates|architect|design", re.I)
 TEXT_CONSULT = re.compile(r"consultan|\bDPR\b|detailed project report|project management", re.I)
+# Work name printed on a consultant's paper (DPR or project management).
+# Same rule as CONSULT_PAPER in build_site.py.
+CONSULT_PAPER = re.compile(r"consultan|\bDPR\b|detailed? project report|project ma+nagement|\bPMC\b"
+                           r"|construction supervision", re.I)
 TENDER_DPR = re.compile(r"\bDPR\b|detailed project report|project report", re.I)
 TENDER_PMC = re.compile(r"\bPMC\b|project management", re.I)
 TENDER_CONSULT = re.compile(r"consultan", re.I)
@@ -128,6 +132,10 @@ def main() -> None:
     w6 = pd.read_csv(EXT / "05_agreement_wo6.csv", low_memory=False)
     rh = pd.read_csv(EXT / "01_road_history.csv", low_memory=False)
 
+    # A DPR or project-management consultant's completion report prints the
+    # road job's number but certifies the consultancy, not the road work.
+    # Found 27 Nov 2026 on 131-23-000002 (66 road works). Leave those out.
+    cc = cc[~cc.work_name_on_page.fillna("").str.contains(CONSULT_PAPER)]
     cc = cc.assign(s=iso(cc.commencement_date), f=iso(cc.completion_date))
     g_cc = cc.groupby("job_number").agg(cc_start=("s", "min"), finish=("f", "max"))
     g_wo = w7.assign(d=iso(w7.wo_date)).groupby("job_number").d.min().rename("wo_date")

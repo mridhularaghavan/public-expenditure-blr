@@ -115,6 +115,12 @@ SECTOR_NEXT = {"Drains, SWD and flood control": "drains",
 CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Bengaluru North",
         "south": "Bengaluru South", "west": "Bengaluru West"}
 JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")
+# A DPR or project-management consultant's completion report prints the road
+# job's number but certifies the consultancy, not the road work. Such a paper
+# is not completion evidence. Found 27 Nov 2026 on 131-23-000002.
+# Same rule as CONSULT_PAPER in pipeline/delivery/build_delivery.py.
+CONSULT_PAPER = re.compile(r"consultan|\bDPR\b|detailed? project report|project ma+nagement|\bPMC\b"
+                           r"|construction supervision", re.I)
 
 # Plain-words labels for the document slots. Same table as build_documents.py.
 from twin_sectors import work_sector  # noqa: E402
@@ -812,7 +818,8 @@ def main():
         finish, finish_src = None, None
         if sector == "roads":
             good = [x for x in first_read(cc, j, ["completion_date"])
-                    if not page_names_other_job(j, x.get("job_number_on_page"))]
+                    if not page_names_other_job(j, x.get("job_number_on_page"))
+                    and not CONSULT_PAPER.search(s(x.get("work_name_on_page")) or "")]
             if good:
                 x = max(good, key=lambda x: iso(x.get("completion_date")) or "")
                 finish, finish_src = iso(x.get("completion_date")), x
