@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Data architecture · PED wiki</title>
+<link rel="stylesheet" href="/wiki/wiki.css">
+<style>
+.callout { border-left: 3px solid var(--state-bad); padding: var(--sp-2) var(--sp-4); margin: var(--sp-4) 0; }
+pre.tree { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="sitebar">
+  <a class="name" href="/wiki">PED wiki</a>
+  <span>Internal. Do not share the link.</span>
+</div>
+
+<div class="layout">
+<nav class="toc" aria-label="Wiki pages"></nav>
+
+<main>
+<h1>Data architecture</h1>
+<p class="meta">Updated 26 November 2026</p>
+<p>Read-only audit of <code>ped-map/</code> and its parent folder. Every claim comes from code or files on disk. Things that could not be established are marked. Labels: [Implemented], [Manual], [Doc only], [Bug].</p>
+
+<section id="diagram">
+  <h2>End-to-end architecture</h2>
+<pre class="tree">
+SOURCES                               LOCAL MAC (Python, run by hand)                         GIT REPO -> VERCEL
+-------                               -------------------------------                         ------------------
+TenderSir parquet (KPPP mirror) --manual download--+
+Payments xlsx (Vonter IFMS) ------converted*-------+--> ../data/*.parquet (outside git) ---+
+Job-codes xlsx ------------------------------------+                                       |
+IFMS portal (Aug-Oct 2026 only) --scraper----------+                                       |
+                                                                                           |
+BBMP file server /vssIFMS/Files1/ --> curl downloader --> pipeline/&lt;run&gt;_raw/ , _png/      |
+                                      (3 threads, SHA-256    (gitignored)                  |
+                                       dedup, 404 check)         |                         |
+                                                                 v                         |
+KPPP tender files API --text search, no model--+          Gemini vision (google-genai,     |
+                                               |          JSON mode, T=0, 3 threads)       |
+                                               v                 |                         |
+                                        state.json / per-doc JSON per run                  |
+                                                                 |                         |
+                                                                 v                         |
+                                   export_doc_csvs.py --> data/lists/extracted/01-05 CSV   |
+                                                                 |                         |
+                          tender linking + rule checks + corrections JSON + ward overlap   |
+                                                                 |                         |
+                                                                 v                         v
+                                                          build_site.py --> data/site/*.json --> static site (vanilla JS)
+                                                                                    |           wiki/ static pages
+                                                                                    +-- git push from GitHub Desktop
+
+* conversion script not on disk
+</pre>
+  <p class="note">Nothing runs on a schedule. Every step on the local Mac is a script someone runs by hand. Heavy runs also go to a second Mac through git.</p>
+</section>
+
+<section id="stack">
+  <h2>Technical stack</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Layer</th><th>Technology</th><th>Where</th></tr>
+    <tr><td>Language</td><td>Python 3 (pipeline), vanilla JS ES modules (site), Node (one unused API function)</td><td><code>requirements.txt</code>, <code>site/</code>, <code>api/</code></td></tr>
+    <tr><td>Data handling</td><td>pandas, pyarrow (parquet), CSV and JSON files. <b>No database.</b></td><td><code>data/</code>, <code>pipeline/</code></td></tr>
+    <tr><td>Download</td><td><code>curl</code> through <code>subprocess</code>, <code>ThreadPoolExecutor(3)</code></td><td><code>pipeline/extract_cc.py</code> <code>fetch_one()</code></td></tr>
+    <tr><td>PDF rendering</td><td>PyMuPDF (<code>fitz</code>), PNG at 150–175 DPI</td><td><code>extract_sanction.render()</code>, <code>extract_testset.render()</code></td></tr>
+    <tr><td>AI extraction</td><td>Google Gemini through the <code>google-genai</code> SDK. Default model <code>gemini-flash-lite-latest</code> (env <code>GEMINI_MODEL</code>)</td><td>~20 scripts in <code>pipeline/</code></td></tr>
+    <tr><td>Geometry</td><td>Plain Python. 25 m grid plus ray casting. No GIS library.</td><td><code>build_ward_overlap.py</code></td></tr>
+    <tr><td>Site build</td><td>One Python script writes static JSON</td><td><code>build_site.py</code> → <code>data/site/</code></td></tr>
+    <tr><td>Frontend</td><td>No framework, no bundler. Hash router. Leaflet 1.9.4 + MapLibre GL 4.7.1 (unpkg), OpenFreeMap tiles. Hand-written XLSX writer.</td><td><code>index.html</code>, <code>site/app.js</code>, <code>site/map.js</code>, <code>site/xlsx.js</code></td></tr>
+    <tr><td>Hosting</td><td>Vercel static hosting. No build command. Data JSON is committed to git.</td><td><code>vercel.json</code>, <code>.vercelignore</code></td></tr>
+    <tr><td>External services</td><td>Nominatim (search), Tally (forms), Sahaaya (link only)</td><td><code>site/views/home.js</code>, <code>site/config.js</code></td></tr>
+    <tr><td>Automation</td><td><b>None.</b> No CI, no cron, no Makefile.</td><td>—</td></tr>
+  </table></div>
+</section>
+
+<section id="steps">
+  <h2>The ten steps</h2>
+
+  <h3>1. TenderSir ingestion <span class="note">[Manual]</span></h3>
+  <ul>
+    <li><b>No API client or scraper in the repo.</b> "tendersir" appears only as a link string (<code>build_site.py:95</code>).</li>
+    <li>Tenders arrive as parquet snapshots downloaded by hand: <code>data/tenders.parquet</code> (1 Aug), <code>tenders_2026-10-19</code>, <code>-10-29</code>, <code>-11-01</code>. The source URL is recorded in <code>pipeline/data_manifest.py:22</code>.</li>
+    <li>The xlsx → parquet conversion script is <b>not on disk</b>. Cannot establish how it was done.</li>
+    <li><b>Five-corporation filter</b> <span class="note">[Implemented]</span>: a regex on the <code>department</code> column, <code>ISSUER = "Bruhat Bengaluru Mahanagara Palike|City Corporation|Greater Bengaluru"</code>. It appears in 3 copies: <code>build_upcoming_tenders.py:51</code>, <code>build_unawarded_tenders.py:33</code>, <code>pipeline/nit_period_awarded/run_awarded.py:45</code>. The corporation name comes from <code>CORP_RE</code> and <code>corp_key()</code> (<code>build_site.py:151</code>).</li>
+    <li>KPPP tender files (for contract duration) are fetched by <code>curl</code> from the KPPP API in <code>pipeline/nit_period/run_nit_period.py:53</code>, then searched as text. No model.</li>
+    <li>The latest KPPP check was done by hand because of a CAPTCHA (<code>pipeline/tender_refresh/2026-11-10_kppp_check.md</code>).</li>
+  </ul>
+
+  <h3>2. IFMS ingestion <span class="note">[Mostly manual]</span></h3>
+  <ul>
+    <li><b>Base bills (to 31 Jul 2026)</b> come from a provided xlsx (Vonter's blr-municipal-accounts). It was converted to <code>data/payments_live.parquet</code> on 1 Aug. No script on disk creates that file.</li>
+    <li><b>Live scraper, Aug–Oct 2026 only</b> <span class="note">[Implemented]</span>: <code>pipeline/pay_aug_oct26/build_targets.py</code>. It posts <code>pAction=LoadPaymentGridData</code> and <code>LoadWBFiles</code> to <code>accounts.bbmp.gov.in/vssWB/vss00CvStatusData.php</code> through curl, with 4 tries. It drops phone numbers in <code>parse_row()</code>. Pulled 16 Nov 2026.</li>
+    <li><b>Document download</b> <span class="note">[Implemented]</span>: the URL is <code>…/vssIFMS/Files1/</code> + filename, taken from the bills' <code>files</code> column, with a fallback to <code>/Files/</code>. The code is <code>extract_cc.fetch_one()</code>: 3 threads, 3 retries with doubling backoff, a 0.4 s delay, and it stops on 429/403/502/503.</li>
+    <li>Junk filters: <code>is_404()</code> catches the Apache 404 page saved as a PDF. Duplicates are found by SHA-256 (first 16 characters) in <code>run_bills_gap.cmd_run()</code>.</li>
+  </ul>
+
+  <h3>3. Raw document storage <span class="note">[Implemented]</span></h3>
+  <ul>
+    <li>Raw files are kept on the local disk only, in <code>pipeline/&lt;run&gt;_raw/&lt;job&gt;__&lt;sha1(url)[:8]&gt;.&lt;ext&gt;</code>, for example <code>cc_raw/002-23-000004__203f35c1.pdf</code>. Some runs add the slot to the name: <code>tender_raw/103-22-000013__WO-4__971bc4b5.pdf</code>.</li>
+    <li>Rendered pages: <code>pipeline/&lt;run&gt;_png/&lt;key&gt;/p1.png …</code></li>
+    <li>All of these are gitignored. Newer runs delete each file after reading it. Older runs kept theirs (over 1 GB).</li>
+    <li>Source workbooks and parquet files sit <b>outside the repo</b>, in <code>1-aug-ped/</code> and <code>1-aug-ped/data/</code>. Their SHA-256 hashes are listed in <code>data/raw/MANIFEST.csv</code>.</li>
+    <li>No cloud or object storage.</li>
+  </ul>
+
+  <h3>4. Gemini extraction <span class="note">[Implemented]</span></h3>
+  <ul>
+    <li><b>SDK:</b> <code>google.genai</code>, <code>client.models.generate_content</code>. Key read from <code>pipeline/.env.docs</code> or the env (<code>load_key</code>).</li>
+    <li><b>Model:</b> <code>GEMINI_MODEL</code> env, default <code>gemini-flash-lite-latest</code>. <code>origin_reread</code> and <code>budget_promises</code> use <code>gemini-flash-latest</code>. <span class="note">[Cannot establish]</span> which model made the existing outputs, because most outputs do not record it.</li>
+    <li><b>Input:</b> pages are rendered to PNG and sent inline with <code>Part.from_bytes</code>. Typically the first 4 pages plus the last. Road History gets up to 12 pages. No File API, no Batch API.</li>
+    <li><b>Prompts:</b> inline triple-quoted strings in each script. No prompt files.</li>
+    <li><b>Schema:</b> JSON mode (<code>response_mime_type="application/json"</code>), <code>temperature=0</code>. <b>No <code>response_schema</code></b>: the schema is written into the prompt and the reply goes through <code>json.loads</code>.</li>
+    <li><b>Concurrency and retries:</b> <code>ThreadPoolExecutor</code> with 3 workers. 3 tries with a <code>5×(n+1)</code> s backoff on 429/500/503 (<code>extract_testset.py:267</code>). No rate limiter.</li>
+    <li><b>Error handling:</b> <code>repair_json()</code> fixes the lat-long hyphen bugs. A failed read is saved with <code>extraction_error</code>. Runs resume through <code>state.json</code>.</li>
+    <li><b>Cost:</b> token counts are saved per read. The cost shown is an estimate at an "assumed list price" (<code>run_cc_wo6_all.py:47</code>), not the billed amount.</li>
+    <li><b>No shared library.</b> The <code>ask()</code> call-and-retry function is copied into about 10 scripts. Later runs import earlier scripts and swap their globals (<code>run_aug_oct26.py:34–56</code>).</li>
+  </ul>
+
+  <h3>5. Extraction outputs <span class="note">[Implemented]</span></h3>
+  <ul>
+    <li>One JSON per document: <code>pipeline/testset/&lt;job&gt;.json</code> (Road History: <code>sheets[]</code> → segments, street id, DLP dates).</li>
+    <li>One <code>state.json</code> per run, keyed <code>&lt;job&gt;__&lt;hash&gt;</code>, holding <code>download, sha, read, tokens_in/out, doc{…}</code>. Examples: <code>pipeline/cc_wo6_all/</code>, <code>bills_gap/</code>, <code>parks_lakes/</code>, <code>pay_aug_oct26/</code>.</li>
+    <li>JSONL: <code>1-aug-ped/out/wo_register/full_state.jsonl</code>, outside the repo.</li>
+    <li>Consolidated by <code>pipeline/export_doc_csvs.py</code> into <code>data/lists/extracted/01_road_history.csv … 05_agreement_wo6.csv</code>. This is the hand-off to the site build.</li>
+  </ul>
+
+  <h3>6. Validation</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Kind</th><th>What exists</th><th>Effect</th><th>Status</th></tr>
+    <tr><td>AI cross-check</td><td>Two-pass re-read for "who asked for it" only (<code>pipeline/origin_reread/run_origin_reread.py</code>)</td><td>Field dropped if the passes disagree (<code>build_site.py:576–592</code>)</td><td><span class="note">[Impl]</span> 1 field</td></tr>
+    <tr><td>Arithmetic</td><td>Segment length vs coordinate distance (<code>rh_pilot.py</code>), contract-value bands (<code>build_contracts.py:117</code>)</td><td>Feeds <code>roads.json</code> / <code>contracts.json</code>, not <code>build_site.py</code></td><td><span class="note">[Impl]</span></td></tr>
+    <tr><td>Date rules</td><td>Drop pre-2000 dates; drop DLP &gt; 5 yrs or ending before it starts</td><td>Field dropped or noted</td><td><span class="note">[Impl]</span></td></tr>
+    <tr><td>Same-job check</td><td><code>page_names_other_job()</code>, <code>build_site.py:177</code></td><td>Rejects a paper that prints a different job number</td><td><span class="note">[Impl]</span> (weak, see trace)</td></tr>
+    <tr><td>Package check</td><td><code>pipeline/package_check.py</code></td><td>Adds notes; holds nothing</td><td><span class="note">[Impl]</span></td></tr>
+    <tr><td>Build asserts</td><td>Privacy (no WO-11/12/13, phones, emails), totals add up, every event has a source</td><td>Build aborts</td><td><span class="note">[Impl]</span></td></tr>
+    <tr><td>Quoted numbers</td><td><code>pipeline/check_numbers.py</code></td><td>Exits on drift; run by hand</td><td><span class="note">[Manual]</span></td></tr>
+    <tr><td>Hand fixes</td><td><code>agreement_corrections.json</code> (17), <code>origin_corrections.json</code> (4), <code>amount_corrections.json</code> (34), <code>cc_corrections.json</code> (1)</td><td><code>cc_corrections</code> reaches <code>contracts.json</code> only, not the site (inferred from code paths)</td><td><span class="note">[Impl]</span></td></tr>
+    <tr><td>Review gate</td><td><code>review_gate.py</code> holds jobs marked "issue" in a CSV export from <code>/wiki/review</code></td><td><b>Off.</b> <code>1-aug-ped/review/</code> does not exist; <code>meta.json</code> held_back_by_review = 0</td><td><span class="note">[Off]</span></td></tr>
+    <tr><td>Human-reviewed flag</td><td><code>build_site.py:790</code> tests <code>read_by == "human"</code>. The CSV value is <code>"human, 2026-09-24 (wins over model rows)"</code></td><td>Never true. 0 of 4,246 work pages</td><td><span class="note">[Bug]</span></td></tr>
+    <tr><td>"start is before finish"</td><td>Label on the start event (<code>build_site.py:824</code>)</td><td>No code found that tests it</td><td><span class="note">[Label only]</span></td></tr>
+  </table></div>
+
+  <h3>7. Record linkage</h3>
+  <ul>
+    <li><b>Work key:</b> <code>job_number</code>. Bills join on job number alone (<code>build_site.py:556</code>). A job number shared by two ward maps is split into <code>job~scheme</code> by the ward map printed on each bill. <span class="note">[Impl]</span></li>
+    <li>The "job number + office (DDO) family" key in CONTEXT.md is <span class="note">[Doc only]</span>. The build only raises a <code>key_warning</code>.</li>
+    <li><b>Documents → work:</b> through the filename list in the bills' <code>files</code> column. File type comes from the slot prefix (<code>WB-RH</code>, <code>WO-7</code>…) in <code>build_documents.py</code>.</li>
+    <li><b>Tender links</b> (<code>pipeline/export_doc_csvs.py:240–268</code>, first source wins): WO-7 work order → WO-4/WO-9 text layer → WO-6 agreement → WO-9 scan → bills-file papers. An indent number is accepted only when one BBMP tender carries it. Each link carries a <code>method</code> and a <code>confidence</code>. Low-confidence links are published, labelled.</li>
+    <li><b>Wards:</b> old ward (198/225/243) → 369 wards by area overlap (<code>build_ward_overlap.py</code> → <code>data/ward_overlap.json</code>). A work counts in a ward's totals only above 50% (<code>MAJORITY_PCT</code>).</li>
+    <li><b>Upcoming tenders:</b> "Ward N" from <code>placesJson</code>, kept only when place names agree (<code>place_awarded.py</code>). Marked as inferred.</li>
+  </ul>
+
+  <h3>8. Transformation <span class="note">[Implemented]</span> <span class="note">[run by hand]</span></h3>
+  <ul>
+    <li><code>build_site.py</code> (1,162 lines) is the single transform. It reads: the job lists (<code>../out/road_job_list/*.csv</code>, <code>data/lists/sector_job_list_v1.csv</code>), bills (<code>../data/payments_live.parquet</code> + Aug–Oct JSON), tenders (<code>../data/tenders_2026-11-01.parquet</code>), document reads (<code>data/lists/extracted/*.csv</code>, run <code>state.json</code> files), and ward overlap.</li>
+    <li>It deletes <code>data/site/</code>, then writes <code>work/</code>, <code>ward/</code>, <code>lines/</code>, <code>learn/</code>, <code>wards.json</code>, <code>coming.json</code>, <code>meta.json</code>. Each timeline event gets a <code>source</code> and a <code>review{ai_extracted, auto_checked, human_reviewed}</code> block.</li>
+    <li><code>promises.json</code> and <code>map.json</code> come from separate builders. They must be re-run after <code>build_site.py</code>.</li>
+    <li><code>pipeline/build_processed.py</code> writes the internal <code>data/processed/*.csv</code> (split above 10 MB).</li>
+    <li><b>No orchestrator.</b> The run order exists only as prose (<code>pipeline/build_data_md.py:476</code>).</li>
+  </ul>
+
+  <h3>9. Frontend <span class="note">[Implemented]</span></h3>
+  <ul>
+    <li>Static site. Vanilla JS ES modules, no framework, no bundler. Hash router in <code>site/app.js</code>. One view per route in <code>site/views/</code>.</li>
+    <li>All data comes through one cached <code>get()</code> in <code>site/ui.js</code>, which fetches <code>data/site/…json</code>. There is <b>no API and no database</b> behind the public pages.</li>
+    <li>Maps: Leaflet + MapLibre from unpkg, loaded on demand. Excel download: hand-written <code>site/xlsx.js</code>.</li>
+    <li>Hosting: Vercel serves committed files. <code>.vercelignore</code> keeps <code>*.py</code>, <code>*.md</code>, <code>pipeline/</code> and raw data off the site.</li>
+    <li><code>api/ask.js</code> (Gemini + Upstash Redis) is still deployed, but no site page calls it since 19 Nov. Cannot establish whether its env vars are set on Vercel.</li>
+    <li>Wiki: hand-written static HTML in <code>wiki/</code>. <code>wiki/review.html</code> is generated by <code>wiki/build_review.py</code>.</li>
+  </ul>
+
+  <h3>10. Automation <span class="note">[None]</span></h3>
+  <ul>
+    <li>No <code>.github/</code>, no Vercel cron, no Makefile, no shell scripts, no scheduled tasks.</li>
+    <li>Manual chain: run the pipeline scripts → <code>export_doc_csvs.py</code> → <code>build_site.py</code> → other builders → <code>check_numbers.py</code> → commit → push from GitHub Desktop.</li>
+    <li>Deploy is triggered by a push to <code>main</code>. This is inferred: no deploy config is in the repo.</li>
+  </ul>
+</section>
+
+<section id="trace">
+  <h2>One work, traced end to end</h2>
+  <p><b>Job <code>131-23-000002</code></b> (ward-map 198 half). Roads, footpath and drains in Nayandahalli, "Package GRN-8". Contractor A D R Contractors. Site file: <code>data/site/work/131-23-000002_198.json</code>.</p>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>Stage</th><th>File</th><th>What it holds</th></tr>
+    <tr><td>1</td><td>Job list</td><td><code>../out/road_job_list/road_job_list_v1.csv</code></td><td>"Mixed road package". <code>ward_scheme = "198 || 243"</code>: one job number, two works. Carries a <code>key_warning</code>.</td></tr>
+    <tr><td>2</td><td>Bills</td><td><code>../data/payments_live.parquet</code></td><td>3 bills on the 198 work: ₹6,57,35,796 + ₹5,00,000 + ₹3,28,57,685 = <b>₹9,90,93,481</b>. Joined by job number, split by ward map.</td></tr>
+    <tr><td>3</td><td>Document list</td><td><code>files</code> column → <code>documents_for()</code></td><td>96 papers listed, each linked to <code>accounts.bbmp.gov.in/vssIFMS/Files1/…</code></td></tr>
+    <tr><td>4</td><td>Road History read</td><td><code>pipeline/testset/131-23-000002.json</code></td><td>Street <code>W0182</code>, segment <code>131/S-W0182/S1063</code>, 628.51 m, DLP 20 Mar 2023 → 31 Mar 2024</td></tr>
+    <tr><td>5</td><td>Agreement read</td><td><code>pipeline/cc_wo6_all/state.json</code> key <code>131-23-000002__dac566ed</code></td><td><code>WO-6--16387135-Agreement - p8.pdf</code>: ₹8,72,89,739, signed 23 Sep 2022, repair period "Three years"</td></tr>
+    <tr><td>6</td><td>Tender link</td><td><code>pipeline/cc_wo6_all/tender_links_wo6.json</code></td><td>Indent 52270 → <code>BBMP/2022-23/OW/WORK_INDENT52270</code>. <b>High</b>: the KPPP winner matches the signer.</td></tr>
+    <tr><td>7</td><td>Completion read</td><td><code>data/lists/extracted/02_completion_certificate.csv</code></td><td><code>WB-CC--11103339</code>: start 1 Jun 2022, completed 1 Jul 2022</td></tr>
+    <tr><td>8</td><td>Ward placement</td><td><code>data/ward_overlap.json</code></td><td>Old ward 198-#131 → <code>west-79</code> Nagarbhavi 55.2%, <code>west-81</code> Nayanda Halli 42.3%. Counts in west-79's totals only.</td></tr>
+    <tr><td>9</td><td>Build</td><td><code>build_site.py</code></td><td>status <code>finished</code>, 11 timeline events, each with source + review block, all <code>human_reviewed: false</code></td></tr>
+    <tr><td>10</td><td>Site</td><td><code>#/work/…</code>, <code>#/ward/west-79</code>, <code>#/ward/west-81</code></td><td>Fetched as static JSON from Vercel</td></tr>
+  </table></div>
+  <div class="callout">
+    <b>Defect found in this record.</b> The completion certificate in row 7 belongs to the <b>DPR consultant</b>, not the road contractor. Its own read says "Consultancy Services for Preparation of DPR…", contractor "M/s. Civil Solutions Consultants". It passed the check because it prints the same job number.
+    <ul>
+      <li>So the site shows "Completion certified 1 Jul 2022" and status "finished". Both come from the consultant's paper.</li>
+      <li>The work-order event (1 Jun 2022, ₹10,00,000, file "wo DPR 8.pdf") is also the consultant's.</li>
+      <li>As a result, the timeline shows completion before the tender (15 Jul 2022) and before the agreement (23 Sep 2022).</li>
+      <li>I did not measure how many other works have this problem.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="debt">
+  <h2>Limitations and technical debt</h2>
+  <h3>Correctness</h3>
+  <ul>
+    <li><span class="note">[Bug]</span> <code>human_reviewed</code> is never true: an exact string match against <code>"human, 2026-09-24 (…)"</code> (<code>build_site.py:790</code>).</li>
+    <li><span class="note">[Bug]</span> The completion check accepts the consultant's (DPR) certificate when it prints the same job number. Shown on job 131-23-000002.</li>
+    <li><span class="note">[Off]</span> The review gate holds nothing: the folder it reads (<code>1-aug-ped/review/</code>) is missing.</li>
+    <li>"start is before finish" is shown as a check, but no code tests it.</li>
+    <li><code>cc_corrections.json</code> does not reach the site build (inferred from code paths).</li>
+    <li>In <code>build_site.py</code>, the two-pass re-read runs after <code>origin_corrections</code> and can overwrite 2 of the 4 hand fixes.</li>
+    <li>Observed: <code>work/004-23-000002_198.json</code> shows a tender number made of 4 tenders joined by "|" (BBMP and BWSSB, indent 2343). The "exactly one tender" rule did not stop it on the text-layer path. Not investigated further.</li>
+    <li>Bills join on job number alone. The DDO-family key is documented, not built.</li>
+  </ul>
+  <h3>Reproducibility</h3>
+  <ul>
+    <li>The site build reads files <b>outside the git repo</b> (<code>../data/*.parquet</code>, <code>../out/road_job_list/</code>, <code>../out/wo_register/</code>). A fresh clone cannot rebuild the site.</li>
+    <li>The xlsx → parquet conversions and the <code>payments_live</code> builder are not on disk.</li>
+    <li>Builders read different tender snapshots (<code>tenders.parquet</code>, <code>_10-19</code>, <code>_10-29</code>, <code>_11-01</code>).</li>
+    <li>The model version is not recorded with most outputs. <code>-latest</code> aliases can change under you.</li>
+    <li>No orchestrator: the run order is only written as prose. Work is split across two Macs, synced by git.</li>
+  </ul>
+  <h3>Maintainability</h3>
+  <ul>
+    <li>No shared extraction module. <code>ask()</code> is copied about 10 times. Later runs monkey-patch earlier scripts' globals.</li>
+    <li>Prompts are inline strings. There is no <code>response_schema</code>, so output shape is not enforced by the API.</li>
+    <li>The five-corporation regex is copied in 3 places.</li>
+    <li><code>build_site.py</code> is one 1,162-line script. <code>README.md</code> still describes the retired road-first site.</li>
+    <li>Leftovers: empty Finder copies (<code>data/site/work 2</code>, etc.) and an unused <code>api/</code> chat function still deployed.</li>
+  </ul>
+  <h3>Scale and operations</h3>
+  <ul>
+    <li>No automation, CI or tests. Data freshness depends on a person re-running the scripts.</li>
+    <li>3-thread download and read, no Batch API. The cost shown is an estimate, not the bill.</li>
+    <li>64 MB of generated JSON is committed to git on every rebuild, so the repo keeps growing.</li>
+    <li>Coverage ceiling: many jobs have few or no readable papers (see <code>NUMBERS.md</code> N4x, N6).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="/wiki/wiki.js"></script>
+</body>
+</html>

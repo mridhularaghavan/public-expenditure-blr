@@ -10,6 +10,7 @@ const PAGES = [
   ["parks-lakes", "Parks and lakes"],
   ["drains-streetlights-water", "Drains, streetlights and water"],
   ["documents", "Documents"],
+  ["architecture", "Data architecture"],
   ["build", "Product options"]
 ];
 const here = location.pathname.replace(/\/$/, "").replace(/\.html$/, "").split("/").pop();
