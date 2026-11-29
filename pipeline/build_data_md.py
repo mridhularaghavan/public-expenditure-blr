@@ -185,8 +185,10 @@ Bengaluru (28 assembly constituencies, five city corporations).
 
 {table(["File", "Data as of"], asof)}
 
-- **Bills stop on 31 Jul 2026.** The BBMP bill payment portal was down. It
-  is back up. A fresh pull is planned before **28 Nov 2026**.
+- **Bills run to 31 Oct 2026**, pulled from the IFMS citizen page on
+  16 Nov 2026. Bills from 1 Aug are added only for works already on the
+  site. Jobs first paid after July wait for a v2 list. 1-7 Oct 2026 shows
+  only 3 payments; not yet checked.
 - **Awarded tenders** are as current as the preceding week: awards to
   31 Oct 2026, new tenders checked on KPPP to 8 Nov 2026.
 
@@ -266,22 +268,21 @@ Plain notes on the traps in this data.
 
 ## How the files join
 
-```mermaid
-erDiagram
-    CORPORATION ||--o{{ WARD : "corporation"
-    AC ||--o{{ WARD : "ac_no"
-    WARD ||--|| WARD_BOUNDARY : "ward_key"
-    WARD ||--o{{ OLD_WARD_OVERLAP : "ward_key"
-    WARD ||--o{{ WORK_WARD : "ward_key"
-    WORK ||--o{{ WORK_WARD : "work_key"
-    WORK ||--o{{ BILL : "work_key"
-    WORK ||--o{{ WORK_EVENT : "work_key"
-    WORK ||--o{{ DOCUMENT : "work_key"
-    WORK ||--o{{ FUNDING_ORIGIN : "work_key"
-    WORK ||--o{{ ROAD_SEGMENT : "work_key"
-    WORK }}o--o| KPPP_TENDER : "tender_number"
-    WARD ||--o{{ UPCOMING_TENDER : "ward_key"
-    AC ||--o{{ COVERAGE : "ac_no"
+```text
+"──<" = one to many.  ">──" = many to one.  "──o" = zero or one.  Join key in brackets.
+
+CORPORATION ──┐ (corporation)
+              ├──< WARD ─────────────── WARD_BOUNDARY   (ward_key, one to one)
+AC ───────────┘ (ac_no)
+ │                  ├──< OLD_WARD_OVERLAP               (ward_key)
+ │                  ├──< UPCOMING_TENDER                (ward_key)
+ │                  └──< WORK_WARD >── WORK             (ward_key, work_key)
+ └──< COVERAGE  (ac_no)                  ├──< BILL               (work_key)
+                                         ├──< WORK_EVENT         (work_key)
+                                         ├──< DOCUMENT           (work_key)
+                                         ├──< FUNDING_ORIGIN     (work_key)
+                                         ├──< ROAD_SEGMENT       (work_key)
+                                         └──o KPPP_TENDER        (tender_number)
 ```
 
 {table(["From", "To", "Join key", "Notes"], [
@@ -338,8 +339,19 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
   `key_warning`.
 - The IFMS `work_order_number` (`WO-000084`) is a counter, not the work order.
   The real number is in `07_work_timeline` (`event = work_order`, `note`).
-- KPPP `tender_number` (`BBMP/2022-23/OW/WORK_INDENT51940`) joins KPPP. The
-  BBMP notification number (`BBMP/EE/BD/Tend-09/2022-23`) does not.
+- `tender_number` (`BBMP/2022-23/OW/WORK_INDENT51940`) is the tender
+  portal's number. It joins the tender file. The BBMP notification number
+  (`BBMP/EE/BD/Tend-09/2022-23`) does not.
+- **Two portals.** BBMP tenders up to 2022-23 are from the old **eProc**
+  portal. From 2023-24 on they are from **KPPP**.
+- **Key = body + financial year + indent.** Never the indent alone.
+  - Form: `BBMP / 2018-19 / OW / WORK_INDENT35196 / CALL-2`. The
+    department code (`OW`, `RD`, `EL`, `BD`) is missing in the earliest
+    years. The call part is optional.
+  - Each issuing body (BBMP, BWSSB, BDA …) has its own count.
+  - BBMP's count restarted at 1 on KPPP in 2023-24. Indent 1335 is one
+    tender in 2010-11 and a different one in 2023-24.
+  - `CALL-n` is a re-issued tender with the same indent.
 
 ## Datasets
 """)
@@ -423,7 +435,7 @@ holds **Awarded** only. Upcoming tender sectors: {', '.join(f'`{s}`' for s in te
 
 ## Known gaps
 
-- **Bills end 31 Jul 2026.** Refresh planned before 28 Nov 2026 (see Data as of).
+- **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
 - **Not every work has a ward.** `special`-scheme works (departments) and
   works whose old ward lies outside the 2025 map have no row in
   `06_work_wards`. They count in city totals only.

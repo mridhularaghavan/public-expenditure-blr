@@ -33,18 +33,20 @@ Bengaluru (28 assembly constituencies, five city corporations).
 | [`02_wards`](#02_wards) | same |
 | [`03_ward_boundaries`](#03_ward_boundaries) | same |
 | [`04_old_ward_overlap`](#04_old_ward_overlap) | maps as above; computed 31 Oct 2026 |
-| [`05_works`](#05_works) | bills to 31 Jul 2026; documents read to 17 Nov 2026 |
-| [`06_work_wards`](#06_work_wards) | bills to 31 Jul 2026 |
-| [`07_work_timeline`](#07_work_timeline) | bills to 31 Jul 2026; documents read to 17 Nov 2026 |
-| [`08_bills`](#08_bills) | bills to 31 Jul 2026 (first 19 Aug 2022) |
+| [`05_works`](#05_works) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
+| [`06_work_wards`](#06_work_wards) | work list from bills to 31 Jul 2026 |
+| [`07_work_timeline`](#07_work_timeline) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
+| [`08_bills`](#08_bills) | bills to 31 Oct 2026 (first 19 Aug 2022) |
 | [`09_road_segments`](#09_road_segments) | documents read to 17 Nov 2026; OSM 30 Oct 2026 |
-| [`10_documents`](#10_documents) | bills to 31 Jul 2026 |
-| [`11_funding_and_origin`](#11_funding_and_origin) | bills to 31 Jul 2026; documents read to 17 Nov 2026 |
+| [`10_documents`](#10_documents) | document lists from bills to 31 Jul 2026 |
+| [`11_funding_and_origin`](#11_funding_and_origin) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
 | [`12_upcoming_tenders`](#12_upcoming_tenders) | awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy) |
 | [`13_coverage`](#13_coverage) | built with the site, 19 Nov 2026 |
 
-- **Bills stop on 31 Jul 2026.** The BBMP bill payment portal was down. It
-  is back up. A fresh pull is planned before **28 Nov 2026**.
+- **Bills run to 31 Oct 2026**, pulled from the IFMS citizen page on
+  16 Nov 2026. Bills from 1 Aug are added only for works already on the
+  site. Jobs first paid after July wait for a v2 list. 1-7 Oct 2026 shows
+  only 3 payments; not yet checked.
 - **Awarded tenders** are as current as the preceding week: awards to
   31 Oct 2026, new tenders checked on KPPP to 8 Nov 2026.
 
@@ -52,7 +54,7 @@ Bengaluru (28 assembly constituencies, five city corporations).
 
 | Source | Endpoint | Used in | As of | Licence |
 |---|---|---|---|---|
-| [BBMP IFMS bills and payments](https://github.com/Vonter/blr-municipal-accounts) | IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter) | `05_works`, `06_work_wards`, `07_work_timeline`, `08_bills`, `10_documents`, `11_funding_and_origin` | bills to 31 Jul 2026 | ODbL 1.0 |
+| [BBMP IFMS bills and payments](https://github.com/Vonter/blr-municipal-accounts) | IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter) | `05_works`, `06_work_wards`, `07_work_timeline`, `08_bills`, `10_documents`, `11_funding_and_origin` | bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only | ODbL 1.0 |
 | BBMP job codes workbook (document lists) | to confirm | `10_documents` (with IFMS) | 30 Jul 2026 | to confirm |
 | [BBMP work documents (PDF scans), read by a model (Gemini)](https://accounts.bbmp.gov.in/vssIFMS/Files1/) | `accounts.bbmp.gov.in/vssIFMS/Files1/{file name}` | `05_works`, `07_work_timeline`, `09_road_segments`, `11_funding_and_origin` | read to 17 Nov 2026 | public record |
 | [KPPP tenders](https://github.com/Vonter/blr-tenders-bids) | kppp.karnataka.gov.in, via blr-tenders-bids (Vonter) and TenderSir (tender-sir.data.vonter.in/tenders/tenders.parquet) | `07_work_timeline`, `12_upcoming_tenders` | awards to 31 Oct 2026; checked to 8 Nov 2026 | ODbL 1.0 |
@@ -148,22 +150,21 @@ Plain notes on the traps in this data.
 
 ## How the files join
 
-```mermaid
-erDiagram
-    CORPORATION ||--o{ WARD : "corporation"
-    AC ||--o{ WARD : "ac_no"
-    WARD ||--|| WARD_BOUNDARY : "ward_key"
-    WARD ||--o{ OLD_WARD_OVERLAP : "ward_key"
-    WARD ||--o{ WORK_WARD : "ward_key"
-    WORK ||--o{ WORK_WARD : "work_key"
-    WORK ||--o{ BILL : "work_key"
-    WORK ||--o{ WORK_EVENT : "work_key"
-    WORK ||--o{ DOCUMENT : "work_key"
-    WORK ||--o{ FUNDING_ORIGIN : "work_key"
-    WORK ||--o{ ROAD_SEGMENT : "work_key"
-    WORK }o--o| KPPP_TENDER : "tender_number"
-    WARD ||--o{ UPCOMING_TENDER : "ward_key"
-    AC ||--o{ COVERAGE : "ac_no"
+```text
+"──<" = one to many.  ">──" = many to one.  "──o" = zero or one.  Join key in brackets.
+
+CORPORATION ──┐ (corporation)
+              ├──< WARD ─────────────── WARD_BOUNDARY   (ward_key, one to one)
+AC ───────────┘ (ac_no)
+ │                  ├──< OLD_WARD_OVERLAP               (ward_key)
+ │                  ├──< UPCOMING_TENDER                (ward_key)
+ │                  └──< WORK_WARD >── WORK             (ward_key, work_key)
+ └──< COVERAGE  (ac_no)                  ├──< BILL               (work_key)
+                                         ├──< WORK_EVENT         (work_key)
+                                         ├──< DOCUMENT           (work_key)
+                                         ├──< FUNDING_ORIGIN     (work_key)
+                                         ├──< ROAD_SEGMENT       (work_key)
+                                         └──o KPPP_TENDER        (tender_number)
 ```
 
 | From | To | Join key | Notes |
@@ -220,8 +221,19 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
   `key_warning`.
 - The IFMS `work_order_number` (`WO-000084`) is a counter, not the work order.
   The real number is in `07_work_timeline` (`event = work_order`, `note`).
-- KPPP `tender_number` (`BBMP/2022-23/OW/WORK_INDENT51940`) joins KPPP. The
-  BBMP notification number (`BBMP/EE/BD/Tend-09/2022-23`) does not.
+- `tender_number` (`BBMP/2022-23/OW/WORK_INDENT51940`) is the tender
+  portal's number. It joins the tender file. The BBMP notification number
+  (`BBMP/EE/BD/Tend-09/2022-23`) does not.
+- **Two portals.** BBMP tenders up to 2022-23 are from the old **eProc**
+  portal. From 2023-24 on they are from **KPPP**.
+- **Key = body + financial year + indent.** Never the indent alone.
+  - Form: `BBMP / 2018-19 / OW / WORK_INDENT35196 / CALL-2`. The
+    department code (`OW`, `RD`, `EL`, `BD`) is missing in the earliest
+    years. The call part is optional.
+  - Each issuing body (BBMP, BWSSB, BDA …) has its own count.
+  - BBMP's count restarted at 1 on KPPP in 2023-24. Indent 1335 is one
+    tender in 2010-11 and a different one in 2023-24.
+  - `CALL-n` is a re-issued tender with the same indent.
 
 ## Datasets
 
@@ -317,7 +329,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 - **Download:** [`processed/05_works.csv`](processed/05_works.csv)
 - **Each row is a work: a job number, split by ward scheme where one number is two works.**
 - **Rows in this build:** 4,246
-- **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
+- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** derived by rule
@@ -341,7 +353,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `dlp_source` | text | documented = printed on a document; calculated = completion date + repair period from the agreement. Allowed: `documented`, `calculated`. |
 | `repair_period` | text | Repair period stated in the agreement. |
 | `time_allowed` | text | Time allowed to finish the work, as stated. |
-| `tender_number` | text | KPPP tender number linked to the work. Blank = not linked. Blank does NOT mean the work had no tender. Format: e.g. BBMP/2022-23/OW/WORK_INDENT51940. |
+| `tender_number` | text | Tender number linked to the work: eProc up to 2022-23, KPPP from 2023-24. Blank = not linked. Blank does NOT mean the work had no tender. Format: e.g. BBMP/2022-23/OW/WORK_INDENT51940. |
 | `tender_link_method` | text | How the tender was linked. |
 | `tender_link_confidence` | text | Confidence of the tender link. Show low as a candidate, never as fact. Allowed: `high`, `medium`, `low`. |
 | `tender_kppp_url` | text | Link to the tender page, when known. Format: URL. |
@@ -367,7 +379,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 - **Download:** [`processed/06_work_wards.csv`](processed/06_work_wards.csv)
 - **Each row is one work × one 2025 ward that overlaps its old ward.**
 - **Rows in this build:** 11,782
-- **Data as of:** bills to 31 Jul 2026
+- **Data as of:** work list from bills to 31 Jul 2026
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
 - **review_status:** derived by rule
@@ -387,8 +399,8 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/07_work_timeline.csv`](processed/07_work_timeline.csv)
 - **Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).**
-- **Rows in this build:** 20,920
-- **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
+- **Rows in this build:** 21,744
+- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini), KPPP tenders
 - **Derives from:** blr-municipal-accounts, blr-tenders-bids
 - **review_status:** per row
@@ -420,8 +432,8 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/08_bills.csv`](processed/08_bills.csv)
 - **Each row is one paid bill of a work.**
-- **Rows in this build:** 8,316
-- **Data as of:** bills to 31 Jul 2026 (first 19 Aug 2022)
+- **Rows in this build:** 8,668
+- **Data as of:** bills to 31 Oct 2026 (first 19 Aug 2022)
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
 - **review_status:** source record
@@ -500,8 +512,8 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/10_documents_part01.csv`](processed/10_documents_part01.csv), [`processed/10_documents_part02.csv`](processed/10_documents_part02.csv), [`processed/10_documents_part03.csv`](processed/10_documents_part03.csv)
 - **Each row is one BBMP document file listed for a work.**
-- **Rows in this build:** 160,294
-- **Data as of:** bills to 31 Jul 2026
+- **Rows in this build:** 161,335
+- **Data as of:** document lists from bills to 31 Jul 2026
 - **Source:** BBMP IFMS bills and payments, BBMP job codes workbook (document lists)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** source record
@@ -522,7 +534,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 - **Download:** [`processed/11_funding_and_origin.csv`](processed/11_funding_and_origin.csv)
 - **Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.**
 - **Rows in this build:** 4,639
-- **Data as of:** bills to 31 Jul 2026; documents read to 17 Nov 2026
+- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** per row
@@ -678,6 +690,7 @@ As printed on the bills. "Plain" is our wording, where written.
 | 220610 | Repairs & Maintenance - Collector and Local Street Roads |  |
 | 220702 | Repairs & Maintenance of Storm Water Drains |  |
 | 220902 | Repairs & Maintenance Annual Street Light  Maintenance |  |
+| 220902 | Repairs & Maintenance Annual Street Light  Maintenance |  |
 | 221802 | Lake Maintenance Expenses |  |
 | 330501 | SC/ST Welfare Fund |  |
 | 330502 | OBC/BCM Welfare Fund |  |
@@ -779,7 +792,7 @@ holds **Awarded** only. Upcoming tender sectors: `lake`, `park`, `road`.
 
 ## Known gaps
 
-- **Bills end 31 Jul 2026.** Refresh planned before 28 Nov 2026 (see Data as of).
+- **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
 - **Not every work has a ward.** `special`-scheme works (departments) and
   works whose old ward lies outside the 2025 map have no row in
   `06_work_wards`. They count in city totals only.

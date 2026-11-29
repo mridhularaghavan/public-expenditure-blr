@@ -24,7 +24,7 @@
    "path": "https://github.com/Vonter/blr-municipal-accounts",
    "x_endpoint": "IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter)",
    "x_file": "2. payments-2026-07-30.xlsx → data/payments_live.parquet",
-   "x_data_as_of": "bills to 31 Jul 2026",
+   "x_data_as_of": "bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only",
    "x_licence": "ODbL 1.0"
   },
   {
@@ -506,7 +506,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is a work: a job number, split by ward scheme where one number is two works.",
-   "x_data_as_of": "bills to 31 Jul 2026; documents read to 17 Nov 2026",
+   "x_data_as_of": "bills to 31 Oct 2026; documents read to 17 Nov 2026",
    "x_sources": [
     "ifms",
     "bbmp-documents"
@@ -646,7 +646,7 @@
      {
       "name": "tender_number",
       "type": "string",
-      "description": "KPPP tender number linked to the work. Blank = not linked. Blank does NOT mean the work had no tender.",
+      "description": "Tender number linked to the work: eProc up to 2022-23, KPPP from 2023-24. Blank = not linked. Blank does NOT mean the work had no tender.",
       "x_source": "Read from BBMP PDFs by a model (Gemini) (WO-7, WO-6, WO-9, text)",
       "x_format": "e.g. BBMP/2022-23/OW/WORK_INDENT51940"
      },
@@ -852,7 +852,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one work × one 2025 ward that overlaps its old ward.",
-   "x_data_as_of": "bills to 31 Jul 2026",
+   "x_data_as_of": "work list from bills to 31 Jul 2026",
    "x_sources": [
     "ifms"
    ],
@@ -955,7 +955,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).",
-   "x_data_as_of": "bills to 31 Jul 2026; documents read to 17 Nov 2026",
+   "x_data_as_of": "bills to 31 Oct 2026; documents read to 17 Nov 2026",
    "x_sources": [
     "ifms",
     "bbmp-documents",
@@ -1161,7 +1161,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one paid bill of a work.",
-   "x_data_as_of": "bills to 31 Jul 2026 (first 19 Aug 2022)",
+   "x_data_as_of": "bills to 31 Oct 2026 (first 19 Aug 2022)",
    "x_sources": [
     "ifms"
    ],
@@ -1625,7 +1625,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one BBMP document file listed for a work.",
-   "x_data_as_of": "bills to 31 Jul 2026",
+   "x_data_as_of": "document lists from bills to 31 Jul 2026",
    "x_sources": [
     "ifms",
     "job-codes"
@@ -1717,7 +1717,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.",
-   "x_data_as_of": "bills to 31 Jul 2026; documents read to 17 Nov 2026",
+   "x_data_as_of": "bills to 31 Oct 2026; documents read to 17 Nov 2026",
    "x_sources": [
     "ifms",
     "bbmp-documents"
