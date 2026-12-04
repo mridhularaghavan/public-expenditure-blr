@@ -33,6 +33,7 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/wo9_scan
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 sys.path.insert(0, str(HERE.parent))
 import extract_cc as ec          # noqa: E402
@@ -122,7 +123,7 @@ SUMMARY_WORK_NAME = ('"work_name": "a short summary of the work in your own word
 
 def ask(pages, slot):
     from google.genai import types
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+    model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in pages]
     prompt = PROMPTS[slot]
     last = None
@@ -139,6 +140,7 @@ def ask(pages, slot):
                     and prompt is PROMPTS[slot]:
                 prompt = PROMPTS[slot].replace('"work_name": "string or null"', SUMMARY_WORK_NAME)
                 continue
+            models.note(model, prompt)
             u = r.usage_metadata
             rec = json.loads(r.text)
             if isinstance(rec, dict) and prompt is not PROMPTS[slot]:
@@ -204,7 +206,7 @@ def cmd_run():
                         pages, n = es.render(f[0], k)
                         doc, ti, to = ask(pages, t["slot"])
                         r.update(doc=doc, pages_total=n, pages_read=len(pages), read="ok",
-                                 tokens_in=ti, tokens_out=to)
+                                 tokens_in=ti, tokens_out=to, **models.last_stamp())
                     except Exception as e:
                         r.update(doc={"error": str(e)[:200]}, read="error")
                         with lock:

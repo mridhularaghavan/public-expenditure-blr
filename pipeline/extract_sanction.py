@@ -42,6 +42,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 sys.path.insert(0, str(ROOT))
 import extract_cc as ec  # noqa: E402  reuse key loading and the download loop
 
@@ -224,7 +225,7 @@ def render(src: Path, key: str) -> tuple[list[Path], int]:
 
 def ask(pages):
     from google.genai import types
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+    model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")
              for p in pages]
     parts.append(types.Part.from_text(text=PROMPT))

@@ -35,6 +35,9 @@ import threading
 import time
 from collections import Counter
 from pathlib import Path
+import sys  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped
+from ped import models  # noqa: E402
 from urllib.parse import quote
 
 import pandas as pd
@@ -50,7 +53,7 @@ RAW, PNG = HERE.parent / "origin_reread_raw", HERE.parent / "origin_reread_png" 
 TARGETS = HERE / f"targets_{RUN}.json"
 STATE = HERE / f"state_{RUN}.json"
 CSV_OUT = HERE / f"origin_reread_{RUN}.csv"
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+MODEL = models.model(models.FLASH)
 PARALLEL = int(os.environ.get("PARALLEL", "4"))
 
 # The site's current labels (build_site.py ORIGIN), for the side-by-side.

@@ -41,6 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 
 
 def _path(var: str, default):
@@ -61,7 +62,7 @@ MANIFEST = _path("RH_MANIFEST", None)
 ENV_FILE = ROOT / ".env.docs"
 
 DPI = 175
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+MODEL = models.model()
 
 
 PROMPT = """You are reading a scanned BBMP "Road History Data Sheet".

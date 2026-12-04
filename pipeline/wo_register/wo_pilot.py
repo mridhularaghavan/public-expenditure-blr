@@ -14,13 +14,14 @@ import pandas as pd
 # Code lives in the repo; caches and CSVs live outside it (disk, and *.csv is gitignored).
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 HERE = Path(os.environ.get("WO_OUT", config.DATA_DIR / "out/wo_register"))
 CODE = Path(__file__).resolve().parent
 RAW = HERE / "pilot_raw"; PNG = HERE / "pilot_png"; STATE = HERE / "pilot_state.json"
 N_JOBS, SEED = 50, 20261019
 PAGES, DPI = 2, 150
 UA = "ped-tender-link/1.0 (public expenditure research; contact: repo owner)"
-MODEL = "gemini-flash-lite-latest"
+MODEL = models.FLASH_LITE
 # Assumed list price, USD per million tokens. Check against the Gemini bill.
 PRICE_IN, PRICE_OUT = 0.10, 0.40
 

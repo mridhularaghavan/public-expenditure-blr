@@ -35,6 +35,7 @@ HERE = Path(__file__).resolve().parent            # ped-map/pipeline/bills_gap
 MAP = HERE.parents[1]                             # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "cc_wo6_all"))
@@ -161,7 +162,7 @@ def render(src: Path, key: str, slot: str):
 
 def ask(pages, slot):
     from google.genai import types
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+    model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in pages]
     parts.append(types.Part.from_text(text=PROMPTS[slot]))
     rh = slot == "WB-RH"
@@ -174,6 +175,7 @@ def ask(pages, slot):
                                                    temperature=0,
                                                    max_output_tokens=32000 if rh else 4000,
                                                    http_options=types.HttpOptions(timeout=180_000)))
+            models.note(model, PROMPTS[slot])
             u = r.usage_metadata
             if rh:
                 sheets = ets.normalise(json.loads(ets.repair_json(r.text)))
@@ -240,7 +242,7 @@ def cmd_run():
                         pages, n = render(f[0], k, t["slot"])
                         doc, ti, to = ask(pages, t["slot"])
                         r.update(doc=doc, pages_total=n, pages_read=len(pages), read="ok",
-                                 tokens_in=ti, tokens_out=to)
+                                 tokens_in=ti, tokens_out=to, **models.last_stamp())
                     except Exception as e:
                         r.update(doc={"error": str(e)[:200]}, read="error")
                         with lock:

@@ -35,6 +35,7 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/cc_wo6_all
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 sys.path.insert(0, str(HERE.parent))
 import extract_cc as ec          # noqa: E402
@@ -149,7 +150,7 @@ def seed():
 
 def ask(pages, slot):
     from google.genai import types
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+    model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in pages]
     parts.append(types.Part.from_text(text=PROMPTS[slot]))
     last = None
@@ -160,6 +161,7 @@ def ask(pages, slot):
                 config=types.GenerateContentConfig(response_mime_type="application/json",
                                                    temperature=0, max_output_tokens=4000,
                                                    http_options=types.HttpOptions(timeout=120_000)))
+            models.note(model, PROMPTS[slot])
             u = r.usage_metadata
             rec = json.loads(r.text)
             return (rec if isinstance(rec, dict) else {}), u.prompt_token_count or 0, \
@@ -222,7 +224,7 @@ def cmd_run():
                         pages, n = es.render(f[0], k)
                         doc, ti, to = ask(pages, t["slot"])
                         r.update(doc=doc, pages_total=n, pages_read=len(pages), read="ok",
-                                 tokens_in=ti, tokens_out=to)
+                                 tokens_in=ti, tokens_out=to, **models.last_stamp())
                     except Exception as e:
                         r.update(doc={"error": str(e)[:200]}, read="error")
                         with lock:

@@ -28,6 +28,9 @@ import re
 import sys
 import time
 from pathlib import Path
+import sys  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[0]))  # repo, for ped
+from ped import models  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 
@@ -110,7 +113,7 @@ If the page is not a Road History Data Sheet, set is_road_history_sheet to
 false, fill actual_document_type, and return empty segments."""
 
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+MODEL = models.model()
 
 _client = None
 

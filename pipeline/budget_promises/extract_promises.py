@@ -18,6 +18,7 @@ from google.genai import types
 HERE = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 SRC = config.DATA_DIR / "data" / "budgets_2026_27"
 RAW = HERE / "raw"
 RAW.mkdir(exist_ok=True)
@@ -32,7 +33,7 @@ SPEECHES = [
     ("north-budget.pdf", "North", 50),
 ]
 CHUNK = 6
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+MODEL = models.model(models.FLASH)
 LIG = {"Ɵ": "ti", "ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "’": "'", "‘": "'", "“": '"', "”": '"', " ": " "}
 
 PROMPT = """You are reading the English budget speech 2026-27 of the Bengaluru {corp} City Corporation.

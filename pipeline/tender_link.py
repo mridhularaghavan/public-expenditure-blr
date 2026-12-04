@@ -50,6 +50,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 
 
 def _path(var: str, default: Path) -> Path:
@@ -382,7 +383,7 @@ def render_pages(src: Path, key: str) -> list[Path]:
 def ask(pages: list[Path]) -> dict:
     import os
     from google.genai import types
-    model = os.environ.get("GEMINI_MODEL", "gemini-flash-lite-latest")
+    model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")
              for p in pages]
     parts.append(types.Part.from_text(text=VISION_PROMPT))
