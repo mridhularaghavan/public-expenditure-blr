@@ -96,8 +96,28 @@ KPPP_URL = "https://tendersir.bengawalk.com/tender/"
 PRIVATE_SLOTS = {"WO-11", "WO-12", "WO-13"}
 # A PAN/GST/licence file can be uploaded under another slot; its name still
 # carries the private slot, e.g. "WB-RH--38410343-WO-12--57553750-GST Certificate".
-# Found 19 Nov 2026 on 11 work pages.
-PRIVATE_IN_NAME = re.compile(r"-WO-1[123]--")
+# Found 19 Nov 2026 on 11 work pages. Bill attachments write it "-wo-12-l4-".
+PRIVATE_IN_NAME = re.compile(r"-WO-1[123]-", re.I)
+# Identity and bank papers uploaded under an ordinary slot (WB-Ot, WB-GSTInv,
+# WO-10, bill attachments): PAN, Aadhaar, cancelled cheque, GST certificate,
+# trade licence. Matched on the part of the file name a person typed. Found
+# 5 Dec 2026: 535 links on the work pages. "Mb cheque" is a measurement check.
+ID_PAPER = re.compile(
+    r"\bpan\b|\bpan\s*-?\s*c[ao]r[dt]|\bpancard"
+    r"|\ba{1,2}dh+a{1,2}r"
+    r"|cancel+(?:ed)?\s*che(?:que|ck)|(?<!mb\s)\bcheque\b(?!\s*meas)"
+    r"|gst(?!inv)\w*[\s_-]*(?:reg|cert)|gst(?!inv)[^.]{0,30}certi|registration\s*cert\w*[^.]*gst"
+    r"|trade\s*licen[cs]e",
+    re.I)
+
+
+def private_doc(name) -> bool:
+    """True for a file that must not be linked: WO-11/12/13 or an identity paper."""
+    name = urllib.parse.unquote(str(name or ""))
+    if PRIVATE_IN_NAME.search(name) or any(f"{p}--" in name for p in PRIVATE_SLOTS):
+        return True
+    typed = re.sub(r"^.*?-\d{7,9}-(?:\d-)?", "", name, count=1)   # after slot and file id
+    return bool(ID_PAPER.search(typed))
 SINGLE_PCT = 90.0
 # Ward totals count a work only when the ward holds more than this share of
 # the work's old ward. Agreed 10 Nov 2026 (Austin Town counted a package
@@ -173,8 +193,11 @@ def doc_source(slot, filename=None, url=None):
     label = SLOTS.get(slot, ("Document", ""))[0] if slot else "Document"
     if filename and not url:
         url = FILES_URL + urllib.parse.quote(filename)
-    if url and (any(f"/{p}--" in url for p in PRIVATE_SLOTS) or PRIVATE_IN_NAME.search(url)):
+    if (url and (any(f"/{p}--" in url for p in PRIVATE_SLOTS) or private_doc(url.rsplit("/", 1)[-1]))) \
+            or (filename and private_doc(filename)):
         url = None
+        if filename and private_doc(filename):
+            filename = None     # the name alone rebuilds the link (FILES_URL + name)
     return {"slot": slot, "document": label, "file": filename, "url": url}
 
 
@@ -1164,7 +1187,7 @@ def documents_for(b):
             name = it.get("name") or ""
             m = re.match(r"^(W[BO]|BA|Pmc)-([A-Za-z0-9]{0,9})-", name)
             slot = f"{m.group(1)}-{m.group(2)}".rstrip("-") if m else None
-            if slot in PRIVATE_SLOTS or PRIVATE_IN_NAME.search(name) or name in seen:
+            if slot in PRIVATE_SLOTS or private_doc(name) or name in seen:
                 continue
             seen.add(name)
             tail = re.sub(r"^[^-]+-[^-]*--?\d+-", "", name)
