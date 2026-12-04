@@ -9,9 +9,9 @@ The shape of every output file is documented in SITE_DATA.md. That file is the
 contract between this builder and the site.
 
 WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
-* Past works: the frozen 2,133 road jobs (out/road_job_list/road_job_list_v1.csv,
+* Past works: the frozen 2,133 road jobs (data/lists/road_job_list_v1.csv,
   Road + Mixed road package) plus the 518 park and lake jobs
-  (out/road_job_list/job_categories_v1.csv). Bills end 31 Oct 2026 (Aug-Oct added 25 Nov 2026, existing works only).
+  (data/lists/job_categories_v1.csv). Bills end 31 Oct 2026 (Aug-Oct added 25 Nov 2026, existing works only).
 * Added 8 Nov 2026: drains, streetlights and water jobs, by primary sector in
   data/lists/sector_job_list_v1.csv (the list the pipeline/sectors_next run
   read). A job already counted as road, park or lake keeps that sector.
@@ -66,8 +66,8 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "site"
 TODAY = date.today().isoformat()
 
-JOB_LIST = HERE / "data/lists/road_job_list_v1.csv"   # tracked copy; same SHA-256 as out/road_job_list/
-CATEGORIES = config.DATA_DIR / "out/road_job_list/job_categories_v1.csv"
+JOB_LIST = HERE / "data/lists/road_job_list_v1.csv"     # frozen v1, built by ped/lists/v1/
+CATEGORIES = HERE / "data/lists/job_categories_v1.csv"  # frozen v1, built by ped/lists/v1/
 PAYMENTS = config.DATA_DIR / "data/payments_live.parquet"
 TENDERS = config.DATA_DIR / "data/tenders_2026-11-01.parquet"   # Tendersir copy, 1 Nov 2026
 # Tender dates shown on the site. Awards are known to the copy's newest award;

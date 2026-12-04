@@ -195,7 +195,7 @@ EXPECTED.update({
 
 def count() -> dict[str, int]:
     c = {}
-    cat = pd.read_csv(TOP / "out" / "road_job_list" / "job_categories_v1.csv", dtype=str)
+    cat = pd.read_csv(MAP / "data" / "lists" / "job_categories_v1.csv", dtype=str)
     c["N1 job numbers in payments, FY 2023-26"] = cat.job_number.nunique()
 
     r = pd.read_csv(MAP / "data" / "lists" / "road_job_list_v1.csv", dtype=str)

@@ -70,7 +70,7 @@ def save(s):
 
 
 def cmd_targets():
-    r = pd.read_csv(ROOT / "out/road_job_list/road_job_list_v1.csv")
+    r = pd.read_csv(config.REPO / "data/lists/road_job_list_v1.csv")
     road = set(r[r.status.isin(["Road", "Mixed road package"])].job_number)
     jc = pd.read_parquet(ROOT / "data/job_codes.parquet")
     files = {}

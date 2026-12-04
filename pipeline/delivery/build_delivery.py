@@ -4,11 +4,11 @@
     python3 pipeline/delivery/build_delivery.py
 
 Run from the ped-map folder, on the main Mac (needs the frozen road-job list in
-../out/road_job_list/ and ../data/payments_live.parquet, neither in the repo).
+data/lists/ and PED_DATA_DIR/data/payments_live.parquet, which is not in the repo).
 No downloads. No model calls. Same input gives the same output.
 
 Inputs
-  ../out/road_job_list/road_job_list_v1.csv     the 2,133 road jobs (Road + Mixed)
+  data/lists/road_job_list_v1.csv               the 2,133 road jobs (Road + Mixed)
   data/lists/extracted/01_road_history.csv       DLP dates, approved extension days
   data/lists/extracted/02_completion_certificate.csv   start and finish dates
   data/lists/extracted/04_work_order_wo7.csv     work-order date (start fallback)
@@ -126,7 +126,7 @@ def d2s(x):
 
 
 def main() -> None:
-    jobs = pd.read_csv(ROOT / "out/road_job_list/road_job_list_v1.csv")
+    jobs = pd.read_csv(PED / "data/lists/road_job_list_v1.csv")
     jobs = jobs[jobs.status.isin(["Road", "Mixed road package"])]
     jobs = jobs.set_index("job_number")
 

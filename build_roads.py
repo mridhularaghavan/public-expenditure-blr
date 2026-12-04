@@ -84,7 +84,7 @@ WORK_ORDERS = ROOT / "data" / "work_orders.json"
 # proof of road work. Each work carries its v1 status and, when it is not road
 # work, a short tag the road page shows. v1 is never edited here; where the
 # sheet's own work-type tick box says road, that is flagged for a hand check.
-ROAD_LIST = _path("ROAD_LIST", ROOT.parent / "out" / "road_job_list" / "road_job_list_v1.csv")
+ROAD_LIST = _path("ROAD_LIST", ROOT / "data" / "lists" / "road_job_list_v1.csv")
 ROAD_STATUSES = {"Road", "Mixed road package"}
 SHEET_SAYS_ROAD = re.compile(r"asphalt|concre|concroto|white.?top|resurfac|^road$", re.I)
 JOB_OK = re.compile(r"^\d{3}-\d{2}-\d{6}$")

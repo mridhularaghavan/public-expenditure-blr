@@ -7,7 +7,7 @@ placed at the centre of their ward.
 
 INPUTS (outside the repo):
     data/payments_live.parquet               bills: job, ward, ward scheme, amounts
-    out/road_job_list/road_job_list_v1.csv  frozen road-job list; Road + Mixed
+    data/lists/road_job_list_v1.csv  frozen road-job list; Road + Mixed
     data/wards_raw/<scheme file>             ward boundaries, one file per scheme
     ped-map/data/roads.json                  jobs that already have a line
 
@@ -39,7 +39,7 @@ from ped import config  # noqa: E402
 
 ROOT = config.DATA_DIR
 PAYMENTS = ROOT / "data" / "payments_live.parquet"
-ROAD_JOBS = ROOT / "out" / "road_job_list" / "road_job_list_v1.csv"   # frozen; Road + Mixed = 2,133
+ROAD_JOBS = HERE / "data" / "lists" / "road_job_list_v1.csv"   # frozen; Road + Mixed = 2,133
 ROAD_STATUSES = {"Road", "Mixed road package"}
 ROADS = HERE / "data" / "roads.json"
 OUT = HERE / "data" / "ward_works.json"

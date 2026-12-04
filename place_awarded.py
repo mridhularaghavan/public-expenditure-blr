@@ -39,7 +39,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OV = HERE / "data" / "ward_overlap.json"
-TENDERS = HERE.parent / "data" / "tenders.parquet"
+from ped import config  # noqa: E402
+
+TENDERS = config.DATA_DIR / "data" / "tenders.parquet"
 COMING = HERE / "data" / "site" / "coming.json"
 
 METHOD = ("Ward number from the tender's place list (KPPP placesJson). Ward map chosen where the "

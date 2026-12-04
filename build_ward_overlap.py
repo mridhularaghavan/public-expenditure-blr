@@ -38,7 +38,9 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-RAW = HERE.parent / "data" / "wards_raw"
+from ped import config  # noqa: E402
+
+RAW = config.DATA_DIR / "data" / "wards_raw"
 OUT = HERE / "data" / "ward_overlap.json"
 
 STEP_M = 25

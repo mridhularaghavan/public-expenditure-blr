@@ -31,7 +31,9 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 WO = Path(os.environ.get("WO_OUT", HERE.parent / "out" / "wo_register"))
-TENDERS = HERE.parent / "data" / "tenders.parquet"
+from ped import config  # noqa: E402
+
+TENDERS = config.DATA_DIR / "data" / "tenders.parquet"
 OUT = HERE / "data" / "work_orders.json"
 PREFIX = re.compile(r"\b(BBMP|BWCC|BWSSB)\s*/\s*(20\d\d-\d\d)\s*/\s*([A-Z]{1,3})\s*/?\s*"
                     r"W\s*O\s*R\s*K\s*[_ ]?\s*I\s*N\s*D\s*E\s*N\s*T\s*[-:]?\s*(\d{1,6})", re.I)

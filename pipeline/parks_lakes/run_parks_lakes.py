@@ -11,7 +11,7 @@ to pipeline/parks_lakes_raw/ and _png/, which .gitignore drops, and each file
 is deleted once read.
 
 Jobs: "Parks, trees and landscaping" (159) and "Lakes and water bodies" (359)
-in out/road_job_list/job_categories_v1.csv. 337 of them have a document list.
+in data/lists/job_categories_v1.csv. 337 of them have a document list.
 
 Documents and why:
     WO-7   Work Order          work-order number, tender
@@ -119,7 +119,7 @@ def slot_of(fn: str):
 
 def cmd_targets():
     import pandas as pd
-    c = pd.read_csv(ROOT / "out/road_job_list/job_categories_v1.csv", keep_default_na=False)
+    c = pd.read_csv(config.REPO / "data/lists/job_categories_v1.csv", keep_default_na=False)
     cat = dict(zip(c.job_number, c.category))
     want = {j for j, k in cat.items() if k in CATEGORIES}
     jc = pd.read_parquet(ROOT / "data/job_codes.parquet", columns=["WO", "documents_detail"])

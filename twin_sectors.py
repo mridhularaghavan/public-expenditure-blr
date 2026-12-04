@@ -8,9 +8,9 @@ from both works' descriptions together. 15 of 20 sector mismatches in the
 
 Fix: read each such work's OWN bills, with the same two readers that built
 the lists. Nothing in either list changes; the 2,133 road jobs stay frozen.
-  1. Road reader (out/road_job_list, v1): this work's bill descriptions and
+  1. Road reader (ped/lists/v1/build_road_job_list.py): this work's bill descriptions and
      budget lines. Road or Mixed road package -> roads.
-  2. Otherwise the sector reader (out/sector_job_list): sector of each bill,
+  2. Otherwise the sector reader (ped/lists/v1/build_sector_job_list.py): sector of each bill,
      consultant bills left out, the sector with the most money wins.
   3. No sector word in this work's bills -> keep the job's sector.
 A sector the site does not cover (buildings, labour, waste...) -> None:
@@ -23,9 +23,7 @@ from pathlib import Path
 
 from ped import config  # noqa: E402
 
-TOP = config.DATA_DIR  # the frozen list builders live in out/, outside the repo
-sys.path.insert(0, str(TOP / "out" / "road_job_list"))
-sys.path.insert(0, str(TOP / "out" / "sector_job_list"))
+sys.path.insert(0, str(config.REPO / "ped" / "lists" / "v1"))   # frozen v1 list builders
 import build_road_job_list as v1  # noqa: E402
 import build_sector_job_list as sj  # noqa: E402
 

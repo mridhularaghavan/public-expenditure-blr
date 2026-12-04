@@ -8,7 +8,7 @@
     python3 pipeline/pay_aug_oct26/build_targets.py all        the four steps in order
 
 Run from the ped-map folder. Main Mac only: it reads the v1 road-job list in
-../out/road_job_list/ and ward names from ../data/payments_live.parquet.
+data/lists/ and ward names from ../data/payments_live.parquet.
 
 Source: the public IFMS citizen page https://accounts.bbmp.gov.in/vssWB/
 (no login). Filtered by RTGS (payment) date. Only public fields are kept:
@@ -16,7 +16,7 @@ job number, name of work, contractor NAME, BR / RTGS numbers and dates, amounts.
 The grid's contractor cell also prints a phone number; it is dropped. The
 bill-detail call (LoadDetails) returns phone and email and is never called.
 
-The v1 classifier (out/road_job_list/build_road_job_list.py) is imported and
+The v1 classifier (ped/lists/v1/build_road_job_list.py) is imported and
 not modified. Jobs already on v1 keep their v1 status. New jobs are classified
 from the bill descriptions on this page only (no work-order title, no budget
 line), so they are marked confidence "low" at best ("method": "description_aug_oct26").
@@ -37,7 +37,7 @@ PED = HERE.parents[1]                               # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
 ROOT = config.DATA_DIR                              # outside the repo; see ped/config.py
-sys.path.insert(0, str(ROOT / "out" / "road_job_list"))
+sys.path.insert(0, str(config.REPO / "ped" / "lists" / "v1"))   # frozen v1 builders
 
 BASE = "https://accounts.bbmp.gov.in/vssWB/vss00CvStatusData.php"
 FILE_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files{addl}/{name}"
@@ -48,7 +48,7 @@ FYS = {"23", "24", "25", "26"}                       # same scope rule as v1
 ROAD_STATUSES = {"Road", "Mixed road package"}
 SLOTS = ("WO-7", "WO-6", "WO-9", "WB-CC", "WB-RH", "WO-2")
 # Demo sectors only (24 Nov 2026): Roads, Parks, Lakes. Sector = the v1 category
-# (out/road_job_list/build_job_categories.py, imported, not modified).
+# (ped/lists/v1/build_job_categories.py, imported, not modified).
 ROAD_CAT, PARKS, LAKES = "Roads and footpaths", "Parks, trees and landscaping", "Lakes and water bodies"
 SECTORS = (ROAD_CAT, PARKS, LAKES)
 # Road jobs: the road slots. Parks and lakes: the slots pipeline/parks_lakes read.
@@ -154,9 +154,9 @@ def cmd_classify():
     import pandas as pd
     import build_road_job_list as v1
     pays = load(PAYMENTS, None)["rows"]
-    v1df = pd.read_csv(ROOT / "out" / "road_job_list" / "road_job_list_v1.csv", dtype=str).set_index("job_number")
+    v1df = pd.read_csv(config.REPO / "data" / "lists" / "road_job_list_v1.csv", dtype=str).set_index("job_number")
     wards = ward_names()
-    c1 = pd.read_csv(ROOT / "out" / "road_job_list" / "job_categories_v1.csv", dtype=str, keep_default_na=False)
+    c1 = pd.read_csv(config.REPO / "data" / "lists" / "job_categories_v1.csv", dtype=str, keep_default_na=False)
     v1cat = dict(zip(c1.job_number, c1.category))
     by_job = {}
     for r in pays:

@@ -27,7 +27,7 @@ sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.confi
 from ped import config  # noqa: E402
 TOP = config.DATA_DIR
 TENDERS = TOP / "data" / "tenders.parquet"
-JOBS = TOP / "out" / "road_job_list" / "job_categories_v1.csv"
+JOBS = config.REPO / "data" / "lists" / "job_categories_v1.csv"
 STATE = HERE / "state.json"
 LINKS = HERE / "tender_links.json"
 SUMMARY = HERE / "summary.json"
