@@ -86,6 +86,13 @@ def test_forbidden_files_and_clean_folder():
         assert [f.rule for f in scan(root)] == ["file"]
 
 
+def test_mobile_only_in_contractor_fields():
+    from ped.privacy import mobile_only
+    assert mobile_only("9876501234") and mobile_only(" +91 98765 01234 ")
+    assert not mobile_only("PWD/CL-1/2019") and not mobile_only("943488700")
+    assert not mobile_only("Sri R Lokesh 9876501234")   # a name with a number is not blanked
+
+
 def test_rule_shared_with_build():
     assert private_doc("WB-Ot--12345678-PAN%20-%20Someone.pdf")
     assert not private_doc("WO-6--12345678-Agreement.pdf")

@@ -34,3 +34,13 @@ def private_doc(name) -> bool:
         return True
     typed = re.sub(r"^.*?-\d{7,9}-(?:\d-)?", "", name, count=1)   # after slot and file id
     return bool(ID_PAPER.search(typed))
+
+
+# A contractor field holding only a mobile number. The model read a phone
+# into it (found 5 Dec 2026: contractor_reg_no of one Road History read).
+MOBILE = re.compile(r"(?:\+91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}")
+
+
+def mobile_only(value) -> bool:
+    """True when a value is nothing but an Indian mobile number."""
+    return bool(MOBILE.fullmatch(str(value or "").strip()))

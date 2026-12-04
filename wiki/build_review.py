@@ -30,6 +30,7 @@ from pathlib import Path
 import sys  # noqa: E402
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped.privacy import mobile_only  # noqa: E402
 TOP = config.DATA_DIR  # outside the repo; see ped/config.py
 LISTS = config.REPO / "data" / "lists"
 EXTRACTED = LISTS / "extracted"
@@ -78,7 +79,14 @@ def read_rows(path: Path) -> tuple[list[str], list[list[str]]]:
             if h in seen:
                 header[i] = h + "_on_page"
             seen.add(h)
-        return header, list(r)
+        rows = list(r)
+    # Never publish a phone number read into a contractor field.
+    for i, h in enumerate(header):
+        if h.startswith("contractor"):
+            for row in rows:
+                if i < len(row) and mobile_only(row[i]):
+                    row[i] = ""
+    return header, rows
 
 
 def page_job_differs(job: str, printed: str) -> bool:
