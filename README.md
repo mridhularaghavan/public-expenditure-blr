@@ -13,59 +13,51 @@ cannot ask "what happened on my road?" and get an answer.
 
 The answer is a **road**, not a work order. That is the whole design.
 
-## From tender to map
+## From payments to documents
 
-BBMP and city-corporation works, FY 2022-23 to 2025-26. Bills paid to
-31 Jul 2026. Values in ₹ crore.
+BBMP and city-corporation works, FY 2023 to 2026. The road list is built from
+bills paid to 31 Jul 2026. Every figure here is from
+[`NUMBERS.md`](NUMBERS.md), the only source for quoted numbers; the ID is
+in the first column.
 
-| FY | All tenders issued | Road tenders | Road jobs paid | Have a document list | On the map |
-|---|---:|---:|---:|---:|---:|
-| 2022-23 | 6,510 (2,656) | 1,790 (965) | 1,031 (4,390) | 886 | 684 |
-| 2023-24 | 3,270 (3,799) | 828 (2,478) | 559 (895) | 41 | 52 |
-| 2024-25 | 4,636 (6,109) | 1,475 (1,819) | 424 (502) | 36 | 0 |
-| 2025-26 | 3,632 (6,659) | 1,219 (2,188) | 94 (192) | 23 | 0 |
-| **Total** | **18,048 (19,224)** | **5,312 (7,450)** | **2,133 (6,060)** | **1,001** | **737** |
+| ID | Number | What it counts |
+|---|---:|---|
+| N1 | 4,581 | Job numbers in the payments file, FY 2023–26, all work types |
+| N2 | **2,133** | **Road jobs.** Frozen list v1, 28 Oct 2026 |
+| N4 | 1,993 | Road jobs where we have at least one document, from any source |
+| N4x | 140 | Road jobs where we have no document at all |
+| N6 | 735 | Road jobs linked to a KPPP tender (34% of 2,133) |
 
-- **Road jobs paid: 2,133, ₹6,060 crore.** We sorted all 4,581 paid jobs
-  (₹9,356 crore) into road or not, one status each.
-  [The full list, with the reason for each call](data/lists/road_job_list_v1.csv).
-  Road 654, Mixed road package 1,479, Non-road 2,114, Unclear 334.
+- **Road jobs: 2,133** (N2). Road only 654 (N2a), Mixed road package 1,479
+  (N2b). [The full list, with the reason for each call](data/lists/road_job_list_v1.csv).
   - Mixed stays in: a job that also has drains or lights is still road work.
   - "Road" as an address ("drains at 5th Main Road") is not road work.
   - This list is frozen. A new payments file makes a v2; v1 is never edited.
 - **Tenders and payments are separate records.** Tender value is the estimate,
-  not the contract amount. Only **255 of the 2,133 road jobs** link to a
-  tender (179 at high confidence). So the tender columns are context, not the
-  top of the same funnel.
-- **The document list is the ceiling.** 1,132 road jobs have no document list
-  in BBMP's job-code export, so nothing can be read for them.
-- **The map shows 847 works. 737 of them are road jobs.** The other 110 have
-  a line on a road but are not on the road list: 61 non-road (mostly drains),
-  44 not on the list, 5 unclear. The site tags each one.
-  [All 847, with their status](data/lists/mapped_works.csv).
+  not the contract amount. 735 of the 2,133 road jobs link to a tender (N6).
+  A job with no link is unknown, not a job without a tender.
+- **"No document" means we have none.** It does not mean none exists (N4x).
+- **The road map draws only works with a readable Road History sheet.** A
+  mapped work that is not on the road list is tagged.
+  [All mapped works, with their status](data/lists/mapped_works.csv).
 - Road jobs with no line on the map are shown at ward level instead.
 
 ## What has been read from the documents
 
-Counts are road jobs on the 2,133 list.
+Road jobs, of 2,133, with at least one document of that type read. A job can
+be in several rows, so the rows do not add up.
 
-| Document | Jobs with the file | Jobs read | What we take from it |
-|---|---:|---:|---|
-| Road History (`WB-RH`) | 853 | 802 | Segment coordinates, street id, defect liability dates, sanctioned amount |
-| Work Order (`WO-7`) | 1,000 | 999 | Work-order number, contractor, tender number. Links 255 jobs to a tender |
-| Completion Certificate (`WB-CC`) | 891 | 33 | Completion date, final cost, saving or excess |
-| Estimate (`WO-1`) | — | ~20 (pilot) | Estimate amount, any reason printed for the work |
-| Sanction (`WO-2`) | — | 50 (pilot) | Sanctioned amount, date, approving authority, budget head |
-| Agreement (`WO-6`) | — | 55 | Agreed contract value |
+| Document | ID | Road jobs read | What we take from it |
+|---|---|---:|---|
+| Work Order (`WO-7`) | N8a | 1,815 | Work-order number, contractor, tender number |
+| Agreement (`WO-6`) | N8b | 1,684 | Agreed contract value, tender number |
+| Completion Certificate (`WB-CC`) | N8c | 938 | Completion date, final cost, saving or excess |
+| Road History (`WB-RH`) | N8d | 798 | Segment coordinates, street id, defect liability dates, sanctioned amount |
+| Estimate or sanction (`WO-1`, `WO-2`) | N8e | 569 | Estimate or sanctioned amount, date, approving authority, budget head |
 
-- **Road History is the core.** It gives 10,235 checked segments on 6,663 roads.
-  For the 847 mapped works: defect liability dates on 832, street id on 820.
-- **Work Orders are the tender key.** One in four read jobs links to a KPPP
-  tender. An unlinked job is not a job without a tender.
-- **Completion certificates, estimates, sanctions and agreements are pilots.**
-  The full sanction run (995 jobs) is set up and not yet run.
-- "Jobs read" can exceed "jobs with the file". Some files came from the bills
-  export, not the job-code export.
+- **Road History is the core of the road map.** It gives segment coordinates,
+  the street id and the defect liability dates.
+- **Work orders and agreements are the tender key** (N6).
 
 ## The road key
 
@@ -80,7 +72,7 @@ different things:
 The road id is read from `Segment_No` (`103/S-W0316/S12667`) and cross-checked
 against section 3. The id is accepted only when both agree.
 
-**A work is not on one road.** Most touch several (716 of 847). So road
+**A work is not on one road.** Many touch several. So road
 membership sits on the **segment**, never on the work. Where no sheet names a
 stretch, the road id reads `GEO-nnnn` and the card says the road was found by
 position alone.
@@ -96,8 +88,7 @@ position alone.
    road, and bearing.
 5. **Every number is checked by arithmetic, not by asking a model.** A
    segment prints its length and both end points. The distance between the
-   points must match the length. 333 segments failed and were dropped; 863
-   more had unusable coordinates.
+   points must match the length. A segment that fails is dropped.
 
 ## Honest limits
 
@@ -107,8 +98,8 @@ position alone.
   disconnected pieces.
 - **Most road jobs have no line.** Only jobs with a readable Road History are
   drawn. Recent years have almost no documents yet.
-- **Tender links are thin.** 255 of 2,133. Most documents print BBMP's own
-  notification number, which does not match the tender records.
+- **Tender links are partial.** 735 of 2,133 (N6). Many documents print
+  BBMP's own notification number, which does not match the tender records.
 - **Agreed and final values are read from scans.** They are accepted only
   inside a plausible band against the sanctioned amount.
 - Ward numbers change between BBMP ward schemes. The number shown is the one
@@ -116,8 +107,9 @@ position alone.
 
 ## Not published
 
-Contractor PAN cards, GST certificates and trade licences: 16,583 files, upload
-slots `WO-11`, `WO-12`, `WO-13`. A PAN card carries a photograph and a date of
+Contractor PAN cards, GST certificates and trade licences (upload slots
+`WO-11`, `WO-12`, `WO-13`), and the same papers, Aadhaar cards and
+cancelled cheques uploaded under any other slot (`ped/privacy.py`). A PAN card carries a photograph and a date of
 birth. BBMP published them; that is not a reason for this project to.
 Contractor name and BBMP registration number are kept. The Road History sheet
 prints them.
