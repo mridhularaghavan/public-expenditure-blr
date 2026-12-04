@@ -21,7 +21,9 @@ from google.genai import types
 
 from match_tenders import HERE, MODEL, SHARED, NUMBER_ONLY, SPEECHES_DATE, extract_cc
 
-DATA = HERE.parents[2] / "data"
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+DATA = config.DATA_DIR / "data"
 OLD = DATA / "tenders_2026-10-29.parquet"
 NEW = DATA / "tenders_2026-11-01.parquet"
 KPPP = DATA / "kppp_works_2026-10-29_to_11-08.csv"

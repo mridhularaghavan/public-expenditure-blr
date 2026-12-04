@@ -18,11 +18,14 @@ Low is a lead, not a fact.
 import difflib
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOP = HERE.parents[2]
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TOP = config.DATA_DIR
 TENDERS = TOP / "data" / "tenders.parquet"
 JOBS = TOP / "out" / "road_job_list" / "job_categories_v1.csv"
 STATE = HERE / "state.json"

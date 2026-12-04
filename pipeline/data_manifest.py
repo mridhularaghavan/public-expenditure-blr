@@ -8,13 +8,16 @@ version of each file a build used. Re-run after every new pull.
 """
 import csv
 import hashlib
+import sys
 from pathlib import Path
 
 import pyarrow.parquet as pq
 
 PED = Path(__file__).resolve().parents[1]          # ped-map
-TOP = PED.parent                                    # 1-aug-ped
-DL = Path.home() / "Downloads"
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TOP = config.DATA_DIR                               # outside the repo; see ped/config.py
+DL = config.DOWNLOADS_DIR
 OUT = PED / "data/raw/MANIFEST.csv"
 
 MUNI = "https://github.com/Vonter/blr-municipal-accounts"

@@ -27,7 +27,9 @@ from pathlib import Path
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/sectors_next
-ROOT = HERE.parents[2]                            # the folder above ped-map (main Mac only)
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 for p in (HERE.parent, HERE.parent / "cc_wo6_all", HERE.parent / "wo9_scan"):
     sys.path.insert(0, str(p))
 import extract_cc as ec          # noqa: E402

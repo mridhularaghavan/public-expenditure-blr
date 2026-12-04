@@ -58,18 +58,18 @@ import pandas as pd
 from pipeline.amount_corrections import apply as apply_amount_corrections
 from pipeline.package_check import add_package_notes
 
+from ped import config
 from review_gate import held_jobs
 from title_clean import display_title
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
 OUT = HERE / "data" / "site"
 TODAY = date.today().isoformat()
 
-JOB_LIST = ROOT / "out/road_job_list/road_job_list_v1.csv"
-CATEGORIES = ROOT / "out/road_job_list/job_categories_v1.csv"
-PAYMENTS = ROOT / "data/payments_live.parquet"
-TENDERS = ROOT / "data/tenders_2026-11-01.parquet"   # Tendersir copy, 1 Nov 2026
+JOB_LIST = HERE / "data/lists/road_job_list_v1.csv"   # tracked copy; same SHA-256 as out/road_job_list/
+CATEGORIES = config.DATA_DIR / "out/road_job_list/job_categories_v1.csv"
+PAYMENTS = config.DATA_DIR / "data/payments_live.parquet"
+TENDERS = config.DATA_DIR / "data/tenders_2026-11-01.parquet"   # Tendersir copy, 1 Nov 2026
 # Tender dates shown on the site. Awards are known to the copy's newest award;
 # new tenders were checked by hand on KPPP to TENDERS_CHECKED_TO
 # (pipeline/tender_refresh/2026-11-10_kppp_check.md).
@@ -88,8 +88,8 @@ SECTOR_LIST = HERE / "data/lists/sector_job_list_v1.csv"
 SECTOR_OVERRIDES = HERE / "data/lists/sector_overrides.csv"
 AWARDED = HERE / "pipeline/nit_period_awarded"
 OVERLAP = HERE / "data/ward_overlap.json"
-WARD369 = ROOT / "data/wards_raw/opencity_GBA_369_wards.geojson"
-EXPLAINERS = ROOT / "explainers"
+WARD369 = HERE / "data/boundaries/opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
+EXPLAINERS = config.DATA_DIR / "explainers"
 
 FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 KPPP_URL = "https://tendersir.bengawalk.com/tender/"

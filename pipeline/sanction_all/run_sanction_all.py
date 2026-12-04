@@ -35,7 +35,9 @@ from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/sanction_all
-ROOT = HERE.parents[2]                            # the folder above ped-map (this Mac only)
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 sys.path.insert(0, str(HERE.parent))
 import extract_cc as ec          # noqa: E402
 import extract_sanction as es    # noqa: E402

@@ -35,7 +35,9 @@ import pandas as pd
 from review_gate import held_jobs
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+from ped import config  # noqa: E402
+
+ROOT = config.DATA_DIR
 PAYMENTS = ROOT / "data" / "payments_live.parquet"
 ROAD_JOBS = ROOT / "out" / "road_job_list" / "road_job_list_v1.csv"   # frozen; Road + Mixed = 2,133
 ROAD_STATUSES = {"Road", "Mixed road package"}

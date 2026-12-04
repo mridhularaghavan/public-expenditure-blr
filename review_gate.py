@@ -23,7 +23,9 @@ import csv
 import os
 from pathlib import Path
 
-REVIEW_DIR = Path(__file__).resolve().parent.parent / "review"
+from ped import config
+
+REVIEW_DIR = config.DATA_DIR / "review"
 
 
 def reviews_file() -> Path | None:

@@ -26,7 +26,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TOP = HERE.parents[2]
+import sys  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TOP = config.DATA_DIR  # outside the repo; see ped/config.py
 TENDERS = TOP / "data" / "tenders.parquet"
 JOBS = HERE.parents[1] / "data" / "lists" / "sector_job_list_v1.csv"
 STATE = HERE / "state.json"

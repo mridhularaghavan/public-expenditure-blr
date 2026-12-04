@@ -38,11 +38,13 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
+from ped import config
+
+ROOT = config.DATA_DIR
 SRC = ROOT / "data" / "tenders_2026-10-29.parquet"
-WARDS = ROOT / "data" / "wards_raw" / "opencity_GBA_369_wards.geojson"
-OUT = ROOT / "ped-map" / "data" / "upcoming_tenders.json"
-CORP_OUT = ROOT / "ped-map" / "data" / "corporations.json"
+WARDS = config.REPO / "data" / "boundaries" / "opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
+OUT = config.REPO / "data" / "upcoming_tenders.json"
+CORP_OUT = config.REPO / "data" / "corporations.json"
 
 CUTOFF = pd.Timestamp("2026-10-23 23:59:59", tz="Asia/Kolkata").tz_convert("UTC")
 FILE_DATE = "2026-10-29"
@@ -286,14 +288,14 @@ def main():
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 
-    print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.2f} MB)")
+    print(f"wrote {OUT.relative_to(config.REPO)} ({OUT.stat().st_size / 1e6:.2f} MB)")
     print(json.dumps(out["counts"], indent=1))
 
     corps = outlines()
     CORP_OUT.write_text(json.dumps({
         "source": "OpenCity, GBA 369 wards (2025), dissolved by corporation",
         "corporations": corps}, separators=(",", ":")))
-    print(f"wrote {CORP_OUT.relative_to(ROOT)} ({CORP_OUT.stat().st_size / 1e6:.2f} MB),",
+    print(f"wrote {CORP_OUT.relative_to(config.REPO)} ({CORP_OUT.stat().st_size / 1e6:.2f} MB),",
           {c["corporation"]: len(c["lines"]) for c in corps}, "lines")
 
 

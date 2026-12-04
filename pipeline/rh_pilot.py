@@ -35,6 +35,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
 
 # A run is nothing but a set of paths. The original 100-document yield test and
 # any later run share every step; only where they read and write differs. The
@@ -44,7 +46,7 @@ def _path(var: str, default: Path) -> Path:
     return Path(v).expanduser().resolve() if v else default
 
 
-SAMPLE = _path("RH_SAMPLE", ROOT.parent.parent / "out" / "rh_pilot_100.csv")
+SAMPLE = _path("RH_SAMPLE", config.DATA_DIR / "out" / "rh_pilot_100.csv")
 RAW = _path("RH_RAW", ROOT / "raw")
 PNG = _path("RH_PNG", ROOT / "png")
 EXTRACTED = _path("RH_EXTRACTED", ROOT / "extracted")
@@ -476,7 +478,7 @@ def cmd_report(_args) -> None:
         print(f"   {z:<18} n={len(s):<4} usable {pct(us,len(s))}")
 
     # Extrapolate to the full corpus using each bucket's own rate.
-    pop = ROOT.parent.parent / "out" / "rh_population.csv"
+    pop = config.DATA_DIR / "out" / "rh_population.csv"
     if pop.exists():
         full = pd.read_csv(pop, dtype=str)
         print("\n" + "=" * 66)

@@ -36,7 +36,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-JOBS = HERE.parents[2] / "out" / "road_job_list" / "job_categories_v1.csv"
+import sys  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+JOBS = config.DATA_DIR / "out" / "road_job_list" / "job_categories_v1.csv"
 STATE = HERE / "state.json"
 OUT = HERE / "lakes.json"
 CATEGORY = "Lakes and water bodies"

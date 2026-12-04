@@ -18,7 +18,10 @@ from pathlib import Path
 import pandas as pd
 
 MAP = Path(__file__).resolve().parent.parent
-TOP = MAP.parent
+sys.path.append(str(MAP))  # repo, for ped.config
+from ped import config  # noqa: E402
+
+TOP = config.DATA_DIR
 EXT = MAP / "data" / "lists" / "extracted"
 
 EXPECTED = {

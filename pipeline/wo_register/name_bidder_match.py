@@ -19,8 +19,10 @@ from difflib import SequenceMatcher
 from pathlib import Path
 import pandas as pd
 
-HERE = Path(os.environ.get("WO_OUT", Path.home() / "Desktop/1-aug-ped/out/wo_register"))
-ROOT = HERE.parent.parent
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+HERE = Path(os.environ.get("WO_OUT", config.DATA_DIR / "out/wo_register"))
+ROOT = config.DATA_DIR
 REPO = Path(__file__).resolve().parents[2]
 WINDOW_DAYS = 460
 STOPW = set("the of and in at to for no ward bbmp works work under sub division constituency "

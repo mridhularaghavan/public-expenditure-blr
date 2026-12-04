@@ -27,15 +27,18 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-TOP = Path(__file__).resolve().parent.parent.parent
-LISTS = TOP / "ped-map" / "data" / "lists"
+import sys  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TOP = config.DATA_DIR  # outside the repo; see ped/config.py
+LISTS = config.REPO / "data" / "lists"
 EXTRACTED = LISTS / "extracted"
-OUT = TOP / "ped-map" / "wiki" / "review.html"
-TEMPLATE = TOP / "ped-map" / "wiki" / "template.html"
+OUT = config.REPO / "wiki" / "review.html"
+TEMPLATE = config.REPO / "wiki" / "template.html"
 WO_REG = TOP / "out" / "wo_register" / "work_order_register.csv"
 WO7_LINKS = TOP / "out" / "wo_register" / "tender_links_wo7.csv"
 # Road tenders by latest status, FY 2023-24 to 2025-26 (build_insights_v2.py).
-TENDER_STATUS = TOP / "ped-map" / "insights" / "data" / "breakdowns_v2.csv"
+TENDER_STATUS = config.REPO / "insights" / "data" / "breakdowns_v2.csv"
 
 ROAD_STATUSES = {"Road", "Mixed road package"}
 JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")

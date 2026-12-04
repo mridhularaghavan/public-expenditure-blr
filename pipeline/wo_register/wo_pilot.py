@@ -12,7 +12,9 @@ from urllib.parse import quote
 import pandas as pd
 
 # Code lives in the repo; caches and CSVs live outside it (disk, and *.csv is gitignored).
-HERE = Path(os.environ.get("WO_OUT", Path.home() / "Desktop/1-aug-ped/out/wo_register"))
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+HERE = Path(os.environ.get("WO_OUT", config.DATA_DIR / "out/wo_register"))
 CODE = Path(__file__).resolve().parent
 RAW = HERE / "pilot_raw"; PNG = HERE / "pilot_png"; STATE = HERE / "pilot_state.json"
 N_JOBS, SEED = 50, 20261019

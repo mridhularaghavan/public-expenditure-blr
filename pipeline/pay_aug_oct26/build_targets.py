@@ -34,7 +34,9 @@ from urllib.parse import quote, urlencode
 
 HERE = Path(__file__).resolve().parent              # ped-map/pipeline/pay_aug_oct26
 PED = HERE.parents[1]                               # ped-map
-ROOT = HERE.parents[2]                              # 1-aug-ped (main Mac only)
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                              # outside the repo; see ped/config.py
 sys.path.insert(0, str(ROOT / "out" / "road_job_list"))
 
 BASE = "https://accounts.bbmp.gov.in/vssWB/vss00CvStatusData.php"

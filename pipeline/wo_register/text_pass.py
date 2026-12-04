@@ -14,9 +14,11 @@ import pandas as pd
 from urllib.parse import quote
 
 # Code lives in the repo; caches and CSVs live outside it (disk, and *.csv is gitignored).
-HERE = Path(os.environ.get("WO_OUT", Path.home() / "Desktop/1-aug-ped/out/wo_register"))
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+HERE = Path(os.environ.get("WO_OUT", config.DATA_DIR / "out/wo_register"))
 CODE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
+ROOT = config.DATA_DIR
 TXT = HERE / "text"; TMP = HERE / "tmp"; STATE = HERE / "text_state.jsonl"
 SLOTS = {"WO-4", "WO-9"}
 UA = "ped-tender-link/1.0 (public expenditure research; contact: repo owner)"

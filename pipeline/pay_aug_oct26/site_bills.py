@@ -31,7 +31,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 MAP = HERE.parents[1]
-ROOT = HERE.parents[2]
+import sys  # noqa: E402
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR  # outside the repo; see ped/config.py
 OUT = HERE / "site_bills_aug_oct26.json"
 HELD = HERE / "site_bills_held.json"
 INHERIT = ["ward_scheme", "ward_number", "ward_name", "zone", "budget_head", "category"]

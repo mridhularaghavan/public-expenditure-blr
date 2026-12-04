@@ -14,7 +14,9 @@ from urllib.parse import quote
 import pandas as pd
 
 # Code lives in the repo; caches and CSVs live outside it (disk, and *.csv is gitignored).
-HERE = Path(os.environ.get("WO_OUT", Path.home() / "Desktop/1-aug-ped/out/wo_register"))
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+HERE = Path(os.environ.get("WO_OUT", config.DATA_DIR / "out/wo_register"))
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE))
 import wo_pilot as P  # PROMPT, render, MODEL, prices, tender_link path
@@ -136,7 +138,7 @@ def cmd_build():
         if "duplicate_of" in r and r["duplicate_of"] in by_key:
             src = by_key[r["duplicate_of"]]
             if "vision" in src: r["vision"] = src["vision"]; r["inherited"] = True
-    t = pd.read_parquet(HERE.parent.parent / "data" / "tenders.parquet",
+    t = pd.read_parquet(config.DATA_DIR / "data" / "tenders.parquet",
                         columns=["tenderNumber", "title", "estimatedValue", "publishedDate", "status"])
     t["ind"] = t.tenderNumber.str.extract(r"WORK_INDENT\s*(\d+)", flags=re.I)[0]
     kp = t[t.ind.notna()].groupby("ind")

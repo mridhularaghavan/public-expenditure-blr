@@ -23,9 +23,11 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
+from ped import config
+
+ROOT = config.DATA_DIR
 SRC = ROOT / "data" / "tenders_2026-10-19.parquet"
-OUT = ROOT / "ped-map" / "out" / "tendered_not_awarded.csv"
+OUT = config.REPO / "out" / "tendered_not_awarded.csv"
 
 AS_OF = pd.Timestamp("2026-10-19", tz="UTC")
 WINDOW_START = AS_OF - pd.DateOffset(months=6)
@@ -110,7 +112,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(OUT, index=False)
 
-    print(f"wrote {len(out)} tenders -> {OUT.relative_to(ROOT)}")
+    print(f"wrote {len(out)} tenders -> {OUT.relative_to(config.REPO)}")
     print(out.groupby(["issuer", "status_plain"]).size().unstack(fill_value=0))
     print("total value, Rs crore:", round(out.tender_value_rs.sum() / 1e7, 1))
     print("with a ward:", (out.wards_as_printed != "").sum())

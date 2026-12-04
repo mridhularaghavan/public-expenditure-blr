@@ -33,7 +33,9 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/bills_gap
 MAP = HERE.parents[1]                             # ped-map
-ROOT = HERE.parents[2]                            # folder above ped-map (main Mac only)
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "cc_wo6_all"))
 import extract_cc as ec           # noqa: E402

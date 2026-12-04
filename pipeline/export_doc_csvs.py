@@ -34,7 +34,9 @@ from pathlib import Path
 
 PIPE = Path(__file__).resolve().parent
 MAP = PIPE.parent
-TOP = MAP.parent
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TOP = config.DATA_DIR
 OUT = MAP / "data" / "lists" / "extracted"
 ROAD_LIST = MAP / "data" / "lists" / "road_job_list_v1.csv"
 WO_REG = TOP / "out" / "wo_register" / "work_order_register.csv"

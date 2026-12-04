@@ -74,7 +74,9 @@ from consultant_papers import consultant_work_orders, is_consultant_report  # no
 
 HERE = Path(__file__).resolve().parent
 PED = HERE.parent.parent                 # ped-map/
-ROOT = PED.parent                        # 1-aug-ped/
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                   # outside the repo; see ped/config.py
 EXT = PED / "data/lists/extracted"
 AS_OF = pd.Timestamp("2026-10-31")
 

@@ -2,12 +2,14 @@
 
 Writes targets.csv and road_jobs.csv into WO_OUT. Run before text_pass / wo_pilot / wo_full.
 """
-import os, re
+import os, re, sys
 from pathlib import Path
 import pandas as pd
 
-HERE = Path(os.environ.get("WO_OUT", Path.home() / "Desktop/1-aug-ped/out/wo_register"))
-ROOT = HERE.parent.parent  # 1-aug-ped, which holds data/*.parquet
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+HERE = Path(os.environ.get("WO_OUT", config.DATA_DIR / "out/wo_register"))
+ROOT = config.DATA_DIR  # holds data/*.parquet; see ped/config.py
 
 p = pd.read_parquet(ROOT / "data" / "payments_live.parquet")
 p["fy"] = p.job_number.str.split("-").str[1]

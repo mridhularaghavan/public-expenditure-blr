@@ -31,13 +31,16 @@ payments work_order_number (an IFMS counter, not the work order).
 from __future__ import annotations
 
 import json
+import sys
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
 
 MAP = Path(__file__).resolve().parent.parent
-TOP = MAP.parent
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TOP = config.DATA_DIR
 EXT = MAP / "data" / "lists" / "extracted"
 ROAD_LIST = MAP / "data" / "lists" / "road_job_list_v1.csv"
 JOB_CODES = TOP / "data" / "job_codes.parquet"

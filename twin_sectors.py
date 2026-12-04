@@ -21,7 +21,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-TOP = Path(__file__).resolve().parent.parent
+from ped import config  # noqa: E402
+
+TOP = config.DATA_DIR  # the frozen list builders live in out/, outside the repo
 sys.path.insert(0, str(TOP / "out" / "road_job_list"))
 sys.path.insert(0, str(TOP / "out" / "sector_job_list"))
 import build_road_job_list as v1  # noqa: E402

@@ -22,7 +22,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import extract_cc  # noqa: E402  (load_key)
 
-TENDERS = HERE.parents[2] / "data" / "tenders_2026-10-29.parquet"
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+TENDERS = config.DATA_DIR / "data" / "tenders_2026-10-29.parquet"
 MODEL = "gemini-flash-latest"
 FROM = "2025-11-01"     # whole tender copy; earlier tenders are flagged
 # Date printed on each speech. Central prints none: assumed 27 Mar (the others are 27-28 Mar).

@@ -39,6 +39,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
 
 
 def _path(var: str, default):
@@ -46,7 +48,7 @@ def _path(var: str, default):
     return Path(v).expanduser().resolve() if v else default
 
 
-PDFS = _path("RH_PDFS", ROOT.parent.parent / "out" / "rh_pdf")
+PDFS = _path("RH_PDFS", config.DATA_DIR / "out" / "rh_pdf")
 PNG = _path("RH_PNG", ROOT / "testset_png")
 OUT = _path("RH_EXTRACTED", ROOT / "testset")
 

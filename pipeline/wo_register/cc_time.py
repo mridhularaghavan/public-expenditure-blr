@@ -18,6 +18,8 @@ CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE)); sys.path.insert(0, str(CODE.parent))
 import wo_pilot as P
 HERE = P.HERE
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
 STATE = HERE / "cc_time_state.jsonl"; TMP = HERE / "cc_tmp"; PNG = HERE / "cc_png"
 P.PNG = PNG
 lock = threading.Lock()
@@ -127,7 +129,7 @@ def cmd_pilot(n):
 
 def targets():
     road = set(pd.read_csv(HERE / "road_jobs.csv").job)
-    jc = pd.read_parquet(HERE.parent.parent / "data" / "job_codes.parquet", columns=["WO", "documents_detail"])
+    jc = pd.read_parquet(config.DATA_DIR / "data" / "job_codes.parquet", columns=["WO", "documents_detail"])
     jc = jc[jc.WO.isin(road)]
     empty = re.compile(r"not ?app|kali|ಖಾಲಿ|lettr|\.gif$|nil|n\.a", re.I)
     out, seen = [], set()

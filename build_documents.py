@@ -40,6 +40,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from ped import config
 from review_gate import held_jobs
 
 ROOT = Path(__file__).resolve().parent
@@ -94,7 +95,7 @@ def split_budget_head(raw):
 
 
 ROADS = _path("ROADS_OUT", ROOT / "data" / "roads.json")
-BILLS = _path("BILLS", Path.home() / "Downloads" / "bills-filtered-2026-09-17.xlsx")
+BILLS = _path("BILLS", config.DOWNLOADS_DIR / "bills-filtered-2026-09-17.xlsx")
 OUT = _path("DOCS_OUT", ROOT / "data" / "documents.json")
 
 # Slot code -> what the document is. Read off the descriptive tail of the

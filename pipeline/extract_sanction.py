@@ -40,6 +40,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
 sys.path.insert(0, str(ROOT))
 import extract_cc as ec  # noqa: E402  reuse key loading and the download loop
 
@@ -54,7 +56,7 @@ STATE = OUT / "state.json"
 # indexes the pilot's 113 jobs, so the file list comes from the job-codes
 # workbook instead. Separate folders, so the pilot result is never overwritten.
 ROADS = ROOT.parent / "data" / "roads.json"
-JOB_CODES = ROOT.parent.parent / "data" / "job_codes.parquet"
+JOB_CODES = config.DATA_DIR / "data" / "job_codes.parquet"
 FILES_BASE = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 LIVE = False
 

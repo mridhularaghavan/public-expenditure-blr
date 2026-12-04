@@ -48,6 +48,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
 
 
 def _path(var: str, default: Path) -> Path:
@@ -59,7 +61,7 @@ def _path(var: str, default: Path) -> Path:
 
 
 DOCS = _path("DOCS_OUT", ROOT.parent / "data" / "documents.json")
-TENDERS = _path("TENDERS", Path.home() / "Downloads" / "tenders-filtered-2026-09-17.xlsx")
+TENDERS = _path("TENDERS", config.DOWNLOADS_DIR / "tenders-filtered-2026-09-17.xlsx")
 RAW = _path("TENDER_RAW", ROOT / "tender_raw")
 OUT = _path("TENDER_OUT", ROOT / "tender_link")
 STATE = OUT / "state.json"

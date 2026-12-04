@@ -11,13 +11,15 @@ No network. Run from ped-map after a site rebuild:
 Every file gets a review_status column. A file over 10 MB is split into
 <name>_part01.csv, _part02.csv ... (repo rule: no file over 10 MB, no LFS).
 """
-import csv, glob, json, math, os, re
+import csv, glob, json, math, os, re, sys
 from collections import defaultdict
 from pathlib import Path
 import pandas as pd
 
 PM = Path(__file__).resolve().parents[1]           # ped-map
-ROOT = PM.parent                                    # 1-aug-ped (payments_live)
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                              # outside the repo (payments_live); see ped/config.py
 SITE = PM / "data/site"
 OUT = PM / "data/processed"
 OUT.mkdir(exist_ok=True)

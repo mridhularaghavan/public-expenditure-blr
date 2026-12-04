@@ -16,7 +16,9 @@ from google import genai
 from google.genai import types
 
 HERE = Path(__file__).resolve().parent
-SRC = HERE.parents[2] / "data" / "budgets_2026_27"
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+SRC = config.DATA_DIR / "data" / "budgets_2026_27"
 RAW = HERE / "raw"
 RAW.mkdir(exist_ok=True)
 

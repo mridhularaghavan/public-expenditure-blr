@@ -46,7 +46,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/nit_period
 PED = HERE.parents[1]
-ROOT = PED.parent                                 # main Mac only
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
+from ped import config  # noqa: E402
+ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 RAW = HERE.parent / "nit_period_raw"              # ignored by git
 STATE = HERE / "state.json"
 TARGETS = HERE / "targets.json"
