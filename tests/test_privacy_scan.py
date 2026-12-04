@@ -1,0 +1,99 @@
+"""Privacy scan: planted leaks are caught; known look-alikes are not.
+
+    python3 tests/test_privacy_scan.py      (from ped-map; also runs under pytest)
+
+The leaks below are made up. None is a real person's number.
+"""
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ped.checks.privacy_scan import scan, scan_text  # noqa: E402
+from ped.privacy import private_doc  # noqa: E402
+
+FILES = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
+
+LEAKS = {
+    "doc-link": [
+        f'"url":"{FILES}WB-Ot--12345678-Pan card Ramesh.pdf"',
+        f'"url":"{FILES}WB-Ot--12345678-PAN%20CARD.jpg"',
+        f'["", "Other", "{FILES}-12345678-GST CERTIFICATE.jpg"]',
+        '"file":"WB-GSTInv--12345678-gst registration certificate.pdf"',
+        '"file":"BA-L4L4-ifms612-12345678-4-pan cord.pdf"',
+        '"file":"WB-Ot--12345678-Aadhar.jpg"',
+        '"file":"WB-Ot--12345678-cancell cheque.jpeg"',
+        '"file":"WB-RH--12345678-WO-12--87654321-GST Certificate.pdf"',
+        '"file":"WB-GSTInv-L4-IFMS356-12345678-4-wo-12-l4-ifms356-87654321-4-pan & gst.pdf"',
+        '"file":"WO-13--12345678-trade licence.pdf"',
+        f'["", "Other", "{FILES}[private paper removed]"]',   # short file id
+    ],
+    "pii-field": ['{"contractor_mobile": "x"}', "contractormobile1,contractoremail"],
+    "email": ["Write to someone.private@example.org for details"],
+    "phone": ["Contact: 9876501234", "Mob +91 98765 01234", '"contact":"9876501234"'],
+    "pan": ["PAN ABCPE1234F on file"],
+    "gstin": ["GSTIN 29ABCPE1234F1Z5"],
+    "secret": ["key = AIza" + "A" * 35],
+}
+
+NOT_LEAKS = [
+    '"paid_rs":9876501234,',                               # an amount, JSON number
+    '[9876501234,6123456789]',                             # amounts in a list
+    "kppp-becc-2025-26-ow-work-indent33-9869392338cf",     # a link id
+    f'"url":"{FILES}WB-Ot--12345678-Mb cheque meas.pdf"',  # measurement-book check
+    f'"url":"{FILES}WB-Ot--12345678-EMB EE CHEQUE MEASUREMENT.pdf"',
+    f'"url":"{FILES}WB-Ot--12345678-Gangadhariah.jpeg"',   # a name containing "adhar"
+    f'"url":"{FILES}WB-GSTInv--12345678-tax invoice.pdf"',  # an invoice, not a certificate
+    f'"url":"{FILES}WB-GSTInv--12345678-completion certificate.pdf"',  # slot code + "certificate"
+    '"note":"EE-/Lakes-Yel/WO-11/2023-24"',                # a work-order number, not slot WO-11
+    "contact: 'publicexpenditure2026@gmail.com'",          # the site's own address
+    " * Copyright (c) 2010-2021 James Hall <james@example.com>",  # library credit
+]
+
+
+def rules(text):
+    return {f.rule for f in scan_text("t.json", text)}
+
+
+def test_leaks_caught():
+    for rule, samples in LEAKS.items():
+        for s in samples:
+            assert rule in rules(s), f"missed {rule}: {s}"
+
+
+def test_look_alikes_pass():
+    for s in NOT_LEAKS:
+        assert not rules(s), f"false alarm {rules(s)}: {s}"
+
+
+def test_masked_output():
+    out = "\n".join(str(f) for f in scan_text("t.json", "Contact: 9876501234 PAN ABCPE1234F"))
+    assert "9876501234" not in out and "ABCPE1234F" not in out, out
+
+
+def test_credit_window_ends():
+    text = "/* Copyright (c) 2020 Someone */\n" + "x\n" * 40 + "mail someone.private@example.org"
+    assert "email" in rules(text)
+
+
+def test_forbidden_files_and_clean_folder():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "index.html").write_text("<p>Paid Rs 1,23,456</p>")
+        assert scan(root) == []
+        (root / "data").mkdir()
+        (root / "data" / "job_codes.parquet").write_bytes(b"PAR1")
+        assert [f.rule for f in scan(root)] == ["file"]
+
+
+def test_rule_shared_with_build():
+    assert private_doc("WB-Ot--12345678-PAN%20-%20Someone.pdf")
+    assert not private_doc("WO-6--12345678-Agreement.pdf")
+
+
+if __name__ == "__main__":
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
+    for t in tests:
+        t()
+        print("ok  ", t.__name__)
+    print(f"{len(tests)} tests passed")
