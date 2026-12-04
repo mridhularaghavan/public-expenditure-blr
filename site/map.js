@@ -1,4 +1,6 @@
 // Map on demand. Leaflet loads only when a reader asks for the map.
+// Every file from unpkg carries its SHA-384 (integrity): the browser refuses a
+// changed file. A new version needs a new hash (see the PR 4 commit, 5 Dec 2026).
 import { get, esc, money } from './ui.js';
 
 let leaflet = null;
@@ -7,9 +9,11 @@ export function loadLeaflet() {
   leaflet = new Promise((ok, fail) => {
     const css = document.createElement('link');
     css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H'; css.crossOrigin = 'anonymous';
     document.head.appendChild(css);
     const s = document.createElement('script');
     s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.integrity = 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH'; s.crossOrigin = 'anonymous';
     s.onload = () => ok(window.L); s.onerror = fail;
     document.head.appendChild(s);
   });
@@ -28,9 +32,12 @@ const add = (tag, attrs) => new Promise((ok, fail) => {
 export async function streetLayer(L) {
   try {
     vector ||= (async () => {
-      add('link', { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css' }).catch(() => {});
-      await add('script', { src: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js' });
-      await add('script', { src: 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js' });
+      add('link', { rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
+        integrity: 'sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V', crossOrigin: 'anonymous' }).catch(() => {});
+      await add('script', { src: 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
+        integrity: 'sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj', crossOrigin: 'anonymous' });
+      await add('script', { src: 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js',
+        integrity: 'sha384-4CB9Vtol9LN6lGgBCvmPLbUEZwilrqIvPieSRurgAXAB7FVJaLS9n8WyAIA5wjQ+', crossOrigin: 'anonymous' });
     })();
     await vector;
     if (!L.maplibreGL) throw new Error('no plugin');
