@@ -1,0 +1,842 @@
+# Public Works Bengaluru: data dictionary
+
+What the public site shows, as plain CSV files, for **all 369 wards** of
+Bengaluru (28 assembly constituencies, five city corporations).
+
+- **Private.** This repo is private. Do not share these files outside the team.
+- **Generated.** This file is written by `pipeline/build_data_md.py` from
+  [`datapackage.json`](datapackage.json). Edit that file, not this one.
+- **Built:** 2026-11-19. Version tag `data-2026-11-19`.
+- **Quoted numbers come from [`NUMBERS.md`](../NUMBERS.md) only.** Row counts
+  below describe files. They are not figures to quote.
+
+## Contents
+1. [Data as of](#data-as-of)
+2. [Sources](#sources)
+3. [Sources and credits](#sources-and-credits)
+4. [Conventions](#conventions)
+5. [Read this first](#read-this-first)
+6. [How the files join](#how-the-files-join)
+7. [Shared concepts](#shared-concepts): [Corporations](#corporations), [ACs](#assembly-constituencies-acs), [Wards and ward schemes](#wards-and-ward-schemes), [Works and job numbers](#works-and-job-numbers)
+8. [Datasets](#datasets)
+9. [Derived fields](#derived-fields)
+10. [Controlled vocabularies](#controlled-vocabularies)
+11. [Known gaps](#known-gaps)
+12. [Not in this folder](#not-in-this-folder)
+13. [Refresh](#refresh)
+
+## Data as of
+
+| File | Data as of |
+|---|---|
+| [`01_acs`](#01_acs) | OpenCity GBA 369-ward map (2025); copy of 28 Oct 2026 |
+| [`02_wards`](#02_wards) | same |
+| [`03_ward_boundaries`](#03_ward_boundaries) | same |
+| [`04_old_ward_overlap`](#04_old_ward_overlap) | maps as above; computed 31 Oct 2026 |
+| [`05_works`](#05_works) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
+| [`06_work_wards`](#06_work_wards) | work list from bills to 31 Jul 2026 |
+| [`07_work_timeline`](#07_work_timeline) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
+| [`08_bills`](#08_bills) | bills to 31 Oct 2026 (first 19 Aug 2022) |
+| [`09_road_segments`](#09_road_segments) | documents read to 17 Nov 2026; OSM 30 Oct 2026 |
+| [`10_documents`](#10_documents) | document lists from bills to 31 Jul 2026 |
+| [`11_funding_and_origin`](#11_funding_and_origin) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
+| [`12_upcoming_tenders`](#12_upcoming_tenders) | awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy) |
+| [`13_coverage`](#13_coverage) | built with the site, 19 Nov 2026 |
+
+- **Bills run to 31 Oct 2026**, pulled from the IFMS citizen page on
+  16 Nov 2026. Bills from 1 Aug are added only for works already on the
+  site. Jobs first paid after July wait for a v2 list. 1-7 Oct 2026 shows
+  only 3 payments; not yet checked.
+- **Awarded tenders** are as current as the preceding week: awards to
+  31 Oct 2026, new tenders checked on KPPP to 8 Nov 2026.
+
+## Sources
+
+| Source | Endpoint | Used in | As of | Licence |
+|---|---|---|---|---|
+| [BBMP IFMS bills and payments](https://github.com/Vonter/blr-municipal-accounts) | IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter) | `05_works`, `06_work_wards`, `07_work_timeline`, `08_bills`, `10_documents`, `11_funding_and_origin` | bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only | ODbL 1.0 |
+| BBMP job codes workbook (document lists) | to confirm | `10_documents` (with IFMS) | 30 Jul 2026 | to confirm |
+| [BBMP work documents (PDF scans), read by a model (Gemini)](https://accounts.bbmp.gov.in/vssIFMS/Files1/) | `accounts.bbmp.gov.in/vssIFMS/Files1/{file name}` | `05_works`, `07_work_timeline`, `09_road_segments`, `11_funding_and_origin` | read to 17 Nov 2026 | public record |
+| [KPPP tenders](https://github.com/Vonter/blr-tenders-bids) | kppp.karnataka.gov.in, via blr-tenders-bids (Vonter) and TenderSir (tender-sir.data.vonter.in/tenders/tenders.parquet) | `07_work_timeline`, `12_upcoming_tenders` | awards to 31 Oct 2026; checked to 8 Nov 2026 | ODbL 1.0 |
+| [KPPP tender files (time allowed, repair period), read by a model](https://kppp.karnataka.gov.in) | kppp.karnataka.gov.in tender documents | `12_upcoming_tenders` | awards to 31 Oct 2026 | public record |
+| [OpenCity GBA 369-ward map (2025)](https://data.opencity.in) | OpenCity data portal | `01_acs`, `02_wards`, `03_ward_boundaries`, `04_old_ward_overlap` | 2025 map; copy 28 Oct 2026 | to confirm |
+| [OpenCity BBMP Final Wards Map – 2023 (225 wards)](https://data.opencity.in) | OpenCity data portal | `04_old_ward_overlap` | 2023 map; copy 31 Oct 2026 | to confirm |
+| [DataMeet Bangalore ward maps (198 and 243 wards)](https://github.com/datameet/Municipal_Spatial_Data) | DataMeet Municipal_Spatial_Data repo | `04_old_ward_overlap` | 198: 2012 map; 243: 2022 delimitation; copy 28 Oct 2026 | CC BY-SA 2.5 India |
+| [OpenStreetMap streets](https://www.openstreetmap.org) | OSM extract | `09_road_segments` (street check) | 30 Oct 2026 | ODbL 1.0 |
+
+The raw files are not in git. [`raw/MANIFEST.csv`](raw/MANIFEST.csv) lists
+each one with its SHA-256, so a build can be traced to the exact file.
+
+## Sources and credits
+
+- **Bills and payments:** [blr-municipal-accounts](https://github.com/Vonter/blr-municipal-accounts), by Vonter (Vivek Matthew). Source: BBMP IFMS and Works Bill portals.
+- **Tenders:** [blr-tenders-bids](https://github.com/Vonter/blr-tenders-bids), by Vonter (Vivek Matthew), through [TenderSir](https://tendersir.bengawalk.com). Source: KPPP.
+- **Budget speeches:** read from [GBA corporation budgets 2026-27](https://data.opencity.in/dataset/gba-corporation-budgets-2026-27), on OpenCity.
+- This site contains information from these databases, made available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
+
+Which of our files derive from which repo:
+
+| File | Derives from |
+|---|---|
+| `01_acs` | — |
+| `02_wards` | — |
+| `03_ward_boundaries` | — |
+| `04_old_ward_overlap` | — |
+| `05_works` | blr-municipal-accounts |
+| `06_work_wards` | blr-municipal-accounts |
+| `07_work_timeline` | blr-municipal-accounts, blr-tenders-bids |
+| `08_bills` | blr-municipal-accounts |
+| `09_road_segments` | — |
+| `10_documents` | blr-municipal-accounts |
+| `11_funding_and_origin` | blr-municipal-accounts |
+| `12_upcoming_tenders` | blr-tenders-bids |
+| `13_coverage` | blr-municipal-accounts, blr-tenders-bids |
+
+- ODbL is share-alike. If any of these files is released, it must be
+  released under ODbL. Not released. The repo is private. If released, parts derived from Vonter's databases must be released under ODbL (share-alike).
+- Ward maps: OpenCity (369 and 225 wards) and DataMeet (198 and 243 wards).
+  DataMeet's maps are CC BY-SA 2.5 India, also share-alike.
+
+## Conventions
+
+- **Amounts** are whole rupees (integers). Never lakhs, never crore. Older
+  BBMP sources print lakhs; they are converted on the way in.
+- **Dates** are ISO `YYYY-MM-DD`. Parse with `format="%Y-%m-%d"`. Never use a
+  day-first parser: it swaps day and month without warning.
+- **Blank = not known.** An empty cell means we have no value. It never
+  means zero, "no" or "did not happen".
+- **yes/no** columns hold the words `yes` and `no`.
+- **Coordinates** are WGS84. Separate `lat` and `lon` columns; WKT outlines
+  are longitude first.
+- **Text** is UTF-8. Ward and AC names come in English and Kannada.
+- **Lists inside a cell** are separated by ` | `.
+- **Row order:** by key (`ac_no`, `ward_key`, `work_key`), then by date.
+- **Big files** are split into `_part01`, `_part02` ... so no file is over
+  10 MB. Read all parts.
+
+## Read this first
+
+Plain notes on the traps in this data.
+
+- **Which date to filter on.** For money, use `08_bills.rtgs_date` (the day
+  BBMP paid). For when a work happened, use `07_work_timeline` events
+  (`work_order`, `start`, `completion`). A bill can be paid years after the work.
+- **Paid is not completed.** `status = paid` means bills were paid and no
+  completion record was found. It does not mean the work is unfinished.
+- **Repair period is not construction.** `status = guarantee` means the work
+  is finished and its defect liability period (DLP) is still running. The
+  contractor must repair defects. It is not work in progress.
+- **Join on `work_key`, not `job_number`.** One job number can be two works.
+  See [Works and job numbers](#works-and-job-numbers).
+- **A ward's totals use the more-than-half rule.** Only rows with
+  `06_work_wards.counts_in_ward_total = yes` add money to a ward. Other works
+  are listed with their full package value, labelled "not spending in this
+  ward". Never add those to a ward total.
+- **No tender link is not "no tender".** A blank `tender_number` means we
+  have not linked one yet.
+- **Low confidence links are candidates.** `tender_link_confidence = low`
+  means the KPPP winner differs from the contractor. Show it only as possible.
+- **Upcoming tender wards are inferred** from the tender's place list. Say so.
+- **No bidder counts.** KPPP lists the winner only. Never claim
+  single-bidder or low competition from this data.
+- **Lateness is not shown.** Completion certificates do not say whether a
+  delay penalty was levied. Durations are arithmetic only.
+- **`special` is not a place.** Bills with ward scheme `special` belong to a
+  BBMP department (CE Lakes, CE Major Roads ...). Those works have no ward.
+- **AI reads can be wrong.** Check `review_status` on every row. No row is
+  human-reviewed yet.
+- **Document amounts can cover a package.** A work order or agreement can
+  name the value of a whole package, not this one work.
+
+## How the files join
+
+```text
+"──<" = one to many.  ">──" = many to one.  "──o" = zero or one.  Join key in brackets.
+
+CORPORATION ──┐ (corporation)
+              ├──< WARD ─────────────── WARD_BOUNDARY   (ward_key, one to one)
+AC ───────────┘ (ac_no)
+ │                  ├──< OLD_WARD_OVERLAP               (ward_key)
+ │                  ├──< UPCOMING_TENDER                (ward_key)
+ │                  └──< WORK_WARD >── WORK             (ward_key, work_key)
+ └──< COVERAGE  (ac_no)                  ├──< BILL               (work_key)
+                                         ├──< WORK_EVENT         (work_key)
+                                         ├──< DOCUMENT           (work_key)
+                                         ├──< FUNDING_ORIGIN     (work_key)
+                                         ├──< ROAD_SEGMENT       (work_key)
+                                         └──o KPPP_TENDER        (tender_number)
+```
+
+| From | To | Join key | Notes |
+|---|---|---|---|
+| Corporation | AC | `02_wards.corporation` + `ac_no` | Not a strict tree: 5 ACs span two corporations (`01_acs.corporation` lists both) |
+| AC | Ward | `ac_no` | Each 2025 ward is in one AC |
+| Ward | Boundary | `ward_key` | One to one |
+| Ward | Old ward | `ward_key` ↔ `old_scheme` + `old_ward_no` | By area overlap, never by name |
+| Ward | Work | `06_work_wards` (`ward_key`, `work_key`) | Many to many. Use `counts_in_ward_total` |
+| Work | Bill (payment) | `work_key` | Twin job numbers split by `ward_scheme_on_bill` |
+| Work | Timeline, documents, funding | `work_key` |  |
+| Work | Road segment | `work_key` | Only works with a Road History sheet |
+| Work | KPPP tender | `05_works.tender_number` = KPPP `tenderNumber` | Tender file not in this folder. `method` + `confidence` on every link |
+| Ward | Upcoming tender | `ward_key` | Blank for corporation rows |
+
+## Shared concepts
+
+### Corporations
+Greater Bengaluru Authority (GBA) split the city into five corporations in
+2025: **Central, East, North, South, West**. `bbmp` in tender data means the
+old single corporation, before the split. B-SMILE (Bengaluru Smart
+Infrastructure Limited) is a GBA company, not a corporation.
+
+### Assembly constituencies (ACs)
+28 ACs, from the OpenCity 369-ward map. Each ward lies in one AC. Most ACs
+lie in one corporation; five span two (153, 154, 155, 171, 174). Used in
+[`01_acs`](#01_acs), `ac_no` in [`02_wards`](#02_wards), [`06_work_wards`](#06_work_wards),
+[`12_upcoming_tenders`](#12_upcoming_tenders), [`13_coverage`](#13_coverage).
+
+### Wards and ward schemes
+A ward number means nothing without its **ward scheme**: the map it belongs to.
+
+| Scheme | Wards | Map | Where it appears |
+|---|---|---|---|
+| 198 | 198 | DataMeet, 2012 map of the 198-ward BBMP | Older bills (`old_ward_scheme`, `ward_scheme_on_bill`) |
+| 243 | 243 | DataMeet, 2022 delimitation | Bills |
+| 225 | 225 | OpenCity, BBMP Final Wards Map 2023 | Bills |
+| 369 | 369 | OpenCity, GBA 2025 | `ward_key` everywhere. The site's wards |
+| special | — | None: a BBMP department, not a place | Bills |
+
+- **`ward_key`** = corporation + ward number (`central-1`). Ward numbers repeat
+  across corporations, so `ward_no` alone is not unique.
+- **Old to new: by area overlap, never by name.** [`04_old_ward_overlap`](#04_old_ward_overlap)
+  gives the share of each old ward inside each 2025 ward. Name matching placed
+  only about half the wards and hid splits.
+- Tender ward numbers (KPPP `placesJson`) carry no scheme. The scheme is
+  inferred from other place names in the same tender.
+
+### Works and job numbers
+- **`job_number`** = old ward – financial year – serial (`149-23-000001`).
+- The ward part repeats across schemes, so **one job number can be two works**
+  (`149-23-000001` is Kaveripura on the 243 map and Varthuru on the 198 map).
+  Such works get **`work_key` = `job~scheme`** (`001-23-000001~198`) and a
+  `key_warning`.
+- The IFMS `work_order_number` (`WO-000084`) is a counter, not the work order.
+  The real number is in `07_work_timeline` (`event = work_order`, `note`).
+- `tender_number` (`BBMP/2022-23/OW/WORK_INDENT51940`) is the tender
+  portal's number. It joins the tender file. The BBMP notification number
+  (`BBMP/EE/BD/Tend-09/2022-23`) does not.
+- **Two portals.** BBMP tenders up to 2022-23 are from the old **eProc**
+  portal. From 2023-24 on they are from **KPPP**.
+- **Key = body + financial year + indent.** Never the indent alone.
+  - Form: `BBMP / 2018-19 / OW / WORK_INDENT35196 / CALL-2`. The
+    department code (`OW`, `RD`, `EL`, `BD`) is missing in the earliest
+    years. The call part is optional.
+  - Each issuing body (BBMP, BWSSB, BDA …) has its own count.
+  - BBMP's count restarted at 1 on KPPP in 2023-24. Indent 1335 is one
+    tender in 2010-11 and a different one in 2023-24.
+  - `CALL-n` is a re-issued tender with the same indent.
+
+## Datasets
+
+### 01_acs
+
+- **Download:** [`processed/01_acs.csv`](processed/01_acs.csv)
+- **Each row is an assembly constituency (AC).**
+- **Rows in this build:** 28
+- **Data as of:** OpenCity GBA 369-ward map (2025); copy of 28 Oct 2026
+- **Source:** OpenCity GBA 369-ward map (2025)
+- **Derives from:** —
+- **review_status:** public map
+- **Key:** `ac_no`
+
+| Column | Type | Description |
+|---|---|---|
+| `ac_no` | text | Assembly constituency number. Primary key. |
+| `ac_name` | text | AC name in English. |
+| `ac_name_kn` | text | AC name in Kannada. |
+| `corporation` | text | City corporation(s) holding the AC's wards, pipe-separated. An AC can span two corporations (e.g. 155 Dasarahalli: West and North). Format: North, East, Central, South, West; pipe-separated. |
+| `wards` | integer | Number of 2025 wards in the AC. |
+| `area_km2` | number | Sum of ward areas. Format: km². |
+| `ward_keys` | text | The AC's ward_keys, pipe-separated. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 02_wards
+
+- **Download:** [`processed/02_wards.csv`](processed/02_wards.csv)
+- **Each row is a 2025 ward (369-ward GBA map).**
+- **Rows in this build:** 369
+- **Data as of:** same
+- **Source:** OpenCity GBA 369-ward map (2025)
+- **Derives from:** —
+- **review_status:** public map
+- **Key:** `ward_key`
+
+| Column | Type | Description |
+|---|---|---|
+| `ward_key` | text | 2025 ward id. Primary key. Corporation + ward number. Format: e.g. central-1. |
+| `corporation` | text | City corporation. Allowed: `North`, `East`, `Central`, `South`, `West`. |
+| `ward_no` | integer | Ward number inside its corporation. Not unique city-wide. |
+| `ward_name` | text | Ward name in English. |
+| `ward_name_kn` | text | Ward name in Kannada. |
+| `ac_no` | text | AC the ward belongs to. Joins 01_acs. |
+| `ac_name` | text | AC name. |
+| `zone` | text | Administrative zone name. |
+| `area_km2` | number | Ward area. Format: km². |
+| `centroid_lat` | number | Centre point of the ward, latitude. For labels and zoom only. Format: WGS84. |
+| `centroid_lon` | number | Centre point of the ward, longitude. Format: WGS84. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 03_ward_boundaries
+
+- **Download:** [`processed/03_ward_boundaries.csv`](processed/03_ward_boundaries.csv)
+- **Each row is the outline of one 2025 ward.**
+- **Rows in this build:** 369
+- **Data as of:** same
+- **Source:** OpenCity GBA 369-ward map (2025)
+- **Derives from:** —
+- **review_status:** public map
+- **Key:** `ward_key`
+
+| Column | Type | Description |
+|---|---|---|
+| `ward_key` | text | Joins 02_wards. |
+| `boundary_wkt` | text | Ward outline as WKT MULTIPOLYGON, longitude first. Public map, not extracted by us. Format: WGS84 (EPSG:4326). |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 04_old_ward_overlap
+
+- **Download:** [`processed/04_old_ward_overlap.csv`](processed/04_old_ward_overlap.csv)
+- **Each row is one old ward × one 2025 ward that it overlaps.**
+- **Rows in this build:** 2,220
+- **Data as of:** maps as above; computed 31 Oct 2026
+- **Source:** DataMeet Bangalore ward maps (198 and 243 wards), OpenCity BBMP Final Wards Map – 2023 (225 wards), OpenCity GBA 369-ward map (2025)
+- **Derives from:** —
+- **review_status:** derived by rule
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `old_scheme` | text | Which old ward map the old ward number belongs to. Bills carry an old ward number; it means nothing without the scheme. Allowed: `198`, `225`, `243`. |
+| `old_ward_no` | text | Old ward number in that scheme. |
+| `old_ward_name` | text | Old ward name. |
+| `ward_key` | text | 2025 ward that overlaps the old ward. Joins 02_wards. |
+| `pct_of_old_ward` | number | Share of the OLD ward's area that lies in this 2025 ward. Drives the more-than-half rule. Format: 0-100. |
+| `pct_of_new_ward` | number | Share of the 2025 ward's area covered by this old ward. Format: 0-100. |
+| `old_ward_outside_city_pct` | number | Share of the old ward that no 2025 ward covers. Format: 0-100. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 05_works
+
+- **Download:** [`processed/05_works.csv`](processed/05_works.csv)
+- **Each row is a work: a job number, split by ward scheme where one number is two works.**
+- **Rows in this build:** 4,246
+- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
+- **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** `work_key`
+- **Dropped: `category`** (19 Nov 2026). The site's work files carry a finer category from an older list. It is unverified and can disagree with `sector`, so it is left out. Use `sector`.
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Work id. Primary key. The job number, plus '~scheme' when one job number is used by two works on different ward maps. Format: e.g. 062-23-000001 or 001-23-000001~198. |
+| `job_number` | text | BBMP job number: old ward - financial year - serial. NOT unique on its own. Format: NNN-YY-NNNNNN. |
+| `sector` | text | Sector used on the platform. Footpaths are inside roads. Allowed: `roads`, `drains`, `streetlights`, `water`, `parks`, `lakes`. |
+| `title` | text | Work name as written on the bills. |
+| `status` | text | paid = bills paid, no completion record; finished = completion recorded; guarantee = finished and repair period (DLP) still running. DLP is a repair duty, not construction. Allowed: `paid`, `finished`, `guarantee`. |
+| `contractor` | text | Contractor name. Completed from documents where the payment system cut it. |
+| `contractor_name_cut_in_source` | yes/no | The payment system cut the name and we could not complete it. |
+| `paid_rs` | integer | Total gross amount of paid bills. Format: rupees. |
+| `bills_paid` | integer | Number of paid bills. |
+| `bills_unpaid` | integer | Bills recorded with no payment date yet. |
+| `completion_date` | date (YYYY-MM-DD) | Date on the completion certificate. Format: YYYY-MM-DD. |
+| `dlp_end_date` | date (YYYY-MM-DD) | End of the defect liability (repair) period. Format: YYYY-MM-DD. |
+| `dlp_source` | text | documented = printed on a document; calculated = completion date + repair period from the agreement. Allowed: `documented`, `calculated`. |
+| `repair_period` | text | Repair period stated in the agreement. |
+| `time_allowed` | text | Time allowed to finish the work, as stated. |
+| `tender_number` | text | Tender number linked to the work: eProc up to 2022-23, KPPP from 2023-24. Blank = not linked. Blank does NOT mean the work had no tender. Format: e.g. BBMP/2022-23/OW/WORK_INDENT51940. |
+| `tender_link_method` | text | How the tender was linked. |
+| `tender_link_confidence` | text | Confidence of the tender link. Show low as a candidate, never as fact. Allowed: `high`, `medium`, `low`. |
+| `tender_kppp_url` | text | Link to the tender page, when known. Format: URL. |
+| `old_ward_scheme` | text | Ward map of the old ward on the bills. 'special' is a BBMP department (CE Lakes, CE Major Roads ...), not a place: such works have no ward. Allowed: `198`, `225`, `243`, `special`. |
+| `old_ward_no` | text | Old ward number on the bills. |
+| `old_ward_name` | text | Old ward name on the bills. |
+| `old_zone` | text | Zone on the bills. |
+| `lake_name` | text | Lake the work belongs to (lakes only). |
+| `owned_by_ac` | text | AC(s) where a ward holds more than half of the work's old ward. Blank = no ward holds more than half, or no ward (special scheme, or old ward outside the 2025 map). Format: pipe-separated ac_no. |
+| `location_level` | text | Finest place we can show. segment = at least one road line passes the checks in 09; ward = show in the ward list only. Allowed: `segment`, `ward`. |
+| `has_tender_link` | yes/no | Chain link 1: a tender is linked. |
+| `has_start_record` | yes/no | Chain link 2: work order, agreement or start date on file. |
+| `has_paid_bill` | yes/no | Chain link 3: at least one bill paid. |
+| `has_completion_date` | yes/no | Chain link 4: completion date on file. |
+| `has_dlp_end_date` | yes/no | Chain link 5: repair-period end date on file. |
+| `has_full_story` | yes/no | All five chain links present: tender to repair period. |
+| `missing_notes` | text | What is missing and how to word it. |
+| `key_warning` | text | Set when the job number is shared by two works. Read before joining on job_number. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 06_work_wards
+
+- **Download:** [`processed/06_work_wards.csv`](processed/06_work_wards.csv)
+- **Each row is one work × one 2025 ward that overlaps its old ward.**
+- **Rows in this build:** 11,782
+- **Data as of:** work list from bills to 31 Jul 2026
+- **Source:** BBMP IFMS bills and payments
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** `work_key`, `ward_key`
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. |
+| `ward_key` | text | A 2025 ward that overlaps the work's old ward. Joins 02_wards. |
+| `ac_no` | text | AC of that ward. |
+| `pct_of_old_ward_in_this_ward` | number | Share of the work's old ward that lies in this ward. Area only; it says nothing about where the work was. Format: 0-100. |
+| `counts_in_ward_total` | yes/no | yes when the share is more than 50%. Only these rows add money to a ward's totals. |
+| `label_if_not_counted` | text | Label to show when the work is listed but not counted. Show the full package value. Format: not spending in this ward. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 07_work_timeline
+
+- **Download:** [`processed/07_work_timeline.csv`](processed/07_work_timeline.csv)
+- **Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).**
+- **Rows in this build:** 21,744
+- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
+- **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini), KPPP tenders
+- **Derives from:** blr-municipal-accounts, blr-tenders-bids
+- **review_status:** per row
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. |
+| `event` | text | Event type. Allowed: `sanction`, `tender`, `award`, `work_order`, `agreement`, `start`, `completion`, `dlp_from`, `dlp_to`, `bill`. |
+| `date` | date (YYYY-MM-DD) | Event date. Format: YYYY-MM-DD. |
+| `label` | text | Plain label for the event. |
+| `value_rs` | integer | Amount tied to the event (work order value, agreement value, final cost, bill amount). Format: rupees. |
+| `note` | text | Extra detail, such as work order number or signer. |
+| `source_slot` | text | BBMP document slot code. See README for the slot list. Format: e.g. WO-7, WB-CC. |
+| `source_document` | text | Document type in words. |
+| `source_file` | text | File name, or IFMS bill number for bills. |
+| `source_url` | text | Link to the BBMP file (accounts.bbmp.gov.in). Some links may not open. Format: URL. |
+| `method` | text | How the date was obtained. |
+| `confidence` | text | Confidence where set. 'none' = set, but no level given (some sanction orders). Allowed: `high`, `medium`, `low`, `none`. |
+| `ai_extracted` | yes/no | Read by a model. |
+| `auto_checked` | yes/no | Passed an automatic check. |
+| `auto_check` | text | Which check. |
+| `human_reviewed` | yes/no | Checked by a person. |
+| `reviewed_by` | text | Reviewer, when reviewed. |
+| `reviewed_on` | date (YYYY-MM-DD) | Review date. Format: YYYY-MM-DD. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 08_bills
+
+- **Download:** [`processed/08_bills.csv`](processed/08_bills.csv)
+- **Each row is one paid bill of a work.**
+- **Rows in this build:** 8,668
+- **Data as of:** bills to 31 Oct 2026 (first 19 Aug 2022)
+- **Source:** BBMP IFMS bills and payments
+- **Derives from:** blr-municipal-accounts
+- **review_status:** source record
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. Twin job numbers are split by the ward scheme on the bill. |
+| `job_number` | text | Job number on the bill. |
+| `bill_type` | text | Bill type. Format: Running, First and Final, Second and Final ... Sixth and Final, Final, Mobilisation Advance. |
+| `payee` | text | Payee as recorded (IFMS code + name). |
+| `gross_rs` | integer | Gross bill amount. Format: rupees. |
+| `net_rs` | integer | Amount after deductions. Format: rupees. |
+| `deductions_rs` | integer | Deductions. Format: rupees. |
+| `paid` | yes/no | yes = has an RTGS payment date. |
+| `rtgs_date` | date (YYYY-MM-DD) | Payment date. Format: YYYY-MM-DD. |
+| `rtgs_number` | text | Payment reference. |
+| `budget_head` | text | Budget head code and name. |
+| `ward_scheme_on_bill` | text | Ward map of the ward on the bill. Allowed: `198`, `225`, `243`, `special`. |
+| `ward_no_on_bill` | text | Old ward number on the bill. |
+| `ward_name_on_bill` | text | Old ward name on the bill. |
+| `zone_on_bill` | text | Zone on the bill. |
+| `work_order_date_ifms` | date (YYYY-MM-DD) | Work order date in IFMS. The IFMS work order number is a counter, not the real work order; use 07 for that. Format: YYYY-MM-DD. |
+| `work_description_on_bill` | text | Work description on the bill. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 09_road_segments
+
+- **Download:** [`processed/09_road_segments.csv`](processed/09_road_segments.csv)
+- **Each row is one road stretch printed on a Road History sheet.**
+- **Rows in this build:** 9,561
+- **Data as of:** documents read to 17 Nov 2026; OSM 30 Oct 2026
+- **Source:** BBMP work documents (PDF scans), read by a model (Gemini), OpenStreetMap streets
+- **Derives from:** —
+- **review_status:** per row
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. |
+| `job_number` | text | Job number on the Road History file. |
+| `source_read` | text | Id of the Road History read (job__file-number). |
+| `sheet_no` | integer | Sheet within the PDF. One PDF can hold several sheets. |
+| `segment_no_in_sheet` | integer | Row number of the stretch on the sheet. |
+| `sheet_street_id` | text | BBMP street id from section 3 of the sheet. Names the work's primary road only. |
+| `sheet_segment_no` | text | Segment number printed on the sheet (ward/S-street/series). |
+| `sheet_street_name` | text | Street name printed on the sheet. Does not reliably match map names. |
+| `sheet_ward_no` | text | Ward number printed on the sheet (old scheme). |
+| `sheet_ward_name` | text | Ward name printed on the sheet. |
+| `sheet_landmark` | text | Landmark printed on the sheet. |
+| `from_landmark` | text | Start landmark of the stretch. |
+| `to_landmark` | text | End landmark of the stretch. |
+| `work_type` | text | Work-type tick box. 'Others' means read other_work. |
+| `other_work` | text | Work type when 'Others' is ticked. |
+| `start_lat` | number | Start point latitude. Format: WGS84. |
+| `start_lon` | number | Start point longitude. Format: WGS84. |
+| `end_lat` | number | End point latitude. Format: WGS84. |
+| `end_lon` | number | End point longitude. Format: WGS84. |
+| `printed_length_m` | number | Length printed on the sheet. Format: metres. |
+| `measured_length_m` | number | Straight-line distance between start and end. Format: metres. |
+| `length_ratio` | number | measured / printed. |
+| `check_length_ok` | yes/no | Ratio between 0.30 and 1.20. |
+| `check_in_bengaluru` | yes/no | Both points fall in the Bengaluru box. |
+| `check_near_work_wards` | yes/no | Midpoint inside, or within 300 m of, a 2025 ward the work's old ward overlaps. 'no' often means the sheet belongs to another work with the same job number, or bad coordinates. |
+| `twin_job_number_resolved` | yes/no | Only for job numbers shared by two works: whether the stretch could be given to one of them by place. |
+| `ward_key_at_midpoint` | text | 2025 ward that contains the midpoint. |
+| `ac_no_within_300m` | text | AC the midpoint falls in, or within 300 m of. |
+| `osm_street_name` | text | OpenStreetMap street the stretch runs along, when matched. |
+| `osm_highway` | text | OSM road class. |
+| `osm_share_on_street` | number | Share of the stretch on that street. Format: 0-1. |
+| `check_on_osm_street` | yes/no | 80% of the stretch lies within 10 m of a street running the same way. |
+| `draw_on_map` | yes/no | Our suggestion: draw when length OK, in Bengaluru and near the work's wards. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 10_documents
+
+- **Download:** [`processed/10_documents_part01.csv`](processed/10_documents_part01.csv), [`processed/10_documents_part02.csv`](processed/10_documents_part02.csv), [`processed/10_documents_part03.csv`](processed/10_documents_part03.csv)
+- **Each row is one BBMP document file listed for a work.**
+- **Rows in this build:** 161,335
+- **Data as of:** document lists from bills to 31 Jul 2026
+- **Source:** BBMP IFMS bills and payments, BBMP job codes workbook (document lists)
+- **Derives from:** blr-municipal-accounts
+- **review_status:** source record
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. |
+| `slot` | text | BBMP slot code from the file name. See 'Document slots'. WO-11/12/13 (PAN, GST, licences) are removed, also when filed under another slot. |
+| `document_type` | text | Document type in words. |
+| `file_name` | text | BBMP file name. |
+| `url` | text | BBMP file link (accounts.bbmp.gov.in). Some links may not open. Format: URL. |
+| `looks_empty` | yes/no | File name marks a placeholder (e.g. ಖಾಲಿ, 'Not App'). |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 11_funding_and_origin
+
+- **Download:** [`processed/11_funding_and_origin.csv`](processed/11_funding_and_origin.csv)
+- **Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.**
+- **Rows in this build:** 4,639
+- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
+- **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
+- **Derives from:** blr-municipal-accounts
+- **review_status:** per row
+- **Key:** none (several rows per work)
+- **Who asked: re-read by Gemini (applied 20 Nov 2026).** A second Gemini run re-read the 506 sanction papers that give a 'who asked' line. Each paper was read twice. A line is kept only where both passes agree on the group and find the quote on the page. `reason` is that quote, in English. Administrator and Commissioner approvals are left out: they approve, they do not ask. A person has not checked these rows.
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. |
+| `kind` | text | budget_head = which budget paid; who_asked = who asked for the work, from the sanction order. Allowed: `budget_head`, `who_asked`. |
+| `code` | text | Budget head code. Format: e.g. P3877. |
+| `name_official` | text | Official budget head name. |
+| `name_plain` | text | Budget head in plain words. |
+| `nagarothana_scheme` | yes/no | Paid from the state's Nagarothana grants. |
+| `who_asked` | text | Who asked for the work (citizens, elected representative, budget, engineers, state order...). |
+| `reference` | text | Reference printed on the sanction order (may be Kannada). |
+| `reason` | text | The words on the sanction order that say who asked, in English. |
+| `source_slot` | text | Slot of the source document. |
+| `source_document` | text | Source document type. |
+| `source_file` | text | Source file name. |
+| `source_url` | text | Source link. Format: URL. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 12_upcoming_tenders
+
+- **Download:** [`processed/12_upcoming_tenders.csv`](processed/12_upcoming_tenders.csv)
+- **Each row is one awarded tender × one 2025 ward it is placed in; or one corporation row when no ward could be placed.**
+- **Rows in this build:** 307
+- **Data as of:** awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy)
+- **Source:** KPPP tenders, KPPP tender files (time allowed, repair period), read by a model
+- **Derives from:** blr-tenders-bids
+- **review_status:** per row
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `tender_number` | text | KPPP tender number. Not unique per row: one tender placed in several wards has one row per ward. |
+| `title` | text | Tender title. |
+| `sectors` | text | Sector(s) of the tender. |
+| `issuer` | text | Issuing body. |
+| `issuer_corporation` | text | Corporation that issued it. bbmp = the old single corporation. Allowed: `north`, `east`, `central`, `south`, `west`, `bbmp`. |
+| `published_date` | date (YYYY-MM-DD) | Tender published. Format: YYYY-MM-DD. |
+| `awarded_date` | date (YYYY-MM-DD) | Tender awarded. All rows are awarded tenders (1 May - 31 Oct 2026). Format: YYYY-MM-DD. |
+| `contractor` | text | Winner. KPPP lists the winner only; never infer bidder counts. |
+| `value_rs` | integer | Tender value, when known. Format: rupees. |
+| `completion_days` | integer | Contract duration in days. |
+| `completion_text` | text | Duration as printed. |
+| `completion_source` | text | Where the duration was read. |
+| `dlp_days` | integer | Repair period in days. |
+| `start_date` | date (YYYY-MM-DD) | Start date, only when a record supports it. Format: YYYY-MM-DD. |
+| `kppp_url` | text | Tender page. Format: URL. |
+| `tender_files_read` | yes/no | Tender files were read for the duration. |
+| `ai_extracted` | yes/no | Read by a model. |
+| `auto_checked` | yes/no | Passed an automatic check. |
+| `human_reviewed` | yes/no | Checked by a person. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+| `place_level` | text | ward = placed in a ward (inferred); corporation = no ward could be placed, show at corporation level. Allowed: `ward`, `corporation`. |
+| `ward_key` | text | Ward the tender is placed in. Joins 02_wards. |
+| `ac_no` | text | AC of that ward. |
+| `ward_share_pct` | number | Share of the tender's named old ward that falls in this ward. Format: 0-100. |
+| `placement_method` | text | How the ward was placed (KPPP place list + area overlap). |
+| `placement_confidence` | text | 'inferred' for ward rows. Blank for corporation rows. Format: inferred. |
+| `why_not_placed` | text | Reason, for corporation-level rows. |
+
+### 13_coverage
+
+- **Download:** [`processed/13_coverage.csv`](processed/13_coverage.csv)
+- **Each row is one AC × one sector: what the data holds and what is missing.**
+- **Rows in this build:** 196
+- **Data as of:** built with the site, 19 Nov 2026
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts, blr-tenders-bids
+- **review_status:** derived by rule
+- **Key:** `ac_no`, `sector`
+
+| Column | Type | Description |
+|---|---|---|
+| `ac_no` | text | AC. |
+| `sector` | text | Sector, or 'all'. |
+| `works_listed_in_ac` | integer | Works listed on any ward of the AC (including not-counted ones). |
+| `works_owned_by_ac` | integer | Works where an AC ward holds more than half of the old ward. |
+| `owned_paid_rs` | integer | Paid amount of owned works. Format: rupees. |
+| `owned_with_map_line` | integer | Owned works with location_level = segment. |
+| `owned_with_tender_link` | integer | Owned works with a tender link. |
+| `owned_with_completion_date` | integer | Owned works with a completion date. |
+| `owned_with_dlp_end` | integer | Owned works with a repair-period end date. |
+| `owned_with_full_story` | integer | Owned works with all five chain links. |
+| `upcoming_tenders_distinct` | integer | Distinct awarded tenders placed in the AC's wards. |
+| `upcoming_tender_ward_placements` | integer | Tender x ward rows in the AC. Higher than distinct: one tender can name several wards. |
+| `status` | text | All rows are internal working figures. Not in NUMBERS.md; not for quoting outside. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+## Derived fields
+
+How each computed column is made. Population is **not** used: there are no
+per-resident figures.
+
+| Field | Formula | Inputs |
+|---|---|---|
+| `05_works.paid_rs` | Sum of `gross_rs` of paid bills | `08_bills` |
+| `05_works.sector` | The sector with the most bill money, read from each bill's own description. Never the work-order title. Hand fixes in `data/lists/sector_overrides.csv` | Bill descriptions, payee, paying office |
+| `05_works.status` | `guarantee` if a repair period ends today or later; else `finished` if a completion date exists; else `paid` | `completion_date`, `dlp_end_date` |
+| `05_works.dlp_end_date` (`calculated`) | Completion date + repair period in the agreement | Completion certificate, agreement |
+| `06_work_wards.counts_in_ward_total` | `yes` when `pct_of_old_ward_in_this_ward` > 50 | `04_old_ward_overlap` |
+| `04_old_ward_overlap.pct_*` | Area of old ward ∩ 2025 ward on a 25 m grid, as % of each | Ward maps |
+| `05_works.owned_by_ac` | ACs of the wards where the work counts (rule above) | `06_work_wards`, `02_wards` |
+| `05_works.location_level` | `segment` if at least one stretch has `draw_on_map = yes`, else `ward` | `09_road_segments` |
+| `09_road_segments.length_ratio` | Straight-line length ÷ printed length | Coordinates, printed length |
+| `09_road_segments.draw_on_map` | Ratio 0.30–1.20, inside Bengaluru, within 300 m of the work's wards | As named |
+| `05_works.has_full_story` | All five links: tender, start record, paid bill, completion date, repair-period end | `05_works.has_*` |
+| `07_work_timeline` durations | End date − start date, end day counted. Never compared with time allowed | Event dates |
+
+## Controlled vocabularies
+
+### review_status
+| Value | Meaning |
+|---|---|
+| source record | Copied from a BBMP or KPPP table. Not read by AI. |
+| source record, rule checked | Copied from a table, and a fixed rule checked it (e.g. bill amount and date from the payments table). |
+| public map | From a published ward map. Not extracted by us. |
+| derived by rule | Worked out from other rows by a fixed rule (formula in 'Derived fields'). |
+| AI read, not checked | A model read it from a scanned document. No rule checked it. |
+| AI read, rule checked | A model read it, and a fixed rule checked it. Not a person. |
+| AI read, failed rule check | A model read it, and a rule found a problem (e.g. road stretch length does not match the printed length). |
+| human reviewed | A person checked it. None yet. |
+
+### Sectors
+Six sectors on the site: `roads`, `drains`, `streetlights`, `water`, `parks`,
+`lakes`. Footpaths sit inside roads. One sector per work, from its own bills
+(see [Derived fields](#derived-fields)). The older finer `category` is not
+included: it is unverified and can disagree with the sector.
+
+### Work status
+| Value | Meaning |
+|---|---|
+| paid | Bills paid; no completion record found |
+| finished | Completion recorded |
+| guarantee | Finished; repair period (DLP) still running |
+
+### Timeline events
+`sanction`, `tender`, `award`, `work_order`, `agreement`, `start`, `completion`,
+`dlp_from`, `dlp_to`, `bill`.
+
+### Bill types
+`Fifth and Final`, `Final`, `First and Final`, `Fourth and Final`, `Mobilisation Advance`, `Running`, `Second and Final`, `Sixth and Final`, `Third and Final`.
+
+### Budget heads
+As printed on the bills. "Plain" is our wording, where written.
+
+| Code | As printed | Plain |
+|---|---|---|
+| 220602 | Repairs & Maintenance Arterial and Sub Arterial Roads |  |
+| 220610 | Repairs & Maintenance - Collector and Local Street Roads |  |
+| 220702 | Repairs & Maintenance of Storm Water Drains |  |
+| 220902 | Repairs & Maintenance Annual Street Light  Maintenance |  |
+| 220902 | Repairs & Maintenance Annual Street Light  Maintenance |  |
+| 221802 | Lake Maintenance Expenses |  |
+| 330501 | SC/ST Welfare Fund |  |
+| 330502 | OBC/BCM Welfare Fund |  |
+| 340102 | 15th Central Finance Commission Grant |  |
+| 340203 | Special Infrastructure Project Grant |  |
+| 400410 | Collector and Local Street Roads |  |
+| 40041001 | Capital Works- Construction/ Development / Improvement of  Ward Works [Per K.M basis as per new guidelines for 225 wards] |  |
+| P0190 | Works sanctioned by Hon Mayor | The Mayor chose this work. |
+| P0290 | BBMP Assets - Fencing of Vacant BMP Land (including Parks, Playgrounds and Gardens) |  |
+| P0294 | M and R to Electrical Inst in BMP Buildings, Schools, M.Homes, Community Halls, Markets and Others |  |
+| P0298 | M and R to Electrical Installations in Parks and Gardens, Playgrounds, Burial Grounds |  |
+| P0300 | M and R to Street Lights - Replacement of Burnt Bulbs etc. (Package) |  |
+| P0486 | MandR to Burial Grounds and Burning ghats / Electrical creamtoruim |  |
+| P0541 | Commissioner Discretionary Grants | The Commissioner chose this work. |
+| P0583 | MLA Grant Works |  |
+| P0613 | Redoing of Road cut Portions (Deposit Contributions) |  |
+| P0973 | Lighting of Parks, Toilet Amenities |  |
+| P0979 | M and R of Hospitals, Maternity Homes, Dispensary and Doctors Qtrs / Clinical Laboratories |  |
+| P1802 | Water Supply New Areas |  |
+| P1828 | Provision of Additional Fittings Streetlights |  |
+| P1878 | 18per - Works (Bhagyajyothi, Sooru / Neeru Yojane and General) (54 Lakhs / New Wards) | An earmarked welfare fund, 18 per cent of the ward's works. |
+| P1924 | Maintenance of Roads and Flyovers |  |
+| P2178 | Works sanctioned by Dy. Mayor | The Deputy Mayor chose this work. |
+| P2197 | M and R to Head Office / Annex / Council Buildings |  |
+| P2348 | Deposit Contribution Works |  |
+| P2415 | Reserve fund for TandF Committee | The Taxation and Finance Committee's reserve fund. |
+| P2741 | Improvements of Lakes under GoK Grants |  |
+| P2902 | Strenthening and widening of Arterial and Sub-arterial roads in Road Infrastructure Division in all the 8 zones of BBMP (Est Cost: Rs 300 Cr) |  |
+| P3028 | Maintenance of Lakes current works |  |
+| P3075 | Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants) | The minister in charge of Bengaluru chose this work. |
+| P3111 | State Finance Commission Untied Grant Works | State Finance Commission money, not tied to a scheme. |
+| P3122 | AMRUT Project Horticulture |  |
+| P3158 | SIP Infrastructure Project works |  |
+| P3215 | Development of New parks in New Zones  (Each zone Rs.6.CR civil works |  |
+| P3254 | Maintenance of Community hall (Electrical 32 Community Halls) |  |
+| P3285 | M and R of School and College buildings |  |
+| P3476 | Repairs and development of BBMP quarters B and C Block Mission Road |  |
+| P3607 | Annual Maintenance of Storm Water Drains-Escrow Account |  |
+| P3726 | Zonal Public Works - POW Works -60per for  Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards | The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one. |
+| P3744 | CM Nava Nagarothana- Road Development | CM's Nava Nagarothana road development scheme. |
+| P3746 | CM Nava Nagarothana- Construction of Grade Separator |  |
+| P3748 | CM Nava Nagarothana- Buildings, Parks, Playgrounds, Hospitals and Other Works |  |
+| P3751 | CM Nava Nagarothana- Development of N.A.L Wind Tunnel Road |  |
+| P3752 | CM Nava Nagarothana- Development works at land handed over by Defence Department |  |
+| P3759 | Subra Bengaluru- SWM core Activity works |  |
+| P3772 | BBMP Assets - Fencing of BBMP  Assets |  |
+| P3803 | 15th Finance Commission Works [Allocation as per Annexure] |  |
+| P3812 | SWD Emergency Repairs Works |  |
+| P3863 | Infrastructural and individual programmes for Backward classes |  |
+| P3867 | SIP- Restoration of 110 villages roads dug up by BWSSB for water supply works | Repairing roads that BWSSB dug up to lay water pipes. |
+| P3868 | Fencing of Lakes |  |
+| P3877 | Amruth Nagarothana | Amruth Nagarothana, a state scheme for city development. |
+| P3879 | Emergency Grants for Storm Water Drain Imporvement |  |
+| P3882 | Improvements to Library buildings of BBMP |  |
+| P3898 | Development/Improvement of Ward Works Rs.1.25 Cr per ward Total 243 Wards |  |
+| P3909 | Improvements of 75 Road Junctions and Removal of 75 Bottle Necks and Beautification of Junctions [Escrow Account] |  |
+| P3914 | Brand Bengaluru - Sugama Sanchara Bengaluru |  |
+| P3918 | Brand Bengaluru - Green Bengaluru |  |
+| P3926 | Comprehensive development of Roads with White topping under GOK Grants |  |
+| P3927 | C M Special Grant under GOK |  |
+
+### Who asked for the work
+Groups for the source named on a sanction order (`11_funding_and_origin.who_asked`):
+`An engineer inspected the site`, `Council or standing committee`, `MLA`, `Mayor`, `Minister`, `State government order`.
+
+### Document slots
+The slot code starts every BBMP file name.
+
+| Slot | Document |
+|---|---|
+| WO-1 | Estimate |
+| WO-2 | Administrative sanction. Also holds other approvals: pick by order type |
+| WO-3 | Technical sanction |
+| WO-4 | Schedule B / bill of quantities |
+| WO-5 | Schedule B / bill of quantities |
+| WO-6 | Agreement (contract) |
+| WO-7 | Work order letter: work-order number, often the tender number |
+| WO-8 | DPR consultant order |
+| WO-9 | Tender notification. Often lists a whole package |
+| WO-10 | PMC consultant order |
+| WO-JC | Job code certificate |
+| WO-11, WO-12, WO-13 | Contractor PAN, GST certificate, trade licence. **Never published; removed from this data** |
+| WB-RH | Road History sheet: stretch coordinates, street id, repair period, sanctioned amount |
+| WB-MB | Measurement book (contents not read) |
+| WB-QC | Quality control report (contents not read) |
+| WB-CC | Completion certificate |
+| WB-Bill | Bill form |
+| WB-IR | Inspection report |
+| WB-photo1 / 2 / 3 | Photos before / during / after |
+| WB-Chart | Chart or sketch |
+| WB-GSTInv | GST invoice |
+| WB-Ot | Other |
+| BA-* | Bill annexure |
+| Pmc* | Consultant (PMC) report |
+
+### Tender stages (KPPP status)
+Published, Under Evaluation, Evaluation Completed, Evaluation Suspended, Awarded, No Bids Received, Recalled, Retendered, Closed. `12_upcoming_tenders`
+holds **Awarded** only. Upcoming tender sectors: `lake`, `park`, `road`.
+
+## Known gaps
+
+- **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
+- **Not every work has a ward.** `special`-scheme works (departments) and
+  works whose old ward lies outside the 2025 map have no row in
+  `06_work_wards`. They count in city totals only.
+- **Road lines are stretches, not roads.** Road History sheets print short,
+  disconnected stretches. They rarely join into whole named roads. Most works
+  have no line at all (`location_level = ward`); a missing line never hides
+  a work.
+- **Street names do not match maps.** Sheet street names rarely match
+  OpenStreetMap names. `check_on_osm_street` tests position, not name.
+- **Tender links are partial.** 735 of 2,133 road jobs link to a KPPP tender (NUMBERS.md N6).
+  Other sectors are thinner.
+- **Documents are missing for some works.** 140 of 2,133 road jobs have no document at all
+  (NUMBERS.md N4x). That means we hold none, not that none exists.
+- **Thin wards.** Many wards have no work that counts under the
+  more-than-half rule. Their pages list works from overlapping old wards instead.
+- **Streetlights are thin.** Most are yearly maintenance packages with no document list.
+- **Awarded works cover roads, parks and lakes only.**
+- **Measurement books and quality reports** are classified but not read.
+- **No human review yet.** Every AI-read row is `AI read, ...`.
+- **Document links** point to accounts.bbmp.gov.in. Some may not open.
+
+## Not in this folder
+
+Internal working files. They feed the files above. Not public-ready.
+
+| File | What it is |
+|---|---|
+| `data/lists/road_job_list_v1.csv` | Frozen road job list v1 (NUMBERS.md N2). Never edit; a new payments file makes v2 |
+| `data/lists/sector_job_list_v1.csv` | One primary sector per job, 2023–26 (N9) |
+| `data/lists/extracted/*.csv` | Raw AI reads, one file per document type |
+| `data/raw/MANIFEST.csv` | Source files with SHA-256 (files not in git) |
+| `data/boundaries/` | The four ward maps and the overlap table |
+| `pipeline/` | Extraction runs and their outputs |
+
+## Refresh
+
+From `ped-map`, in this order:
+
+1. New source files → re-run `python3 pipeline/data_manifest.py`.
+2. Rebuild the site data (`build_site.py` and the other `build_*.py`).
+3. `python3 pipeline/build_processed.py` → `data/processed/`.
+4. `python3 pipeline/build_data_md.py` → this file. It stops if the files and
+   `NUMBERS.md` disagree.
+5. `python3 pipeline/check_numbers.py`.
+6. Commit, then tag `data-YYYY-MM-DD`. Push from GitHub Desktop.
+
+Never commit `job_codes.parquet` or any file with contractor phones or emails.
