@@ -27,7 +27,6 @@ import os
 import random
 import re
 import sys
-import time
 from urllib.parse import quote
 from collections import Counter
 from pathlib import Path
@@ -38,6 +37,7 @@ HERE = Path(__file__).resolve().parent            # ped-map/pipeline/sanction_al
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
 from ped import models  # noqa: E402
+from ped.extract import gemini  # noqa: E402
 ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 sys.path.insert(0, str(HERE.parent))
 import extract_cc as ec          # noqa: E402
@@ -120,31 +120,7 @@ def cmd_fetch():
 
 
 def ask(pages):
-    from google.genai import types
-    model = models.model()
-    parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png") for p in pages]
-    parts.append(types.Part.from_text(text=es.PROMPT))
-    last = None
-    for attempt in range(3):
-        try:
-            r = ec.client().models.generate_content(
-                model=model, contents=parts,
-                config=types.GenerateContentConfig(response_mime_type="application/json",
-                                                   temperature=0, max_output_tokens=4000,
-                                                   http_options=types.HttpOptions(timeout=120_000)))
-            models.note(model, es.PROMPT)
-            u = r.usage_metadata
-            rec = json.loads(r.text)
-            return (rec if isinstance(rec, dict) else {}), u.prompt_token_count or 0, \
-                u.candidates_token_count or 0
-        except json.JSONDecodeError as e:
-            last = f"non-JSON: {e}"
-        except Exception as e:
-            last = str(e)
-            if any(c in last for c in ("429", "RESOURCE_EXHAUSTED", "503", "500", "timed out", "Timeout")):
-                time.sleep(5 * (attempt + 1)); continue
-            break
-    raise RuntimeError(last or "unknown failure")
+    return gemini.ask_json(pages, es.PROMPT, client=ec.client, max_tokens=4000)
 
 
 def cmd_read():

@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 import time
 from pathlib import Path
@@ -130,15 +129,10 @@ def client():
     return _client
 
 
-# The source documents split a coordinate cell as "12.9577241-" / "77.5130228",
-# where the hyphen separates latitude from longitude. Models sometimes copy that
-# hyphen onto the end of the number, which is not valid JSON. Repair it rather
-# than discarding an otherwise good extraction.
-TRAILING_HYPHEN = re.compile(r"(\d)-(?=\s*[,\]\}])")
-
-
-def repair_json(text: str) -> str:
-    return TRAILING_HYPHEN.sub(r"\1", text)
+# Lat-long hyphen repair: ped.rules.repair_json. It fixes both ways models
+# break the JSON (a trailing hyphen, and a fused lat-long pair); this template
+# used to fix only the first.
+from ped.rules import repair_json  # noqa: E402
 
 
 def normalise(rec):
