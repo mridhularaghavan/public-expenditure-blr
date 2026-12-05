@@ -35,7 +35,7 @@ from pathlib import Path
 PIPE = Path(__file__).resolve().parent
 MAP = PIPE.parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
-from ped import config  # noqa: E402
+from ped import config, corrections  # noqa: E402
 TOP = config.DATA_DIR
 OUT = MAP / "data" / "lists" / "extracted"
 ROAD_LIST = MAP / "data" / "lists" / "road_job_list_v1.csv"
@@ -435,7 +435,6 @@ WO6_FIELDS = ["filename", "url", "document_type", "work_name_on_page", "agreemen
 
 
 def wo6(jobs) -> dict:
-    fixes = json.loads((MAP / "data" / "corrections" / "agreement_corrections.json").read_text())["corrections"]
     out, seen = defaultdict(list), set()
     # the full run asks the agreement's own questions; use it first
     for r in json.loads((PIPE / "cc_wo6_all" / "state.json").read_text()).values():
@@ -467,17 +466,9 @@ def wo6(jobs) -> dict:
                                   "work_name_on_page": v.get("work_name"),
                                   "job_number_on_page": v.get("job_number"),
                                   "read_by": "model"})
-    for job, c in fixes.items():
-        if job in jobs:
-            out[job].append({"document_type": "Agreement",
-                             "agreement_no": c.get("agreement_no"),
-                             "agreement_date": c.get("agreement_date"),
-                             "agreement_value": c.get("contract_value"),
-                             "rate_vs_estimate": c.get("rate_vs_estimate"),
-                             "contractor_name": c.get("contractor"),
-                             "work_indent": c.get("indent"),
-                             "tender_notification_number": c.get("tender_notification_number"),
-                             "read_by": "human, 2026-09-24 (wins over model rows)"})
+    # hand readings (data/corrections/agreement_corrections.json) win over model rows
+    for job, row in corrections.agreement_rows(jobs).items():
+        out[job].append(row)
     return out
 
 

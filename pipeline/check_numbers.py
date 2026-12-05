@@ -20,6 +20,8 @@ import pandas as pd
 MAP = Path(__file__).resolve().parent.parent
 sys.path.append(str(MAP))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import sectors as sector_rules  # noqa: E402
+from ped.evidence import own_sanctions  # noqa: E402
 
 TOP = config.DATA_DIR
 EXT = MAP / "data" / "lists" / "extracted"
@@ -199,7 +201,7 @@ def count() -> dict[str, int]:
     c["N1 job numbers in payments, FY 2023-26"] = cat.job_number.nunique()
 
     r = pd.read_csv(MAP / "data" / "lists" / "road_job_list_v1.csv", dtype=str)
-    road = r[r.status.isin(["Road", "Mixed road package"])]
+    road = r[sector_rules.is_road(r.status)]
     jobs = set(road.job_number)
     c["N2 road jobs"] = len(jobs)
     c["N2a road only"] = int((road.status == "Road").sum())
@@ -326,7 +328,7 @@ def count() -> dict[str, int]:
 
     # N18: reasons in sanction orders.
     so = pd.read_csv(EXT / "03_sanction.csv", dtype=str)
-    own = so[so.is_this_jobs_work == "yes"]
+    own = own_sanctions(so)   # the site's own definition (ped/evidence.py)
     c["N18 sanction orders read that are the job's own work"] = len(own)
     c["N18a of which the order records a reason"] = int((own.reason_stated == "True").sum())
     c["N18j road jobs these orders cover"] = own.job_number.nunique()
@@ -357,7 +359,7 @@ def count() -> dict[str, int]:
     sl = pd.read_csv(MAP / "data" / "lists" / "sector_job_list_v1.csv", dtype=str)
     sl["p"] = pd.to_numeric(sl.gross_paid_rs)
     fix = {"waste": "Waste, sanitation and debris", "buildings": "Buildings and public facilities", "other": "Other or unclear"}
-    ov = pd.read_csv(MAP / "data" / "lists" / "sector_overrides.csv", dtype=str)
+    ov = pd.read_csv(sector_rules.OVERRIDES, dtype=str)
     ov = {r.key: fix[r.sector] for r in ov.itertuples() if "~" not in r.key and r.sector in fix}
     on = set(w5.job_number)
     c["N20 job numbers on the site"] = len(on)

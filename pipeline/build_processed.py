@@ -20,6 +20,7 @@ PM = Path(__file__).resolve().parents[1]           # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
 from ped.rules import counts_in_ward, length_ok  # noqa: E402
+from ped.wards import ward_key, ward_key_from_overlap  # noqa: E402
 ROOT = config.DATA_DIR                              # outside the repo (payments_live); see ped/config.py
 SITE = PM / "data/site"
 OUT = PM / "data/processed"
@@ -141,7 +142,7 @@ wards, shapes, ac_shapes_parts = {}, {}, defaultdict(list)
 ACS = sorted({f["properties"]["ac_no"] for f in gj["features"]}, key=int)
 for f in gj["features"]:
     p = f["properties"]
-    key = f"{p['Corporation'].lower()}-{int(p['ward_id'])}"
+    key = ward_key(p["Corporation"], p["ward_id"])
     sw = site_wards[key]
     mp = f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon" else [f["geometry"]["coordinates"]]
     lat, lon = centroid(mp)
@@ -179,12 +180,12 @@ w("03_ward_boundaries.csv", [{"ward_key": r["ward_key"], "boundary_wkt": r["_wkt
 
 # 04 old ward overlap
 ov = json.load(open(PM / "data/ward_overlap.json"))
-ovkey = {f"{k.split('|')[0].lower()}-{int(k.split('|')[1])}": k for k in ov["new_wards"]}
+ovkey = {ward_key_from_overlap(k): k for k in ov["new_wards"]}
 rows04 = []
 for scheme, ws in ov["old_wards"].items():
     for n, row in ws.items():
         for part in row["parts"]:
-            k = f"{part['new'].split('|')[0].lower()}-{int(part['new'].split('|')[1])}"
+            k = ward_key_from_overlap(part["new"])
             if k in wards:
                 rows04.append({"old_scheme": scheme, "old_ward_no": n, "old_ward_name": row["ward_name"],
                                "ward_key": k, "pct_of_old_ward": part["pct_of_old"],
@@ -315,7 +316,7 @@ all_shapes = {}
 for f in gj["features"]:
     p = f["properties"]
     mp = f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiPolygon" else [f["geometry"]["coordinates"]]
-    all_shapes[f"{p['Corporation'].lower()}-{int(p['ward_id'])}"] = mp
+    all_shapes[ward_key(p["Corporation"], p["ward_id"])] = mp
 shape_cache = dict(shapes)
 def shape_of(k):
     if k not in shape_cache:

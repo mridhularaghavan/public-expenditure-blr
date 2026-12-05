@@ -70,6 +70,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from ped import corrections
 from review_gate import held_jobs
 
 ROOT = Path(__file__).resolve().parent
@@ -167,17 +168,8 @@ def load_completion() -> dict:
         print("completion runs read: " + ", ".join(seen))
 
     if CC_FIX.exists():
-        fixes = json.loads(CC_FIX.read_text()).get("corrections") or {}
-        for job, fix in fixes.items():
-            rec = out.setdefault(job, {"job": job})
-            for field in ("completion_date", "final_cost", "saving", "excess",
-                          "verdict", "statement"):
-                if field in fix:
-                    rec[field] = fix[field]
-            rec["corrected"] = {k: v for k, v in fix.items() if k not in (
-                "completion_date", "final_cost", "saving", "excess",
-                "verdict", "statement")}
-        print(f"hand-verified corrections applied: {len(fixes)}")
+        n = corrections.completion_records(out, json.loads(CC_FIX.read_text()).get("corrections") or {})
+        print(f"hand-verified corrections applied: {n}")
     return out
 
 

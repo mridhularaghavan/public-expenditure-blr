@@ -111,3 +111,15 @@ def test_dedupe_bills_keeps_different_bills():
 def test_bill_key():
     assert BILL_KEY == ["job_number", "bill_type", "gross", "paid_on", "rtgs_number"]
 
+
+
+# ---- ward keys (ped/wards.py): one spelling for every source
+@pytest.mark.parametrize("corp, n", [("North", "12"), ("North", 12.0), ("Bengaluru North City Corporation", "12")])
+def test_ward_key_one_spelling(corp, n):
+    from ped.wards import ward_key
+    assert ward_key(corp, n) == "north-12"
+
+
+def test_ward_key_from_overlap():
+    from ped.wards import ward_key_from_overlap
+    assert ward_key_from_overlap("West|86") == "west-86"

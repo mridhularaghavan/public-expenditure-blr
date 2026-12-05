@@ -55,7 +55,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from pipeline.amount_corrections import apply as apply_amount_corrections
+from ped import corrections, evidence, reads, sectors  # noqa: E402  (hand fixes; which paper wins)
+from ped.evidence import first_read, page_names_other_job  # noqa: E402
+from ped.wards import corp_key, ward_key  # noqa: E402
 from pipeline.package_check import add_package_notes
 
 from ped import config
@@ -81,11 +83,11 @@ DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
 AUG_OCT = HERE / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
 SECTORS_NEXT = HERE / "pipeline/sectors_next"
-SECTOR_LIST = HERE / "data/lists/sector_job_list_v1.csv"
+SECTOR_LIST = sectors.SECTOR_LIST
 # Hand-checked sector fixes, by work key (job, or job~scheme for twins).
 # The rule lists are frozen; fixes go here. Found 10 Nov 2026: the parks
 # rule fired on "garden" in place names.
-SECTOR_OVERRIDES = HERE / "data/lists/sector_overrides.csv"
+SECTOR_OVERRIDES = sectors.OVERRIDES   # read by sectors.overrides()
 AWARDED = HERE / "pipeline/nit_period_awarded"
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = HERE / "data/boundaries/opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
@@ -102,22 +104,14 @@ SINGLE_PCT = 90.0
 # The longest repair period in the agreements and tender files is 3 years.
 # A read span longer than 5 years is a misread, not a contract term.
 MAX_DLP = timedelta(days=5 * 366)
-SECTOR_OF = {"Roads and footpaths": "roads", "Parks, trees and landscaping": "parks",
-             "Lakes and water bodies": "lakes"}
-# 8 Nov sectors, taken from the primary sector in SECTOR_LIST only.
-SECTOR_NEXT = {"Drains, SWD and flood control": "drains",
-               "Streetlights, electrical works and signs": "streetlights",
-               "Water supply and borewells": "water"}
 CORP = {"central": "Bengaluru Central", "east": "Bengaluru East", "north": "Bengaluru North",
         "south": "Bengaluru South", "west": "Bengaluru West"}
-JOB_RE = re.compile(r"\d{3}-\d{2}-\d{6}")
 # A DPR or project-management consultant's completion report and work order
 # print the road job's number. They are not evidence about the road work.
 # Found 27 Nov 2026 on 131-23-000002. Rules in pipeline/consultant_papers.py.
-from pipeline.consultant_papers import is_consultant_report, consultant_work_orders  # noqa: E402
+from pipeline.consultant_papers import consultant_work_orders  # noqa: E402
 
 # Plain-words labels for the document slots. Same table as build_documents.py.
-from twin_sectors import work_sector  # noqa: E402
 from build_documents import SLOTS, PLACEHOLDER, split_budget_head, BUDGET_HEADS  # noqa: E402
 
 
@@ -136,11 +130,6 @@ def rupees(v):
     except (TypeError, ValueError):
         return None
     return int(round(f)) if f == f and f > 0 else None
-
-
-def corp_key(name: str) -> str | None:
-    m = re.search(r"(central|east|north|south|west)", str(name or ""), re.I)
-    return m.group(1).lower() if m else None
 
 
 def review(ai=False, check=None, human=False, by=None, on=None):
@@ -165,19 +154,6 @@ def doc_source(slot, filename=None, url=None):
         if filename and private_doc(filename):
             filename = None     # the name alone rebuilds the link (FILES_URL + name)
     return {"slot": slot, "document": label, "file": filename, "url": url}
-
-
-def page_names_other_job(job, on_page) -> bool:
-    found = JOB_RE.findall(str(on_page or ""))
-    return bool(found) and job[-13:] not in found and job not in found
-
-
-def first_read(df: pd.DataFrame, job: str, cols: list[str]):
-    """Rows of one extracted CSV for one job that were actually read."""
-    g = df.get(job)
-    if g is None:
-        return []
-    return [r for r in g if r.get("read_status") == "read" and any(s(r.get(c)) for c in cols)]
 
 
 def short_title(t: str) -> str:
@@ -511,21 +487,10 @@ def main():
     (OUT / "learn").mkdir()
 
     # --- which jobs, which sector -------------------------------------
-    jl = pd.read_csv(JOB_LIST, dtype=str)
-    cats = pd.read_csv(CATEGORIES, dtype=str).set_index("job_number")
-    jl["category"] = jl.job_number.map(cats.category)
-    jl["sector"] = jl.category.map(SECTOR_OF)
-    roads_mask = jl.status.isin(["Road", "Mixed road package"])
-    jl.loc[roads_mask, "sector"] = "roads"
-    nxt = pd.read_csv(SECTOR_LIST, dtype=str).set_index("job_number").primary_sector.map(SECTOR_NEXT)
-    fill = jl.sector.isna()
-    jl.loc[fill, "sector"] = jl.loc[fill, "job_number"].map(nxt)
-    # Jobs the 31 Oct list puts outside the site's sectors but the 8 Nov list
-    # calls parks or lakes fell between the two lists (26 jobs, found 20 Nov 2026).
-    # Take parks and lakes from the 8 Nov list for those. Hand fixes still apply.
-    late = pd.read_csv(SECTOR_LIST, dtype=str).set_index("job_number").primary_sector.map(SECTOR_OF)
-    fill = jl.sector.isna()
-    jl.loc[fill, "sector"] = jl.loc[fill, "job_number"].map(late.where(late.isin(["parks", "lakes"])))
+    # rules 1-4 of ped/sectors.py: category, road list, 8 Nov sector list, late parks/lakes fill
+    jl = sectors.job_sectors(pd.read_csv(JOB_LIST, dtype=str), pd.read_csv(CATEGORIES, dtype=str),
+                             pd.read_csv(SECTOR_LIST, dtype=str))
+    roads_mask = sectors.is_road(jl.status)
     # A job number shared by two works keeps its place even when the job's
     # sector is off the site: each work is read on its own below (twin_sectors.py).
     twin = jl.ward_scheme.fillna("").str.contains(r"\|\|")
@@ -553,24 +518,15 @@ def main():
     bills_by = {j: g.sort_values("paid_on", na_position="last") for j, g in pay.groupby("job_number")}
 
     # --- extracted documents (roads) -------------------------------------
-    def load_csv(name):
-        d = pd.read_csv(EXTRACTED / f"{name}.csv", dtype=str)
-        out = defaultdict(list)
-        for r in d.to_dict("records"):
-            out[r["job_number"]].append(r)
-        return out
-    rh, cc, sn, wo, ag = (load_csv(n) for n in ["01_road_history", "02_completion_certificate",
-                                                 "03_sanction", "04_work_order_wo7", "05_agreement_wo6"])
+    tables = reads.road_tables(EXTRACTED)   # each CSV read once (ped/reads.py)
+    rh, cc, sn, wo, ag = (reads.by_job(tables[k]) for k in ("rh", "cc", "sn", "wo", "ag"))
     # Work orders that are the DPR / PMC consultant's, not the road contractor's.
-    wo_consult = consultant_work_orders(
-        *(pd.read_csv(EXTRACTED / f"{n}.csv", dtype=str)
-          for n in ["04_work_order_wo7", "02_completion_certificate", "05_agreement_wo6"]),
-        pay.groupby("job_number").gross.sum())
-    # Hand fixes to "who asked for it", read by eye (data/corrections/origin_corrections.json, 19 Nov 2026).
-    for fx in json.loads((HERE / "data" / "corrections" / "origin_corrections.json").read_text())["corrections"]:
-        for x in sn.get(fx["job"], []):
-            if x.get("filename") == fx["file"] and s(x.get("request_source")) == fx["was"]:
-                x["request_source"] = None
+    wo_consult = consultant_work_orders(tables["wo"], tables["cc"], tables["ag"],
+                                        pay.groupby("job_number").gross.sum())
+    # Hand fixes read by eye win over the model's read (ped/corrections.py):
+    # "who asked for it" (19 Nov 2026) and completion certificates.
+    corrections.fix_origin_rows(sn, value=s)
+    corrections.fix_completion_rows(cc)
     # The two-pass re-read replaces the first read on every paper it covers:
     # its group, and its quote from the page as the reason. A paper counts only
     # when both passes agree (same rule as verdict() in run_origin_reread.py).
@@ -627,7 +583,7 @@ def main():
     g369 = json.loads(WARD369.read_text())["features"]
 
     def wkey(p):
-        return f"{corp_key(p['Corporation'])}-{int(p['ward_id'])}"
+        return ward_key(p["Corporation"], p["ward_id"])
     # ward_overlap.json keys new wards as "Corporation|ward_id"
     ovkey_to_w = {f"{p['Corporation']}|{p['ward_id']}": wkey(p) for p in (f["properties"] for f in g369)}
 
@@ -666,21 +622,17 @@ def main():
                                   "Documents may belong to either work.")
             bb = b_all[b_all.ward_scheme.astype(str) == sc] if b_all is not None else None
             expanded.append((f"{r['job_number']}~{sc}", rr, bb if bb is not None and len(bb) else None))
-    fix = pd.read_csv(SECTOR_OVERRIDES, dtype=str).set_index("key").sector.to_dict()
-    site_sectors = {"roads", "parks", "lakes", "drains", "streetlights", "water"}
+    fix = sectors.overrides()
     off_site, twin_log = [], []
     for key, r, b in expanded:
         j, sector = r["job_number"], r["sector"] if isinstance(r["sector"], str) else None
-        if "~" in key:
-            # Two works, one job number: each gets the sector of its own bills.
-            was = sector
-            sector, how, why = work_sector(b, s(r.get("ward_name")), sector, j in on_road_list)
-            twin_log.append({"key": key, "job_sector": was or "", "work_sector": sector or "(off the site)",
-                             "method": how, "reader_said": why, "hand_fix": fix.get(key, "")})
-        sector = fix.get(key, sector)
+        # rules 5-6 of ped/sectors.py: a twin work's own bills, then the hand fix
+        sector, log = sectors.work_sector(key, sector, b, s(r.get("ward_name")), j in on_road_list, fix)
+        if log:
+            twin_log.append(log)
         # A hand fix can move a work to a sector the site does not cover yet
         # (e.g. buildings). Such a work leaves the site.
-        if sector not in site_sectors:
+        if sector not in sectors.SITE_SECTORS:
             off_site.append(key)
             continue
         title_recorded = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
@@ -696,10 +648,8 @@ def main():
 
         # sanction
         if sector == "roads":
-            got = [x for x in first_read(sn, j, ["sanction_date"]) if s(x.get("is_this_jobs_work")) != "no"]
-            got.sort(key=lambda x: s(x.get("is_this_jobs_work")) != "yes")
-            if got:
-                x = got[0]
+            x = evidence.sanction(sn, j)
+            if x:
                 ev.append(event("sanction", iso(x.get("sanction_date")), "Sanctioned (permission to spend)",
                                 value=None, source=doc_source(x.get("slot"), x.get("filename"), x.get("url")),
                                 method="read by a model from the sanction order",
@@ -709,9 +659,8 @@ def main():
             else:
                 missing.append(("sanction", "no sanction order read"))
         else:
-            got = [v for v in pstate.get(j, []) if v["slot"] == "WO-2" and iso(v["doc"].get("sanction_date"))]
-            if got:
-                v = got[0]
+            v = evidence.from_state(pstate, j, "WO-2", "sanction_date")
+            if v:
                 ev.append(event("sanction", iso(v["doc"]["sanction_date"]), "Sanctioned (permission to spend)",
                                 value=rupees(v["doc"].get("sanctioned_amount")),
                                 source=doc_source("WO-2", v.get("filename"), v.get("url")),
@@ -722,13 +671,7 @@ def main():
         # tender
         tender_no, tmeth, tconf = None, None, None
         if sector == "roads":
-            for src in (rh, cc, sn, wo, ag):
-                for x in src.get(j, []):
-                    if s(x.get("tender_number")):
-                        tender_no, tmeth, tconf = s(x["tender_number"]), s(x.get("tender_method")), s(x.get("tender_confidence"))
-                        break
-                if tender_no:
-                    break
+            tender_no, tmeth, tconf = evidence.tender(j, (rh, cc, sn, wo, ag))  # evidence.TENDER_ORDER
         elif plinks.get(j):
             t0 = plinks[j][0]
             tender_no, tmeth, tconf = t0["tender_number"], t0.get("method"), t0.get("confidence")
@@ -754,9 +697,8 @@ def main():
         # work order
         wo_date = None
         if sector == "roads":
-            got = [x for x in first_read(wo, j, ["wo_date"]) if (j, x.get("filename")) not in wo_consult]
-            if got:
-                x = got[0]
+            x = evidence.work_order(wo, j, wo_consult)
+            if x:
                 wo_date = iso(x.get("wo_date"))
                 ok = s(x.get("job_on_page_matches")) == "True"
                 ev.append(event("work_order", wo_date, "Work order issued",
@@ -766,9 +708,8 @@ def main():
                                 rev=review(ai=True, check="job number on the page matches" if ok else None),
                                 note=s(x.get("work_order_number.1"))))
         else:
-            got = [v for v in pstate.get(j, []) if v["slot"] == "WO-7" and iso(v["doc"].get("work_order_date"))]
-            if got:
-                v = got[0]
+            v = evidence.from_state(pstate, j, "WO-7", "work_order_date")
+            if v:
                 wo_date = iso(v["doc"]["work_order_date"])
                 ev.append(event("work_order", wo_date, "Work order issued",
                                 value=rupees(v["doc"].get("tender_approved_amount")),
@@ -781,25 +722,10 @@ def main():
         # agreement
         period, dlp_len = None, None
         if sector == "roads":
-            # A DPR / PMC consultant's agreement is not the road contract.
-            got = [x for x in first_read(ag, j, ["agreement_date"])
-                   if not is_consultant_report(x.get("work_name_on_page"))]
-            # A hand reading (data/corrections/agreement_corrections.json, read_by
-            # "human, <date> (wins over model rows)") wins over model rows.
-            # It carries no file name or periods, so take those from the model
-            # read of the same paper (same agreement date), when there is one.
-            hand = [x for x in got if s(x.get("read_by") or "").startswith("human")]
-            human_on = None
-            if hand:
-                h = hand[0]
-                same = [x for x in got if x is not h and x.get("agreement_date") == h.get("agreement_date")]
-                x = {**(same[0] if same else {}), **{k: v for k, v in h.items() if s(v)}}
-                m = re.search(r"\d{4}-\d{2}-\d{2}", s(h.get("read_by")) or "")
-                human_on = m.group(0) if m else None
-                got = [x]
-            if got:
-                x = got[0]
-                human = s(x.get("read_by") or "").startswith("human")
+            # not the consultant's agreement; a hand reading wins (ped/evidence.py)
+            x, human_on = evidence.agreement(ag, j)
+            if x:
+                human = corrections.is_hand(s(x.get("read_by")))
                 period, dlp_len = s(x.get("completion_period")), s(x.get("defect_liability_period"))
                 other = page_names_other_job(j, x.get("job_number_on_page"))
                 ev.append(event("agreement", iso(x.get("agreement_date")), "Agreement signed",
@@ -812,9 +738,8 @@ def main():
                                                            f"repair period: {dlp_len}" if dlp_len else None,
                                                            "the page names a different job number" if other else None] if p) or None))
         else:
-            got = [v for v in pstate.get(j, []) if v["slot"] == "WO-6" and iso(v["doc"].get("agreement_date"))]
-            if got:
-                v = got[0]
+            v = evidence.from_state(pstate, j, "WO-6", "agreement_date")
+            if v:
                 ev.append(event("agreement", iso(v["doc"]["agreement_date"]), "Agreement signed",
                                 value=rupees(v["doc"].get("agreement_value")),
                                 source=doc_source("WO-6", v.get("filename"), v.get("url")),
@@ -823,11 +748,8 @@ def main():
         # start and completion
         finish, finish_src = None, None
         if sector == "roads":
-            good = [x for x in first_read(cc, j, ["completion_date"])
-                    if not page_names_other_job(j, x.get("job_number_on_page"))
-                    and not is_consultant_report(x.get("work_name_on_page"))]
-            if good:
-                x = max(good, key=lambda x: iso(x.get("completion_date")) or "")
+            x = evidence.completion(cc, j)
+            if x:
                 finish, finish_src = iso(x.get("completion_date")), x
             d = delivery.get(j, {})
             if d.get("start"):
@@ -836,9 +758,8 @@ def main():
                                 method=f"from the {str(d.get('start_source', '')).replace('_', ' ')}",
                                 rev=review(ai=True, check="start is before finish")))
         else:
-            good = [v for v in pstate.get(j, []) if v["slot"] == "WB-CC" and iso(v["doc"].get("completion_date"))]
-            if good:
-                v = good[0]
+            v = evidence.from_state(pstate, j, "WB-CC", "completion_date")
+            if v:
                 finish = iso(v["doc"]["completion_date"])
                 finish_src = {"filename": v.get("filename"), "url": v.get("url"),
                               "final_cost": v["doc"].get("final_cost")}
@@ -847,11 +768,14 @@ def main():
                                     source=doc_source("WB-CC", v.get("filename"), v.get("url")),
                                     method="read by a model from the completion certificate", rev=review(ai=True)))
         if finish:
+            # a completion date read by eye (data/corrections/cc_corrections.json)
+            hand = corrections.is_hand(finish_src.get("read_by"))
             ev.append(event("completion", finish, "Completion certified",
                             value=rupees(finish_src.get("final_cost")),
                             source=doc_source("WB-CC", finish_src.get("filename"), finish_src.get("url")),
-                            method="read by a model from the completion certificate",
-                            rev=review(ai=True, check="page does not name another job")))
+                            method="read by a person" if hand else "read by a model from the completion certificate",
+                            rev=review(ai=not hand, check="page does not name another job", human=hand,
+                                       on=corrections.hand_date(finish_src.get("read_by")) if hand else None)))
         else:
             missing.append(("completion", "no completion certificate date read"))
 
@@ -942,7 +866,7 @@ def main():
             "tender": {"number": tender_no, "method": tmeth, "confidence": tconf} if tender_no else None,
             "budget_heads": list(heads.values()),
             "origin": origin_of(sn.get(j, [])) if sector == "roads" else [],
-            "sanction_read": sector == "roads" and any(x.get("read_status") == "read" and s(x.get("is_this_jobs_work")) == "yes" for x in sn.get(j, [])),
+            "sanction_read": sector == "roads" and any(evidence.is_own_sanction(x) for x in sn.get(j, [])),
             "old_ward": {"scheme": scheme, "number": number, "name": s(r.get("ward_name")), "zone": s(r.get("zone"))},
             "wards": [{"ward": k, "pct": p} for k, p in pl], "in_ward": single,
             "department": scheme == "special",
@@ -953,14 +877,13 @@ def main():
         }
         works[key] = rec
         if sector == "roads":
-            sig = [s(x.get("sanctioning_authority")) for x in sn.get(j, [])
-                   if x.get("read_status") == "read" and s(x.get("is_this_jobs_work")) == "yes"]
+            sig = [s(reads.field(x, "sanctioning_authority")) for x in sn.get(j, []) if evidence.is_own_sanction(x)]
             if rec["sanction_read"]:
                 signed[key] = signer_of(sig)
         else:
             docs = [v["doc"] for v in pstate.get(j, []) if v["slot"] == "WO-2" and v["doc"].get("document_type") != "other"]
             if docs:
-                signed[key] = signer_of([s(d.get("sanctioning_authority") or d.get("sanction_authority") or d.get("sanction_ing_authority")) for d in docs])
+                signed[key] = signer_of([s(reads.field(d, "sanctioning_authority")) for d in docs])
         city[sector]["works"] += 1
         city[sector]["paid_rs"] += gross_paid
         city[sector][status] += 1
@@ -973,7 +896,7 @@ def main():
     # the timeline event, with the other works (pipeline/package_check.py).
     # Amounts read 100x too high (decimal point dropped) first, so the
     # package check sees the corrected amounts (data/corrections/amount_corrections.json).
-    apply_amount_corrections(works)
+    corrections.fix_amounts(works)
     add_package_notes(works)
     for k, w in works.items():
         dump(OUT / "work" / f"{fname(k)}.json", w)

@@ -40,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OV = HERE / "data" / "ward_overlap.json"
 from ped import config  # noqa: E402
+from ped.wards import ward_key_from_overlap  # noqa: E402
 
 TENDERS = config.DATA_DIR / "data" / "tenders.parquet"
 COMING = HERE / "data" / "site" / "coming.json"
@@ -80,7 +81,7 @@ class Placer:
         self.old = ov["old_wards"]                      # scheme -> number -> {ward_name, parts}
         self.new = ov["new_wards"]                      # "Corp|id" -> {ward_name, ...}
         # build_site passes its own key map; standalone, derive "north-12" from "North|12".
-        self.key = ovkey_to_w or {k: f"{k.split('|')[0].lower()}-{k.split('|')[1]}" for k in self.new}
+        self.key = ovkey_to_w or {k: ward_key_from_overlap(k) for k in self.new}
 
     def candidates(self, n: int, corp: str | None):
         """(scheme, ward name, [(ward_key, pct_of_old)]) for ward number n on each map."""
