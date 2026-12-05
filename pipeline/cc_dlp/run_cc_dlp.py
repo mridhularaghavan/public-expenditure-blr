@@ -37,7 +37,6 @@ import threading
 import time
 from collections import Counter
 from pathlib import Path
-import sys  # noqa: E402
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped
 from ped import models  # noqa: E402
 

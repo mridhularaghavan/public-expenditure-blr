@@ -4,8 +4,7 @@
 #   2. meaning check: data/site adds up; report of what moved since the last
 #      push (city total, works, wards, link rates) on the run's summary page
 #   3. tests (pytest): the data rules, the privacy rules, the meaning check
-#   4. ruff: real code mistakes in ped/ and tests/ (the older scripts have
-#      21 known findings, to be fixed before they join this check)
+#   4. ruff: real code mistakes in every Python file (pyproject.toml)
 # Every check runs even when an earlier one fails, so each one reports.
 # Not run here: the golden build (pytest -m golden). It needs the source
 # data, which is not in the repo. Run it on a Mac that has the data.
@@ -52,6 +51,6 @@ jobs:
       - name: Tests
         if: ${{ !cancelled() }}
         run: pytest
-      - name: Code check (ped/, tests/)
+      - name: Code check
         if: ${{ !cancelled() }}
-        run: ruff check ped tests
+        run: ruff check .

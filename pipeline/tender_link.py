@@ -381,7 +381,6 @@ def render_pages(src: Path, key: str) -> list[Path]:
 
 
 def ask(pages: list[Path]) -> dict:
-    import os
     from google.genai import types
     model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")

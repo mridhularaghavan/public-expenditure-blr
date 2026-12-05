@@ -12,7 +12,6 @@ Stops with an error when:
 - 05_works does not match NUMBERS.md N12a (works) and N12 (Rs crore paid).
 """
 import csv
-import glob
 import json
 import re
 import sys

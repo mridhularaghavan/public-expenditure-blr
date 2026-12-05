@@ -61,7 +61,6 @@ OVERRIDES = {
     "Central-p011-10": (NOT_TENDER, "Training."),
     "Central-p011-11": (NOT_TENDER, "Training."),
     "Central-p013-00": (NOT_TENDER, "Land acquisition compensation."),
-    "Central-p015-01": (NOT_TENDER, "Master plan by GBA, not the corporation."),
     "Central-p015-02": (EARLY, "Only a survey and land-acquisition consultancy (Rs 93 lakh, Aug 2026) for widening 1.855 km. No widening work tendered."),
     "Central-p022-12": (REPEAT, "Same Russell Market Rs 70 cr as p010-06."),
     "Central-p022-15": (KIND, "Footpath repair tenders Jul-Aug 2026. High-rise pedestrian crossings (HRPC) named in "

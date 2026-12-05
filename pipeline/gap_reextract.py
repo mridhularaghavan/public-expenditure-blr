@@ -15,7 +15,6 @@ from an earlier scrape) is the only remaining source of these files' URLs.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import subprocess
 import sys

@@ -683,7 +683,6 @@ def main():
         if sector not in site_sectors:
             off_site.append(key)
             continue
-        paid = b[b.paid_on.notna()] if b is not None else None
         title_recorded = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
         title = display_title(title_recorded)  # typos and case only; title_clean.py
         # The main payee: the one paid the most. A job's first bill is often a

@@ -32,7 +32,6 @@ import concurrent.futures as cf
 import difflib
 import hashlib
 import json
-import os
 import re
 import sys
 import time

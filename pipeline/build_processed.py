@@ -11,7 +11,7 @@ No network. Run from ped-map after a site rebuild:
 Every file gets a review_status column. A file over 10 MB is split into
 <name>_part01.csv, _part02.csv ... (repo rule: no file over 10 MB, no LFS).
 """
-import csv, glob, json, math, os, re, sys
+import csv, glob, json, math, re, sys
 from collections import defaultdict
 from pathlib import Path
 import pandas as pd
@@ -369,7 +369,8 @@ for fpath in sorted(glob.glob(str(PM / "pipeline/rh_extracted_current/*.json")))
             okey = f"{job}|{sg.get('n')}|{a[1]:.7f},{a[0]:.7f}|{b[1]:.7f},{b[0]:.7f}"
             hit = osm["segments"].get(okey)
             street = osm["streets"].get(hit["street"], {}) if hit else {}
-            len_ok = length_ok(ratio)
+            # Decide on 3 decimals, as build_roads.py does; the CSV shows 2.
+            len_ok = length_ok(round(measured / printed, 3) if printed else None)
             rows09.append({
                 "work_key": key, "job_number": job, "source_read": stem, "sheet_no": si,
                 "segment_no_in_sheet": sg.get("n"),

@@ -19,7 +19,6 @@ the work leaves the site, as a hand fix to such a sector already does.
 from __future__ import annotations
 
 import sys
-from pathlib import Path
 
 from ped import config  # noqa: E402
 

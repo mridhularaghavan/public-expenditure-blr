@@ -9,7 +9,7 @@ promises.jsonl (one row per item, with corporation, page and exact quote).
 The quote is checked against the page text; rows whose quote is not found
 are kept but marked quote_found = false.
 """
-import json, os, re, sys, time
+import json, re, sys, time
 from pathlib import Path
 import fitz
 from google import genai

@@ -19,7 +19,7 @@ import pandas as pd
 from google import genai
 from google.genai import types
 
-from match_tenders import HERE, MODEL, SHARED, NUMBER_ONLY, SPEECHES_DATE, extract_cc
+from match_tenders import HERE, MODEL, SHARED, NUMBER_ONLY, extract_cc
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402

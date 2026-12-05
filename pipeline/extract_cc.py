@@ -43,7 +43,6 @@ import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
-import sys  # noqa: E402
 sys.path.append(str(Path(__file__).resolve().parents[0]))  # repo, for ped
 from ped import models  # noqa: E402
 
@@ -263,7 +262,6 @@ def render(src: Path, key: str) -> list[Path]:
 
 
 def ask(pages):
-    import os
     from google.genai import types
     model = models.model()
     parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")

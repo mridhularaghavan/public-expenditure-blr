@@ -26,10 +26,9 @@ import concurrent.futures as cf
 import json
 import math
 import os
-import re
 import subprocess
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd

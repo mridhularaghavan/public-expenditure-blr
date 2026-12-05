@@ -76,7 +76,7 @@ HERE = Path(__file__).resolve().parent
 PED = HERE.parent.parent                 # ped-map/
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
-from ped.rules import parse_iso_dates as iso, rupee_col  # noqa: E402
+from ped.rules import dedupe_bills, iso_text, parse_iso_dates as iso, rupee_col  # noqa: E402
 ROOT = config.DATA_DIR                   # outside the repo; see ped/config.py
 EXT = PED / "data/lists/extracted"
 AS_OF = pd.Timestamp("2026-10-31")
@@ -160,9 +160,14 @@ def main() -> None:
 
     # ---- payments: DPR / consultancy bills -------------------------------------
     pay = pd.read_parquet(ROOT / "data/payments_live.parquet",
-                          columns=["job_number", "contractor_name", "work_description", "gross_amount"])
+                          columns=["job_number", "contractor_name", "work_description", "gross_amount",
+                                   "bill_type", "rtgs_date", "rtgs_number"])
     pay = pay[pay.job_number.isin(jobs.index)].copy()
-    pay["g"] = rupee_col(pay.gross_amount)
+    # Count each bill once, by the same rule as build_site.py (ped.rules).
+    pay["gross"] = rupee_col(pay.gross_amount)
+    pay["paid_on"] = pay.rtgs_date.map(iso_text)
+    pay = dedupe_bills(pay)
+    pay["g"] = pay["gross"]
     pay["consult"] = (pay.contractor_name.astype(str).str.contains(PAYEE_CONSULT)
                       | pay.work_description.astype(str).str.contains(TEXT_CONSULT))
     g_pay = pay.groupby("job_number").apply(
