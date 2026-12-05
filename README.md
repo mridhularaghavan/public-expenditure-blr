@@ -1,9 +1,12 @@
-# Bengaluru Road Histories
+# Public Expenditure Dashboard (PED), Bengaluru
 
-Pick a road. See every public work done on it: what was spent, by whom, when,
-and the documents behind it.
+Where is Bengaluru's public money going? Ward level information for better
+participatory planning of Bengaluru: public works tenders and bills, the
+contractors, and the documents behind them.
 
-**Live:** https://public-expenditure.vercel.app
+**Live:** https://public-expenditure-blr.vercel.app (files in `web/`)
+
+**Older site:** https://public-expenditure.vercel.app (ward-first; kept)
 
 ## Why this exists
 
