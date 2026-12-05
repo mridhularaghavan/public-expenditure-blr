@@ -1,5 +1,6 @@
-// PED connector (MCP), basic version: the tools and the data they read.
-// Test version, 5 Dec 2026. Runs on this Mac only (mcp/server.mjs).
+// PED connector (MCP): the tools and the data they read.
+// Used by the web connector (web/api/mcp.mjs, behind sign-in) and the
+// local test version (mcp/server.mjs).
 //
 // Reads the team data files (web/data/latest/, the same files the site
 // serves behind sign-in). Ward totals follow the site's rule: a work counts
@@ -8,12 +9,17 @@
 // at most one ward, so corporation totals add those works without double
 // counting. Works that sit across several wards count in no ward total.
 
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const DATA_DIR = process.env.PED_MCP_DATA || path.join(HERE, '..', 'web', 'data', 'latest');
+// web/data/latest/, found from this file (web/api/_lib/) or, on Vercel, from
+// the function's working folder (vercel.json includeFiles).
+export const DATA_DIR = process.env.PED_MCP_DATA ||
+  [path.join(HERE, '..', '..', 'data', 'latest'), path.join(process.cwd(), 'data', 'latest')]
+    .find((d) => existsSync(path.join(d, '05_works.csv'))) ||
+  path.join(HERE, '..', '..', 'data', 'latest');
 
 export const STATUS = {
   finished: 'Completed',

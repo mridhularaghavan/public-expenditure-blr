@@ -1,4 +1,4 @@
-"""PED connector (mcp/): ward totals must equal what the site shows."""
+"""PED connector (web/api/_lib/): ward totals must equal what the site shows."""
 import json
 import shutil
 import subprocess
@@ -23,7 +23,7 @@ console.log(JSON.stringify(out));
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
 def test_ward_totals_match_site(tmp_path):
     h = tmp_path / "h.mjs"
-    h.write_text(HARNESS % json.dumps((REPO / "mcp" / "ped_data.mjs").as_uri()))
+    h.write_text(HARNESS % json.dumps((REPO / "web" / "api" / "_lib" / "ped_data.mjs").as_uri()))
     res = subprocess.run(["node", str(h)], capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
     ours = json.loads(res.stdout)

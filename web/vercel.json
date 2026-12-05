@@ -1,3 +1,10 @@
 {
-  "cleanUrls": false
+  "cleanUrls": false,
+  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+  "functions": {
+    "api/mcp.mjs": {
+      "includeFiles": "data/latest/{02_wards,05_works,06_work_wards,08_bills}.csv",
+      "maxDuration": 30
+    }
+  }
 }
