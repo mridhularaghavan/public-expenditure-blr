@@ -7,7 +7,7 @@ data/raw/MANIFEST.csv.
 
 Two folders, each set by an environment variable:
 
-    PED_DATA_DIR        holds data/*.parquet, data/wards_raw/, out/, explainers/
+    PED_DATA_DIR        holds data/*.parquet, data/wards_raw/, out/
                         default: the folder above this repo (the main Mac layout)
     PED_DOWNLOADS_DIR   holds the Sep 2026 filtered exports
                         (bills-filtered-2026-09-17.xlsx, tenders-filtered-2026-09-17.xlsx)

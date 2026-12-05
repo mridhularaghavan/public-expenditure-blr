@@ -89,7 +89,7 @@ SECTOR_OVERRIDES = HERE / "data/lists/sector_overrides.csv"
 AWARDED = HERE / "pipeline/nit_period_awarded"
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = HERE / "data/boundaries/opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
-EXPLAINERS = config.DATA_DIR / "explainers"
+EXPLAINERS = HERE / "explainers"            # in git since 5 Dec 2026
 
 FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 KPPP_URL = "https://tendersir.bengawalk.com/tender/"

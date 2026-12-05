@@ -19,7 +19,7 @@ and commit data/site with the code. This check then passes again.
 
 Needs the build inputs outside the repo (ped/config.py, PED_DATA_DIR):
 data/payments_live.parquet, data/tenders_2026-11-01.parquet,
-data/tenders.parquet and explainers/. Check with
+data/tenders.parquet. Check with
     python3 pipeline/data_manifest.py --verify --site
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ REPO = config.REPO
 SITE = Path("data/site")
 # Run in this order: map and promises read what build_site writes.
 BUILDERS = ["build_site.py", "build_map_index.py", "build_promises.py"]
-INPUTS = ["data/payments_live.parquet", "data/tenders_2026-11-01.parquet", "data/tenders.parquet", "explainers"]
+INPUTS = ["data/payments_live.parquet", "data/tenders_2026-11-01.parquet", "data/tenders.parquet"]
 
 # Runs a builder with date.today() fixed, so dated fields match the committed build.
 RUN_ON_DATE = """

@@ -44,3 +44,6 @@ data/boundaries/
 # (5 Dec 2026). Keep it off this site. web/.vercelignore must stay: Vercel
 # uses a project's own .vercelignore first, so this line never reaches web/.
 web/
+
+# explainer sources (Markdown and source PDFs); the site reads data/site/learn/
+explainers/
