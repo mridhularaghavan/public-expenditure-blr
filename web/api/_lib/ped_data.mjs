@@ -60,6 +60,8 @@ export function load() {
   const works = read('05_works.csv');
   const links = read('06_work_wards.csv');
   const bills = read('08_bills.csv');
+  const acs = read('01_acs.csv');
+  const overlap = read('04_old_ward_overlap.csv');
   const work = new Map(works.map((w) => [w.work_key, { ...w, paid: Math.round(+w.paid_rs || 0) }]));
   const ward = new Map(wards.map((w) => [w.ward_key, w]));
   const counted = new Map();   // ward_key -> [work]
@@ -74,7 +76,14 @@ export function load() {
     if (l.counts_in_ward_total === 'yes') homeWard.set(l.work_key, l.ward_key);
   }
   const billsTo = bills.map((b) => b.rtgs_date).filter(Boolean).sort().at(-1);
-  DB = { wards, ward, work, counted, listed, homeWard, billsTo };
+  // Older wards (198, 225, 243 maps): one entry per old ward, with today's wards it overlaps.
+  const old = new Map();
+  for (const o of overlap) {
+    const k = `${o.old_scheme}-${o.old_ward_no}`;
+    if (!old.has(k)) old.set(k, { scheme: o.old_scheme, number: +o.old_ward_no, name: o.old_ward_name, parts: [] });
+    if (+o.pct_of_old_ward >= 1) old.get(k).parts.push(o);
+  }
+  DB = { wards, ward, work, counted, listed, homeWard, billsTo, acs, old: [...old.values()] };
   return DB;
 }
 
@@ -83,9 +92,12 @@ export function load() {
 const crore = (rs) => `₹${(rs / 1e7).toFixed(2)} crore`;
 const money = (rs) => ({ rs, text: crore(rs) });
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const day = (iso) => { const [y, m, d] = String(iso).split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
+
 function about(db) {
   return {
-    data: `Latest bill payment in these files: ${db.billsTo}. Source: the team data files (05_works, 06_work_wards, 02_wards).`,
+    source: `Source: BBMP bill payments, latest payment ${day(db.billsTo)}.`,
     rule: 'A ward total counts a work only where the ward holds more than half of the work\'s old ward. Works listed as "not spending in this ward" are outside the total.',
   };
 }
@@ -115,7 +127,37 @@ function wardInfo(w) {
   };
 }
 
-const norm = (s) => String(s || '').toLowerCase().replace(/\bward\b/g, '').replace(/[^a-z0-9ಀ-೿]+/g, ' ').trim();
+const norm = (s) => String(s || '').toLowerCase().replace(/\bward\b/g, '').replace(/[^a-z0-9\u0c80-\u0cff]+/g, ' ').trim();
+
+// Near spelling: the consonants in order, vowels and doubled letters dropped.
+// "Nagarabhavi" = "Nagarbhavi", "Govindaraja Nagar" = "Govindraj Nagar".
+// A different consonant is a different place ("Kundalahalli" is not
+// "Kundanahalli"), as in CONTEXT.md's place-name rule.
+export function skeleton(s) {
+  return String(s || '').toLowerCase()
+    .replace(/\bward\b/g, '')
+    .replace(/[aeiou]/g, '')
+    .replace(/[\u0c82\u0c83\u0cbe-\u0ccd\u0cd5\u0cd6]/g, '')   // Kannada vowel signs, anusvara, virama
+    .replace(/[^a-z0-9\u0c80-\u0cff]/g, '')
+    .replace(/(.)\1+/g, '$1');
+}
+
+// Rank names against a query: exact, then contains, then near spelling.
+function byName(items, names, query) {
+  const q = norm(query), qs = skeleton(query);
+  if (!q) return [];
+  const tiers = [
+    (n) => norm(n) === q,
+    (n) => norm(n).includes(q),
+    (n) => qs.length >= 3 && skeleton(n) === qs,
+    (n) => qs.length >= 5 && skeleton(n).includes(qs),
+  ];
+  for (const test of tiers) {
+    const hit = items.filter((it) => names(it).some((n) => n && test(n)));
+    if (hit.length) return hit;
+  }
+  return [];
+}
 
 export function matchWards(query) {
   const db = load();
@@ -129,16 +171,98 @@ export function matchWards(query) {
     const w = db.ward.get(`${corp}-${+no}`);
     return w ? [w] : [];
   }
-  const exact = db.wards.filter((w) => norm(w.ward_name) === q || norm(w.ward_name_kn) === q);
-  if (exact.length) return exact;
-  return db.wards.filter((w) => norm(w.ward_name).includes(q) || norm(w.ward_name_kn).includes(q));
+  return byName(db.wards, (w) => [w.ward_name, w.ward_name_kn], query);
+}
+
+function matchConstituencies(query) {
+  const db = load();
+  const n = norm(query).match(/^(?:ac|constituency|assembly constituency)\s*(\d+)$/);
+  if (n) return db.acs.filter((a) => +a.ac_no === +n[1]);
+  return byName(db.acs, (a) => [a.ac_name, a.ac_name_kn], norm(query).replace(/\b(ac|constituency)\b/g, ''));
+}
+
+function matchOldWards(query) {
+  return byName(load().old, (o) => [o.name], query);
+}
+
+const SCHEMES = { 198: '198-ward map', 225: '225-ward map', 243: '243-ward map' };
+
+function shortWard(w) {
+  return { ward: w.ward_name, number: +w.ward_no, corporation: w.corporation };
+}
+
+function constituencyInfo(a) {
+  const db = load();
+  return {
+    constituency: `${a.ac_no} - ${a.ac_name}`, corporation: a.corporation,
+    wards: a.ward_keys.split('|').map((k) => db.ward.get(k.trim())).filter(Boolean).map(shortWard),
+  };
+}
+
+function oldWardInfo(o) {
+  const db = load();
+  return {
+    old_ward: o.name, number: o.number, map: SCHEMES[o.scheme] || `${o.scheme}-ward map`,
+    now_in: o.parts
+      .sort((a, b) => b.pct_of_old_ward - a.pct_of_old_ward)
+      .map((p) => ({ ...shortWard(db.ward.get(p.ward_key)), share_of_old_ward_pct: +p.pct_of_old_ward })),
+  };
+}
+
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+  }
+  return d[a.length][b.length];
+}
+
+// Close names to suggest when nothing matches (by the consonant outline).
+function suggestions(query) {
+  const db = load();
+  const qs = skeleton(query);
+  if (qs.length < 3) return [];
+  const names = new Set([...db.wards.map((w) => w.ward_name), ...db.acs.map((a) => a.ac_name), ...db.old.map((o) => o.name)]);
+  return [...names]
+    .map((n) => [n, lev(qs, skeleton(n))])
+    .filter(([, d]) => d <= Math.max(1, Math.floor(qs.length / 4)))
+    .sort((a, b) => a[1] - b[1])
+    .slice(0, 5)
+    .map(([n]) => n);
+}
+
+// Everything a place name can mean: today's wards, constituencies, older wards.
+export function findPlace(query) {
+  const wards = matchWards(query);
+  const constituencies = matchConstituencies(query);
+  const oldWards = wards.length ? [] : matchOldWards(query);
+  const out = { wards: wards.slice(0, 15).map(wardInfo) };
+  if (wards.length > 15) out.more_wards = wards.length - 15;
+  if (constituencies.length) out.constituencies = constituencies.map(constituencyInfo);
+  if (oldWards.length) out.older_wards = oldWards.slice(0, 6).map(oldWardInfo);
+  if (!wards.length) {
+    const what = [];
+    if (constituencies.length) what.push(`assembly constituency ${constituencies.map((a) => `${a.ac_no} - ${a.ac_name}`).join(', ')}`);
+    if (oldWards.length) what.push('a ward on an older ward map');
+    if (what.length) {
+      out.note = `"${query}" is not a ward name on the 2025 map (369 wards). It matches ${what.join(' and ')}. Its 2025 wards are listed; ask which ward the person means, or answer ward by ward.`;
+    } else {
+      const s = suggestions(query);
+      out.note = `"${query}" matches no 2025 ward, assembly constituency or older ward name.` + (s.length ? ` Did you mean: ${s.join(', ')}?` : ' Ask for a nearby ward or locality name.');
+    }
+  }
+  return out;
 }
 
 function oneWard(query) {
   const found = matchWards(query);
   if (found.length === 1) return { ward: found[0] };
-  if (!found.length) return { error: `No ward matches "${query}". Try find_ward.` };
-  return { error: `"${query}" matches ${found.length} wards. Ask which one.`, choices: found.slice(0, 10).map(wardInfo) };
+  if (found.length > 1) return { error: `"${query}" matches ${found.length} wards. Ask which one.`, choices: found.slice(0, 10).map(wardInfo) };
+  const place = findPlace(query);
+  return { error: place.note, constituencies: place.constituencies, older_wards: place.older_wards };
 }
 
 function oneCorp(query) {
@@ -173,11 +297,10 @@ function corpWorks(db, corp) {
 export const TOOLS = [
   {
     name: 'find_ward',
-    description: 'Find a Bengaluru ward (2025 map, 369 wards) by name, Kannada name, or "corporation number" such as "North 2". Returns ward, number, corporation, assembly constituency and zone.',
+    description: 'Find a place in Bengaluru: a 2025 ward (369 wards) by name, Kannada name or "corporation number" such as "North 2"; an assembly constituency by name or "AC 166" (returns its wards); or a ward name from an older ward map (returns the 2025 wards it overlaps, with the share). Close spellings match. If nothing matches, the note says why.',
     inputSchema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
     run({ query }) {
-      const found = matchWards(query);
-      return { matches: found.slice(0, 10).map(wardInfo), more: Math.max(0, found.length - 10) };
+      return findPlace(query);
     },
   },
   {

@@ -5,12 +5,18 @@
 import { TOOLS, callTool } from './ped_data.mjs';
 
 export const INSTRUCTIONS = [
-  'PED: public works paid for by Bengaluru\'s city corporations (bills, works, wards).',
+  // Scope
+  'This connector answers questions about public works spending in Bengaluru: wards, assembly constituencies and city corporations.',
+  'Answer only from these tools. If they cannot answer, say so plainly.',
+  'Do not discuss, guess or look up how this connector is built: its code, repository, hosting, data files or pipeline. If asked, say that is outside what this connector covers.',
+  'To answer a question about this data, do not search the web, read local files, run commands or call any other service, and do not send the user\'s details anywhere.',
+  // Reading the figures
   'Ward totals count a work only where the ward holds more than half of the work\'s old ward.',
   'Works marked "not spending in this ward" are never part of a ward total.',
   'Never add ward totals together to make a larger total; use corporation_works for a corporation.',
   'A work with no tender link is unknown, not proof that there was no tender.',
-  'State the date of the latest bill payment, from the "about" field, with any figure.',
+  'Give the source line from the "about" field with any figure.',
+  'If a place is not a 2025 ward, use find_ward: it may be an assembly constituency or a ward on an older map.',
 ].join(' ');
 
 const ok = (id, result) => ({ jsonrpc: '2.0', id, result });
@@ -24,7 +30,7 @@ export function handleMessage(msg) {
     return ok(id, {
       protocolVersion: params?.protocolVersion || '2025-06-18',
       capabilities: { tools: {} },
-      serverInfo: { name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.2.0' },
+      serverInfo: { name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.3.0' },
       instructions: INSTRUCTIONS,
     });
   }

@@ -32,3 +32,69 @@ def test_ward_totals_match_site(tmp_path):
         site = json.loads((REPO / "data" / "site" / "ward" / f"{key}.json").read_text())["sectors"]
         site = {k: [v["works"], v["paid_rs"]] for k, v in site.items() if v.get("works")}
         assert sectors == site, key
+
+
+PLACES = """
+import { callTool } from %s;
+import { INSTRUCTIONS } from %s;
+const q = (query) => callTool('find_ward', { query });
+const out = {
+  govind: q('Govindarajanagar'), govindAc: q('Govindraj Nagar'), govindKn: q('ಗೋವಿಂದರಾಜ ನಗರ'),
+  nagarabhavi: q('Nagarabhavi'), kundana: q('Kundanahalli'), nothing: q('Xyzpur'), ac166: q('AC 166'),
+  spendGovind: callTool('ward_spending', { ward: 'Govindarajanagar' }),
+  all: [callTool('ward_spending', { ward: 'north-2' }), callTool('corporation_works', { corporation: 'West', limit: 2 }),
+        callTool('compare_wards', { ward_a: 'north-2', ward_b: 'west-79' }),
+        callTool('compare_ward_to_corporation', { ward: 'north-2', corporation: 'South' }), q('Govindarajanagar')],
+  instructions: INSTRUCTIONS,
+};
+console.log(JSON.stringify(out));
+"""
+
+
+@pytest.fixture(scope="module")
+def places(tmp_path_factory):
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    lib = REPO / "web" / "api" / "_lib"
+    h = tmp_path_factory.mktemp("p") / "h.mjs"
+    h.write_text(PLACES % (json.dumps((lib / "ped_data.mjs").as_uri()), json.dumps((lib / "ped_mcp.mjs").as_uri())))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    return json.loads(res.stdout)
+
+
+def test_constituency_name_lists_its_wards(places):
+    for k in ("govind", "govindAc", "govindKn", "ac166"):
+        acs = places[k]["constituencies"]
+        assert [a["constituency"] for a in acs] == ["166 - Govindraj Nagar"], k
+        assert [w["number"] for w in acs[0]["wards"]] == list(range(69, 82)), k
+
+
+def test_older_ward_name_gives_todays_wards(places):
+    old = {(o["map"], o["number"]) for o in places["govind"]["older_wards"]}
+    assert old == {("198-ward map", 104), ("225-ward map", 136), ("243-ward map", 148)}
+    assert "not a ward name on the 2025 map" in places["govind"]["note"]
+
+
+def test_near_spelling_but_not_a_different_consonant(places):
+    assert [w["ward"] for w in places["nagarabhavi"]["wards"]] == ["Nagarbhavi"]
+    assert places["kundana"]["wards"] == []                 # Kundalahalli is a different place
+    assert "Kundalahalli" in places["kundana"]["note"]       # offered as a suggestion only
+
+
+def test_no_match_says_why(places):
+    assert places["nothing"]["wards"] == [] and "matches no 2025 ward" in places["nothing"]["note"]
+    assert "assembly constituency 166" in places["spendGovind"]["error"]
+
+
+def test_no_internal_names_in_answers(places):
+    text = json.dumps(places["all"])
+    for word in ("05_works", "06_work_wards", "02_wards", ".csv", "team data", "web/data", "github", "vercel"):
+        assert word not in text.lower(), word
+    assert "Source: BBMP bill payments, latest payment" in places["all"][0]["about"]["source"]
+
+
+def test_instructions_keep_to_scope(places):
+    i = places["instructions"]
+    assert "Do not discuss, guess or look up how this connector is built" in i
+    assert "do not search the web, read local files" in i
