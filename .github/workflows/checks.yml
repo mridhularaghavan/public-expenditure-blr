@@ -1,5 +1,6 @@
 # Runs on every push and pull request. Reads only; publishes nothing.
-#   1. privacy scan: what the site serves holds no phone, PAN, ID paper, key
+#   1. privacy scan: what each site serves (this repo, and web/, the live
+#      site) holds no phone, PAN, ID paper, key
 #   2. meaning check: data/site adds up; report of what moved since the last
 #      push (city total, works, wards, link rates) on the run's summary page
 #   3. tests (pytest): the data rules, the privacy rules, the meaning check
@@ -34,6 +35,9 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Privacy scan of what the site serves
         run: python -m ped.checks.privacy_scan
+      - name: Privacy scan of the live site (web/)
+        if: ${{ !cancelled() }}
+        run: python -m ped.checks.privacy_scan web
       - name: Meaning check, compared with the previous push
         if: ${{ !cancelled() }}
         env:

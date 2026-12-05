@@ -22,9 +22,11 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -99,8 +101,25 @@ def served_files(root: Path) -> list[str]:
     tracked = subprocess.run(git + ["ls-files", "-z"], capture_output=True, check=True).stdout.decode().split("\0")
     kept_off = set()
     if (root / ".vercelignore").exists():
-        out = subprocess.run(git + ["ls-files", "-z", "-i", "-c", "--exclude-from=.vercelignore"],
-                             capture_output=True, check=True, cwd=root).stdout.decode()
+        # git reads --exclude-from patterns from the repo's top folder. For a
+        # site in a subfolder (web/), anchor patterns that name a path to it.
+        top = Path(subprocess.run(git + ["rev-parse", "--show-toplevel"], capture_output=True, check=True,
+                                  text=True).stdout.strip()).resolve()
+        sub = root.relative_to(top).as_posix()
+        lines = []
+        for line in (root / ".vercelignore").read_text().splitlines():
+            t = line.strip()
+            if sub != "." and t and not t.startswith("#") and "/" in t.rstrip("/"):
+                neg, t = ("!", t[1:]) if t.startswith("!") else ("", t)
+                t = f"{neg}/{sub}/{t.lstrip('/')}"
+            lines.append(t)
+        with tempfile.NamedTemporaryFile("w", suffix=".ignore", delete=False) as f:
+            f.write("\n".join(lines) + "\n")
+        try:
+            out = subprocess.run(git + ["ls-files", "-z", "-i", "-c", f"--exclude-from={f.name}"],
+                                 capture_output=True, check=True).stdout.decode()
+        finally:
+            os.unlink(f.name)
         kept_off = set(out.split("\0"))
     return sorted(f for f in tracked if f and f not in kept_off)
 

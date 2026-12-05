@@ -86,6 +86,27 @@ def test_forbidden_files_and_clean_folder():
         assert [f.rule for f in scan(root)] == ["file"]
 
 
+def test_site_in_a_subfolder_uses_its_own_ignore_file():
+    # The live site is web/, a Vercel project of its own. The repo-root
+    # .vercelignore keeps web/ off the other site; it must not hide web/'s
+    # files from web/'s own scan. Patterns with a path anchor to web/.
+    import subprocess
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        files = {".vercelignore": "web/\n", "index.html": "x", "web/.vercelignore": "*.py\nwork/skip.json\n",
+                 "web/index.html": "x", "web/fill.py": "x", "web/work/a.json": "{}", "web/work/skip.json": "{}"}
+        for f, t in files.items():
+            (root / f).parent.mkdir(parents=True, exist_ok=True)
+            (root / f).write_text(t)
+        git = ["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "t"], check=True)
+        from ped.checks.privacy_scan import served_files
+        assert served_files(root / "web") == [".vercelignore", "index.html", "work/a.json"]
+        assert not any(f.startswith("web/") for f in served_files(root))
+
+
 def test_mobile_only_in_contractor_fields():
     from ped.privacy import mobile_only
     assert mobile_only("9876501234") and mobile_only(" +91 98765 01234 ")
