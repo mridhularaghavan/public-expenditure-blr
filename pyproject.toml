@@ -1,0 +1,20 @@
+# Tool settings only. This repo is not an installable package.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]          # so tests can "from ped import ..." from the repo root
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"    # matches .python-version
+line-length = 120
+extend-exclude = [
+    "out", "data",          # outputs, not code
+    "ped/lists/v1",         # frozen copies of the v1 list builders: never edit
+]
+
+[tool.ruff.lint]
+# Start small: real mistakes only. F = pyflakes (unused or undefined names,
+# repeated dict keys); E9 = files that do not parse. Style rules (semicolons,
+# long lines) are left out for now: 300+ hits, none of them a bug.
+select = ["E9", "F"]
