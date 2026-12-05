@@ -1,7 +1,7 @@
 # PED: proposed folder structure
 
-Proposal, not yet done (5 Dec 2026). Moves happen in P2, one small PR at a
-time. Each move passes only when the refactor check shows the site unchanged:
+Proposal (5 Dec 2026); moves 1 and 2 done, move 3 paused. Moves happen one
+small commit at a time. Each move passes only when the refactor check shows the site unchanged:
 `python3 -m ped.checks.golden_build`.
 
 ## The rule: one home per kind of file
@@ -99,9 +99,16 @@ ped-map/
   today. After the move they use `ped/extract/runs/<name>.py`, with outputs in
   `data/extracted/<name>/`. `CLAUDE.md` needs a matching edit.
 
-## Suggested move order
-1. `docs/`
-2. `data/corrections/`
-3. `ped/`, one area at a time (build, geo, lists, link, export, extract)
-4. `cache/`
+## Move order and status
+1. `docs/`: DONE 5 Dec 2026 (two notes cited by site text stay at the top).
+2. `data/corrections/`: DONE 5 Dec 2026.
+3. `ped/`, one area at a time (build, geo, lists, link, export, extract):
+   **PAUSED 5 Dec 2026.** The 20 top-level scripts are named in CLAUDE.md,
+   CONTEXT.md, NUMBERS.md, the docs and the public wiki's architecture page,
+   and moving the ones people run changes their commands. `python3 -m
+   ped.build` already hides where the build scripts live. Revisit with the
+   team; the smallest step is moving the 6 helpers that only other scripts
+   import (review_gate, title_clean, twin_sectors, normalise_names,
+   place_awarded, build_places).
+4. `cache/`: not started.
 5. The older site, last, and only after its Vercel setting is agreed.
