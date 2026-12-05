@@ -177,7 +177,9 @@ mirror by Vivek Matthew, and Road History PDFs.
 (53,934 placeholders). Tender links 0. Locations ward-level. Status: 7,346
 completed, 42 in progress, 815 unknown. This build predates the findings below.
 
-**Live site (checked 31 Oct 2026)** — https://public-expenditure.vercel.app, repo `ped-map/`.
+**Older site (checked 31 Oct 2026)** — https://public-expenditure.vercel.app, repo `ped-map/`.
+The live site shared with everyone is https://public-expenditure-blr.vercel.app,
+from `ped-map/web/` (since 5 Dec 2026; before that the `new-ped` repo).
 **Road-centric, and uses the section-3 street id.** `ped-map/data/roads.json`
 (built 29 Oct 2026): 847 works (737 on the v1 road list), 10,235 segments,
 **6,663 roads** in 177 wards. Road identity: 1,110 by BBMP street id, 97

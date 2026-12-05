@@ -98,9 +98,17 @@ every reply, every session.**
   with 401. A failed fetch still updates `.git/FETCH_HEAD`'s time. So never
   read `origin/main` as the remote's state; ask Mridhula to Fetch in GitHub
   Desktop first.
-- The repo deploys to Vercel. `.vercelignore` keeps `*.md`, `*.py` and
-  `pipeline/` off the public site. Never commit `job_codes.parquet`
-  (contractor phones and emails).
+- **The repo deploys two Vercel sites from `main`** (since 5 Dec 2026):
+  - **https://public-expenditure-blr.vercel.app** = the live site shared
+    with everyone. Files in `web/`; Vercel root folder `web/`. Moved from
+    the `new-ped` repo (branch `new-priya`), which is history: never edit
+    it. `web/vercel.json` and `web/.vercelignore` must stay; without them
+    the site takes the root settings and work pages give 404. Refresh its
+    data: `build_site.py`, then `python3 web/fill_ours.py`.
+  - **https://public-expenditure.vercel.app** = the older ward-first site
+    (`index.html`, `site/`, `wiki/`). Kept; ideas from it may carry over.
+- Root `.vercelignore` keeps `*.md`, `*.py`, `pipeline/` and `web/` off the
+  older site. Never commit `job_codes.parquet` (contractor phones and emails).
 
 ## Quoted numbers — `ped-map/NUMBERS.md` is the only source
 - Mridhula quotes these to people outside. **Never give a count that is not
