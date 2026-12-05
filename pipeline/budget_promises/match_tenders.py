@@ -102,9 +102,10 @@ def main(corp):
         ans = json.loads(raw.read_text())
     else:
         client = genai.Client(api_key=extract_cc.load_key())
+        prompt = PROMPT.format(corp=corp, promises=plines, tenders=tlines, speech=SPEECH)
         for attempt in range(3):
             r = client.models.generate_content(
-                model=MODEL, contents=PROMPT.format(corp=corp, promises=plines, tenders=tlines, speech=SPEECH),
+                model=MODEL, contents=prompt,
                 config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0,
                                                    max_output_tokens=65000))
             try:
@@ -114,7 +115,8 @@ def main(corp):
                 print("  retry: answer not valid JSON:", e, file=sys.stderr)
         else:
             sys.exit(f"{corp}: no valid answer after 3 tries")
-        ans = {"model": MODEL, "text": r.text, "usage": r.usage_metadata.model_dump() if r.usage_metadata else None}
+        ans = {"model": MODEL, "prompt_sha": models.stamp(MODEL, prompt)["prompt_sha"],
+               "text": r.text, "usage": r.usage_metadata.model_dump() if r.usage_metadata else None}
         raw.write_text(json.dumps(ans, ensure_ascii=False, indent=1))
     res = {x["promise_id"]: x for x in json.loads(ans["text"])["results"]}
     tix = t.set_index("tid")

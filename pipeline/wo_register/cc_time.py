@@ -1,4 +1,8 @@
-"""Time on the completion certificate (WB-CC): stipulated days 9(A), delay 9(B), and the dates.
+"""FINISHED RUN (Oct 2026). Kept as a record of how the work-order register was read.
+Not on ped.extract: it retries and counts tokens its own way. A new read
+of these documents should be a run script on ped.extract.gemini.ask_json.
+
+Time on the completion certificate (WB-CC): stipulated days 9(A), delay 9(B), and the dates.
 
 Same table, same pass: the money columns too. Arithmetic decides what is believed:
   stipulated   = scheduled completion - scheduled start   (within 3 days)

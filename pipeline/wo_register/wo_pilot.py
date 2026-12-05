@@ -1,4 +1,8 @@
-"""50-job vision pilot: official work-order number from WO-7 (Work Order) and WO-6 (Agreement).
+"""FINISHED RUN (Oct 2026). Kept as a record of how the work-order register was read.
+Not on ped.extract: it retries and counts tokens its own way. A new read
+of these documents should be a run script on ped.extract.gemini.ask_json.
+
+50-job vision pilot: official work-order number from WO-7 (Work Order) and WO-6 (Agreement).
 
     python3 wo_pilot.py fetch     pick 50 jobs, download their WO-6 / WO-7
     python3 wo_pilot.py vision    read first pages with Gemini, log tokens

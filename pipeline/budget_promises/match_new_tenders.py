@@ -23,6 +23,7 @@ from match_tenders import HERE, MODEL, SHARED, NUMBER_ONLY, extract_cc
 
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import models  # noqa: E402
 DATA = config.DATA_DIR / "data"
 OLD = DATA / "tenders_2026-10-29.parquet"
 NEW = DATA / "tenders_2026-11-01.parquet"
@@ -100,9 +101,10 @@ def main():
             ans = json.loads(raw.read_text())
         else:
             client = client or genai.Client(api_key=extract_cc.load_key())
+            prompt = PROMPT.format(corp=corp, promises=plines, tenders=tlines)
             for _ in range(3):
                 r = client.models.generate_content(
-                    model=MODEL, contents=PROMPT.format(corp=corp, promises=plines, tenders=tlines),
+                    model=MODEL, contents=prompt,
                     config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0,
                                                        max_output_tokens=30000))
                 try:
@@ -112,7 +114,8 @@ def main():
                     print("  retry:", e, file=sys.stderr)
             else:
                 sys.exit(f"{corp}: no valid answer")
-            ans = {"model": MODEL, "text": r.text, "usage": r.usage_metadata.model_dump() if r.usage_metadata else None}
+            ans = {"model": MODEL, "prompt_sha": models.stamp(MODEL, prompt)["prompt_sha"],
+                   "text": r.text, "usage": r.usage_metadata.model_dump() if r.usage_metadata else None}
             raw.write_text(json.dumps(ans, ensure_ascii=False, indent=1))
         tix = tc.set_index("tid")
         wix = works.set_index("promise_id")

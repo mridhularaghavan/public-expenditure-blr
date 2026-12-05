@@ -90,7 +90,7 @@ commit and push  ─►  GitHub checks  ─►  Vercel deploys both sites
 | Order | Step | Done when |
 |---|---|---|
 | 1 | **One build command**, `python3 -m ped.build`. DONE 5 Dec 2026 | A data refresh is one command |
-| 2 | **Shared extraction library**. Started 5 Dec 2026: `ped/extract/gemini.py` (`ask_json`) serves the 7 run scripts. Next: the older scripts (`extract_cc`, `extract_sanction`, `tender_link`, `wo_register`, `budget_promises`), the download-and-read loop, prompts and schemas | Each run script is thin; every new read carries `model` and `prompt_sha` |
+| 2 | **Shared extraction library**. 5 Dec 2026: `ped/extract/gemini.py` (`ask_json`) serves 10 scripts (7 run scripts, `extract_cc`, `extract_sanction`, `tender_link`). `budget_promises` keeps its own calls (text prompts, cached replies) and now saves `prompt_sha`. `wo_register` is a finished run, left as it was. Next: the download-and-read loop, prompts and schemas in their own files | Each run script is thin; every new read carries `model` and `prompt_sha` |
 | 3 | **Folder tidy-up**, moves only (see `docs/folder-structure.md`) | Refactor check identical after each move |
 | 4 | **Contributor guide**: setup, data, build, rules | A new engineer rebuilds the site from the guide alone |
 | 5 | **Small fixes**. DONE 5 Dec 2026: lint findings, the promise reviewed twice, bill dedupe in `build_delivery.py`, one length rule, the template's JSON repair | — |

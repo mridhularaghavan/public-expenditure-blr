@@ -1,4 +1,8 @@
-"""Full WO-7 vision pass: work-order number + tender number, all road jobs with documents.
+"""FINISHED RUN (Oct 2026). Kept as a record of how the work-order register was read.
+Not on ped.extract: it retries and counts tokens its own way. A new read
+of these documents should be a run script on ped.extract.gemini.ask_json.
+
+Full WO-7 vision pass: work-order number + tender number, all road jobs with documents.
 
 Download -> sha dedupe -> render 2 pages -> Gemini -> delete PDF and PNGs (disk is nearly full).
 Resumable: full_state.jsonl, one line per file. Reuses the 50-job pilot readings.

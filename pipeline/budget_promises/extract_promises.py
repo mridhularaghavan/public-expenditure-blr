@@ -104,13 +104,15 @@ def main():
                 ans = json.loads(raw_path.read_text())
             else:
                 body = "\n".join(f"=== PAGE {p} ===\n{t}" for p, t in chunk)
+                prompt = PROMPT.format(corp=corp, pages=body)
                 for attempt in range(4):
                     try:
                         r = client.models.generate_content(
-                            model=MODEL, contents=PROMPT.format(corp=corp, pages=body),
+                            model=MODEL, contents=prompt,
                             config=types.GenerateContentConfig(response_mime_type="application/json",
                                                                temperature=0, max_output_tokens=16000))
-                        ans = {"model": MODEL, "pages": [p for p, _ in chunk], "text": r.text,
+                        ans = {"model": MODEL, "prompt_sha": models.stamp(MODEL, prompt)["prompt_sha"],
+                               "pages": [p for p, _ in chunk], "text": r.text,
                                "usage": r.usage_metadata.model_dump() if r.usage_metadata else None}
                         json.loads(r.text)
                         break
