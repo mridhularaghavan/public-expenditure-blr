@@ -51,6 +51,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
 from ped import models  # noqa: E402
+from ped.extract import gemini  # noqa: E402
 
 
 def _path(var: str, default: Path) -> Path:
@@ -381,37 +382,11 @@ def render_pages(src: Path, key: str) -> list[Path]:
 
 
 def ask(pages: list[Path]) -> dict:
-    from google.genai import types
-    model = models.model()
-    parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")
-             for p in pages]
-    parts.append(types.Part.from_text(text=VISION_PROMPT))
-    # Without a timeout one hung request stalls the whole run silently. The
-    # first attempt of this pass did exactly that: 0% CPU for an hour.
-    cfg = dict(response_mime_type="application/json",
-               temperature=0, max_output_tokens=2000)
-    try:
-        cfg["http_options"] = types.HttpOptions(timeout=180_000)
-    except AttributeError:
-        pass                      # older SDK: no per-request timeout to set
-
-    last = None
-    for attempt in range(3):
-        try:
-            r = client().models.generate_content(
-                model=model, contents=parts,
-                config=types.GenerateContentConfig(**cfg))
-            rec = json.loads(r.text)
-            return rec if isinstance(rec, dict) else {}
-        except json.JSONDecodeError as e:
-            last = f"non-JSON: {e}"
-        except Exception as e:
-            last = str(e)
-            if any(t in last for t in ("429", "RESOURCE_EXHAUSTED", "503", "500")):
-                time.sleep(5 * (attempt + 1))
-                continue
-            break
-    raise RuntimeError(last or "unknown failure")
+    # A 180 s timeout: without one, one hung request stalled a whole run
+    # silently (0% CPU for an hour). Retries on 429/503/500 only, as before.
+    rec, _, _ = gemini.ask_json(pages, VISION_PROMPT, client=client, max_tokens=2000, timeout_ms=180_000,
+                                retry_on=("429", "RESOURCE_EXHAUSTED", "503", "500"))
+    return rec
 
 
 def cmd_vision(_a) -> None:
@@ -437,6 +412,7 @@ def cmd_vision(_a) -> None:
         try:
             pages = render_pages(files[0], k)
             got = ask(pages)
+            got.update(models.last_stamp())   # model and prompt_sha of this read
         except Exception as e:
             rec["vision"] = {"error": str(e)[:200]}
             tally["error"] += 1
@@ -530,6 +506,7 @@ def cmd_deep(_a) -> None:
         try:
             pages = render_deep(files[0], k)
             got = ask(pages)
+            got.update(models.last_stamp())   # model and prompt_sha of this read
         except Exception as e:
             rec["deep"] = {"error": str(e)[:200]}
             tally["error"] += 1
