@@ -70,8 +70,15 @@ for f in glob.glob(str(SITE / 'ward/*.json')):
     d = json.loads(Path(f).read_text())
     ww[gu[d['key']]] = [idx[x['key']] for x in d['works'] if x['majority']]
 assert len(ww) == 369
+# also listed, never counted: works the ward holds 10% or more of, but not more than half
+# ("List only", agreed with Mridhula 5 Dec 2026). Totals stay on the 10 Nov rule above.
+LIST_PCT = 10
+wp = {}
+for f in glob.glob(str(SITE / 'ward/*.json')):
+    d = json.loads(Path(f).read_text())
+    wp[gu[d['key']]] = [idx[x['key']] for x in d['works'] if not x['majority'] and x['share'] >= LIST_PCT]
 
-D.update(fw=fw, ctr=ctr, ext=ext, ww=ww)
+D.update(fw=fw, ctr=ctr, ext=ext, ww=ww, wp=wp)
 new = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 s = s[:m.start(2)] + new + s[m.end(2):]
 
@@ -680,6 +687,36 @@ rep("Vote for the projects that matter most to you. How votes reach the city cor
     "Vote for the projects that matter most to you. Votes are anonymous: one vote per project on each device. How votes reach the city corporation is being worked out by the programme team.")
 rep("<section id=\"ds-privacy\"><h2>Terms and location privacy</h2>",
     "<section id=\"ds-privacy\"><h2>Terms and location privacy</h2><p><b>Your votes and ratings.</b> They are anonymous: we do not ask who you are. Each device can vote once for each project. Votes and ratings are a concept for now: they are not sent to us.</p>")
+
+# ---------- 19. works from older wards that partly overlap: listed, not counted (agreed 5 Dec 2026) ----------
+# Wording reused from the older site (site/views/ward.js, Mridhula's 17 Nov 2026 text). Totals, KPIs and the
+# sector chart still use only the works the ward holds more than half of.
+rep("function wardWorks(u){return (D.ww[u]||[]).map(function(i){return K[i]})}",
+    "function wardWorks(u){return (D.ww[u]||[]).map(function(i){return K[i]})}\n"
+    "var plist=[],showAllP=false;function wardPart(u){return (D.wp[u]||[]).map(function(i){return K[i]})}")
+rep("function open(g,how){cur=g;list=wardWorks(g.u);", "function open(g,how){cur=g;list=wardWorks(g.u);plist=wardPart(g.u);showAllP=false;")
+rep("var rows=list.filter(function(k){return (tab==='past'?k.fin:!k.fin)&&(!fSec||k.sec===fSec)&&(!fQ||(k.n+' '+k.ct+' '+k.j).toLowerCase().indexOf(fQ)>-1)});",
+    "var FL=function(k){return (tab==='past'?k.fin:!k.fin)&&(!fSec||k.sec===fSec)&&(!fQ||(k.n+' '+k.ct+' '+k.j).toLowerCase().indexOf(fQ)>-1)},rows=list.filter(FL),prows=plist.filter(FL);")
+rep("if(!rows.length){var other=list.filter(", "if(!rows.length&&!prows.length){var other=list.concat(plist).filter(")
+rep("host.innerHTML='<div class=\"tw\"><table class=\"tt2\">", "var TB=function(R){return '<div class=\"tw\"><table class=\"tt2\">")
+rep("shown.map(function(k){var g=geo[k.j]", "R.map(function(k){var g=geo[k.j]")
+NONE_OWN = ("'We cannot confidently assign any recorded work mainly to today’s '+cur.nm+' boundary. However, '"
+            "+plural(plist.length,'work')+' recorded under older wards may partly cover this area.'")
+rep("'</tbody></table></div>'+\n   '<button class=\"btn sm more\" type=\"button\" id=\"more\" hidden></button>'+LETTER(cc);",
+    "'</tbody></table></div>'};\n"
+    "  var pv=prows.reduce(function(a,k){return a+(k.paid||0)},0),pshown=showAllP?prows:prows.slice(0,lim);\n"
+    "  host.innerHTML=(rows.length?TB(shown):'<div class=\"empty\">'+(list.length?'<h3>No '+(tab==='past'?'completed':'ongoing')+' works '+(fSec||fQ?'match this filter':'on record here')+'.</h3>'"
+    ":'<p>'+" + NONE_OWN + "+'</p>')+'</div>')+'<button class=\"btn sm more\" type=\"button\" id=\"more\" hidden'+(rows.length?'':' style=\"display:none\"')+'></button>'"
+    "+(prows.length?'<h3 class=\"ph\">'+(list.length?'From old wards that partly overlap this ward':'From older wards that partly overlap')+' — '+prows.length+'</h3>'"
+    "+'<p class=\"fine\">'+rs(pv)+' full package value of works that partly overlap, not spending in this ward</p>'+TB(pshown)"
+    "+'<button class=\"btn sm more\" type=\"button\" id=\"pmore\" hidden></button>':'')+LETTER(cc);")
+rep("var mb=$('#more');mb.addEventListener('click',function(){showAll=!showAll;render()});",
+    "var mb=$('#more');mb.addEventListener('click',function(){showAll=!showAll;render()});\n"
+    "  var pb=$('#pmore');if(pb){pb.hidden=prows.length<=lim;if(pb.hidden)pb.style.display='none';pb.textContent=showAllP?'Show fewer':'Show all '+prows.length+' tenders';"
+    "pb.addEventListener('click',function(){showAllP=!showAllP;render()})}")
+rep("var k=list.filter(function(x){return x.j===openJ})[0]", "var k=list.concat(plist).filter(function(x){return x.j===openJ})[0]")
+rep("'No bills on record for this ward.'", "(plist.length?" + NONE_OWN + ":'No bills on record for this ward.')")
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}h3.ph{margin:22px 0 4px}')
 
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))
