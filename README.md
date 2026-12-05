@@ -10,11 +10,13 @@ contractors, and the documents behind them.
 
 ## Why this exists
 
-Bengaluru publishes road-works data across several portals. Nothing links a
-tender, a payment, a contractor and a location into one view. A resident
-cannot ask "what happened on my road?" and get an answer.
+Bengaluru publishes public-works data across several portals. Nothing links a
+tender, a payment, a contractor and a place into one view. A resident cannot
+ask "what was spent in my ward?" and get an answer.
 
-The answer is a **road**, not a work order. That is the whole design.
+Start with a **ward** or a question. See which works were paid for, who was
+paid, whether completion is recorded, and which works were awarded recently.
+Open a work for its bills, documents and timeline.
 
 ## From payments to documents
 
@@ -133,19 +135,20 @@ See [`docs/contributing.md`](docs/contributing.md): setup, the build command, ch
 ## Files
 
 ```
-index.html              the map
-app.js                  map, filters, search, road view
-discover.html           insights page, reads data/insights.json
-design-tokens.css       the design system, single source of truth
-styleguide.html         what the system is, and why
-data/roads.json         roads, their segments and their works
-data/ward_works.json    road jobs with no line, placed by ward
-data/upcoming_tenders.json   road tenders not yet awarded ("Coming up")
-data/contracts.json     agreed value against sanctioned value
-data/lists/             the road-job list and the mapped-works list (CSV)
-data/retired/           old builds, served to nobody
+web/                    the live site (public-expenditure-blr); web/fill_ours.py fills it
+index.html  site/       the older ward-first site (public-expenditure)
+wiki/  api/             the team wiki and the "Ask about your ward" function (older site)
+data/site/              BUILT: the older site reads it, web/ is filled from it; never edit by hand
+data/lists/             frozen lists (road job list v1) and hand-made overrides
+data/corrections/       hand fixes to model reads
+data/processed/         CSV release of the data (not served)
+build_*.py              the site build; python3 -m ped.build runs it all
+ped/                    shared code: paths, data rules, privacy, checks, Gemini calls
 pipeline/               how the PDFs are read; see pipeline/README.md
-build_*.py              turn pipeline output into the files in data/
+explainers/             explainer pages and their source PDFs
+tests/                  pytest
+docs/                   contributing.md, the engineering plan, design notes
+NUMBERS.md              the only source of figures quoted outside
 ```
 
 ## Data sources
