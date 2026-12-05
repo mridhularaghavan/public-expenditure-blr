@@ -62,7 +62,7 @@ from pipeline.package_check import add_package_notes
 
 from ped import config
 from review_gate import held_jobs
-from title_clean import display_title
+from ped.lists.title_clean import display_title
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data" / "site"
@@ -492,7 +492,7 @@ def main():
                              pd.read_csv(SECTOR_LIST, dtype=str))
     roads_mask = sectors.is_road(jl.status)
     # A job number shared by two works keeps its place even when the job's
-    # sector is off the site: each work is read on its own below (twin_sectors.py).
+    # sector is off the site: each work is read on its own below (ped/lists/twin_sectors.py).
     twin = jl.ward_scheme.fillna("").str.contains(r"\|\|")
     on_road_list = set(jl.job_number[roads_mask])
     jl = jl[(jl.sector.notna() | twin) & ~jl.job_number.isin(held)].copy()
@@ -636,7 +636,7 @@ def main():
             off_site.append(key)
             continue
         title_recorded = short_title(s(b.work_description.dropna().iloc[0]) if b is not None and b.work_description.notna().any() else "")
-        title = display_title(title_recorded)  # typos and case only; title_clean.py
+        title = display_title(title_recorded)  # typos and case only; ped/lists/title_clean.py
         # The main payee: the one paid the most. A job's first bill is often a
         # small one, to a consultant or a side contractor.
         raw_c = b.groupby("contractor_name").gross.sum().idxmax() if b is not None and b.contractor_name.notna().any() else None
@@ -1057,7 +1057,7 @@ def main():
     print(f"coming up {sum(len(v) for v in coming.values())} in {dict((k, len(v)) for k, v in coming.items())}")
     print(f"files {len(sizes)}, total {sum(x for x, _ in sizes) // 1024} KB, largest {[(str(p), x // 1024) for x, p in sizes[:4]]}")
 
-    import build_places  # place names from titles, for the ward page's place chips
+    from ped.geo import build_places  # place names from titles, for the ward page's place chips
     build_places.main()
 
 

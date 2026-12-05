@@ -9,7 +9,9 @@ import csv
 import re
 from pathlib import Path
 
-TYPOS_CSV = Path(__file__).parent / "data/lists/title_typos.csv"
+from ped import config
+
+TYPOS_CSV = config.REPO / "data/lists/title_typos.csv"
 SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "under", "with", "via"}
 ABBR = {"BBMP", "BWSSB", "BESCOM", "BDA", "CC", "RCC", "STP", "UGD", "SWD", "RO", "GO", "GI", "PVC", "LED", "HT", "LT", "KR",
         "HSR", "BTM", "ITI", "NMR", "VSR", "LKR", "SC", "ST", "TSP", "SCP", "PWD", "KRIDL", "NH", "SH", "ORR", "RR", "JP", "HBR",

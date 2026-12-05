@@ -1,6 +1,6 @@
 # PED: proposed folder structure
 
-Proposal (5 Dec 2026); moves 1 and 2 done, move 3 paused. Moves happen one
+Proposal (5 Dec 2026); moves 1 and 2 done, move 3 partly done, then paused. Moves happen one
 small commit at a time. Each move passes only when the refactor check shows the site unchanged:
 `python3 -m ped.checks.golden_build`.
 
@@ -62,9 +62,9 @@ ped-map/
 │   ├── engineering-plan.md  folder-structure.md
 │   ├── architecture.md  runbook.md  contributing.md
 │   ├── findings/               FINDINGS-*.md (one moved 5 Dec 2026)
-│   ├── design/                 DESIGN.md, DESIGN-LOG.md (moved 5 Dec 2026); new-8-nov prototypes later
+│   ├── design/                 DESIGN.md, DESIGN-LOG.md, new-8-nov/ prototypes (moved 5 Dec 2026)
 │   ├── product/                PRD notes
-│   └── history/                SESSION-*, notes (moved 5 Dec 2026); nov8-facts-mac.md later
+│   └── history/                SESSION-*, notes (moved 5 Dec 2026); nov8-facts-mac.md stays at the top (the wiki names it)
 ├── .github/workflows/checks.yml                                       DONE
 └── README.md  CLAUDE.md  CONTEXT.md  NUMBERS.md  SITE_DATA.md
     pyproject.toml  requirements.txt  requirements-dev.txt                DONE
@@ -81,8 +81,8 @@ ped-map/
 | `.gitignore` ignores every `*.md` by default | New docs are silently left out of git | Explicit rules; `docs/` tracked |
 
 ## Removed from `main`
-- **Old road-first app:** `app.js`, `style.css`, `discover.*`, `landmarks.html`.
-  Kept on branch `archive/road-first-2026-10-31`.
+- **Old road-first app:** `app.js`, `style.css`, `discover.*`, `landmarks.html`
+  (deleted from `main` 5 Dec 2026). Kept on branch `archive/road-first-2026-10-31`.
 - **On one Mac only, not in git (owner decides):** `data/site 2/`,
   `data/site 3/` (Finder copies); `204-24-000002/` (sample PDFs, would go to `cache/samples/`).
 
@@ -110,5 +110,9 @@ ped-map/
    team; the smallest step is moving the 6 helpers that only other scripts
    import (review_gate, title_clean, twin_sectors, normalise_names,
    place_awarded, build_places).
+   **5 Dec 2026:** moved `title_clean.py` and `twin_sectors.py` to `ped/lists/`,
+   `build_places.py` to `ped/geo/`. Not moved: `review_gate.py` and
+   `place_awarded.py` (the public wiki names them), `normalise_names.py` and
+   `place_awarded.py` (people run them on their own).
 4. `cache/`: not started.
 5. The older site, last, and only after its Vercel setting is agreed.

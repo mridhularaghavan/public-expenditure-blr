@@ -13,7 +13,9 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+from ped import config
+
+HERE = config.REPO
 WARDS = HERE / "data" / "site" / "ward"
 
 TYPES = [  # (type, suffix regex) - first match wins

@@ -1,7 +1,7 @@
 # DESIGN.md — how the public site looks and behaves
 
 Started 8 Nov 2026 on branch `redesign-2026-11-08`.
-Reference: `new-8-nov/PED_City_to_Ward.html` (the "city to ward" story page).
+Reference: `docs/design/new-8-nov/PED_City_to_Ward.html` (the "city to ward" story page).
 The previous design is kept on branch `archive/frontend-v1-2026-11-08`.
 `DESIGN-LOG.md` keeps the history of past decisions. This file is the current rulebook.
 
@@ -51,7 +51,7 @@ The previous design is kept on branch `archive/frontend-v1-2026-11-08`.
 ### Type
 - Font stack: `"Segoe UI","Segoe UI Variable",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif`.
 - Body 16–17 px, line height 1.6.
-Ward page scale (from `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4, agreed 8 Nov):
+Ward page scale (from `docs/design/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4, agreed 8 Nov):
 | Role | Phone | Desktop | Treatment |
 |---|---:|---:|---|
 | Ward name (H1) | 32–38 px | 40–52 px | 700, line height 1.1, -0.015em. Name only, no "ward" |

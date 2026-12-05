@@ -8,7 +8,7 @@ The rules, in order (later rules overrule earlier ones):
   4. late fill   the same list's parks and lakes, for jobs the 31 Oct list
                  left out (26 jobs "fell between the two lists", 20 Nov 2026)
   5. twin work   one job number, two works on different ward maps: each work
-                 is read from its own bills (twin_sectors.py, 16 Nov 2026)
+                 is read from its own bills (ped/lists/twin_sectors.py, 16 Nov 2026)
   6. hand fix    data/lists/sector_overrides.csv, by work key
 A sector outside SITE_SECTORS takes the work off the site.
 
@@ -68,7 +68,7 @@ def work_sector(key: str, job_sector, bills, ward_name, in_road_list: bool, fixe
     log = None
     sector = job_sector
     if "~" in key:
-        from twin_sectors import work_sector as twin_sector   # reads the frozen v1 readers
+        from ped.lists.twin_sectors import work_sector as twin_sector   # reads the frozen v1 readers
         sector, how, why = twin_sector(bills, ward_name, job_sector, in_road_list)
         log = {"key": key, "job_sector": job_sector or "", "work_sector": sector or "(off the site)",
                "method": how, "reader_said": why, "hand_fix": fixes.get(key, "")}
