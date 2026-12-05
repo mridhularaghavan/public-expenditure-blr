@@ -77,7 +77,7 @@ every reply, every session.**
 - **KPPP `numBidders` / `biddersJson` list the winner only.** Never claim
   single-bidder or low competition from the tender workbook. Bidder counts
   come only from bid evaluation PDFs (WB-Ot slot).
-- **Hand fixes to scanned reads go in `pipeline/cc_corrections.json`**, never
+- **Hand fixes to scanned reads go in `data/corrections/cc_corrections.json`**, never
   in regenerated output such as `completion.json`. A re-run overwrites it.
 - **Lateness is not shown on cards yet (deferred).** Completion certificates
   leave all three delay clauses unstruck, so they do not say if a penalty was

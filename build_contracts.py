@@ -104,10 +104,10 @@ CC_GLOB = _path("CC_GLOB", ROOT / "pipeline")
 # by eye and the extraction was simply wrong, the right value is recorded here
 # with its evidence. completion.json is regenerated output, so a hand edit
 # there dies on the next run and the wrong value returns looking fresh.
-CC_FIX = _path("CC_FIX", ROOT / "pipeline" / "cc_corrections.json")
+CC_FIX = _path("CC_FIX", ROOT / "data" / "corrections" / "cc_corrections.json")
 # The same rule for agreements: a signed agreement re-read by eye wins over
 # the model's read of it, and records what the model said under "was".
-AG_FIX = _path("AG_FIX", ROOT / "pipeline" / "agreement_corrections.json")
+AG_FIX = _path("AG_FIX", ROOT / "data" / "corrections" / "agreement_corrections.json")
 
 # A contract is bid below the estimate, sometimes well below, but never a
 # tenth of it and never above it by more than rounding. Outside this band the

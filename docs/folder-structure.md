@@ -46,7 +46,7 @@ ped-map/
 ├── data/                       tracked; small; changes are reviewed
 │   ├── site/                   BUILT by build_site.py; served by the older site, read by web/
 │   ├── lists/                  frozen lists (road_job_list_v1.csv…), overrides
-│   ├── corrections/            cc_, amount_, agreement_, origin_corrections.json
+│   ├── corrections/            cc_, amount_, agreement_, origin_corrections.json (DONE 5 Dec 2026)
 │   ├── extracted/<run>/        model outputs + that run's README
 │   ├── intermediate/           roads.json, contracts.json, ward_overlap.json…
 │   ├── boundaries/             ward maps

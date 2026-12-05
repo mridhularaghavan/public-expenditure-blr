@@ -566,8 +566,8 @@ def main():
         *(pd.read_csv(EXTRACTED / f"{n}.csv", dtype=str)
           for n in ["04_work_order_wo7", "02_completion_certificate", "05_agreement_wo6"]),
         pay.groupby("job_number").gross.sum())
-    # Hand fixes to "who asked for it", read by eye (pipeline/origin_corrections.json, 19 Nov 2026).
-    for fx in json.loads((HERE / "pipeline" / "origin_corrections.json").read_text())["corrections"]:
+    # Hand fixes to "who asked for it", read by eye (data/corrections/origin_corrections.json, 19 Nov 2026).
+    for fx in json.loads((HERE / "data" / "corrections" / "origin_corrections.json").read_text())["corrections"]:
         for x in sn.get(fx["job"], []):
             if x.get("filename") == fx["file"] and s(x.get("request_source")) == fx["was"]:
                 x["request_source"] = None
@@ -784,7 +784,7 @@ def main():
             # A DPR / PMC consultant's agreement is not the road contract.
             got = [x for x in first_read(ag, j, ["agreement_date"])
                    if not is_consultant_report(x.get("work_name_on_page"))]
-            # A hand reading (pipeline/agreement_corrections.json, read_by
+            # A hand reading (data/corrections/agreement_corrections.json, read_by
             # "human, <date> (wins over model rows)") wins over model rows.
             # It carries no file name or periods, so take those from the model
             # read of the same paper (same agreement date), when there is one.
@@ -972,7 +972,7 @@ def main():
     # Document amounts that cover a package of several works: note them on
     # the timeline event, with the other works (pipeline/package_check.py).
     # Amounts read 100x too high (decimal point dropped) first, so the
-    # package check sees the corrected amounts (pipeline/amount_corrections.json).
+    # package check sees the corrected amounts (data/corrections/amount_corrections.json).
     apply_amount_corrections(works)
     add_package_notes(works)
     for k, w in works.items():

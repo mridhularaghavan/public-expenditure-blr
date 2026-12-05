@@ -435,7 +435,7 @@ WO6_FIELDS = ["filename", "url", "document_type", "work_name_on_page", "agreemen
 
 
 def wo6(jobs) -> dict:
-    fixes = json.loads((PIPE / "agreement_corrections.json").read_text())["corrections"]
+    fixes = json.loads((MAP / "data" / "corrections" / "agreement_corrections.json").read_text())["corrections"]
     out, seen = defaultdict(list), set()
     # the full run asks the agreement's own questions; use it first
     for r in json.loads((PIPE / "cc_wo6_all" / "state.json").read_text()).values():

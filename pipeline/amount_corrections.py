@@ -1,4 +1,4 @@
-"""Apply pipeline/amount_corrections.json to work pages.
+"""Apply data/corrections/amount_corrections.json to work pages.
 
 Fixes timeline amounts where a model read rupees-and-paise as rupees
 (decimal point dropped, 100x too high). Each fix applies only while the
@@ -16,7 +16,7 @@ import os
 import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILE = os.path.join(HERE, "amount_corrections.json")
+FILE = os.path.join(HERE, "..", "data", "corrections", "amount_corrections.json")
 WORK_DIR = os.path.join(os.path.dirname(HERE), "data", "site", "work")
 
 

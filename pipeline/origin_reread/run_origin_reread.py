@@ -3,7 +3,7 @@
 "Who asked for it" (19 Nov 2026).
 
 Why: a hand check of 24 papers found 8 labels wrong (all 4 "citizens", and some
-"council", "minister", "corporator"). See pipeline/origin_corrections.json.
+"council", "minister", "corporator"). See data/corrections/origin_corrections.json.
 
     RUN=test python3 pipeline/origin_reread/run_origin_reread.py targets   the 24 papers checked by eye
     RUN=all  python3 pipeline/origin_reread/run_origin_reread.py targets   every paper (963)
