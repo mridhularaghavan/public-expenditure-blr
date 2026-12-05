@@ -34,7 +34,6 @@ import hashlib
 import json
 import re
 import sys
-import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -42,6 +41,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
 from ped import models  # noqa: E402
+from ped.extract import gemini  # noqa: E402
 sys.path.insert(0, str(ROOT))
 import extract_cc as ec  # noqa: E402  reuse key loading and the download loop
 
@@ -223,30 +223,10 @@ def render(src: Path, key: str) -> tuple[list[Path], int]:
 
 
 def ask(pages):
-    from google.genai import types
-    model = models.model()
-    parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")
-             for p in pages]
-    parts.append(types.Part.from_text(text=PROMPT))
-    last = None
-    for attempt in range(3):
-        try:
-            r = ec.client().models.generate_content(
-                model=model, contents=parts,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0, max_output_tokens=4000))
-            rec = json.loads(r.text)
-            return rec if isinstance(rec, dict) else {}
-        except json.JSONDecodeError as e:
-            last = f"non-JSON: {e}"
-        except Exception as e:
-            last = str(e)
-            if any(t in last for t in ("429", "RESOURCE_EXHAUSTED", "503", "500")):
-                time.sleep(5 * (attempt + 1))
-                continue
-            break
-    raise RuntimeError(last or "unknown failure")
+    # Kept as it was: no timeout, and these errors only are tried again.
+    rec, _, _ = gemini.ask_json(pages, PROMPT, client=ec.client, max_tokens=4000, timeout_ms=None,
+                                retry_on=("429", "RESOURCE_EXHAUSTED", "503", "500"))
+    return rec
 
 
 def cmd_read(_a):
@@ -286,6 +266,7 @@ def cmd_read(_a):
             print(f"  {i}/{len(todo)}  {r['job']} {r['slot']}  ERROR {str(e)[:60]}")
             continue
         r["doc"], r["pages_total"], r["pages_read"] = got, n, len(pages)
+        r.update(models.last_stamp())          # model and prompt_sha of this read
         r["read"] = "ok"
         st = "reason" if got.get("reason_stated") else "no reason"
         tally[st] += 1

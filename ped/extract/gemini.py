@@ -30,11 +30,13 @@ RETRY_ON = ("429", "RESOURCE_EXHAUSTED", "503", "500", "timed out", "Timeout")
 
 
 def ask_json(pages: list[Path], prompt: str, *, client: Callable, max_tokens: int = 2000,
-             timeout_ms: int = 120_000, attempts: int = 3,
+             timeout_ms: int | None = 120_000, attempts: int = 3, retry_on: tuple[str, ...] = RETRY_ON,
              on_recitation: tuple[Callable[[str], str], str] | None = None,
              parse: Callable[[str], dict] | None = None) -> tuple[dict, int, int]:
     """One record from the pages, and the tokens used (in, out).
 
+    timeout_ms: None sends no timeout (the older extract_cc / extract_sanction).
+    retry_on: error texts that are worth another try.
     parse: turns the reply text into the record. Default: json.loads, and
     anything that is not an object becomes {}.
     """
@@ -47,9 +49,9 @@ def ask_json(pages: list[Path], prompt: str, *, client: Callable, max_tokens: in
         try:
             r = client().models.generate_content(
                 model=model, contents=parts + [types.Part.from_text(text=sent)],
-                config=types.GenerateContentConfig(response_mime_type="application/json",
-                                                   temperature=0, max_output_tokens=max_tokens,
-                                                   http_options=types.HttpOptions(timeout=timeout_ms)))
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json", temperature=0, max_output_tokens=max_tokens,
+                    **({"http_options": types.HttpOptions(timeout=timeout_ms)} if timeout_ms else {})))
             if on_recitation and sent is prompt and r.text is None and r.candidates \
                     and "RECITATION" in str(r.candidates[0].finish_reason):
                 sent = on_recitation[0](prompt)
@@ -60,12 +62,12 @@ def ask_json(pages: list[Path], prompt: str, *, client: Callable, max_tokens: in
             rec = raw if parse or isinstance(raw, dict) else {}
             if on_recitation and sent is not prompt and isinstance(raw, dict):
                 rec[on_recitation[1]] = True
-            return rec, u.prompt_token_count or 0, u.candidates_token_count or 0
+            return rec, (u.prompt_token_count or 0) if u else 0, (u.candidates_token_count or 0) if u else 0
         except json.JSONDecodeError as e:
             last = f"non-JSON: {e}"
         except Exception as e:
             last = str(e)
-            if any(c in last for c in RETRY_ON):
+            if any(c in last for c in retry_on):
                 time.sleep(5 * (attempt + 1))
                 continue
             break

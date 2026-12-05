@@ -101,3 +101,17 @@ def test_model_override_for_one_run(page, monkeypatch):
     fake = FakeGemini(Reply("{}"))
     ask(page, fake)
     assert fake.sent[0]["model"] == "gemini-test"
+
+
+def test_no_timeout_sends_none(page):
+    fake = FakeGemini(Reply("{}"))
+    fake.generate_content = lambda model, contents, config: (fake.sent.append(config.http_options), Reply("{}"))[1]
+    ask(page, fake, timeout_ms=None)
+    assert fake.sent == [None]
+
+
+def test_own_retry_list(page):
+    fake = FakeGemini(Reply(err="Request timed out"), Reply("{}"))
+    with pytest.raises(RuntimeError, match="timed out"):
+        ask(page, fake, retry_on=("429",))
+    assert len(fake.sent) == 1

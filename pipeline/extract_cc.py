@@ -45,6 +45,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[0]))  # repo, for ped
 from ped import models  # noqa: E402
+from ped.extract import gemini  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 
@@ -262,30 +263,10 @@ def render(src: Path, key: str) -> list[Path]:
 
 
 def ask(pages):
-    from google.genai import types
-    model = models.model()
-    parts = [types.Part.from_bytes(data=p.read_bytes(), mime_type="image/png")
-             for p in pages]
-    parts.append(types.Part.from_text(text=PROMPT))
-    last = None
-    for attempt in range(3):
-        try:
-            r = client().models.generate_content(
-                model=model, contents=parts,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0, max_output_tokens=2000))
-            rec = json.loads(r.text)
-            return rec if isinstance(rec, dict) else {}
-        except json.JSONDecodeError as e:
-            last = f"non-JSON: {e}"
-        except Exception as e:
-            last = str(e)
-            if any(t in last for t in ("429", "RESOURCE_EXHAUSTED", "503", "500")):
-                time.sleep(5 * (attempt + 1))
-                continue
-            break
-    raise RuntimeError(last or "unknown failure")
+    # Kept as it was: no timeout, and these errors only are tried again.
+    rec, _, _ = gemini.ask_json(pages, PROMPT, client=client, max_tokens=2000, timeout_ms=None,
+                                retry_on=("429", "RESOURCE_EXHAUSTED", "503", "500"))
+    return rec
 
 
 def cmd_read(_a):
@@ -322,6 +303,7 @@ def cmd_read(_a):
             print(f"  {i}/{len(todo)}  {r['job']}  ERROR {str(e)[:44]}")
             continue
         r["cc"] = got
+        r.update(models.last_stamp())          # model and prompt_sha of this read
         st = "excess" if got.get("excess_amount") else \
              "saving" if got.get("savings_amount") else \
              "final_only" if got.get("final_cost") else "no_money"
