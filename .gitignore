@@ -82,6 +82,6 @@ chat/questions-*.csv
 !data/raw/MANIFEST.csv
 !data/DATA.md
 
-# team data files on the live site, behind the key check (web/middleware.ts)
+# team data files on the live site, behind Google sign-in (web/middleware.ts)
 !web/data/latest/*.csv
 !web/data/latest/DATA.md

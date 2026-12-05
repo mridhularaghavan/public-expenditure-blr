@@ -1,12 +1,12 @@
-"""Copy the team data files to the live site, behind the key check.
+"""Copy the team data files to the live site, behind Google sign-in.
 
     python3 -m ped.data_release
 
 Copies every file listed in data/datapackage.json ("resources") from
 data/processed/ to web/data/latest/, plus datapackage.json (paths made flat)
 and DATA.md. Teammates read them at
-https://public-expenditure-blr.vercel.app/data/latest/<file> with their key
-(web/middleware.ts, ped/data_keys.py). Invite-only, 5 Dec 2026.
+https://public-expenditure-blr.vercel.app/data/latest/<file> after Google sign-in
+(web/middleware.ts). Invite-only, 5 Dec 2026.
 
 The file list lives in datapackage.json only. Files in web/data/latest/ that
 are no longer listed are removed, so a teammate never reads a stale file.
@@ -23,7 +23,7 @@ from ped import config
 REPO = config.REPO
 SRC = REPO / "data"
 DEST = REPO / "web" / "data" / "latest"
-KEEP = {"_gate_test.csv"}          # the key-check test file (stage 1)
+KEEP = {"_gate_test.csv"}          # the sign-in test file
 
 
 def listed(package: dict) -> list[str]:

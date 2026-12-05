@@ -11,7 +11,7 @@ Run from ped-map. Steps, in order; it stops at the first failure:
   3 map        data/site/map.json                              build_map_index.py
   4 promises   data/site/promises.json                         build_promises.py
   5 live site  web/ pages filled from data/site/               web/fill_ours.py
-  5b team data data/processed/ CSVs -> web/data/latest/ (key)  ped/data_release.py
+  5b team data data/processed/ CSVs -> web/data/latest/ (sign-in) ped/data_release.py
   6 checks     privacy scan (both sites), meaning check against the last
                commit, NUMBERS.md recount, tests
 
