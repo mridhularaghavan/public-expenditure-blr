@@ -94,11 +94,11 @@ EXPLAINERS = config.DATA_DIR / "explainers"
 FILES_URL = "https://accounts.bbmp.gov.in/vssIFMS/Files1/"
 KPPP_URL = "https://tendersir.bengawalk.com/tender/"
 from ped.privacy import PRIVATE_SLOTS, private_doc  # noqa: E402  (never publish these papers)
+from ped.rules import counts_in_ward, dedupe_bills, iso_text as iso, rupee_col  # noqa: E402  (CONTEXT.md rules)
 SINGLE_PCT = 90.0
-# Ward totals count a work only when the ward holds more than this share of
-# the work's old ward. Agreed 10 Nov 2026 (Austin Town counted a package
-# with 4% overlap).
-MAJORITY_PCT = 50.0
+# Ward totals count a work only when the ward holds more than half of the
+# work's old ward: ped.rules.counts_in_ward (MAJORITY_PCT). Agreed 10 Nov 2026
+# (Austin Town counted a package with 4% overlap).
 # The longest repair period in the agreements and tender files is 3 years.
 # A read span longer than 5 years is a misread, not a contract term.
 MAX_DLP = timedelta(days=5 * 366)
@@ -128,16 +128,6 @@ def s(v):
         return None
     v = str(v).strip()
     return v or None
-
-
-def iso(v):
-    v = s(v)
-    if not v:
-        return None
-    m = re.match(r"(\d{4}-\d{2}-\d{2})", v)
-    if not m or m.group(1) < "2000-01-01":
-        return None
-    return m.group(1)
 
 
 def rupees(v):
@@ -557,9 +547,9 @@ def main():
         extra = pd.DataFrame(json.loads(AUG_OCT.read_text()))
         pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
     pay = pay[pay.job_number.isin(jobs)].copy()
-    pay["gross"] = pd.to_numeric(pay.gross_amount, errors="coerce").fillna(0).round().astype("int64")
+    pay["gross"] = rupee_col(pay.gross_amount)
     pay["paid_on"] = pay.rtgs_date.map(iso)
-    pay = pay.drop_duplicates(["job_number", "bill_type", "gross", "paid_on", "rtgs_number"])
+    pay = dedupe_bills(pay)
     bills_by = {j: g.sort_values("paid_on", na_position="last") for j, g in pay.groupby("job_number")}
 
     # --- extracted documents (roads) -------------------------------------
@@ -1003,7 +993,7 @@ def main():
             # ward's totals only when this ward holds most of the old ward
             # (MAJORITY_PCT). Otherwise it is listed with its full package value
             # and kept out of the totals: that value is not this ward's spending.
-            majority = share > MAJORITY_PCT
+            majority = counts_in_ward(share)
             rows.append({"key": j, "job": w["job"], "sector": w["sector"], "title": w["title"], "status": w["status"],
                          "contractor": w["contractor"], "contractor_cut": w["contractor_cut"], "paid_rs": w["paid_rs"], "finish": w["finish"],
                          "dlp_to": w["dlp_to"], "dlp_source": w["dlp_source"], "in_ward": w["in_ward"] == k,

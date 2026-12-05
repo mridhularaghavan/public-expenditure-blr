@@ -19,6 +19,7 @@ import pandas as pd
 PM = Path(__file__).resolve().parents[1]           # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped.rules import counts_in_ward, length_ok  # noqa: E402
 ROOT = config.DATA_DIR                              # outside the repo (payments_live); see ped/config.py
 SITE = PM / "data/site"
 OUT = PM / "data/processed"
@@ -251,7 +252,7 @@ for key, wk in sorted(works.items()):
     })
     for wd in wk.get("wards") or []:
         if wd["ward"] in wards:
-            maj = wd["pct"] > 50.0
+            maj = counts_in_ward(wd["pct"])
             rows06.append({"work_key": key, "ward_key": wd["ward"], "ac_no": ward_ac[wd["ward"]],
                            "pct_of_old_ward_in_this_ward": wd["pct"],
                            "counts_in_ward_total": yn(maj),
@@ -368,7 +369,7 @@ for fpath in sorted(glob.glob(str(PM / "pipeline/rh_extracted_current/*.json")))
             okey = f"{job}|{sg.get('n')}|{a[1]:.7f},{a[0]:.7f}|{b[1]:.7f},{b[0]:.7f}"
             hit = osm["segments"].get(okey)
             street = osm["streets"].get(hit["street"], {}) if hit else {}
-            len_ok = (0.30 <= ratio <= 1.20) if ratio is not None else None
+            len_ok = length_ok(ratio)
             rows09.append({
                 "work_key": key, "job_number": job, "source_read": stem, "sheet_no": si,
                 "segment_no_in_sheet": sg.get("n"),

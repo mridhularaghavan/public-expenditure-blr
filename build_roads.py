@@ -54,6 +54,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
+from ped.rules import length_ok
 from review_gate import held_jobs
 
 ROOT = Path(__file__).resolve().parent
@@ -315,7 +316,7 @@ def load_segments(sheets) -> list[dict]:
             # so the ratio should be at or below 1.
             if seg["len"]:
                 seg["ratio"] = round(haversine(a, b) / float(seg["len"]), 3)
-                seg["len_ok"] = 0.30 <= seg["ratio"] <= 1.20
+                seg["len_ok"] = length_ok(seg["ratio"])
             else:
                 seg["ratio"], seg["len_ok"] = None, None
             segs.append(seg)

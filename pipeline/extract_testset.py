@@ -42,6 +42,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config  # noqa: E402
 from ped import models  # noqa: E402
+from ped.rules import repair_json  # noqa: E402,F401  (gap_reextract, run_bills_gap use X.repair_json)
 
 
 def _path(var: str, default):
@@ -221,24 +222,7 @@ def render(pdf: Path, job: str) -> list[Path]:
 
 # ------------------------------------------------------------------ model
 
-# The source cell prints "12.9491863-" / "77.5219331", where the hyphen
-# separates latitude from longitude. Models copy that hyphen in two ways,
-# and both produce invalid JSON. A JSON number can never contain an internal
-# hyphen, so neither repair can corrupt a well-formed value.
-TRAILING_HYPHEN = re.compile(r"(\d)-(?=\s*[,\]\}])")
-# "12.94918635406844-77.52193316817285" — latitude and longitude fused into
-# one token. The longitude is already emitted as the next array element, so
-# keep the part before the hyphen.
-FUSED_PAIR = re.compile(r"(\d+\.\d+)\s*-\s*\d+\.\d+")   # also split by a line break
-# "13.006216890261877.54953309593613" — the same pair fused with the hyphen
-# dropped. Only repaired when the token ends with the exact longitude that
-# follows it, so a well-formed value can never match.
-FUSED_NO_HYPHEN = re.compile(r"(\d+\.\d+?)(\d+\.\d+)(\s*,\s*)\2(?!\d)")
-
-
-def repair_json(text: str) -> str:
-    text = FUSED_NO_HYPHEN.sub(r"\1\3\2", text)
-    return TRAILING_HYPHEN.sub(r"\1", FUSED_PAIR.sub(r"\1", text))
+# Lat-long hyphen repair: ped.rules.repair_json (CONTEXT.md, extraction rules).
 
 
 def normalise(rec) -> list[dict]:

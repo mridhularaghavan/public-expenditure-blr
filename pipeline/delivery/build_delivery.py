@@ -76,6 +76,7 @@ HERE = Path(__file__).resolve().parent
 PED = HERE.parent.parent                 # ped-map/
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped.rules import parse_iso_dates as iso, rupee_col  # noqa: E402
 ROOT = config.DATA_DIR                   # outside the repo; see ped/config.py
 EXT = PED / "data/lists/extracted"
 AS_OF = pd.Timestamp("2026-10-31")
@@ -115,10 +116,6 @@ def period_days(text) -> int | None:
         if m:
             return n * UNIT_DAYS[m.group(1)]
     return None
-
-
-def iso(s) -> pd.Series:
-    return pd.to_datetime(s, errors="coerce", format="%Y-%m-%d")
 
 
 def d2s(x):
@@ -165,7 +162,7 @@ def main() -> None:
     pay = pd.read_parquet(ROOT / "data/payments_live.parquet",
                           columns=["job_number", "contractor_name", "work_description", "gross_amount"])
     pay = pay[pay.job_number.isin(jobs.index)].copy()
-    pay["g"] = pd.to_numeric(pay.gross_amount, errors="coerce").fillna(0).round().astype("int64")
+    pay["g"] = rupee_col(pay.gross_amount)
     pay["consult"] = (pay.contractor_name.astype(str).str.contains(PAYEE_CONSULT)
                       | pay.work_description.astype(str).str.contains(TEXT_CONSULT))
     g_pay = pay.groupby("job_number").apply(
