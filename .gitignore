@@ -81,3 +81,6 @@ chat/questions-*.csv
 !data/processed/*.csv
 !data/raw/MANIFEST.csv
 !data/DATA.md
+
+# team data files on the live site, behind the key check (web/middleware.ts)
+!web/data/latest/*.csv
