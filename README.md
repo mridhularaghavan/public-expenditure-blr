@@ -17,26 +17,25 @@ The answer is a **road**, not a work order. That is the whole design.
 
 BBMP and city-corporation works, FY 2023 to 2026. The road list is built from
 bills paid to 31 Jul 2026. Every figure here is from
-[`NUMBERS.md`](NUMBERS.md), the only source for quoted numbers; the ID is
-in the first column.
+[`NUMBERS.md`](NUMBERS.md), the only source for quoted numbers.
 
-| ID | Number | What it counts |
-|---|---:|---|
-| N1 | 4,581 | Job numbers in the payments file, FY 2023–26, all work types |
-| N2 | **2,133** | **Road jobs.** Frozen list v1, 28 Oct 2026 |
-| N4 | 1,993 | Road jobs where we have at least one document, from any source |
-| N4x | 140 | Road jobs where we have no document at all |
-| N6 | 735 | Road jobs linked to a KPPP tender (34% of 2,133) |
+| Number | What it counts |
+|---:|---|
+| 4,581 | Job numbers in the payments file, FY 2023–26, all work types |
+| **2,133** | **Road jobs.** Frozen list v1, 28 Oct 2026 |
+| 1,993 | Road jobs where we have at least one document, from any source |
+| 140 | Road jobs where we have no document at all |
+| 735 | Road jobs linked to a KPPP tender (34% of 2,133) |
 
-- **Road jobs: 2,133** (N2). Road only 654 (N2a), Mixed road package 1,479
-  (N2b). [The full list, with the reason for each call](data/lists/road_job_list_v1.csv).
+- **Road jobs: 2,133.** Road only 654, Mixed road package 1,479.
+  [The full list, with the reason for each call](data/lists/road_job_list_v1.csv).
   - Mixed stays in: a job that also has drains or lights is still road work.
   - "Road" as an address ("drains at 5th Main Road") is not road work.
   - This list is frozen. A new payments file makes a v2; v1 is never edited.
 - **Tenders and payments are separate records.** Tender value is the estimate,
-  not the contract amount. 735 of the 2,133 road jobs link to a tender (N6).
+  not the contract amount. 735 of the 2,133 road jobs link to a tender.
   A job with no link is unknown, not a job without a tender.
-- **"No document" means we have none.** It does not mean none exists (N4x).
+- **"No document" means we have none.** It does not mean none exists.
 - **The road map draws only works with a readable Road History sheet.** A
   mapped work that is not on the road list is tagged.
   [All mapped works, with their status](data/lists/mapped_works.csv).
@@ -47,17 +46,17 @@ in the first column.
 Road jobs, of 2,133, with at least one document of that type read. A job can
 be in several rows, so the rows do not add up.
 
-| Document | ID | Road jobs read | What we take from it |
-|---|---|---:|---|
-| Work Order (`WO-7`) | N8a | 1,815 | Work-order number, contractor, tender number |
-| Agreement (`WO-6`) | N8b | 1,684 | Agreed contract value, tender number |
-| Completion Certificate (`WB-CC`) | N8c | 938 | Completion date, final cost, saving or excess |
-| Road History (`WB-RH`) | N8d | 798 | Segment coordinates, street id, defect liability dates, sanctioned amount |
-| Estimate or sanction (`WO-1`, `WO-2`) | N8e | 569 | Estimate or sanctioned amount, date, approving authority, budget head |
+| Document | Road jobs read | What we take from it |
+|---|---:|---|
+| Work Order (`WO-7`) | 1,815 | Work-order number, contractor, tender number |
+| Agreement (`WO-6`) | 1,684 | Agreed contract value, tender number |
+| Completion Certificate (`WB-CC`) | 938 | Completion date, final cost, saving or excess |
+| Road History (`WB-RH`) | 798 | Segment coordinates, street id, defect liability dates, sanctioned amount |
+| Estimate or sanction (`WO-1`, `WO-2`) | 569 | Estimate or sanctioned amount, date, approving authority, budget head |
 
 - **Road History is the core of the road map.** It gives segment coordinates,
   the street id and the defect liability dates.
-- **Work orders and agreements are the tender key** (N6).
+- **Work orders and agreements are the tender key.**
 
 ## The road key
 
@@ -98,7 +97,7 @@ position alone.
   disconnected pieces.
 - **Most road jobs have no line.** Only jobs with a readable Road History are
   drawn. Recent years have almost no documents yet.
-- **Tender links are partial.** 735 of 2,133 (N6). Many documents print
+- **Tender links are partial.** 735 of 2,133. Many documents print
   BBMP's own notification number, which does not match the tender records.
 - **Agreed and final values are read from scans.** They are accepted only
   inside a plausible band against the sanctioned amount.
