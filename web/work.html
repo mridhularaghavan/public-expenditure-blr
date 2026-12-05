@@ -2609,7 +2609,7 @@ function render(w) {
     <div class="levelhd"><h2>The papers</h2></div>
     <div class="grid2"><div class="box"><h3 class="mh" style="margin-top:0">Official papers</h3>${papersList(by, 'Papers as listed with the bills. Files open on BBMP\'s accounts server. Contractor identity papers (PAN, GST, licences) are not linked.')}${w.empty ? `<p class="mnote">${plural(w.empty, 'more file')} listed but empty (a blank or placeholder upload), so not linked.</p>` : ''}</div>
       <div class="box"><h3 class="mh" style="margin-top:0">What we could not find</h3>${miss}</div></div>
-    <div class="cta"><button type="button" class="btn wabtn2">${icon('i-share')}Share on WhatsApp</button><p class="fine wanote" role="status" hidden><span class="ctag">Concept</span>Coming soon. Sharing opens once the data passes our quality checks.</p></div>
+    <div class="cta"><button type="button" class="btn wabtn2">${icon('i-share')}Share on WhatsApp<span class="ctag">Coming soon</span></button><p class="fine wanote" role="status" hidden><span class="ctag">Concept</span>Coming soon. Sharing opens once the data passes our quality checks.</p></div>
     <p class="mnote">Something wrong on this page? <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>. Quote job number ${esc(w.job)}.</p>
   </div></section>`;
 }

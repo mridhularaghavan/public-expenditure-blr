@@ -115,6 +115,15 @@ rep("document.querySelectorAll('.wtab').forEach(function(b){b.addEventListener('
     "document.querySelectorAll('.wtab').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){wiMap();if(window.psShow)psShow()},80)})});\n"
     "(function(){var X=window.PEDX&&PEDX();if(X&&X.cur){try{widRender(X.cur)}catch(err){console.error(err)}}})();\n</script>")
 
+# bug: a #ward-… link (shared, refreshed, or a ward link inside a work's page) loaded the ward
+# far below the hero, and a link from the work panel changed only the address. Scroll to the
+# ward on load, and on any later #ward-… change close the work panel and open that ward.
+rep("if(hg)open(hg,'pick');",
+    "function toWard(){setTimeout(function(){var a=document.getElementById('a');if(a)a.scrollIntoView({block:'start'})},60)}\n"
+    "if(hg){open(hg,'pick');toWard()}\n"
+    "addEventListener('hashchange',function(){var m=(location.hash.match(/^#ward-(.+)$/)||[])[1],g=m&&G.filter(function(x){return x.u.toLowerCase()===decodeURIComponent(m)})[0];if(!g)return;"
+    "var p=document.querySelector('.wpanel');if(p&&!p.hidden){var x=document.getElementById('wpx');if(x)x.click()}open(g,'pick');toWard()});")
+
 # ---------- 3. dates and sector wording (reuses last week's words) ----------
 rep('public works tenders and bills for roads and their drains, lakes and parks (September 2023 to September 2026)',
     'public works tenders and bills for roads and their drains, lakes, parks and other works (August 2022 to October 2026)')
@@ -717,6 +726,28 @@ rep("var mb=$('#more');mb.addEventListener('click',function(){showAll=!showAll;r
 rep("var k=list.filter(function(x){return x.j===openJ})[0]", "var k=list.concat(plist).filter(function(x){return x.j===openJ})[0]")
 rep("'No bills on record for this ward.'", "(plist.length?" + NONE_OWN + ":'No bills on record for this ward.')")
 rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}h3.ph{margin:22px 0 4px}')
+
+# ---------- QA fixes, 5 Dec 2026 (Mridhula's decisions on the QA list) ----------
+CS = '<span class="ctag">Coming soon</span>'
+# 4. WhatsApp share: label the button itself "Coming soon" (ward page; work page below).
+rep('<span>Share on WhatsApp</span></button>', '<span>Share on WhatsApp</span>' + CS + '</button>')
+# 5. BWSSB tab: label it "Coming soon".
+rep('data-a="bwssb" aria-selected="false">BWSSB</button>', 'data-a="bwssb" aria-selected="false">BWSSB ' + CS + '</button>')
+# 6. "Draft a letter": removed.
+rep("function LETTER(c){return LETTER_T.replace('@@CORP@@ ',c?c+' ':'')}", "function LETTER(c){return ''}")
+# 7. Plan the budget: make plain it is a concept only (reuses "Concept only." from the review box).
+rep('<p class="fine">Being explored.</p>', '<p class="fine">Concept only. Being explored.</p>')
+# 8. Help page: wards download as PDF; work pages have no download.
+rep('Download any ward or work as Excel.', 'Download any ward as PDF.')
+# 2. Sahaaya web links fail certificate checks (BBMP's side): show 1533 only, no link.
+rep('Report on <a class="sah" href="https://bbmp.sahaaya.in/" target="_blank" rel="noopener">Sahaaya</a> (helpline 1533)',
+    'Report on Sahaaya (helpline 1533)')
+rep("Sahaaya (1533): <a href=\"https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx\" target=\"_blank\" rel=\"noopener\">Report on Sahaaya (1533)</a>.",
+    "Sahaaya (1533).")
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}.wabtn .ctag,.wabtn2 .ctag,.agt .ctag{margin:0 0 0 8px}')
+WH = (HERE / 'work.html').read_text(encoding='utf8')
+assert WH.count("Share on WhatsApp</button>") == 1
+(HERE / 'work.html').write_text(WH.replace("Share on WhatsApp</button>", "Share on WhatsApp" + CS + "</button>"), encoding='utf8')
 
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))
