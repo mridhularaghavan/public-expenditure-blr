@@ -1,6 +1,8 @@
-# Tools for contributors: tests and code checks. Not needed to build the site.
+# Tools for contributors: tests and code checks, plus the build packages
+# (the tests import pandas).
 #   python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 #   .venv/bin/pytest            run the tests
 #   .venv/bin/ruff check .      find code mistakes
+-r requirements.txt
 pytest==9.2.0
 ruff==0.17.6
