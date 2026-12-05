@@ -123,6 +123,10 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173
 
+## Contributing
+
+See [`docs/contributing.md`](docs/contributing.md): setup, the build command, checks and the rules.
+
 ## Files
 
 ```
