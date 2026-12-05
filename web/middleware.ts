@@ -27,6 +27,9 @@
 // Remove an email and redeploy to take access away: every request checks the
 // list again. Change PED_SESSION_SECRET to end every sign-in at once.
 
+// Vercel's type check does not know Node's `process` (no @types/node here).
+declare const process: any;
+
 export const config = {
   matcher: ['/data', '/data/:path*', '/auth/:path*', '/mcp', '/api/:path*', '/oauth/:path*', '/.well-known/:path*'],
 };
