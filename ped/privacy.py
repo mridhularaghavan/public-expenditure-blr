@@ -2,7 +2,8 @@
 
 Contractor identity and bank papers (CLAUDE.md): PAN cards, GST certificates
 and trade licences (slots WO-11, WO-12, WO-13), and the same papers, plus
-Aadhaar and cancelled cheques, uploaded under any other slot.
+Aadhaar, cancelled cheques, contractor licences and GST files that are not
+invoices, uploaded under any other slot.
 """
 from __future__ import annotations
 
@@ -27,13 +28,30 @@ ID_PAPER = re.compile(
     re.I)
 
 
+# Contractor licence copies (BBMP / PWD contractor licence), under any slot:
+# the same paper as WO-13. And a GST file outside the GST-invoice slot whose
+# name does not say it is an invoice ("gst.pdf", "gst copy", "gst harish"):
+# it may be the GST registration certificate (WO-12). Invoices stay linked;
+# they are covered by the privacy policy. Mridhula, 5 Dec 2026: 119 licence
+# and 120 GST links on the work pages.
+LICENCE = re.compile(r"licen[cs]e|lisence", re.I)
+GST = re.compile(r"gst", re.I)
+INVOICE_SLOT = re.compile(r"^WB-GSTInv", re.I)
+INVOICE_WORD = re.compile(r"inv|bill|estimate|\best\b|%|tax|abstract|\bmb\b|measurement|chart", re.I)
+
+
 def private_doc(name) -> bool:
     """True for a file that must not be linked: WO-11/12/13 or an identity paper."""
     name = urllib.parse.unquote(str(name or ""))
     if PRIVATE_IN_NAME.search(name) or any(f"{p}--" in name for p in PRIVATE_SLOTS):
         return True
     typed = re.sub(r"^.*?-\d{7,9}-(?:\d-)?", "", name, count=1)   # after slot and file id
-    return bool(ID_PAPER.search(typed))
+    if ID_PAPER.search(typed):
+        return True
+    typed = re.sub(r"^.*?-\d{4,9}-(?:\d-)?", "", name, count=1)   # also short file ids
+    if LICENCE.search(typed):
+        return True
+    return bool(GST.search(typed) and not INVOICE_SLOT.search(name) and not INVOICE_WORD.search(typed))
 
 
 # A contractor field holding only a mobile number. The model read a phone

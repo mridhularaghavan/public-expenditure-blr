@@ -27,6 +27,10 @@ LEAKS = {
         '"file":"WB-GSTInv-L4-IFMS356-12345678-4-wo-12-l4-ifms356-87654321-4-pan & gst.pdf"',
         '"file":"WO-13--12345678-trade licence.pdf"',
         f'["", "Other", "{FILES}[private paper removed]"]',   # short file id
+        '"file":"WB-Ot--12345678-licence copy.pdf"',            # contractor licence
+        '"file":"BA-L4L4-ifms612-12345678-4-pwd license sandeep.pdf"',
+        '"file":"WB-Ot--12345678-gst.pdf"',                     # GST file outside the invoice slot
+        '"file":"WB-Ot--12345678-gst harish.jpg"',
     ],
     "pii-field": ['{"contractor_mobile": "x"}', "contractormobile1,contractoremail"],
     "email": ["Write to someone.private@example.org for details"],
@@ -46,6 +50,9 @@ NOT_LEAKS = [
     f'"url":"{FILES}WB-GSTInv--12345678-tax invoice.pdf"',  # an invoice, not a certificate
     f'"url":"{FILES}WB-GSTInv--12345678-completion certificate.pdf"',  # slot code + "certificate"
     '"note":"EE-/Lakes-Yel/WO-11/2023-24"',                # a work-order number, not slot WO-11
+    f'"url":"{FILES}WB-GSTInv--12345678-gst.pdf"',          # in the GST-invoice slot: an invoice
+    f'"url":"{FILES}WB-Ot--12345678-gst invoice.pdf"',      # says invoice
+    f'"url":"{FILES}WB-Ot--12345678-modified estimate 18% gst.pdf"',
     "contact: 'publicexpenditure2026@gmail.com'",          # the site's own address
     " * Copyright (c) 2010-2021 James Hall <james@example.com>",  # library credit
 ]
