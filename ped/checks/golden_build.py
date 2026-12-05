@@ -1,5 +1,9 @@
 """Golden build: does the code rebuild data/site exactly as committed?
 
+For refactors only: a change meant to alter nothing (moving code, renaming).
+Not part of CI or of a plain "pytest" run, and not a gate for everyday work.
+The everyday check is ped/checks/site_summary.py (the meaning check).
+
     python3 -m ped.checks.golden_build          (from ped-map; about 30 seconds)
     pytest -m golden                            the same, as a test
 

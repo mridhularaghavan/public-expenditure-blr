@@ -1,8 +1,11 @@
 # Runs on every push and pull request. Reads only; publishes nothing.
 #   1. privacy scan: what the site serves holds no phone, PAN, ID paper, key
-#   2. tests (pytest): the data rules and the privacy rules
-#   3. ruff: real code mistakes in ped/ and tests/ (the older scripts have
+#   2. meaning check: data/site adds up; report of what moved since the last
+#      push (city total, works, wards, link rates) on the run's summary page
+#   3. tests (pytest): the data rules, the privacy rules, the meaning check
+#   4. ruff: real code mistakes in ped/ and tests/ (the older scripts have
 #      21 known findings, to be fixed before they join this check)
+# Every check runs even when an earlier one fails, so each one reports.
 # Not run here: the golden build (pytest -m golden). It needs the source
 # data, which is not in the repo. Run it on a Mac that has the data.
 name: checks
@@ -31,7 +34,20 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Privacy scan of what the site serves
         run: python -m ped.checks.privacy_scan
+      - name: Meaning check, compared with the previous push
+        if: ${{ !cancelled() }}
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git fetch --quiet --depth=1 origin "$BEFORE"; then
+            python -m ped.checks.site_summary --against "$BEFORE"
+          else
+            python -m ped.checks.site_summary
+          fi
       - name: Tests
+        if: ${{ !cancelled() }}
         run: pytest
       - name: Code check (ped/, tests/)
+        if: ${{ !cancelled() }}
         run: ruff check ped tests
