@@ -83,8 +83,15 @@ def all_files(root: Path) -> set[str]:
     return {str(p.relative_to(root)) for p in root.rglob("*") if p.is_file()}
 
 
+def tracked(folder: Path) -> set[str]:
+    """Files git tracks in folder, relative to it (stray local copies are not the site)."""
+    out = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z", str(folder.relative_to(REPO))],
+                         capture_output=True, check=True).stdout.decode().split("\0")
+    return {str(Path(f).relative_to(folder.relative_to(REPO))) for f in out if f}
+
+
 def compare(want: Path, got: Path) -> dict[str, list[str]]:
-    a, b = all_files(want), all_files(got)
+    a, b = tracked(want), all_files(got)
     changed = sorted(f for f in a & b if not filecmp.cmp(want / f, got / f, shallow=False))
     return {"changed": changed, "missing": sorted(a - b), "extra": sorted(b - a)}
 

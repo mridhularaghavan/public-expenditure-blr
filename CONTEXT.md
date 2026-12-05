@@ -55,7 +55,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
     `placesJson` "Ward N" can be placed (scheme checked by place-name agreement,
     old → 2025 ward by area overlap). Marked *inferred*. Unplaced tenders stay
     corporation-level.
-  - Design rules: `ped-map/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` and `ped-map/DESIGN.md`.
+  - Design rules: `ped-map/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` and `ped-map/docs/design/DESIGN.md`.
 - **Ward totals — 10 Nov 2026 (kept after review).** A ward's headline and
   sector totals count a work only when the ward holds **more than half** of
   the work's old ward (`build_site.py` `MAJORITY_PCT = 50`). Other works are

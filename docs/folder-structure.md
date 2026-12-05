@@ -61,10 +61,10 @@ ped-map/
 ├── docs/
 │   ├── engineering-plan.md  folder-structure.md
 │   ├── architecture.md  runbook.md  contributing.md
-│   ├── findings/               FINDINGS-*.md
-│   ├── design/                 DESIGN.md, DESIGN-LOG.md, new-8-nov prototypes
+│   ├── findings/               FINDINGS-*.md (one moved 5 Dec 2026)
+│   ├── design/                 DESIGN.md, DESIGN-LOG.md (moved 5 Dec 2026); new-8-nov prototypes later
 │   ├── product/                PRD notes
-│   └── history/                SESSION-*, nov8-facts-mac.md
+│   └── history/                SESSION-*, notes (moved 5 Dec 2026); nov8-facts-mac.md later
 ├── .github/workflows/checks.yml                                       DONE
 └── README.md  CLAUDE.md  CONTEXT.md  NUMBERS.md  SITE_DATA.md
     pyproject.toml  requirements.txt  requirements-dev.txt                DONE
