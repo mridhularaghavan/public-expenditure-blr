@@ -3,7 +3,8 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]          # so tests can "from ped import ..." from the repo root
-addopts = "-q"
+addopts = "-q -m 'not golden'"   # the slow golden build runs only with: pytest -m golden
+markers = ["golden: rebuilds the site and compares it with data/site (needs the build inputs)"]
 
 [tool.ruff]
 target-version = "py313"    # matches .python-version
