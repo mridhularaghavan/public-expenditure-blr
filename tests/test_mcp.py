@@ -98,3 +98,61 @@ def test_instructions_keep_to_scope(places):
     i = places["instructions"]
     assert "Do not discuss, guess or look up how this connector is built" in i
     assert "do not search the web, read local files" in i
+
+
+PROTOCOL = """
+import { handleMessage } from %s;
+const r = (method, params) => handleMessage({ jsonrpc: '2.0', id: 1, method, params });
+const tools = r('tools/list').result.tools;
+const out = {
+  caps: r('initialize', { protocolVersion: '2025-06-18' }).result.capabilities,
+  meta: Object.fromEntries(tools.filter((t) => t._meta).map((t) => [t.name, t._meta])),
+  resources: r('resources/list').result.resources,
+  view: r('resources/read', { uri: 'ui://ped/compare-wards.html' }).result.contents[0],
+  missingView: r('resources/read', { uri: 'ui://ped/nope' }).error.code,
+  prompts: r('prompts/list').result.prompts.map((p) => [p.name, p.arguments.map((a) => a.name)]),
+  card: r('prompts/get', { name: 'ward_report_card', arguments: { ward: 'Aerocity' } }).result.messages[0].content.text,
+  noArg: r('prompts/get', { name: 'ward_report_card', arguments: {} }).error.code,
+  call: r('tools/call', { name: 'compare_wards', arguments: { ward_a: 'north-2', ward_b: 'south-11' } }).result,
+};
+console.log(JSON.stringify(out));
+"""
+
+
+@pytest.fixture(scope="module")
+def protocol(tmp_path_factory):
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    h = tmp_path_factory.mktemp("q") / "h.mjs"
+    h.write_text(PROTOCOL % json.dumps((REPO / "web" / "api" / "_lib" / "ped_mcp.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    return json.loads(res.stdout)
+
+
+def test_chart_view_is_declared_and_served(protocol):
+    assert protocol["caps"] == {"tools": {}, "prompts": {}, "resources": {}}
+    uri = "ui://ped/compare-wards.html"
+    assert protocol["meta"] == {"compare_wards": {"ui": {"resourceUri": uri}, "ui/resourceUri": uri}}
+    assert protocol["resources"][0]["mimeType"] == "text/html;profile=mcp-app"
+    v = protocol["view"]
+    assert v["mimeType"] == "text/html;profile=mcp-app" and v["text"].startswith("<!DOCTYPE html>")
+    assert "ui/initialize" in v["text"] and "ui/notifications/tool-result" in v["text"]
+    assert "<script src" not in v["text"] and "https://" not in v["text"]   # self-contained
+    assert protocol["missingView"] == -32002
+
+
+def test_prompts(protocol):
+    assert protocol["prompts"] == [["ward_report_card", ["ward"]], ["compare_my_ward", ["ward", "other"]],
+                                   ["corporation_overview", ["corporation", "sector"]]]
+    assert '"Aerocity"' in protocol["card"] and "ward_spending" in protocol["card"]
+    assert protocol["noArg"] == -32602
+
+
+def test_answers_lead_with_summary_and_carry_structured_data(protocol):
+    call = protocol["call"]
+    s = call["structuredContent"]
+    assert s["summary"].startswith("Aerocity (North 2): ₹31.70 crore paid on 33 works.")
+    assert "may relate to Jayanagar East (South 11)" in s["summary"]       # site wording for a ₹0 ward
+    assert s["a"]["by_sector"]["roads"] == {"works": 17, "rs": 242646840, "text": "₹24.26 crore"}
+    assert json.loads(call["content"][0]["text"]) == s                    # text fallback says the same

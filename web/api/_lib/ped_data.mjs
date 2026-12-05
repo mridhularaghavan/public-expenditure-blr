@@ -286,6 +286,24 @@ function wardSpend(db, w) {
   };
 }
 
+// One plain line that leads each answer. Wording reuses the site's own
+// ("may relate to", "confidently placed mainly in the ward", "not spending in this ward").
+const place = (w) => `${w.ward_name} (${w.corporation} ${+w.ward_no})`;
+
+function wardLine(w, s) {
+  const c = s.counted, l = s.listed_not_counted;
+  if (c.works) {
+    const [top, v] = Object.entries(c.sectors)[0];
+    return `${place(w)}: ${c.paid.text} paid on ${c.works} works counted in this ward. Largest sector: ${top}, ${v.paid.text}.` +
+      (l.works ? ` ${l.works} more works from older wards that partly overlap are listed, marked "not spending in this ward".` : '');
+  }
+  if (l.works) {
+    return `${l.works} recorded works may relate to ${place(w)}. 0 are confidently placed mainly in the ward, so its spending total is ₹0. ` +
+      `Their full package value, ${l.package_value.text}, is not ${w.ward_name}'s spending total.`;
+  }
+  return `No works are recorded for ${place(w)}.`;
+}
+
 function corpWorks(db, corp) {
   return [...db.homeWard.entries()]
     .filter(([, wk]) => db.ward.get(wk)?.corporation === corp)
@@ -311,7 +329,8 @@ export const TOOLS = [
       const db = load();
       const r = oneWard(ward);
       if (r.error) return r;
-      return { ...wardSpend(db, r.ward), about: about(db) };
+      const s = wardSpend(db, r.ward);
+      return { summary: wardLine(r.ward, s), ...s, about: about(db) };
     },
   },
   {
@@ -336,10 +355,15 @@ export const TOOLS = [
       const rows = all.filter((w) => (!sector || w.sector === sector) && (!status || w.status === status));
       rows.sort((a, b) => b.paid - a.paid);
       const n = Math.min(Math.max(+limit || 25, 1), 200);
+      const nWards = db.wards.filter((w) => w.corporation === c.corp).length;
+      const totals = bySector(rows);
+      const filter = [sector, status && STATUS[status]].filter(Boolean).join(', ');
       return {
+        summary: `${c.corp} corporation${filter ? ` (${filter})` : ''}: ${totals.paid.text} paid on ${totals.works} works counted in its ${nWards} wards. ` +
+          'Works spread across several wards count in no ward, so they are not included.',
         corporation: c.corp,
-        wards: db.wards.filter((w) => w.corporation === c.corp).length,
-        summary: bySector(rows),
+        wards: nWards,
+        totals,
         works: rows.slice(+offset || 0, (+offset || 0) + n).map((w) => ({
           job: w.job_number, title: w.title, sector: w.sector, status: STATUS[w.status] || w.status,
           contractor: w.contractor, paid: money(w.paid), ward: db.ward.get(w.ward_key).ward_name,
@@ -353,7 +377,8 @@ export const TOOLS = [
   },
   {
     name: 'compare_wards',
-    description: 'Compare two wards side by side: total paid, paid by sector, number of works, and area.',
+    description: 'Compare two wards side by side: total paid, paid by sector, number of works, and area. Shows a bar chart in the chat where the app supports it.',
+    ui: 'ui://ped/compare-wards.html',
     inputSchema: { type: 'object', properties: { ward_a: { type: 'string' }, ward_b: { type: 'string' } }, required: ['ward_a', 'ward_b'] },
     run({ ward_a, ward_b }) {
       const db = load();
@@ -363,10 +388,12 @@ export const TOOLS = [
       const side = (w) => {
         const s = wardSpend(db, w);
         return { ...wardInfo(w), paid: s.counted.paid, works: s.counted.works,
-          by_sector: Object.fromEntries(Object.entries(s.counted.sectors).map(([k, v]) => [k, v.paid.text])),
-          listed_not_counted: s.listed_not_counted.works };
+          by_sector: Object.fromEntries(Object.entries(s.counted.sectors).map(([k, v]) => [k, { works: v.works, rs: v.paid.rs, text: v.paid.text }])),
+          listed_not_counted: s.listed_not_counted.works, line: wardLine(w, s) };
       };
-      return { a: side(a.ward), b: side(b.ward), about: about(db) };
+      const A = side(a.ward), B = side(b.ward);
+      const one = (x, w) => (x.works ? `${place(w)}: ${x.paid.text} paid on ${x.works} works.` : x.line);
+      return { summary: `${one(A, a.ward)} ${one(B, b.ward)}`, a: A, b: B, about: about(db) };
     },
   },
   {
@@ -386,12 +413,16 @@ export const TOOLS = [
       const corp = bySector(corpWorks(db, c.corp));
       const mine = wardSpend(db, w.ward).counted;
       const rank = totals.findIndex((t) => t.key === w.ward.ward_key);
+      const avg = money(Math.round(corp.paid.rs / corpWards.length));
       return {
+        summary: `${place(w.ward)}: ${mine.paid.text} paid on ${mine.works} works counted in the ward. ` +
+          `${c.corp} corporation: ${corp.paid.text} on ${corp.works} works across ${corpWards.length} wards, an average of ${avg.text} per ward.` +
+          (rank >= 0 ? ` ${w.ward.ward_name} ranks ${rank + 1} of ${corpWards.length} in ${c.corp} by total paid.` : ''),
         ward: { ...wardInfo(w.ward), paid: mine.paid, works: mine.works,
           by_sector: Object.fromEntries(Object.entries(mine.sectors).map(([k, v]) => [k, v.paid.text])) },
         corporation: { name: c.corp, wards: corpWards.length, paid: corp.paid, works: corp.works,
           by_sector: Object.fromEntries(Object.entries(corp.sectors).map(([k, v]) => [k, v.paid.text])),
-          average_per_ward: money(Math.round(corp.paid.rs / corpWards.length)),
+          average_per_ward: avg,
           wards_with_nothing_counted: totals.filter((t) => t.paid === 0).length },
         rank_in_corporation: rank >= 0 ? `${rank + 1} of ${corpWards.length} by total paid` : `not in ${c.corp}`,
         about: about(db),

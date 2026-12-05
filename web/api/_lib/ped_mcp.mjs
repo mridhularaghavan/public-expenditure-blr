@@ -3,6 +3,7 @@
 // (mcp/server.mjs).
 
 import { TOOLS, callTool } from './ped_data.mjs';
+import { COMPARE_VIEW_URI, COMPARE_VIEW_HTML } from './compare_view.mjs';
 
 export const INSTRUCTIONS = [
   // Scope
@@ -15,9 +16,56 @@ export const INSTRUCTIONS = [
   'Works marked "not spending in this ward" are never part of a ward total.',
   'Never add ward totals together to make a larger total; use corporation_works for a corporation.',
   'A work with no tender link is unknown, not proof that there was no tender.',
+  'Lead each answer with the "summary" line the tool returns, in those words; add detail after it.',
   'Give the source line from the "about" field with any figure.',
+  'When compare_wards shows its chart, do not draw another one; add a short reading below it.',
   'If a place is not a 2025 ward, use find_ward: it may be an assembly constituency or a ward on an older map.',
 ].join(' ');
+
+// Menu prompts: ready-made questions a person can pick in Claude.
+const PROMPTS = [
+  {
+    name: 'ward_report_card',
+    title: 'Ward report card',
+    description: 'What was paid in one ward, by sector, with the works behind it.',
+    arguments: [{ name: 'ward', description: 'Ward name, or "North 2"', required: true }],
+    text: (a) => `Give a short report card for the ward "${a.ward}" using the PED connector.
+1. If the name is unclear, call find_ward first and ask which ward I mean.
+2. Call ward_spending. Lead with its summary line.
+3. Show a table: sector, works, amount paid, and status counts.
+4. Then list how many works come from older wards that partly overlap, marked "not spending in this ward".
+5. End with the source line.`,
+  },
+  {
+    name: 'compare_my_ward',
+    title: 'Compare my ward',
+    description: 'Set your ward beside another ward or a city corporation.',
+    arguments: [
+      { name: 'ward', description: 'Your ward', required: true },
+      { name: 'other', description: 'Another ward, or a corporation: Central, East, North, South or West', required: true },
+    ],
+    text: (a) => `Compare "${a.ward}" with "${a.other}" using the PED connector.
+1. If "${a.other}" is a city corporation (Central, East, North, South or West), call compare_ward_to_corporation. Otherwise call compare_wards, which shows a chart.
+2. Lead with the summary line.
+3. Add 2 or 3 short bullets on the biggest differences by sector. State facts only.
+4. End with the source line.`,
+  },
+  {
+    name: 'corporation_overview',
+    title: 'Corporation overview',
+    description: 'Works and payments in one city corporation, largest first.',
+    arguments: [
+      { name: 'corporation', description: 'Central, East, North, South or West', required: true },
+      { name: 'sector', description: 'Optional: roads, drains, water, streetlights, lakes or parks', required: false },
+    ],
+    text: (a) => `Give an overview of the ${a.corporation} corporation${a.sector ? `, ${a.sector} only` : ''}, using the PED connector.
+1. Call corporation_works${a.sector ? ` with sector "${a.sector}"` : ''} and limit 10.
+2. Lead with the summary line.
+3. Show a table by sector: works and amount paid.
+4. Show the 10 largest works: title (short), ward, contractor, amount paid, status.
+5. End with the source line.`,
+  },
+];
 
 const ok = (id, result) => ({ jsonrpc: '2.0', id, result });
 const err = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
@@ -29,19 +77,47 @@ export function handleMessage(msg) {
   if (method === 'initialize') {
     return ok(id, {
       protocolVersion: params?.protocolVersion || '2025-06-18',
-      capabilities: { tools: {} },
-      serverInfo: { name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.3.0' },
+      capabilities: { tools: {}, prompts: {}, resources: {} },
+      serverInfo: { name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.4.0' },
       instructions: INSTRUCTIONS,
     });
   }
   if (method === 'ping') return ok(id, {});
   if (method === 'tools/list') {
-    return ok(id, { tools: TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema })) });
+    return ok(id, {
+      tools: TOOLS.map(({ name, description, inputSchema, ui }) => ({
+        name, description, inputSchema,
+        ...(ui ? { _meta: { ui: { resourceUri: ui }, 'ui/resourceUri': ui } } : {}),
+      })),
+    });
+  }
+  if (method === 'resources/list') {
+    return ok(id, { resources: [{ uri: COMPARE_VIEW_URI, name: 'Compare wards chart', mimeType: 'text/html;profile=mcp-app' }] });
+  }
+  if (method === 'resources/read') {
+    if (params?.uri !== COMPARE_VIEW_URI) return err(id, -32002, 'Resource not found');
+    return ok(id, { contents: [{ uri: COMPARE_VIEW_URI, mimeType: 'text/html;profile=mcp-app', text: COMPARE_VIEW_HTML,
+      _meta: { ui: { prefersBorder: true } } }] });
+  }
+  if (method === 'prompts/list') {
+    return ok(id, { prompts: PROMPTS.map(({ name, title, description, arguments: args }) => ({ name, title, description, arguments: args })) });
+  }
+  if (method === 'prompts/get') {
+    const p = PROMPTS.find((x) => x.name === params?.name);
+    if (!p) return err(id, -32602, `Unknown prompt: ${params?.name}`);
+    const args = params?.arguments || {};
+    const missing = p.arguments.filter((a) => a.required && !String(args[a.name] || '').trim()).map((a) => a.name);
+    if (missing.length) return err(id, -32602, `Missing: ${missing.join(', ')}`);
+    return ok(id, { description: p.description, messages: [{ role: 'user', content: { type: 'text', text: p.text(args) } }] });
   }
   if (method === 'tools/call') {
     try {
       const out = callTool(params?.name, params?.arguments);
-      return ok(id, { content: [{ type: 'text', text: JSON.stringify(out, null, 1) }], isError: Boolean(out?.error) });
+      return ok(id, {
+        content: [{ type: 'text', text: JSON.stringify(out, null, 1) }],
+        structuredContent: out,
+        isError: Boolean(out?.error),
+      });
     } catch (e) {
       return ok(id, { content: [{ type: 'text', text: String(e.message) }], isError: true });
     }
