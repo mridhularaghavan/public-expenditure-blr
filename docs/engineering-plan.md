@@ -20,6 +20,17 @@ P2 makes it easy to work on.
 
 ## How the site is built
 
+One command builds both sites and runs every check (about 1 minute):
+
+```bash
+python3 -m ped.build --as-of 2026-11-27   # same date as data/site/meta.json "built": changes only what you meant to
+python3 -m ped.build                      # as of today
+python3 -m ped.build --check-only         # checks only, no build
+```
+
+It stops at the first failure, never commits, and ends with the meaning-check
+report. What it runs:
+
 ```
 source data (outside git, PED_DATA_DIR)
    │  payments, tenders, job codes; extraction outputs
@@ -78,7 +89,7 @@ commit and push  ─►  GitHub checks  ─►  Vercel deploys both sites
 
 | Order | Step | Done when |
 |---|---|---|
-| 1 | **One build command** that runs the build chain, `web/fill_ours.py` and the checks | A data refresh is one command |
+| 1 | **One build command**, `python3 -m ped.build`. DONE 5 Dec 2026 | A data refresh is one command |
 | 2 | **Shared extraction library**: one Gemini client, prompts and schemas in one place; stamp the remaining ~9 scripts | Each run script is thin; every new read carries `model` and `prompt_sha` |
 | 3 | **Folder tidy-up**, moves only (see `docs/folder-structure.md`) | Refactor check identical after each move |
 | 4 | **Contributor guide**: setup, data, build, rules | A new engineer rebuilds the site from the guide alone |
