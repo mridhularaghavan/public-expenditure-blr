@@ -125,7 +125,7 @@ def test_connector_signin_and_answers(tmp_path):
     })
     res = subprocess.run(["node", str(h)], capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
-    o = json.loads(res.stdout)
+    o = json.loads(res.stdout.strip().splitlines()[-1])   # earlier lines: call log
     assert o["noToken"] == [401, 'Bearer resource_metadata="https://site.test/.well-known/oauth-protected-resource"']
     assert o["directApi"] == 401
     assert o["prm"] == ["https://site.test"]

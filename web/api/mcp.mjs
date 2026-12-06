@@ -6,6 +6,16 @@
 // /mcp or /api/ only with a valid access token for an invited email.
 
 import { handleMessage } from './_lib/ped_mcp.mjs';
+import { whoFrom, rowFor, saveRows } from './_lib/call_log.mjs';
+
+// Answer one message and note it in the call log if it is a tool call.
+function answer(msg, email, rows) {
+  const t0 = Date.now();
+  const reply = handleMessage(msg);
+  const row = rowFor(msg, reply, email, Date.now() - t0);
+  if (row) rows.push(row);
+  return reply;
+}
 
 function send(res, code, body) {
   res.statusCode = code;
@@ -30,10 +40,14 @@ export default async function handler(req, res) {
   try { msg = await readJson(req); } catch {
     return send(res, 400, { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
   }
+  const email = whoFrom(req);
+  const rows = [];
   if (Array.isArray(msg)) {
-    const out = msg.map(handleMessage).filter(Boolean);
+    const out = msg.map((m) => answer(m, email, rows)).filter(Boolean);
+    await saveRows(rows);
     return out.length ? send(res, 200, out) : send(res, 202, undefined);
   }
-  const reply = handleMessage(msg);
+  const reply = answer(msg, email, rows);
+  await saveRows(rows);
   return reply ? send(res, 200, reply) : send(res, 202, undefined);
 }
