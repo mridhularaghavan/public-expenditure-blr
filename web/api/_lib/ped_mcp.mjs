@@ -18,6 +18,8 @@ export const INSTRUCTIONS = [
   'A work with no tender link is unknown, not proof that there was no tender.',
   'Lead each answer with the "summary" line the tool returns, in those words; add detail after it.',
   'Give the source line from the "about" field with any figure.',
+  'The data covers bill payments from the first to the last date in that source line, the same as the PED site. For anything outside those dates, say this connector does not cover it.',
+  'Give the "link" for each ward or work you name, so the reader can check it on the PED site.',
   'When compare_wards shows its chart, do not draw another one; add a short reading below it.',
   'If a place is not a 2025 ward, use find_ward: it may be an assembly constituency or a ward on an older map.',
 ].join(' ');

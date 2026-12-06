@@ -75,7 +75,8 @@ export function load() {
     bucket.get(l.ward_key).push(w);
     if (l.counts_in_ward_total === 'yes') homeWard.set(l.work_key, l.ward_key);
   }
-  const billsTo = bills.map((b) => b.rtgs_date).filter(Boolean).sort().at(-1);
+  const paidOn = bills.map((b) => b.rtgs_date).filter(Boolean).sort();
+  const billsFrom = paidOn[0], billsTo = paidOn.at(-1);
   // Older wards (198, 225, 243 maps): one entry per old ward, with today's wards it overlaps.
   const old = new Map();
   for (const o of overlap) {
@@ -83,11 +84,16 @@ export function load() {
     if (!old.has(k)) old.set(k, { scheme: o.old_scheme, number: +o.old_ward_no, name: o.old_ward_name, parts: [] });
     if (+o.pct_of_old_ward >= 1) old.get(k).parts.push(o);
   }
-  DB = { wards, ward, work, counted, listed, homeWard, billsTo, acs, old: [...old.values()] };
+  DB = { wards, ward, work, counted, listed, homeWard, billsFrom, billsTo, acs, old: [...old.values()] };
   return DB;
 }
 
 // ---------- helpers ----------
+
+// Every answer links to the public site, which shows the same data.
+export const SITE = 'https://public-expenditure-blr.vercel.app';
+const wardLink = (w) => `${SITE}/#ward-${w.ward_key}`;
+const workLink = (w) => `${SITE}/work.html#${encodeURIComponent(w.work_key.replace('~', '_'))}`;
 
 const crore = (rs) => `₹${(rs / 1e7).toFixed(2)} crore`;
 const money = (rs) => ({ rs, text: crore(rs) });
@@ -95,9 +101,48 @@ const money = (rs) => ({ rs, text: crore(rs) });
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const day = (iso) => { const [y, m, d] = String(iso).split('-'); return `${+d} ${MONTHS[+m - 1]} ${y}`; };
 
+// "1 work", "2 works".
+export const nWorks = (n) => `${n} ${n === 1 ? 'work' : 'works'}`;
+
+// A tender link is derived, never a fact: say how it was made and how sure it is.
+// The method in 05_works names document slots (WO-7 ...); say the document instead.
+const DOC = { 'WO-4': 'bill of quantities', 'WO-6': 'agreement', 'WO-7': 'work order', 'WO-9': 'tender notification' };
+const CONF = { high: 'High', medium: 'Medium', low: 'Low' };
+
+export function tenderMethod(raw) {
+  const [found, check = ''] = String(raw).split(/;\s*/);
+  const slot = found.match(/WO-\d+/)?.[0];
+  const doc = DOC[slot] || 'work papers';
+  const what = /indent/.test(found) ? 'Tender indent number' : 'Tender number';
+  const where = /^text layer/.test(found) ? `found in the ${doc}'s text` : `printed on the ${doc}`;
+  const how = check
+    .replace(/^no KPPP bidder data$/, 'KPPP lists no winner to check against')
+    .replace(/\bsigner\b/, 'the contractor who signed')
+    .replace(/\bcontractor\b(?! who)/, 'the contractor')
+    .replace(/\bbill\b/, 'the bill description');
+  return how ? `${what} ${where}; ${how}` : `${what} ${where}`;
+}
+
+export function tenderLink(w) {
+  if (!w.tender_number) {
+    return null;
+  }
+  const confidence = CONF[w.tender_link_confidence] || 'Not stated';
+  const numbers = w.tender_number.split(/\s*\|\s*/).filter(Boolean);
+  const t = numbers.length > 1 ? { numbers } : { number: numbers[0] };
+  Object.assign(t, { method: tenderMethod(w.tender_link_method || ''), confidence });
+  const notes = [];
+  if (numbers.length > 1) notes.push(`${numbers.length} tender numbers are linked. The papers read do not show which one this work came from; treat each as possible.`);
+  if (confidence === 'Low') notes.push('Possible link only. The KPPP winner or title differs from this work\'s record.');
+  if (notes.length) t.note = notes.join(' ');
+  return t;
+}
+
+export const NO_TENDER = 'No tender linked yet. This does not mean the work skipped tendering.';
+
 function about(db) {
   return {
-    source: `Source: BBMP bill payments, latest payment ${day(db.billsTo)}.`,
+    source: `Source: BBMP bill payments, ${day(db.billsFrom)} to ${day(db.billsTo)}, as on the PED site: ${SITE}`,
     rule: 'A ward total counts a work only where the ward holds more than half of the work\'s old ward. Works listed as "not spending in this ward" are outside the total.',
   };
 }
@@ -124,6 +169,7 @@ function wardInfo(w) {
   return {
     ward: w.ward_name, number: +w.ward_no, corporation: w.corporation,
     assembly_constituency: `${w.ac_no} - ${w.ac_name}`, zone: w.zone, area_km2: +w.area_km2,
+    link: wardLink(w),
   };
 }
 
@@ -294,11 +340,11 @@ function wardLine(w, s) {
   const c = s.counted, l = s.listed_not_counted;
   if (c.works) {
     const [top, v] = Object.entries(c.sectors)[0];
-    return `${place(w)}: ${c.paid.text} paid on ${c.works} works counted in this ward. Largest sector: ${top}, ${v.paid.text}.` +
-      (l.works ? ` ${l.works} more works from older wards that partly overlap are listed, marked "not spending in this ward".` : '');
+    return `${place(w)}: ${c.paid.text} paid on ${nWorks(c.works)} counted in this ward. Largest sector: ${top}, ${v.paid.text}.` +
+      (l.works ? ` ${nWorks(l.works)} more from older wards that partly overlap are listed, marked "not spending in this ward".` : '');
   }
   if (l.works) {
-    return `${l.works} recorded works may relate to ${place(w)}. 0 are confidently placed mainly in the ward, so its spending total is ₹0. ` +
+    return `${l.works} recorded ${l.works === 1 ? 'work' : 'works'} may relate to ${place(w)}. 0 are confidently placed mainly in the ward, so its spending total is ₹0. ` +
       `Their full package value, ${l.package_value.text}, is not ${w.ward_name}'s spending total.`;
   }
   return `No works are recorded for ${place(w)}.`;
@@ -359,7 +405,7 @@ export const TOOLS = [
       const totals = bySector(rows);
       const filter = [sector, status && STATUS[status]].filter(Boolean).join(', ');
       return {
-        summary: `${c.corp} corporation${filter ? ` (${filter})` : ''}: ${totals.paid.text} paid on ${totals.works} works counted in its ${nWards} wards. ` +
+        summary: `${c.corp} corporation${filter ? ` (${filter})` : ''}: ${totals.paid.text} paid on ${nWorks(totals.works)} counted in its ${nWards} wards. ` +
           'Works spread across several wards count in no ward, so they are not included.',
         corporation: c.corp,
         wards: nWards,
@@ -368,7 +414,9 @@ export const TOOLS = [
           job: w.job_number, title: w.title, sector: w.sector, status: STATUS[w.status] || w.status,
           contractor: w.contractor, paid: money(w.paid), ward: db.ward.get(w.ward_key).ward_name,
           completion_date: w.completion_date || null, repair_period_ends: w.dlp_end_date || null,
-          tender: w.tender_number || 'not linked (unknown, not "no tender")',
+          link: workLink(w),
+          tender: tenderLink(w),
+          ...(w.tender_number ? {} : { tender_note: NO_TENDER }),
         })),
         shown: `${Math.min(rows.length, (+offset || 0) + n) - (+offset || 0)} of ${rows.length}, from ${+offset || 0}`,
         about: about(db),
@@ -392,7 +440,7 @@ export const TOOLS = [
           listed_not_counted: s.listed_not_counted.works, line: wardLine(w, s) };
       };
       const A = side(a.ward), B = side(b.ward);
-      const one = (x, w) => (x.works ? `${place(w)}: ${x.paid.text} paid on ${x.works} works.` : x.line);
+      const one = (x, w) => (x.works ? `${place(w)}: ${x.paid.text} paid on ${nWorks(x.works)}.` : x.line);
       return { summary: `${one(A, a.ward)} ${one(B, b.ward)}`, a: A, b: B, about: about(db) };
     },
   },
@@ -415,8 +463,8 @@ export const TOOLS = [
       const rank = totals.findIndex((t) => t.key === w.ward.ward_key);
       const avg = money(Math.round(corp.paid.rs / corpWards.length));
       return {
-        summary: `${place(w.ward)}: ${mine.paid.text} paid on ${mine.works} works counted in the ward. ` +
-          `${c.corp} corporation: ${corp.paid.text} on ${corp.works} works across ${corpWards.length} wards, an average of ${avg.text} per ward.` +
+        summary: `${place(w.ward)}: ${mine.paid.text} paid on ${nWorks(mine.works)} counted in the ward. ` +
+          `${c.corp} corporation: ${corp.paid.text} on ${nWorks(corp.works)} across ${corpWards.length} wards, an average of ${avg.text} per ward.` +
           (rank >= 0 ? ` ${w.ward.ward_name} ranks ${rank + 1} of ${corpWards.length} in ${c.corp} by total paid.` : ''),
         ward: { ...wardInfo(w.ward), paid: mine.paid, works: mine.works,
           by_sector: Object.fromEntries(Object.entries(mine.sectors).map(([k, v]) => [k, v.paid.text])) },

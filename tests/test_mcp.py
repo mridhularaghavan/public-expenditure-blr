@@ -1,5 +1,6 @@
 """PED connector (web/api/_lib/): ward totals must equal what the site shows."""
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -46,6 +47,14 @@ const out = {
         callTool('compare_wards', { ward_a: 'north-2', ward_b: 'west-79' }),
         callTool('compare_ward_to_corporation', { ward: 'north-2', corporation: 'South' }), q('Govindarajanagar')],
   instructions: INSTRUCTIONS,
+  thimme: callTool('ward_spending', { ward: 'west-71' }),
+  thimmeCompare: callTool('compare_ward_to_corporation', { ward: 'west-71', corporation: 'West' }),
+  tenders: ['Central', 'East', 'North', 'South', 'West'].flatMap((c) => {
+    const n = callTool('corporation_works', { corporation: c, limit: 1 }).totals.works;
+    const out = [];
+    for (let o = 0; o < n; o += 200) out.push(...callTool('corporation_works', { corporation: c, limit: 200, offset: o }).works);
+    return out.map((w) => ({ tender: w.tender, tender_note: w.tender_note }));
+  }),
 };
 console.log(JSON.stringify(out));
 """
@@ -88,10 +97,52 @@ def test_no_match_says_why(places):
 
 
 def test_no_internal_names_in_answers(places):
-    text = json.dumps(places["all"])
+    text = json.dumps(places["all"]).replace("https://public-expenditure-blr.vercel.app", "SITE")
     for word in ("05_works", "06_work_wards", "02_wards", ".csv", "team data", "web/data", "github", "vercel"):
         assert word not in text.lower(), word
-    assert "Source: BBMP bill payments, latest payment" in places["all"][0]["about"]["source"]
+
+
+def test_dates_match_the_site(places):
+    site = json.loads((REPO / "data" / "site" / "meta.json").read_text())
+    assert site["bills_from"] == "2022-08-19"
+    src = places["all"][0]["about"]["source"]
+    assert src.startswith("Source: BBMP bill payments, 19 Aug 2022 to "), src
+    assert "the same as the PED site" in places["instructions"]
+
+
+def test_links_go_to_the_site(places):
+    site = "https://public-expenditure-blr.vercel.app"
+    assert places["thimme"]["link"] == site + "/#ward-west-71"
+    works = places["all"][1]["works"]
+    for w in works:
+        key = w["link"].split("#", 1)[1]
+        assert w["link"].startswith(site + "/work.html#")
+        assert (REPO / "web" / "work" / (key + ".json")).exists(), key
+    cmp = places["all"][2]
+    assert cmp["a"]["link"] == site + "/#ward-north-2" and cmp["b"]["link"] == site + "/#ward-west-79"
+
+
+def test_tender_link_carries_method_and_confidence(places):
+    rows = places["tenders"]
+    linked = [r["tender"] for r in rows if r["tender"]]
+    assert linked and len(linked) < len(rows)
+    for t in linked:
+        assert t["confidence"] in ("High", "Medium", "Low")
+        assert t["method"].startswith(("Tender number ", "Tender indent number "))
+        assert not re.search(r"WO-\\d|bills-file|text layer|vision", t["method"]), t["method"]
+        assert ("number" in t) != ("numbers" in t)
+        if t["confidence"] == "Low" or "numbers" in t:
+            assert "possible" in t["note"].lower()
+    for r in rows:
+        if r["tender"] is None:
+            assert r["tender_note"] == "No tender linked yet. This does not mean the work skipped tendering."
+
+
+def test_one_work_is_singular(places):
+    # Thimmenahalli (West 71) counts one work: old ward 104 (198 map) is its only majority old ward
+    # in scope. Most payments under old ward 104 are jobs from before FY 2022-23.
+    for line in (places["thimme"]["summary"], places["thimmeCompare"]["summary"]):
+        assert "on 1 work counted" in line and "1 works" not in line, line
 
 
 def test_instructions_keep_to_scope(places):
