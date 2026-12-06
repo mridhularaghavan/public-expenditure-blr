@@ -749,5 +749,25 @@ WH = (HERE / 'work.html').read_text(encoding='utf8')
 assert WH.count("Share on WhatsApp</button>") == 1
 (HERE / 'work.html').write_text(WH.replace("Share on WhatsApp</button>", "Share on WhatsApp" + CS + "</button>"), encoding='utf8')
 
+# ---------- Share card: one title and description on every page (Mridhula, 6 Dec 2026) ----------
+# Words reused from the site: its name, and the Data Sources line. Image: img/og.png (favicon A on white).
+TITLE = 'Public Works Bengaluru'
+DESC = ('A Janaagraha and Oorvani Foundation public-interest project that helps Bengaluru residents find public works, '
+        'follow recorded payments, inspect source records and report problems.')
+LIVE = 'https://public-expenditure-blr.vercel.app/'
+SHARE = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="{TITLE}">'
+         f'<meta property="og:title" content="{TITLE}"><meta property="og:description" content="{DESC}">'
+         f'<meta property="og:url" content="{LIVE}"><meta property="og:image" content="{LIVE}img/og.png">'
+         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+         f'<meta property="og:image:alt" content="Map of Bengaluru"><meta name="twitter:card" content="summary_large_image">'
+         f'<meta name="twitter:title" content="{TITLE}"><meta name="twitter:description" content="{DESC}">'
+         f'<meta name="twitter:image" content="{LIVE}img/og.png">')
+rep('<title>Ward level information: Bengaluru</title>', f'<title>{TITLE}</title>')
+rep(f'<meta name="description" content="Track GBA budgets to your ward: tenders, bills, contractors and free-repair periods. By {ORG}.">',
+    f'<meta name="description" content="{DESC}">\n' + SHARE)
+WH = (HERE / 'work.html').read_text(encoding='utf8')
+assert WH.count('<title>Work: Bengaluru</title>') == 1
+(HERE / 'work.html').write_text(WH.replace('<title>Work: Bengaluru</title>', f'<title>{TITLE}</title>\n<meta name="description" content="{DESC}">\n' + SHARE), encoding='utf8')
+
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))
