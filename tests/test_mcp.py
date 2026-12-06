@@ -47,6 +47,20 @@ const out = {
         callTool('compare_wards', { ward_a: 'north-2', ward_b: 'west-79' }),
         callTool('compare_ward_to_corporation', { ward: 'north-2', corporation: 'South' }), q('Govindarajanagar')],
   instructions: INSTRUCTIONS,
+  qa2: {
+    past: callTool('corporation_works', { corporation: 'East', offset: 5000 }),
+    neg: callTool('corporation_works', { corporation: 'East', offset: -5 }),
+    zero: callTool('corporation_works', { corporation: 'East', limit: 0 }),
+    big: callTool('corporation_works', { corporation: 'East', limit: 201 }),
+    empty: callTool('find_ward', { query: '' }), emptySpend: callTool('ward_spending', { ward: ' ' }),
+    n72: callTool('find_ward', { query: '72' }),
+    same: callTool('compare_wards', { ward_a: 'west-71', ward_b: 'Thimmenahalli' }),
+    repair: ['Central', 'East', 'North', 'South', 'West'].flatMap((c) => {
+      const n = callTool('corporation_works', { corporation: c, limit: 1 }).totals.works, out = [];
+      for (let o = 0; o < n; o += 200) out.push(...callTool('corporation_works', { corporation: c, limit: 200, offset: o }).works);
+      return out;
+    }),
+  },
   thimme: callTool('ward_spending', { ward: 'west-71' }),
   thimmeCompare: callTool('compare_ward_to_corporation', { ward: 'west-71', corporation: 'West' }),
   tenders: ['Central', 'East', 'North', 'South', 'West'].flatMap((c) => {
@@ -207,3 +221,38 @@ def test_answers_lead_with_summary_and_carry_structured_data(protocol):
     assert "may relate to Jayanagar East (South 11)" in s["summary"]       # site wording for a ₹0 ward
     assert s["a"]["by_sector"]["roads"] == {"works": 17, "rs": 242646840, "text": "₹24.26 crore"}
     assert json.loads(call["content"][0]["text"]) == s                    # text fallback says the same
+
+
+def test_paging_limits(places):
+    q = places["qa2"]
+    assert q["past"]["works"] == [] and q["past"]["shown"].startswith("0 of ")
+    for k in ("neg", "zero", "big"):
+        assert "error" in q[k] and "works" not in q[k], k
+
+
+def test_input_checks(places):
+    q = places["qa2"]
+    assert "error" in q["empty"] and "error" in q["emptySpend"]
+    assert {w["number"] for w in q["n72"]["wards"]} == {72} and len(q["n72"]["wards"]) > 1
+    assert "Ask which corporation" in q["n72"]["note"]
+    assert q["same"]["warning"].startswith("Both names give the same ward")
+
+
+def test_repair_end_never_before_completion(places):
+    works = places["qa2"]["repair"]
+    hidden = [w for w in works if w.get("repair_period_note")]
+    assert hidden                                        # e.g. 088-23-000003, 145-23-000003
+    for w in works:
+        if w["repair_period_ends"] and w["completion_date"]:
+            assert w["repair_period_ends"] > w["completion_date"], w["job"]
+    for w in hidden:
+        assert w["repair_period_ends"] is None and w["repair_period_note"].startswith("Date in record looks wrong")
+
+
+def test_tender_numbers_have_one_spelling(places):
+    canon = re.compile(r"^(?:[A-Z]+/\d{4}-\d{2}/(?:[A-Z]+/)?)?WORK_INDENT\d+(?:/CALL-\d+)?$")
+    linked = [w["tender"] for w in places["qa2"]["repair"] if w["tender"]]
+    for t in linked:
+        for n in t.get("numbers") or [t["number"]]:
+            assert canon.match(n), n
+    assert any("as_printed" in t for t in linked)

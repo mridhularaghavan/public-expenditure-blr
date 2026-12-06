@@ -123,19 +123,42 @@ export function tenderMethod(raw) {
   return how ? `${what} ${where}; ${how}` : `${what} ${where}`;
 }
 
+// One spelling for a KPPP tender number: "BBMP/2022-23/OW/WORK_INDENT52439",
+// with "/CALL-2" for a re-call. The text as printed is kept beside it.
+export function tenderNumber(raw) {
+  return String(raw).trim()
+    .replace(/WORK_INDENT\s*-?\s*(\d+)/i, 'WORK_INDENT$1')
+    .replace(/^(\w+)\/(\d{4})[\s-]+(\d{2})\//, '$1/$2-$3/')
+    .replace(/\/\s*call\s*-?\s*(\d+)/i, '/CALL-$1')
+    .replace(/^(.*?WORK_INDENT\d+(?:\/CALL-\d+)?)\s+\S.*$/, '$1');
+}
+
 export function tenderLink(w) {
   if (!w.tender_number) {
     return null;
   }
   const confidence = CONF[w.tender_link_confidence] || 'Not stated';
-  const numbers = w.tender_number.split(/\s*\|\s*/).filter(Boolean);
+  const raw = w.tender_number.split(/\s*\|\s*/).filter(Boolean);
+  const numbers = raw.map(tenderNumber);
   const t = numbers.length > 1 ? { numbers } : { number: numbers[0] };
+  if (numbers.some((n, i) => n !== raw[i])) t.as_printed = raw.length > 1 ? raw : raw[0];
+  if (numbers.some((n) => /^WORK_INDENT/.test(n))) t.number_note = 'Printed without the department part (BBMP/year/office). The indent number alone can match tenders of other offices or years.';
   Object.assign(t, { method: tenderMethod(w.tender_link_method || ''), confidence });
   const notes = [];
   if (numbers.length > 1) notes.push(`${numbers.length} tender numbers are linked. The papers read do not show which one this work came from; treat each as possible.`);
   if (confidence === 'Low') notes.push('Possible link only. The KPPP winner or title differs from this work\'s record.');
   if (notes.length) t.note = notes.join(' ');
   return t;
+}
+
+// A repair period runs after completion. An end date on or before the
+// completion date cannot be right, so it is not shown.
+export function repairEnd(w) {
+  const end = w.dlp_end_date || null;
+  if (end && w.completion_date && end <= w.completion_date) {
+    return { repair_period_ends: null, repair_period_note: 'Date in record looks wrong: it is not after the completion date.' };
+  }
+  return { repair_period_ends: end };
 }
 
 export const NO_TENDER = 'No tender linked yet. This does not mean the work skipped tendering.';
@@ -211,6 +234,7 @@ export function matchWards(query) {
   if (!q) return [];
   const key = String(query).trim().toLowerCase();
   if (db.ward.has(key)) return [db.ward.get(key)];
+  if (/^\d+$/.test(q)) return db.wards.filter((w) => +w.ward_no === +q);   // "72": ward 72 in each corporation
   const m = q.match(/^(central|east|north|south|west)\s+(\d+)$/) || q.match(/^(\d+)\s+(central|east|north|south|west)$/);
   if (m) {
     const [corp, no] = /^\d/.test(m[1]) ? [m[2], m[1]] : [m[1], m[2]];
@@ -281,7 +305,10 @@ function suggestions(query) {
 }
 
 // Everything a place name can mean: today's wards, constituencies, older wards.
+const EMPTY = 'Give a ward name, a locality, an assembly constituency or a ward number such as "North 2".';
+
 export function findPlace(query) {
+  if (!norm(query)) return { error: EMPTY };
   const wards = matchWards(query);
   const constituencies = matchConstituencies(query);
   const oldWards = wards.length ? [] : matchOldWards(query);
@@ -289,6 +316,9 @@ export function findPlace(query) {
   if (wards.length > 15) out.more_wards = wards.length - 15;
   if (constituencies.length) out.constituencies = constituencies.map(constituencyInfo);
   if (oldWards.length) out.older_wards = oldWards.slice(0, 6).map(oldWardInfo);
+  if (wards.length > 1 && /^\d+$/.test(norm(query))) {
+    out.note = `Each city corporation has its own ward ${+norm(query)}. Ask which corporation the person means.`;
+  }
   if (!wards.length) {
     const what = [];
     if (constituencies.length) what.push(`assembly constituency ${constituencies.map((a) => `${a.ac_no} - ${a.ac_name}`).join(', ')}`);
@@ -304,6 +334,7 @@ export function findPlace(query) {
 }
 
 function oneWard(query) {
+  if (!norm(query)) return { error: EMPTY };
   const found = matchWards(query);
   if (found.length === 1) return { ward: found[0] };
   if (found.length > 1) return { error: `"${query}" matches ${found.length} wards. Ask which one.`, choices: found.slice(0, 10).map(wardInfo) };
@@ -388,8 +419,8 @@ export const TOOLS = [
         corporation: { type: 'string' },
         sector: { type: 'string', enum: ['roads', 'drains', 'water', 'streetlights', 'lakes', 'parks'] },
         status: { type: 'string', enum: Object.keys(STATUS), description: 'finished = Completed; guarantee = Completed, repair period running; paid = Paid, completion not recorded' },
-        limit: { type: 'integer', default: 25, maximum: 200 },
-        offset: { type: 'integer', default: 0 },
+        limit: { type: 'integer', default: 25, minimum: 1, maximum: 200 },
+        offset: { type: 'integer', default: 0, minimum: 0 },
       },
       required: ['corporation'],
     },
@@ -397,10 +428,12 @@ export const TOOLS = [
       const db = load();
       const c = oneCorp(corporation);
       if (c.error) return c;
+      const n = +limit, from = +offset;
+      if (!Number.isInteger(n) || n < 1 || n > 200) return { error: `limit must be a whole number from 1 to 200 (got ${JSON.stringify(limit)}).` };
+      if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
       const all = corpWorks(db, c.corp);
       const rows = all.filter((w) => (!sector || w.sector === sector) && (!status || w.status === status));
       rows.sort((a, b) => b.paid - a.paid);
-      const n = Math.min(Math.max(+limit || 25, 1), 200);
       const nWards = db.wards.filter((w) => w.corporation === c.corp).length;
       const totals = bySector(rows);
       const filter = [sector, status && STATUS[status]].filter(Boolean).join(', ');
@@ -410,15 +443,15 @@ export const TOOLS = [
         corporation: c.corp,
         wards: nWards,
         totals,
-        works: rows.slice(+offset || 0, (+offset || 0) + n).map((w) => ({
+        works: rows.slice(from, from + n).map((w) => ({
           job: w.job_number, title: w.title, sector: w.sector, status: STATUS[w.status] || w.status,
           contractor: w.contractor, paid: money(w.paid), ward: db.ward.get(w.ward_key).ward_name,
-          completion_date: w.completion_date || null, repair_period_ends: w.dlp_end_date || null,
+          completion_date: w.completion_date || null, ...repairEnd(w),
           link: workLink(w),
           tender: tenderLink(w),
           ...(w.tender_number ? {} : { tender_note: NO_TENDER }),
         })),
-        shown: `${Math.min(rows.length, (+offset || 0) + n) - (+offset || 0)} of ${rows.length}, from ${+offset || 0}`,
+        shown: `${Math.max(0, Math.min(rows.length, from + n) - from)} of ${rows.length}, from ${from}`,
         about: about(db),
       };
     },
@@ -433,6 +466,7 @@ export const TOOLS = [
       const a = oneWard(ward_a), b = oneWard(ward_b);
       if (a.error) return { ward_a: a };
       if (b.error) return { ward_b: b };
+      const same = a.ward.ward_key === b.ward.ward_key;
       const side = (w) => {
         const s = wardSpend(db, w);
         return { ...wardInfo(w), paid: s.counted.paid, works: s.counted.works,
@@ -441,6 +475,10 @@ export const TOOLS = [
       };
       const A = side(a.ward), B = side(b.ward);
       const one = (x, w) => (x.works ? `${place(w)}: ${x.paid.text} paid on ${nWorks(x.works)}.` : x.line);
+      if (same) {
+        const warning = `Both names give the same ward, ${place(a.ward)}. Ask which other ward to compare it with.`;
+        return { summary: `${warning} ${one(A, a.ward)}`, warning, a: A, b: B, about: about(db) };
+      }
       return { summary: `${one(A, a.ward)} ${one(B, b.ward)}`, a: A, b: B, about: about(db) };
     },
   },
