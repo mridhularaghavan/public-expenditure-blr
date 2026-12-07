@@ -69,6 +69,9 @@ const PROMPTS = [
   },
 ];
 
+// The live site: its address and its own icon show beside the connector in Claude.
+const SITE = 'https://public-expenditure-blr.vercel.app';
+
 const ok = (id, result) => ({ jsonrpc: '2.0', id, result });
 const err = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
 
@@ -80,15 +83,19 @@ export function handleMessage(msg) {
     return ok(id, {
       protocolVersion: params?.protocolVersion || '2025-06-18',
       capabilities: { tools: {}, prompts: {}, resources: {} },
-      serverInfo: { name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.4.0' },
+      serverInfo: {
+        name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.5.0',
+        websiteUrl: SITE,
+        icons: [{ src: `${SITE}/img/favicon-512.png`, mimeType: 'image/png', sizes: ['512x512'] }],
+      },
       instructions: INSTRUCTIONS,
     });
   }
   if (method === 'ping') return ok(id, {});
   if (method === 'tools/list') {
     return ok(id, {
-      tools: TOOLS.map(({ name, description, inputSchema, ui }) => ({
-        name, description, inputSchema,
+      tools: TOOLS.map(({ name, title, description, inputSchema, ui }) => ({
+        name, title, description, inputSchema,
         ...(ui ? { _meta: { ui: { resourceUri: ui }, 'ui/resourceUri': ui } } : {}),
       })),
     });

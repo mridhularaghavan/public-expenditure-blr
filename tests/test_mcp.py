@@ -256,3 +256,27 @@ def test_tender_numbers_have_one_spelling(places):
         for n in t.get("numbers") or [t["number"]]:
             assert canon.match(n), n
     assert any("as_printed" in t for t in linked)
+
+
+SHOWN = """
+import { handleMessage } from %s;
+const init = handleMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }).result.serverInfo;
+const tools = handleMessage({ jsonrpc: '2.0', id: 2, method: 'tools/list' }).result.tools;
+console.log(JSON.stringify({ init, titles: tools.map((t) => [t.name, t.title]) }));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_connector_shows_titles_and_icon(tmp_path):
+    """What Claude shows beside the connector: a plain title per tool, the site's icon."""
+    h = tmp_path / "s.mjs"
+    h.write_text(SHOWN % json.dumps((REPO / "web" / "api" / "_lib" / "ped_mcp.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    out = json.loads(res.stdout)
+    assert all(title and title != name for name, title in out["titles"]), out["titles"]
+    site = "https://public-expenditure-blr.vercel.app"
+    assert out["init"]["websiteUrl"] == site
+    icon = out["init"]["icons"][0]
+    assert icon["src"] == site + "/img/favicon-512.png"
+    assert (REPO / "web" / "img" / "favicon-512.png").exists()

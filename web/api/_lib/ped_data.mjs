@@ -392,6 +392,7 @@ function corpWorks(db, corp) {
 export const TOOLS = [
   {
     name: 'find_ward',
+    title: 'Find a ward',
     description: 'Find a place in Bengaluru: a 2025 ward (369 wards) by name, Kannada name or "corporation number" such as "North 2"; an assembly constituency by name or "AC 166" (returns its wards); or a ward name from an older ward map (returns the 2025 wards it overlaps, with the share). Close spellings match. If nothing matches, the note says why.',
     inputSchema: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] },
     run({ query }) {
@@ -400,6 +401,7 @@ export const TOOLS = [
   },
   {
     name: 'ward_spending',
+    title: 'Spending in a ward',
     description: 'What was paid for public works in one ward, by sector (roads, drains, water, streetlights, lakes, parks), with work counts and status. Also lists works from older wards that only partly overlap, which are NOT part of the ward total.',
     inputSchema: { type: 'object', properties: { ward: { type: 'string', description: 'Ward name or "North 2"' } }, required: ['ward'] },
     run({ ward }) {
@@ -412,6 +414,7 @@ export const TOOLS = [
   },
   {
     name: 'corporation_works',
+    title: 'Works in a corporation',
     description: 'All works counted in a city corporation (Central, East, North, South or West): totals by sector, then the works, largest payment first. Filter by sector or status. Works spread across several wards count in no ward, so they are not here.',
     inputSchema: {
       type: 'object',
@@ -458,6 +461,7 @@ export const TOOLS = [
   },
   {
     name: 'compare_wards',
+    title: 'Compare two wards',
     description: 'Compare two wards side by side: total paid, paid by sector, number of works, and area. Shows a bar chart in the chat where the app supports it.',
     ui: 'ui://ped/compare-wards.html',
     inputSchema: { type: 'object', properties: { ward_a: { type: 'string' }, ward_b: { type: 'string' } }, required: ['ward_a', 'ward_b'] },
@@ -484,6 +488,7 @@ export const TOOLS = [
   },
   {
     name: 'compare_ward_to_corporation',
+    title: 'Compare a ward with a corporation',
     description: 'Set one ward beside a city corporation: the ward\'s total and sectors, the corporation\'s total and sectors, the corporation\'s average per ward, and the ward\'s rank if it is in that corporation.',
     inputSchema: { type: 'object', properties: { ward: { type: 'string' }, corporation: { type: 'string' } }, required: ['ward', 'corporation'] },
     run({ ward, corporation }) {
