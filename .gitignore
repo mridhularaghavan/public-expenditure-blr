@@ -19,6 +19,7 @@ Thumbs.db
 *.xlsx
 *.xls
 *.parquet
+!data/sample/data/*.parquet
 *.pdf
 *.csv
 !data/retired/*.json
@@ -85,3 +86,5 @@ chat/questions-*.csv
 # team data files on the live site, behind Google sign-in (web/middleware.ts)
 !web/data/latest/*.csv
 !web/data/latest/DATA.md
+# the sample data README: tracked (8 Dec 2026)
+!/data/sample/README.md

@@ -97,7 +97,9 @@ def hard_checks(s: Site, root: Path) -> list[str]:
     if total != s.meta["city_paid_rs"]:
         bad.append(f"city total: meta.json says {s.meta['city_paid_rs']}, works add up to {total}")
     n12 = n12_crore(root)
-    if n12 is None:
+    if os.environ.get("PED_SAMPLE") == "1":
+        pass                     # the 5-AC sample (ped/config.py) is not the city: no N12 check
+    elif n12 is None:
         bad.append("NUMBERS.md: no N12 row found")
     elif round(s.meta["city_paid_rs"] / CRORE) != n12:
         bad.append(f"city total ₹{s.meta['city_paid_rs'] / CRORE:,.1f} cr does not round to N12 = ₹{n12:,} cr "

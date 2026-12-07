@@ -27,7 +27,19 @@ python3 -m venv .venv
 - `requirements.txt` pins the versions that built the site. Change a version
   only together with a passing build check (section 5).
 
-**Source data.** The build reads three files that are not in git:
+**No source data yet? Start with the sample.** `data/sample/` holds a cleaned
+cut of the three source files for 5 assembly constituencies (70 wards). It is
+in git, with phones, e-mails and private papers removed. Build both sites on it:
+
+```bash
+.venv/bin/python -m ped.build --sample
+```
+
+It builds in a temporary copy of the repo and prints where; your `data/site/`
+and `web/` are not touched. Checks of the city-wide figures (`NUMBERS.md`) are
+skipped there. Details: `data/sample/README.md`.
+
+**Source data.** The full build reads three files that are not in git:
 `data/payments_live.parquet`, `data/tenders.parquet`,
 `data/tenders_2026-11-01.parquet`. Ask the project lead for access. Then:
 

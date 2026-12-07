@@ -33,3 +33,7 @@ def _dir(var: str, default: Path) -> Path:
 
 DATA_DIR = _dir("PED_DATA_DIR", REPO.parent)
 DOWNLOADS_DIR = _dir("PED_DOWNLOADS_DIR", Path.home() / "Downloads")
+
+# A build on the cleaned 5-AC sample (data/sample/, python3 -m ped.build --sample).
+# Checks of the city-wide figures (NUMBERS.md) are skipped there; every other check runs.
+SAMPLE = os.environ.get("PED_SAMPLE") == "1"

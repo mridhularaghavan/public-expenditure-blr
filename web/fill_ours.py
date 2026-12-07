@@ -10,6 +10,9 @@ Run:   python3 web/fill_ours.py   (from ped-map, after build_site.py)
 import base64, glob, gzip, json, re, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ped.config import SAMPLE  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 SRC = HERE / 'priya-original.html'
 OUT = HERE / 'index.html'
@@ -83,7 +86,8 @@ new = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\
 s = s[:m.start(2)] + new + s[m.end(2):]
 
 NW, TC = len(works), cr(sum(w['paid_rs'] for w in works))
-assert (NW, TC) == (4246, 8936), (NW, TC)  # NUMBERS.md N12a, N12
+if not SAMPLE:  # the 5-AC sample (ped/config.py) has its own totals
+    assert (NW, TC) == (4246, 8936), (NW, TC)  # NUMBERS.md N12a, N12
 
 # ---------- 2. page code: read our sector, status and ward lists ----------
 rep("k.paid=s?Math.max(s.pg,k.gross):k.gross;k.fin=s?s.fin:k.stage===0;\n  "
