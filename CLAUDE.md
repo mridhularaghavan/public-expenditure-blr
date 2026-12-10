@@ -77,8 +77,10 @@ every reply, every session.**
 - **KPPP `numBidders` / `biddersJson` list the winner only.** Never claim
   single-bidder or low competition from the tender workbook. Bidder counts
   come only from bid evaluation PDFs (WB-Ot slot).
-- **Hand fixes to scanned reads go in `data/corrections/cc_corrections.json`**, never
-  in regenerated output such as `completion.json`. A re-run overwrites it.
+- **Hand fixes to scanned reads go in `data/corrections/*.json`**
+  (`cc_`, `agreement_`, `origin_`, `amount_corrections.json`), never in
+  regenerated output such as `completion.json` or `data/site/`. A re-run
+  overwrites it. `ped/corrections.py` applies every kind.
 - **Lateness is not shown on cards yet (deferred).** Completion certificates
   leave all three delay clauses unstruck, so they do not say if a penalty was
   levied. If shown later: arithmetic only ("stipulated 90 days, took 172").
@@ -87,6 +89,24 @@ every reply, every session.**
 - **Other Mac for heavy runs.** Send runs through git in `pipeline/<name>/`.
   The Gemini key and setup are already done there. Give only the run
   commands; never repeat setup steps.
+
+## Code changes — added 5 Dec 2026
+- **One rule, one place.** Each data rule lives in one `ped/` module (table
+  in `CONTEXT.md`). Change it there. Never copy a rule into a script.
+- **A change meant to alter nothing** (refactor, move, rename) must pass
+  `python3 -m ped.checks.golden_build`: "identical". It copies only files
+  git knows, so `git add` new files first. Never commit them unasked.
+- The golden build does not run `build_processed.py`, `export_doc_csvs.py`
+  or `build_contracts.py`. Check those on a temp copy against `HEAD`. Never
+  test `build_processed.py` in place: it deletes every CSV in
+  `data/processed/` first.
+- **Tests:** `python3 -m pytest` (from `ped-map`). A new rule gets a test.
+- **Ward money comes only from `ped/allocation.py`** (11 Dec 2026). The live
+  site, the connector and the team files read its output. No layer may count
+  ward totals or apply an overlap threshold itself. A new crosswalk version
+  means re-running `pipeline/crosswalk/build_crosswalk.py`, never hand edits.
+- **The release builder is not in `ped.build`.** After a data change, run
+  `pipeline/build_processed.py` (on a temp copy first), then `ped.build`.
 
 ## Git workflow — fixed
 - **One repo only:** `ped-map/` → https://github.com/mridhularaghavan/public-expenditure
@@ -104,7 +124,7 @@ every reply, every session.**
     the `new-ped` repo (branch `new-priya`), which is history: never edit
     it. `web/vercel.json` and `web/.vercelignore` must stay; without them
     the site takes the root settings and work pages give 404. Refresh its
-    data: `build_site.py`, then `python3 web/fill_ours.py`.
+    data: `python3 -m ped.build` (builds both sites, then runs the checks).
   - **https://public-expenditure.vercel.app** = the older ward-first site
     (`index.html`, `site/`, `wiki/`). Kept; ideas from it may carry over.
 - Root `.vercelignore` keeps `*.md`, `*.py`, `pipeline/` and `web/` off the

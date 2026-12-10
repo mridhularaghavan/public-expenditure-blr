@@ -1,9 +1,26 @@
 {
   "cleanUrls": false,
-  "rewrites": [{ "source": "/mcp", "destination": "/api/mcp" }],
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    },
+    {
+      "source": "/sitemap",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:corp(central|east|north|south|west)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:corp(central|east|north|south|west)/:ward",
+      "destination": "/index.html"
+    }
+  ],
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "data/latest/{01_acs,02_wards,04_old_ward_overlap,05_works,06_work_wards,08_bills}.csv",
+      "includeFiles": "data/latest/{01_acs,02_wards,04_old_ward_overlap,05_works,06_work_wards,08_bills,15_allocation}.csv",
       "maxDuration": 30
     }
   }

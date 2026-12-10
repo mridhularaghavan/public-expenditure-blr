@@ -20,6 +20,7 @@ import pandas as pd
 MAP = Path(__file__).resolve().parent.parent
 sys.path.append(str(MAP))  # repo, for ped.config
 from ped import config  # noqa: E402
+from ped import allocation, crosswalk  # noqa: E402
 from ped import sectors as sector_rules  # noqa: E402
 from ped.evidence import own_sanctions  # noqa: E402
 
@@ -159,6 +160,16 @@ EXPECTED.update({
 # payments_live ward_scheme == "special" on every bill of the job.
 EXPECTED.update({
     "N19 road jobs whose bills name a city-wide office, not a ward": 202,
+})
+
+# N22: where the money goes on the live site (ward pages), 11 Dec 2026.
+# ped/allocation.py on data/site/work/*.json: every rupee of N12 in one of three places.
+EXPECTED.update({
+    "N22 Rs crore split between 2025 wards by area": 5027,
+    "N22a Rs crore paid by city-wide offices, not split between wards": 3869,
+    "N22b Rs crore with no ward we can use": 40,
+    "N22c works that give money to at least one 2025 ward": 3431,
+    "N22d works paid by city-wide offices": 809,
 })
 
 
@@ -326,6 +337,17 @@ def count() -> dict[str, int]:
             c["N17e park works paid from P3918, all with a 2024-25 job number"] = r["works"] if P["fy"]["P3918"] == ["25"] else None
     c["_N17 total_rs"] = (sum(r["paid_rs"] for r in P["rows"]), P["total_rs"], M["city"]["parks"]["paid_rs"])
 
+    # N22: where the money goes (ped/allocation.py, the live site's rule).
+    works = [json.loads(f.read_text()) for f in sorted((MAP / "data" / "site" / "work").glob("*.json"))]
+    A = allocation.summarise(allocation.allocate(works, crosswalk.load()))
+    B = A["buckets"]
+    c["N22 Rs crore split between 2025 wards by area"] = round(B.get("ward", 0) / 1e7)
+    c["N22a Rs crore paid by city-wide offices, not split between wards"] = round(B.get("city_wide_office", 0) / 1e7)
+    c["N22b Rs crore with no ward we can use"] = round(B.get("unallocated", 0) / 1e7)
+    c["N22c works that give money to at least one 2025 ward"] = A["distinct_works"].get("ward", 0)
+    c["N22d works paid by city-wide offices"] = A["distinct_works"].get("city_wide_office", 0)
+    c["_N22 total_rs"] = (A["total_rs"], M["city_paid_rs"])
+
     # N18: reasons in sanction orders.
     so = pd.read_csv(EXT / "03_sanction.csv", dtype=str)
     own = own_sanctions(so)   # the site's own definition (ped/evidence.py)
@@ -410,6 +432,8 @@ def main():
     assert got["N20 job numbers on the site"] + got["N21 job numbers not on the site"] == got["N1 job numbers in payments, FY 2023-26"], "N20 + N21 must equal N1"
     assert got["N20 job numbers on the site"] + got["N20a extra works: job numbers shown as two works"] == got["N12a works on the site"]
     assert not got["_N21 cats"], f"N21 misses categories: {got['_N21 cats']}"
+    assert len(set(got["_N22 total_rs"])) == 1, "N22, N22a and N22b must add up to N12 to the rupee"
+    assert got["N22c works that give money to at least one 2025 ward"] <= got["N12a works on the site"]
     if bad:
         sys.exit(f"{len(bad)} number(s) moved. Do not quote them until NUMBERS.md is updated with a dated reason.")
 

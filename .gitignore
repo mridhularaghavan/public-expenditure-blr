@@ -82,6 +82,9 @@ chat/questions-*.csv
 !data/processed/*.csv
 !data/raw/MANIFEST.csv
 !data/DATA.md
+# ward crosswalk (11 Dec 2026): the files ped/crosswalk.py reads, and its method
+!data/crosswalk/*.csv
+!data/crosswalk/METHOD.md
 
 # team data files on the live site, behind Google sign-in (web/middleware.ts)
 !web/data/latest/*.csv

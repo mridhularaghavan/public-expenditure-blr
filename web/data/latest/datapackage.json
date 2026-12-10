@@ -717,7 +717,7 @@
      {
       "name": "owned_by_ac",
       "type": "string",
-      "description": "AC(s) where a ward holds more than half of the work's old ward. Blank = no ward holds more than half, or no ward (special scheme, or old ward outside the 2025 map).",
+      "description": "AC(s) of the wards that hold more than half of the work's old ward (primary ward attribution). Blank = no ward holds more than half, or no ward (special scheme, or old ward outside the 2025 map).",
       "x_source": "Computed by Janaagraha",
       "x_format": "pipe-separated ac_no"
      },
@@ -851,7 +851,7 @@
    "format": "csv",
    "mediatype": "text/csv",
    "encoding": "utf-8",
-   "x_row": "Each row is one work × one 2025 ward that overlaps its old ward.",
+   "x_row": "Each row is one work × one 2025 ward it gives money to: the ward gets the share of the work's paid amount that matches the share of the work's old ward that lies in it (ped/allocation.py, 11 Dec 2026). Every work a ward lists is here.",
    "x_data_as_of": "work list from bills to 31 Jul 2026",
    "x_sources": [
     "ifms"
@@ -881,17 +881,29 @@
       "x_source": "OpenCity GBA 369-ward map (2025)"
      },
      {
+      "name": "hist_ward_id",
+      "type": "string",
+      "description": "The work's old ward, with its map: '198-104'. Joins 16_ward_crosswalk.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
       "name": "pct_of_old_ward_in_this_ward",
       "type": "number",
-      "description": "Share of the work's old ward that lies in this ward. Area only; it says nothing about where the work was.",
+      "description": "Share of the work's old ward that lies in this ward, by polygon area (16_ward_crosswalk). Area only; it says nothing about where the work was.",
       "x_source": "Computed by Janaagraha",
       "x_format": "0-100"
      },
      {
-      "name": "counts_in_ward_total",
+      "name": "overlap_band",
+      "type": "string",
+      "description": "full_containment (99.9%+), near_complete (95%+), majority (over 50%) or secondary. Description only.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "primary_ward_attribution",
       "type": "boolean",
-      "description": "yes when the share is more than 50%. Only these rows add money to a ward's totals.",
-      "x_source": "Computed by Janaagraha (rule agreed 10 Nov 2026)",
+      "description": "yes when this ward holds more than half of the old ward (site: 'Primary ward attribution'); no = 'Additional estimated expenditure'. Both are estimates.",
+      "x_source": "Computed by Janaagraha",
       "trueValues": [
        "yes"
       ],
@@ -900,11 +912,16 @@
       ]
      },
      {
-      "name": "label_if_not_counted",
-      "type": "string",
-      "description": "Label to show when the work is listed but not counted. Show the full package value.",
-      "x_source": "Computed by Janaagraha",
-      "x_format": "not spending in this ward"
+      "name": "attributed_rs",
+      "type": "integer",
+      "description": "Rupees of this work placed in this ward, by area share. Adds up to the ward's combined estimated expenditure.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "paid_rs_full",
+      "type": "integer",
+      "description": "The work's full paid amount, for context. Not this ward's spending.",
+      "x_source": "Computed by Janaagraha"
      },
      {
       "name": "review_status",
@@ -2150,9 +2167,9 @@
       "x_source": "Computed by Janaagraha"
      },
      {
-      "name": "owned_paid_rs",
+      "name": "attributed_rs_in_ac",
       "type": "integer",
-      "description": "Paid amount of owned works.",
+      "description": "Rupees placed in this AC's wards by area share (ped/allocation.py), for works listed in the AC.",
       "x_source": "Computed by Janaagraha",
       "x_format": "rupees"
      },
@@ -2234,6 +2251,406 @@
        "resource": "ac",
        "fields": "ac_no"
       }
+     }
+    ]
+   }
+  },
+  {
+   "name": "allocation",
+   "path": "15_allocation.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one work × one financial year of its bills × one place its money goes: a 2025 ward, a city-wide office, or unallocated. allocated_rs adds back to the year's bills exactly.",
+   "x_data_as_of": "built with the site",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins 05_works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "job",
+      "type": "string",
+      "description": "BBMP job number.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "sector",
+      "type": "string",
+      "description": "Sector of the work.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "Work status.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "fy",
+      "type": "string",
+      "description": "Indian financial year of the bill payments, e.g. 2023-24.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "paid_rs_fy",
+      "type": "integer",
+      "description": "Bills paid for this work in this financial year, rupees.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "bucket",
+      "type": "string",
+      "description": "ward, city_wide_office or unallocated.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "reason",
+      "type": "string",
+      "description": "Why unallocated: outside_369 (part of the old ward outside the 2025 outline), no_ward_map, no_ward_number, ward_not_on_map. city_wide_office for that bucket. Empty for ward rows.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "2025 ward receiving the money (ward rows only). Joins 02_wards.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "corporation",
+      "type": "string",
+      "description": "Corporation of that ward.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "hist_ward_id",
+      "type": "string",
+      "description": "The work's old ward, with its map: '198-104'. Joins 16_ward_crosswalk.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "allocation_weight",
+      "type": "number",
+      "description": "Share of the old ward's area this row stands for (0 to 1).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "hist_overlap_pct",
+      "type": "number",
+      "description": "allocation_weight as a percentage.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "overlap_band",
+      "type": "string",
+      "description": "full_containment (99.9%+), near_complete (95%+), majority (over 50%) or secondary. Description only; it decides nothing.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "allocated_rs",
+      "type": "integer",
+      "description": "Rupees placed here: paid_rs_fy × weight, rounded by largest remainder so rows add to paid_rs_fy.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "mapping_version",
+      "type": "string",
+      "description": "Crosswalk version.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How the row was made.",
+      "x_source": "Computed by Janaagraha"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ward_crosswalk",
+   "path": "16_ward_crosswalk.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one old ward (198, 225 or 243 map) × one 2025 ward it overlaps, plus one OUTSIDE_369 row per old ward. allocation_weight adds to 1 per old ward. Built by pipeline/crosswalk/build_crosswalk.py; method in data/crosswalk/METHOD.md.",
+   "x_data_as_of": "built with the site",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "hist_boundary_version",
+      "type": "string",
+      "description": "Old ward map: 198, 225 or 243.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "hist_ward_id",
+      "type": "string",
+      "description": "'198-104': map and number.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "hist_ward_no",
+      "type": "string",
+      "description": "Old ward number.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "hist_ward_name",
+      "type": "string",
+      "description": "Old ward name as on its map.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "current_boundary_version",
+      "type": "string",
+      "description": "369 (GBA 2025).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "current_ward_id",
+      "type": "string",
+      "description": "2025 ward key, or OUTSIDE_369.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "current_ward_no",
+      "type": "string",
+      "description": "2025 ward number.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "current_ward_name",
+      "type": "string",
+      "description": "2025 ward name.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "current_corporation_id",
+      "type": "string",
+      "description": "Corporation id on the 2025 map.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "current_corporation_name",
+      "type": "string",
+      "description": "Corporation.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "hist_area_m2",
+      "type": "number",
+      "description": "Old ward area, square metres (UTM 43N), after shape repair.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "current_area_m2",
+      "type": "number",
+      "description": "2025 ward area, square metres.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "intersection_area_m2",
+      "type": "number",
+      "description": "Area shared by both, square metres. For OUTSIDE_369: area of the old ward outside the 2025 outline.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "artefact_area_m2",
+      "type": "number",
+      "description": "Slivers under 100 m² and 0.01% of the old ward, added to its largest piece.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "hist_overlap_pct",
+      "type": "number",
+      "description": "Shared area as % of the old ward.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "current_overlap_pct",
+      "type": "number",
+      "description": "Shared area as % of the 2025 ward.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "allocation_weight",
+      "type": "number",
+      "description": "Share of the old ward's money placed in this 2025 ward.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "overlap_band",
+      "type": "string",
+      "description": "Band of allocation_weight. Description only.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "mapping_type",
+      "type": "string",
+      "description": "full_containment, partial_overlap, or for OUTSIDE_369 rows unresolved (some area outside) / none.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "mapping_version",
+      "type": "string",
+      "description": "Crosswalk version.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "boundary_source",
+      "type": "string",
+      "description": "Where the old ward map came from.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How the row was made.",
+      "x_source": "Computed by Janaagraha"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ward_allocation",
+   "path": "17_ward_allocation.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one 2025 ward × sector × overlap band: works listed and rupees attributed. Sum over a ward = the ward's estimated total. A work listed in several wards appears in each.",
+   "x_data_as_of": "built with the site",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "ward_key",
+      "type": "string",
+      "description": "Joins 02_wards.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "ward_name",
+      "type": "string",
+      "description": "2025 ward name.",
+      "x_source": "OpenCity GBA 369-ward map (2025)"
+     },
+     {
+      "name": "corporation",
+      "type": "string",
+      "description": "Corporation.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "sector",
+      "type": "string",
+      "description": "Sector.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "overlap_band",
+      "type": "string",
+      "description": "Band. Description only.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "works_listed",
+      "type": "integer",
+      "description": "Works in this ward, sector and band. Not split.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "attributed_rs",
+      "type": "integer",
+      "description": "Rupees attributed to this ward, by area share.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "paid_rs_full",
+      "type": "integer",
+      "description": "Full paid value of those works, for context. Not this ward's spending.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How the row was made.",
+      "x_source": "Computed by Janaagraha"
+     }
+    ]
+   }
+  },
+  {
+   "name": "allocation_reconciliation",
+   "path": "18_allocation_reconciliation.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one bucket × reason × sector × financial year. The rs column adds to the city total (NUMBERS.md N12).",
+   "x_data_as_of": "built with the site",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "schema": {
+    "fields": [
+     {
+      "name": "bucket",
+      "type": "string",
+      "description": "ward, city_wide_office or unallocated.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "reason",
+      "type": "string",
+      "description": "Reason within the bucket (see 15_allocation).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "sector",
+      "type": "string",
+      "description": "Sector.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "fy",
+      "type": "string",
+      "description": "Financial year of the bills.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "rs",
+      "type": "integer",
+      "description": "Rupees.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How the row was made.",
+      "x_source": "Computed by Janaagraha"
      }
     ]
    }

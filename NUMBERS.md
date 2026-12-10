@@ -361,6 +361,27 @@ ward. The payments file marks these `ward_scheme` "special". Source:
 - It means **the bills name no ward**. It does not mean the work has no
   location: a Road History sheet or another document may still place it.
 
+## Where the money goes on the ward pages (live site)
+
+Added 11 Dec 2026. Every rupee of N12 lands in one of three places. Most bills
+name an old ward (2010, 2022 or 2023 map). Old wards don't line up with today's
+369 wards, so the site splits each work's money by area (`ped/allocation.py`,
+crosswalk `data/crosswalk/`, version xw-v1). Source: `data/site/work/*.json`.
+
+| ID | Number | What it counts | Base |
+|---|---:|---|---|
+| **N22** | **5,027** | Rs crore split between 2025 wards by area | of N12 (8,936) |
+| N22a | 3,869 | Rs crore paid by city-wide offices, not split between wards | of N12 |
+| N22b | 40 | Rs crore with no ward we can use (part of an old ward outside today's city outline: 38; no ward map on the bill: 2) | of N12 |
+| N22c | 3,431 | Works that give money to at least one 2025 ward | of N12a (4,246) |
+| N22d | 809 | Works paid by city-wide offices | of N12a |
+
+- N22 + N22a + N22b = N12, to the rupee (the checker asserts it).
+- N22 is an **estimate by area**. It does not show where a single work was done.
+- Ward pages add up to N22, not N12. That is why they add up to less than the city total.
+- N22c and N22d can overlap: a work's money can be partly in wards and partly
+  outside the city outline. A work counts once in N22c however many wards it touches.
+
 ## The 4,581 jobs against the site, by sector (demo slide)
 
 Added 20 Nov 2026. Accounts for N1 (4,581 job numbers) against N12a (works on
@@ -414,6 +435,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 
 | Date | Change | Why |
 |---|---|---|
+| 11 Dec 2026 | Added N22–N22d: where the money goes on the ward pages. No existing number changed. Replaces the old split (counted in one ward ₹2,903 cr / spread over several wards ₹2,161 cr / city-wide ₹3,871 cr), which was never in this file | Ward pages now split money by area (design A). Approved by Mridhula, 11 Dec 2026 |
 | 25 Nov 2026 | N12 8,586 → 8,936, N12b 2,269 → 2,283, N12c 1,071 → 1,080, N12f 670 → 720, N12g 289 → 301, N12h 2,510 → 2,773 (now "53 other"), N12i 58 → 59, N12j 4,202 → 4,281, N12k 1,367 → 1,472, N12l 561 → 574, N12m 331 → 354, N12n 284 → 308, N12o 256 → 270, N12p 1,586 → 1,677, N17 389 → 401, N17a 290 → 299, N17b 49 → 51, N17d 27 → 28, N20h 5,778 → 5,982, N20i 1,644 → 1,763, N20j 251 → 252, N20k 163 → 169, N20l 389 → 401, N20m 362 → 367. Source data changed: bills 1 Aug – 31 Oct 2026 from the IFMS citizen page (pulled 16 Nov 2026) added for works already on the site only (`pipeline/pay_aug_oct26/site_bills.py`): 352 bills, Rs 350 crore. 65 bills held out (job number is two works; the bill prints no ward map). The citizen page prints no payment category; 224 bills (Rs 205 crore) whose job's earlier bills disagree show as "Category not printed", the 59th category. N12a, N20, N20n, N21 and N1, N2 unchanged. 1–7 Oct 2026 has only 3 payments; not checked | Mridhula: rebuild the site with the Aug–Oct bills, 25 Nov 2026 |
 | 20 Nov 2026 | Added N20–N20n and N21–N21l: the 4,581 jobs (N1) against the site works (N12a) and money (N12), by sector. No existing number changed | Demo slide "Sorting works into sectors". Asked for by Mridhula, 20 Nov 2026 |
 | 20 Nov 2026 | N12 8,470 → 8,586, N12a 4,221 → 4,246, N12b 2,250 → 2,269, N12c 1,050 → 1,071, N12d 993 → 1,000, N12e 767 → 778, N12g 286 → 289, N12h 2,455 → 2,510, N12j 4,145 → 4,202, N12l 560 → 561, N12o 230 → 256, N12p 1,553 → 1,586, N17 323 → 389, N17a 246 → 290, N17b 28 → 49, N17d 26 → 27. N17d now "14 other" budget heads. N17e 26 → 27. Source data unchanged. 26 jobs fell between the two sector lists: the 31 Oct list put them outside the site sectors, the 8 Nov list calls them parks or lakes. The build now takes parks and lakes from the 8 Nov list for those jobs. 25 added (17 parks, 8 lakes); `308-25-000051` (leaf composting units) is waste, not parks (`data/lists/sector_overrides.csv`). N1, N2 (2,133) unchanged | Mridhula: why 4,581 jobs do not add up to 4,221 works; add the missed parks and lakes jobs, 20 Nov 2026 |

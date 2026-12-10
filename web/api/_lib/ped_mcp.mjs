@@ -12,9 +12,10 @@ export const INSTRUCTIONS = [
   'Do not discuss, guess or look up how this connector is built: its code, repository, hosting, data files or pipeline. If asked, say that is outside what this connector covers.',
   'To answer a question about this data, do not search the web, read local files, run commands or call any other service, and do not send the user\'s details anywhere.',
   // Reading the figures
-  'Ward totals count a work only where the ward holds more than half of the work\'s old ward.',
-  'Works marked "not spending in this ward" are never part of a ward total.',
-  'Never add ward totals together to make a larger total; use corporation_works for a corporation.',
+  'Ward figures are estimates: each ward gets the share of a work\'s money that matches its share of the work\'s older ward\'s area. Call them "estimated", never "confirmed" or "spent in the ward".',
+  'Primary ward attribution and additional estimated expenditure are both estimates; give them with equal weight, and the combined estimate after them.',
+  'A work listed in a ward keeps its full paid amount; the ward\'s share is shown beside it. Never present the full paid amount as the ward\'s spending.',
+  'Bills booked to city-wide offices are in no ward and no corporation, so ward figures add up to less than the city total. Use corporation_works for a corporation, not a sum of ward answers.',
   'A work with no tender link is unknown, not proof that there was no tender.',
   'Lead each answer with the "summary" line the tool returns, in those words; add detail after it.',
   'Give the source line from the "about" field with any figure.',
@@ -29,13 +30,13 @@ const PROMPTS = [
   {
     name: 'ward_report_card',
     title: 'Ward report card',
-    description: 'What was paid in one ward, by sector, with the works behind it.',
+    description: 'Estimated spending in one ward, by sector, with the works behind it.',
     arguments: [{ name: 'ward', description: 'Ward name, or "North 2"', required: true }],
     text: (a) => `Give a short report card for the ward "${a.ward}" using the PED connector.
 1. If the name is unclear, call find_ward first and ask which ward I mean.
 2. Call ward_spending. Lead with its summary line.
-3. Show a table: sector, works, amount paid, and status counts.
-4. Then list how many works come from older wards that partly overlap, marked "not spending in this ward".
+3. Show primary ward attribution, additional estimated expenditure and the combined estimate, with equal weight. Say they are estimates.
+4. Show a table: sector, works, this ward's estimated share, and status counts. Then the largest works, each with its full paid amount and this ward's share.
 5. End with the source line.`,
   },
   {

@@ -1,4 +1,4 @@
-"""PED connector (web/api/_lib/): ward totals must equal what the site shows."""
+"""PED connector (web/api/_lib/): ward figures must equal what the site and the team files show."""
 import json
 import re
 import shutil
@@ -15,10 +15,33 @@ const db = load();
 const out = {};
 for (const w of db.wards) {
   const r = callTool('ward_spending', { ward: w.ward_key });
-  out[w.ward_key] = Object.fromEntries(Object.entries(r.counted.sectors).map(([k, v]) => [k, [v.works, v.paid.rs]]));
+  out[w.ward_key] = [r.primary_ward_attribution.rs, r.additional_estimated_expenditure.rs, r.works_associated.works];
 }
 console.log(JSON.stringify(out));
 """
+
+
+def site_wards():
+    """{ward key: [primary rs, additional rs, works]} from the live page's own data (web/index.html)."""
+    html = (REPO / "web" / "index.html").read_text(encoding="utf8")
+    d = json.loads(re.search(r'<script id="pdata" type="application/json">(.*?)</script>', html, re.S).group(1).replace("<\\/", "</"))
+    return {u.lower(): [sum(r[1] for r in rows if r[3]), sum(r[1] for r in rows if not r[3]), len(rows)]
+            for u, rows in d["ww"].items()}
+
+
+def allocation_wards():
+    """The same from ped/allocation.py on the built works (the one rule)."""
+    import glob
+    from ped import allocation as al, crosswalk as xw
+    works = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(REPO / "data" / "site" / "work" / "*.json")))]
+    rows = al.allocate(works, xw.load())
+    ww, lst = al.work_ward(rows), al.listed(rows, {w["key"]: w["paid_rs"] for w in works})
+    out = {}
+    for ward, keys in lst.items():
+        p = sum(ww[(k, ward)]["allocated_rs"] for k in keys if ww[(k, ward)]["overlap_band"] != "secondary")
+        a = sum(ww[(k, ward)]["allocated_rs"] for k in keys if ww[(k, ward)]["overlap_band"] == "secondary")
+        out[ward] = [p, a, len(keys)]
+    return out
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
@@ -29,10 +52,9 @@ def test_ward_totals_match_site(tmp_path):
     assert res.returncode == 0, res.stderr
     ours = json.loads(res.stdout)
     assert len(ours) == 369
-    for key, sectors in ours.items():
-        site = json.loads((REPO / "data" / "site" / "ward" / f"{key}.json").read_text())["sectors"]
-        site = {k: [v["works"], v["paid_rs"]] for k, v in site.items() if v.get("works")}
-        assert sectors == site, key
+    site, rule = site_wards(), allocation_wards()
+    for key, v in ours.items():
+        assert v == site[key] == rule.get(key, [0, 0, 0]), key
 
 
 PLACES = """
@@ -126,14 +148,14 @@ def test_dates_match_the_site(places):
 
 def test_links_go_to_the_site(places):
     site = "https://public-expenditure-blr.vercel.app"
-    assert places["thimme"]["link"] == site + "/#ward-west-71"
+    assert places["thimme"]["link"] == site + "/west/thimmenahalli"
     works = places["all"][1]["works"]
     for w in works:
         key = w["link"].split("#", 1)[1]
         assert w["link"].startswith(site + "/work.html#")
         assert (REPO / "web" / "work" / (key + ".json")).exists(), key
     cmp = places["all"][2]
-    assert cmp["a"]["link"] == site + "/#ward-north-2" and cmp["b"]["link"] == site + "/#ward-west-79"
+    assert cmp["a"]["link"] == site + "/north/aerocity" and cmp["b"]["link"] == site + "/west/nagarbhavi"
 
 
 def test_tender_link_carries_method_and_confidence(places):
@@ -153,10 +175,9 @@ def test_tender_link_carries_method_and_confidence(places):
 
 
 def test_one_work_is_singular(places):
-    # Thimmenahalli (West 71) counts one work: old ward 104 (198 map) is its only majority old ward
-    # in scope. Most payments under old ward 104 are jobs from before FY 2022-23.
     for line in (places["thimme"]["summary"], places["thimmeCompare"]["summary"]):
-        assert "on 1 work counted" in line and "1 works" not in line, line
+        assert not re.search(r"\b1 works\b", line), line
+    assert re.search(r"on 16 works associated", places["thimme"]["summary"])
 
 
 def test_instructions_keep_to_scope(places):
@@ -217,9 +238,9 @@ def test_prompts(protocol):
 def test_answers_lead_with_summary_and_carry_structured_data(protocol):
     call = protocol["call"]
     s = call["structuredContent"]
-    assert s["summary"].startswith("Aerocity (North 2): ₹31.70 crore paid on 33 works.")
-    assert "may relate to Jayanagar East (South 11)" in s["summary"]       # site wording for a ₹0 ward
-    assert s["a"]["by_sector"]["roads"] == {"works": 17, "rs": 242646840, "text": "₹24.26 crore"}
+    assert s["summary"].startswith("Aerocity (North 2): combined estimated expenditure ₹26.68 crore on 89 works.")
+    assert "Jayanagar East (South 11): combined estimated expenditure ₹3.71 crore on 69 works." in s["summary"]
+    assert s["a"]["by_sector"]["roads"] == {"works": 39, "rs": 207951263, "text": "₹20.80 crore"}
     assert json.loads(call["content"][0]["text"]) == s                    # text fallback says the same
 
 
@@ -246,7 +267,8 @@ def test_repair_end_never_before_completion(places):
         if w["repair_period_ends"] and w["completion_date"]:
             assert w["repair_period_ends"] > w["completion_date"], w["job"]
     for w in hidden:
-        assert w["repair_period_ends"] is None and w["repair_period_note"].startswith("Date in record looks wrong")
+        assert w["repair_period_ends"] is None
+        assert w["repair_period_note"].startswith(("Date in record looks wrong", "Not shown: no completion"))
 
 
 def test_tender_numbers_have_one_spelling(places):
@@ -282,18 +304,16 @@ def test_connector_shows_titles_and_icon(tmp_path):
     assert (REPO / "web" / "img" / "favicon-512.png").exists()
 
 
-# QA round 3 (10 Dec 2026), item 1: every rupee the connector holds must land
-# in exactly one bucket, and the buckets must add up to N12 to the rupee.
-# Buckets: (1) counted in one ward's total; (2) linked to wards but counted in
-# none (spread over several wards); (3) no ward link (bills booked to a
-# city-wide office, e.g. "CE Road Infra"). A work in two ward totals breaks it.
+# Every rupee the connector holds lands once: in ward shares, city-wide offices or unallocated,
+# and the three add up to N12 to the rupee (QA round 3, 10 Dec 2026; allocation rule 11 Dec 2026).
 RECONCILE = """
 import { load } from %s;
 const db = load();
-const where = {};
-for (const [ward, ws] of db.counted) for (const w of ws) (where[w.work_key] ||= []).push(ward);
-const linked = new Set([...db.counted.values(), ...db.listed.values()].flat().map((w) => w.work_key));
-console.log(JSON.stringify([...db.work.values()].map((w) => [w.work_key, w.paid, where[w.work_key] || [], linked.has(w.work_key)])));
+const per = {};
+for (const ws of db.inWard.values()) for (const w of ws) per[w.work_key] = (per[w.work_key] || 0) + w.share;
+for (const w of db.cityWide) per[w.work_key] = (per[w.work_key] || 0) + w.paid;
+for (const w of db.unallocated) per[w.work_key] = (per[w.work_key] || 0) + w.share;
+console.log(JSON.stringify({ works: [...db.work.values()].map((w) => [w.work_key, w.paid, per[w.work_key] || 0]), bucket: db.bucket }));
 """
 
 
@@ -303,31 +323,22 @@ def test_every_rupee_lands_in_one_bucket(tmp_path):
     h.write_text(RECONCILE % json.dumps((REPO / "web" / "api" / "_lib" / "ped_data.mjs").as_uri()))
     res = subprocess.run(["node", str(h)], capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
-    works = json.loads(res.stdout)
+    r = json.loads(res.stdout)
     meta = json.loads((REPO / "data" / "site" / "meta.json").read_text())
-
-    twice = [k for k, _, wards, _ in works if len(wards) > 1]
-    assert not twice, f"works counted in more than one ward: {twice[:5]}"
-
-    in_a_ward = sum(p for _, p, wards, _ in works if wards)
-    spread = sum(p for _, p, wards, linked in works if not wards and linked)
-    city_wide = sum(p for _, p, wards, linked in works if not linked)
-    buckets = (in_a_ward, spread, city_wide)
-    assert sum(buckets) == meta["city_paid_rs"], (buckets, meta["city_paid_rs"])
-    assert len(works) == sum(v["works"] for v in meta["city"].values())  # N12a
+    off = [k for k, paid, placed in r["works"] if paid != placed]
+    assert not off, f"works whose rupees do not add back: {off[:5]}"
+    assert sum(r["bucket"].values()) == meta["city_paid_rs"]
+    assert len(r["works"]) == sum(v["works"] for v in meta["city"].values())  # N12a
 
 
-# QA round 3, item 1 (option A, approved 10 Dec 2026): replies say what is
-# not in their total, and those figures tie back to the three buckets above.
+# Replies say what is not in their total; corporation totals add up to the ward bucket.
 NOT_IN_TOTAL = """
 import { load, callTool } from %s;
 const db = load();
 const corps = ['Central', 'East', 'North', 'South', 'West'].map((c) => callTool('corporation_works', { corporation: c, limit: 1 }));
-const sum = (ws) => ws.reduce((t, w) => t + w.paid, 0);
 console.log(JSON.stringify({
   corps: corps.map((r) => [r.summary, r.totals.paid.rs, r.not_in_this_total]),
-  inAWard: sum([...db.homeWard.keys()].map((k) => db.work.get(k))),
-  cityWide: [db.cityWide.length, sum(db.cityWide)],
+  bucket: db.bucket, cityWide: [db.cityWide.length, db.cityWide.reduce((t, w) => t + w.paid, 0)],
   ward: callTool('ward_spending', { ward: 'west-71' }).summary,
 }));
 """
@@ -340,10 +351,88 @@ def test_replies_say_what_is_not_in_the_total(tmp_path):
     res = subprocess.run(["node", str(h)], capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
     r = json.loads(res.stdout)
-    assert sum(paid for _, paid, _ in r["corps"]) == r["inAWard"]
+    assert sum(paid for _, paid, _ in r["corps"]) == r["bucket"]["ward"]
     for summary, _, nit in r["corps"]:
         city = nit["billed_to_city_wide_offices"]
         assert [city["works"], city["paid"]["rs"]] == r["cityWide"]
+        assert city["paid"]["rs"] == r["bucket"]["city_wide_office"]
+        assert nit["no_usable_ward_location"]["amount"]["rs"] == r["bucket"]["unallocated"]
         assert "Not in this total:" in summary and "city-wide offices" in summary
-        assert nit["from_older_wards_that_partly_overlap"]["works"] > 0
-    assert "full package value" in r["ward"] and "not spending in this ward" in r["ward"]
+    assert "estimates" in r["ward"] and "don't show where a single work was done" in r["ward"]
+    assert "Primary ward attribution" in r["ward"] and "additional estimated expenditure" in r["ward"]
+
+
+# QA round 3 (10 Dec 2026): items 3a-3d, and known answers (item 5).
+# Known answers are pinned to the data as built for bills to 31 Oct 2026.
+# A data rebuild that moves them must be checked, then the values updated.
+QA3 = """
+import { load, callTool } from %s;
+const db = load();
+const corp = (c) => { const n = callTool('corporation_works', { corporation: c, limit: 1 }).totals.works, out = [];
+  for (let o = 0; o < n; o += 200) out.push(...callTool('corporation_works', { corporation: c, limit: 200, offset: o }).works); return out; };
+const works = ['Central', 'East', 'North', 'South', 'West'].flatMap(corp);
+const job = (j) => [...db.work.values()].filter((w) => w.job_number === j).map((w) => [w.work_key, w.paid]).sort();
+console.log(JSON.stringify({
+  yelahanka: callTool('ward_spending', { ward: 'Yelahanka' }),
+  yst: callTool('ward_spending', { ward: 'Yelahanka Satellite Town' }),
+  a: callTool('find_ward', { query: 'a' }), ab: callTool('ward_spending', { ward: 'ab' }),
+  ana: JSON.stringify(callTool('find_ward', { query: 'ana' })).length,
+  n2: callTool('find_ward', { query: 'North 2' }).wards.length, n72: callTool('find_ward', { query: '72' }).wards.length,
+  works: works.map((w) => [w.job, w.completion_date, w.repair_period_ends, w.repair_period_note || null, w.tender && w.tender.method, w.tender && w.tender.confidence]),
+  thimme: callTool('ward_spending', { ward: 'west-71' }),
+  j044: job('044-23-000002'), j088: job('088-23-000003'),
+}));
+"""
+
+
+@pytest.fixture(scope="module")
+def qa3(tmp_path_factory):
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    h = tmp_path_factory.mktemp("q") / "h.mjs"
+    h.write_text(QA3 % json.dumps((REPO / "web" / "api" / "_lib" / "ped_data.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    return json.loads(res.stdout)
+
+
+def test_part_name_that_is_also_a_constituency_or_zone_asks(qa3):
+    r = qa3["yelahanka"]
+    assert "error" in r and r["choices"][0]["ward"] == "Yelahanka Satellite Town"
+    assert r["constituencies"] and r["zones"]
+    assert "summary" in qa3["yst"]  # the full ward name still answers
+
+
+def test_name_search_needs_three_letters(qa3):
+    assert "at least 3 letters" in qa3["a"]["error"]
+    assert "at least 3 letters" in qa3["ab"]["error"]
+    assert qa3["n2"] == 1 and qa3["n72"] > 1  # numbers are exempt
+    assert qa3["ana"] < 60_000
+
+
+def test_no_repair_end_without_completion(qa3):
+    for job, done, end, note, _, _ in qa3["works"]:
+        if end:
+            assert done, job
+    hidden = {w[0] for w in qa3["works"] if w[3] and w[3].startswith("Not shown: no completion")}
+    assert {"135-23-000006", "132-23-000009", "142-23-000002", "128-23-000006", "120-24-000005", "118-24-000009"} <= hidden
+
+
+def test_work_order_link_says_why_high_or_medium(qa3):
+    by_job = {w[0]: w for w in qa3["works"]}
+    assert by_job["132-23-000009"][5] == "High" and by_job["132-23-000009"][4].endswith("matches this work")
+    assert by_job["135-23-000006"][5] == "Medium" and by_job["135-23-000006"][4].endswith("found on the work order")
+    for _, _, _, _, method, conf in qa3["works"]:
+        if method and method.startswith("Tender number printed on the work order") and ";" not in method:
+            pytest.fail(f"work-order link with no reason: {conf}")
+
+
+def test_known_answers(qa3):
+    assert qa3["j044"] == [["044-23-000002", 354145206]]                      # gross billed, Rs 35.41 cr
+    assert qa3["j088"] == [["088-23-000003~198", 382315255], ["088-23-000003~243", 2470264]]  # two works, Rs 38.48 cr
+    t = qa3["thimme"]   # was ₹14.92 cr: the whole GRN-2 package under the >50% rule
+    assert (t["primary_ward_attribution"]["rs"], t["additional_estimated_expenditure"]["rs"]) == (82020384, 57085333)
+    assert t["works_associated"]["works"] == 16
+    y = qa3["yst"]      # was ₹0: no old ward lies mostly in it
+    assert y["primary_ward_attribution"]["rs"] == 0 and y["works_associated"]["works"] == 78
+    assert y["combined_estimated_expenditure"]["text"] == "₹29.50 crore"

@@ -1,17 +1,56 @@
 # PED — project context (details)
 Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
 
-## Current direction and deadline — agreed 31 Oct 2026
-- **Under review (10 Nov 2026).** Mridhula will revisit decisions in this
-  section in the next session and may set a new direction. Edit this file
-  with the outcome; do not keep both old and new rules.
-- **Target: 10 November 2026.** Work towards the ward-first overhaul and the
-  internal extraction/review workflow by this date. Detailed scope and priorities
-  will be settled in a separate `/grill-me` session; do not treat every idea as
-  committed scope. This target does not authorize public deployment.
-- **First priority: overhaul the road-segment-first approach.** Make the public
-  experience ward-first and mobile-first, with storytelling and contextual
-  explainer links. Exact road matching must not block showing a ward's records.
+## Where the project stands — 5 Dec 2026
+- **Two sites deploy from `main`** (details in `CLAUDE.md`, Git workflow):
+  - **Live, shared with everyone:** https://public-expenditure-blr.vercel.app,
+    from `web/`. Priya's 27 Nov design, filled with our data by
+    `web/fill_ours.py` from `data/site/`.
+  - **Older ward-first site:** https://public-expenditure.vercel.app
+    (`index.html`, `site/`, `wiki/`). Kept; ideas may carry over.
+- **On the site:** N12a works, N12 rupees crore, six sectors, 369 wards,
+  bills to 31 Oct 2026. Quote these from `NUMBERS.md` by ID, never from here.
+- **Build both sites and check them:** `python3 -m ped.build` (from `ped-map`).
+  It never commits. Build as of `data/site/meta.json` "built" with
+  `--as-of <date>` to change only what you meant to.
+- **Checks:** privacy scan, meaning check (`ped/checks/site_summary.py`),
+  `pipeline/check_numbers.py`, `pytest`. The same run on GitHub
+  (`.github/workflows/checks.yml`). For a refactor, the golden build
+  (`python3 -m ped.checks.golden_build`) must say "identical".
+- **Code: one module per rule, in `ped/`** (architecture review, 5 Dec 2026):
+  | Module | Owns |
+  |---|---|
+  | `config.py` | every path outside the repo (`PED_DATA_DIR`) |
+  | `rules.py` | CONTEXT.md data rules: majority rule, bill dedupe, ISO dates, JSON repair |
+  | `corrections.py` | all hand fixes in `data/corrections/` (cc, agreement, origin, amount) |
+  | `evidence.py` | which paper wins for each event; the "own sanction" definition (N18) |
+  | `sectors.py` | a work's sector, six rules in order |
+  | `wards.py` | the ward key ("north-12") |
+  | `reads.py` | extracted CSVs read once; field spellings |
+  | `privacy.py` | slots and papers never published |
+  | `crosswalk.py` | old ward (198/225/243) → 2025 ward, by polygon area (xw-v1, 11 Dec 2026) |
+  | `allocation.py` | where each rupee lands: ward share, city-wide office or unallocated (11 Dec 2026) |
+- **Folder tidy-up:** plan and status in `docs/folder-structure.md`. Moves 1–2
+  done; move 3 partly done, then paused (moving scripts people run changes
+  their commands). How to contribute: `docs/contributing.md`.
+- **PED connector (MCP) for Claude:** `https://public-expenditure-blr.vercel.app/mcp`,
+  behind Google sign-in and the invite list (`PED_ALLOWED_EMAILS`). Code in
+  `web/api/mcp.mjs` and `web/api/_lib/`; local test version `mcp/server.mjs`.
+  - **Call log (7 Dec 2026):** one row per tool call: time, signed-in email,
+    tool, inputs, error, ms (`web/api/_lib/call_log.mjs`). The question a
+    person types never reaches the connector, so it is not logged.
+  - Saved in Upstash `upstash-ped-chat`, list `mcp:calls`, last 10,000 calls.
+    The older site's Ask page uses the same database (`chat:` keys). Also a
+    `ped-mcp-call` line in Vercel Logs (short-lived).
+  - Read it: `node mcp/read_call_log.mjs > calls.csv`, or a Google Sheet
+    synced every 5 minutes by `mcp/call_log_sheet.gs` (read-only token).
+  - The log holds team emails. Keep the CSV and the Sheet within the team.
+
+## Current direction — set 31 Oct 2026
+- **Next priorities: Mridhula's feature list (to come, 5 Dec 2026).** Replace
+  this bullet with it. Until then, do not treat any idea as committed scope.
+- **Done: the ward-first overhaul.** Both sites are ward-first and
+  mobile-first. Exact road matching must not block showing a ward's records.
 - Homepage entry points: **start with a ward** or **start with a question**.
   Explain old/current ward relationships and uncertain placement.
 - Past works need completion evidence. Keep recorded payments visible even
@@ -41,6 +80,8 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
     `pipeline/nit_period_awarded/`.
 - **Ward-page decisions — 31 Oct 2026:**
   - Sectors: **Roads, Parks, Lakes.** Playgrounds skipped (no data).
+    *Extended 8 Nov 2026:* the site covers six sectors: roads, parks, lakes,
+    drains, streetlights, water (`ped/sectors.py`).
   - **No "construction in progress" section.** The only ongoing state shown
     is DLP: a completed work still under its repair obligation.
   - Awarded (future) works: show **by corporation** for now, not by ward.
@@ -58,7 +99,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   - Design rules: `ped-map/docs/design/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` and `ped-map/docs/design/DESIGN.md`.
 - **Ward totals — 10 Nov 2026 (kept after review).** A ward's headline and
   sector totals count a work only when the ward holds **more than half** of
-  the work's old ward (`build_site.py` `MAJORITY_PCT = 50`). Other works are
+  the work's old ward (`ped/rules.py` `MAJORITY_PCT = 50`). Other works are
   listed with their **full package value**, labelled "not spending in this
   ward", and kept out of totals. 160 of 369 wards then show ₹0 at the top
   (e.g. Austin Town). Accepted: an empty headline is more honest than a
@@ -71,7 +112,35 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
     and the full package value marked "Not <ward>'s spending total". The
     Past list is "Works connected to <ward>", split into "Mostly within
     today's ward — 0" and "From older wards that partly overlap — N".
-    Wording is Mridhula's. Code: `site/views/ward.js` (`noneOwn`).
+    Wording is Mridhula's. Code: `site/views/ward.js` (`noneOwn`), older site.
+  - **5 Dec 2026, live site: works with 10% or more overlap are listed, not
+    counted** ("List only", Mridhula). Below the ward's own works: "From
+    older wards that partly overlap — N", with the full package value marked
+    "not spending in this ward". Same 17 Nov wording. Totals unchanged.
+    Threshold: `LIST_PCT = 10` in `web/fill_ours.py`. Then 1 ward of 369
+    lists nothing (internal count, not in `NUMBERS.md`).
+  - **11 Dec 2026, live site and connector: money split by area (Mridhula).
+    Replaces the 10 Nov >50% count and the 5 Dec 10% list rule there.**
+    - Each work's money is split between 2025 wards by the share of its old
+      ward's area in each (`ped/allocation.py`, crosswalk `ped/crosswalk.py`,
+      `data/crosswalk/METHOD.md`). No threshold decides money or listing.
+    - A ward lists every work that gives it money: sorted by this ward's
+      share, 20 shown, then "Show N more works". Each row keeps the work's
+      full paid amount beside this ward's share. Work counts are never split.
+    - Ward card (design A): "Primary ward attribution" (old wards that lie
+      mostly in this ward) and "Additional estimated expenditure" (the rest),
+      equal size; bar; % by value; "Combined estimated expenditure" in smaller
+      text; "How this is worked out". Both figures are estimates.
+    - Overlap bands (full, near-complete, majority, secondary) are data only,
+      for sort and filter. Never an eligibility rule.
+    - City-wide office money is never split to wards. Money from the part of
+      an old ward outside today's outline is "no ward we can use". Quote the
+      split from `NUMBERS.md` N22–N22d.
+    - Narrow border strips are kept (they carry money and list works) until
+      there is evidence they are drawing errors.
+    - Site text at 8th-grade level (Mridhula, 11 Dec 2026).
+    - The older site (`site/`, `build_site.py`, `data/ward_overlap.json`) keeps
+      the >50% rule for now. The two sites show different ward totals.
 - **City page "Who paid" section — 10 Nov 2026.** Two columns: **By budget
   head** (left) and **Who asked for it** (right, from the sanction order).
   **Do not show who signed the sanction order.** It is procedural: seniority
@@ -94,11 +163,9 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   - "Add a photo" opens an upload form. Photos are **reviewed before any
     appear**. Showing photos on the page needs a server and a moderation
     plan: a separate decision. "Photos coming soon" placeholder until then.
-- Roads, parks and playgrounds are the proposed sector structure. Availability
-  and delivery scope remain for the separate scope discussion.
-- Before redesigning, preserve the current version and uncommitted work on a
-  clearly named branch, then continue the redesign on `main`. This is the
-  explicit exception to the no-new-branches default below. Do not push or deploy.
+- Done: earlier versions are kept on `archive/*` branches (road-first
+  31 Oct, frontend-v1 8 Nov, homepage-explore 10 Nov, ask-feature 16 Nov).
+  The no-new-branches default in `CLAUDE.md` applies again.
 
 ## Extraction, internal wiki and publication workflow
 1. Start with the source Excel dumps and their linked documents.
@@ -117,7 +184,8 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
    agreed process. Keep raw extraction separate from public-ready output.
 
 ## What the project is
-Follow public money for **BBMP road works** in Bengaluru.
+Follow public money for **BBMP / GBA public works** in Bengaluru: roads
+first, plus parks, lakes, drains, streetlights and water.
 A citizen starts with a ward or a question and sees the works, payments,
 contractors and proof documents. Road-level detail is secondary where reliable.
 The older V1 scope was road works paid **2024 to Sep 2025**. It is historical,
@@ -134,7 +202,7 @@ Other sources: BBMP portal PDFs (down since 5 Sep 2025), the `tendersir.pages.de
 mirror by Vivek Matthew, and Road History PDFs.
 
 ## The older repo (history — not the live site)
-`janaagraha-ped-workshop/` — two decoupled workstreams. The live site is `ped-map/`.
+`janaagraha-ped-workshop/` — two decoupled workstreams. The live site is `ped-map/web/`.
 - `data_backend/` — builds the data. `build_work_json.py` is the main pipeline.
 - `dashboard/` — what citizens see. Reads `data_backend/json/works.manifest.json`.
 - **The only contract between them is `data_schema.md`.** Read it before changing shapes.
@@ -173,15 +241,14 @@ mirror by Vivek Matthew, and Road History PDFs.
 - Map works to tenders using the **tender indent number**, from the contract agreement or BoQ first.
 
 ## Current build state
-**Pipeline (`works.manifest.json`)** — 8,203 works, 19,172 bills, 494,195 documents
-(53,934 placeholders). Tender links 0. Locations ward-level. Status: 7,346
-completed, 42 in progress, 815 unknown. This build predates the findings below.
+Where the sites stand today: see "Where the project stands" at the top.
 
-**Older site (checked 31 Oct 2026)** — https://public-expenditure.vercel.app, repo `ped-map/`.
-The live site shared with everyone is https://public-expenditure-blr.vercel.app,
-from `ped-map/web/` (since 5 Dec 2026; before that the `new-ped` repo).
-**Road-centric, and uses the section-3 street id.** `ped-map/data/roads.json`
-(built 29 Oct 2026): 847 works (737 on the v1 road list), 10,235 segments,
+**Old pipeline (`janaagraha-ped-workshop`, `works.manifest.json`), history** —
+8,203 works, 19,172 bills, 494,195 documents (53,934 placeholders). Tender
+links 0. It predates the findings below.
+
+**Road geometry (`data/roads.json`, built 29 Oct 2026, road-first site).**
+Uses the section-3 street id. Supporting detail only since the ward-first overhaul: 847 works (737 on the v1 road list), 10,235 segments,
 **6,663 roads** in 177 wards. Road identity: 1,110 by BBMP street id, 97
 unconfirmed, 80 conflicting, **5,376 by geometry only**. 716 works span more
 than one road. The review gate (`review_gate.py`) holds flagged jobs off.

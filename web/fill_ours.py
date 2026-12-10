@@ -12,6 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ped.config import SAMPLE  # noqa: E402
+from ped import wards as WD_  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / 'priya-original.html'
@@ -52,6 +53,13 @@ works = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(SITE / 'w
 ctr = sorted({w['contractor'] for w in works if w['contractor']})
 ci = {c: i for i, c in enumerate(ctr)}
 fw, ext, idx = [], {}, {}
+# place names printed in each work's title (ped/geo/build_places.py, in data/site/ward/*.json):
+# used by the place chips above the works list (section at the end). As named in the title; not mapped locations.
+PLT = ('area', 'street', 'park', 'lake')
+places = {}
+for f in glob.glob(str(SITE / 'ward/*.json')):
+    for x in json.loads(Path(f).read_text())['works']:
+        places.setdefault(x['key'], [[PLT.index(t), n] for t, n in x.get('places') or [] if t in PLT])
 for w in works:
     ow = w.get('old_ward') or {}
     sch = SCN.index(ow['scheme']) if ow.get('scheme') in SCN else 3
@@ -62,24 +70,28 @@ for w in works:
     idx[w['key']] = len(fw)
     fw.append([w['job'], w['title'], sch, num, ci.get(w['contractor'], -1), '',
                w['paid_rs'], STC[w['status']], 0, wjob.get(w['job'], -1), '',
-               SEC.get(w['sector'], 'Other works'), w['key'].replace('~', '_')])
+               SEC.get(w['sector'], 'Other works'), w['key'].replace('~', '_'), places.get(w['key'], [])])
     if w.get('dlp_to'):
         ext[w['job']] = [0, '', w['dlp_to']]
 
-# ward lists: works the ward holds more than half of (our 10 Nov rule)
-ww = {}
+# ward lists and money: proportional area allocation (ped/allocation.py, crosswalk ped/crosswalk.py;
+# Mridhula 11 Dec 2026). A ward lists every work that gives it rupees, with this ward's share.
+# Replaces the >50% count (10 Nov) and the 10% "list only" rule (5 Dec) on this site.
+# ww[ward] = [[work index, rupees to this ward, % of the old ward in this ward, primary 1/0, old ward id], ...]
+from ped import allocation as AL, crosswalk as XW  # noqa: E402
+CW = XW.load()
+AROWS = AL.allocate(works, CW)
+AWW = AL.work_ward(AROWS)
+ALST = AL.listed(AROWS, {w['key']: w['paid_rs'] for w in works})
+ASUM = AL.summarise(AROWS)
 gu = {g[0].lower(): g[0] for g in D['gba']}
-for f in glob.glob(str(SITE / 'ward/*.json')):
-    d = json.loads(Path(f).read_text())
-    ww[gu[d['key']]] = [idx[x['key']] for x in d['works'] if x['majority']]
+ww = {u: [] for u in gu.values()}
+for k_, keys in ALST.items():
+    rows_ = [[idx[x], AWW[(x, k_)]['allocated_rs'], round(AWW[(x, k_)]['hist_overlap_pct'], 1),
+              0 if AWW[(x, k_)]['overlap_band'] == 'secondary' else 1, AWW[(x, k_)]['hist_ward_id']] for x in keys]
+    ww[gu[k_]] = sorted(rows_, key=lambda r: (-r[1], r[0]))
 assert len(ww) == 369
-# also listed, never counted: works the ward holds 10% or more of, but not more than half
-# ("List only", agreed with Mridhula 5 Dec 2026). Totals stay on the 10 Nov rule above.
-LIST_PCT = 10
-wp = {}
-for f in glob.glob(str(SITE / 'ward/*.json')):
-    d = json.loads(Path(f).read_text())
-    wp[gu[d['key']]] = [idx[x['key']] for x in d['works'] if not x['majority'] and x['share'] >= LIST_PCT]
+wp = {}   # no separate "listed, not counted" group any more
 
 D.update(fw=fw, ctr=ctr, ext=ext, ww=ww, wp=wp)
 new = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -330,7 +342,7 @@ for w in works:
     (WD / (w['key'].replace('~', '_') + '.json')).write_text(json.dumps(slim(w), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 assert len(list(WD.glob('*.json'))) == NW
 
-rep("k.sec=r[11];return k})", "k.sec=r[11];k.key=r[12];return k})")
+rep("k.sec=r[11];return k})", "k.sec=r[11];k.key=r[12];k.pl=r[13]||[];return k})")
 # the panel again, with our page inside instead of the old app
 rep('<div class="fbm" id="fbm"', '<div class="wpanel" id="wpanel" hidden role="dialog" aria-modal="true" aria-labelledby="wpt">\n'
     '  <div class="wpbar"><button class="btn sm wpx" type="button" id="wpx">Back to the tenders</button><div class="wpm"><span id="wpj"></span><b id="wpt"></b></div></div>\n'
@@ -459,8 +471,9 @@ OLDJS = '\n'.join([
 assert 'P.' not in re.sub(r'[A-Za-z_]P\.', '', OLDJS.replace('IRC:SP.', '')) or True
 META = json.loads((SITE / 'meta.json').read_text())
 WARDN = {json.loads(Path(f).read_text())['key']: json.loads(Path(f).read_text())['name'] for f in glob.glob(str(SITE / 'ward/*.json'))}
+WPATH = WD_.ward_paths((g[0], g[1]) for g in D['gba'])   # ward key -> /<corporation>/<ward-name> (ped/wards.py)
 GLUE = r"""
-const PACEB = @@PACE@@, WARDN = @@WARDN@@;
+const PACEB = @@PACE@@, WARDN = @@WARDN@@, WPATH = @@WPATH@@;
 const MAPN = { 198: '198-ward map', 243: '243-ward map (2022)', 225: '225-ward map (2023)' }, DLPI = { in: 'i-shield', out: 'i-clock', unk: 'i-q' };
 const STL3 = { finished: 'Completed', guarantee: 'Completed, repair period running', paid: 'Paid, completion not recorded' };
 const SWORD = { roads: 'road', parks: 'park', lakes: 'lake', drains: 'drain', streetlights: 'streetlight', water: 'water supply' };
@@ -516,7 +529,7 @@ function render(w) {
   const cost = `<div class="fact money"><span class="k">${icon('i-rupee')}What it cost</span><p class="big">${esc(rupees(w.paid))}</p><p class="sub">in ${plural(w.bills || 0, 'bill')}, gross${fin ? '; the final bill is among them' : '; no final bill yet'}${w.unpaid ? `; plus ${plural(w.unpaid, 'bill')} raised but not yet paid` : ''}. Bill data to 31 Oct 2026.</p></div>`;
   const phl = [['WB-photo1', 'Before'], ['WB-photo2', 'During'], ['WB-photo3', 'After'], ['WB-photo', 'Photos']].filter(([x]) => by[x] && by[x].length);
   const photos = phl.length ? `<div class="fact"><span class="k">${icon('i-camera')}Photos filed with the bills</span><div class="photos">${phl.map(([x, l]) => by[x].map((f, n) => `<a class="btn" href="${esc(f[0])}" target="_blank" rel="noopener">${icon('i-camera')}${l}${by[x].length > 1 ? ' ' + (n + 1) : ''}</a>`).join('')).join('')}</div><p class="sub">They open as PDF files on BBMP's server.</p></div>` : '';
-  const nw = (w.wards || []).filter(x => x[1] >= 10).slice(0, 4).map(([u, p]) => `<a href="./#ward-${esc(u)}" target="_top">${esc(WARDN[u] || u)}</a> (${Math.round(p)}%)`);
+  const nw = (w.wards || []).filter(x => x[1] >= 10).slice(0, 4).map(([u, p]) => `<a href="${WPATH[u] || '/#ward-' + esc(u)}" target="_top">${esc(WARDN[u] || u)}</a> (${Math.round(p)}%)`);
   const where = `<div class="fact"><span class="k">${icon('i-pin')}Where</span><p class="line">${w.dept ? `Recorded against a department (${esc(ow[0] || 'not named')}), not a ward.` : (ow[0] || ow[1]) ? `Recorded in old ward ${esc(String(ow[1] || '').replace(/\.0$/, ''))} ${esc(ow[0] || '')}, on BBMP's ${esc(MAPN[ow[2]] || (ow[2] + '-ward map'))}.` : 'Ward not recorded.'}</p>${nw.length ? `<p class="sub">That old ward now lies in ${nw.join(', ')}.</p>` : ''}</div>`;
   const dst = !w.dlp_to ? 'unk' : w.dlp_to >= TODAY ? 'in' : 'out';
   const dsay = dst === 'in' ? `The contractor must fix defects in this work until <b>${fdate(w.dlp_to)}</b> (${spanWords(days(TODAY, w.dlp_to))} left), once the city tells them.` : dst === 'out' ? `The contractor's defect period ended on <b>${fdate(w.dlp_to)}</b>. Repairs are now for the city to arrange.` : 'No defect-period dates in the records we hold. The agreement should state the period.';
@@ -573,7 +586,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { try { const x = parent.document.getElementById('wpx'); if (x && parent.document.getElementById('fbm').hidden) x.click(); } catch (z) {} } });
 """
-GLUE = GLUE.replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False))
+GLUE = GLUE.replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False)).replace('@@WPATH@@', json.dumps(WPATH))
 XCSS = ('.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}'
   '.wev::before{content:"";position:absolute;left:-29px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}.wev-bill::before{background:#fff}'
   '.wev-date{font-size:12.5px;font-weight:700;color:var(--ink-2)}.wev-dur{font-weight:600;color:#1F5F3A;margin-left:4px}.wev-label{font-size:15px}.wev-pkg{font-size:11px;font-weight:700;background:#FFF7C7;padding:1px 6px}'
@@ -612,25 +625,30 @@ for a_, b_ in TCN.items():  # whole names only (quoted), never inside a work's t
     s = s.replace('"' + a_ + '"', '"' + b_ + '"')
     WH = (HERE / 'work.html').read_text(encoding='utf8').replace('"' + a_ + '"', '"' + b_ + '"')
     (HERE / 'work.html').write_text(WH, encoding='utf8')
-OWC = {}
-for f in glob.glob(str(SITE / 'ward/*.json')):
-    d = json.loads(Path(f).read_text())
-    n = {}
-    for x in d['works']:
-        if x['majority'] and x.get('old_ward'):
-            k_ = (x['old_ward']['scheme'], str(int(float(x['old_ward']['number']))) if re.match(r'^[\d.]+$', str(x['old_ward']['number'])) else str(x['old_ward']['number']))
-            n[k_] = n.get(k_, 0) + 1
-    OWC[d['key']] = sorted([[o['scheme'], str(o['number']), o['name'], round(o['pct_of_new']), round(o['pct_of_old']), n.get((o['scheme'], str(o['number'])), 0)]
-                            for o in d.get('old_wards') or []], key=lambda r: ({'225': 0, '243': 1, '198': 2}.get(r[0], 3), -r[3]))  # one map at a time, newest first: shares add up within a map
+# old wards over each 2025 ward, from the crosswalk (polygon areas, 11 Dec 2026), with the works each gives this ward
+OWN = {}
+for ward_, keys_ in ALST.items():
+    for wk_ in keys_:
+        h_ = AWW[(wk_, ward_)]['hist_ward_id']
+        OWN[(ward_, h_)] = OWN.get((ward_, h_), 0) + 1
+OWC = {k_: [] for k_ in gu}
+for hid_, parts_ in CW.items():
+    for r_ in parts_:
+        if r_['current_ward_id'] == XW.OUTSIDE:
+            continue
+        OWC[r_['current_ward_id']].append([r_['hist_boundary_version'], r_['hist_ward_no'], r_['hist_ward_name'],
+                                           round(r_['current_overlap_pct']), round(r_['hist_overlap_pct']),
+                                           OWN.get((r_['current_ward_id'], hid_), 0)])
+for k_ in OWC:  # one map at a time, newest first: shares add up within a map
+    OWC[k_].sort(key=lambda r: ({'225': 0, '243': 1, '198': 2}.get(r[0], 3), -r[3], -r[4]))
 assert len(OWC) == 369
 rep('<div class="dpr" id="dpr" hidden>', '<div id="oldw"></div>\n        <div class="dpr" id="dpr" hidden>')
 rep("$('#c-upcoming').textContent=", "$('#oldw').innerHTML=oldW(g.u);$('#c-upcoming').textContent=")
 rep('var UP=', "var OWC=" + json.dumps(OWC, ensure_ascii=False, separators=(',', ':')) + ";\n"
     "function oldW(u){var r=OWC[u.toLowerCase()]||[],MP={198:'198-ward map',243:'243-ward map (2022)',225:'225-ward map (2023)'};"
-    "return '<details class=\"owf\"><summary>How this ward came from older wards</summary><p class=\"fine\">BBMP\\u2019s bills still name the old ward a work was ordered in, using one of three older ward maps. "
-    "A bill cannot tell us which new ward a work is in. A work is listed in this ward when this ward holds more than half of its old ward.</p>'+"
+    "return '<details class=\"owf\"><summary>How this ward came from older wards</summary><p class=\"fine\">Bills name the old ward where a work was ordered. Old wards don\\u2019t line up with today\\u2019s wards. So we split each work\\u2019s money by area. If 30% of an old ward lies in this ward, this ward gets 30% of its money.</p>'+"
     "'<ul class=\"oldbars\">'+(r.length?r.map(function(x){return '<li><span><b>Old ward '+esc(x[1])+' '+esc(x[2])+'</b> <span class=\"meta\">\\u00B7 '+(MP[x[0]]||esc(x[0]))+'</span></span><span class=\"on\">'+x[5]+' work'+(x[5]===1?'':'s')+'</span>'+"
-    "'<span class=\"ob\" aria-hidden=\"true\"><i style=\"width:'+Math.max(1,x[3])+'%\"></i></span><span class=\"meta om\">makes up '+x[3]+'% of this ward; '+x[4]+'% of the old ward lies in it</span></li>'}).join(''):'<li>No old ward overlaps this ward enough to list its works.</li>')+'</ul></details>'}\nvar UP=")
+    "'<span class=\"ob\" aria-hidden=\"true\"><i style=\"width:'+Math.max(1,x[3])+'%\"></i></span><span class=\"meta om\">makes up '+x[3]+'% of this ward; '+x[4]+'% of the old ward lies in it</span></li>'}).join(''):'<li>No old ward overlaps this ward.</li>')+'</ul></details>'}\nvar UP=")
 rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.owf{margin:18px 0 4px;border-top:1px solid rgba(11,15,20,.15);padding-top:12px}.owf summary{font-weight:700;cursor:pointer}.owf .fine{margin:8px 0;max-width:80ch}'
     '.oldbars{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}.oldbars li{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:4px 12px;font-size:13px;align-items:center}'
@@ -772,6 +790,203 @@ rep(f'<meta name="description" content="Track GBA budgets to your ward: tenders,
 WH = (HERE / 'work.html').read_text(encoding='utf8')
 assert WH.count('<title>Work: Bengaluru</title>') == 1
 (HERE / 'work.html').write_text(WH.replace('<title>Work: Bengaluru</title>', f'<title>{TITLE}</title>\n<meta name="description" content="{DESC}">\n' + SHARE), encoding='utf8')
+
+# ---------- "Site last updated": the data build date, data/site/meta.json "built" (Mridhula, 7 Dec 2026) ----------
+import datetime as _dt
+BUILT = _dt.date.fromisoformat(meta['built'])
+rep('Site last updated 27 Nov 2026.', f'Site last updated {BUILT.day} {BUILT:%b %Y}.', n=2)
+
+# ---------- Place chips above the works list (Mridhula, 7 Dec 2026) ----------
+# Names printed in work titles (ped/geo/build_places.py), as on the older site's ward page
+# (site/views/ward.js, site/v2.css): one row per place type; a chip filters the list.
+PLI = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v2"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 6 12h3l-4 6h14l-4-6h3l-6-9Z"/><path d="M12 18v3"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9c3-2 6 2 9 0s6-2 9 0M3 15c3-2 6 2 9 0s6-2 9 0"/></svg>',
+]
+rep('<div class="tfil" id="tfil" hidden></div>', '<div class="tpl" id="tpl"></div><div class="tfil" id="tfil" hidden></div>')
+rep("var fSec=null,fQ='';", "var fSec=null,fQ='',fPl=null;\n"
+    "var PLT=['area','street','park','lake'],PLN=['Areas','Streets','Parks','Lakes'],PLI=" + json.dumps(PLI) + ";\n"
+    "function PLBAR(pool){var h=PLT.map(function(t,i){var c={};pool.forEach(function(k){k.pl.forEach(function(p){if(p[0]===i)c[p[1]]=(c[p[1]]||0)+1})});"
+    "var g=Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b)});if(!g.length)return '';"
+    "return '<div class=\"prow\"><p class=\"plabel\">'+PLN[i]+'</p><div class=\"pscroll\">'+g.map(function(n){var on=!!fPl&&fPl[0]===i&&fPl[1]===n;"
+    "return '<button type=\"button\" class=\"pchip '+t+'\" data-t=\"'+i+'\" data-n=\"'+esc(n)+'\" aria-pressed=\"'+on+'\">'+PLI[i]+esc(n)+' <span class=\"n\">'+c[n]+'</span></button>'}).join('')+'</div></div>'}).join('');"
+    "var el=$('#tpl'),sx=[].map.call(el.querySelectorAll('.pscroll'),function(x){return x.scrollLeft});el.innerHTML=h;"
+    "[].forEach.call(el.querySelectorAll('.pscroll'),function(x,i){x.scrollLeft=sx[i]||0})}\n"
+    "document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('#tpl .pchip');if(!c)return;var nx=[+c.dataset.t,c.dataset.n];"
+    "fPl=fPl&&fPl[0]===nx[0]&&fPl[1]===nx[1]?null:nx;showAll=false;openJ=null;render()});")
+rep("fSec=null;fQ='';openJ=null;$('#tq').value='';", "fSec=null;fQ='';fPl=null;openJ=null;$('#tq').value='';")
+rep("function render(){var host=$('#tbl')", "function render(){$('#tpl').innerHTML='';var host=$('#tbl')")
+rep("fil.hidden=!(fSec||fQ);fil.innerHTML=(fSec?", "fil.hidden=!(fSec||fQ||fPl);fil.innerHTML=(fPl?'<button class=\"fpill\" type=\"button\" data-x=\"p\">'+esc(fPl[1])+' ✕</button>':'')+(fSec?")
+rep("if(b.dataset.x==='s'){fSec=null;donutSel();styleWorks()}else{", "if(b.dataset.x==='p'){fPl=null}else if(b.dataset.x==='s'){fSec=null;donutSel();styleWorks()}else{")
+rep("var FL=function(k){return (tab==='past'?k.fin:!k.fin)&&(!fSec||k.sec===fSec)&&(!fQ||(k.n+' '+k.ct+' '+k.j).toLowerCase().indexOf(fQ)>-1)},",
+    "var F0=function(k){return (tab==='past'?k.fin:!k.fin)&&(!fSec||k.sec===fSec)&&(!fQ||(k.n+' '+k.ct+' '+k.j).toLowerCase().indexOf(fQ)>-1)},"
+    "FL=function(k){return F0(k)&&(!fPl||k.pl.some(function(p){return p[0]===fPl[0]&&p[1]===fPl[1]}))},")
+rep("prows=plist.filter(FL);", "prows=plist.filter(FL);PLBAR(list.concat(plist).filter(F0));")
+rep('.tfil{display:flex;', '.tpl .prow{margin:0 0 10px}.tpl .plabel{font-size:11.5px;letter-spacing:.12em;color:var(--mu);font-weight:600;text-transform:uppercase;margin:0 0 6px}'
+    '.tpl .pscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.tpl .pscroll::-webkit-scrollbar{display:none}'
+    '.tpl .pchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid;font:500 13.5px var(--r);cursor:pointer;white-space:nowrap}'
+    '.tpl .pchip svg{width:14px;height:14px;flex:none}.tpl .pchip .n{font-weight:400;opacity:.65}'
+    '.pchip.area{background:#F1EAFB;border-color:#DCCBF5;color:#5B2A9E}.pchip.street{background:#FDF5D3;border-color:#F1E2A0;color:#7A5300}'
+    '.pchip.park{background:#E3F6EC;border-color:#BFE6D0;color:#1E6B47}.pchip.lake{background:#E4F0FB;border-color:#BFD9F2;color:#1D4F86}'
+    '.tpl .pchip[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}\n.tfil{display:flex;')
+
+# ---------- 20. ward money by area share, design A (Mridhula, 11 Dec 2026) ----------
+# One rule (ped/allocation.py). The card: primary ward attribution (old wards that lie mostly in this ward)
+# and additional estimated expenditure (the rest), equal size, a bar, % by value, the combined estimate in
+# smaller text, and "How this is worked out". Every work that gives the ward money is listed, sorted by this
+# ward's share, 20 at a time. Each row keeps the work's full paid amount. Wording marked DRAFT awaits her OK.
+rep("function wardWorks(u){return (D.ww[u]||[]).map(function(i){return K[i]})}",
+    "function wardWorks(u){return (D.ww[u]||[]).map(function(r){var k=Object.create(K[r[0]]);k.wa=r[1];k.wp=r[2];k.wpr=r[3];k.ow=r[4];return k})}")
+rep("wardWorks(g.u).forEach(function(k){s+=k.paid})", "wardWorks(g.u).forEach(function(k){s+=k.wa})")
+rep("var cur=null,list=[],tab='ongoing',sortK='paid',sortD=-1;", "var cur=null,list=[],tab='ongoing',sortK='wa',sortD=-1;")
+rep("['n','Tender','','37%']", "['n','Tender','','33%']")
+rep("['n','Tender','','25%']", "['n','Tender','','21%']")
+rep("['paid','Paid','r','10%']", "['wa','This ward’s share','r','14%']")
+rep("['paid','Paid','r','11%']", "['wa','This ward’s share','r','15%']")
+rep("<td class=\"r num pd\" data-l=\"Paid\"><b>'+rc(k.paid)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.paid||0)/mx*100).toFixed(1)+'%\"></i></span></td>",
+    "<td class=\"r num pd\" data-l=\"This ward’s share\"><b>'+rc(k.wa)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.wa||0)/mx*100).toFixed(1)+'%\"></i></span>"
+    "<small class=\"wsh\">Paid '+rc(k.paid)+' in full</small><small class=\"wsh\">'+(k.wp<1?'Under 1':Math.round(k.wp))+'% of old ward '+esc(k.ow)+' lies here</small></td>")
+rep("mx=Math.max.apply(null,rows.map(function(k){return k.paid||0}))||1", "mx=Math.max.apply(null,rows.map(function(k){return k.wa||0}))||1")
+rep("lim=innerWidth<700?3:mob?5:SHOWN", "lim=20")
+rep("mb.textContent='Show all '+rows.length+' tenders'", "mb.textContent='Show '+(rows.length-lim)+' more works'")
+# KPIs: the card replaces "Amount paid". Amount tendered stays on the works this ward holds most of (as before).
+rep("pd=list.reduce(function(a,k){return a+k.paid},0)", "pd=list.reduce(function(a,k){return a+k.wa},0)")
+rep("tv=list.reduce(function(a,k){return a+k.tv},0)", "PRI=list.filter(function(k){return k.wpr}),tv=PRI.reduce(function(a,k){return a+k.tv},0)")
+rep("Tender value known for '+list.filter(function(k){return k.tv}).length+' of '+list.length+' works",
+    "Tender value known for '+PRI.filter(function(k){return k.tv}).length+' of '+PRI.length+' works")
+rep("['Amount paid<small class=\"kyr\">Bills paid, Aug 2022 to Oct 2026</small>',rs(pd)],", "")
+rep("'<b>Amount paid.</b> The gross value of all bills paid to contractors.',", "")
+rep("document.querySelectorAll('#cal > li')", "$('#acard').innerHTML=ACARD(list);document.querySelectorAll('#cal > li')")
+rep('<div class="kpiw">', '<div class="acard" id="acard"></div><div class="kpiw">')
+TIP = ("<p>Most bills name an old ward, from the 2010, 2022 or 2023 map. Old wards don’t line up with today’s wards. "
+       "So we split each work’s money by area.</p>"
+       "<p>Primary: money from old wards that lie mostly in this ward. Additional: money from old wards that lie mostly "
+       "in other wards. Both are estimates.</p>"
+       "<p>This shows money by ward only. It does not show where a single work was done. Bills paid by city-wide offices "
+       "are not split between wards.</p>")
+rep("var UP=", "function ACARD(L){var p=0,a=0;L.forEach(function(k){if(k.wpr)p+=k.wa;else a+=k.wa});var t=p+a,pp=t?Math.round(100*p/t):0,"
+    "z=function(v){return v?rs(v):'₹0'};"
+    "return '<p class=\"asub\">Expenditure within current ward boundaries</p><div class=\"a2\"><div><span>Primary ward attribution</span><b>'+z(p)+'</b></div>"
+    "<div><span>Additional estimated expenditure</span><b>'+z(a)+'</b></div></div>"
+    "<div class=\"abar\" aria-hidden=\"true\"><i style=\"width:'+pp+'%\"></i></div>"
+    "<div class=\"apct\"><span>'+pp+'% primary by value</span><span>'+(t?100-pp:0)+'% additional</span></div>"
+    "<p class=\"acomb\">Combined estimated expenditure: '+(t>=1e7?'₹'+(t/1e7).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':z(t))+'</p>"
+    "<details class=\"atip\"><summary>How this is worked out</summary>" + TIP.replace("'", "\\'") + "</details>"
+    "<h3 class=\"awh\">Works associated with this ward</h3><p class=\"fine\">'+L.length+' works · Sorted by this ward’s share</p>'}\nvar UP=")
+rep("list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.paid;tot+=k.paid});", "list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.wa;tot+=k.wa});")
+rep("'Of '+rs(tot)+' paid for works in this ward, '", "'Of '+rs(tot)+' combined estimated expenditure in this ward, '")   # DRAFT
+rep("tot=L.reduce(function(a,k){return a+(k.paid||0)},0)", "tot=L.reduce(function(a,k){return a+(k.wa||0)},0)")
+rep("f.push(plural(Object.keys(nct).length,'contractor')+' shared '+rs(tot)+' of works bills in this ward.');",
+    "f.push(plural(Object.keys(nct).length,'contractor')+' worked here. This ward’s estimated share: '+rs(tot)+'.');")
+# "The largest single work": the work with the biggest share in this ward, not a big package that barely touches it
+rep("var big=L.slice().sort(function(a,b){return (b.paid||0)-(a.paid||0)})[0]", "var big=L.slice().sort(function(a,b){return (b.wa||0)-(a.wa||0)})[0]")
+rep("doc.text(rsp(k.paid),W-M,y,{align:'right'})", "doc.text(rsp(k.wa)+' this ward, of '+rsp(k.paid)+' paid',W-M,y,{align:'right'})")  # DRAFT
+rep("  /* map */\n", "  (function(){var p=0,a=0;list.forEach(function(k){if(k.wpr)p+=k.wa;else a+=k.wa});"
+    "txt('Primary ward attribution: '+rsp(p)+' | Additional estimated expenditure: '+rsp(a)+' | Combined estimated expenditure: '+rsp(p+a)+'. Estimates, split by area.',9,1);y+=3})();\n  /* map */\n")
+# data notes (DRAFT wording)
+rep("A ward's totals count only works from old wards that lie mostly (more than half) in the ward. Works from old wards that only partly overlap it are listed with their full package value. That value is not this ward's spending. Even in the first group, a work may lie outside the ward.",
+    "We split a work’s money between today’s wards by area. This is an estimate. The work itself may sit in just one of those wards.")
+B = ASUM['buckets']
+rep("<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>",
+    "<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>"
+    f"<li><b>Where the money goes:</b> ₹{cr(B.get('ward', 0)):,} crore is split between wards by area. "
+    f"₹{cr(B.get('city_wide_office', 0)):,} crore was paid by city-wide offices (such as CE Road Infra), so no ward gets it. "
+    f"₹{cr(B.get('unallocated', 0)):,} crore has no ward we can use. That is why the ward pages add up to less than the city total.</li>")
+assert sum(B.values()) == sum(w['paid_rs'] for w in works)   # every rupee in one bucket
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
+    '.acard{border:1px solid var(--ln);border-radius:16px;padding:18px 18px 12px;margin:14px 0 16px;background:#fff}'
+    '.acard .asub{margin:0 0 12px;color:var(--mu);font-size:14px}.acard .a2{display:grid;grid-template-columns:1fr 1fr;gap:14px}'
+    '.acard .a2>div{display:flex;flex-direction:column;justify-content:space-between;gap:6px}.acard .a2 span{display:block;color:var(--mu);font-size:14px;line-height:1.3}'
+    '.acard .a2 b{display:block;font-size:clamp(24px,6vw,32px);font-weight:800;line-height:1.1;white-space:nowrap}'
+    '.acard .abar{height:8px;border-radius:4px;background:#A7DDE2;margin:14px 0 6px;overflow:hidden}.acard .abar i{display:block;height:100%;background:#138F9B}'
+    '.acard .apct{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:13px}'
+    '.acard .acomb{margin:8px 0 0;color:var(--mu);font-size:13.5px}'
+    '.acard .atip{margin:10px 0 0;font-size:13.5px}.acard .atip summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}.acard .atip summary::-webkit-details-marker{display:none}'
+    '.acard .atip summary::before{content:"i";display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}'
+    '.acard .atip summary::after{content:"\\25BE";margin-left:auto}.acard .atip[open] summary::after{content:"\\25B4"}'
+    '.acard .atip p{color:var(--mu);margin:6px 0;max-width:70ch}'
+    '.acard .awh{margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--ln);font-size:18px}.acard .fine{margin:0}'
+    '.tt2 td.pd .wsh{display:block;font-size:11.5px;color:var(--mu);font-weight:400;line-height:1.3;white-space:normal;background:none!important;padding:0!important;margin:2px 0 0!important;border:0!important;border-radius:0!important;box-shadow:none!important}')
+
+# ---------- 12. page addresses, sitemap, analytics (Mridhula, 11 Dec 2026) ----------
+# /                              homepage
+# /<corporation>                 a corporation's wards, e.g. /north
+# /<corporation>/<ward-name>     a ward, e.g. /north/raja-kempegowda-ward (ped/wards.py)
+# /sitemap                       every public page; /sitemap.xml for search engines
+# Old links (/#ward-north-12) still open the ward and switch to the new address.
+# The ward key ("north-12") stays the data join key. Vercel serves index.html
+# for these paths (web/vercel.json "rewrites").
+SITE_URL = 'https://public-expenditure-blr.vercel.app'
+CORPS = list(WD_.CORPS)
+assert len(WPATH) == 369 and len(set(WPATH.values())) == 369
+PAGES = ['/'] + [WD_.corp_path(c) for c in CORPS] + sorted(WPATH.values())
+assert len(PAGES) == len(set(PAGES)) == 375
+# the page now lives below /<corporation>/: its own files need addresses from the site root
+rep('href="img/favicon-', 'href="/img/favicon-', 3)
+rep('src="img/', 'src="/img/', 2)
+rep("var u='work.html#'", "var u='/work.html#'")
+rep("sc.src='ward_layers/'", "sc.src='/ward_layers/'")
+# views: a corporation's ward list and the sitemap (headings reuse the site's own words)
+rep('<!-- ================= LANDING ================= -->',
+    '<section class="cview" id="corpv" hidden><div class="in"><h1 id="cvh"></h1><div id="cvl"></div></div></section>\n'
+    '<section class="cview" id="smapv" hidden><div class="in"><h1>Sitemap</h1><ul class="cwl smh"><li><a href="/" data-r>Public Works Bengaluru</a></li></ul>'
+    '<div id="sml"></div></div></section>\n'
+    '<!-- ================= LANDING ================= -->')
+# the corporation on a ward page links to its ward list
+rep("$('#wk').textContent=c[0]+' City Corporation · Ward '+c[1];",
+    "$('#wk').innerHTML='<a href=\"/'+c[0].toLowerCase()+'\" data-r>'+c[0]+' City Corporation</a> · Ward '+c[1];hideViews();")
+# a ward's address is its path, not #ward-…
+rep("try{history.replaceState(null,'','#ward-'+g.u.toLowerCase())}catch(e){}",
+    "try{var P=WPATH[g.u.toLowerCase()];if(location.pathname!==P||location.hash)history[how==='route'?'replaceState':'pushState'](null,'',P)}catch(e){}")
+rep("function back(){$('#dash').classList.remove('on');",
+    "function back(){hideViews();if(location.pathname!=='/'||location.hash)try{history.pushState(null,'','/')}catch(e){}$('#dash').classList.remove('on');")
+ROUTER = (
+    "var WPATH=" + json.dumps(WPATH) + ",CORPS=" + json.dumps(CORPS) + ";\n"
+    "function hideViews(){['corpv','smapv'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=true})}\n"
+    "function wardsOf(c){return G.filter(function(g){return g.u.toLowerCase().split('-')[0]===c}).sort(function(a,b){return a.u.split('-')[1]-b.u.split('-')[1]})}\n"
+    "function cName(c){return c.charAt(0).toUpperCase()+c.slice(1)+' City Corporation'}\n"
+    "function wList(c){return '<ul class=\"cwl\">'+wardsOf(c).map(function(g){return '<li><a href=\"'+WPATH[g.u.toLowerCase()]+'\" data-r>Ward '+g.u.split('-')[1]+' · '+esc(g.nm)+'</a></li>'}).join('')+'</ul>'}\n"
+    "function showView(id){var p=document.querySelector('.wpanel');if(p&&!p.hidden){var x=document.getElementById('wpx');if(x)x.click()}"
+    "$('#dash').classList.remove('on');$('#land').style.display='none';$('#topchg').classList.add('on');hideViews();document.getElementById(id).hidden=false;window.scrollTo({top:0})}\n"
+    "function showCorp(c){$('#cvh').textContent=cName(c);$('#cvl').innerHTML=wList(c);showView('corpv')}\n"
+    "function showSitemap(){var e=$('#sml');if(!e.innerHTML)e.innerHTML=CORPS.map(function(c){return '<h2><a href=\"/'+c+'\" data-r>'+cName(c)+'</a></h2>'+wList(c)}).join('');showView('smapv')}\n"
+    "function showHome(){hideViews();if($('#dash').classList.contains('on')||$('#land').style.display==='none'){$('#dash').classList.remove('on');$('#land').style.display='';$('#topchg').classList.remove('on')}}\n"
+    "function byKey(k){return G.filter(function(g){return g.u.toLowerCase()===k})[0]}\n"
+    "function byPath(p){for(var k in WPATH)if(WPATH[k]===p)return byKey(k)}\n"
+    "function route(){var p=location.pathname.toLowerCase().replace(/\\/+$/,'')||'/',h=(location.hash.match(/^#ward-(.+)$/)||[])[1],g,m;\n"
+    "  if(h&&(g=byKey(decodeURIComponent(h).toLowerCase()))){open(g,'route');toWard();return}\n"
+    "  if((m=p.match(/^\\/([a-z]+)(?:\\/([^\\/]+))?$/))&&CORPS.indexOf(m[1])>=0){if(!m[2])return showCorp(m[1]);if((g=byPath(p))){open(g,'route');toWard();return}"
+    "try{history.replaceState(null,'','/'+m[1])}catch(e){}return showCorp(m[1])}\n"
+    "  if(p==='/sitemap')return showSitemap();showHome()}\n"
+    "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-r]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;"
+    "e.preventDefault();var to=a.getAttribute('href');if(to!==location.pathname||location.hash)history.pushState(null,'',to);route()});\n"
+    "addEventListener('popstate',route);\n"
+)
+rep("if(hg){open(hg,'pick');toWard()}\n", ROUTER + "route();\n")
+# a later #ward-… change (a link inside the page) goes through the same router
+rep("addEventListener('hashchange',function(){var m=(location.hash.match(/^#ward-(.+)$/)||[])[1],g=m&&G.filter(function(x){return x.u.toLowerCase()===decodeURIComponent(m)})[0];if(!g)return;",
+    "addEventListener('hashchange',function(){if(/^#ward-/.test(location.hash))return route();var m=0,g=0;if(!g)return;")
+# footer: link to the sitemap
+rep('<a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a></p>\n  </div>\n</footer>',
+    '<a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a> <a href="/sitemap" data-r>Sitemap</a></p>\n  </div>\n</footer>')
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
+    '.cview{padding:28px 20px 48px}.cview .in{max-width:980px;margin:0 auto}'
+    '.cview h1{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4vw,48px);letter-spacing:-.02em;margin:0 0 18px}'
+    '.cview h2{font-size:20px;margin:26px 0 8px}.cview a{color:inherit}'
+    '.cwl{list-style:none;margin:0;padding:0;columns:3 220px;column-gap:28px}.cwl li{break-inside:avoid;padding:5px 0;line-height:1.35}'
+    '#wk a{color:inherit;text-decoration:underline;text-underline-offset:2px}')
+# Vercel Web Analytics (cookieless page views). Turn it on in the Vercel project, Analytics tab.
+VA = ('<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>'
+      '<script defer src="/_vercel/insights/script.js"></script>\n')
+rep('</head>', VA + '</head>')
+pv = (HERE / 'privacy.html').read_text(encoding='utf8')
+if '/_vercel/insights/script.js' not in pv:
+    (HERE / 'privacy.html').write_text(rep('</head>', VA + '</head>', text=pv), encoding='utf8')
+(HERE / 'sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{SITE_URL}{p}</loc></url>\n' for p in PAGES) + '</urlset>\n', encoding='utf8')
 
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))

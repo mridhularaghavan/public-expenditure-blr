@@ -3,11 +3,11 @@
 // local test version (mcp/server.mjs).
 //
 // Reads the team data files (web/data/latest/, the same files the site
-// serves behind sign-in). Ward totals follow the site's rule: a work counts
-// in a ward's total only where the ward holds more than half of the work's
-// old ward (06_work_wards.counts_in_ward_total = "yes"). Every work counts in
-// at most one ward, so corporation totals add those works without double
-// counting. Works that sit across several wards count in no ward total.
+// serves behind sign-in). Ward money is the site's: each work's paid amount
+// is shared out to 2025 wards by the share of its old ward's area in each
+// (ped/allocation.py, 11 Dec 2026). 06_work_wards.attributed_rs holds each
+// ward's share and 15_allocation.csv holds every rupee's bucket. This file
+// only adds those numbers up; it never decides where money goes.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -59,21 +59,29 @@ export function load() {
   const wards = read('02_wards.csv');
   const works = read('05_works.csv');
   const links = read('06_work_wards.csv');
+  const alloc = read('15_allocation.csv');
   const bills = read('08_bills.csv');
   const acs = read('01_acs.csv');
   const overlap = read('04_old_ward_overlap.csv');
   const work = new Map(works.map((w) => [w.work_key, { ...w, paid: Math.round(+w.paid_rs || 0) }]));
   const ward = new Map(wards.map((w) => [w.ward_key, w]));
-  const counted = new Map();   // ward_key -> [work]
-  const listed = new Map();    // ward_key -> [work] (listed, not counted)
-  const homeWard = new Map();  // work_key -> ward_key where it counts
+  // ward_key -> [work with this ward's share]: every work the ward lists (06_work_wards)
+  const inWard = new Map();
   for (const l of links) {
     const w = work.get(l.work_key);
     if (!w) continue;
-    const bucket = l.counts_in_ward_total === 'yes' ? counted : listed;
-    if (!bucket.has(l.ward_key)) bucket.set(l.ward_key, []);
-    bucket.get(l.ward_key).push(w);
-    if (l.counts_in_ward_total === 'yes') homeWard.set(l.work_key, l.ward_key);
+    if (!inWard.has(l.ward_key)) inWard.set(l.ward_key, []);
+    inWard.get(l.ward_key).push({ ...w, ward_key: l.ward_key, share: Math.round(+l.attributed_rs || 0),
+      pct_of_old_ward: +l.pct_of_old_ward_in_this_ward, primary: l.primary_ward_attribution === 'yes', old_ward: l.hist_ward_id });
+  }
+  // Every rupee's bucket (15_allocation): ward, city_wide_office or unallocated.
+  const bucket = { ward: 0, city_wide_office: 0, unallocated: 0 };
+  const cityRs = new Map(), unallocRs = new Map();
+  for (const r of alloc) {
+    const rs = Math.round(+r.allocated_rs || 0);
+    bucket[r.bucket] += rs;
+    if (r.bucket === 'city_wide_office') cityRs.set(r.work_key, (cityRs.get(r.work_key) || 0) + rs);
+    if (r.bucket === 'unallocated') unallocRs.set(r.work_key, (unallocRs.get(r.work_key) || 0) + rs);
   }
   const paidOn = bills.map((b) => b.rtgs_date).filter(Boolean).sort();
   const billsFrom = paidOn[0], billsTo = paidOn.at(-1);
@@ -84,11 +92,10 @@ export function load() {
     if (!old.has(k)) old.set(k, { scheme: o.old_scheme, number: +o.old_ward_no, name: o.old_ward_name, parts: [] });
     if (+o.pct_of_old_ward >= 1) old.get(k).parts.push(o);
   }
-  // Works with no ward link at all: bills booked to a city-wide office
-  // (e.g. "CE Road Infra"). They count in no ward and no corporation.
-  const linked = new Set(links.map((l) => l.work_key));
-  const cityWide = [...work.values()].filter((w) => !linked.has(w.work_key));
-  DB = { wards, ward, work, counted, listed, homeWard, cityWide, billsFrom, billsTo, acs, old: [...old.values()] };
+  // Bills booked to a city-wide office (e.g. "CE Road Infra"): never shared out to wards.
+  const cityWide = [...work.values()].filter((w) => cityRs.has(w.work_key));
+  const unallocated = [...work.values()].filter((w) => unallocRs.has(w.work_key)).map((w) => ({ ...w, share: unallocRs.get(w.work_key) }));
+  DB = { wards, ward, work, inWard, bucket, cityWide, unallocated, billsFrom, billsTo, acs, old: [...old.values()] };
   return DB;
 }
 
@@ -96,7 +103,9 @@ export function load() {
 
 // Every answer links to the public site, which shows the same data.
 export const SITE = 'https://public-expenditure-blr.vercel.app';
-const wardLink = (w) => `${SITE}/#ward-${w.ward_key}`;
+// A ward's page: /<corporation>/<ward-name>, the same rule as ped/wards.py ward_path.
+const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const wardLink = (w) => `${SITE}/${w.ward_key.split('-')[0]}/${slug(w.ward_name)}`;
 const workLink = (w) => `${SITE}/work.html#${encodeURIComponent(w.work_key.replace('~', '_'))}`;
 
 const crore = (rs) => `₹${(rs / 1e7).toFixed(2)} crore`;
@@ -147,7 +156,15 @@ export function tenderLink(w) {
   const t = numbers.length > 1 ? { numbers } : { number: numbers[0] };
   if (numbers.some((n, i) => n !== raw[i])) t.as_printed = raw.length > 1 ? raw : raw[0];
   if (numbers.some((n) => /^WORK_INDENT/.test(n))) t.number_note = 'Printed without the department part (BBMP/year/office). The indent number alone can match tenders of other offices or years.';
-  Object.assign(t, { method: tenderMethod(w.tender_link_method || ''), confidence });
+  let method = tenderMethod(w.tender_link_method || '');
+  // Work-order (WO-7) reads: High = the work order prints this job number;
+  // Medium = no matching job number was found on it (checked 10 Dec 2026
+  // against out/wo_register/tender_links_wo7.csv, 191 High and 48 Medium).
+  if (/^WO-7 work order, printed tender number, vision$/.test(w.tender_link_method || '')) {
+    if (confidence === 'High') method += '; the job number printed on the work order matches this work';
+    if (confidence === 'Medium') method += '; no matching job number was found on the work order';
+  }
+  Object.assign(t, { method, confidence });
   const notes = [];
   if (numbers.length > 1) notes.push(`${numbers.length} tender numbers are linked. The papers read do not show which one this work came from; treat each as possible.`);
   if (confidence === 'Low') notes.push('Possible link only. The KPPP winner or title differs from this work\'s record.');
@@ -162,6 +179,9 @@ export function repairEnd(w) {
   if (end && w.completion_date && end <= w.completion_date) {
     return { repair_period_ends: null, repair_period_note: 'Date in record looks wrong: it is not after the completion date.' };
   }
+  if (end && !w.completion_date) {
+    return { repair_period_ends: null, repair_period_note: 'Not shown: no completion is recorded, and a repair period runs only after completion.' };
+  }
   return { repair_period_ends: end };
 }
 
@@ -170,16 +190,17 @@ export const NO_TENDER = 'No tender linked yet. This does not mean the work skip
 function about(db) {
   return {
     source: `Source: BBMP bill payments, ${day(db.billsFrom)} to ${day(db.billsTo)}, as on the PED site: ${SITE}`,
-    rule: 'A ward total counts a work only where the ward holds more than half of the work\'s old ward. Works listed as "not spending in this ward" are outside the total.',
+    rule: 'Ward figures are estimates. Most bills name an old ward. Old wards don\'t line up with today\'s wards, so we split each work\'s money by area. Primary: money from old wards that lie mostly in this ward. Additional: money from old wards that lie mostly in other wards. This does not show where a single work was done. Bills paid by city-wide offices are not split between wards.',
   };
 }
 
-function bySector(works) {
+// Works and rupees by sector. "amount" picks the rupees: a ward's or corporation's share, or the full paid amount.
+function bySector(works, amount = (w) => w.paid) {
   const out = {};
   for (const w of works) {
     const s = (out[w.sector] ||= { works: 0, paid: 0, status: {} });
     s.works += 1;
-    s.paid += w.paid;
+    s.paid += amount(w);
     const label = STATUS[w.status] || w.status;
     s.status[label] = (s.status[label] || 0) + 1;
   }
@@ -188,7 +209,7 @@ function bySector(works) {
       .sort((a, b) => b[1].paid - a[1].paid)
       .map(([k, v]) => [k, { works: v.works, paid: money(v.paid), status: v.status }]),
   );
-  const total = works.reduce((t, w) => t + w.paid, 0);
+  const total = works.reduce((t, w) => t + amount(w), 0);
   return { works: works.length, paid: money(total), sectors };
 }
 
@@ -310,15 +331,24 @@ function suggestions(query) {
 
 // Everything a place name can mean: today's wards, constituencies, older wards.
 const EMPTY = 'Give a ward name, a locality, an assembly constituency or a ward number such as "North 2".';
+const SHORT = 'Give at least 3 letters of a name, or a ward number such as "North 2".';
+// A name search needs 3 letters; ward keys, numbers, "North 2" and "AC 166" are exempt.
+const tooShort = (query) => {
+  const q = norm(query);
+  if (/\d/.test(q) || load().ward.has(String(query).trim().toLowerCase())) return false;
+  return q.replace(/\s/g, '').length < 3;
+};
 
 export function findPlace(query) {
   if (!norm(query)) return { error: EMPTY };
+  if (tooShort(query)) return { error: SHORT };
   const wards = matchWards(query);
   const constituencies = matchConstituencies(query);
   const oldWards = wards.length ? [] : matchOldWards(query);
   const out = { wards: wards.slice(0, 15).map(wardInfo) };
   if (wards.length > 15) out.more_wards = wards.length - 15;
-  if (constituencies.length) out.constituencies = constituencies.map(constituencyInfo);
+  if (constituencies.length) out.constituencies = constituencies.slice(0, 10).map(constituencyInfo);
+  if (constituencies.length > 10) out.more_constituencies = constituencies.length - 10;
   if (oldWards.length) out.older_wards = oldWards.slice(0, 6).map(oldWardInfo);
   if (wards.length > 1 && /^\d+$/.test(norm(query))) {
     out.note = `Each city corporation has its own ward ${+norm(query)}. Ask which corporation the person means.`;
@@ -337,10 +367,36 @@ export function findPlace(query) {
   return out;
 }
 
+function matchZones(query) {
+  const q = norm(query);
+  const zones = [...new Set(load().wards.map((w) => w.zone).filter(Boolean))];
+  return zones.filter((z) => norm(z) === q || norm(z).includes(q));
+}
+
+function zoneInfo(z) {
+  return { zone: z, wards: load().wards.filter((w) => w.zone === z).map(shortWard) };
+}
+
 function oneWard(query) {
   if (!norm(query)) return { error: EMPTY };
+  if (tooShort(query)) return { error: SHORT };
   const found = matchWards(query);
-  if (found.length === 1) return { ward: found[0] };
+  if (found.length === 1) {
+    // "Yelahanka" is part of one ward name, and also a constituency and a zone.
+    // Answer directly only for a full ward name, a ward number or a ward key.
+    const exact = norm(found[0].ward_name) === norm(query) || norm(found[0].ward_name_kn) === norm(query) || /\d/.test(norm(query));
+    const acs = exact ? [] : matchConstituencies(query);
+    const zones = exact ? [] : matchZones(query);
+    if (acs.length || zones.length) {
+      return {
+        error: `"${query}" can mean a ward, an assembly constituency or a zone. Ask which one the person means.`,
+        choices: [wardInfo(found[0])],
+        ...(acs.length ? { constituencies: acs.slice(0, 10).map(constituencyInfo) } : {}),
+        ...(zones.length ? { zones: zones.map(zoneInfo) } : {}),
+      };
+    }
+    return { ward: found[0] };
+  }
   if (found.length > 1) return { error: `"${query}" matches ${found.length} wards. Ask which one.`, choices: found.slice(0, 10).map(wardInfo) };
   const place = findPlace(query);
   return { error: place.note, constituencies: place.constituencies, older_wards: place.older_wards };
@@ -353,54 +409,51 @@ function oneCorp(query) {
 }
 
 function wardSpend(db, w) {
-  const own = db.counted.get(w.ward_key) || [];
-  const other = db.listed.get(w.ward_key) || [];
+  const ws = (db.inWard.get(w.ward_key) || []).slice().sort((x, y) => y.share - x.share);
+  const p = ws.filter((x) => x.primary).reduce((t, x) => t + x.share, 0);
+  const a = ws.filter((x) => !x.primary).reduce((t, x) => t + x.share, 0);
+  const pct = p + a ? Math.round((100 * p) / (p + a)) : 0;
   return {
     ...wardInfo(w),
-    counted: bySector(own),
-    listed_not_counted: {
-      works: other.length,
-      package_value: money(other.reduce((t, x) => t + x.paid, 0)),
-      label: 'not spending in this ward',
-      why: 'From older wards that only partly overlap this ward. Their full package value is shown; it is not this ward\'s spending.',
-    },
+    primary_ward_attribution: money(p),
+    additional_estimated_expenditure: money(a),
+    combined_estimated_expenditure: money(p + a),
+    percent_primary_by_value: pct,
+    works_associated: bySector(ws, (x) => x.share),
+    largest_shares: ws.slice(0, 10).map((x) => ({ job: x.job_number, title: x.title, sector: x.sector,
+      this_wards_share: money(x.share), paid_in_full: money(x.paid), pct_of_old_ward_here: x.pct_of_old_ward,
+      old_ward: x.old_ward, primary: x.primary, link: workLink(x) })),
   };
 }
 
-// One plain line that leads each answer. Wording reuses the site's own
-// ("may relate to", "confidently placed mainly in the ward", "not spending in this ward").
+// One plain line that leads each answer, in the site's words (design A, 11 Dec 2026).
 const place = (w) => `${w.ward_name} (${w.corporation} ${+w.ward_no})`;
 
 function wardLine(w, s) {
-  const c = s.counted, l = s.listed_not_counted;
-  if (c.works) {
-    const [top, v] = Object.entries(c.sectors)[0];
-    return `${place(w)}: ${c.paid.text} paid on ${nWorks(c.works)} counted in this ward. Largest sector: ${top}, ${v.paid.text}.` +
-      (l.works ? ` From older wards that partly overlap: ${nWorks(l.works)}, full package value ${l.package_value.text}, not spending in this ward.` : '');
-  }
-  if (l.works) {
-    return `${l.works} recorded ${l.works === 1 ? 'work' : 'works'} may relate to ${place(w)}. 0 are confidently placed mainly in the ward, so its spending total is ₹0. ` +
-      `Their full package value, ${l.package_value.text}, is not ${w.ward_name}'s spending total.`;
-  }
-  return `No works are recorded for ${place(w)}.`;
+  const n = s.works_associated.works;
+  if (!n) return `No works are recorded for ${place(w)}.`;
+  return `${place(w)}: combined estimated expenditure ${s.combined_estimated_expenditure.text} on ${nWorks(n)} associated with this ward. ` +
+    `Primary ward attribution ${s.primary_ward_attribution.text} (${s.percent_primary_by_value}% by value); additional estimated expenditure ${s.additional_estimated_expenditure.text}. ` +
+    'Both are estimates, split by area. They don\'t show where a single work was done.';
 }
 
-// Works linked to the corporation's wards that count in no ward (spread over
-// several wards). A work that crosses corporations is listed under each.
-function corpSpread(db, corp) {
-  const keys = new Set();
+// A corporation's works: every work that gives money to one of its wards, with the corporation's share
+// (the sum of its wards' shares). A work across two corporations appears in each, with each one's share.
+function corpWorks(db, corp) {
+  const by = new Map();
   for (const w of db.wards) {
     if (w.corporation !== corp) continue;
-    for (const x of db.listed.get(w.ward_key) || []) if (!db.homeWard.has(x.work_key)) keys.add(x.work_key);
+    for (const x of db.inWard.get(w.ward_key) || []) {
+      const e = by.get(x.work_key) || { ...x, share: 0, wards: [] };
+      e.share += x.share;
+      e.wards.push(w.ward_name);
+      by.set(x.work_key, e);
+    }
   }
-  return [...keys].map((k) => db.work.get(k));
+  return [...by.values()];
 }
 
-function corpWorks(db, corp) {
-  return [...db.homeWard.entries()]
-    .filter(([, wk]) => db.ward.get(wk)?.corporation === corp)
-    .map(([key, wk]) => ({ ...db.work.get(key), ward_key: wk }));
-}
+const wardTotal = (db, key) => (db.inWard.get(key) || []).reduce((t, x) => t + x.share, 0);
 
 // ---------- tools ----------
 
@@ -417,7 +470,7 @@ export const TOOLS = [
   {
     name: 'ward_spending',
     title: 'Spending in a ward',
-    description: 'What was paid for public works in one ward, by sector (roads, drains, water, streetlights, lakes, parks), with work counts and status. Also lists works from older wards that only partly overlap, which are NOT part of the ward total.',
+    description: 'Estimated spending on public works in one ward: primary ward attribution, additional estimated expenditure and the combined estimate, by sector (roads, drains, water, streetlights, lakes, parks), with the works associated with the ward and each work\'s share. All ward figures are estimates by area share of older wards.',
     inputSchema: { type: 'object', properties: { ward: { type: 'string', description: 'Ward name or "North 2"' } }, required: ['ward'] },
     run({ ward }) {
       const db = load();
@@ -430,7 +483,7 @@ export const TOOLS = [
   {
     name: 'corporation_works',
     title: 'Works in a corporation',
-    description: 'All works counted in a city corporation (Central, East, North, South or West): totals by sector, then the works, largest payment first. Filter by sector or status. Works spread across several wards count in no ward, so they are not here.',
+    description: 'Estimated spending in a city corporation (Central, East, North, South or West): the sum of its wards\' estimated shares, by sector, then the works with the corporation\'s share, largest first. Filter by sector or status. Bills booked to city-wide offices are not in any corporation.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -451,29 +504,29 @@ export const TOOLS = [
       if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
       const all = corpWorks(db, c.corp);
       const rows = all.filter((w) => (!sector || w.sector === sector) && (!status || w.status === status));
-      rows.sort((a, b) => b.paid - a.paid);
+      rows.sort((a, b) => b.share - a.share);
       const nWards = db.wards.filter((w) => w.corporation === c.corp).length;
-      const totals = bySector(rows);
+      const totals = bySector(rows, (w) => w.share);
       const filter = [sector, status && STATUS[status]].filter(Boolean).join(', ');
       const keep = (w) => (!sector || w.sector === sector) && (!status || w.status === status);
-      const spread = corpSpread(db, c.corp).filter(keep);
       const city = db.cityWide.filter(keep);
-      const spreadRs = money(spread.reduce((t, x) => t + x.paid, 0));
       const cityRs = money(city.reduce((t, x) => t + x.paid, 0));
+      const un = db.unallocated.filter(keep);
+      const unRs = money(un.reduce((t, x) => t + x.share, 0));
       return {
-        summary: `${c.corp} corporation${filter ? ` (${filter})` : ''}: ${totals.paid.text} paid on ${nWorks(totals.works)} counted in its ${nWards} wards. ` +
-          `Not in this total: ${nWorks(spread.length)} from older wards that partly overlap, full package value ${spreadRs.text}, not spending in any one ward. ` +
-          `${cityRs.text} on ${nWorks(city.length)} is billed to city-wide offices (for example CE Road Infra) and counts in no corporation.`,
+        summary: `${c.corp} corporation${filter ? ` (${filter})` : ''}: combined estimated expenditure ${totals.paid.text} across its ${nWards} wards, from ${nWorks(totals.works)}. ` +
+          `Not in this total: ${cityRs.text} on ${nWorks(city.length)} paid by city-wide offices (such as CE Road Infra), so no ward gets it; ` +
+          `and ${unRs.text} with no ward we can use.`,
         corporation: c.corp,
         wards: nWards,
         totals,
         not_in_this_total: {
-          from_older_wards_that_partly_overlap: { works: spread.length, package_value: spreadRs, label: 'not spending in any one ward' },
-          billed_to_city_wide_offices: { works: city.length, paid: cityRs, label: 'counts in no corporation' },
+          billed_to_city_wide_offices: { works: city.length, paid: cityRs, label: 'not shared out to wards' },
+          no_usable_ward_location: { works: un.length, amount: unRs },
         },
         works: rows.slice(from, from + n).map((w) => ({
           job: w.job_number, title: w.title, sector: w.sector, status: STATUS[w.status] || w.status,
-          contractor: w.contractor, paid: money(w.paid), ward: db.ward.get(w.ward_key).ward_name,
+          contractor: w.contractor, corporations_share: money(w.share), paid_in_full: money(w.paid), wards: w.wards,
           completion_date: w.completion_date || null, ...repairEnd(w),
           link: workLink(w),
           tender: tenderLink(w),
@@ -487,7 +540,7 @@ export const TOOLS = [
   {
     name: 'compare_wards',
     title: 'Compare two wards',
-    description: 'Compare two wards side by side: total paid, paid by sector, number of works, and area. Shows a bar chart in the chat where the app supports it.',
+    description: 'Compare two wards side by side: combined estimated expenditure, by sector, works associated, and area. Shows a bar chart in the chat where the app supports it.',
     ui: 'ui://ped/compare-wards.html',
     inputSchema: { type: 'object', properties: { ward_a: { type: 'string' }, ward_b: { type: 'string' } }, required: ['ward_a', 'ward_b'] },
     run({ ward_a, ward_b }) {
@@ -498,12 +551,13 @@ export const TOOLS = [
       const same = a.ward.ward_key === b.ward.ward_key;
       const side = (w) => {
         const s = wardSpend(db, w);
-        return { ...wardInfo(w), paid: s.counted.paid, works: s.counted.works,
-          by_sector: Object.fromEntries(Object.entries(s.counted.sectors).map(([k, v]) => [k, { works: v.works, rs: v.paid.rs, text: v.paid.text }])),
-          listed_not_counted: s.listed_not_counted.works, line: wardLine(w, s) };
+        return { ...wardInfo(w), paid: s.combined_estimated_expenditure, works: s.works_associated.works,
+          primary_ward_attribution: s.primary_ward_attribution, additional_estimated_expenditure: s.additional_estimated_expenditure,
+          by_sector: Object.fromEntries(Object.entries(s.works_associated.sectors).map(([k, v]) => [k, { works: v.works, rs: v.paid.rs, text: v.paid.text }])),
+          line: wardLine(w, s) };
       };
       const A = side(a.ward), B = side(b.ward);
-      const one = (x, w) => (x.works ? `${place(w)}: ${x.paid.text} paid on ${nWorks(x.works)}.` : x.line);
+      const one = (x, w) => (x.works ? `${place(w)}: combined estimated expenditure ${x.paid.text} on ${nWorks(x.works)}.` : x.line);
       if (same) {
         const warning = `Both names give the same ward, ${place(a.ward)}. Ask which other ward to compare it with.`;
         return { summary: `${warning} ${one(A, a.ward)}`, warning, a: A, b: B, about: about(db) };
@@ -514,7 +568,7 @@ export const TOOLS = [
   {
     name: 'compare_ward_to_corporation',
     title: 'Compare a ward with a corporation',
-    description: 'Set one ward beside a city corporation: the ward\'s total and sectors, the corporation\'s total and sectors, the corporation\'s average per ward, and the ward\'s rank if it is in that corporation.',
+    description: 'Set one ward beside a city corporation: the ward\'s combined estimated expenditure and sectors, the corporation\'s, the corporation\'s average per ward, and the ward\'s rank if it is in that corporation. All are estimates by area share.',
     inputSchema: { type: 'object', properties: { ward: { type: 'string' }, corporation: { type: 'string' } }, required: ['ward', 'corporation'] },
     run({ ward, corporation }) {
       const db = load();
@@ -524,23 +578,24 @@ export const TOOLS = [
       if (c.error) return c;
       const corpWards = db.wards.filter((x) => x.corporation === c.corp);
       const totals = corpWards
-        .map((x) => ({ key: x.ward_key, paid: (db.counted.get(x.ward_key) || []).reduce((t, y) => t + y.paid, 0) }))
+        .map((x) => ({ key: x.ward_key, paid: wardTotal(db, x.ward_key) }))
         .sort((p, q) => q.paid - p.paid);
-      const corp = bySector(corpWorks(db, c.corp));
-      const mine = wardSpend(db, w.ward).counted;
+      const corp = bySector(corpWorks(db, c.corp), (x) => x.share);
+      const mine = wardSpend(db, w.ward).works_associated;
       const rank = totals.findIndex((t) => t.key === w.ward.ward_key);
       const avg = money(Math.round(corp.paid.rs / corpWards.length));
       return {
-        summary: `${place(w.ward)}: ${mine.paid.text} paid on ${nWorks(mine.works)} counted in the ward. ` +
-          `${c.corp} corporation: ${corp.paid.text} on ${nWorks(corp.works)} across ${corpWards.length} wards, an average of ${avg.text} per ward.` +
-          (rank >= 0 ? ` ${w.ward.ward_name} ranks ${rank + 1} of ${corpWards.length} in ${c.corp} by total paid.` : ''),
+        summary: `${place(w.ward)}: combined estimated expenditure ${mine.paid.text} on ${nWorks(mine.works)} associated with the ward. ` +
+          `${c.corp} corporation: ${corp.paid.text} across ${corpWards.length} wards, an average of ${avg.text} per ward.` +
+          (rank >= 0 ? ` ${w.ward.ward_name} ranks ${rank + 1} of ${corpWards.length} in ${c.corp} by combined estimated expenditure.` : '') +
+          ' All are estimates, split by area.',
         ward: { ...wardInfo(w.ward), paid: mine.paid, works: mine.works,
           by_sector: Object.fromEntries(Object.entries(mine.sectors).map(([k, v]) => [k, v.paid.text])) },
         corporation: { name: c.corp, wards: corpWards.length, paid: corp.paid, works: corp.works,
           by_sector: Object.fromEntries(Object.entries(corp.sectors).map(([k, v]) => [k, v.paid.text])),
           average_per_ward: avg,
-          wards_with_nothing_counted: totals.filter((t) => t.paid === 0).length },
-        rank_in_corporation: rank >= 0 ? `${rank + 1} of ${corpWards.length} by total paid` : `not in ${c.corp}`,
+          wards_with_no_estimated_expenditure: totals.filter((t) => t.paid === 0).length },
+        rank_in_corporation: rank >= 0 ? `${rank + 1} of ${corpWards.length} by combined estimated expenditure` : `not in ${c.corp}`,
         about: about(db),
       };
     },

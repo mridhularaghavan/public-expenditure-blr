@@ -86,24 +86,24 @@ export const COMPARE_VIEW_HTML = `<!DOCTYPE html>
     function bar(side, color, rs, k) {
       var x = side === 'a' ? A : B, s = (x.by_sector[k] || {});
       var w = rs ? Math.max(1.5, 100 * rs / max) : 0;
-      var tip = esc(k) + ' \\u2014 ' + esc(wardName(x)) + ': ' + (rs ? crore(rs) + ' on ' + s.works + ' works' : 'none counted');
+      var tip = esc(k) + ' \\u2014 ' + esc(wardName(x)) + ': ' + (rs ? crore(rs) + ' on ' + s.works + ' works' : 'none');
       return '<div class="bar" tabindex="0" data-tip="' + tip + '" aria-label="' + tip + '">' +
         '<div class="fill" style="width:calc(' + w + '% - 90px * ' + (w / 100) + ');background:var(--' + color + ')"></div>' +
         '<span class="val">' + (rs ? crore(rs) : '\\u2014') + '</span></div>';
     }
 
     var html = '<h1>Paid by sector</h1>' +
-      '<p class="sub">Works counted in each ward\\u2019s total. ' + esc(d.about && d.about.source || '') + '</p>' +
+      '<p class="sub">Combined estimated expenditure, by area share of older wards. ' + esc(d.about && d.about.source || '') + '</p>' +
       '<div class="legend">' +
         '<span><i class="sw" style="background:var(--a)"></i>' + esc(wardName(A)) + ' \\u00b7 <b>' + esc(A.paid.text) + '</b>, ' + A.works + ' works</span>' +
         '<span><i class="sw" style="background:var(--b)"></i>' + esc(wardName(B)) + ' \\u00b7 <b>' + esc(B.paid.text) + '</b>, ' + B.works + ' works</span>' +
       '</div>';
-    if (!keys.length) html += '<p class="empty">Neither ward has works counted in its total.</p>';
+    if (!keys.length) html += '<p class="empty">Neither ward has works on record.</p>';
     keys.forEach(function (r) {
       html += '<div class="row"><div class="name">' + esc(r.k) + '</div><div class="bars">' +
         bar('a', 'a', r.a, r.k) + bar('b', 'b', r.b, r.k) + '</div></div>';
     });
-    [A, B].forEach(function (x) { if (!x.works && x.listed_not_counted) html += '<p class="note">' + esc(x.line) + '</p>'; });
+    [A, B].forEach(function (x) { if (!x.works) html += '<p class="note">' + esc(x.line) + '</p>'; });
     html += '<button id="tbl" type="button" aria-expanded="false">Show table</button><div id="tblwrap" hidden>' +
       '<table><thead><tr><th>Sector</th><th>' + esc(A.ward) + '</th><th>' + esc(B.ward) + '</th></tr></thead><tbody>' +
       keys.map(function (r) { return '<tr><td>' + esc(r.k) + '</td><td>' + (r.a ? crore(r.a) : '\\u2014') + '</td><td>' + (r.b ? crore(r.b) : '\\u2014') + '</td></tr>'; }).join('') +

@@ -42,6 +42,10 @@ Bengaluru (28 assembly constituencies, five city corporations).
 | [`11_funding_and_origin`](#11_funding_and_origin) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
 | [`12_upcoming_tenders`](#12_upcoming_tenders) | awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy) |
 | [`13_coverage`](#13_coverage) | built with the site, 19 Nov 2026 |
+| [`15_allocation`](#15_allocation) | built with the site |
+| [`16_ward_crosswalk`](#16_ward_crosswalk) | built with the site |
+| [`17_ward_allocation`](#17_ward_allocation) | built with the site |
+| [`18_allocation_reconciliation`](#18_allocation_reconciliation) | built with the site |
 
 - **Bills run to 31 Oct 2026**, pulled from the IFMS citizen page on
   16 Nov 2026. Bills from 1 Aug are added only for works already on the
@@ -91,6 +95,10 @@ Which of our files derive from which repo:
 | `11_funding_and_origin` | blr-municipal-accounts |
 | `12_upcoming_tenders` | blr-tenders-bids |
 | `13_coverage` | blr-municipal-accounts, blr-tenders-bids |
+| `15_allocation` | blr-municipal-accounts |
+| `16_ward_crosswalk` | blr-municipal-accounts |
+| `17_ward_allocation` | blr-municipal-accounts |
+| `18_allocation_reconciliation` | blr-municipal-accounts |
 
 - ODbL is share-alike. If any of these files is released, it must be
   released under ODbL. Not released. The repo is private. If released, parts derived from Vonter's databases must be released under ODbL (share-alike).
@@ -128,10 +136,13 @@ Plain notes on the traps in this data.
   contractor must repair defects. It is not work in progress.
 - **Join on `work_key`, not `job_number`.** One job number can be two works.
   See [Works and job numbers](#works-and-job-numbers).
-- **A ward's totals use the more-than-half rule.** Only rows with
-  `06_work_wards.counts_in_ward_total = yes` add money to a ward. Other works
-  are listed with their full package value, labelled "not spending in this
-  ward". Never add those to a ward total.
+- **Ward money is an estimate, split by area** (11 Dec 2026). Most bills name an
+  old ward. Old wards don't line up with today's wards, so each work's money is
+  split between 2025 wards by area: `06_work_wards.attributed_rs`. A ward's
+  total is the sum of `attributed_rs`. `paid_rs_full` is the whole work, for
+  context only. Never add it to a ward total.
+- **Every rupee lands once** ([`15_allocation`](#15_allocation)): in a ward,
+  with a city-wide office, or nowhere we can use. The three add up to N12.
 - **No tender link is not "no tender".** A blank `tender_number` means we
   have not linked one yet.
 - **Low confidence links are candidates.** `tender_link_confidence = low`
@@ -173,7 +184,8 @@ AC ───────────┘ (ac_no)
 | AC | Ward | `ac_no` | Each 2025 ward is in one AC |
 | Ward | Boundary | `ward_key` | One to one |
 | Ward | Old ward | `ward_key` ↔ `old_scheme` + `old_ward_no` | By area overlap, never by name |
-| Ward | Work | `06_work_wards` (`ward_key`, `work_key`) | Many to many. Use `counts_in_ward_total` |
+| Ward | Work | `06_work_wards` (`ward_key`, `work_key`) | Many to many. Money: `attributed_rs` |
+| Old ward | 2025 ward | `16_ward_crosswalk` (`hist_ward_id`, `current_ward_id`) | Weights add to 1 per old ward |
 | Work | Bill (payment) | `work_key` | Twin job numbers split by `ward_scheme_on_bill` |
 | Work | Timeline, documents, funding | `work_key` |  |
 | Work | Road segment | `work_key` | Only works with a Road History sheet |
@@ -207,8 +219,10 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **`ward_key`** = corporation + ward number (`central-1`). Ward numbers repeat
   across corporations, so `ward_no` alone is not unique.
-- **Old to new: by area overlap, never by name.** [`04_old_ward_overlap`](#04_old_ward_overlap)
-  gives the share of each old ward inside each 2025 ward. Name matching placed
+- **Old to new: by area overlap, never by name.** [`16_ward_crosswalk`](#16_ward_crosswalk)
+  gives the share of each old ward inside each 2025 ward (exact polygons,
+  version xw-v1; method in `data/crosswalk/METHOD.md`). [`04_old_ward_overlap`](#04_old_ward_overlap)
+  is the older 25 m grid version, kept for the older site. Name matching placed
   only about half the wards and hid splits.
 - Tender ward numbers (KPPP `placesJson`) carry no scheme. The scheme is
   inferred from other place names in the same tender.
@@ -362,7 +376,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `old_ward_name` | text | Old ward name on the bills. |
 | `old_zone` | text | Zone on the bills. |
 | `lake_name` | text | Lake the work belongs to (lakes only). |
-| `owned_by_ac` | text | AC(s) where a ward holds more than half of the work's old ward. Blank = no ward holds more than half, or no ward (special scheme, or old ward outside the 2025 map). Format: pipe-separated ac_no. |
+| `owned_by_ac` | text | AC(s) of the wards that hold more than half of the work's old ward (primary ward attribution). Blank = no ward holds more than half, or no ward (special scheme, or old ward outside the 2025 map). Format: pipe-separated ac_no. |
 | `location_level` | text | Finest place we can show. segment = at least one road line passes the checks in 09; ward = show in the ward list only. Allowed: `segment`, `ward`. |
 | `has_tender_link` | yes/no | Chain link 1: a tender is linked. |
 | `has_start_record` | yes/no | Chain link 2: work order, agreement or start date on file. |
@@ -377,8 +391,8 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 ### 06_work_wards
 
 - **Download:** [`processed/06_work_wards.csv`](processed/06_work_wards.csv)
-- **Each row is one work × one 2025 ward that overlaps its old ward.**
-- **Rows in this build:** 11,782
+- **Each row is one work × one 2025 ward it gives money to: the ward gets the share of the work's paid amount that matches the share of the work's old ward that lies in it (ped/allocation.py, 11 Dec 2026). Every work a ward lists is here.**
+- **Rows in this build:** 18,144
 - **Data as of:** work list from bills to 31 Jul 2026
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
@@ -390,9 +404,12 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `work_key` | text | Joins 05_works. |
 | `ward_key` | text | A 2025 ward that overlaps the work's old ward. Joins 02_wards. |
 | `ac_no` | text | AC of that ward. |
-| `pct_of_old_ward_in_this_ward` | number | Share of the work's old ward that lies in this ward. Area only; it says nothing about where the work was. Format: 0-100. |
-| `counts_in_ward_total` | yes/no | yes when the share is more than 50%. Only these rows add money to a ward's totals. |
-| `label_if_not_counted` | text | Label to show when the work is listed but not counted. Show the full package value. Format: not spending in this ward. |
+| `hist_ward_id` | text | The work's old ward, with its map: '198-104'. Joins 16_ward_crosswalk. |
+| `pct_of_old_ward_in_this_ward` | number | Share of the work's old ward that lies in this ward, by polygon area (16_ward_crosswalk). Area only; it says nothing about where the work was. Format: 0-100. |
+| `overlap_band` | text | full_containment (99.9%+), near_complete (95%+), majority (over 50%) or secondary. Description only. |
+| `primary_ward_attribution` | yes/no | yes when this ward holds more than half of the old ward (site: 'Primary ward attribution'); no = 'Additional estimated expenditure'. Both are estimates. |
+| `attributed_rs` | integer | Rupees of this work placed in this ward, by area share. Adds up to the ward's combined estimated expenditure. |
+| `paid_rs_full` | integer | The work's full paid amount, for context. Not this ward's spending. |
 | `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
 
 ### 07_work_timeline
@@ -512,7 +529,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **Download:** [`processed/10_documents_part01.csv`](processed/10_documents_part01.csv), [`processed/10_documents_part02.csv`](processed/10_documents_part02.csv), [`processed/10_documents_part03.csv`](processed/10_documents_part03.csv)
 - **Each row is one BBMP document file listed for a work.**
-- **Rows in this build:** 161,335
+- **Rows in this build:** 160,565
 - **Data as of:** document lists from bills to 31 Jul 2026
 - **Source:** BBMP IFMS bills and payments, BBMP job codes workbook (document lists)
 - **Derives from:** blr-municipal-accounts
@@ -616,7 +633,7 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `sector` | text | Sector, or 'all'. |
 | `works_listed_in_ac` | integer | Works listed on any ward of the AC (including not-counted ones). |
 | `works_owned_by_ac` | integer | Works where an AC ward holds more than half of the old ward. |
-| `owned_paid_rs` | integer | Paid amount of owned works. Format: rupees. |
+| `attributed_rs_in_ac` | integer | Rupees placed in this AC's wards by area share (ped/allocation.py), for works listed in the AC. Format: rupees. |
 | `owned_with_map_line` | integer | Owned works with location_level = segment. |
 | `owned_with_tender_link` | integer | Owned works with a tender link. |
 | `owned_with_completion_date` | integer | Owned works with a completion date. |
@@ -625,6 +642,116 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 | `upcoming_tenders_distinct` | integer | Distinct awarded tenders placed in the AC's wards. |
 | `upcoming_tender_ward_placements` | integer | Tender x ward rows in the AC. Higher than distinct: one tender can name several wards. |
 | `status` | text | All rows are internal working figures. Not in NUMBERS.md; not for quoting outside. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 15_allocation
+
+- **Download:** [`processed/15_allocation.csv`](processed/15_allocation.csv)
+- **Each row is one work × one financial year of its bills × one place its money goes: a 2025 ward, a city-wide office, or unallocated. allocated_rs adds back to the year's bills exactly.**
+- **Rows in this build:** 26,756
+- **Data as of:** built with the site
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `work_key` | text | Joins 05_works. |
+| `job` | text | BBMP job number. |
+| `sector` | text | Sector of the work. |
+| `status` | text | Work status. |
+| `fy` | text | Indian financial year of the bill payments, e.g. 2023-24. |
+| `paid_rs_fy` | integer | Bills paid for this work in this financial year, rupees. |
+| `bucket` | text | ward, city_wide_office or unallocated. |
+| `reason` | text | Why unallocated: outside_369 (part of the old ward outside the 2025 outline), no_ward_map, no_ward_number, ward_not_on_map. city_wide_office for that bucket. Empty for ward rows. |
+| `ward_key` | text | 2025 ward receiving the money (ward rows only). Joins 02_wards. |
+| `corporation` | text | Corporation of that ward. |
+| `hist_ward_id` | text | The work's old ward, with its map: '198-104'. Joins 16_ward_crosswalk. |
+| `allocation_weight` | number | Share of the old ward's area this row stands for (0 to 1). |
+| `hist_overlap_pct` | number | allocation_weight as a percentage. |
+| `overlap_band` | text | full_containment (99.9%+), near_complete (95%+), majority (over 50%) or secondary. Description only; it decides nothing. |
+| `allocated_rs` | integer | Rupees placed here: paid_rs_fy × weight, rounded by largest remainder so rows add to paid_rs_fy. |
+| `mapping_version` | text | Crosswalk version. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 16_ward_crosswalk
+
+- **Download:** [`processed/16_ward_crosswalk.csv`](processed/16_ward_crosswalk.csv)
+- **Each row is one old ward (198, 225 or 243 map) × one 2025 ward it overlaps, plus one OUTSIDE_369 row per old ward. allocation_weight adds to 1 per old ward. Built by pipeline/crosswalk/build_crosswalk.py; method in data/crosswalk/METHOD.md.**
+- **Rows in this build:** 4,332
+- **Data as of:** built with the site
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `hist_boundary_version` | text | Old ward map: 198, 225 or 243. |
+| `hist_ward_id` | text | '198-104': map and number. |
+| `hist_ward_no` | text | Old ward number. |
+| `hist_ward_name` | text | Old ward name as on its map. |
+| `current_boundary_version` | text | 369 (GBA 2025). |
+| `current_ward_id` | text | 2025 ward key, or OUTSIDE_369. |
+| `current_ward_no` | text | 2025 ward number. |
+| `current_ward_name` | text | 2025 ward name. |
+| `current_corporation_id` | text | Corporation id on the 2025 map. |
+| `current_corporation_name` | text | Corporation. |
+| `hist_area_m2` | number | Old ward area, square metres (UTM 43N), after shape repair. |
+| `current_area_m2` | number | 2025 ward area, square metres. |
+| `intersection_area_m2` | number | Area shared by both, square metres. For OUTSIDE_369: area of the old ward outside the 2025 outline. |
+| `artefact_area_m2` | number | Slivers under 100 m² and 0.01% of the old ward, added to its largest piece. |
+| `hist_overlap_pct` | number | Shared area as % of the old ward. |
+| `current_overlap_pct` | number | Shared area as % of the 2025 ward. |
+| `allocation_weight` | number | Share of the old ward's money placed in this 2025 ward. |
+| `overlap_band` | text | Band of allocation_weight. Description only. |
+| `mapping_type` | text | full_containment, partial_overlap, or for OUTSIDE_369 rows unresolved (some area outside) / none. |
+| `mapping_version` | text | Crosswalk version. |
+| `boundary_source` | text | Where the old ward map came from. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 17_ward_allocation
+
+- **Download:** [`processed/17_ward_allocation.csv`](processed/17_ward_allocation.csv)
+- **Each row is one 2025 ward × sector × overlap band: works listed and rupees attributed. Sum over a ward = the ward's estimated total. A work listed in several wards appears in each.**
+- **Rows in this build:** 2,201
+- **Data as of:** built with the site
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `ward_key` | text | Joins 02_wards. |
+| `ward_name` | text | 2025 ward name. |
+| `corporation` | text | Corporation. |
+| `sector` | text | Sector. |
+| `overlap_band` | text | Band. Description only. |
+| `works_listed` | integer | Works in this ward, sector and band. Not split. |
+| `attributed_rs` | integer | Rupees attributed to this ward, by area share. |
+| `paid_rs_full` | integer | Full paid value of those works, for context. Not this ward's spending. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 18_allocation_reconciliation
+
+- **Download:** [`processed/18_allocation_reconciliation.csv`](processed/18_allocation_reconciliation.csv)
+- **Each row is one bucket × reason × sector × financial year. The rs column adds to the city total (NUMBERS.md N12).**
+- **Rows in this build:** 83
+- **Data as of:** built with the site
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** none (several rows per work)
+
+| Column | Type | Description |
+|---|---|---|
+| `bucket` | text | ward, city_wide_office or unallocated. |
+| `reason` | text | Reason within the bucket (see 15_allocation). |
+| `sector` | text | Sector. |
+| `fy` | text | Financial year of the bills. |
+| `rs` | integer | Rupees. |
 | `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
 
 ## Derived fields
@@ -638,9 +765,11 @@ per-resident figures.
 | `05_works.sector` | The sector with the most bill money, read from each bill's own description. Never the work-order title. Hand fixes in `data/lists/sector_overrides.csv` | Bill descriptions, payee, paying office |
 | `05_works.status` | `guarantee` if a repair period ends today or later; else `finished` if a completion date exists; else `paid` | `completion_date`, `dlp_end_date` |
 | `05_works.dlp_end_date` (`calculated`) | Completion date + repair period in the agreement | Completion certificate, agreement |
-| `06_work_wards.counts_in_ward_total` | `yes` when `pct_of_old_ward_in_this_ward` > 50 | `04_old_ward_overlap` |
-| `04_old_ward_overlap.pct_*` | Area of old ward ∩ 2025 ward on a 25 m grid, as % of each | Ward maps |
-| `05_works.owned_by_ac` | ACs of the wards where the work counts (rule above) | `06_work_wards`, `02_wards` |
+| `06_work_wards.attributed_rs` | Work's paid amount, split by each bill's financial year, × `allocation_weight`, rounded so the parts add back exactly (`ped/allocation.py`) | `08_bills`, `16_ward_crosswalk` |
+| `06_work_wards.primary_ward_attribution` | `yes` when the ward holds more than half of the old ward | `16_ward_crosswalk` |
+| `16_ward_crosswalk.allocation_weight` | Area of old ward ∩ 2025 ward ÷ area of old ward, exact polygons in UTM 43N (`data/crosswalk/METHOD.md`) | Ward maps |
+| `04_old_ward_overlap.pct_*` | Older method: area on a 25 m grid. Kept for the older site only | Ward maps |
+| `05_works.owned_by_ac` | ACs of the wards that hold more than half of the work's old ward | `06_work_wards`, `02_wards` |
 | `05_works.location_level` | `segment` if at least one stretch has `draw_on_map = yes`, else `ward` | `09_road_segments` |
 | `09_road_segments.length_ratio` | Straight-line length ÷ printed length | Coordinates, printed length |
 | `09_road_segments.draw_on_map` | Ratio 0.30–1.20, inside Bengaluru, within 300 m of the work's wards | As named |
@@ -793,9 +922,12 @@ holds **Awarded** only. Upcoming tender sectors: `lake`, `park`, `road`.
 ## Known gaps
 
 - **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
-- **Not every work has a ward.** `special`-scheme works (departments) and
-  works whose old ward lies outside the 2025 map have no row in
-  `06_work_wards`. They count in city totals only.
+- **Not every rupee has a ward.** `special`-scheme works (city-wide offices)
+  have no row in `06_work_wards`. Part of some 2010-map wards lies outside the
+  2025 outline; that money is "unallocated" in `15_allocation`. Both count in
+  city totals only (`NUMBERS.md` N22a, N22b).
+- **Area is not location.** `attributed_rs` is a guess by area. A work may sit
+  in just one part of its old ward.
 - **Road lines are stretches, not roads.** Road History sheets print short,
   disconnected stretches. They rarely join into whole named roads. Most works
   have no line at all (`location_level = ward`); a missing line never hides

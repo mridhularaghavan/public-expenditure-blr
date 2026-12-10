@@ -18,8 +18,8 @@ import pandas as pd
 
 PM = Path(__file__).resolve().parents[1]           # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
-from ped import config  # noqa: E402
-from ped.rules import counts_in_ward, length_ok  # noqa: E402
+from ped import allocation, config, crosswalk  # noqa: E402
+from ped.rules import length_ok  # noqa: E402
 from ped.wards import ward_key, ward_key_from_overlap  # noqa: E402
 ROOT = config.DATA_DIR                              # outside the repo (payments_live); see ped/config.py
 SITE = PM / "data/site"
@@ -196,10 +196,6 @@ w("04_old_ward_overlap.csv", rows04, ["old_scheme", "old_ward_no", "old_ward_nam
                                       "pct_of_old_ward", "pct_of_new_ward", "old_ward_outside_city_pct"], DERIVED)
 
 # ------------------------------------------------------------- works
-listed = defaultdict(list)  # work_key -> [(ward_key, share, majority)]
-for k in wards:
-    for x in json.load(open(SITE / "ward" / f"{k}.json"))["works"]:
-        listed[x["key"]].append((k, x.get("share"), bool(x.get("majority"))))
 
 def work_file(key):
     if "~" in key:
@@ -214,6 +210,17 @@ for fp in sorted((SITE / "work").glob("*.json")):
     key = fp.stem.replace("_", "~")
     works[key] = json.load(open(fp))
 print("works:", len(works))
+
+# Where each work's money lands, by ward (ped/allocation.py, 11 Dec 2026). A ward lists a work
+# when the work gives it rupees; "primary" = the ward holds more than half of the old ward.
+CW = crosswalk.load()
+AROWS = allocation.allocate(works.values(), CW)
+AWW = allocation.work_ward(AROWS)
+listed = defaultdict(list)  # work_key -> [(ward_key, % of old ward, primary)]
+for ward_, keys_ in allocation.listed(AROWS, {k: w.get("paid_rs") or 0 for k, w in works.items()}).items():
+    for k in keys_:
+        d = AWW[(k, ward_)]
+        listed[k].append((ward_, d["hist_overlap_pct"], d["overlap_band"] != "secondary"))
 
 def ev(wk, t):
     return [e for e in wk["events"] if e["type"] == t]
@@ -251,13 +258,13 @@ for key, wk in sorted(works.items()):
         "missing_notes": " | ".join(f"{m['what']}: {m['why']}" for m in wk.get("missing") or []) or None,
         "key_warning": wk.get("key_warning"),
     })
-    for wd in wk.get("wards") or []:
-        if wd["ward"] in wards:
-            maj = counts_in_ward(wd["pct"])
-            rows06.append({"work_key": key, "ward_key": wd["ward"], "ac_no": ward_ac[wd["ward"]],
-                           "pct_of_old_ward_in_this_ward": wd["pct"],
-                           "counts_in_ward_total": yn(maj),
-                           "label_if_not_counted": None if maj else "not spending in this ward"})
+    for ward_, pct_, prim_ in sorted(listed[key]):
+        d = AWW[(key, ward_)]
+        rows06.append({"work_key": key, "ward_key": ward_, "ac_no": ward_ac[ward_],
+                       "hist_ward_id": d["hist_ward_id"],
+                       "pct_of_old_ward_in_this_ward": round(pct_, 3), "overlap_band": d["overlap_band"],
+                       "primary_ward_attribution": yn(prim_),
+                       "attributed_rs": d["allocated_rs"], "paid_rs_full": wk.get("paid_rs")})
     for e in wk["events"]:
         s, r = e.get("source") or {}, e.get("review") or {}
         rows07.append({"work_key": key, "event": e["type"], "date": e.get("date"), "label": e.get("label"),
@@ -294,15 +301,6 @@ for key, wk in sorted(works.items()):
                        "source_slot": s.get("slot"), "source_document": s.get("document"),
                        "source_file": s.get("file"), "source_url": s.get("url"),
                        "review_status": "AI read, not checked"})
-
-# 06: also keep wards the site listed under the "partial" rule but that the work file omits
-seen06 = {(r["work_key"], r["ward_key"]) for r in rows06}
-for key, lst in listed.items():
-    for k, share, maj in lst:
-        if (key, k) not in seen06:
-            rows06.append({"work_key": key, "ward_key": k, "ac_no": ward_ac[k],
-                           "pct_of_old_ward_in_this_ward": share, "counts_in_ward_total": yn(maj),
-                           "label_if_not_counted": None if maj else "not spending in this ward"})
 
 # ------------------------------------------------------------- road segments (09)
 osm = json.load(open(PM / "data/osm_segment_streets.json"))
@@ -474,7 +472,8 @@ for ac in ACS:
         owned = [r for r in listed_ac if r["owned_by_ac"] and ac in r["owned_by_ac"].split(" | ")]
         rows13.append({
             "ac_no": ac, "sector": sc, "works_listed_in_ac": len(listed_ac), "works_owned_by_ac": len(owned),
-            "owned_paid_rs": sum(int(r["paid_rs"] or 0) for r in owned),
+            "attributed_rs_in_ac": sum(AWW[(r["work_key"], k)]["allocated_rs"] for r in listed_ac
+                                       for k, _, _ in listed[r["work_key"]] if ward_ac[k] == ac),
             "owned_with_map_line": sum(r["location_level"] == "segment" for r in owned),
             "owned_with_tender_link": sum(r["has_tender_link"] == "yes" for r in owned),
             "owned_with_completion_date": sum(r["has_completion_date"] == "yes" for r in owned),
@@ -491,7 +490,8 @@ for ac in ACS:
 c05 = list(rows05[0].keys())
 w("05_works.csv", rows05, c05, DERIVED)
 w("06_work_wards.csv", sorted(rows06, key=lambda r: (r["work_key"], r["ward_key"])),
-  ["work_key", "ward_key", "ac_no", "pct_of_old_ward_in_this_ward", "counts_in_ward_total", "label_if_not_counted"], DERIVED)
+  ["work_key", "ward_key", "ac_no", "hist_ward_id", "pct_of_old_ward_in_this_ward", "overlap_band",
+   "primary_ward_attribution", "attributed_rs", "paid_rs_full"], DERIVED)
 w("07_work_timeline.csv", rows07, list(rows07[0].keys()))
 w("08_bills.csv", rows08, list(rows08[0].keys()), SOURCE)
 w("09_road_segments.csv", rows09, list(rows09[0].keys()))
@@ -505,6 +505,10 @@ for extra in ["why_not_placed"]:
         c12.append(extra)
 w("12_upcoming_tenders.csv", rows12, c12)
 w("13_coverage.csv", rows13, list(rows13[0].keys()), DERIVED)
+# 15-18: where each rupee lands (ped/allocation.py, crosswalk ped/crosswalk.py), 11 Dec 2026
+for name, n in allocation.export(works.values(), CW, OUT,
+                                 {k: v["ward_name"] for k, v in wards.items()}).items():
+    print(f"{name}: {n} rows")
 json.dump({"tenders_meta": {k: coming[k] for k in ["as_of", "checked_to", "window", "ward_method"]},
            "osm": {"timestamp": osm.get("osm_timestamp"), "rule": osm.get("rule")}},
           open(OUT / "_build_meta.json", "w"), indent=1)
