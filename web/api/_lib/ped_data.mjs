@@ -84,7 +84,11 @@ export function load() {
     if (!old.has(k)) old.set(k, { scheme: o.old_scheme, number: +o.old_ward_no, name: o.old_ward_name, parts: [] });
     if (+o.pct_of_old_ward >= 1) old.get(k).parts.push(o);
   }
-  DB = { wards, ward, work, counted, listed, homeWard, billsFrom, billsTo, acs, old: [...old.values()] };
+  // Works with no ward link at all: bills booked to a city-wide office
+  // (e.g. "CE Road Infra"). They count in no ward and no corporation.
+  const linked = new Set(links.map((l) => l.work_key));
+  const cityWide = [...work.values()].filter((w) => !linked.has(w.work_key));
+  DB = { wards, ward, work, counted, listed, homeWard, cityWide, billsFrom, billsTo, acs, old: [...old.values()] };
   return DB;
 }
 
@@ -372,13 +376,24 @@ function wardLine(w, s) {
   if (c.works) {
     const [top, v] = Object.entries(c.sectors)[0];
     return `${place(w)}: ${c.paid.text} paid on ${nWorks(c.works)} counted in this ward. Largest sector: ${top}, ${v.paid.text}.` +
-      (l.works ? ` ${nWorks(l.works)} more from older wards that partly overlap are listed, marked "not spending in this ward".` : '');
+      (l.works ? ` From older wards that partly overlap: ${nWorks(l.works)}, full package value ${l.package_value.text}, not spending in this ward.` : '');
   }
   if (l.works) {
     return `${l.works} recorded ${l.works === 1 ? 'work' : 'works'} may relate to ${place(w)}. 0 are confidently placed mainly in the ward, so its spending total is ₹0. ` +
       `Their full package value, ${l.package_value.text}, is not ${w.ward_name}'s spending total.`;
   }
   return `No works are recorded for ${place(w)}.`;
+}
+
+// Works linked to the corporation's wards that count in no ward (spread over
+// several wards). A work that crosses corporations is listed under each.
+function corpSpread(db, corp) {
+  const keys = new Set();
+  for (const w of db.wards) {
+    if (w.corporation !== corp) continue;
+    for (const x of db.listed.get(w.ward_key) || []) if (!db.homeWard.has(x.work_key)) keys.add(x.work_key);
+  }
+  return [...keys].map((k) => db.work.get(k));
 }
 
 function corpWorks(db, corp) {
@@ -440,12 +455,22 @@ export const TOOLS = [
       const nWards = db.wards.filter((w) => w.corporation === c.corp).length;
       const totals = bySector(rows);
       const filter = [sector, status && STATUS[status]].filter(Boolean).join(', ');
+      const keep = (w) => (!sector || w.sector === sector) && (!status || w.status === status);
+      const spread = corpSpread(db, c.corp).filter(keep);
+      const city = db.cityWide.filter(keep);
+      const spreadRs = money(spread.reduce((t, x) => t + x.paid, 0));
+      const cityRs = money(city.reduce((t, x) => t + x.paid, 0));
       return {
         summary: `${c.corp} corporation${filter ? ` (${filter})` : ''}: ${totals.paid.text} paid on ${nWorks(totals.works)} counted in its ${nWards} wards. ` +
-          'Works spread across several wards count in no ward, so they are not included.',
+          `Not in this total: ${nWorks(spread.length)} from older wards that partly overlap, full package value ${spreadRs.text}, not spending in any one ward. ` +
+          `${cityRs.text} on ${nWorks(city.length)} is billed to city-wide offices (for example CE Road Infra) and counts in no corporation.`,
         corporation: c.corp,
         wards: nWards,
         totals,
+        not_in_this_total: {
+          from_older_wards_that_partly_overlap: { works: spread.length, package_value: spreadRs, label: 'not spending in any one ward' },
+          billed_to_city_wide_offices: { works: city.length, paid: cityRs, label: 'counts in no corporation' },
+        },
         works: rows.slice(from, from + n).map((w) => ({
           job: w.job_number, title: w.title, sector: w.sector, status: STATUS[w.status] || w.status,
           contractor: w.contractor, paid: money(w.paid), ward: db.ward.get(w.ward_key).ward_name,

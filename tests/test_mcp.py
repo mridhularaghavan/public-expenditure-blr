@@ -280,3 +280,70 @@ def test_connector_shows_titles_and_icon(tmp_path):
     icon = out["init"]["icons"][0]
     assert icon["src"] == site + "/img/favicon-512.png"
     assert (REPO / "web" / "img" / "favicon-512.png").exists()
+
+
+# QA round 3 (10 Dec 2026), item 1: every rupee the connector holds must land
+# in exactly one bucket, and the buckets must add up to N12 to the rupee.
+# Buckets: (1) counted in one ward's total; (2) linked to wards but counted in
+# none (spread over several wards); (3) no ward link (bills booked to a
+# city-wide office, e.g. "CE Road Infra"). A work in two ward totals breaks it.
+RECONCILE = """
+import { load } from %s;
+const db = load();
+const where = {};
+for (const [ward, ws] of db.counted) for (const w of ws) (where[w.work_key] ||= []).push(ward);
+const linked = new Set([...db.counted.values(), ...db.listed.values()].flat().map((w) => w.work_key));
+console.log(JSON.stringify([...db.work.values()].map((w) => [w.work_key, w.paid, where[w.work_key] || [], linked.has(w.work_key)])));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_every_rupee_lands_in_one_bucket(tmp_path):
+    h = tmp_path / "h.mjs"
+    h.write_text(RECONCILE % json.dumps((REPO / "web" / "api" / "_lib" / "ped_data.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    works = json.loads(res.stdout)
+    meta = json.loads((REPO / "data" / "site" / "meta.json").read_text())
+
+    twice = [k for k, _, wards, _ in works if len(wards) > 1]
+    assert not twice, f"works counted in more than one ward: {twice[:5]}"
+
+    in_a_ward = sum(p for _, p, wards, _ in works if wards)
+    spread = sum(p for _, p, wards, linked in works if not wards and linked)
+    city_wide = sum(p for _, p, wards, linked in works if not linked)
+    buckets = (in_a_ward, spread, city_wide)
+    assert sum(buckets) == meta["city_paid_rs"], (buckets, meta["city_paid_rs"])
+    assert len(works) == sum(v["works"] for v in meta["city"].values())  # N12a
+
+
+# QA round 3, item 1 (option A, approved 10 Dec 2026): replies say what is
+# not in their total, and those figures tie back to the three buckets above.
+NOT_IN_TOTAL = """
+import { load, callTool } from %s;
+const db = load();
+const corps = ['Central', 'East', 'North', 'South', 'West'].map((c) => callTool('corporation_works', { corporation: c, limit: 1 }));
+const sum = (ws) => ws.reduce((t, w) => t + w.paid, 0);
+console.log(JSON.stringify({
+  corps: corps.map((r) => [r.summary, r.totals.paid.rs, r.not_in_this_total]),
+  inAWard: sum([...db.homeWard.keys()].map((k) => db.work.get(k))),
+  cityWide: [db.cityWide.length, sum(db.cityWide)],
+  ward: callTool('ward_spending', { ward: 'west-71' }).summary,
+}));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_replies_say_what_is_not_in_the_total(tmp_path):
+    h = tmp_path / "h.mjs"
+    h.write_text(NOT_IN_TOTAL % json.dumps((REPO / "web" / "api" / "_lib" / "ped_data.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    r = json.loads(res.stdout)
+    assert sum(paid for _, paid, _ in r["corps"]) == r["inAWard"]
+    for summary, _, nit in r["corps"]:
+        city = nit["billed_to_city_wide_offices"]
+        assert [city["works"], city["paid"]["rs"]] == r["cityWide"]
+        assert "Not in this total:" in summary and "city-wide offices" in summary
+        assert nit["from_older_wards_that_partly_overlap"]["works"] > 0
+    assert "full package value" in r["ward"] and "not spending in this ward" in r["ward"]
