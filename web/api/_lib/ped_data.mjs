@@ -491,6 +491,7 @@ function wardSpend(db, w) {
   const pct = p + a ? Math.round((100 * p) / (p + a)) : 0;
   return {
     ...wardInfo(w),
+    former_wards: formerWards(db, w.ward_key),
     primary_ward_attribution: money(p),
     additional_estimated_expenditure: money(a),
     combined_estimated_expenditure: money(p + a),

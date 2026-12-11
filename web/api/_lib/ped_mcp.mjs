@@ -17,6 +17,7 @@ export const INSTRUCTIONS = [
   'A work listed in a ward keeps its full paid amount; the ward\'s share is shown beside it. Never present the full paid amount as the ward\'s spending.',
   'Bills booked to city-wide offices are in no ward and no corporation, so ward figures add up to less than the city total. Use corporation_works for a corporation, not a sum of ward answers.',
   'A work with no tender link is unknown, not proof that there was no tender.',
+  'For a table, list or ranking of many wards (up to all 369), call all_wards_table and follow next_offset until it is null. Do not call ward_spending once per ward. Its rows give each ward\'s former wards, both estimates in rupees and the corporation.',
   'Lead each answer with the "summary" line the tool returns, in those words; add detail after it.',
   'Give the source line from the "about" field with any figure.',
   'The data covers bill payments from the first to the last date in that source line, the same as the PED site. For anything outside those dates, say this connector does not cover it.',

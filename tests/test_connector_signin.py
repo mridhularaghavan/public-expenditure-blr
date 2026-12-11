@@ -150,5 +150,5 @@ def test_connector_signin_and_answers(tmp_path):
     assert o["init"] == [200, "ped"]
     assert o["notify"] == 202
     assert o["tools"] == ["find_ward", "ward_spending", "corporation_works", "work_wards", "compare_wards",
-                          "compare_ward_to_corporation"]
+                          "compare_ward_to_corporation", "all_wards_table"]
     assert o["ward"] == "Aerocity"
