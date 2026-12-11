@@ -262,6 +262,37 @@ def unsupported_names(display: str, official: str) -> list[str]:
     return bad
 
 
+# Wording a written description may not use (subset of ADMIN). A zone or office area may name the
+# area of the work ("across the East zone"); a ward number may stay when the title names no place.
+BANNED_IN_DISPLAY = ("ward number", "financial year", "surrounding area", "improvements to", "procedural verb",
+                     "department term", "order reference", "package name", "ampersand")
+_NOT_PLACE = GENERIC | {"no", "nos", "sub", "division", "and", "the", "led", "cc", "rcc", "swd", "ug"}
+
+
+def _names_a_place(display: str) -> bool:
+    words = re.findall(r"[A-Za-z]+", display or "")
+    return any(w[0].isupper() and w.lower() not in _NOT_PLACE for w in words[1:])
+
+
+def display_problems(display: str, official: str, is_package: bool = False) -> list[str]:
+    """Rule breaks in a written description (CONTEXT.md step 6). Empty = none."""
+    s = re.sub(r"^Package of \d+\s*", "", display or "")
+    found = [a for a in admin_terms(s) if a in BANNED_IN_DISPLAY]
+    if is_package:
+        found = [a for a in found if a != "package name"]
+    if not _names_a_place(display):
+        found = [a for a in found if a != "ward number"]
+    return ["banned wording: " + ", ".join(found)] if found else []
+
+
+def repeated_labels(labels: dict[str, str]) -> dict[str, list[str]]:
+    """key -> the other keys whose display description is the same (case ignored)."""
+    by: dict[str, list[str]] = {}
+    for k, v in labels.items():
+        by.setdefault((v or "").strip().lower(), []).append(k)
+    return {k: [o for o in ks if o != k] for ks in by.values() if len(ks) > 1 for k in ks}
+
+
 def word_count(s: str) -> int:
     return len((s or "").split())
 

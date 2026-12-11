@@ -5,6 +5,10 @@
     RUN=test python3 pipeline/display_descriptions/run_all.py run       ask Gemini; resumable
     RUN=test python3 pipeline/display_descriptions/run_all.py merge     checks + review sheet
     RUN=all  ...                                                        every work that needs written text
+    RUN=all  python3 pipeline/display_descriptions/run_all.py redo      list the descriptions that break a rule
+                                                                        or share a label -> targets_redo.json
+    RUN=redo python3 pipeline/display_descriptions/run_all.py run       ask again with the problem named
+    RUN=all  python3 pipeline/display_descriptions/run_all.py merge     state_redo.json answers replace state_all.json
 
 Run from the ped-map folder. Text only: no downloads. Model: ped/models.py FLASH_LITE
 (GEMINI_MODEL=<id> to override for one run; each record stamps the model and prompt).
@@ -79,6 +83,22 @@ Examples (official title -> display_description):
 Works:
 """
 
+PROMPT_REDO = PROMPT.replace("Works:\n", "") + """
+SECOND PASS. Each work below already has a description ("previous") that breaks a rule ("problems").
+Write a new one that keeps everything good about the previous one and fixes the problems:
+- Never use: "providing", "installation", "erection", "supplying and fixing" (say what is built or fixed),
+  "surrounding area(s)" (write "and nearby areas"), "&", package numbers, GO or order references,
+  financial years, "horticulture works" (say garden or park work).
+- A ward number may stay only when the title names no place at all.
+- Never add a place the official title does not contain. Never turn a ward number into a ward name.
+- "same_label_as" lists other works that got the same label. Make this label different from theirs,
+  using a detail from THIS work's own official title: a street, layout, stretch, landmark, period or
+  type of work. Use a package number only as a last resort, at the end ("..., package 3").
+- Keep 8-12 words where you can; never more than 15.
+
+Works:
+"""
+
 _lock = threading.Lock()
 
 
@@ -130,8 +150,9 @@ def ask(batch):
     from ped.extract.gemini import ask_json
     items = [{"key": x["key"], "kind": x["kind"], "official_title": x["title"],
               **({"stated_total": x["stated_total"]} if x["kind"] == "package" else {}),
-              **({"listed": x["listed"]} if x["listed"] else {})} for x in batch]
-    prompt = PROMPT + json.dumps(items, ensure_ascii=False, indent=0)
+              **({"listed": x["listed"]} if x["listed"] else {}),
+              **({k: x[k] for k in ("previous", "problems", "same_label_as") if x.get(k)})} for x in batch]
+    prompt = (PROMPT_REDO if RUN == "redo" else PROMPT) + json.dumps(items, ensure_ascii=False, indent=0)
     rec, ti, to = ask_json([], prompt, client=ec.client, max_tokens=12000)
     return rec, ti, to, models.last_stamp()
 
@@ -167,9 +188,19 @@ def cmd_run():
     print("missing", missing, "- run again to fill them" if missing else "")
 
 
-def cmd_merge():
-    pilot = pilot_text()
+def load_state():
+    """state_{RUN}.json; for RUN=all the second pass (state_redo.json) replaces first answers."""
     state = json.loads(STATE.read_text(encoding="utf8")) if STATE.exists() else {}
+    redo = HERE / "state_redo.json"
+    if RUN == "all" and redo.exists():
+        for k, v in json.loads(redo.read_text(encoding="utf8")).items():
+            state[k] = {**v, "pass": 2}
+    return state
+
+
+def build_records():
+    pilot = pilot_text()
+    state = load_state()
     keys = {x["key"] for x in json.loads(TARGETS.read_text(encoding="utf8"))}
     recs = []
     for w in site_works():
@@ -208,6 +239,7 @@ def cmd_merge():
                 bad = D.unsupported_names(text, t)
                 if bad:
                     flags.append("check spelling, not in the official title: " + ", ".join(bad))
+            flags += D.display_problems(disp, t, x["kind"] == "package")
         recs.append({
             "key": x["key"], "job": x["job"], "sector": x["sector"], "kind": x["kind"],
             "display_description": disp, "official_title": t,
@@ -219,8 +251,45 @@ def cmd_merge():
             "description_source": src, "review_status": rev,
             "needs_review": bool(flags), "review_note": " | ".join(flags),
             "publishable": D.publishable({"description_source": src, "review_status": rev}),
-            **({k: state[x["key"]][k] for k in ("model", "prompt_sha") if k in state.get(x["key"], {})}),
+            **({k: state[x["key"]][k] for k in ("model", "prompt_sha", "pass") if k in state.get(x["key"], {})}),
         })
+    rep = D.repeated_labels({r["key"]: r["display_description"] for r in recs
+                             if r["description_source"] in ("generated", "edited") and r["display_description"]})
+    for r in recs:
+        if r["key"] in rep:
+            r["same_label_as"] = rep[r["key"]]
+            note = f"same label as {len(rep[r['key']])} other work(s)"
+            r["review_note"] = " | ".join(x for x in (r["review_note"], note) if x)
+            r["needs_review"] = True
+    return recs
+
+
+def cmd_redo():
+    """Descriptions to ask again: Gemini text (not the pilot) that breaks a rule or shares a label."""
+    assert RUN == "all", "build the redo list from RUN=all"
+    pilot, recs = pilot_text(), build_records()
+    by = {r["key"]: r for r in recs}
+    todo = []
+    for r in recs:
+        if r["description_source"] != "generated" or r["key"] in pilot:
+            continue
+        probs = [p for p in r["review_note"].split(" | ")
+                 if p.startswith(("banned wording", "check spelling", "same label", "empty", "over the")) or "words, over" in p]
+        if not probs:
+            continue
+        x = target_of({"key": r["key"], "job": r["job"], "sector": r["sector"], "title": r["official_title"]})
+        x.update(previous=r["display_description"], problems=probs,
+                 same_label_as=[by[o]["official_title"][:200] for o in r.get("same_label_as", [])][:6])
+        todo.append(x)
+    todo.sort(key=lambda x: (x["previous"].lower(), x["key"]))      # a repeated group goes in one request
+    out = HERE / "targets_redo.json"
+    out.write_text(json.dumps(todo, ensure_ascii=False, indent=1), encoding="utf8")
+    print("redo targets", len(todo), "->", out.name)
+    print(Counter(p.split(":")[0].split(" as ")[0] for x in todo for p in x["problems"]))
+
+
+def cmd_merge():
+    recs = build_records()
     OUT_JSON.write_text(json.dumps({"about": f"Display descriptions, run {RUN}. Not used by the site until reviewed. "
                                     "Rule: ped/descriptions.py.", "component_status": D.COMPONENT_STATUS,
                                     "works": recs}, ensure_ascii=False, indent=1), encoding="utf8")
@@ -242,4 +311,4 @@ def cmd_merge():
 
 
 if __name__ == "__main__":
-    {"targets": cmd_targets, "run": cmd_run, "merge": cmd_merge}[sys.argv[1] if len(sys.argv) > 1 else "targets"]()
+    {"targets": cmd_targets, "run": cmd_run, "merge": cmd_merge, "redo": cmd_redo}[sys.argv[1] if len(sys.argv) > 1 else "targets"]()

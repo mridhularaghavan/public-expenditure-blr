@@ -108,3 +108,18 @@ def test_written_text_keeps_official_spellings():
     assert D.unsupported_names("Road and drain improvements around Krishnappa Lane in Maruthisevanagar", off) == ["Maruthisevanagar"]
     assert D.unsupported_names("Road and drain improvements around Krishnappa Lane in Maruthisevanagara", off) == []
     assert D.unsupported_names("Roads in BSV Reddy Layouts", "B S V Reddy layout roads") == []
+
+
+def test_display_problems_catch_banned_wording():
+    off = "Providing CC Camera for surrounding area at ward no.108 Doddanekkundi"
+    assert D.display_problems("Providing CCTV cameras in Doddanekkundi and surrounding area", off) == \
+        ["banned wording: surrounding area, procedural verb"]
+    assert D.display_problems("CCTV cameras in Doddanekkundi and nearby areas", off) == []
+    assert D.display_problems("Energy efficient LED street lights in ward 177", "LED lights in ward no 177") == []
+    assert D.display_problems("Resurfacing bad stretches of arterial roads across the East zone", "x") == []
+    assert D.display_problems("Package of 3 road works in Hoodi", "x", is_package=True) == []
+
+
+def test_repeated_labels():
+    r = D.repeated_labels({"a": "Pothole filling in Hoodi", "b": "pothole filling in hoodi", "c": "Other"})
+    assert r == {"a": ["b"], "b": ["a"]}
