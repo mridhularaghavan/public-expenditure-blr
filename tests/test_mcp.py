@@ -436,3 +436,35 @@ def test_known_answers(qa3):
     y = qa3["yst"]      # was ₹0: no old ward lies mostly in it
     assert y["primary_ward_attribution"]["rs"] == 0 and y["works_associated"]["works"] == 60
     assert y["combined_estimated_expenditure"]["text"] == "₹29.50 crore"
+
+
+TABLE = """
+import { load, callTool } from %s;
+const db = load();
+const rows = [];
+let off = 0, r;
+do { r = callTool('all_wards_table', { offset: off }); rows.push(...r.rows); off = r.next_offset; } while (off !== null);
+const one = {};
+for (const w of db.wards) {
+  const s = callTool('ward_spending', { ward: w.ward_key });
+  one[w.ward_name + '|' + w.corporation] = [s.primary_ward_attribution.rs, s.additional_estimated_expenditure.rs];
+}
+console.log(JSON.stringify({ columns: r.columns, rows, one, totals: r.totals }));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_all_wards_table(tmp_path):
+    """all_wards_table: 369 rows, five columns, the same rupees as ward_spending, every ward with its former wards."""
+    h = tmp_path / "t.mjs"
+    h.write_text(TABLE % json.dumps((REPO / "web" / "api" / "_lib" / "ped_data.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    d = json.loads(res.stdout)
+    assert len(d["columns"]) == 5 and len(d["rows"]) == 369
+    assert len({(r[0], r[4]) for r in d["rows"]}) == 369
+    for name, former, p, a, corp in d["rows"]:
+        assert d["one"][f"{name}|{corp}"] == [p, a], name
+        assert former, name
+    assert d["totals"]["primary_ward_attribution"]["rs"] == sum(r[2] for r in d["rows"])
+    assert d["totals"]["additional_estimated_expenditure"]["rs"] == sum(r[3] for r in d["rows"])

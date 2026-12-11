@@ -102,7 +102,7 @@ export function load() {
       version: x.mapping_version, parts: [], outside_pct: 0 });
     const o = old.get(k);
     if (x.current_ward_id === 'OUTSIDE_369') { o.outside_pct = +x.allocation_weight * 100; continue; }
-    o.parts.push({ ward_key: x.current_ward_id, area_pct: +x.hist_overlap_pct, weight: +x.allocation_weight,
+    o.parts.push({ ward_key: x.current_ward_id, area_pct: +x.hist_overlap_pct, ward_pct: +x.current_overlap_pct, weight: +x.allocation_weight,
       width_m: x.mean_width_m === '' ? null : +x.mean_width_m, excluded: x.excluded_reason });
     const m = /^under_(\d+(?:\.\d+)?)m_wide$/.exec(x.excluded_reason);
     if (m) narrowM = +m[1];
@@ -531,6 +531,28 @@ function corpWorks(db, corp) {
 
 const wardTotal = (db, key) => (db.inWard.get(key) || []).reduce((t, x) => t + x.share, 0);
 
+// The older wards that make up a 2025 ward, as the live site's ward page lists them
+// ("Made up of these older wards", web/fill_ours.py POW): per old map, newest first;
+// pieces of 0.1% or more of the old ward, or any piece that gives this ward a work.
+const MAP_ORDER = { 225: 0, 243: 1, 198: 2 };
+function formerWards(db, key) {
+  const works = new Map();
+  for (const x of db.inWard.get(key) || []) works.set(x.old_ward, (works.get(x.old_ward) || 0) + 1);
+  const rows = [];
+  for (const o of db.old) {
+    for (const p of o.parts) {
+      if (p.ward_key !== key) continue;
+      const n = works.get(o.id) || 0;
+      if (Math.round(p.area_pct * 10) / 10 >= 0.1 || n) rows.push({ scheme: o.scheme, number: o.number, name: o.name, ward_pct: Math.round(p.ward_pct * 10) / 10, works: n });
+    }
+  }
+  rows.sort((a, b) => (MAP_ORDER[a.scheme] ?? 3) - (MAP_ORDER[b.scheme] ?? 3) || b.ward_pct - a.ward_pct);
+  const by = new Map();
+  for (const r of rows) { if (!by.has(r.scheme)) by.set(r.scheme, []); by.get(r.scheme).push(r); }
+  return [...by.entries()].map(([m, rs]) =>
+    `${m}-ward map: ` + rs.map((r) => `${r.number} ${r.name} ${r.ward_pct}%`).join(', ')).join('; ');
+}
+
 // ---------- tools ----------
 
 export const TOOLS = [
@@ -691,6 +713,54 @@ export const TOOLS = [
           average_per_ward: avg,
           wards_with_no_estimated_expenditure: totals.filter((t) => t.paid === 0).length },
         rank_in_corporation: rank >= 0 ? `${rank + 1} of ${corpWards.length} by combined estimated expenditure` : `not in ${c.corp}`,
+        about: about(db),
+      };
+    },
+  },
+  {
+    name: 'all_wards_table',
+    title: 'Table of all 369 wards',
+    description: 'One row for every 2025 ward (369 wards), or every ward in one corporation: ward name, the former wards that make up the ward (per older ward map, with each one\'s share of this ward\'s area), primary ward attribution (₹), additional estimated expenditure (₹) and corporation. Use this for a table or ranking of many wards; ward_spending gives one ward in detail. Returns 100 rows per call: call again with next_offset until it is null, then join the pages. Totals cover every row, not just the page. All ward figures are estimates by area share of older wards.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        corporation: { type: 'string', description: 'Optional: Central, East, North, South or West. Leave out for all 369 wards.' },
+        limit: { type: 'integer', default: 100, minimum: 1, maximum: 369, description: 'Rows per page. Keep calling with next_offset until it is null.' },
+        offset: { type: 'integer', default: 0, minimum: 0 },
+      },
+    },
+    run({ corporation, limit = 100, offset = 0 } = {}) {
+      const n = +limit, from = +offset;
+      if (!Number.isInteger(n) || n < 1 || n > 369) return { error: `limit must be a whole number from 1 to 369 (got ${JSON.stringify(limit)}).` };
+      if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
+      const db = load();
+      let wards = db.wards;
+      if (corporation) {
+        const c = oneCorp(corporation);
+        if (c.error) return c;
+        wards = wards.filter((w) => w.corporation === c.corp);
+      }
+      wards = wards.slice().sort((a, b) => CORPS.indexOf(a.corporation) - CORPS.indexOf(b.corporation) || +a.ward_no - +b.ward_no);
+      let P = 0, A = 0;
+      const rows = wards.map((w, i) => {
+        const ws = db.inWard.get(w.ward_key) || [];
+        const p = ws.filter((x) => x.primary).reduce((t, x) => t + x.share, 0);
+        const a = ws.filter((x) => !x.primary).reduce((t, x) => t + x.share, 0);
+        P += p; A += a;
+        return [w.ward_name, from <= i && i < from + n ? formerWards(db, w.ward_key) : '', p, a, w.corporation];
+      });
+      const page = rows.slice(from, from + n), next = from + n < rows.length ? from + n : null;
+      const scope = corporation ? `${wards.length} wards of ${wards[0]?.corporation ?? corporation} corporation` : `all ${wards.length} wards`;
+      return {
+        summary: `Table of ${scope}. Primary ward attribution adds up to ${crore(P)}; additional estimated expenditure to ${crore(A)}. ` +
+          'Both are estimates, split by area. They don\'t show where a single work was done. ' +
+          'Bills paid by city-wide offices are in no ward, so the wards add up to less than the city total.',
+        columns: ['Ward name', 'Former wards that make up the current ward', 'Primary ward attribution amount (₹)', 'Additional estimated expenditure amount (₹)', 'Corporation'],
+        rows: page,
+        shown: `rows ${page.length ? from + 1 : 0} to ${from + page.length} of ${rows.length}`,
+        next_offset: next,
+        totals: { wards: rows.length, primary_ward_attribution: money(P), additional_estimated_expenditure: money(A), combined_estimated_expenditure: money(P + A) },
+        notes: 'Amounts are whole rupees. Former wards: per older ward map (225 = 2023, 243 = 2022, 198 = 2010), newest first. Each entry is the old ward\'s number, name and the share of this ward\'s area it covers.',
         about: about(db),
       };
     },
