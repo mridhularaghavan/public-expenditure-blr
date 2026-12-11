@@ -1189,6 +1189,10 @@ if os.environ.get('PED_PROTO'):
         '#pcard .pcv{border:0;border-radius:10px;background:#1E1C1A;color:#fff;font:400 16px var(--disp);padding:8px 16px;cursor:pointer}'
         '@media(max-width:700px){#pcard{width:280px}#pcard .pcd{-webkit-line-clamp:2;font-size:14px}#pcard .pch h4{font-size:19px}#pcard dl div{grid-template-columns:100px 1fr;font-size:13.5px;padding:5px 0}}')
 
+# work panel bar: the work's label may use two lines, not one cut-off line (Mridhula, 11 Dec 2026)
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
+    '.wpbar .wpm b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+    '@media(max-width:700px){.wpbar{flex-wrap:wrap;row-gap:6px}.wpbar .wpm{flex-basis:100%}}')
 # display descriptions: search also matches the official title (kept last: earlier steps match the original line)
 rep("(k.n+' '+k.ct+' '+k.j)", "(k.n+' '+k.on+' '+k.ct+' '+k.j)")
 OUT.write_text(s, encoding='utf8')
