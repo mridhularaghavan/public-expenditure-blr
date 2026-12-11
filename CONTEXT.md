@@ -28,7 +28,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   | `wards.py` | the ward key ("north-12") |
   | `reads.py` | extracted CSVs read once; field spellings |
   | `privacy.py` | slots and papers never published |
-  | `crosswalk.py` | old ward (198/225/243) → 2025 ward, by polygon area (xw-v1, 11 Dec 2026) |
+  | `crosswalk.py` | old ward (198/225/243) → 2025 ward, by polygon area; overlaps under 10 m wide excluded (xw-v2, 11 Dec 2026) |
   | `allocation.py` | where each rupee lands: ward share, city-wide office or unallocated (11 Dec 2026) |
   | `descriptions.py` | a work's display description: reuse, shorten or package; review status (11 Dec 2026) |
 - **Folder tidy-up:** plan and status in `docs/folder-structure.md`. Moves 1–2
@@ -137,8 +137,17 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
     - City-wide office money is never split to wards. Money from the part of
       an old ward outside today's outline is "no ward we can use". Quote the
       split from `NUMBERS.md` N22–N22d.
-    - Narrow border strips are kept (they carry money and list works) until
-      there is evidence they are drawing errors.
+    - **Narrow overlaps (xw-v2, 11 Dec 2026, Mridhula):** an old-to-new
+      overlap under 10 m wide on average gets no money; its share goes pro
+      rata to the old ward's other in-city pieces. Rows kept for audit.
+      Replaces "narrow border strips are kept". Chosen after a sensitivity
+      test (`data/crosswalk/METHOD.md`). No more threshold experiments.
+    - **Wording (11 Dec 2026, Mridhula):** money is *attributed* to a ward, not
+      spent in it. "Total attributed expenditure", "Works associated with
+      this ward", "Associated works", "Estimated share attributed to this
+      ward", "Areas/Streets mentioned in work descriptions". Ward card keeps
+      Primary ward attribution / Additional estimated expenditure, plus her
+      boundary note, the 10 m line and "How we calculate ward expenditure".
     - Site text at 8th-grade level (Mridhula, 11 Dec 2026).
     - The older site (`site/`, `build_site.py`, `data/ward_overlap.json`) keeps
       the >50% rule for now. The two sites show different ward totals.
