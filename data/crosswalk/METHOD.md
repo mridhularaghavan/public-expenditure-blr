@@ -17,7 +17,7 @@ files come out the same.
 | `grid_vs_polygon_xw-v2.csv` | This method beside the old 25 m grid (`data/ward_overlap.json`) |
 | `*_xw-v1.*` | The previous version, kept for audit. Same as xw-v2 without step 7 |
 
-Fields are described in `data/DATA.md` (`16_ward_crosswalk`).
+Fields are described in `data/DATA.md` (`15_ward_crosswalk`).
 
 ## Steps
 

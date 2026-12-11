@@ -52,6 +52,17 @@ def test_small_overlaps_get_money_no_threshold():
     assert al.listed(rows, {"a": 1_000_000}) == {"north-1": ["a"], "north-2": ["a"]}
 
 
+def test_narrow_overlap_gets_no_money_or_listing():
+    """xw-v2: a weight-0 row (narrow overlap) gets no rupees and no listing; its share went to the others."""
+    cw = xwalk(("198-1", "north-1", 0.98), ("198-1", "north-2", 0.0), ("198-1", xw.OUTSIDE, 0.02))
+    cw["198-1"][1]["hist_overlap_pct"] = 0.5          # the geography is still on the row
+    rows = al.allocate([work("a", "198", "1", [bill("2024-05-01", 1_000)])], cw)
+    got = {r["ward_key"] or r["reason"]: r["allocated_rs"] for r in rows}
+    assert got == {"north-1": 980, "outside_369": 20}
+    assert al.listed(rows, {"a": 1_000}) == {"north-1": ["a"]}
+    assert sum(r["allocated_rs"] for r in rows) == 1_000
+
+
 def test_city_wide_office_never_spread():
     rows = al.allocate([work("c", "special", "301", [bill("2024-05-01", 500)])], xwalk())
     assert [(r["bucket"], r["ward_key"]) for r in rows] == [(al.CITY_WIDE, "")]
@@ -163,4 +174,4 @@ def test_band_tags_match_crosswalk(real):
     _, _, rows = real
     for r in rows:
         if r["bucket"] == al.WARD:
-            assert r["overlap_band"] == xw.band(r["allocation_weight"])
+            assert r["overlap_band"] == xw.band(r["hist_overlap_pct"] / 100)

@@ -177,7 +177,7 @@ def test_tender_link_carries_method_and_confidence(places):
 def test_one_work_is_singular(places):
     for line in (places["thimme"]["summary"], places["thimmeCompare"]["summary"]):
         assert not re.search(r"\b1 works\b", line), line
-    assert re.search(r"on 16 works associated", places["thimme"]["summary"])
+    assert re.search(r"on 9 works associated", places["thimme"]["summary"])
 
 
 def test_instructions_keep_to_scope(places):
@@ -238,9 +238,9 @@ def test_prompts(protocol):
 def test_answers_lead_with_summary_and_carry_structured_data(protocol):
     call = protocol["call"]
     s = call["structuredContent"]
-    assert s["summary"].startswith("Aerocity (North 2): combined estimated expenditure ₹26.68 crore on 89 works.")
-    assert "Jayanagar East (South 11): combined estimated expenditure ₹3.71 crore on 69 works." in s["summary"]
-    assert s["a"]["by_sector"]["roads"] == {"works": 39, "rs": 207951263, "text": "₹20.80 crore"}
+    assert s["summary"].startswith("Aerocity (North 2): combined estimated expenditure ₹26.71 crore on 67 works.")
+    assert "Jayanagar East (South 11): combined estimated expenditure ₹3.72 crore on 69 works." in s["summary"]
+    assert s["a"]["by_sector"]["roads"] == {"works": 28, "rs": 208224322, "text": "₹20.82 crore"}
     assert json.loads(call["content"][0]["text"]) == s                    # text fallback says the same
 
 
@@ -431,8 +431,8 @@ def test_known_answers(qa3):
     assert qa3["j044"] == [["044-23-000002", 354145206]]                      # gross billed, Rs 35.41 cr
     assert qa3["j088"] == [["088-23-000003~198", 382315255], ["088-23-000003~243", 2470264]]  # two works, Rs 38.48 cr
     t = qa3["thimme"]   # was ₹14.92 cr: the whole GRN-2 package under the >50% rule
-    assert (t["primary_ward_attribution"]["rs"], t["additional_estimated_expenditure"]["rs"]) == (82020384, 57085333)
-    assert t["works_associated"]["works"] == 16
+    assert (t["primary_ward_attribution"]["rs"], t["additional_estimated_expenditure"]["rs"]) == (82205054, 57407933)
+    assert t["works_associated"]["works"] == 9
     y = qa3["yst"]      # was ₹0: no old ward lies mostly in it
-    assert y["primary_ward_attribution"]["rs"] == 0 and y["works_associated"]["works"] == 78
+    assert y["primary_ward_attribution"]["rs"] == 0 and y["works_associated"]["works"] == 60
     assert y["combined_estimated_expenditure"]["text"] == "₹29.50 crore"

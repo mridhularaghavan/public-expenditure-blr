@@ -75,6 +75,8 @@ def main():
     (out / f"ward_crosswalk_{v}.json").write_text(json.dumps(dict(
         mapping_version=v, crs=xw.CRS, method="polygon intersection (shapely), repaired with make_valid",
         artefact_rule=dict(max_m2=xw.ARTEFACT_M2, max_share=xw.ARTEFACT_SHARE),
+        narrow_rule=dict(min_mean_width_m=xw.MIN_WIDTH_M, mean_width="2 x area / perimeter",
+                         redistribution="pro rata to the old ward's other in-city pieces"),
         bands=dict(full_containment=f">= {xw.FULL}", near_complete=f">= {xw.NEAR}",
                    majority="> 0.5", secondary="<= 0.5"),
         software=dict(shapely=shapely.__version__, pyproj=pyproj.__version__),

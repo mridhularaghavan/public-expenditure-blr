@@ -152,7 +152,7 @@ assert 'September 2023' not in s and 'Sept 2023' not in s
 # ---------- 4. Ongoing = repair period running (our 8 Nov rule) ----------
 rep('<small class="tsub">with recurring bills</small>', '<small class="tsub">repair period running</small>')
 rep("table('Ongoing works, with recurring bills'", "table('Ongoing works, repair period running'")
-rep('<small class="tsub">no recurring bills</small>', '<small class="tsub">paid works</small>')
+rep('<small class="tsub">no recurring bills</small>', '<small class="tsub">associated works</small>')
 rep("table('Past works, no recurring bills'", "table('Past works'")
 
 # ---------- 6. status label wraps inside its cell (it overlapped the Paid amount) ----------
@@ -807,7 +807,7 @@ PLI = [
 ]
 rep('<div class="tfil" id="tfil" hidden></div>', '<div class="tpl" id="tpl"></div><div class="tfil" id="tfil" hidden></div>')
 rep("var fSec=null,fQ='';", "var fSec=null,fQ='',fPl=null;\n"
-    "var PLT=['area','street','park','lake'],PLN=['Areas','Streets','Parks','Lakes'],PLI=" + json.dumps(PLI) + ";\n"
+    "var PLT=['area','street','park','lake'],PLN=['Areas mentioned in work descriptions','Streets mentioned in work descriptions','Parks','Lakes'],PLI=" + json.dumps(PLI) + ";\n"
     "function PLBAR(pool){var h=PLT.map(function(t,i){var c={};pool.forEach(function(k){k.pl.forEach(function(p){if(p[0]===i)c[p[1]]=(c[p[1]]||0)+1})});"
     "var g=Object.keys(c).sort(function(a,b){return c[b]-c[a]||a.localeCompare(b)});if(!g.length)return '';"
     "return '<div class=\"prow\"><p class=\"plabel\">'+PLN[i]+'</p><div class=\"pscroll\">'+g.map(function(n){var on=!!fPl&&fPl[0]===i&&fPl[1]===n;"
@@ -843,10 +843,10 @@ rep("wardWorks(g.u).forEach(function(k){s+=k.paid})", "wardWorks(g.u).forEach(fu
 rep("var cur=null,list=[],tab='ongoing',sortK='paid',sortD=-1;", "var cur=null,list=[],tab='ongoing',sortK='wa',sortD=-1;")
 rep("['n','Tender','','37%']", "['n','Tender','','33%']")
 rep("['n','Tender','','25%']", "['n','Tender','','21%']")
-rep("['paid','Paid','r','10%']", "['wa','This ward’s share','r','14%']")
-rep("['paid','Paid','r','11%']", "['wa','This ward’s share','r','15%']")
+rep("['paid','Paid','r','10%']", "['wa','Estimated share attributed to this ward','r','14%']")
+rep("['paid','Paid','r','11%']", "['wa','Estimated share attributed to this ward','r','15%']")
 rep("<td class=\"r num pd\" data-l=\"Paid\"><b>'+rc(k.paid)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.paid||0)/mx*100).toFixed(1)+'%\"></i></span></td>",
-    "<td class=\"r num pd\" data-l=\"This ward’s share\"><b>'+rc(k.wa)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.wa||0)/mx*100).toFixed(1)+'%\"></i></span>"
+    "<td class=\"r num pd\" data-l=\"Estimated share attributed to this ward\"><b>'+rc(k.wa)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.wa||0)/mx*100).toFixed(1)+'%\"></i></span>"
     "<small class=\"wsh\">Paid '+rc(k.paid)+' in full</small><small class=\"wsh\">'+(k.wp<1?'Under 1':Math.round(k.wp))+'% of old ward '+esc(k.ow)+' lies here</small></td>")
 rep("mx=Math.max.apply(null,rows.map(function(k){return k.paid||0}))||1", "mx=Math.max.apply(null,rows.map(function(k){return k.wa||0}))||1")
 rep("lim=innerWidth<700?3:mob?5:SHOWN", "lim=20")
@@ -868,23 +868,26 @@ TIP = ("<p>Most bills name an old ward, from the 2010, 2022 or 2023 map. Old war
        "are not split between wards.</p>")
 rep("var UP=", "function ACARD(L){var p=0,a=0;L.forEach(function(k){if(k.wpr)p+=k.wa;else a+=k.wa});var t=p+a,pp=t?Math.round(100*p/t):0,"
     "z=function(v){return v?rs(v):'₹0'};"
-    "return '<p class=\"asub\">Expenditure within current ward boundaries</p><div class=\"a2\"><div><span>Primary ward attribution</span><b>'+z(p)+'</b></div>"
+    "return '<p class=\"asub\">Expenditure attributed to this ward</p><div class=\"a2\"><div><span>Primary ward attribution</span><b>'+z(p)+'</b></div>"
     "<div><span>Additional estimated expenditure</span><b>'+z(a)+'</b></div></div>"
     "<div class=\"abar\" aria-hidden=\"true\"><i style=\"width:'+pp+'%\"></i></div>"
     "<div class=\"apct\"><span>'+pp+'% primary by value</span><span>'+(t?100-pp:0)+'% additional</span></div>"
-    "<p class=\"acomb\">Combined estimated expenditure: '+(t>=1e7?'₹'+(t/1e7).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':z(t))+'</p>"
-    "<details class=\"atip\"><summary>How this is worked out</summary>" + TIP.replace("'", "\\'") + "</details>"
-    "<h3 class=\"awh\">Works associated with this ward</h3><p class=\"fine\">'+L.length+' works · Sorted by this ward’s share</p>'}\nvar UP=")
+    "<p class=\"acomb\">Total attributed expenditure: '+(t>=1e7?'₹'+(t/1e7).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':z(t))+'</p>"
+    "<p class=\"anote\">Ward boundaries have changed over time. Historical expenditure is mapped to current wards based on geographical overlaps. The expenditure and associated works shown here may not reflect the exact physical location of each work.</p><p class=\"anote\">To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</p><p class=\"anote\"><a href=\"#ds-coverage\" onclick=\"document.getElementById(\\'dsopen\\').click();setTimeout(function(){var x=document.getElementById(\\'ds-coverage\\');if(x)x.scrollIntoView()},60);return false\">How we calculate ward expenditure</a></p><details class=\"atip\"><summary>How this is worked out</summary>" + TIP.replace("'", "\\'") + "</details>"
+    "<h3 class=\"awh\">Works associated with this ward</h3><p class=\"fine\">'+L.length+' associated works · Sorted by estimated share attributed to this ward</p>'}\nvar UP=")
 rep("list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.paid;tot+=k.paid});", "list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.wa;tot+=k.wa});")
-rep("'Of '+rs(tot)+' paid for works in this ward, '", "'Of '+rs(tot)+' combined estimated expenditure in this ward, '")   # DRAFT
+rep('fill="#5C5F57">Paid</text>', 'fill="#5C5F57">Attributed</text>')
+rep('Public works tendered and paid for by the city corporation in this ward,', 'Public works tendered and paid for by the city corporation, associated with this ward,')
+rep('We match them to the new wards by area, not by name.', 'We match them to the new wards by area, not by name. To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.')
+rep("'Of '+rs(tot)+' paid for works in this ward, '", "'Of '+rs(tot)+' total attributed expenditure, '")   # DRAFT
 rep("tot=L.reduce(function(a,k){return a+(k.paid||0)},0)", "tot=L.reduce(function(a,k){return a+(k.wa||0)},0)")
 rep("f.push(plural(Object.keys(nct).length,'contractor')+' shared '+rs(tot)+' of works bills in this ward.');",
-    "f.push(plural(Object.keys(nct).length,'contractor')+' worked here. This ward’s estimated share: '+rs(tot)+'.');")
+    "f.push(plural(Object.keys(nct).length,'contractor')+' paid for associated works. Total attributed expenditure: '+rs(tot)+'.');")
 # "The largest single work": the work with the biggest share in this ward, not a big package that barely touches it
 rep("var big=L.slice().sort(function(a,b){return (b.paid||0)-(a.paid||0)})[0]", "var big=L.slice().sort(function(a,b){return (b.wa||0)-(a.wa||0)})[0]")
 rep("doc.text(rsp(k.paid),W-M,y,{align:'right'})", "doc.text(rsp(k.wa)+' this ward, of '+rsp(k.paid)+' paid',W-M,y,{align:'right'})")  # DRAFT
 rep("  /* map */\n", "  (function(){var p=0,a=0;list.forEach(function(k){if(k.wpr)p+=k.wa;else a+=k.wa});"
-    "txt('Primary ward attribution: '+rsp(p)+' | Additional estimated expenditure: '+rsp(a)+' | Combined estimated expenditure: '+rsp(p+a)+'. Estimates, split by area.',9,1);y+=3})();\n  /* map */\n")
+    "txt('Primary ward attribution: '+rsp(p)+' | Additional estimated expenditure: '+rsp(a)+' | Total attributed expenditure: '+rsp(p+a)+'. Estimates, split by area.',9,1);y+=3})();\n  /* map */\n")
 # data notes (DRAFT wording)
 rep("A ward's totals count only works from old wards that lie mostly (more than half) in the ward. Works from old wards that only partly overlap it are listed with their full package value. That value is not this ward's spending. Even in the first group, a work may lie outside the ward.",
     "We split a work’s money between today’s wards by area. This is an estimate. The work itself may sit in just one of those wards.")
@@ -903,6 +906,7 @@ rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.acard .abar{height:8px;border-radius:4px;background:#A7DDE2;margin:14px 0 6px;overflow:hidden}.acard .abar i{display:block;height:100%;background:#138F9B}'
     '.acard .apct{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:13px}'
     '.acard .acomb{margin:8px 0 0;color:var(--mu);font-size:13.5px}'
+    '.acard .anote{margin:8px 0 0;color:var(--mu);font-size:12.5px;line-height:1.45}.acard .anote a{color:inherit;text-decoration:underline}'
     '.acard .atip{margin:10px 0 0;font-size:13.5px}.acard .atip summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}.acard .atip summary::-webkit-details-marker{display:none}'
     '.acard .atip summary::before{content:"i";display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}'
     '.acard .atip summary::after{content:"\\25BE";margin-left:auto}.acard .atip[open] summary::after{content:"\\25B4"}'
@@ -987,6 +991,162 @@ if '/_vercel/insights/script.js' not in pv:
 (HERE / 'sitemap.xml').write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{SITE_URL}{p}</loc></url>\n' for p in PAGES) + '</urlset>\n', encoding='utf8')
+
+# ---------- 20. corporation budgets 2026-27: checked against the budget speeches (Mridhula, 11 Dec 2026) ----------
+# Files in 1-aug-ped/data/budgets_2026_27/ (PDF page numbers). All five figures are total receipts.
+# North was ₹4,341 cr in Priya's file: that is North's total spending (₹4,341.20 cr); its receipts are ₹4,344 cr.
+CBV = {
+    'Central': (3427, 'Bengaluru Central City Corporation budget speech, 2026-27, page 6: total receipts ₹3,427.34 crore.'),
+    'East': (3890, 'Bengaluru East City Corporation budget speech, 2026-27, page 78: total receipts ₹3,890.00 crore.'),
+    'North': (4344, 'Bengaluru North City Corporation budget, 2026-27, page 78: total receipts ₹4,34,400.84 lakh (₹4,344 crore).'),
+    'South': (3826, 'Bengaluru South City Corporation budget speech, 2026-27, page 71: total receipts ₹3,826.43 crore.'),
+    'West': (4733, 'Bengaluru West City Corporation budget speech, 2026-27, page 42: total receipts ₹4,732.81 crore.'),
+}
+rep("var CB={Central:3427,East:3890,North:4341,South:3826,West:4733};",
+    "var CB=" + json.dumps({k: v[0] for k, v in CBV.items()}) + ",CBS=" + json.dumps({k: v[1] for k, v in CBV.items()}, ensure_ascii=False) + ";")
+rep("<b>₹'+(CB[c[0]]||0).toLocaleString('en-IN')+' cr</b>",
+    "<b>₹'+(CB[c[0]]||0).toLocaleString('en-IN')+' cr'+(CBS[c[0]]?'<span class=\"vfy\" tabindex=\"0\" aria-label=\"Verified. '+esc(CBS[c[0]])+'\">✓ Verified<span class=\"vtt\" aria-hidden=\"true\">'+esc(CBS[c[0]])+'</span></span>':'')+'</b>")
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
+    '.vfy{position:relative;display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#1F5F3A;cursor:help;white-space:nowrap}'
+    '.vfy .vtt{display:none;position:absolute;right:0;top:calc(100% + 6px);width:250px;background:#0B0F14;color:#fff;font-weight:400;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:6px;z-index:50;white-space:normal;text-align:left}'
+    '.vfy:hover .vtt,.vfy:focus .vtt{display:block}')
+
+# ---------- 21. PROTOTYPE for review, Ward 35 Garudachar Palya only (Mridhula, 11 Dec 2026) ----------
+# Off in the normal build. Runs only with PED_PROTO=1. Every change below checks PW[cur.u], so other wards
+# render exactly as before. (a) "Works associated with this ward" is split into Primary ward works and
+# Additional works, each with a subtotal equal to its headline in the card (the card itself is unchanged).
+# (b) The work's Road History segments (data/latest/09_road_segments.csv, draw_on_map = yes) are drawn on the
+# map: the live map has no geometry for this ward's works. (b2) The old wards that make up this ward are shown
+# open under the ward name. (c) A map tap on, or within 12 px of, a work line opens a place card and highlights
+# its row (no row details, no zoom); the card's button opens the work's page. A row click pans and opens the card.
+import os, csv as _csv  # noqa: E402
+if os.environ.get('PED_PROTO'):
+    PW = ['East-35']
+    pkeys = {fw[r[0]][12] for u in PW for r in ww[u]}
+    byk = {w['key'].replace('~', '_'): w for w in works}
+    PX = {}
+    for k_ in pkeys:
+        td = sorted(e['date'] for e in byk[k_]['events'] if e['type'] == 'tender' and e.get('date'))
+        PX[k_] = {'t': td[0] if td else '', 'g': []}
+    for r_ in _csv.DictReader(open(HERE / 'data/latest/09_road_segments.csv', encoding='utf8')):
+        k_ = r_['work_key'].replace('~', '_')
+        if k_ in PX and r_['draw_on_map'] == 'yes':
+            PX[k_]['g'].append([round(float(r_[c]), 6) for c in ('start_lat', 'start_lon', 'end_lat', 'end_lon')])
+    POW = {}
+    for u_ in PW:  # one decimal, so small pieces (0.5%) do not round to 0; slivers under 0.1% of the old ward that give no work left out
+        k_ = u_.lower(); rws = []
+        for hid_, parts_ in CW.items():
+            for r_ in parts_:
+                if r_['current_ward_id'] == k_ and (round(r_['hist_overlap_pct'], 1) >= 0.1 or OWN.get((k_, hid_), 0)):
+                    rws.append([r_['hist_boundary_version'], r_['hist_ward_no'], r_['hist_ward_name'], round(r_['current_overlap_pct'], 1),
+                                round(r_['hist_overlap_pct'], 1), OWN.get((k_, hid_), 0)])
+        POW[k_] = sorted(rws, key=lambda r: ({'225': 0, '243': 1, '198': 2}.get(r[0], 3), -r[3], -r[4]))
+    PJS = (
+        "var PW=" + json.dumps({u: 1 for u in PW}) + ",PX=" + json.dumps(PX, separators=(',', ':')) + ",_pll=null,_prev=null;\n"
+        "function P_rev(){if(_prev)return _prev;_prev={};Object.keys(D.ww).forEach(function(u){D.ww[u].forEach(function(r){var y=K[r[0]].key;(_prev[y]=_prev[y]||[]).push([u,r[1],r[3]])})});"
+        "Object.keys(_prev).forEach(function(y){_prev[y].sort(function(a,b){return b[2]-a[2]||b[1]-a[1]})});return _prev}\n"
+        "function P_wn(u){var g=G.filter(function(x){return x.u===u})[0],n=u.split('-')[1];return 'Ward '+n+(g?' · '+esc(g.nm):'')}\n"
+        "function P_others(k){return (P_rev()[k.key]||[]).filter(function(x){return x[0]!==cur.u})}\n"
+        "var P_ST=['Completed','Completed, repair period running','Paid, completion not recorded'];\n"
+        "function P_dt(d){if(!d)return '—';var p=d.split('-');return (+p[2])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[1]-1]+' '+p[0]}\n"
+        # (a) "Works associated with this ward": two groups, each with a subtotal that equals its headline in the card
+        "var P_SG={},P_nd=false;\n"
+        "function P_GRPS(rows,TB,lim,cc){var grp=function(R,h,id){var t=R.reduce(function(a,k){return a+(k.wa||0)},0),all=showAll||P_SG[id],sh=all?R:R.slice(0,lim);"
+        "return '<div class=\"pgh\"><h3 class=\"ph\">'+h+' — '+R.length+'</h3><b>Subtotal '+(t?rs(t):'₹0')+'</b></div>'+(R.length?TB(sh):'')"
+        "+(R.length>lim?'<button class=\"btn sm more pgm\" type=\"button\" data-g=\"'+id+'\">'+(all?'Show fewer':'Show '+(R.length-lim)+' more works')+'</button>':'')};\n"
+        "  return grp(rows.filter(function(k){return k.wpr}),'Primary ward works','p')+grp(rows.filter(function(k){return !k.wpr}),'Additional works','a')"
+        "+'<button class=\"btn sm more\" type=\"button\" id=\"more\" hidden style=\"display:none\"></button>'+LETTER(cc)}\n"
+        "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pgm');if(!b)return;if(showAll){showAll=false;P_SG={}}else P_SG[b.dataset.g]=!P_SG[b.dataset.g];render()});\n"
+        # (b2) old wards that make up this ward, open under the ward name (same words as "How this ward came from older wards")
+        "var POW=" + json.dumps(POW, ensure_ascii=False, separators=(',', ':')) + ";\n"
+        "function P_oldW(u){var r=POW[u.toLowerCase()]||[],MP={198:'198-ward map',243:'243-ward map (2022)',225:'225-ward map (2023)'};"
+        "return '<details class=\"owf owt\" open><summary>How this ward came from older wards</summary><ul class=\"oldbars\">'+r.map(function(x){return '<li><span><b>Old ward '+esc(x[1])+' '+esc(x[2])+'</b> <span class=\"meta\">\\u00B7 '+(MP[x[0]]||esc(x[0]))+'</span></span><span class=\"on\">'+x[5]+' work'+(x[5]===1?'':'s')+'</span>'"
+        "+'<span class=\"ob\" aria-hidden=\"true\"><i style=\"width:'+Math.max(1,x[3])+'%\"></i></span><span class=\"meta om\">makes up '+x[3]+'% of this ward; '+(x[4]<0.1?'under 0.1':x[4])+'% of the old ward lies in it</span></li>'}).join('')+'</ul></details>'}\n"
+        # (c0) nearest work line to a tap, within 12 px: the lines are only ~4 px wide, so an exact hit is hard
+        "function P_near(ev){var r=map.getContainer().getBoundingClientRect(),p=L.point(ev.clientX-r.left,ev.clientY-r.top),best=null,bd=12,j;\n"
+        "  var isPt=function(x){return x&&(x.lat!==undefined||typeof x[0]==='number')},seg=function(a){if(!a||!a.length)return;if(!isPt(a[0])){a.forEach(seg);return}var q=a.map(function(x){return map.latLngToContainerPoint(x)});"
+        "for(var i=0;i<q.length;i++){var d=i?L.LineUtil.pointToSegmentDistance(p,q[i-1],q[i]):p.distanceTo(q[0]);if(d<bd){bd=d;best=j}}};\n"
+        "  var lay=function(l){if(l.eachLayer)l.eachLayer(lay);else if(l.getLatLngs)seg(l.getLatLngs());else if(l.getLatLng)seg([l.getLatLng()])};\n"
+        "  list.forEach(function(k){if(!geo[k.j])return;j=k.j;lay(geo[k.j])});if(best)return {j:best,own:1};\n"
+        # else the citywide yellow road-segment layer (PED works records, drawn on every ward's map): it has no tap of its own
+        "  if(window.PSG&&window.psDec){var bb=map.getBounds().pad(.1);Object.keys(PSG.s).forEach(function(jj){j=jj;PSG.s[jj].forEach(function(a){var P=psDec(a);if(P.some(function(x){return bb.contains(x)}))seg(P)})})}\n"
+        "  return best?{j:best,own:list.some(function(k){return k.j===best})?1:0}:null}\n"
+        # a work that is not on this ward's list: the card only (no row to highlight, no share for this ward)
+        "function P_other(j){var k=K.filter(function(x){return x.j===j})[0],ll=_pll;_pll=null;P_close();if(openJ){openJ=null;render();styleWorks()}if(k&&ll)P_show(k,ll)}\n"
+        # (c) the place card
+        "function PCARD(k){var o=P_others(k),px=PX[k.key]||{},col=SC[k.sec]||'#B4B3AA';"
+        "return '<div class=\"pc\" style=\"--pc:'+col+'\"><div class=\"pch\"><div><h4>'+esc(k.n)+'</h4><p>'+esc(k.sec)+'</p></div>"
+        "<button type=\"button\" class=\"pcx\" aria-label=\"Close\">×</button></div><div class=\"pcb\"><p class=\"pcd\">'+esc(k.n)+'</p><dl>'"
+        "+[['Amount','Paid '+rs(k.paid)],k.wa!=null?['This ward\\'s share',rs(k.wa)]:0,['Contractor',esc(k.ct||'—')],['Status',P_ST[k.stage]],['Tender date',P_dt(px.t)]]"
+        ".filter(Boolean).map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl><div class=\"pcc\"><span>'+esc(k.sec)+'</span>"
+        "<span'+(k.stage<2?' class=\"ok\"':'')+'>'+P_ST[k.stage]+'</span>'+(o.length&&k.wa!=null?'<span>Shared with '+plural(o.length,'ward')+'</span>':'')+'</div>"
+        "<button type=\"button\" class=\"pcv\">See documents, drawings and timeline</button></div></div>'}\n"
+        "function P_anchor(g){var best=null;g._ln.forEach(function(l){if(best||!l.getLatLngs)return;var p=l.getLatLngs(),m=L.latLng((p[0].lat+p[p.length-1].lat)/2,(p[0].lng+p[p.length-1].lng)/2);"
+        "if(cur.rings.some(function(r){return inRing(m.lat,m.lng,r)}))best=m});return best||g.getBounds().getCenter()}\n"
+        # the card floats over the page (position:fixed), pinned to a point on the work, so it may reach past
+        # the map's edge: the ward map is only ~300 px tall, too small for a card inside it
+        "var PC=null,PCll=null,PCt=0,PCs=0;function P_close(){clearTimeout(PCt);if(PC){PC.remove();PC=null;PCll=null}}\n"
+        "function P_place(){if(!PC)return;var r=map.getContainer().getBoundingClientRect(),pt=map.latLngToContainerPoint(PCll);"
+        "if(pt.x<0||pt.y<0||pt.x>r.width||pt.y>r.height){PC.style.visibility='hidden';return}PC.style.visibility='';"
+        "var w=PC.offsetWidth,h=PC.offsetHeight,x=r.left+pt.x,y=r.top+pt.y,lf=Math.max(8,Math.min(innerWidth-w-8,x-w/2)),bl=y-h-14<48;"
+        "var tp=bl?y+14:y-h-14,fr=tp>innerHeight-h-8;if(fr)tp=Math.max(48,innerHeight-h-8);PC.classList.toggle('below',bl);PC.classList.toggle('free',fr);PC.style.left=lf+'px';PC.style.top=tp+'px';PC.style.setProperty('--px',(x-lf)+'px')}\n"
+        # one tap handler on the map box, from press and release: a work line under the pointer opens it,
+        # anything else closes the card. Leaflet's click never arrives here: hovering moves the line in the
+        # SVG, so the press lands on the line and the release on its parent, and the browser sends no click.
+        "var P_dn=null;function P_down(ev){P_dn=[ev.clientX,ev.clientY,Date.now()]}\n"
+        "function P_up(ev){if(!PW[cur.u]||!P_dn)return;var d=P_dn;P_dn=null;if(Math.abs(ev.clientX-d[0])>5||Math.abs(ev.clientY-d[1])>5||Date.now()-d[2]>700)return;"
+        "if(ev.target.closest&&ev.target.closest('.leaflet-control'))return;"
+        "var hit=document.elementsFromPoint(ev.clientX,ev.clientY).filter(function(e){return e._pj})[0];"
+        "var hj=hit?{j:hit._pj,own:1}:P_near(ev);if(hj){_pll=map.mouseEventToLatLng(ev);if(hj.own)hl(hj.j,1);else P_other(hj.j);return}if(Date.now()-PCs>400)P_close()}\n"
+        "function P_click(ev){if(PW[cur.u]&&Date.now()-PCs<400)ev.stopPropagation()}\n"
+        "function PPOP(j,fromMap){if(!PW[cur.u])return;var ll=fromMap&&_pll;_pll=null;P_close();if(!openJ)return;"
+        "var k=list.filter(function(x){return x.j===openJ})[0];if(!k)return;ll=ll||(geo[openJ]&&P_anchor(geo[openJ]));if(ll)P_show(k,ll)}\n"
+        "function P_show(k,ll){PCs=Date.now();map.closePopup();\n"
+        "  if(!map._pcb){map._pcb=1;map.on('move zoom moveend zoomend resize',P_place);addEventListener('scroll',P_place,{passive:true});addEventListener('resize',P_place);"
+        "addEventListener('keydown',function(e){if(e.key==='Escape')P_close()})}\n"
+        "  PCt=setTimeout(function(){PC=document.createElement('div');PC.id='pcard';PC.style.setProperty('--pc',SC[k.sec]||'#B4B3AA');PC.setAttribute('role','dialog');PC.setAttribute('aria-label',k.n.slice(0,80));PC.innerHTML=PCARD(k);document.body.appendChild(PC);PCll=ll;P_place();"
+        "PC.querySelector('.pcx').addEventListener('click',P_close);"
+        "PC.querySelector('.pcv').addEventListener('click',function(){P_close();if(window.openWork)openWork(k.key,k.j,k.n)})},350)}\n"
+    )
+    rep("function ACARD(L){", PJS + "function ACARD(L){")
+    # (a) the list in two groups
+    rep("host.innerHTML=(rows.length?TB(shown):", "host.innerHTML=PW[cur.u]?P_GRPS(rows,TB,lim,cc):(rows.length?TB(shown):")
+    # (b2) old wards under the ward name; the folded copy lower down is left out for this ward
+    rep('<p class="wmeta" id="wm"></p>', '<p class="wmeta" id="wm"></p><div id="oldwt"></div>')
+    rep("$('#oldw').innerHTML=oldW(g.u);", "$('#oldw').innerHTML=PW[g.u]?'':oldW(g.u);$('#oldwt').innerHTML=PW[g.u]?P_oldW(g.u):'';")
+    # (c) a map tap highlights the row only: no row details, no zoom, scroll only as far as needed
+    rep("function hl(j,fromMap){openJ=", "function hl(j,fromMap){P_nd=!!(fromMap&&PW[cur.u]);openJ=")
+    rep("(openJ===k.j?detail(k):'')", "(openJ===k.j&&!P_nd?detail(k):'')")
+    rep("if(openJ&&geo[openJ])map.fitBounds(", "if(openJ&&geo[openJ]&&!P_nd)map.fitBounds(")
+    # (b) draw this ward's Road History segments, same line style as the works already on the map
+    rep("styleWorks();\n  $('#geocount').innerHTML='';",
+        "if(typeof P_close==='function')P_close();if(PW[cur.u]&&!map._pcl){map._pcl=1;var mc=map.getContainer();mc.addEventListener('pointerdown',P_down,true);mc.addEventListener('pointerup',P_up,true);mc.addEventListener('click',P_click,true)}if(PW[cur.u])list.forEach(function(k){var px=PX[k.key];if(geo[k.j]||!px||!px.g.length)return;var col=SC[k.sec]||'#B4B3AA',cs=[],ln=[];\n"
+        "    px.g.forEach(function(q){var line=[[q[0],q[1]],[q[2],q[3]]];cs.push(L.polyline(line,{color:'#0B0F14',weight:8,opacity:.55,lineCap:'round'}));ln.push(L.polyline(line,{color:col,weight:4.5,opacity:1,lineCap:'round'}))});\n"
+        "    var gL=L.featureGroup(cs.concat(ln)).addTo(workL);gL._cs=cs;gL._ln=ln;gL._k=k;\n"
+        "    cs.concat(ln).forEach(function(l){var el=l.getElement&&l.getElement();if(el)el._pj=k.j});gL.on('mouseover',function(){hov(k.j)});gL.on('mouseout',function(){hov(null)});geo[k.j]=gL});\n"
+        "  styleWorks();\n  $('#geocount').innerHTML='';")
+    rep("if(r)r.scrollIntoView({behavior:'smooth',block:'center'})}}\ndocument.querySelectorAll('#lyrs .chip')",
+        "if(r)r.scrollIntoView({behavior:'smooth',block:P_nd?'nearest':'center'})}if(typeof PPOP==='function')PPOP(j,fromMap)}\ndocument.querySelectorAll('#lyrs .chip')")
+    rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
+        # list groups and the old-ward box under the ward name
+        '.pgh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 8px}.pgh .ph{margin:0}.pgh b{font-size:16px;white-space:nowrap}'
+        '.owt{margin:12px 0 4px}'
+        # place card (reference: Google-Maps-style card; serif, warm cream body)
+        '#pcard{position:fixed;z-index:4100;width:320px;max-width:calc(100vw - 16px);border-radius:18px;background:#F5F3EE;border:1px solid #A9A39A;box-shadow:0 10px 30px rgba(0,0,0,.22);font-family:var(--disp);color:#5B3A31}'
+        '#pcard .pc{border-radius:18px;overflow:hidden auto;max-height:calc(100vh - 56px)}#pcard.free::after{display:none}'
+        '#pcard::after{content:"";position:absolute;left:var(--px,50%);bottom:-8px;width:14px;height:14px;background:#F5F3EE;border-right:1px solid #A9A39A;border-bottom:1px solid #A9A39A;transform:translateX(-50%) rotate(45deg)}'
+        '#pcard.below::after{bottom:auto;top:-8px;transform:translateX(-50%) rotate(225deg);background:color-mix(in srgb,var(--pc) 55%,#fff)}'
+        '#pcard .pch{display:flex;gap:10px;align-items:flex-start;padding:16px 16px 12px 20px;background:color-mix(in srgb,var(--pc) 55%,#fff)}'
+        '#pcard .pch h4{margin:0;font:400 22px/1.2 var(--disp);color:#1E1C1A;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
+        '#pcard .pch p{margin:3px 0 0;font-size:15px;color:#5B4A40}#pcard .pch>div{min-width:0;flex:1}'
+        '#pcard .pcx{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.55);font-size:18px;line-height:1;cursor:pointer;color:#1E1C1A}'
+        '#pcard .pcb{padding:12px 20px 16px}#pcard .pcd{margin:0 0 8px;font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+        '#pcard dl{margin:0}#pcard dl div{display:grid;grid-template-columns:118px 1fr;gap:8px;padding:7px 0;border-top:1px solid #D6B3A8;font-size:14.5px;line-height:1.35}'
+        '#pcard dl div:last-child{border-bottom:1px solid #D6B3A8}#pcard dt{color:#6B4A3F}#pcard dd{margin:0;color:#1E1C1A}'
+        '#pcard .pcc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}#pcard .pcc span{background:#EED9CF;color:#6B4A3F;border-radius:8px;padding:3px 10px;font-size:13.5px}'
+        '#pcard .pcc span.ok{background:#DCEBDB;color:#2F6B3A}'
+        '#pcard .pcv{border:0;border-radius:10px;background:#1E1C1A;color:#fff;font:400 16px var(--disp);padding:8px 16px;cursor:pointer}'
+        '@media(max-width:700px){#pcard{width:280px}#pcard .pcd{-webkit-line-clamp:2;font-size:14px}#pcard .pch h4{font-size:19px}#pcard dl div{grid-template-columns:100px 1fr;font-size:13.5px;padding:5px 0}}')
 
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))

@@ -20,7 +20,7 @@
   ],
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "data/latest/{01_acs,02_wards,04_old_ward_overlap,05_works,06_work_wards,08_bills,15_allocation}.csv",
+      "includeFiles": "data/latest/{01_acs,02_wards,05_works,06_work_wards,08_bills,14_allocation,15_ward_crosswalk}.csv",
       "maxDuration": 30
     }
   }

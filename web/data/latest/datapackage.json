@@ -883,13 +883,13 @@
      {
       "name": "hist_ward_id",
       "type": "string",
-      "description": "The work's old ward, with its map: '198-104'. Joins 16_ward_crosswalk.",
+      "description": "The work's old ward, with its map: '198-104'. Joins 15_ward_crosswalk.",
       "x_source": "Computed by Janaagraha"
      },
      {
       "name": "pct_of_old_ward_in_this_ward",
       "type": "number",
-      "description": "Share of the work's old ward that lies in this ward, by polygon area (16_ward_crosswalk). Area only; it says nothing about where the work was.",
+      "description": "Share of the work's old ward that lies in this ward, by polygon area (15_ward_crosswalk). Area only; it says nothing about where the work was.",
       "x_source": "Computed by Janaagraha",
       "x_format": "0-100"
      },
@@ -2257,7 +2257,7 @@
   },
   {
    "name": "allocation",
-   "path": "15_allocation.csv",
+   "path": "14_allocation.csv",
    "profile": "tabular-data-resource",
    "format": "csv",
    "mediatype": "text/csv",
@@ -2334,7 +2334,7 @@
      {
       "name": "hist_ward_id",
       "type": "string",
-      "description": "The work's old ward, with its map: '198-104'. Joins 16_ward_crosswalk.",
+      "description": "The work's old ward, with its map: '198-104'. Joins 15_ward_crosswalk.",
       "x_source": "Computed by Janaagraha"
      },
      {
@@ -2378,7 +2378,7 @@
   },
   {
    "name": "ward_crosswalk",
-   "path": "16_ward_crosswalk.csv",
+   "path": "15_ward_crosswalk.csv",
    "profile": "tabular-data-resource",
    "format": "csv",
    "mediatype": "text/csv",
@@ -2479,7 +2479,7 @@
      {
       "name": "hist_overlap_pct",
       "type": "number",
-      "description": "Shared area as % of the old ward.",
+      "description": "Shared area as % of the old ward. Geography only: the allocation weight can be larger (see excluded_reason).",
       "x_source": "Computed by Janaagraha"
      },
      {
@@ -2489,15 +2489,27 @@
       "x_source": "Computed by Janaagraha"
      },
      {
+      "name": "mean_width_m",
+      "type": "number",
+      "description": "Mean width of the shared area, metres: 2 x area / perimeter. Blank for OUTSIDE_369.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "excluded_reason",
+      "type": "string",
+      "description": "under_10m_wide when the overlap is narrower than 10 m on average and gets no money; blank otherwise. The row is kept for audit.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
       "name": "allocation_weight",
       "type": "number",
-      "description": "Share of the old ward's money placed in this 2025 ward.",
+      "description": "Share of the old ward's money placed in this 2025 ward. 0 for a narrow overlap; its share goes to the old ward's other in-city pieces, pro rata.",
       "x_source": "Computed by Janaagraha"
      },
      {
       "name": "overlap_band",
       "type": "string",
-      "description": "Band of allocation_weight. Description only.",
+      "description": "Band of hist_overlap_pct (full / near-complete / majority / secondary). Description only; majority and above = primary ward attribution.",
       "x_source": "Computed by Janaagraha"
      },
      {
@@ -2529,7 +2541,7 @@
   },
   {
    "name": "ward_allocation",
-   "path": "17_ward_allocation.csv",
+   "path": "16_ward_allocation.csv",
    "profile": "tabular-data-resource",
    "format": "csv",
    "mediatype": "text/csv",
@@ -2602,7 +2614,7 @@
   },
   {
    "name": "allocation_reconciliation",
-   "path": "18_allocation_reconciliation.csv",
+   "path": "17_allocation_reconciliation.csv",
    "profile": "tabular-data-resource",
    "format": "csv",
    "mediatype": "text/csv",
@@ -2625,7 +2637,7 @@
      {
       "name": "reason",
       "type": "string",
-      "description": "Reason within the bucket (see 15_allocation).",
+      "description": "Reason within the bucket (see 14_allocation).",
       "x_source": "Computed by Janaagraha"
      },
      {

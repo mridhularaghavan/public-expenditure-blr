@@ -505,7 +505,7 @@ for extra in ["why_not_placed"]:
         c12.append(extra)
 w("12_upcoming_tenders.csv", rows12, c12)
 w("13_coverage.csv", rows13, list(rows13[0].keys()), DERIVED)
-# 15-18: where each rupee lands (ped/allocation.py, crosswalk ped/crosswalk.py), 11 Dec 2026
+# 14-17: where each rupee lands (ped/allocation.py, crosswalk ped/crosswalk.py), 11 Dec 2026
 for name, n in allocation.export(works.values(), CW, OUT,
                                  {k: v["ward_name"] for k, v in wards.items()}).items():
     print(f"{name}: {n} rows")

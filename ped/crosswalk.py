@@ -23,6 +23,16 @@ METHOD (agreed with Mridhula, 11 Dec 2026)
   AND smaller than ARTEFACT_SHARE of the historical ward is a boundary-drawing
   sliver along a shared border. Its area is added to the historical ward's
   largest piece (artefact_area_m2 on that row) and logged. Nothing is dropped.
+* Narrow overlaps (xw-v2, Mridhula, 11 Dec 2026). A piece whose mean width
+  (2 x area / perimeter) is under MIN_WIDTH_M is taken as a drawing error
+  along a shared border. It keeps its row (hist_overlap_pct, mean_width_m,
+  excluded_reason) but gets allocation_weight 0. Its share goes to the old
+  ward's other in-city pieces, in proportion to their area:
+      weight_i = share_i x (sum of all in-city shares) / (sum of kept shares)
+  OUTSIDE_369 is unchanged. If every in-city piece is narrow, the largest is
+  kept, so no old ward loses all its successors.
+* hist_overlap_pct is geography (share of the old ward's area). The weight
+  can be larger after the step above. overlap_band follows hist_overlap_pct.
 * overlap_band describes a row; it is never an eligibility rule. Every row
   with weight > 0 carries money and listing (allocation.py).
 """
@@ -37,7 +47,7 @@ from pathlib import Path
 from ped import config
 from ped.wards import corp_key, ward_key
 
-VERSION = "xw-v1"
+VERSION = "xw-v2"
 CRS = "EPSG:32643"          # WGS 84 / UTM zone 43N: metres, fits Bengaluru
 BOUNDARIES = config.REPO / "data" / "boundaries"
 OUT_DIR = config.REPO / "data" / "crosswalk"
@@ -45,8 +55,9 @@ OUTSIDE = "OUTSIDE_369"
 
 ARTEFACT_M2 = 100.0
 ARTEFACT_SHARE = 0.0001     # 0.01% of the historical ward
+MIN_WIDTH_M = 10.0          # narrower overlaps are drawing errors (xw-v2)
 
-# Overlap bands, by the share of the historical ward (allocation_weight).
+# Overlap bands, by the share of the historical ward's area (hist_overlap_pct / 100).
 FULL = 0.999                # within drawing error of the whole ward
 NEAR = 0.95
 BANDS = ("full_containment", "near_complete", "majority", "secondary")
@@ -66,7 +77,7 @@ FIELDS = ["hist_boundary_version", "hist_ward_id", "hist_ward_no", "hist_ward_na
           "current_boundary_version", "current_ward_id", "current_ward_no", "current_ward_name",
           "current_corporation_id", "current_corporation_name",
           "hist_area_m2", "current_area_m2", "intersection_area_m2", "artefact_area_m2",
-          "hist_overlap_pct", "current_overlap_pct", "allocation_weight",
+          "hist_overlap_pct", "current_overlap_pct", "mean_width_m", "excluded_reason", "allocation_weight",
           "overlap_band", "mapping_type", "mapping_version", "boundary_source"]
 
 
@@ -168,13 +179,14 @@ def build():
             parts, slivers = [], []
             for j in tree.query(g, predicate="intersects"):
                 c = cur[int(j)]
-                a = g.intersection(c["geom"]).area
+                ig = g.intersection(c["geom"])
+                a = ig.area
                 if a <= 0:
                     continue
                 if a < ARTEFACT_M2 and a / area < ARTEFACT_SHARE:
                     slivers.append((c, a))
                     continue
-                parts.append((c, a))
+                parts.append((c, a, 2 * a / ig.length if ig.length else 0.0))
             parts.sort(key=lambda t: (-t[1], t[0]["key"]))
             artefact = sum(a for _, a in slivers)
             for c, a in slivers:
@@ -185,18 +197,28 @@ def build():
             base = dict(hist_boundary_version=scheme, hist_ward_id=hid, hist_ward_no=n,
                         hist_ward_name=p[spec["name"]], hist_area_m2=area,
                         mapping_version=VERSION, boundary_source=spec["source"])
-            total_w = 0.0
-            for i, (c, a) in enumerate(parts):
-                extra = artefact if i == 0 else 0.0
-                w = (a + extra) / area
-                total_w += w
+            shares = [((a + (artefact if i == 0 else 0.0)) / area) for i, (_, a, _) in enumerate(parts)]
+            narrow = [wd < MIN_WIDTH_M for _, _, wd in parts]
+            if parts and all(narrow):
+                narrow[0] = False           # keep the largest: no old ward loses all its successors
+            total_w = sum(shares)
+            kept = sum(s for s, n in zip(shares, narrow) if not n)
+            for i, (c, a, wd) in enumerate(parts):
+                share = shares[i]
+                w = 0.0 if narrow[i] else share * total_w / kept
+                if narrow[i]:
+                    repairs.append(dict(boundary_version=scheme, ward_id=hid, kind="narrow_overlap_excluded",
+                                        reason=f"{a:.1f} m2 shared with {c['key']}, mean width {wd:.2f} m",
+                                        area_before_m2=a, area_after_m2=0.0))
                 rows.append(dict(base, current_boundary_version="369", current_ward_id=c["key"],
                                  current_ward_no=c["no"], current_ward_name=c["name"],
                                  current_corporation_id=c["corp_id"], current_corporation_name=c["corp"],
                                  current_area_m2=c["geom"].area, intersection_area_m2=a,
-                                 artefact_area_m2=extra, hist_overlap_pct=100 * w, current_overlap_pct=100 * a / c["geom"].area,
-                                 allocation_weight=w, overlap_band=band(w),
-                                 mapping_type="full_containment" if w >= FULL else "partial_overlap"))
+                                 artefact_area_m2=artefact if i == 0 else 0.0, hist_overlap_pct=100 * share,
+                                 current_overlap_pct=100 * a / c["geom"].area, mean_width_m=wd,
+                                 excluded_reason=f"under_{MIN_WIDTH_M:g}m_wide" if narrow[i] else "",
+                                 allocation_weight=w, overlap_band=band(share),
+                                 mapping_type="full_containment" if share >= FULL else "partial_overlap"))
             # The closing row: what no 369 ward covers (outside the city outline).
             # Taken as 1 - sum so each ward adds to 1 exactly; the geometric
             # area is kept beside it to show the two agree.
@@ -207,7 +229,7 @@ def build():
                              current_corporation_id="", current_corporation_name="",
                              current_area_m2=0.0, intersection_area_m2=geo_out,
                              artefact_area_m2=0.0, hist_overlap_pct=100 * out_w, current_overlap_pct=0.0,
-                             allocation_weight=out_w, overlap_band="",
+                             mean_width_m="", excluded_reason="", allocation_weight=out_w, overlap_band="",
                              mapping_type="unresolved" if out_w > 0 else "none"))
         union = unary_union([g for _, g, _ in hist])
         for c in cur:
@@ -231,5 +253,6 @@ def load(version: str = VERSION) -> dict[str, list[dict]]:
             for k in ("hist_area_m2", "current_area_m2", "intersection_area_m2", "artefact_area_m2",
                       "hist_overlap_pct", "current_overlap_pct", "allocation_weight"):
                 r[k] = float(r[k])
+            r["mean_width_m"] = float(r["mean_width_m"]) if r.get("mean_width_m") else None
             out.setdefault(r["hist_ward_id"], []).append(r)
     return out

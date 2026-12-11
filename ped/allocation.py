@@ -78,6 +78,7 @@ def targets(work: dict, crosswalk: dict) -> list[dict]:
         else:
             out.append(dict(bucket=WARD, reason="", ward_key=r["current_ward_id"],
                             corporation=r["current_corporation_name"], hist_ward_id=hid, weight=w,
+                            hist_overlap_pct=r.get("hist_overlap_pct", 100 * w),
                             overlap_band=r["overlap_band"], mapping_version=r["mapping_version"]))
     return out
 
@@ -107,7 +108,7 @@ def allocate(works, crosswalk: dict) -> list[dict]:
                     fy=year, paid_rs_fy=amount, bucket=t["bucket"], reason=t["reason"],
                     ward_key=t.get("ward_key", ""), corporation=t.get("corporation", ""),
                     hist_ward_id=t.get("hist_ward_id", ""), allocation_weight=t["weight"],
-                    hist_overlap_pct=100 * t["weight"], overlap_band=t.get("overlap_band", ""),
+                    hist_overlap_pct=t.get("hist_overlap_pct", 100 * t["weight"]), overlap_band=t.get("overlap_band", ""),
                     allocated_rs=rs, mapping_version=t.get("mapping_version", xw.VERSION)))
     return rows
 
@@ -162,10 +163,10 @@ def summarise(rows) -> dict:
 def export(works, crosswalk: dict, out_dir, ward_names: dict[str, str] | None = None) -> dict[str, int]:
     """Write the team data files for the allocation. Returns {file: rows}.
 
-    15_allocation.csv               one row per (work, bill financial year, target)
-    16_ward_crosswalk.csv           the crosswalk itself (ped/crosswalk.py)
-    17_ward_allocation.csv          per 369 ward x sector x overlap band: rupees, works
-    18_allocation_reconciliation.csv per bucket x reason x sector x financial year: rupees
+    14_allocation.csv               one row per (work, bill financial year, target)
+    15_ward_crosswalk.csv           the crosswalk itself (ped/crosswalk.py)
+    16_ward_allocation.csv          per 369 ward x sector x overlap band: rupees, works
+    17_allocation_reconciliation.csv per bucket x reason x sector x financial year: rupees
     """
     import csv
     from pathlib import Path
@@ -188,10 +189,10 @@ def export(works, crosswalk: dict, out_dir, ward_names: dict[str, str] | None = 
         return len(recs)
 
     n = {}
-    n["15_allocation.csv"] = write("15_allocation.csv", rows, ROW_FIELDS)
+    n["14_allocation.csv"] = write("14_allocation.csv", rows, ROW_FIELDS)
     xrows = sorted((r for rs in crosswalk.values() for r in rs),
                    key=lambda r: (r["hist_boundary_version"], int(r["hist_ward_no"]), r["current_ward_id"]))
-    n["16_ward_crosswalk.csv"] = write("16_ward_crosswalk.csv", xrows, xw.FIELDS)
+    n["15_ward_crosswalk.csv"] = write("15_ward_crosswalk.csv", xrows, xw.FIELDS)
 
     ww = work_ward(rows)
     shown = listed(rows, paid)
@@ -207,14 +208,14 @@ def export(works, crosswalk: dict, out_dir, ward_names: dict[str, str] | None = 
             a["works_listed"] += 1
             a["attributed_rs"] += d["allocated_rs"]
             a["paid_rs_full"] += paid[k]
-    n["17_ward_allocation.csv"] = write("17_ward_allocation.csv", [agg[k] for k in sorted(agg)],
+    n["16_ward_allocation.csv"] = write("16_ward_allocation.csv", [agg[k] for k in sorted(agg)],
                                         ["ward_key", "ward_name", "corporation", "sector", "overlap_band",
                                          "works_listed", "attributed_rs", "paid_rs_full"])
     rec: dict[tuple, int] = defaultdict(int)
     for r in rows:
         rec[(r["bucket"], r["reason"] or r["bucket"], r["sector"], r["fy"])] += r["allocated_rs"]
-    n["18_allocation_reconciliation.csv"] = write(
-        "18_allocation_reconciliation.csv",
+    n["17_allocation_reconciliation.csv"] = write(
+        "17_allocation_reconciliation.csv",
         [dict(bucket=b, reason=re_, sector=s, fy=f, rs=v) for (b, re_, s, f), v in sorted(rec.items())],
         ["bucket", "reason", "sector", "fy", "rs"])
     return n

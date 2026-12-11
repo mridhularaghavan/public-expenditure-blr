@@ -6,8 +6,12 @@
 // serves behind sign-in). Ward money is the site's: each work's paid amount
 // is shared out to 2025 wards by the share of its old ward's area in each
 // (ped/allocation.py, 11 Dec 2026). 06_work_wards.attributed_rs holds each
-// ward's share and 15_allocation.csv holds every rupee's bucket. This file
+// ward's share and 14_allocation.csv holds every rupee's bucket. This file
 // only adds those numbers up; it never decides where money goes.
+// Old wards come from 15_ward_crosswalk.csv (ped/crosswalk.py), the same
+// crosswalk the money uses, 10 m rule included. The rule is applied there
+// only: this file reads its result (excluded_reason, allocation_weight) and
+// never re-applies it.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -59,22 +63,25 @@ export function load() {
   const wards = read('02_wards.csv');
   const works = read('05_works.csv');
   const links = read('06_work_wards.csv');
-  const alloc = read('15_allocation.csv');
+  const alloc = read('14_allocation.csv');
   const bills = read('08_bills.csv');
   const acs = read('01_acs.csv');
-  const overlap = read('04_old_ward_overlap.csv');
+  const crosswalk = read('15_ward_crosswalk.csv');
   const work = new Map(works.map((w) => [w.work_key, { ...w, paid: Math.round(+w.paid_rs || 0) }]));
   const ward = new Map(wards.map((w) => [w.ward_key, w]));
   // ward_key -> [work with this ward's share]: every work the ward lists (06_work_wards)
   const inWard = new Map();
+  const workWards = new Map();   // work_key -> its 06_work_wards rows
   for (const l of links) {
+    if (!workWards.has(l.work_key)) workWards.set(l.work_key, []);
+    workWards.get(l.work_key).push(l);
     const w = work.get(l.work_key);
     if (!w) continue;
     if (!inWard.has(l.ward_key)) inWard.set(l.ward_key, []);
     inWard.get(l.ward_key).push({ ...w, ward_key: l.ward_key, share: Math.round(+l.attributed_rs || 0),
       pct_of_old_ward: +l.pct_of_old_ward_in_this_ward, primary: l.primary_ward_attribution === 'yes', old_ward: l.hist_ward_id });
   }
-  // Every rupee's bucket (15_allocation): ward, city_wide_office or unallocated.
+  // Every rupee's bucket (14_allocation): ward, city_wide_office or unallocated.
   const bucket = { ward: 0, city_wide_office: 0, unallocated: 0 };
   const cityRs = new Map(), unallocRs = new Map();
   for (const r of alloc) {
@@ -85,17 +92,25 @@ export function load() {
   }
   const paidOn = bills.map((b) => b.rtgs_date).filter(Boolean).sort();
   const billsFrom = paidOn[0], billsTo = paidOn.at(-1);
-  // Older wards (198, 225, 243 maps): one entry per old ward, with today's wards it overlaps.
+  // Older wards (198, 225, 243 maps): one entry per old ward, with every piece of the
+  // crosswalk (15_ward_crosswalk): today's ward, area share, width, excluded or not, weight.
   const old = new Map();
-  for (const o of overlap) {
-    const k = `${o.old_scheme}-${o.old_ward_no}`;
-    if (!old.has(k)) old.set(k, { scheme: o.old_scheme, number: +o.old_ward_no, name: o.old_ward_name, parts: [] });
-    if (+o.pct_of_old_ward >= 1) old.get(k).parts.push(o);
+  let narrowM = null;
+  for (const x of crosswalk) {
+    const k = x.hist_ward_id;
+    if (!old.has(k)) old.set(k, { id: k, scheme: x.hist_boundary_version, number: +x.hist_ward_no, name: x.hist_ward_name,
+      version: x.mapping_version, parts: [], outside_pct: 0 });
+    const o = old.get(k);
+    if (x.current_ward_id === 'OUTSIDE_369') { o.outside_pct = +x.allocation_weight * 100; continue; }
+    o.parts.push({ ward_key: x.current_ward_id, area_pct: +x.hist_overlap_pct, weight: +x.allocation_weight,
+      width_m: x.mean_width_m === '' ? null : +x.mean_width_m, excluded: x.excluded_reason });
+    const m = /^under_(\d+(?:\.\d+)?)m_wide$/.exec(x.excluded_reason);
+    if (m) narrowM = +m[1];
   }
   // Bills booked to a city-wide office (e.g. "CE Road Infra"): never shared out to wards.
   const cityWide = [...work.values()].filter((w) => cityRs.has(w.work_key));
   const unallocated = [...work.values()].filter((w) => unallocRs.has(w.work_key)).map((w) => ({ ...w, share: unallocRs.get(w.work_key) }));
-  DB = { wards, ward, work, inWard, bucket, cityWide, unallocated, billsFrom, billsTo, acs, old: [...old.values()] };
+  DB = { wards, ward, work, inWard, workWards, bucket, cityWide, unallocated, billsFrom, billsTo, acs, old: [...old.values()], oldById: old, narrowM };
   return DB;
 }
 
@@ -299,8 +314,69 @@ function oldWardInfo(o) {
   return {
     old_ward: o.name, number: o.number, map: SCHEMES[o.scheme] || `${o.scheme}-ward map`,
     now_in: o.parts
-      .sort((a, b) => b.pct_of_old_ward - a.pct_of_old_ward)
-      .map((p) => ({ ...shortWard(db.ward.get(p.ward_key)), share_of_old_ward_pct: +p.pct_of_old_ward })),
+      .filter((p) => p.weight > 0 && p.area_pct >= 1)
+      .sort((a, b) => b.area_pct - a.area_pct)
+      .map((p) => ({ ...shortWard(db.ward.get(p.ward_key)), share_of_old_ward_pct: round1(p.area_pct) })),
+    narrow_overlap_rule: narrowRule(o),
+  };
+}
+
+const round1 = (x) => Math.round(x * 10) / 10;
+const ruleName = () => (load().narrowM == null ? 'The narrow-overlap rule' : `The ${load().narrowM} m rule`);
+
+// What the narrow-overlap rule (ped/crosswalk.py, MIN_WIDTH_M) did to one old ward, read from
+// the crosswalk. A piece it excluded has weight 0; its area share went to the other pieces.
+// "base" = the old ward's money that goes to wards, to say how much each excluded piece moved.
+function narrowRule(o, base = null) {
+  const db = load();
+  const out = o.parts.filter((p) => p.excluded);
+  const r = {
+    crosswalk: o.version,
+    applied: true,
+    width_limit_m: db.narrowM,
+    pieces_checked: o.parts.length,
+    pieces_excluded: out.length,
+    excluded: out.map((p) => ({ ...shortWard(db.ward.get(p.ward_key)), area_share_pct: round1(p.area_pct),
+      mean_width_m: p.width_m == null ? null : round1(p.width_m),
+      ...(base == null ? {} : { money_moved_away: money(Math.round((base * p.area_pct) / 100)) }) })),
+  };
+  if (base != null) r.money_moved = money(r.excluded.reduce((t, x) => t + x.money_moved_away.rs, 0));
+  return r;
+}
+
+// One work: which 2025 wards its money is attributed to, and what the narrow-overlap rule changed.
+function workWardsInfo(db, w) {
+  const rows = db.workWards.get(w.work_key) || [];
+  const head = { job: w.job_number, title: w.title, sector: w.sector, paid_in_full: money(w.paid), link: workLink(w) };
+  if (!rows.length) {
+    const why = db.cityWide.some((x) => x.work_key === w.work_key)
+      ? 'its bills were paid by a city-wide office, so its money is not split between wards'
+      : 'its old ward has no usable 2025 ward';
+    return { ...head, summary: `Work ${w.job_number}: no ward gets its money, because ${why}. ${ruleName()} does not apply.`,
+      wards: [], narrow_overlap_rule: { applied: false, reason: why } };
+  }
+  const o = db.oldById.get(rows[0].hist_ward_id);
+  const weight = new Map(o.parts.map((p) => [p.ward_key, p]));
+  const attributed = rows.reduce((t, l) => t + Math.round(+l.attributed_rs || 0), 0);
+  const kept = rows.reduce((t, l) => t + (weight.get(l.ward_key)?.weight || 0), 0);
+  const rule = narrowRule(o, kept ? attributed / kept : 0);
+  const wards = rows
+    .map((l) => ({ ...shortWard(db.ward.get(l.ward_key)), share_of_old_ward_area_pct: round1(weight.get(l.ward_key).area_pct),
+      money_share_pct: round1(weight.get(l.ward_key).weight * 100), attributed: money(Math.round(+l.attributed_rs || 0)) }))
+    .sort((a, b) => b.attributed.rs - a.attributed.rs);
+  const map = SCHEMES[o.scheme] || `${o.scheme}-ward map`;
+  const n = rule.pieces_checked;
+  const did = rule.pieces_excluded
+    ? `It excluded ${rule.pieces_excluded} of ${n} overlaps (${rule.excluded.map((x) => `${x.ward}, ${x.mean_width_m} m wide`).join('; ')}). ` +
+      `${rule.money_moved.text} of this work's money moved from ${rule.pieces_excluded === 1 ? 'it' : 'them'} to the other wards, in proportion to their area.`
+    : `No overlap is under ${db.narrowM} m wide, so it changed nothing.`;
+  return {
+    ...head,
+    summary: `Work ${w.job_number} (old ward ${o.name}, ${map}): its money is split between ${wards.length} wards by area. ` +
+      `${ruleName()} was applied to all ${n} overlaps. ${did}`,
+    old_ward: { name: o.name, number: o.number, map },
+    wards,
+    narrow_overlap_rule: rule,
   };
 }
 
@@ -534,6 +610,25 @@ export const TOOLS = [
         })),
         shown: `${Math.max(0, Math.min(rows.length, from + n) - from)} of ${rows.length}, from ${from}`,
         about: about(db),
+      };
+    },
+  },
+  {
+    name: 'work_wards',
+    title: 'Where a work\'s money is attributed',
+    description: 'One work by its job number (such as 090-23-000007): the 2025 wards its money is attributed to, each ward\'s area share and amount, and whether the narrow-overlap rule (overlaps under 10 m wide get no money) was applied and what it changed. All ward figures are estimates by area share of the work\'s older ward.',
+    inputSchema: { type: 'object', properties: { job: { type: 'string', description: 'Job number, such as 090-23-000007' } }, required: ['job'] },
+    run({ job }) {
+      const db = load();
+      const q = String(job || '').trim();
+      if (!q) return { error: 'Give a job number, such as 090-23-000007.' };
+      const found = [...db.work.values()].filter((w) => w.job_number === q || w.work_key === q);
+      if (!found.length) return { error: `No work with job number "${q}" is on the PED site.` };
+      const works = found.map((w) => workWardsInfo(db, w));
+      if (works.length === 1) return { ...works[0], about: about(db) };
+      return {
+        summary: `Job number ${q} is ${works.length} different works. Each is shown separately.`,
+        works, about: about(db),
       };
     },
   },

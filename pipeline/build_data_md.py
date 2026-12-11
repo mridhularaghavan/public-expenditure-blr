@@ -153,6 +153,21 @@ derived_rows = [(f"`{FILE_OF[r['name']]}`", ", ".join(r["x_derived_from"]) or "�
 parts = []
 P = parts.append
 
+
+def crosswalk_method():
+    """The crosswalk method, from data/crosswalk/METHOD.md (one place), headings moved down one level."""
+    md = (D / "crosswalk" / "METHOD.md").read_text(encoding="utf8")
+    keep, out = False, []
+    for line in md.splitlines():
+        if line.startswith("## "):
+            keep = line[3:].startswith(("Steps", "Narrow overlaps", "Limits"))
+        if keep:
+            out.append("#" + line if line.startswith("#") else line)
+    return "\n".join(out).strip()
+
+
+XW_METHOD = crosswalk_method()
+
 P(f"""# Public Works Bengaluru: data dictionary
 
 What the public site shows, as plain CSV files, for **all 369 wards** of
@@ -250,7 +265,7 @@ Plain notes on the traps in this data.
   split between 2025 wards by area: `06_work_wards.attributed_rs`. A ward's
   total is the sum of `attributed_rs`. `paid_rs_full` is the whole work, for
   context only. Never add it to a ward total.
-- **Every rupee lands once** ([`15_allocation`](#15_allocation)): in a ward,
+- **Every rupee lands once** ([`14_allocation`](#14_allocation)): in a ward,
   with a city-wide office, or nowhere we can use. The three add up to N12.
 - **No tender link is not "no tender".** A blank `tender_number` means we
   have not linked one yet.
@@ -293,7 +308,7 @@ AC ───────────┘ (ac_no)
     ("Ward", "Boundary", "`ward_key`", "One to one"),
     ("Ward", "Old ward", "`ward_key` ↔ `old_scheme` + `old_ward_no`", "By area overlap, never by name"),
     ("Ward", "Work", "`06_work_wards` (`ward_key`, `work_key`)", "Many to many. Money: `attributed_rs`"),
-    ("Old ward", "2025 ward", "`16_ward_crosswalk` (`hist_ward_id`, `current_ward_id`)", "Weights add to 1 per old ward"),
+    ("Old ward", "2025 ward", "`15_ward_crosswalk` (`hist_ward_id`, `current_ward_id`)", "Weights add to 1 per old ward"),
     ("Work", "Bill (payment)", "`work_key`", "Twin job numbers split by `ward_scheme_on_bill`"),
     ("Work", "Timeline, documents, funding", "`work_key`", ""),
     ("Work", "Road segment", "`work_key`", "Only works with a Road History sheet"),
@@ -328,13 +343,18 @@ A ward number means nothing without its **ward scheme**: the map it belongs to.
 
 - **`ward_key`** = corporation + ward number (`central-1`). Ward numbers repeat
   across corporations, so `ward_no` alone is not unique.
-- **Old to new: by area overlap, never by name.** [`16_ward_crosswalk`](#16_ward_crosswalk)
+- **Old to new: by area overlap, never by name.** [`15_ward_crosswalk`](#15_ward_crosswalk)
   gives the share of each old ward inside each 2025 ward (exact polygons,
-  version xw-v1; method in `data/crosswalk/METHOD.md`). [`04_old_ward_overlap`](#04_old_ward_overlap)
+  version xw-v2; method below and in `data/crosswalk/METHOD.md`). [`04_old_ward_overlap`](#04_old_ward_overlap)
   is the older 25 m grid version, kept for the older site. Name matching placed
   only about half the wards and hid splits.
 - Tender ward numbers (KPPP `placesJson`) carry no scheme. The scheme is
   inferred from other place names in the same tender.
+
+### Old wards to 2025 wards: how the crosswalk is made
+From `data/crosswalk/METHOD.md`. Code: `ped/crosswalk.py`; money: `ped/allocation.py`.
+
+{XW_METHOD}
 
 ### Works and job numbers
 - **`job_number`** = old ward – financial year – serial (`149-23-000001`).
@@ -389,9 +409,11 @@ per-resident figures.
     ("`05_works.sector`", "The sector with the most bill money, read from each bill's own description. Never the work-order title. Hand fixes in `data/lists/sector_overrides.csv`", "Bill descriptions, payee, paying office"),
     ("`05_works.status`", "`guarantee` if a repair period ends today or later; else `finished` if a completion date exists; else `paid`", "`completion_date`, `dlp_end_date`"),
     ("`05_works.dlp_end_date` (`calculated`)", "Completion date + repair period in the agreement", "Completion certificate, agreement"),
-    ("`06_work_wards.attributed_rs`", "Work's paid amount, split by each bill's financial year, × `allocation_weight`, rounded so the parts add back exactly (`ped/allocation.py`)", "`08_bills`, `16_ward_crosswalk`"),
-    ("`06_work_wards.primary_ward_attribution`", "`yes` when the ward holds more than half of the old ward", "`16_ward_crosswalk`"),
-    ("`16_ward_crosswalk.allocation_weight`", "Area of old ward ∩ 2025 ward ÷ area of old ward, exact polygons in UTM 43N (`data/crosswalk/METHOD.md`)", "Ward maps"),
+    ("`06_work_wards.attributed_rs`", "Work's paid amount, split by each bill's financial year, × `allocation_weight`, rounded so the parts add back exactly (`ped/allocation.py`)", "`08_bills`, `15_ward_crosswalk`"),
+    ("`06_work_wards.primary_ward_attribution`", "`yes` when the ward holds more than half of the old ward", "`15_ward_crosswalk`"),
+    ("`15_ward_crosswalk.hist_overlap_pct`", "Area of old ward ∩ 2025 ward ÷ area of old ward × 100, exact polygons in UTM 43N", "Ward maps"),
+    ("`15_ward_crosswalk.mean_width_m`", "2 × area ÷ perimeter of the shared area, metres", "Ward maps"),
+    ("`15_ward_crosswalk.allocation_weight`", "Area share; 0 if under 10 m wide, and the old ward's other in-city pieces scaled up pro rata (see the crosswalk method)", "`hist_overlap_pct`, `mean_width_m`"),
     ("`04_old_ward_overlap.pct_*`", "Older method: area on a 25 m grid. Kept for the older site only", "Ward maps"),
     ("`05_works.owned_by_ac`", "ACs of the wards that hold more than half of the work's old ward", "`06_work_wards`, `02_wards`"),
     ("`05_works.location_level`", "`segment` if at least one stretch has `draw_on_map = yes`, else `ward`", "`09_road_segments`"),
@@ -445,10 +467,13 @@ holds **Awarded** only. Upcoming tender sectors: {', '.join(f'`{s}`' for s in te
 - **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
 - **Not every rupee has a ward.** `special`-scheme works (city-wide offices)
   have no row in `06_work_wards`. Part of some 2010-map wards lies outside the
-  2025 outline; that money is "unallocated" in `15_allocation`. Both count in
+  2025 outline; that money is "unallocated" in `14_allocation`. Both count in
   city totals only (`NUMBERS.md` N22a, N22b).
 - **Area is not location.** `attributed_rs` is a guess by area. A work may sit
   in just one part of its old ward.
+- **The 10 m rule can exclude real land.** Overlaps under 10 m wide get no
+  money; a truly shared narrow strip loses its share to the old ward's other
+  pieces (see the crosswalk method).
 - **Road lines are stretches, not roads.** Road History sheets print short,
   disconnected stretches. They rarely join into whole named roads. Most works
   have no line at all (`location_level = ward`); a missing line never hides
@@ -459,8 +484,9 @@ holds **Awarded** only. Upcoming tender sectors: {', '.join(f'`{s}`' for s in te
   Other sectors are thinner.
 - **Documents are missing for some works.** {fact('N4x'):,} of {fact('N2'):,} road jobs have no document at all
   (NUMBERS.md N4x). That means we hold none, not that none exists.
-- **Thin wards.** Many wards have no work that counts under the
-  more-than-half rule. Their pages list works from overlapping old wards instead.
+- **Some wards rest on estimates only.** Where no old ward lies mostly in a
+  2025 ward, its primary ward attribution is ₹0. All of its money is additional
+  estimated expenditure from old wards that lie mostly in other wards.
 - **Streetlights are thin.** Most are yearly maintenance packages with no document list.
 - **Awarded works cover roads, parks and lakes only.**
 - **Measurement books and quality reports** are classified but not read.

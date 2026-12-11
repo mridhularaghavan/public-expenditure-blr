@@ -57,8 +57,7 @@ def test_weights_and_areas_valid(rows):
             continue
         a, h, c = (float(r[k]) for k in ("intersection_area_m2", "hist_area_m2", "current_area_m2"))
         assert 0 < a <= h * (1 + 1e-9) and a <= c * (1 + 1e-9)
-        assert abs(w - (a + float(r["artefact_area_m2"])) / h) < 1e-9
-        assert abs(float(r["hist_overlap_pct"]) - 100 * w) < 1e-7
+        assert abs(float(r["hist_overlap_pct"]) / 100 - (a + float(r["artefact_area_m2"])) / h) < 1e-9
 
 
 def test_every_row_qualified_by_boundary_version(rows):
@@ -76,10 +75,61 @@ def test_current_wards_are_369_keys(rows):
             assert r["current_ward_id"] == f"{r['current_corporation_name']}-{r['current_ward_no']}"
 
 
-def test_bands_describe_weight(rows):
+def test_bands_describe_area_share(rows):
+    """Bands (and so primary ward attribution) follow geography, not the redistributed weight."""
     for r in rows:
         if r["current_ward_id"] != xw.OUTSIDE:
-            assert r["overlap_band"] == xw.band(float(r["allocation_weight"]))
+            assert r["overlap_band"] == xw.band(float(r["hist_overlap_pct"]) / 100)
+
+
+def _by_old(rows):
+    out = defaultdict(list)
+    for r in rows:
+        out[r["hist_ward_id"]].append(r)
+    return out
+
+
+def test_narrow_overlaps_get_no_weight(rows):
+    """Under MIN_WIDTH_M mean width: weight 0, reason given; wider: weight kept. Rows are never deleted."""
+    n = 0
+    for r in rows:
+        if r["current_ward_id"] == xw.OUTSIDE:
+            continue
+        wd, w = float(r["mean_width_m"]), float(r["allocation_weight"])
+        if r["excluded_reason"]:
+            n += 1
+            assert wd < xw.MIN_WIDTH_M and w == 0 and float(r["intersection_area_m2"]) > 0
+        else:
+            assert w > 0
+            assert wd >= xw.MIN_WIDTH_M or all(  # kept only because every piece was narrow
+                float(x["mean_width_m"]) < xw.MIN_WIDTH_M for x in _by_old(rows)[r["hist_ward_id"]]
+                if x["current_ward_id"] != xw.OUTSIDE)
+    assert n > 0
+
+
+def test_no_old_ward_loses_all_successors(rows):
+    for hid, rs in _by_old(rows).items():
+        assert any(float(r["allocation_weight"]) > 0 for r in rs if r["current_ward_id"] != xw.OUTSIDE) or \
+            all(r["current_ward_id"] == xw.OUTSIDE for r in rs), hid
+
+
+def test_redistribution_is_pro_rata(rows):
+    """weight = share x (all in-city shares) / (kept shares); OUTSIDE_369 keeps its share."""
+    for hid, rs in _by_old(rows).items():
+        inside = [r for r in rs if r["current_ward_id"] != xw.OUTSIDE]
+        if not inside:
+            continue
+        tot = sum(float(r["hist_overlap_pct"]) for r in inside)
+        kept = sum(float(r["hist_overlap_pct"]) for r in inside if not r["excluded_reason"])
+        for r in inside:
+            want = 0 if r["excluded_reason"] else float(r["hist_overlap_pct"]) / 100 * tot / kept
+            assert abs(float(r["allocation_weight"]) - want) < 1e-9, (hid, r["current_ward_id"])
+        out = [r for r in rs if r["current_ward_id"] == xw.OUTSIDE][0]
+        assert abs(float(out["allocation_weight"]) - float(out["hist_overlap_pct"]) / 100) < 1e-12
+
+
+def test_previous_version_kept_for_audit():
+    assert xw.path("xw-v1").exists()
 
 
 @pytest.mark.parametrize("w,b", [(1.0, "full_containment"), (0.999, "full_containment"), (0.98, "near_complete"),
@@ -100,7 +150,7 @@ def test_repairs_logged(meta):
         reps = list(csv.DictReader(fh))
     assert reps
     for r in reps:
-        assert r["kind"] in ("make_valid", "sliver_to_largest_part")
+        assert r["kind"] in ("make_valid", "sliver_to_largest_part", "narrow_overlap_excluded")
         assert r["ward_id"] and r["area_before_m2"] != ""
 
 
