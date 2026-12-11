@@ -2290,7 +2290,7 @@ details.lv2 { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 }
 
 </style>
-<style>.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}.wev::before{content:"";position:absolute;left:-29px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}.wev-bill::before{background:#fff}.wev-date{font-size:12.5px;font-weight:700;color:var(--ink-2)}.wev-dur{font-weight:600;color:#1F5F3A;margin-left:4px}.wev-label{font-size:15px}.wev-pkg{font-size:11px;font-weight:700;background:#FFF7C7;padding:1px 6px}.wev-note{font-size:13px;color:var(--muted)}.wev-bar{display:block;height:6px;background:var(--yellow);border:1px solid rgba(11,15,20,.3);margin-top:4px;max-width:100%}.wev-src{font-size:13px}.wev-rv{font-size:12px;color:var(--muted)}.rsum{border:2px solid var(--ink);border-radius:18px;background:#fff;padding:16px 18px;margin-top:16px}.rsh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.rtag{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--yellow);padding:3px 8px;border-radius:4px}.rtg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}.rtg button{border:0;background:#fff;font:600 13px Raleway,sans-serif;padding:6px 14px;cursor:pointer}.rtg button.on{background:var(--ink);color:#fff}.rsum p{margin:0 0 6px}.rscore b{font-size:28px;vertical-align:-3px;margin-right:4px}.rst{color:#F2B705;letter-spacing:1px}.rst i{font-style:normal;color:#C9C8C0}.rq{font-style:italic}.rex{font-weight:700}.rstars button{border:0;background:none;padding:0 2px;font-size:28px;line-height:1;color:#C9C8C0;cursor:pointer}.rstars button:hover{color:#F2B705}.wanote{margin:6px 0 0;width:100%}.cta{flex-wrap:wrap}.ctag{display:inline-block;vertical-align:middle;font:700 10.5px/1.5 Raleway,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#0B0F14;color:#FEDA0A;padding:1px 7px;border-radius:4px;margin:0 8px 0 0;white-space:nowrap}</style>
+<style>.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin:6px 0 8px;padding-left:22px}.offl li{margin:4px 0;line-height:1.4}.offd summary{cursor:pointer;font-weight:700;margin-top:8px}.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}.wev::before{content:"";position:absolute;left:-29px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}.wev-bill::before{background:#fff}.wev-date{font-size:12.5px;font-weight:700;color:var(--ink-2)}.wev-dur{font-weight:600;color:#1F5F3A;margin-left:4px}.wev-label{font-size:15px}.wev-pkg{font-size:11px;font-weight:700;background:#FFF7C7;padding:1px 6px}.wev-note{font-size:13px;color:var(--muted)}.wev-bar{display:block;height:6px;background:var(--yellow);border:1px solid rgba(11,15,20,.3);margin-top:4px;max-width:100%}.wev-src{font-size:13px}.wev-rv{font-size:12px;color:var(--muted)}.rsum{border:2px solid var(--ink);border-radius:18px;background:#fff;padding:16px 18px;margin-top:16px}.rsh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.rtag{font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--yellow);padding:3px 8px;border-radius:4px}.rtg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}.rtg button{border:0;background:#fff;font:600 13px Raleway,sans-serif;padding:6px 14px;cursor:pointer}.rtg button.on{background:var(--ink);color:#fff}.rsum p{margin:0 0 6px}.rscore b{font-size:28px;vertical-align:-3px;margin-right:4px}.rst{color:#F2B705;letter-spacing:1px}.rst i{font-style:normal;color:#C9C8C0}.rq{font-style:italic}.rex{font-weight:700}.rstars button{border:0;background:none;padding:0 2px;font-size:28px;line-height:1;color:#C9C8C0;cursor:pointer}.rstars button:hover{color:#F2B705}.wanote{margin:6px 0 0;width:100%}.cta{flex-wrap:wrap}.ctag{display:inline-block;vertical-align:middle;font:700 10.5px/1.5 Raleway,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#0B0F14;color:#FEDA0A;padding:1px 7px;border-radius:4px;margin:0 8px 0 0;white-space:nowrap}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -2569,7 +2569,7 @@ function journey(w, by) {
 const lv = (ic, t, h, body, open) => `<details class="lv2"${open ? ' open' : ''}><summary><span class="ti">${icon(ic)}</span><b>${esc(t)}</b><span class="h">${esc(h)}</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary><div class="body">${body}</div></details>`;
 const rsay = r => (r[0] ? 'Read by AI from a document' : 'Taken from an official table') + '; ' + (r[1] ? 'checked by a rule' : 'not checked by a rule') + '; ' + (r[2] ? 'checked by a person' : 'not checked by a person') + '.';
 function render(w) {
-  const by = byOf(w), cat = catOf(w.title), kind = kindOfCat(cat, w.title).kind, fin = w.ev.some(e => e.type === 'bill' && e.date && /final/i.test(e.label || ''));
+  const by = byOf(w), cat = catOf(w.official || w.title), kind = kindOfCat(cat, w.official || w.title).kind, fin = w.ev.some(e => e.type === 'bill' && e.date && /final/i.test(e.label || ''));
   const ow = w.ow || [], key0 = illoKey(kind, cat);
   const done = `<div class="fact"><span class="k">${icon('i-road')}What was done</span><p class="line">${esc(CATS[cat][0])}, going by the name of the work. ${ev('int', 'Read from the name of the work only')}</p><p class="sub">What was actually built, how much and in which layers is in the work's Schedule B and Measurement Book, which we have not read. ${ev('nv')}</p>${illo(key0)}</div>`;
   const cost = `<div class="fact money"><span class="k">${icon('i-rupee')}What it cost</span><p class="big">${esc(rupees(w.paid))}</p><p class="sub">in ${plural(w.bills || 0, 'bill')}, gross${fin ? '; the final bill is among them' : '; no final bill yet'}${w.unpaid ? `; plus ${plural(w.unpaid, 'bill')} raised but not yet paid` : ''}. Bill data to 31 Oct 2026.</p></div>`;
@@ -2601,7 +2601,7 @@ function render(w) {
     + `<div class="rlater" hidden><p class="rscore"><b>3.8</b> <span class="rst" aria-label="3.8 of 5">★★★★<i>★</i></span> · rated by 12 residents</p><p class="rq">“Residents who rated this work say the road surface is smooth, but drains overflow near the bus stop after rain.”</p><p class="fine">Summarised by AI, checked by our team · Ratings to 30 Nov 2026</p><p class="fine rex">Example, not real ratings.</p></div></div>`;
   return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc((w.lake ? w.lake + ': ' : '') + w.title)}</h1>
       <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband') + `<section class="page wrap"><div class="inner">
-    ${journey(w, by)}
+    ${offB(w)}${journey(w, by)}
     <div class="five"><div class="fcolm">${done}${cost}${photos}</div><div class="fcolm">${where}${worth}${rsum}</div></div>
     <div class="levelhd"><h2>What happened, in order</h2></div>
     <p class="mnote">Under each step: where it comes from, and whether AI read it, a rule checked it, or a person checked it.</p>${steps}
@@ -2615,6 +2615,20 @@ function render(w) {
     <p class="mnote">Something wrong on this page? <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>. Quote job number ${esc(w.job)}.</p>
   </div></section>`;
 }
+// display description shown as the heading; the official title stays below as the evidence (CONTEXT.md step 6)
+function offB(w) {
+  if (!w.official) return '';
+  const o = w.official, ps = w.parts || [];
+  const pk = ps.length ? `<div class="box offb"><h3 class="mh" style="margin-top:0">Included in this package · ${ps.length} works</h3>`
+    + `<ol class="offl">${ps.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>`
+    + (ps.length > 3 ? `<button type="button" class="btn sm offall">Show all ${ps.length}</button>` : '') + '</div>' : '';
+  const cut = o.length > 300 ? o.slice(0, 240).replace(/\s+\S*$/, '') + '…' : '';
+  return pk + `<div class="box offb"><h3 class="mh" style="margin-top:0">Official work description</h3>`
+    + (cut ? `<p class="offt">${esc(cut)}</p><details class="offd"><summary>Show full official description</summary><p class="offt">${esc(o)}</p></details>`
+           : `<p class="offt">${esc(o)}</p>`) + '</div>';
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.offall'); if (!b) return;
+  b.parentNode.querySelectorAll('.offl li[hidden]').forEach(li => { li.hidden = false; }); b.remove(); });
 const main = document.getElementById('main'), cache = {};
 function go() {
   const key = decodeURIComponent(location.hash.slice(1)); if (!key) return;

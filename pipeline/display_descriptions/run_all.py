@@ -28,6 +28,7 @@ import csv
 import glob
 import json
 import os
+import re
 import sys
 import threading
 from collections import Counter
@@ -46,7 +47,10 @@ PARALLEL = int(os.environ.get("PARALLEL", "4"))
 BATCH_CHARS = 6000          # official-title characters per request
 PRICE = (0.10, 0.40)        # Gemini Flash-Lite list price, USD per million tokens (in, out), as in other runs
 TEST_N = {"shorten": 25, "package": 15}
-PASSES = ["redo", "redo2"]          # second and third passes, in order
+PASSES = ["redo", "redo2", "redo3"]          # later text-cleanup passes, in order
+CORRECTIONS = HERE / "corrections_all.json"
+REVIEW_SCOPE = HERE / "review_scope_215.json"
+REVIEWS = HERE / "reviews.json"   # human review batches: who approved which keys, how (never regenerated)
 
 PROMPT = """You write short labels for public works in Bengaluru, for citizens on a public website.
 For each work below you get its official title (and, for a package, the works it lists).
@@ -213,34 +217,102 @@ def tie_break_keys():
     return out
 
 
+def without_package_suffix(s):
+    """Remove a final package identifier; retain it later only when it distinguishes equal labels."""
+    return re.sub(r",?\s+packages?\s+[A-Za-z0-9 -]+$", "", s or "", flags=re.I).strip()
+
+
+def job_financial_year(job):
+    """The public job code's middle field is its financial-year start (23 -> 2023-24)."""
+    m = re.fullmatch(r"(?:o)?\d{3}-(\d{2})-\d{6}", job or "")
+    if not m:
+        return ""
+    y = int(m.group(1))
+    return f"20{y:02d}-{(y + 1) % 100:02d}"
+
+
 def build_records():
     pilot = pilot_text()
     state = load_state()
+    corrections = json.loads(CORRECTIONS.read_text(encoding="utf8")) if CORRECTIONS.exists() else {}
+    review_scope = set(json.loads(REVIEW_SCOPE.read_text(encoding="utf8"))["keys"])
     tie = tie_break_keys()
     keys = {x["key"] for x in json.loads(TARGETS.read_text(encoding="utf8"))}
+    works = site_works()
+
+    def chosen(x):
+        t = x["title"]
+        if x["kind"] == "reuse":
+            return D.clean_title(t), [], "official", "unchecked"
+        if x["key"] in corrections:
+            c = corrections[x["key"]]
+            return c["d"], c.get("components") or [], "edited", "reviewed"
+        if x["key"] in pilot:
+            p = pilot[x["key"]]
+            return (p["d"], p.get("components") or [],
+                    "edited" if p.get("by") == "mridhula" else "generated",
+                    "reviewed" if p.get("by") == "mridhula" else "unchecked")
+        if x["key"] in state:
+            s = state[x["key"]]
+            return (s.get("display_description") or "").strip(), s.get("components") or [], "generated", "unchecked"
+        return "", [], "missing", "unchecked"
+
+    selected = {}
+    for w in works:
+        x = target_of(w)
+        selected[x["key"]] = list(chosen(x))
+
+    # A person's approval (reviews.json) turns generated text into reviewed text, batch by batch.
+    reviewed_by = {}
+    if REVIEWS.exists():
+        for b in json.loads(REVIEWS.read_text(encoding="utf8")).get("batches", []):
+            for k in b["keys"]:
+                reviewed_by.setdefault(k, f"{b['reviewer']}, {b['date']}: {b['method']}")
+    for k, v in selected.items():
+        if v[2] == "generated" and k in reviewed_by:
+            v[3] = "reviewed"
+
+    # A package identifier is administrative noise unless it is the only detail
+    # separating two otherwise identical labels.
+    package_bases = Counter(without_package_suffix(v[0]).lower() for v in selected.values() if v[0])
+    package_distinguish = set()
+    for k, v in selected.items():
+        if k not in review_scope:
+            continue
+        base = without_package_suffix(v[0])
+        if base != v[0] and package_bases[base.lower()] == 1:
+            v[0] = base
+        elif base != v[0] and package_bases[base.lower()] > 1:
+            package_distinguish.add(k)
+
+    # Recurring annual works legitimately share a plain-language description.
+    # The work code supplies a factual financial-year tie-breaker for the label.
+    duplicates = D.repeated_labels({k: v[0] for k, v in selected.items() if v[0]})
+    for w in works:
+        if w["key"] not in review_scope or w["key"] not in duplicates:
+            continue
+        fy = job_financial_year(w["job"])
+        if fy:
+            selected[w["key"]][0] += f" for {fy}"
+
     recs = []
-    for w in site_works():
+    for w in works:
         x = target_of(w)
         if RUN == "test" and x["key"] not in keys:
             continue
         t, flags, comp_disp = x["title"], list(D.count_flags(x["title"])), []
         if x["component_status"] == "extraction_failed":
             flags.append("components listed but not extracted")
-        if x["kind"] == "reuse":
-            disp, src, rev = D.clean_title(t), "official", "unchecked"
-        elif x["key"] in pilot:
+        disp, comp_disp, src, rev = selected[x["key"]]
+        if x["key"] in pilot:
             p = pilot[x["key"]]
-            disp, comp_disp = p["d"], p.get("components") or []
-            src, rev = ("edited", "reviewed") if p.get("by") == "mridhula" else ("generated", "unchecked")
             if p.get("flag"):
                 flags.append(p["flag"])
         elif x["key"] in state:
             s = state[x["key"]]
-            disp, comp_disp, src, rev = (s.get("display_description") or "").strip(), s.get("components") or [], "generated", "unchecked"
             if s.get("confidence") == "low":
                 flags.append("model unsure: " + (s.get("note") or "no reason given"))
-        else:
-            disp, src, rev = "", "missing", "unchecked"
+        if src == "missing":
             flags.append("no description yet")
         if src in ("generated", "edited"):
             n = D.word_count(disp)
@@ -248,14 +320,21 @@ def build_records():
                 flags.append("empty description")
             elif n > D.MAX_WORDS:
                 flags.append(f"{n} words, over the {D.MAX_WORDS}-word maximum")
-            if comp_disp and len(comp_disp) != len(x["listed"]):
+            if comp_disp and not x["listed"]:
+                # The model sometimes inferred components from an unnumbered title.
+                # Keep the safe summary, but do not publish components that cannot be
+                # paired with exact source clauses.
+                comp_disp = []
+            elif comp_disp and len(comp_disp) != len(x["listed"]):
                 flags.append(f"{len(comp_disp)} component labels for {len(x['listed'])} listed works")
                 comp_disp = []
             for text in [disp] + comp_disp:
                 bad = D.unsupported_names(text, t)
                 if bad:
                     flags.append("check spelling, not in the official title: " + ", ".join(bad))
-            flags += D.display_problems(disp, t, x["kind"] == "package", x["key"] in tie)
+            flags += D.display_problems(disp, t, x["kind"] == "package",
+                                        x["key"] in tie or x["key"] in duplicates or
+                                        x["key"] in package_distinguish)
         recs.append({
             "key": x["key"], "job": x["job"], "sector": x["sector"], "kind": x["kind"],
             "display_description": disp, "official_title": t,
@@ -265,6 +344,7 @@ def build_records():
             "package_components": [{"n": i + 1, "official": c, "display": comp_disp[i] if comp_disp else None}
                                    for i, c in enumerate(x["listed"])],
             "description_source": src, "review_status": rev,
+            **({"reviewed_by": reviewed_by[x["key"]]} if rev == "reviewed" and x["key"] in reviewed_by else {}),
             "needs_review": bool(flags), "review_note": " | ".join(flags),
             "publishable": D.publishable({"description_source": src, "review_status": rev}),
             **({k: state[x["key"]][k] for k in ("model", "prompt_sha", "pass") if k in state.get(x["key"], {})}),

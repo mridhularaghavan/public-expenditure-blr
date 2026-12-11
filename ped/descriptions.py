@@ -49,12 +49,12 @@ ADMIN = [
     (r"\b20\d\d\s*-\s*\d{2,4}\b|\bfor the year\b", "financial year"),
     (r"\bsurrounding areas?\b", "surrounding area"),
     (r"\bimprovements?\s+(to|of)\b", "improvements to"),
-    (r"\bproviding\b|\binstallation\b|\bupgradation\b|\baccessories\b|\berection\b", "procedural verb"),
+    (r"\bproviding\b|\binstallation\b|\bupgradation\b|\berection\b", "procedural verb"),
     (r"\bhorticulture works\b", "department term"),
     (r"\bvide\b|\bg\.?\s*o\.?\b|\bsl\.?\s*no\b|\baction plan\b", "order reference"),
     (r"\bpackage\b|\bpkg\b", "package name"),
     (r"\b(sub[- ]?)?division\b|\bzone\b", "office area"),
-    (r"&", "ampersand"),
+    (r"(?<!\S)&|&(?!\S)", "ampersand"),
 ]
 
 _COUNT = re.compile(r"(\d{1,2})\s*works?\b", re.I)
@@ -93,7 +93,14 @@ def reusable(t: str) -> bool:
 # ---------- counts ----------
 def stated_counts(t: str) -> list[int]:
     """Every "N works" the title states (a title may join two packages)."""
-    return [int(m.group(1)) for m in _COUNT.finditer(t or "")]
+    out = []
+    for m in _COUNT.finditer(t or ""):
+        # "Annexure-09 Works Sl no.83 to 102 (20 works)" states 20 works;
+        # Annexure-09 is a document label, not a second nine-work count.
+        if "annexure" in (t or "")[max(0, m.start() - 18):m.start()].lower():
+            continue
+        out.append(int(m.group(1)))
+    return out
 
 
 def stated_total(t: str) -> int | None:
@@ -106,7 +113,13 @@ def stated_total(t: str) -> int | None:
     if len(st) == 1:
         return st[0]
     big = max(st)
-    return big if st.count(big) == 1 and big == sum(st) - big else None
+    if st.count(big) == 1 and big == sum(st) - big:
+        return big
+    # A record can explicitly join two packages, each with its own count.
+    # In that case the record total is the sum of the package counts.
+    if len(re.findall(r"\bpackage\b", t or "", re.I)) >= 2:
+        return sum(st)
+    return None
 
 
 def go_serials(t: str) -> list[int]:
@@ -225,15 +238,11 @@ def component_status(t: str) -> str | None:
 def count_flags(t: str) -> list[str]:
     """Reasons a package title needs a person to look at its structure."""
     st, comp, flags = stated_counts(t), components(t), []
-    if kind(t) == "package" and not is_multi(t):
-        flags.append("implicit multi-work record (" + "; ".join(implicit_signals(t)) + "); count uncertain")
     if len(st) > 1 and stated_total(t) is None:
         flags.append(f"title states several counts and no total that matches them ({' + '.join(map(str, st))} works)")
     tot = stated_total(t)
     if tot is not None and comp and tot not in (len(comp), sum(_component_count(c) for c in comp)):
         flags.append(f"title says {tot} works, {len(comp)} listed")
-    for i, j in duplicate_pairs(comp):
-        flags.append(f"listed works {i} and {j} read almost the same")
     return flags
 
 
@@ -256,7 +265,8 @@ def unsupported_names(display: str, official: str) -> list[str]:
             continue
         nxt = words[i + 1].lower() if i + 1 < len(words) else ""
         prv = words[i - 1].lower()
-        if lw + nxt in offs or prv + lw in offs or lw in joined:
+        joined_to_stopword = any(x.endswith(lw) and x[:-len(lw)] in _STOP for x in off)
+        if lw + nxt in offs or prv + lw in offs or lw in joined or joined_to_stopword:
             continue
         bad.append(w)
     return bad
@@ -266,7 +276,7 @@ def unsupported_names(display: str, official: str) -> list[str]:
 # area of the work ("across the East zone"); a ward number may stay when the title names no place.
 BANNED_IN_DISPLAY = ("ward number", "financial year", "surrounding area", "improvements to", "procedural verb",
                      "department term", "order reference", "package name", "ampersand")
-_NOT_PLACE = GENERIC | {"no", "nos", "sub", "division", "and", "the", "led", "cc", "rcc", "swd", "ug"}
+_NOT_PLACE = GENERIC | {"no", "nos", "sub", "division", "and", "the", "led", "cc", "rcc", "swd", "ug", "ab"}
 
 
 def _names_a_place(display: str) -> bool:
@@ -274,7 +284,7 @@ def _names_a_place(display: str) -> bool:
     return any(w[0].isupper() and w.lower() not in _NOT_PLACE for w in words[1:])
 
 
-TIE_BREAKERS = ("package name", "financial year")
+TIE_BREAKERS = ("package name", "financial year", "ward number")
 
 
 def display_problems(display: str, official: str, is_package: bool = False, distinguishing: bool = False) -> list[str]:

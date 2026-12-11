@@ -50,6 +50,27 @@ D = json.loads(m.group(2))
 wjob = {w[0]: i for i, w in enumerate(D['W'])}  # her mapped works (geometry)
 
 works = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(SITE / 'work/*.json')))]
+# Display descriptions (CONTEXT.md publication step 6, Mridhula 11 Dec 2026): the site shows a work's short
+# display description only when ped/descriptions.py publishable() allows it (official text, or reviewed).
+# Otherwise the official title, as before. The official title always stays on the work's page and in search.
+from ped import descriptions as DS_  # noqa: E402
+DDF = HERE.parent / 'pipeline/display_descriptions/display_descriptions_all.json'
+DDR = {r['key']: r for r in json.loads(DDF.read_text(encoding='utf8'))['works']} if DDF.exists() else {}
+
+
+def SHOWN(w):
+    r = DDR.get(w['key'])
+    return r['display_description'] if r and r['display_description'] and DS_.publishable(r) else w['title']
+
+
+def PARTS(w):
+    r = DDR.get(w['key'])
+    if not r or SHOWN(w) == w['title']:
+        return []
+    ps = [c['display'] for c in r.get('package_components') or []]
+    return ps if ps and all(ps) else []
+
+
 ctr = sorted({w['contractor'] for w in works if w['contractor']})
 ci = {c: i for i, c in enumerate(ctr)}
 fw, ext, idx = [], {}, {}
@@ -68,9 +89,10 @@ for w in works:
     except (TypeError, ValueError):
         num = 0
     idx[w['key']] = len(fw)
-    fw.append([w['job'], w['title'], sch, num, ci.get(w['contractor'], -1), '',
+    fw.append([w['job'], SHOWN(w), sch, num, ci.get(w['contractor'], -1), '',
                w['paid_rs'], STC[w['status']], 0, wjob.get(w['job'], -1), '',
-               SEC.get(w['sector'], 'Other works'), w['key'].replace('~', '_'), places.get(w['key'], [])])
+               SEC.get(w['sector'], 'Other works'), w['key'].replace('~', '_'), places.get(w['key'], []),
+               w['title'] if SHOWN(w) != w['title'] else 0])
     if w.get('dlp_to'):
         ext[w['job']] = [0, '', w['dlp_to']]
 
@@ -106,6 +128,8 @@ rep("k.paid=s?Math.max(s.pg,k.gross):k.gross;k.fin=s?s.fin:k.stage===0;\n  "
     "k.dlpS=x&&x[2]?(x[2]>=TODAY?'a':'e'):'u';k.dlpEnd=x&&x[2]?x[2]:'';k.sch=scheme(k.n);k.sec=sector(k.n);return k})",
     "k.paid=k.gross;\n  "
     "k.dlpS=x&&x[2]?(x[2]>=TODAY?'a':'e'):'u';k.dlpEnd=x&&x[2]?x[2]:'';k.fin=k.stage!==1;k.sch=scheme(k.n);k.sec=r[11];return k})")
+# display descriptions: k.n is the shown text; k.on the official title (scheme is read from it; search matches both)
+rep("k.fin=k.stage!==1;k.sch=scheme(k.n);k.sec=r[11];", "k.fin=k.stage!==1;k.on=r[14]||r[1];k.sch=scheme(k.on);k.sec=r[11];")
 # status words: our site's three labels (ped-map/site/ui.js), not "Completed" for every paid work
 STL = "['Completed','Completed, repair period running','Paid, completion not recorded'][k.stage]"
 rep("<span class=\"st '+(k.fin?'paid':'run')+'\">'+(k.fin?'Completed':'Ongoing')+'</span>",
@@ -329,7 +353,8 @@ def slim(w):
     docs = [d for d in w.get('documents') or [] if not d.get('looks_empty')]
     assert not any(d.get('slot') in ('WO-11', 'WO-12', 'WO-13') for d in docs)  # never publish contractor PAN/GST papers
     ow = w.get('old_ward') or {}
-    return {'job': w['job'], 'title': w['title'], 'lake': w.get('lake'), 'sector': w['sector'], 'status': w['status'],
+    return {'job': w['job'], 'title': SHOWN(w), 'lake': w.get('lake'),
+            **({'official': w['title'], 'parts': PARTS(w)} if SHOWN(w) != w['title'] else {}), 'sector': w['sector'], 'status': w['status'],
             'contractor': w.get('contractor'), 'cut': w.get('contractor_cut'), 'cfrom': w.get('contractor_from'),
             'paid': w['paid_rs'], 'bills': w.get('bills'), 'unpaid': w.get('unpaid_bills'), 'finish': w.get('finish'),
             'dlp_to': w.get('dlp_to'), 'dlp_src': w.get('dlp_source'),
@@ -523,7 +548,7 @@ function journey(w, by) {
 const lv = (ic, t, h, body, open) => `<details class="lv2"${open ? ' open' : ''}><summary><span class="ti">${icon(ic)}</span><b>${esc(t)}</b><span class="h">${esc(h)}</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary><div class="body">${body}</div></details>`;
 const rsay = r => (r[0] ? 'Read by AI from a document' : 'Taken from an official table') + '; ' + (r[1] ? 'checked by a rule' : 'not checked by a rule') + '; ' + (r[2] ? 'checked by a person' : 'not checked by a person') + '.';
 function render(w) {
-  const by = byOf(w), cat = catOf(w.title), kind = kindOfCat(cat, w.title).kind, fin = w.ev.some(e => e.type === 'bill' && e.date && /final/i.test(e.label || ''));
+  const by = byOf(w), cat = catOf(w.official || w.title), kind = kindOfCat(cat, w.official || w.title).kind, fin = w.ev.some(e => e.type === 'bill' && e.date && /final/i.test(e.label || ''));
   const ow = w.ow || [], key0 = illoKey(kind, cat);
   const done = `<div class="fact"><span class="k">${icon('i-road')}What was done</span><p class="line">${esc(CATS[cat][0])}, going by the name of the work. ${ev('int', 'Read from the name of the work only')}</p><p class="sub">What was actually built, how much and in which layers is in the work's Schedule B and Measurement Book, which we have not read. ${ev('nv')}</p>${illo(key0)}</div>`;
   const cost = `<div class="fact money"><span class="k">${icon('i-rupee')}What it cost</span><p class="big">${esc(rupees(w.paid))}</p><p class="sub">in ${plural(w.bills || 0, 'bill')}, gross${fin ? '; the final bill is among them' : '; no final bill yet'}${w.unpaid ? `; plus ${plural(w.unpaid, 'bill')} raised but not yet paid` : ''}. Bill data to 31 Oct 2026.</p></div>`;
@@ -555,7 +580,7 @@ function render(w) {
     + `<div class="rlater" hidden><p class="rscore"><b>3.8</b> <span class="rst" aria-label="3.8 of 5">★★★★<i>★</i></span> · rated by 12 residents</p><p class="rq">“Residents who rated this work say the road surface is smooth, but drains overflow near the bus stop after rain.”</p><p class="fine">Summarised by AI, checked by our team · Ratings to 30 Nov 2026</p><p class="fine rex">Example, not real ratings.</p></div></div>`;
   return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc((w.lake ? w.lake + ': ' : '') + w.title)}</h1>
       <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband') + `<section class="page wrap"><div class="inner">
-    ${journey(w, by)}
+    ${offB(w)}${journey(w, by)}
     <div class="five"><div class="fcolm">${done}${cost}${photos}</div><div class="fcolm">${where}${worth}${rsum}</div></div>
     <div class="levelhd"><h2>What happened, in order</h2></div>
     <p class="mnote">Under each step: where it comes from, and whether AI read it, a rule checked it, or a person checked it.</p>${steps}
@@ -569,6 +594,20 @@ function render(w) {
     <p class="mnote">Something wrong on this page? <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>. Quote job number ${esc(w.job)}.</p>
   </div></section>`;
 }
+// display description shown as the heading; the official title stays below as the evidence (CONTEXT.md step 6)
+function offB(w) {
+  if (!w.official) return '';
+  const o = w.official, ps = w.parts || [];
+  const pk = ps.length ? `<div class="box offb"><h3 class="mh" style="margin-top:0">Included in this package · ${ps.length} works</h3>`
+    + `<ol class="offl">${ps.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>`
+    + (ps.length > 3 ? `<button type="button" class="btn sm offall">Show all ${ps.length}</button>` : '') + '</div>' : '';
+  const cut = o.length > 300 ? o.slice(0, 240).replace(/\s+\S*$/, '') + '…' : '';
+  return pk + `<div class="box offb"><h3 class="mh" style="margin-top:0">Official work description</h3>`
+    + (cut ? `<p class="offt">${esc(cut)}</p><details class="offd"><summary>Show full official description</summary><p class="offt">${esc(o)}</p></details>`
+           : `<p class="offt">${esc(o)}</p>`) + '</div>';
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.offall'); if (!b) return;
+  b.parentNode.querySelectorAll('.offl li[hidden]').forEach(li => { li.hidden = false; }); b.remove(); });
 const main = document.getElementById('main'), cache = {};
 function go() {
   const key = decodeURIComponent(location.hash.slice(1)); if (!key) return;
@@ -587,7 +626,9 @@ document.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape') { try { const x = parent.document.getElementById('wpx'); if (x && parent.document.getElementById('fbm').hidden) x.click(); } catch (z) {} } });
 """
 GLUE = GLUE.replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False)).replace('@@WPATH@@', json.dumps(WPATH))
-XCSS = ('.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}'
+XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin:6px 0 8px;padding-left:22px}.offl li{margin:4px 0;line-height:1.4}'
+        '.offd summary{cursor:pointer;font-weight:700;margin-top:8px}'
+        '.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}'
   '.wev::before{content:"";position:absolute;left:-29px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink)}.wev-bill::before{background:#fff}'
   '.wev-date{font-size:12.5px;font-weight:700;color:var(--ink-2)}.wev-dur{font-weight:600;color:#1F5F3A;margin-left:4px}.wev-label{font-size:15px}.wev-pkg{font-size:11px;font-weight:700;background:#FFF7C7;padding:1px 6px}'
   '.wev-note{font-size:13px;color:var(--muted)}.wev-bar{display:block;height:6px;background:var(--yellow);border:1px solid rgba(11,15,20,.3);margin-top:4px;max-width:100%}.wev-src{font-size:13px}.wev-rv{font-size:12px;color:var(--muted)}'
@@ -1148,5 +1189,7 @@ if os.environ.get('PED_PROTO'):
         '#pcard .pcv{border:0;border-radius:10px;background:#1E1C1A;color:#fff;font:400 16px var(--disp);padding:8px 16px;cursor:pointer}'
         '@media(max-width:700px){#pcard{width:280px}#pcard .pcd{-webkit-line-clamp:2;font-size:14px}#pcard .pch h4{font-size:19px}#pcard dl div{grid-template-columns:100px 1fr;font-size:13.5px;padding:5px 0}}')
 
+# display descriptions: search also matches the official title (kept last: earlier steps match the original line)
+rep("(k.n+' '+k.ct+' '+k.j)", "(k.n+' '+k.on+' '+k.ct+' '+k.j)")
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))

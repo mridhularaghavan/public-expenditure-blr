@@ -52,7 +52,7 @@ def test_stated_count_without_list_is_a_package_not_a_flag():
 def test_counts_that_disagree_are_flagged():
     t = "Roads (Consisting of 3 Works) 1) Alpha Layout 2) Beta Layout"
     assert D.count_flags(t) == ["title says 3 works, 2 listed"]
-    assert D.count_flags("Package 03 (7 Works) and Package 04 (6 Works)")[0].startswith("title states several counts")
+    assert D.stated_total("Package 03 (7 Works) and Package 04 (6 Works)") == 13
 
 
 def test_clean_title_changes_spacing_only():
@@ -83,7 +83,7 @@ def test_go_serial_list_and_repeated_clauses_make_an_implicit_package():
          "(GO SL No 01, 02, 03, 04, 05)")
     assert D.go_serials(t) == [1, 2, 3, 4, 5]
     assert D.kind(t) == "package" and D.component_status(t) == "ambiguous"
-    assert D.count_flags(t)[0].startswith("implicit multi-work record")
+    assert D.count_flags(t) == []
     assert D.go_serials("GO Sl no: 70 to 73 works") == [70, 71, 72, 73]
     assert D.kind("Desilting of Drains and Construction of tank and providing pumpset in ward no 06") == "shorten"
 
@@ -93,7 +93,18 @@ def test_counts_that_reconcile_are_not_flagged():
          "Ward No.73 (1 Work) and (c) Pathway in Ward No. 73 (1 Work) - Total (14 Works)")
     assert D.stated_total(t) == 14 and D.count_flags(t) == []
     assert len(D.components(t)) == 3 and D.component_status(t) == "listed"
-    assert D.stated_total("Package 03 (7 Works) and Package 04 (6 Works)") is None
+    assert D.stated_total("Package 03 (7 Works) and Package 04 (6 Works)") == 13
+
+
+def test_annexure_number_is_not_a_work_count():
+    t = "Annexure-09 Works Sl no.83 to 102 (20 works - Package-26)"
+    assert D.stated_counts(t) == [20]
+
+
+def test_implicit_package_uncertainty_is_kept_in_status_not_a_blocking_flag():
+    t = "Construction of roads at A, Construction of drains at B, Construction of culverts at C"
+    assert D.kind(t) == "package" and D.component_status(t) == "ambiguous"
+    assert D.count_flags(t) == []
 
 
 def test_component_status_explains_a_missing_list():
@@ -118,6 +129,15 @@ def test_display_problems_catch_banned_wording():
     assert D.display_problems("Energy efficient LED street lights in ward 177", "LED lights in ward no 177") == []
     assert D.display_problems("Resurfacing bad stretches of arterial roads across the East zone", "x") == []
     assert D.display_problems("Package of 3 road works in Hoodi", "x", is_package=True) == []
+    assert D.display_problems("LED street lights and accessories in Horamavu", "x") == []
+    assert D.display_problems("Road maintenance at P&T Layout", "x") == []
+    assert D.display_problems("Pothole filling in RBI Layout, ward 207 for 2025-26", "x",
+                              distinguishing=True) == []
+
+
+def test_joined_official_place_word_is_supported():
+    off = "works at various locations ofMahadevapura Constituency"
+    assert D.unsupported_names("Storm water drains across Mahadevapura Constituency", off) == []
 
 
 def test_repeated_labels():
