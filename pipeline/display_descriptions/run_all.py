@@ -8,7 +8,8 @@
     RUN=all  python3 pipeline/display_descriptions/run_all.py redo      list the descriptions that break a rule
                                                                         or share a label -> targets_redo.json
     RUN=redo python3 pipeline/display_descriptions/run_all.py run       ask again with the problem named
-    RUN=all  python3 pipeline/display_descriptions/run_all.py merge     state_redo.json answers replace state_all.json
+    RUN=all  python3 pipeline/display_descriptions/run_all.py merge     later passes replace earlier answers
+    REDO=redo2 RUN=all ... redo, then RUN=redo2 ... run                 a further pass on what is still broken
 
 Run from the ped-map folder. Text only: no downloads. Model: ped/models.py FLASH_LITE
 (GEMINI_MODEL=<id> to override for one run; each record stamps the model and prompt).
@@ -45,6 +46,7 @@ PARALLEL = int(os.environ.get("PARALLEL", "4"))
 BATCH_CHARS = 6000          # official-title characters per request
 PRICE = (0.10, 0.40)        # Gemini Flash-Lite list price, USD per million tokens (in, out), as in other runs
 TEST_N = {"shorten": 25, "package": 15}
+PASSES = ["redo", "redo2"]          # second and third passes, in order
 
 PROMPT = """You write short labels for public works in Bengaluru, for citizens on a public website.
 For each work below you get its official title (and, for a package, the works it lists).
@@ -152,7 +154,7 @@ def ask(batch):
               **({"stated_total": x["stated_total"]} if x["kind"] == "package" else {}),
               **({"listed": x["listed"]} if x["listed"] else {}),
               **({k: x[k] for k in ("previous", "problems", "same_label_as") if x.get(k)})} for x in batch]
-    prompt = (PROMPT_REDO if RUN == "redo" else PROMPT) + json.dumps(items, ensure_ascii=False, indent=0)
+    prompt = (PROMPT_REDO if RUN.startswith("redo") else PROMPT) + json.dumps(items, ensure_ascii=False, indent=0)
     rec, ti, to = ask_json([], prompt, client=ec.client, max_tokens=12000)
     return rec, ti, to, models.last_stamp()
 
@@ -189,18 +191,32 @@ def cmd_run():
 
 
 def load_state():
-    """state_{RUN}.json; for RUN=all the second pass (state_redo.json) replaces first answers."""
+    """state_{RUN}.json; for RUN=all each later pass (state_redo.json, state_redo2.json) replaces earlier answers."""
     state = json.loads(STATE.read_text(encoding="utf8")) if STATE.exists() else {}
-    redo = HERE / "state_redo.json"
-    if RUN == "all" and redo.exists():
-        for k, v in json.loads(redo.read_text(encoding="utf8")).items():
-            state[k] = {**v, "pass": 2}
+    if RUN == "all":
+        for i, name in enumerate(PASSES):
+            f = HERE / f"state_{name}.json"
+            if f.exists():
+                for k, v in json.loads(f.read_text(encoding="utf8")).items():
+                    state[k] = {**v, "pass": i + 2}
     return state
+
+
+def tie_break_keys():
+    """Works whose label was the same as another's in an earlier pass (package number or year may stay)."""
+    out = set()
+    for name in PASSES:
+        f = HERE / f"targets_{name}.json"
+        if f.exists():
+            out |= {x["key"] for x in json.loads(f.read_text(encoding="utf8"))
+                    if any(p.startswith("same label") for p in x.get("problems", []))}
+    return out
 
 
 def build_records():
     pilot = pilot_text()
     state = load_state()
+    tie = tie_break_keys()
     keys = {x["key"] for x in json.loads(TARGETS.read_text(encoding="utf8"))}
     recs = []
     for w in site_works():
@@ -239,7 +255,7 @@ def build_records():
                 bad = D.unsupported_names(text, t)
                 if bad:
                     flags.append("check spelling, not in the official title: " + ", ".join(bad))
-            flags += D.display_problems(disp, t, x["kind"] == "package")
+            flags += D.display_problems(disp, t, x["kind"] == "package", x["key"] in tie)
         recs.append({
             "key": x["key"], "job": x["job"], "sector": x["sector"], "kind": x["kind"],
             "display_description": disp, "official_title": t,
@@ -282,7 +298,9 @@ def cmd_redo():
                  same_label_as=[by[o]["official_title"][:200] for o in r.get("same_label_as", [])][:6])
         todo.append(x)
     todo.sort(key=lambda x: (x["previous"].lower(), x["key"]))      # a repeated group goes in one request
-    out = HERE / "targets_redo.json"
+    out = HERE / f"targets_{os.environ.get('REDO', 'redo')}.json"
+    assert out.name != "targets_redo.json" or not (HERE / "state_redo.json").exists(), \
+        "pass 2 already ran: build the next pass with REDO=redo2"
     out.write_text(json.dumps(todo, ensure_ascii=False, indent=1), encoding="utf8")
     print("redo targets", len(todo), "->", out.name)
     print(Counter(p.split(":")[0].split(" as ")[0] for x in todo for p in x["problems"]))

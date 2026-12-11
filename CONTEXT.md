@@ -30,6 +30,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   | `privacy.py` | slots and papers never published |
   | `crosswalk.py` | old ward (198/225/243) → 2025 ward, by polygon area (xw-v1, 11 Dec 2026) |
   | `allocation.py` | where each rupee lands: ward share, city-wide office or unallocated (11 Dec 2026) |
+  | `descriptions.py` | a work's display description: reuse, shorten or package; review status (11 Dec 2026) |
 - **Folder tidy-up:** plan and status in `docs/folder-structure.md`. Moves 1–2
   done; move 3 partly done, then paused (moving scripts people run changes
   their commands). How to contribute: `docs/contributing.md`.
@@ -180,7 +181,37 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
 5. Support a **possible review/approval step before public publication**. The
    exact gate, reviewers and approval granularity are still to be agreed. Do
    not assume wiki visibility means human approval or automatic publication.
-6. The public site consumes the records cleared for publication under the
+6. **Display descriptions before publishing (Mridhula, 11 Dec 2026).** Every
+   extraction or new work list goes through this step before the public site
+   uses it. Rule code: `ped/descriptions.py`.
+   - Keep the official title unchanged. It is the evidence.
+   - Each work gets a `display_description`, the label the site shows.
+   - Reuse a title only when it is already concise and natural: under 100
+     characters, 12 words at most, and no administrative wording (ward
+     numbers, financial years, "surrounding area", "improvements to",
+     "providing", order references, package names, office areas, "&").
+     "Maintenance of Begur Lake" is the model. Spacing cleaned only.
+   - Every other single-work title: write a description. Aim for 8–12 words;
+     15 is the maximum, not a target.
+   - Multi-work title: write a package summary and list its component works.
+     Signals: "N works", a numbered or lettered list, a list of GO serial
+     numbers, or one work clause repeated 3+ times. The word "package" alone
+     does not make a multi-work title. Counts that add up (12 + 1 + 1 = 14)
+     are not a flag.
+   - Each package carries a component status: listed, not listed in the
+     title, extraction failed, ambiguous, or possible duplicates. Never a
+     blank without a reason.
+   - Spell places as the official title does. Correct a spelling only from an
+     authoritative place-name list; the generator never guesses.
+   - When a summary names only some of many places, say so ("… and nearby
+     areas").
+   - Two works must not share a label. When nothing else in the title tells
+     them apart, a package number or year may stay as the tie-breaker
+     ("…, package 4", "… for 2024-25") (Mridhula, 11 Dec 2026).
+   - Unclear, or a low-confidence summary: flag it for human review.
+   - A generated description reaches the site only when `review_status` is
+     `reviewed`. Hand edits go in a corrections file, never in regenerated output.
+7. The public site consumes the records cleared for publication under the
    agreed process. Keep raw extraction separate from public-ready output.
 
 ## What the project is

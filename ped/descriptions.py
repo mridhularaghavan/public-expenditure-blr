@@ -274,12 +274,19 @@ def _names_a_place(display: str) -> bool:
     return any(w[0].isupper() and w.lower() not in _NOT_PLACE for w in words[1:])
 
 
-def display_problems(display: str, official: str, is_package: bool = False) -> list[str]:
-    """Rule breaks in a written description (CONTEXT.md step 6). Empty = none."""
+TIE_BREAKERS = ("package name", "financial year")
+
+
+def display_problems(display: str, official: str, is_package: bool = False, distinguishing: bool = False) -> list[str]:
+    """Rule breaks in a written description (CONTEXT.md step 6). Empty = none.
+    distinguishing: the work's label was the same as another work's; a package number or year
+    may then stay as the detail that tells them apart (Mridhula, 11 Dec 2026)."""
     s = re.sub(r"^Package of \d+\s*", "", display or "")
     found = [a for a in admin_terms(s) if a in BANNED_IN_DISPLAY]
     if is_package:
         found = [a for a in found if a != "package name"]
+    if distinguishing:
+        found = [a for a in found if a not in TIE_BREAKERS]
     if not _names_a_place(display):
         found = [a for a in found if a != "ward number"]
     return ["banned wording: " + ", ".join(found)] if found else []
