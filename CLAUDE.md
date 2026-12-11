@@ -105,6 +105,26 @@ every reply, every session.**
   site, the connector and the team files read its output. No layer may count
   ward totals or apply an overlap threshold itself. A new crosswalk version
   means re-running `pipeline/crosswalk/build_crosswalk.py`, never hand edits.
+- **The 10 m rule — one place only (11 Dec 2026, Mridhula).**
+  - **What:** an overlap between an old ward and a 2025 ward that is under
+    10 m wide on average gets no money. Its share goes to the old ward's
+    other pieces, in proportion to their area. Its row stays, for audit.
+  - **Why:** strips that narrow are map-drawing errors along shared borders,
+    not real land. Chosen after a sensitivity test (`data/crosswalk/METHOD.md`).
+  - **Where:** `ped/crosswalk.py` (`MIN_WIDTH_M`), crosswalk version xw-v2.
+    Output: `data/crosswalk/ward_crosswalk_xw-v2.csv` → team file
+    `15_ward_crosswalk.csv` (`mean_width_m`, `excluded_reason`,
+    `allocation_weight`) → `ped/allocation.py` → site and connector.
+  - **Do not reimplement or bypass it.** No other file may compare a width
+    with a number or hold its own copy of the crosswalk. The connector
+    (`web/api/_lib/ped_data.mjs`) reads the rule's result from
+    `15_ward_crosswalk.csv`; its `work_wards` tool reports it per work.
+  - **Any change to the rule must be checked in the site and the connector**
+    before it is committed: rebuild (`ped.build`), then ask the connector about
+    090-23-000007 and 001-23-000001. `tests/test_narrow_rule.py` fails if any
+    layer drifts. It also checks that `web/vercel.json` ships
+    `15_ward_crosswalk.csv`: without it the deployed connector cannot see the
+    rule (the cause of "no record of this rule", 11 Dec 2026).
 - **The release builder is not in `ped.build`.** After a data change, run
   `pipeline/build_processed.py` (on a temp copy first), then `ped.build`.
 
