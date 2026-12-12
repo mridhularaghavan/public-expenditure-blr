@@ -2,8 +2,30 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/internal", "destination": "/wiki/review", "permanent": true },
-    { "source": "/internal/catch-up", "destination": "/wiki", "permanent": true },
-    { "source": "/internal/:path*", "destination": "/wiki/:path*", "permanent": true }
+    {
+      "source": "/internal",
+      "destination": "https://public-expenditure-blr.vercel.app/wiki/review",
+      "permanent": true
+    },
+    {
+      "source": "/internal/catch-up",
+      "destination": "https://public-expenditure-blr.vercel.app/wiki",
+      "permanent": true
+    },
+    {
+      "source": "/internal/:path*",
+      "destination": "https://public-expenditure-blr.vercel.app/wiki/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/wiki",
+      "destination": "https://public-expenditure-blr.vercel.app/wiki",
+      "permanent": true
+    },
+    {
+      "source": "/wiki/:path*",
+      "destination": "https://public-expenditure-blr.vercel.app/wiki/:path*",
+      "permanent": true
+    }
   ]
 }

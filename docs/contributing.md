@@ -11,8 +11,8 @@ How to set up, build, check and change this project. Read
 
 | Site | Files | Note |
 |---|---|---|
-| https://public-expenditure-blr.vercel.app | `web/` | The live site, shared with everyone |
-| https://public-expenditure.vercel.app | `index.html`, `site/`, `wiki/`, `api/` | The older ward-first site, kept |
+| https://public-expenditure-blr.vercel.app | `web/` | The live site, shared with everyone. Team wiki at `/wiki` (`web/wiki/`), not linked |
+| https://public-expenditure.vercel.app | `index.html`, `site/`, `api/` | The older ward-first site, kept. `/wiki` links forward to the live site |
 
 ## 1. Set up (once)
 

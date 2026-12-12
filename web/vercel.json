@@ -18,6 +18,14 @@
     {
       "source": "/:corp(central|east|north|south|west)/:ward",
       "destination": "/index.html"
+    },
+    {
+      "source": "/wiki",
+      "destination": "/wiki/index.html"
+    },
+    {
+      "source": "/wiki/:page([a-z0-9-]+)",
+      "destination": "/wiki/:page.html"
     }
   ],
   "functions": {

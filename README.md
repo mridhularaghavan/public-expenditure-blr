@@ -136,8 +136,9 @@ See [`docs/contributing.md`](docs/contributing.md): setup, the build command, ch
 
 ```
 web/                    the live site (public-expenditure-blr); web/fill_ours.py fills it
+web/wiki/               the team wiki, at /wiki on the live site; not linked from it
 index.html  site/       the older ward-first site (public-expenditure)
-wiki/  api/             the team wiki and the "Ask about your ward" function (older site)
+api/                    the "Ask about your ward" function (older site)
 data/site/              BUILT: the older site reads it, web/ is filled from it; never edit by hand
 data/lists/             frozen lists (road job list v1) and hand-made overrides
 data/corrections/       hand fixes to model reads
