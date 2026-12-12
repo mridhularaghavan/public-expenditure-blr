@@ -666,7 +666,7 @@ function render2(w) {
     <p class="mnote">Listed with the bills on BBMP's server, under the names BBMP gave them. We have not checked what each file holds.</p>
     ${grp.map(([g, ds]) => `<div class="v2grp"><span class="v2gl">${esc(g)}</span><span class="v2gc">${chips(ds)}</span></div>`).join('')}</details>`;
   // snapshot (side)
-  const snap = `<aside class="box v2snap"><h2 class="v2h">Snapshot</h2>${(v.snap || []).map(([ic, k, val, line]) => `<div class="v2f"><span class="k">${icon(ic)}${esc(k)}</span><p class="v2v">${esc(val)}</p><p class="sub">${esc(line)}</p></div>`).join('')}</aside>`;
+  const snap = `<aside class="box v2snap">${(v.snap || []).map(([ic, k, val, line]) => `<div class="v2f"><span class="k">${icon(ic)}${esc(k)}</span><p class="v2v">${esc(val)}</p><p class="sub">${esc(line)}</p></div>`).join('')}</aside>`;
   const money = v.money ? `<div class="v2money"><span class="k">${icon('i-rupee')}Where the money came from</span><p class="v2bh">${esc(v.money[0])}</p><p>${esc(v.money[1])}</p><p class="sub">Budget head on the BBMP payment records.</p></div>` : '';
   const photo = 'https://tally.so/r/zEMJNg?job=' + encodeURIComponent(w.job);
   const acts = `<div class="v2acts">${v.xlsx ? `<a class="btn" href="${esc(v.xlsx)}" download>${icon('i-download')}Download Excel</a>` : ''}
@@ -675,15 +675,17 @@ function render2(w) {
     <a class="btn" href="${photo}" target="_blank" rel="noopener">${icon('i-camera')}Add a photo</a></div>
     <p class="rstars v2stars" role="group" aria-label="Rate the quality of this work" hidden>${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} of 5">★</button>`).join('')}</p>
     <p class="fine v2say" role="status"></p>`;
-  const desc = `<div class="box offb"><h3 class="mh" style="margin-top:0">Official work description</h3><ul class="offl">${(v.parts || [w.official || w.title]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}</div>` : '';
-  const rep = `<div class="box v2rep"><p><a href="https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx" target="_blank" rel="noopener">${icon('i-flag')}Report on Sahaaya (1533)</a> about the work itself.</p>
-    <p>Something wrong on this page? <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>. Quote job number ${esc(w.job)}.</p></div>`;
+  const desc = `<div class="offb v2desc"><h3 class="mh" style="margin-top:0">Official work description</h3><ul class="offl">${(v.parts || [w.official || w.title]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Reviewer's Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}${v.ask ? `<p class="line v2askl">${bold2(v.ask)}</p>` : ''}</div>` : '';
+  const ask = '';
+  const rep = `<div class="box v2rep"><h3 class="mh">Something wrong on this page?</h3><p>Quote job number ${esc(w.job)}.</p>
+    <p class="v2repb"><a class="btn v2prim" href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">${icon('i-flag')}Report an issue</a></p>
+    <p class="v2sah"><a href="https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx" target="_blank" rel="noopener">Report on Sahaaya (1533)</a> about the work itself.</p></div>`;
   return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc(w.title)}</h1>
       <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband')
     + `<section class="page wrap"><div class="inner"><div class="v2grid">
-      <div class="v2main">${desc}${note}${acts}<div class="v2tlbox">${strip}${tl}</div>${docs}${rep}</div>
-      <div class="v2side">${snap}${money}</div></div></div></section>`;
+      <div class="v2main">${desc}${acts}${note}${ask}<div class="v2tlbox">${strip}${tl}</div>${docs}${rep}</div>
+      <div class="v2side">${money}${snap}</div></div></div></section>`;
 }
 document.addEventListener('click', e => {
   const r = e.target.closest('.v2rate'); if (r) { const s = document.querySelector('.v2stars'); s.hidden = !s.hidden; r.setAttribute('aria-expanded', String(!s.hidden)); return; }
@@ -725,7 +727,7 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '.rstars button{border:0;background:none;padding:0 2px;font-size:28px;line-height:1;color:#C9C8C0;cursor:pointer}.rstars button:hover{color:#F2B705}'
   '.wanote{margin:6px 0 0;width:100%}.cta{flex-wrap:wrap}'
   # two-column work page (12 Dec 2026)
-  '.v2grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}.v2side{position:sticky;top:16px}'
+  '.v2grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}.v2side{position:static}'
   '.v2snap{padding:18px 20px}.v2h{font-size:18px;margin:0 0 6px}.v2f{border-top:1px solid var(--line);padding:10px 0}.v2f:first-of-type{border-top:0}'
   '.v2f .k,.v2money .k{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}'
   '.v2v{font-size:20px;font-weight:700;margin:2px 0}.v2f .sub,.v2money .sub{margin:0;font-size:13px;color:var(--muted)}'
@@ -748,9 +750,14 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '.v2docs .chev{margin-left:auto}.v2docs[open] .chev{transform:rotate(180deg)}.v2cnt{font-size:13px;color:var(--muted)}'
   '.v2grp{display:grid;grid-template-columns:150px 1fr;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:13px}.v2gl{font-weight:700}'
   '.v2gc{display:flex;flex-wrap:wrap;gap:6px}.v2chip{border:1px solid var(--line);padding:2px 8px;text-decoration:none;color:var(--ink);font-size:12.5px}.v2chip:hover{border-color:var(--ink)}'
+  '.v2askl{margin:10px 0 0!important;padding-top:10px;border-top:1px solid rgba(11,15,20,.15)}.v2desc{margin:0 0 14px}.v2desc .mh{margin-top:0}.v2ai{margin:0 0 8px;font-size:14.5px}.v2acts{margin:0 0 14px!important}'
+  '.v2money{padding:4px 4px 16px!important;margin:0 0 14px;border:0!important;background:none!important}'
+  'html .v2grid a.btn.v2prim{background:#0B0F14!important;color:#fff!important;border:1.5px solid #0B0F14!important}html .v2grid a.btn.v2prim .ico{color:#fff!important;fill:none}.v2rep .mh{margin:0 0 2px}.v2repb{margin:10px 0 8px!important}html .v2prim{background:var(--ink);color:#fff;border-color:var(--ink);display:inline-flex;align-items:center;gap:6px}.v2prim .ico{color:#fff}.v2sah{font-size:13px!important;color:var(--muted)}'
+  '.v2ask{padding:14px 18px!important;margin:0 0 14px}.v2ask .mh{margin:0 0 8px}.v2ask ol{margin:0;padding-left:20px}.v2ask li{margin:0 0 8px;font-size:14.5px}.v2ask li b{display:block}.v2ask li span{color:var(--muted)}'
+  'html .v2grid .box,html .v2grid .fact,html .v2grid details.box,html .v2tlbox{border-radius:14px!important}.v2tlbox{overflow:hidden}.v2tlbox .box{border-radius:0!important}html .v2acts .btn{border-radius:10px!important}html .v2chip{border-radius:999px!important}'
   '.v2rep{padding:12px 16px!important}.v2rep p{margin:4px 0;font-size:14px}.v2rep a{display:inline-flex;align-items:center;gap:4px}'
   '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
-  '.offb{order:1}.v2note{order:2}.v2acts{order:3}.v2stars{order:4}.v2say{order:5}.v2snap{order:6;margin-bottom:8px}.v2money{order:7}.v2tlbox{order:8}.v2docs{order:9}.v2rep{order:10}'
+  '.offb{order:1}.v2acts{order:2}.v2stars{order:2}.v2say{order:2}.v2note{order:3}.v2ask{order:4}.v2money{order:5}.v2snap{order:6;margin-bottom:8px}.v2tlbox{order:8}.v2docs{order:9}.v2rep{order:10}'
   '.v2row{grid-template-columns:1fr;text-align:left}.v2row::before{display:none}.v2row li{display:grid;grid-template-columns:48px 1fr;text-align:left;margin-bottom:6px}'
   '.v2row li .v2dot{grid-row:span 2}.v2row b{margin-top:0}.v2grp{grid-template-columns:1fr}}')
 WORK_HTML = ('<!doctype html>\n<html lang="en" class="emb">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'

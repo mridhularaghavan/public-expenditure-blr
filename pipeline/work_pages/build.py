@@ -37,8 +37,12 @@ page = {
         "Improvements to cc roads and drains and culverts at Papareddy layout and surrounding areas in ward no-107 Garudacharpalya (Rs.30.00 Lakhs)",
     ],
     # **text** is shown in bold. Wording approved by Mridhula, 12 Dec 2026.
-    "note": "This job was agreed as **4 works for ₹1.10 crore** on 29 Mar 2023. The later work order, of 2 Nov 2023, "
-            "lists **3 of them for ₹73.8 lakh**. **₹69.9 lakh** has been paid so far, in 2 bills.",
+    "note": "Agreed as **4 works for ₹1.10 crore** (29 Mar 2023). The work order (2 Nov 2023) lists "
+            "**3 works for ₹73.8 lakh**. The CC cameras (₹30 lakh) are not in it, and the papers do not say why. "
+            "**₹69.9 lakh** paid so far.",
+    # One line in the same box, under the note.
+    "ask": "**Do CC cameras still matter to you here?** Talk to your ward office, quoting job number 107-23-000012, "
+           "or seek the missing records through RTI.",
     "note_src": "Amounts include 18% GST. From the agreement and the work order, read by AI. "
                 "Paid amount from BBMP payment records, gross, to 31 Oct 2026.",
     "ev": [
