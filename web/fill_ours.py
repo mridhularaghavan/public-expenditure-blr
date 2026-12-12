@@ -365,8 +365,15 @@ def slim(w):
             'docs': [[d.get('slot') or '', d.get('type') or '', d.get('url') or ''] for d in docs], 'empty': len(w.get('documents') or []) - len(docs),
             'wards': [[x['ward'], x['pct']] for x in w.get('wards') or []],
             **({'nr': 1} if not_rateable(w['title']) else {})}  # hired labour, vehicles, tankers: no rating
+# Two-column work page (Mridhula, 12 Dec 2026): a work with a file in data/work_pages/ gets it as "v2"
+# (built by pipeline/work_pages/build.py). Every other work keeps today's page.
+WP = HERE.parent / 'data/work_pages'
+def with_v2(w):
+    x = slim(w); f = WP / (w['key'].replace('~', '_') + '.json')
+    if f.exists(): x['v2'] = json.loads(f.read_text(encoding='utf8'))
+    return x
 for w in works:
-    (WD / (w['key'].replace('~', '_') + '.json')).write_text(json.dumps(slim(w), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+    (WD / (w['key'].replace('~', '_') + '.json')).write_text(json.dumps(with_v2(w), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 assert len(list(WD.glob('*.json'))) == NW
 
 rep("k.sec=r[11];return k})", "k.sec=r[11];k.key=r[12];k.pl=r[13]||[];return k})")
@@ -610,10 +617,87 @@ function offB(w) {
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.offall'); if (!b) return;
   b.parentNode.querySelectorAll('.offl li[hidden]').forEach(li => { li.hidden = false; }); b.remove(); });
+// ---------- two-column work page (Mridhula, 12 Dec 2026), for works with a "v2" block ----------
+// Our timeline decides the steps. Papers BBMP filed but we have not read are "not verified".
+const STEP8 = ['Need', 'Design', 'Budget', 'Tender', 'Work order', 'Execution', 'Payment', 'Repairs'];
+const STEP_OF = { sanction: 2, tender_notice: 3, tender: 3, award: 3, agreement: 4, work_order: 4, start: 5, completion: 5, bill: 6, dlp_from: 7, dlp_to: 7 };
+const FILED8 = [['WO-8'], ['WO-8', 'WO-1', 'WO-3'], ['WO-2'], ['WO-9'], ['WO-7', 'WO-6', 'WO-4'], ['WB-MB', 'WB-QC', 'WB-RH', 'WB-CC', 'WB-photo1', 'WB-photo2', 'WB-photo3', 'WB-photo'], ['WB-Bill'], ['WO-6']];
+const EVI = { sanction: 'i-calc', tender_notice: 'i-tender', tender: 'i-tender', award: 'i-tender', agreement: 'i-doc', work_order: 'i-order', start: 'i-road', completion: 'i-check', bill: 'i-rupee', dlp_from: 'i-wrench', dlp_to: 'i-wrench' };
+const DOCG = [['Approvals and design', ['WO-8', 'WO-1', 'WO-3', 'WO-2']], ['Tender and contract', ['WO-9', 'WO-4', 'WO-5', 'WO-10', 'WO-JC', 'WO-6', 'WO-7']],
+  ['Work and bills', ['WB-MB', 'WB-QC', 'WB-IR', 'WB-CC', 'WB-RH', 'WB-Chart', 'WB-Bill', 'WB-GSTInv', 'Pmc']], ['Photos', ['WB-photo1', 'WB-photo2', 'WB-photo3', 'WB-photo']]];
+const bold2 = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+function gap2(a, b) { const n = Math.round((new Date(b) - new Date(a)) / 864e5); if (n < 60) return n + (n === 1 ? ' day' : ' days');
+  const m = Math.round(n / 30.44); if (m < 12) return m + (m === 1 ? ' month' : ' months'); const y = Math.floor(m / 12), r = m % 12;
+  return y + (y === 1 ? ' year' : ' years') + (r ? ' ' + r + (r === 1 ? ' month' : ' months') : ''); }
+function render2(w) {
+  const v = w.v2, by = byOf(w), cat = catOf(w.official || w.title), read = new Set(v.read || []);
+  const rh = (by['WB-RH'] || [])[0];
+  const site = w.ev.map(e => Object.assign({}, e, { label: String(e.label || '').replace(' (bill)', '').replace('(Running)', '(running bill)'),
+    src: e.src && !e.src[1] && e.src[0] === 'Road History' && rh ? [e.src[0], rh[0]] : e.src }));
+  const ev = site.concat(v.ev || []).filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date));
+  // steps across
+  const inTl = STEP8.map((_, i) => ev.filter(e => STEP_OF[e.type] === i));
+  const filed = STEP8.map((_, i) => inTl[i].length > 0 || FILED8[i].some(s => by[s] && by[s].length));
+  const nT = inTl.filter(x => x.length).length, nF = filed.filter(Boolean).length;
+  const sub = i => { const xs = inTl[i]; if (!xs.length) return filed[i] ? 'Paper filed, not verified' : 'No paper filed';
+    const a = xs[0].date, b = xs[xs.length - 1].date, r = a === b ? fdate(a) : fdate(a) + ' – ' + fdate(b);
+    if (i === 6) return r + ' · ' + plural(xs.length, 'bill') + ' · ' + rupees(xs.reduce((s, e) => s + (+e.value || 0), 0));
+    if (i === 7 && a !== b) return r + ' · ' + (days(a, b) + 1) + ' days';
+    return r; };
+  const strip = `<div class="box v2steps"><div class="s2h"><h2>How long it took</h2></div>
+    <p class="v2sum">BBMP filed papers for <b>${nF} of 8</b> steps. <b>${nT}</b> are in our timeline. The other ${nF - nT} are filed but not verified.</p>
+    <ol class="v2row">${STEP8.map((nm, i) => `<li class="${inTl[i].length ? 'y' : filed[i] ? 'f' : 'n'}"><span class="v2dot">${i + 1}</span><b>${esc(nm)}</b><span class="v2d">${esc(sub(i))}</span></li>`).join('')}</ol>
+    <p class="v2key"><span class="k y"></span>In our timeline <span class="k f"></span>Paper filed, not verified <span class="k n"></span>No paper filed</p>`;
+  const maxb = Math.max(1, ...ev.filter(e => e.type === 'bill').map(e => +e.value || 0));
+  const tl = `<ol class="v2tl">${ev.map((e, i) => `<li class="v2ev"><span class="v2ic">${icon(EVI[e.type] || 'i-doc')}</span>
+      <span class="v2st">${esc(STEP8[STEP_OF[e.type]] || '')}</span>
+      <span class="wev-date">${fdate(e.date)}${i ? ` <span class="v2gap">${gap2(ev[i - 1].date, e.date)} after the step before</span>` : ''}</span>
+      <span class="wev-label">${esc(e.label)}${e.value ? ` <b>${esc(rupees(e.value))}</b>` : ''}</span>
+      ${e.type === 'bill' && e.value ? `<span class="wev-bar" style="width:${Math.max(2, Math.round(100 * e.value / maxb))}%"></span>` : ''}
+      <span class="wev-src">Source: ${e.src && e.src[1] ? `<a href="${esc(e.src[1])}" target="_blank" rel="noopener">${esc(e.src[0])}</a>` : esc((e.src || [''])[0])}</span>
+      <span class="wev-rv">${rsay(e.rv || [0, 0, 0])}</span></li>`).join('')}</ol></div>`;
+  // BBMP papers not read, packed by kind
+  const left = (w.docs || []).filter(d => !read.has(d[0])), used = new Set();
+  const grp = DOCG.map(([g, sl]) => [g, left.filter(d => sl.includes(d[0]))]).concat([['Other', null]])
+    .map(([g, ds]) => { ds = ds || left.filter(d => !used.has(d)); ds.forEach(d => used.add(d)); return [g, ds]; }).filter(([, ds]) => ds.length);
+  const chips = ds => { const n = {}; ds.forEach(d => { n[d[1]] = (n[d[1]] || 0) + 1; }); const k = {};
+    return ds.map(d => { k[d[1]] = (k[d[1]] || 0) + 1; return `<a class="v2chip" href="${esc(d[2])}" target="_blank" rel="noopener">${esc(d[1])}${n[d[1]] > 1 ? ' ' + k[d[1]] : ''}</a>`; }).join(''); };
+  const docs = `<details class="box v2docs"><summary><b>BBMP source documents</b> <span class="v2cnt">${left.length} found, not verified</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
+    <p class="mnote">Listed with the bills on BBMP's server, under the names BBMP gave them. We have not checked what each file holds.</p>
+    ${grp.map(([g, ds]) => `<div class="v2grp"><span class="v2gl">${esc(g)}</span><span class="v2gc">${chips(ds)}</span></div>`).join('')}</details>`;
+  // snapshot (side)
+  const snap = `<aside class="box v2snap"><h2 class="v2h">Snapshot</h2>${(v.snap || []).map(([ic, k, val, line]) => `<div class="v2f"><span class="k">${icon(ic)}${esc(k)}</span><p class="v2v">${esc(val)}</p><p class="sub">${esc(line)}</p></div>`).join('')}</aside>`;
+  const money = v.money ? `<div class="v2money"><span class="k">${icon('i-rupee')}Where the money came from</span><p class="v2bh">${esc(v.money[0])}</p><p>${esc(v.money[1])}</p><p class="sub">Budget head on the BBMP payment records.</p></div>` : '';
+  const photo = 'https://tally.so/r/zEMJNg?job=' + encodeURIComponent(w.job);
+  const acts = `<div class="v2acts">${v.xlsx ? `<a class="btn" href="${esc(v.xlsx)}" download>${icon('i-download')}Download Excel</a>` : ''}
+    <button type="button" class="btn v2share">${icon('i-share')}Share</button>
+    ${w.nr ? '' : `<button type="button" class="btn v2rate" aria-expanded="false">★ Rate</button>`}
+    <a class="btn" href="${photo}" target="_blank" rel="noopener">${icon('i-camera')}Add a photo</a></div>
+    <p class="rstars v2stars" role="group" aria-label="Rate the quality of this work" hidden>${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} of 5">★</button>`).join('')}</p>
+    <p class="fine v2say" role="status"></p>`;
+  const desc = `<div class="box offb"><h3 class="mh" style="margin-top:0">Official work description</h3><ul class="offl">${(v.parts || [w.official || w.title]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}</div>` : '';
+  const rep = `<div class="box v2rep"><p><a href="https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx" target="_blank" rel="noopener">${icon('i-flag')}Report on Sahaaya (1533)</a> about the work itself.</p>
+    <p>Something wrong on this page? <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>. Quote job number ${esc(w.job)}.</p></div>`;
+  return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc(w.title)}</h1>
+      <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband')
+    + `<section class="page wrap"><div class="inner"><div class="v2grid">
+      <div class="v2main">${desc}${note}${acts}<div class="v2tlbox">${strip}${tl}</div>${docs}${rep}</div>
+      <div class="v2side">${snap}${money}</div></div></div></section>`;
+}
+document.addEventListener('click', e => {
+  const r = e.target.closest('.v2rate'); if (r) { const s = document.querySelector('.v2stars'); s.hidden = !s.hidden; r.setAttribute('aria-expanded', String(!s.hidden)); return; }
+  const sh = e.target.closest('.v2share'); if (!sh) return;
+  let u = location.href; try { u = parent.location.href; } catch (x) {}
+  const say = document.querySelector('.v2say');
+  (navigator.share ? navigator.share({ title: document.title, url: u }) : navigator.clipboard.writeText(u).then(() => { say.textContent = 'Link copied.'; }))
+    .catch(err => { if (err && err.name !== 'AbortError') say.textContent = 'Could not share. Copy the address from the address bar.'; });
+});
+
 const main = document.getElementById('main'), cache = {};
 function go() {
   const key = decodeURIComponent(location.hash.slice(1)); if (!key) return;
-  const show = w => { cache[key] = w; main.innerHTML = render(w); window.scrollTo(0, 0); document.title = w.title; };
+  const show = w => { cache[key] = w; main.innerHTML = w.v2 ? render2(w) : render(w); window.scrollTo(0, 0); document.title = w.title; };
   if (cache[key]) return show(cache[key]);
   main.innerHTML = '<section class="page wrap"><div class="inner"><p class="mnote">Loading…</p></div></section>';
   fetch('work/' + encodeURIComponent(key) + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show)
@@ -639,7 +723,36 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '.rtg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}.rtg button{border:0;background:#fff;font:600 13px Raleway,sans-serif;padding:6px 14px;cursor:pointer}.rtg button.on{background:var(--ink);color:#fff}'
   '.rsum p{margin:0 0 6px}.rscore b{font-size:28px;vertical-align:-3px;margin-right:4px}.rst{color:#F2B705;letter-spacing:1px}.rst i{font-style:normal;color:#C9C8C0}.rq{font-style:italic}.rex{font-weight:700}'
   '.rstars button{border:0;background:none;padding:0 2px;font-size:28px;line-height:1;color:#C9C8C0;cursor:pointer}.rstars button:hover{color:#F2B705}'
-  '.wanote{margin:6px 0 0;width:100%}.cta{flex-wrap:wrap}')
+  '.wanote{margin:6px 0 0;width:100%}.cta{flex-wrap:wrap}'
+  # two-column work page (12 Dec 2026)
+  '.v2grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}.v2side{position:sticky;top:16px}'
+  '.v2snap{padding:18px 20px}.v2h{font-size:18px;margin:0 0 6px}.v2f{border-top:1px solid var(--line);padding:10px 0}.v2f:first-of-type{border-top:0}'
+  '.v2f .k,.v2money .k{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}'
+  '.v2v{font-size:20px;font-weight:700;margin:2px 0}.v2f .sub,.v2money .sub{margin:0;font-size:13px;color:var(--muted)}'
+  '.v2money{padding:16px 4px}.v2money p{margin:4px 0;font-size:14px}.v2bh{font-size:12.5px!important;color:var(--muted)}'
+  '.v2note{margin:0 0 14px}.v2note .line{margin:0}.v2acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.v2acts .btn{display:inline-flex;align-items:center;gap:6px}'
+  '.v2stars{margin:6px 0 0}.v2say{min-height:1em;margin:4px 0 12px}'
+  '.v2tlbox{border:1px solid var(--line);margin:0 0 16px}.v2steps{border:0!important;border-bottom:1px solid var(--line)!important;margin:0!important}'
+  '.v2sum{margin:0 0 10px}.v2row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);position:relative}'
+  '.v2row::before{content:"";position:absolute;left:6%;right:6%;top:19px;border-top:1.5px dashed var(--line)}.v2row li{position:relative;text-align:center;padding:0 2px}'
+  '.v2dot{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1.5px dashed #9a9a92;background:#fff;color:#9a9a92;font-weight:700}'
+  '.v2row li.y .v2dot{border:1.5px solid var(--ink);background:var(--yellow);color:var(--ink)}.v2row li.f .v2dot{border:1.5px solid var(--ink);color:var(--ink)}'
+  '.v2row b{display:block;font-size:13px;margin-top:6px}.v2row li.n b{color:#8a8a82}.v2d{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}'
+  '.v2key{font-size:12px;color:var(--muted);margin:12px 0 0}.v2key .k{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 12px}'
+  '.v2key .k.y{background:var(--yellow);border:1.5px solid var(--ink)}.v2key .k.f{border:1.5px solid var(--ink)}.v2key .k.n{border:1.5px dashed #9a9a92}'
+  '.v2tl{list-style:none;margin:0;padding:18px 20px 4px 58px;position:relative}.v2tl::before{content:"";position:absolute;left:35px;top:22px;bottom:24px;border-left:1.5px solid var(--ink)}'
+  '.v2ev{position:relative;padding:0 0 16px;display:flex;flex-direction:column;gap:2px}'
+  '.v2ic{position:absolute;left:-38px;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center}.v2ic .ico{width:15px;height:15px}'
+  '.v2st{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.v2gap{font-weight:500;color:var(--muted);margin-left:4px}'
+  '.v2docs{padding:12px 16px!important;margin:0 0 16px}.v2docs summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}.v2docs summary::-webkit-details-marker{display:none}'
+  '.v2docs .chev{margin-left:auto}.v2docs[open] .chev{transform:rotate(180deg)}.v2cnt{font-size:13px;color:var(--muted)}'
+  '.v2grp{display:grid;grid-template-columns:150px 1fr;gap:8px;border-top:1px solid var(--line);padding:8px 0;font-size:13px}.v2gl{font-weight:700}'
+  '.v2gc{display:flex;flex-wrap:wrap;gap:6px}.v2chip{border:1px solid var(--line);padding:2px 8px;text-decoration:none;color:var(--ink);font-size:12.5px}.v2chip:hover{border-color:var(--ink)}'
+  '.v2rep{padding:12px 16px!important}.v2rep p{margin:4px 0;font-size:14px}.v2rep a{display:inline-flex;align-items:center;gap:4px}'
+  '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
+  '.offb{order:1}.v2note{order:2}.v2acts{order:3}.v2stars{order:4}.v2say{order:5}.v2snap{order:6;margin-bottom:8px}.v2money{order:7}.v2tlbox{order:8}.v2docs{order:9}.v2rep{order:10}'
+  '.v2row{grid-template-columns:1fr;text-align:left}.v2row::before{display:none}.v2row li{display:grid;grid-template-columns:48px 1fr;text-align:left;margin-bottom:6px}'
+  '.v2row li .v2dot{grid-row:span 2}.v2row b{margin-top:0}.v2grp{grid-template-columns:1fr}}')
 WORK_HTML = ('<!doctype html>\n<html lang="en" class="emb">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
   '<title>Work: Bengaluru</title>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">\n'

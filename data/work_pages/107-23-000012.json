@@ -1,0 +1,133 @@
+{
+ "parts": [
+  "Construction of first floor and other works to samudaya bhavana in Ambedkar Nagar ward no-107 Garudacharpalya (Rs.30.00 Lakhs)",
+  "Improvements to internal roads, drains and culverts at Garudacharpalya cross roads in ward no-107 Garudacharpalya (Rs.20.00 Lakhs)",
+  "Providing cc camera in ward no-107 Garudacharpalya (Rs.30.00 Lakhs)",
+  "Improvements to cc roads and drains and culverts at Papareddy layout and surrounding areas in ward no-107 Garudacharpalya (Rs.30.00 Lakhs)"
+ ],
+ "note": "This job was agreed as **4 works for ₹1.10 crore** on 29 Mar 2023. The later work order, of 2 Nov 2023, lists **3 of them for ₹73.8 lakh**. **₹69.9 lakh** has been paid so far, in 2 bills.",
+ "note_src": "Amounts include 18% GST. From the agreement and the work order, read by AI. Paid amount from BBMP payment records, gross, to 31 Oct 2026.",
+ "ev": [
+  {
+   "type": "sanction",
+   "date": "2022-10-21",
+   "label": "Estimate sanctioned (AS/170 to 173/22-23)",
+   "value": 11000000,
+   "src": [
+    "Agreement",
+    "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6-L4-ifms356-54595481-4-107-23-012%20aggreement.pdf"
+   ],
+   "rv": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tender_notice",
+   "date": "2023-01-30",
+   "label": "Tender notice issued (EE/MDP/E-PMT/16/2022-23)",
+   "src": [
+    "Agreement",
+    "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6-L4-ifms356-54595481-4-107-23-012%20aggreement.pdf"
+   ],
+   "rv": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "tender",
+   "date": "2023-02-11",
+   "label": "Tender published on the state portal (BBMP/2022-23/OW/WORK_INDENT56369)",
+   "src": [
+    "State tender portal record. Linked by the indent number 56369 printed on the work order",
+    "https://tendersir.bengawalk.com/tender/eproc-bbmp-2022-23-ow-work-indent56369-18f94381fb83"
+   ],
+   "rv": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "agreement",
+   "date": "2023-03-29",
+   "label": "Agreement signed: 4 works, to finish in 6 months. Price with 18% GST",
+   "value": 10957927,
+   "src": [
+    "Agreement",
+    "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-6-L4-ifms356-54595481-4-107-23-012%20aggreement.pdf"
+   ],
+   "rv": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "work_order",
+   "date": "2023-11-02",
+   "label": "Notice to proceed: 3 works (CC cameras not listed), to finish in 9 months. Price with 18% GST",
+   "value": 7382736,
+   "src": [
+    "Work order",
+    "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-7-L4-ifms356-48117134-4-107-23-012%20work%20order.pdf"
+   ],
+   "rv": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "read": [
+  "WB-RH",
+  "WO-6",
+  "WO-7"
+ ],
+ "snap": [
+  [
+   "i-rupee",
+   "Amount paid",
+   "₹69.9 lakh",
+   "In 2 bills. From BBMP payment records."
+  ],
+  [
+   "i-case",
+   "Contractor",
+   "B N PRAKASH",
+   "From BBMP payment records."
+  ],
+  [
+   "i-tender",
+   "Tender",
+   "Linked",
+   "BBMP/2022-23/OW/WORK_INDENT56369. The indent number 56369 is printed on the work order. Read by AI; not checked by a person."
+  ],
+  [
+   "i-q",
+   "Who asked for it",
+   "Not known",
+   "We have not read a sanction order for this work."
+  ],
+  [
+   "i-check",
+   "Completion",
+   "Not recorded",
+   "We found no completion certificate date. Bills alone do not show whether the work was completed."
+  ],
+  [
+   "i-wrench",
+   "Repair period",
+   "Ended 8 Feb 2025",
+   "Printed on the Road History sheet. We have no completion record for this work, so we cannot confirm when the period started."
+  ]
+ ],
+ "money": [
+  "Zonal Public Works - POW Works -60per for Annual Maintenance and Re-asphalting of roads in Ward jurisdiction -Escrow Account - Old Ward Rs.1.20 Cr per ward and Rs.1.80 Cr for new wards",
+  "The ward's own road budget. Every ward gets a fixed yearly pot - Rs 1.2 crore for an old ward, Rs 1.8 crore for a new one."
+ ],
+ "xlsx": "work-xlsx/107-23-000012.xlsx"
+}
