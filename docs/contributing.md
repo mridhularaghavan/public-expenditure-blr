@@ -7,12 +7,12 @@ How to set up, build, check and change this project. Read
 - **PED (Public Expenditure Dashboard)** follows public money for BBMP and
   city-corporation works in Bengaluru: payments, contractors, tenders and the
   documents that prove a work was done.
-- **Two sites deploy from this repo, branch `main`:**
+- **One site deploys from this repo, branch `main`** (the older site was switched off on 12 Dec 2026):
 
 | Site | Files | Note |
 |---|---|---|
 | https://public-expenditure-blr.vercel.app | `web/` | The live site, shared with everyone. Team wiki at `/wiki` (`web/wiki/`), not linked |
-| https://public-expenditure.vercel.app | `index.html`, `site/`, `api/` | The older ward-first site, kept. `/wiki` links forward to the live site |
+| https://public-expenditure.vercel.app | `index.html`, `site/`, `api/` | The older ward-first site. Switched off; code kept until the FAQs move |
 
 ## 1. Set up (once)
 
@@ -54,7 +54,7 @@ export PED_DATA_DIR=/path/to/the/folder/that/holds/data   # see ped/config.py
 ## 2. Look at the sites locally
 
 ```bash
-python3 -m http.server 4173          # older site:  http://localhost:4173
+python3 -m http.server 4173          # older site (off online; still opens here): http://localhost:4173
 cd web && python3 -m http.server 4174   # live site: http://localhost:4174
 ```
 

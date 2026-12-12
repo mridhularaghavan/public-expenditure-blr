@@ -4,12 +4,16 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
 ## Where the project stands — 5 Dec 2026 (labels checked 12 Dec 2026)
 - **Which site a rule is for.** Rules below are for the live site unless
   marked *older site only*. Checked against the live site on 12 Dec 2026.
-- **Two sites deploy from `main`** (details in `CLAUDE.md`, Git workflow):
+- **One site deploys from `main`** (details in `CLAUDE.md`, Git workflow):
   - **Live, shared with everyone:** https://public-expenditure-blr.vercel.app,
     from `web/`. Priya's 27 Nov design, filled with our data by
     `web/fill_ours.py` from `data/site/`.
-  - **Older ward-first site:** https://public-expenditure.vercel.app
-    (`index.html`, `site/`, `wiki/`). Kept; ideas may carry over.
+  - **Older ward-first site:** https://public-expenditure.vercel.app,
+    switched off in Vercel on 12 Dec 2026 (internal only; nobody had the link). Its code stays in the repo until the FAQs move to the live site; then it goes.
+  - **Team wiki:** `/wiki` on the live site (`web/wiki/`), unlinked (12 Dec 2026).
+  - **Ask about your ward (experimental):** footer link on the live site,
+    answers from the ward pages' own data (`web/fill_ours.py` section 22,
+    `web/api/ask.mjs`; needs `GEMINI_API_KEY_SITE` in Vercel) (12 Dec 2026).
 - **On the site:** N12a works, N12 rupees crore, six sectors, 369 wards,
   bills to 31 Oct 2026. Quote these from `NUMBERS.md` by ID, never from here.
 - **Build both sites and check them:** `python3 -m ped.build` (from `public-expenditure`).
@@ -43,7 +47,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
     tool, inputs, error, ms (`web/api/_lib/call_log.mjs`). The question a
     person types never reaches the connector, so it is not logged.
   - Saved in Upstash `upstash-ped-chat`, list `mcp:calls`, last 10,000 calls.
-    The older site's Ask page uses the same database (`chat:` keys). Also a
+    The live site's Ask page uses the same database (`chat:` keys). Also a
     `ped-mcp-call` line in Vercel Logs (short-lived).
   - Read it: `node mcp/read_call_log.mjs > calls.csv`, or a Google Sheet
     synced every 5 minutes by `mcp/call_log_sheet.gs` (read-only token).
@@ -159,7 +163,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
       boundary note, the 10 m line and "How we calculate ward expenditure".
     - Site text at 8th-grade level (Mridhula, 11 Dec 2026).
     - The older site (`site/`, `build_site.py`, `data/ward_overlap.json`) keeps
-      the >50% rule for now. The two sites show different ward totals.
+      the >50% rule. It is switched off (12 Dec 2026), so only one set of totals is public.
 - **City page "Who paid" section — 10 Nov 2026. *Older site only.*** Two columns: **By budget
   head** (left) and **Who asked for it** (right, from the sanction order).
   **Do not show who signed the sanction order.** It is procedural: seniority

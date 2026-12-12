@@ -156,7 +156,7 @@ every reply, every session.**
   with 401. A failed fetch still updates `.git/FETCH_HEAD`'s time. So never
   read `origin/main` as the remote's state; ask Mridhula to Fetch in GitHub
   Desktop first.
-- **The repo deploys two Vercel sites from `main`** (since 5 Dec 2026):
+- **The repo deploys one Vercel site from `main`** (two until 12 Dec 2026):
   - **https://public-expenditure-blr.vercel.app** = the live site shared
     with everyone. Files in `web/`; Vercel root folder `web/`. Moved from
     the `new-ped` repo (branch `new-priya`), which is history: never edit
@@ -164,7 +164,9 @@ every reply, every session.**
     the site takes the root settings and work pages give 404. Refresh its
     data: `python3 -m ped.build` (builds both sites, then runs the checks).
   - **https://public-expenditure.vercel.app** = the older ward-first site
-    (`index.html`, `site/`, `wiki/`). Kept; ideas from it may carry over.
+    (`index.html`, `site/`, `api/`): switched off in Vercel on 12 Dec 2026 (internal only; nobody had the link). Its code stays in the repo until the FAQs move to the live site; then it goes.
+    `build_site.py` and `data/site/` stay: the live site is filled from them.
+    The team wiki moved to the live site, `/wiki` (`web/wiki/`), unlinked.
 - Root `.vercelignore` keeps `*.md`, `*.py`, `pipeline/` and `web/` off the
   older site. Never commit `job_codes.parquet` (contractor phones and emails).
 

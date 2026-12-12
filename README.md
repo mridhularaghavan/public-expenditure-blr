@@ -6,7 +6,7 @@ contractors, and the documents behind them.
 
 **Live:** https://public-expenditure-blr.vercel.app (files in `web/`)
 
-**Older site:** https://public-expenditure.vercel.app (ward-first; kept)
+**Older site:** https://public-expenditure.vercel.app (ward-first): switched off 12 Dec 2026; code kept until the FAQs move
 
 ## Why this exists
 
@@ -138,7 +138,7 @@ See [`docs/contributing.md`](docs/contributing.md): setup, the build command, ch
 web/                    the live site (public-expenditure-blr); web/fill_ours.py fills it
 web/wiki/               the team wiki, at /wiki on the live site; not linked from it
 index.html  site/       the older ward-first site (public-expenditure)
-api/                    the "Ask about your ward" function (older site)
+api/                    the older site's Ask function (the live one is web/api/ask.mjs)
 data/site/              BUILT: the older site reads it, web/ is filled from it; never edit by hand
 data/lists/             frozen lists (road job list v1) and hand-made overrides
 data/corrections/       hand fixes to model reads
