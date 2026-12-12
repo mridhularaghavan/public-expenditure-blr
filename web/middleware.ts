@@ -11,6 +11,7 @@
 // This site is its own sign-in server and sends people through the same
 // Google sign-in and invite list.
 //   /mcp, /api/...                         need "Authorization: Bearer <token>"
+//   /api/ask                               public (the Ask page; own limits)
 //   /.well-known/oauth-protected-resource  tells Claude where to sign in
 //   /.well-known/oauth-authorization-server
 //   /oauth/register   Claude registers itself (only Claude's own return
@@ -364,6 +365,9 @@ async function connectorGate(request, s, url) {
 export default async function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
+  // "Ask about your ward" (12 Dec 2026) is public: it only sorts a typed question, with its own
+  // daily cap and per-person limit (api/ask.mjs). Every other /api path still needs a token.
+  if (path === '/api/ask') return undefined;
   if (request.method === 'OPTIONS' && !path.startsWith('/data') && !path.startsWith('/auth/')) {
     return new Response(null, { status: 204, headers: CORS });
   }

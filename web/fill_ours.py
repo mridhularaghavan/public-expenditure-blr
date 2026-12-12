@@ -1397,5 +1397,114 @@ rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
 # display descriptions: search also matches the official title (kept last: earlier steps match the original line)
 rep("(k.n+' '+k.ct+' '+k.j)", "(k.n+' '+k.on+' '+k.ct+' '+k.j)")
 s = rep('Assembly constituency', 'AC', n=s.count('Assembly constituency'), text=s) if 'Assembly constituency' in s else s
+
+# ---------- 22. "Ask about your ward (experimental)": a footer link, nothing on the front page (Mridhula, 12 Dec 2026) ----------
+# The AI (api/ask.mjs) only names the question (A-D) and copies the place words. Code here matches the ward and
+# builds every answer from this page's own ward data, with the ward page's rules: wardWorks() gives each work's
+# share by area (ped/allocation.py, the 10 m rule), UP the awarded tenders placed in the ward, k.fin the repair
+# period. No number comes from the AI. Wording reuses the older site's Ask page and this page's own labels.
+rep('<a href="/sitemap" data-r>Sitemap</a></p>',
+    '<a href="/sitemap" data-r>Sitemap</a> <a href="#ask" id="askopen">Ask about your ward (experimental)</a></p>')
+rep('</footer>', '</footer>\n<dialog class="askd" id="askd" aria-labelledby="askh">'
+    '<form method="dialog" class="askx"><button type="submit" aria-label="Close">✕</button></form>'
+    '<h2 id="askh">Ask about your ward <span class="rtag">Experimental</span></h2>'
+    '<form class="askf" id="askf"><label class="vh" for="askq">Your question</label>'
+    '<input id="askq" type="search" maxlength="300" autocomplete="off" placeholder="For example: Who was paid for works in Jakkur?">'
+    '<button type="submit">Ask</button></form>'
+    '<div class="askc" role="group" aria-label="Questions I can answer"></div><div class="asko" aria-live="polite"></div></dialog>')
+ASKJS = r'''
+/* Ask about your ward (experimental), 12 Dec 2026: see web/fill_ours.py section 22 */
+(function(){var dl=document.getElementById('askd');if(!dl||!dl.showModal)return;
+ var Q={A:'How much was spent in my ward, and on what?',B:'Who was paid for works in my ward?',C:'Which completed works must still be repaired for free?',D:'Which works were awarded recently?'};
+ var norm=function(t){return String(t||'').toLowerCase().normalize('NFKD').replace(/[‌‍]/g,'').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ').trim()};
+ var FILLER={};['ward','wards','no','number','my','area','in','the','of','ವಾರ್ಡ್','ವಾರ್ಡ','ಸಂಖ್ಯೆ','ನಂ','alli','nalli','dalli','yalli','ge','ಗೆ','ನನ್ನ','nanna'].forEach(function(x){FILLER[x]=1});
+ var KN_IN=/(ನಲ್ಲಿ|ದಲ್ಲಿ|ಯಲ್ಲಿ|ಅಲ್ಲಿ|ಲ್ಲಿ)$/u;
+ var unIn=function(x){var n=x.normalize('NFC');return KN_IN.test(n)?n.replace(KN_IN,'').normalize('NFKD'):x};
+ var clean=function(t){return norm(t).split(' ').map(unIn).filter(function(x){return x&&!FILLER[x]&&!FILLER[x.normalize('NFC')]}).join(' ')};
+ var stem=function(t){return t.replace(/\p{M}+$/u,'')},sq=function(t){return t.replace(/\s+/g,'')};
+ var pn=function(n){return String(n||'').replace(/\s+(ward|ವಾರ್ಡ್)$/i,'')};
+ function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;var d=[],i,j;for(j=0;j<=b.length;j++)d[j]=j;
+  for(i=1;i<=a.length;i++){var prev=d[0];d[0]=i;for(j=1;j<=b.length;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[b.length]}
+ var WL=G.map(function(g){var c=g.u.split('-');return {g:g,u:g.u,lu:g.u.toLowerCase(),id:c[1],corp:c[0],nm:g.nm,kn:g.kn||''}});
+ var BYU={};WL.forEach(function(w){BYU[w.lu]=w});
+ // old wards (198, 225, 243 maps) over each 2025 ward, from OWC: the share of the old ward that lies here
+ var OLD={};Object.keys(OWC).forEach(function(lu){(OWC[lu]||[]).forEach(function(r){var k=sq(norm(pn(r[2])));if(!k||!BYU[lu])return;var o=OLD[k]=OLD[k]||{nm:r[2],w:[]},x=o.w.filter(function(y){return y[0]===BYU[lu]})[0];if(x)x[1]=Math.max(x[1],r[4]);else o.w.push([BYU[lu],r[4]])})});  // one row per ward, though a name may be on several maps
+ var own=function(w){return [norm(pn(w.nm)),norm(pn(w.kn))]};
+ function match(place){var t=clean(place);if(!t)return {kind:'empty'};
+  if(/^\d+$/.test(t)){var ws=WL.filter(function(w){return w.id===t});return ws.length?{kind:'many',wards:ws}:{kind:'none'}}
+  var kn=/\p{Script=Kannada}/u.test(t);
+  var ex=WL.filter(function(w){return own(w).some(function(n){return n&&(sq(n)===sq(t)||(kn&&stem(sq(n))===stem(sq(t))))})});
+  if(ex.length===1)return {kind:'one',ward:ex[0]};if(ex.length>1)return {kind:'many',wards:ex};
+  var o=OLD[sq(t)];if(o){var ow=o.w.slice().sort(function(a,b){return b[1]-a[1]}).map(function(x){return x[0]});return ow.length===1?{kind:'one',ward:ow[0]}:{kind:'old',name:o.nm,wards:ow.slice(0,8)}}
+  var words=t.split(' ');
+  var part=WL.filter(function(w){return own(w).some(function(n){return words.every(function(x){return n.indexOf(x)>=0})})});
+  if(part.length)return {kind:'many',wards:part.slice(0,8)};
+  var op=[];Object.keys(OLD).forEach(function(k){var nn=norm(OLD[k].nm);if(words.every(function(x){return nn.indexOf(x)>=0}))OLD[k].w.forEach(function(x){if(op.indexOf(x[0])<0)op.push(x[0])})});
+  if(op.length)return {kind:'many',wards:op.slice(0,8)};
+  var s2=sq(t),lim=s2.length<=5?1:2;
+  var near=WL.map(function(w){return [w,Math.min.apply(null,own(w).filter(Boolean).map(function(n){return lev(sq(n),s2)}))]}).filter(function(x){return x[1]<=lim}).sort(function(a,b){return a[1]-b[1]}).map(function(x){return x[0]});
+  return near.length?{kind:'many',wards:near.slice(0,8)}:{kind:'none'}}
+ var pl=function(n,one,many){return n+' '+(n===1?one:(many||one+'s'))};
+ var z=function(v){return v?rs(v):'₹0'};
+ var line=function(w){return esc(w.nm)+', ward '+esc(w.id)+', '+esc(w.corp)+' City Corporation'};
+ var sum=function(a){return a.reduce(function(t,k){return t+(k.wa||0)},0)};
+ var EST='<p class="fine">These are estimates. We split each work’s money by area. Bill data through 31 October 2026.</p>';
+ function answer(q,w){var L=wardWorks(w.u),b='',tab='';
+  if(q==='A'){var p=sum(L.filter(function(k){return k.wpr})),a=sum(L.filter(function(k){return !k.wpr})),by={};
+   L.forEach(function(k){var x=by[k.sec]=by[k.sec]||[0,0];x[0]+=k.wa||0;x[1]++});
+   b=L.length?'<p>Total attributed expenditure: <b>'+z(p+a)+'</b>, '+pl(L.length,'associated work')+'.</p><ul><li>Primary ward attribution: '+z(p)+'</li><li>Additional estimated expenditure: '+z(a)+'</li></ul>'+
+    '<ul>'+Object.keys(by).sort(function(x,y){return by[y][0]-by[x][0]}).map(function(s){return '<li>'+esc(s)+': '+z(by[s][0])+', '+pl(by[s][1],'work')+'</li>'}).join('')+'</ul>'+EST
+    :'<p>No associated works are recorded for this ward. This does not prove that no work happened here.</p>'}
+  if(q==='B'){var c={};L.forEach(function(k){var n=k.ct||'Not named',x=c[n]=c[n]||[0,0];x[0]+=k.wa||0;x[1]++});var R=Object.keys(c).sort(function(x,y){return c[y][0]-c[x][0]});
+   b=L.length?'<p>Contractors of associated works, largest estimated share attributed to this ward first:</p><ul>'+R.slice(0,8).map(function(n){return '<li><b>'+esc(n)+'</b>: '+z(c[n][0])+', '+pl(c[n][1],'work')+'</li>'}).join('')+'</ul>'+
+    (R.length>8?'<p class="fine">'+pl(R.length-8,'more contractor')+' on the ward page.</p>':'')+EST
+    :'<p>No associated works are recorded for this ward. This does not prove that no work happened here.</p>'}
+  if(q==='C'){tab='ongoing';var on=L.filter(function(k){return !k.fin}).sort(function(x,y){return (x.dlpEnd||'').localeCompare(y.dlpEnd||'')});
+   b=on.length?'<p><b>Completed, repair period running</b> ('+on.length+')</p><ul>'+on.slice(0,10).map(function(k){return '<li>'+esc(k.n)+'<br><small>Contractor '+esc(k.ct||'Not named')+(k.dlpEnd?' · Free repairs running till '+P_dt(k.dlpEnd):'')+'</small></li>'}).join('')+'</ul>'+
+    (on.length>10?'<p class="fine">'+pl(on.length-10,'more work')+' on the ward page.</p>':'')+'<p class="fine">These works are complete. Until the date shown, the contractor must repair defects at their own cost.</p>'
+    :'<p>No repair period is running for recorded works in this ward. This does not prove that no work happened here.</p>'}
+  if(q==='D'){tab='upcoming';var up=UP[w.lu]||[];
+   b='<p><b>Placed in this ward (inferred)</b>: '+pl(up.length,'work')+'</p>'+(up.length?'<p class="fine">The tender names a ward number and a place that matches that ward. This is an inference, not a recorded location.</p><ul>'+
+    up.slice(0,10).map(function(t){return '<li>'+(t[4]?'<a href="'+esc(t[4])+'" target="_blank" rel="noopener">'+esc(t[0])+'</a>':esc(t[0]))+'<br><small>Contractor: '+esc(t[1]||'Not named in the record')+' · Awarded '+upDate(t[2])+'</small></li>'}).join('')+'</ul>'
+    :'<p>No awarded tender could be placed in this ward. This does not prove that none was awarded here.</p>')}
+  return '<p class="kick">'+esc(Q[q])+' · '+line(w)+'</p>'+b+'<p><a class="asklink" href="'+esc(WPATH[w.lu]||'/')+'" data-u="'+esc(w.u)+'" data-t="'+tab+'">See the ward page</a></p>'}
+ var input=document.getElementById('askq'),out=dl.querySelector('.asko'),pend=null;
+ dl.querySelector('.askc').innerHTML=Object.keys(Q).map(function(k){return '<button type="button" data-q="'+k+'">'+esc(Q[k])+'</button>'}).join('');
+ var say=function(h){out.innerHTML=h};
+ function show(q,w){pend=null;say(answer(q,w))}
+ function place(q,text){var m=match(text);if(m.kind==='one')return show(q,m.ward);pend=q;
+  if(m.kind==='empty')return say('<p>Which ward? Type its name.</p>');
+  if(m.kind==='none')return say('<p>No ward found. Try another spelling.</p>');
+  say('<p>'+(m.kind==='old'?esc(m.name)+' is an old ward. It is now part of these wards:':'Did you mean…?')+'</p><div class="askp">'+m.wards.map(function(w){return '<button type="button" data-u="'+esc(w.u)+'">'+line(w)+'</button>'}).join('')+'</div>');
+  out.querySelectorAll('.askp [data-u]').forEach(function(b){b.addEventListener('click',function(){show(q,BYU[b.dataset.u.toLowerCase()])})})}
+ function refuse(){say('<p>I can answer only these questions:</p><ul>'+Object.keys(Q).map(function(k){return '<li>'+esc(Q[k])+'</li>'}).join('')+'</ul>')}
+ document.getElementById('askf').addEventListener('submit',function(e){e.preventDefault();var q=input.value.trim();if(!q)return;
+  // a ward typed in reply to "Which ward?" is matched by code, with no AI call
+  if(pend){if(match(q).kind!=='none')return place(pend,q);pend=null}
+  say('<p class="fine">Reading your question…</p>');
+  fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:q})}).then(function(r){return r.json()}).catch(function(){return {status:'busy'}}).then(function(r){
+   if(!r||r.status!=='ok')return say('<p>Too many questions today. Try again later.</p>');
+   if(r.question==='none')return refuse();place(r.question,r.place)})});
+ dl.querySelectorAll('.askc button').forEach(function(b){b.addEventListener('click',function(){pend=b.dataset.q;input.value='';say('<p class="kick">'+esc(Q[pend])+'</p><p>Which ward? Type its name.</p>');input.focus()})});
+ out.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.asklink');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();
+  dl.close();history.pushState(null,'',a.getAttribute('href'));route();if(a.dataset.t)setTab(a.dataset.t)});
+ function openAsk(){if(!dl.open)dl.showModal();setTimeout(function(){input.focus()},30)}
+ dl.addEventListener('close',function(){if(location.hash==='#ask')try{history.replaceState(null,'',location.pathname)}catch(e){}});
+ document.getElementById('askopen').addEventListener('click',function(e){e.preventDefault();try{history.replaceState(null,'',location.pathname+'#ask')}catch(x){}openAsk()});
+ addEventListener('hashchange',function(){if(location.hash==='#ask')openAsk()});
+ if(location.hash==='#ask')openAsk();
+})();
+'''
+rep("addEventListener('popstate',route);", "addEventListener('popstate',route);" + ASKJS)
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
+    '.askd{border:1px solid var(--ln);border-radius:16px;padding:20px 20px 16px;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 48px);overflow:auto;font-family:var(--f);color:inherit;background:#fff}'
+    '.askd::backdrop{background:rgba(11,15,20,.45)}.askd h2{margin:0 36px 12px 0;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}'
+    '.askd .askx{position:absolute;top:12px;right:12px;margin:0}.askd .askx button{width:32px;height:32px;border-radius:50%;border:0;background:#EAE6DE;cursor:pointer;font-size:15px}'
+    '.askd .askf{display:flex;gap:8px}.askd .askf input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;font:inherit}'
+    '.askd .askf button{padding:10px 16px;border:0;border-radius:10px;background:#0B0F14;color:#fff;font:700 14px var(--f);cursor:pointer}'
+    '.askd .askc,.askd .askp{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.askd .askc button,.askd .askp button{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:6px 12px;font:13px var(--f);cursor:pointer;text-align:left}'
+    '.askd .asko{font-size:14.5px;line-height:1.5}.askd .asko ul{padding-left:20px;margin:6px 0 10px}.askd .asko li{margin:4px 0}.askd .asko small{color:var(--mu)}'
+    '.askd .kick{color:var(--mu);font-size:13px;margin:8px 0}.askd .fine{color:var(--mu);font-size:12.5px}.askd a{color:inherit;text-decoration:underline}'
+    '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}')
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))
