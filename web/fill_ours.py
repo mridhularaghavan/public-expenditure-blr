@@ -364,9 +364,12 @@ def slim(w):
             'warn': w.get('key_warning'), 'ev': ev, 'miss': [[m['what'], m['why']] for m in w.get('missing') or []],
             'docs': [[d.get('slot') or '', d.get('type') or '', d.get('url') or ''] for d in docs], 'empty': len(w.get('documents') or []) - len(docs),
             'wards': [[x['ward'], x['pct']] for x in w.get('wards') or []],
+            'heads': [[h.get('code') or '', h.get('official') or '', h.get('plain') or ''] for h in w.get('budget_heads') or []],
+            'origin': [[o.get('label') or '', ((o.get('source') or {}).get('document') or ''), ((o.get('source') or {}).get('url') or '')] for o in w.get('origin') or []],
+            'sread': int(bool(w.get('sanction_read'))),
             **({'nr': 1} if not_rateable(w['title']) else {})}  # hired labour, vehicles, tankers: no rating
 # Two-column work page (Mridhula, 12 Dec 2026): a work with a file in data/work_pages/ gets it as "v2"
-# (built by pipeline/work_pages/build.py). Every other work keeps today's page.
+# (built by pipeline/work_pages/build.py): hand-read extras such as a Reviewer's Note.
 WP = HERE.parent / 'data/work_pages'
 def with_v2(w):
     x = slim(w); f = WP / (w['key'].replace('~', '_') + '.json')
@@ -617,7 +620,7 @@ function offB(w) {
 }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.offall'); if (!b) return;
   b.parentNode.querySelectorAll('.offl li[hidden]').forEach(li => { li.hidden = false; }); b.remove(); });
-// ---------- two-column work page (Mridhula, 12 Dec 2026), for works with a "v2" block ----------
+// ---------- two-column work page (Mridhula, 12 Dec 2026), every work; a "v2" block adds hand-read extras ----------
 // Our timeline decides the steps. Papers BBMP filed but we have not read are "not verified".
 const STEP8 = ['Need', 'Design', 'Budget', 'Tender', 'Work order', 'Execution', 'Payment', 'Repairs'];
 const STEP_OF = { sanction: 2, tender_notice: 3, tender: 3, award: 3, agreement: 4, work_order: 4, start: 5, completion: 5, bill: 6, dlp_from: 7, dlp_to: 7 };
@@ -630,11 +633,13 @@ function gap2(a, b) { const n = Math.round((new Date(b) - new Date(a)) / 864e5);
   const m = Math.round(n / 30.44); if (m < 12) return m + (m === 1 ? ' month' : ' months'); const y = Math.floor(m / 12), r = m % 12;
   return y + (y === 1 ? ' year' : ' years') + (r ? ' ' + r + (r === 1 ? ' month' : ' months') : ''); }
 function render2(w) {
-  const v = w.v2, by = byOf(w), cat = catOf(w.official || w.title), read = new Set(v.read || []);
+  const v = w.v2 || {}, by = byOf(w), cat = catOf(w.official || w.title), urls = new Set(w.ev.map(e => e.src && e.src[1]).filter(Boolean));
+  const read = new Set(v.read || []);
   const rh = (by['WB-RH'] || [])[0];
   const site = w.ev.map(e => Object.assign({}, e, { label: String(e.label || '').replace(' (bill)', '').replace('(Running)', '(running bill)'),
     src: e.src && !e.src[1] && e.src[0] === 'Road History' && rh ? [e.src[0], rh[0]] : e.src }));
-  const ev = site.concat(v.ev || []).filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date));
+  const all = site.concat(v.ev || []);
+  const ev = all.filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date)), unpaid = all.filter(e => !e.date && e.type === 'bill');
   // steps across
   const inTl = STEP8.map((_, i) => ev.filter(e => STEP_OF[e.type] === i));
   const filed = STEP8.map((_, i) => inTl[i].length > 0 || FILED8[i].some(s => by[s] && by[s].length));
@@ -645,50 +650,87 @@ function render2(w) {
     if (i === 7 && a !== b) return r + ' · ' + (days(a, b) + 1) + ' days';
     return r; };
   const strip = `<div class="box v2steps"><div class="s2h"><h2>How long it took</h2></div>
-    <p class="v2sum">BBMP filed papers for <b>${nF} of 8</b> steps. <b>${nT}</b> are in our timeline. The other ${nF - nT} are filed but not verified.</p>
+    <p class="v2sum">BBMP filed papers for <b>${nF} of 8</b> steps. <b>${nT}</b> ${nT === 1 ? 'is' : 'are'} in our timeline.${nF > nT ? ` The other ${nF - nT} ${nF - nT === 1 ? 'is' : 'are'} filed but not verified.` : ''}</p>
     <ol class="v2row">${STEP8.map((nm, i) => `<li class="${inTl[i].length ? 'y' : filed[i] ? 'f' : 'n'}"><span class="v2dot">${i + 1}</span><b>${esc(nm)}</b><span class="v2d">${esc(sub(i))}</span></li>`).join('')}</ol>
-    <p class="v2key"><span class="k y"></span>In our timeline <span class="k f"></span>Paper filed, not verified <span class="k n"></span>No paper filed</p>`;
+    <p class="v2key"><span class="k y"></span>In our timeline <span class="k f"></span>Paper filed, not verified <span class="k n"></span>No paper filed</p></div>`;
   const maxb = Math.max(1, ...ev.filter(e => e.type === 'bill').map(e => +e.value || 0));
-  const tl = `<ol class="v2tl">${ev.map((e, i) => `<li class="v2ev"><span class="v2ic">${icon(EVI[e.type] || 'i-doc')}</span>
+  const srcOf = e => e.src && e.src[1] ? `<a href="${esc(e.src[1])}" target="_blank" rel="noopener">${esc(e.src[0])}</a>` : esc((e.src || [''])[0]);
+  const item = (e, i, list) => `<li class="v2ev"><span class="v2ic">${icon(EVI[e.type] || 'i-doc')}</span>
       <span class="v2st">${esc(STEP8[STEP_OF[e.type]] || '')}</span>
-      <span class="wev-date">${fdate(e.date)}${i ? ` <span class="v2gap">${gap2(ev[i - 1].date, e.date)} after the step before</span>` : ''}</span>
-      <span class="wev-label">${esc(e.label)}${e.value ? ` <b>${esc(rupees(e.value))}</b>` : ''}</span>
-      ${e.type === 'bill' && e.value ? `<span class="wev-bar" style="width:${Math.max(2, Math.round(100 * e.value / maxb))}%"></span>` : ''}
-      <span class="wev-src">Source: ${e.src && e.src[1] ? `<a href="${esc(e.src[1])}" target="_blank" rel="noopener">${esc(e.src[0])}</a>` : esc((e.src || [''])[0])}</span>
-      <span class="wev-rv">${rsay(e.rv || [0, 0, 0])}</span></li>`).join('')}</ol></div>`;
+      <span class="wev-date">${e.date ? fdate(e.date) + (e.date > TODAY ? ' (a future date)' : '') + (i ? ` <span class="v2gap">${gap2(list[i - 1].date, e.date)} after the step before</span>` : '') : 'Not paid yet'}</span>
+      <span class="wev-label">${esc(e.label)}${e.value ? ` <b>${esc(rupees(e.value))}</b>` : ''}${e.pkg ? ' <span class="wev-pkg">Full package value</span>' : ''}</span>
+      ${e.pkg ? `<span class="wev-note">This document covers ${e.pkg[0]} works. The amount is not this work's spending. This work was paid ${esc(rupees(w.paid))}.</span>` : ''}
+      ${e.type === 'bill' && e.date && e.value ? `<span class="wev-bar" style="width:${Math.max(2, Math.round(100 * e.value / maxb))}%"></span>` : ''}
+      ${e.note ? `<span class="wev-note">${esc(e.note)}</span>` : ''}
+      ${e.src && e.src[0] ? `<span class="wev-src">Source: ${srcOf(e)}</span>` : ''}
+      <span class="wev-rv">${rsay(e.rv || [0, 0, 0])}</span></li>`;
+  const tl = (ev.length || unpaid.length) ? `<ol class="v2tl">${ev.map((e, i) => item(e, i, ev)).join('')}${unpaid.map(e => item(e, 0, [])).join('')}</ol>` : '';
   // BBMP papers not read, packed by kind
-  const left = (w.docs || []).filter(d => !read.has(d[0])), used = new Set();
+  const left = (w.docs || []).filter(d => !read.has(d[0]) && !urls.has(d[2])), used = new Set();
   const grp = DOCG.map(([g, sl]) => [g, left.filter(d => sl.includes(d[0]))]).concat([['Other', null]])
     .map(([g, ds]) => { ds = ds || left.filter(d => !used.has(d)); ds.forEach(d => used.add(d)); return [g, ds]; }).filter(([, ds]) => ds.length);
   const chips = ds => { const n = {}; ds.forEach(d => { n[d[1]] = (n[d[1]] || 0) + 1; }); const k = {};
     return ds.map(d => { k[d[1]] = (k[d[1]] || 0) + 1; return `<a class="v2chip" href="${esc(d[2])}" target="_blank" rel="noopener">${esc(d[1])}${n[d[1]] > 1 ? ' ' + k[d[1]] : ''}</a>`; }).join(''); };
-  const docs = `<details class="box v2docs"><summary><b>BBMP source documents</b> <span class="v2cnt">${left.length} found, not verified</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
+  const docs = left.length ? `<details class="box v2docs"><summary><b>BBMP source documents</b> <span class="v2cnt">${left.length} found, not verified</span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"></use></svg></summary>
     <p class="mnote">Listed with the bills on BBMP's server, under the names BBMP gave them. We have not checked what each file holds.</p>
-    ${grp.map(([g, ds]) => `<div class="v2grp"><span class="v2gl">${esc(g)}</span><span class="v2gc">${chips(ds)}</span></div>`).join('')}</details>`;
-  // snapshot (side)
-  const snap = `<aside class="box v2snap">${(v.snap || []).map(([ic, k, val, line]) => `<div class="v2f"><span class="k">${icon(ic)}${esc(k)}</span><p class="v2v">${esc(val)}</p><p class="sub">${esc(line)}</p></div>`).join('')}</aside>`;
-  const money = v.money ? `<div class="v2money"><span class="k">${icon('i-rupee')}Where the money came from</span><p class="v2bh">${esc(v.money[0])}</p><p>${esc(v.money[1])}</p><p class="sub">Budget head on the BBMP payment records.</p></div>` : '';
+    ${grp.map(([g, ds]) => `<div class="v2grp"><span class="v2gl">${esc(g)}</span><span class="v2gc">${chips(ds)}</span></div>`).join('')}</details>` : '';
+  // facts card (side): wording from the older site's work page
+  const dlpWhy = !w.dlp_to ? ((w.miss || []).some(m => m[0] === 'dlp' && /not plausible/.test(m[1])) ? 'The dates read from the Road History sheet are not plausible, so we do not use them.' : 'No repair period dates found.')
+    : (w.dlp_src === 'calculated' ? 'Calculated from the completion date and the period in the agreement. Not printed on any document.' : 'Printed on the Road History sheet.') + (!w.finish ? ' We have no completion record for this work, so we cannot confirm when the period started.' : '');
+  const og = w.origin || [];
+  const facts = v.snap || [
+    ['i-rupee', 'Amount paid', rupees(w.paid), `In ${plural(w.bills || 0, 'bill')}${w.unpaid ? `, plus ${w.unpaid} raised but not yet paid` : ''}. From BBMP payment records.`],
+    ['i-case', 'Contractor', w.contractor ? w.contractor + (w.cut ? '…' : '') : 'Not named on the bills',
+      w.cfrom === 'match' ? 'The payment records cut this name. The full name is from other BBMP bills or documents that begin with the same letters.'
+      : w.cfrom ? `The payment records cut this name. Full name from this work's ${w.cfrom}.` : w.cut ? 'The payment records cut this name. The full name is not in the documents we read.' : 'From BBMP payment records.'],
+    ['i-tender', 'Tender', w.tender ? 'Linked' : 'Not linked', w.tender
+      ? `${w.tender[0]}. How we linked it: ${w.tender[1] || 'not recorded'}${w.tender[2] ? ` (${w.tender[2]} confidence)` : ''}. Our dataset names the winning bidder only, not the other bidders or their prices.`
+      : 'We could not link this work to a tender. That does not show a tender was skipped: most BBMP documents do not print the tender number.'],
+    ['i-q', 'Who asked for it', og.length ? og.map(o => o[0]).join('; ') : 'Not known',
+      w.sector !== 'roads' && !og.length ? 'We have not yet read who asked for works in this sector.'
+      : !og.length ? (w.sread ? 'The sanction order we read does not say who asked for the work.' : 'We have not read a sanction order for this work.')
+      : 'An AI reading of the sanction order; a person has not checked it.', og.length && og[0][2] ? [og[0][1] || 'Sanction order', og[0][2]] : null],
+    ['i-check', 'Completion', w.finish ? fdate(w.finish) : 'Not recorded', w.finish ? 'From the completion certificate.' : 'We found no completion certificate date. Bills alone do not show whether the work was completed.'],
+    ['i-wrench', 'Repair period', !w.dlp_to ? 'Not known' : w.dlp_to >= TODAY ? 'Runs to ' + fdate(w.dlp_to) : 'Ended ' + fdate(w.dlp_to), dlpWhy]];
+  const snap = `<aside class="box v2snap">${facts.map(([ic, k, val, line, lk]) => `<div class="v2f"><span class="k">${icon(ic)}${esc(k)}</span><p class="v2v">${esc(val)}</p><p class="sub">${esc(line)}${lk ? ` <a href="${esc(lk[1])}" target="_blank" rel="noopener">${esc(lk[0])}</a>` : ''}</p></div>`).join('')}</aside>`;
+  const heads = v.money ? [['', v.money[0], v.money[1]]] : (w.heads || []);
+  const money = heads.length ? `<div class="v2money"><span class="k">${icon('i-rupee')}Where the money came from</span>${heads.map(h => `<p class="v2bh">${esc(h[1] || h[0])}</p>${h[2] ? `<p>${esc(h[2])}</p>` : ''}`).join('')}<p class="sub">Budget head on the BBMP payment records.</p></div>` : '';
   const photo = 'https://tally.so/r/zEMJNg?job=' + encodeURIComponent(w.job);
-  const acts = `<div class="v2acts">${v.xlsx ? `<a class="btn" href="${esc(v.xlsx)}" download>${icon('i-download')}Download Excel</a>` : ''}
+  const acts = `<div class="v2acts">${v.xlsx ? `<a class="btn" href="${esc(v.xlsx)}" download>${icon('i-download')}Download Excel</a>` : `<button type="button" class="btn v2xl">${icon('i-download')}Download Excel</button>`}
     <button type="button" class="btn v2share">${icon('i-share')}Share</button>
     ${w.nr ? '' : `<button type="button" class="btn v2rate" aria-expanded="false">★ Rate</button>`}
     <a class="btn" href="${photo}" target="_blank" rel="noopener">${icon('i-camera')}Add a photo</a></div>
     <p class="rstars v2stars" role="group" aria-label="Rate the quality of this work" hidden>${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} of 5">★</button>`).join('')}</p>
     <p class="fine v2say" role="status"></p>`;
-  const desc = `<div class="offb v2desc"><h3 class="mh" style="margin-top:0">Official work description</h3><ul class="offl">${(v.parts || [w.official || w.title]).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  const o = w.official || w.title, ps = v.parts || null;
+  const cut = !ps && o.length > 300 ? o.slice(0, 240).replace(/\s+\S*$/, '') + '…' : '';
+  const pk = !v.parts && w.parts && w.parts.length ? `<h3 class="mh">Included in this package · ${w.parts.length} works</h3><ol class="offl">${w.parts.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>${w.parts.length > 3 ? `<button type="button" class="btn sm offall">Show all ${w.parts.length}</button>` : ''}` : '';
+  const desc = `<div class="offb v2desc"><h3 class="mh" style="margin-top:0">Official work description</h3>${ps ? `<ul class="offl">${ps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
+    : cut ? `<p class="offt">${esc(cut)}</p><details class="offd"><summary>Show full official description</summary><p class="offt">${esc(o)}</p></details>` : `<p class="offt">${esc(o)}</p>`}${pk}
+    ${w.warn ? `<p class="mnote">${icon('i-info')} ${esc(w.warn)}</p>` : ''}</div>`;
   const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Reviewer's Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}${v.ask ? `<p class="line v2askl">${bold2(v.ask)}</p>` : ''}</div>` : '';
-  const ask = '';
   const rep = `<div class="box v2rep"><h3 class="mh">Something wrong on this page?</h3><p>Quote job number ${esc(w.job)}.</p>
     <p class="v2repb"><a class="btn v2prim" href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">${icon('i-flag')}Report an issue</a></p>
     <p class="v2sah"><a href="https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx" target="_blank" rel="noopener">Report on Sahaaya (1533)</a> about the work itself.</p></div>`;
-  return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc(w.title)}</h1>
+  return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc((w.lake ? w.lake + ': ' : '') + w.title)}</h1>
       <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband')
     + `<section class="page wrap"><div class="inner"><div class="v2grid">
-      <div class="v2main">${desc}${acts}${note}${ask}<div class="v2tlbox">${strip}${tl}</div>${docs}${rep}</div>
+      <div class="v2main">${desc}${acts}${note}<div class="v2tlbox">${strip}${tl}</div>${docs}${rep}</div>
       <div class="v2side">${money}${snap}</div></div></div></section>`;
+}
+// Download Excel, made in the browser from the page's own data (older site's writer, site/xlsx.js)
+@@XLSX@@
+function xlRows(w) {
+  const v = w.v2 || {}, yn = b => (b ? 'Yes' : 'No'), urls = new Set(w.ev.map(e => e.src && e.src[1]).filter(Boolean)), read = new Set(v.read || []);
+  const ev = w.ev.concat(v.ev || []).slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+  const tl = [['Job number', 'Step', 'Date', 'What it says', 'Amount (₹)', 'Source document', 'Source link', 'AI-extracted', 'Auto-checked', 'Human-reviewed', 'Note']]
+    .concat(ev.map(e => { const r = e.rv || [0, 0, 0]; return [w.job, STEP8[STEP_OF[e.type]] || '', e.date || 'Not paid yet', e.label || '', e.value ?? '', (e.src || [])[0] || '', (e.src || [])[1] || '', yn(r[0]), yn(r[1]), yn(r[2]), e.note || '']; }));
+  const dl = [['Job number', 'Name given by BBMP', 'Link']].concat((w.docs || []).filter(d => !read.has(d[0]) && !urls.has(d[2])).map(d => [w.job, d[1], d[2]]));
+  return [{ name: 'Timeline', rows: tl, widths: [15, 12, 14, 50, 14, 26, 50, 12, 12, 14, 40] }, { name: 'BBMP documents, not verified', rows: dl, widths: [15, 34, 70] }];
 }
 document.addEventListener('click', e => {
   const r = e.target.closest('.v2rate'); if (r) { const s = document.querySelector('.v2stars'); s.hidden = !s.hidden; r.setAttribute('aria-expanded', String(!s.hidden)); return; }
+  const xl = e.target.closest('.v2xl'); if (xl) { const w = cache[decodeURIComponent(location.hash.slice(1))]; if (w) { saveXlsx(xlRows(w), `work-${w.job}-${new Date().toISOString().slice(0, 10)}.xlsx`); document.querySelector('.v2say').textContent = 'Excel file saved.'; } return; }
   const sh = e.target.closest('.v2share'); if (!sh) return;
   let u = location.href; try { u = parent.location.href; } catch (x) {}
   const say = document.querySelector('.v2say');
@@ -699,7 +741,7 @@ document.addEventListener('click', e => {
 const main = document.getElementById('main'), cache = {};
 function go() {
   const key = decodeURIComponent(location.hash.slice(1)); if (!key) return;
-  const show = w => { cache[key] = w; main.innerHTML = w.v2 ? render2(w) : render(w); window.scrollTo(0, 0); document.title = w.title; };
+  const show = w => { cache[key] = w; main.innerHTML = render2(w); window.scrollTo(0, 0); document.title = w.title; };
   if (cache[key]) return show(cache[key]);
   main.innerHTML = '<section class="page wrap"><div class="inner"><p class="mnote">Loading…</p></div></section>';
   fetch('work/' + encodeURIComponent(key) + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show)
@@ -713,7 +755,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { try { const x = parent.document.getElementById('wpx'); if (x && parent.document.getElementById('fbm').hidden) x.click(); } catch (z) {} } });
 """
-GLUE = GLUE.replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False)).replace('@@WPATH@@', json.dumps(WPATH))
+GLUE = GLUE.replace('@@XLSX@@', (HERE.parent / 'site/xlsx.js').read_text(encoding='utf8').replace('export function', 'function')).replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False)).replace('@@WPATH@@', json.dumps(WPATH))
 XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin:6px 0 8px;padding-left:22px}.offl li{margin:4px 0;line-height:1.4}'
         '.offd summary{cursor:pointer;font-weight:700;margin-top:8px}'
         '.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}'
