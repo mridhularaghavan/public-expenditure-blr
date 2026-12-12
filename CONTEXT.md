@@ -256,6 +256,7 @@ mirror by Vivek Matthew, and Road History PDFs.
 
 ## The older repo (history — not the live site)
 `janaagraha-ped-workshop/` — two decoupled workstreams. The live site is `web/` in this repo.
+Not on this Mac since 12 Dec 2026. On GitHub only.
 - `data_backend/` — builds the data. `build_work_json.py` is the main pipeline.
 - `dashboard/` — what citizens see. Reads `data_backend/json/works.manifest.json`.
 - **The only contract between them is `data_schema.md`.** Read it before changing shapes.

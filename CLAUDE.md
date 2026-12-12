@@ -70,10 +70,17 @@ every reply, every session.**
 - `public-expenditure/CONTEXT.md` = **project details**: direction, sources, IDs,
   findings, build state, extraction rules. Imported below, so it loads
   every session.
-- Both are tracked in git. `1-aug-ped/CLAUDE.md` only imports this file.
+- Both are tracked in git. `public-expenditure-blr/CLAUDE.md` (the top
+  folder) only imports this file.
 - Personal memory (`~/.claude/projects/…/memory/`) is on this Mac only. The
-  `1-aug-ped` and `public-expenditure` sessions share one memory folder. Lasting rules
-  belong in these two files, not only in memory.
+  `public-expenditure-blr` and `public-expenditure` sessions share one memory
+  folder. Lasting rules belong in these two files, not only in memory.
+- **Folder layout (12 Dec 2026).** The project lives in
+  `~/Projects/public-expenditure-blr/`, not on the Desktop. Code is in
+  `public-expenditure/`; data and source files are in `everything-else/`.
+  The scripts find the data through the `PED_DATA_DIR` setting. Never keep
+  the project in iCloud (Desktop or Documents): iCloud makes duplicate files
+  and breaks git.
 - New project facts go in `CONTEXT.md`. New working rules go here.
 
 ## Rules learned in sessions — keep
@@ -140,7 +147,8 @@ every reply, every session.**
 
 ## Git workflow — fixed
 - **One repo only:** `public-expenditure/` → https://github.com/mridhularaghavan/public-expenditure
-  (`janaagraha-ped-workshop/` is a separate, older repo. Leave it alone.)
+  (`janaagraha-ped-workshop/` is a separate, older repo. Leave it alone.
+  Shared with others; not archived. Local copy deleted 12 Dec 2026.)
 - **Work on `main` unless told otherwise.** Do not open branches on your own.
 - **Mridhula pushes, always from GitHub Desktop.** Never run `git push`,
   never open a PR, never merge. Commit locally if asked; stop there.
@@ -152,7 +160,7 @@ every reply, every session.**
   - **https://public-expenditure-blr.vercel.app** = the live site shared
     with everyone. Files in `web/`; Vercel root folder `web/`. Moved from
     the `new-ped` repo (branch `new-priya`), which is history: never edit
-    it. `web/vercel.json` and `web/.vercelignore` must stay; without them
+    it. Archived on GitHub, 12 Dec 2026. `web/vercel.json` and `web/.vercelignore` must stay; without them
     the site takes the root settings and work pages give 404. Refresh its
     data: `python3 -m ped.build` (builds both sites, then runs the checks).
   - **https://public-expenditure.vercel.app** = the older ward-first site
