@@ -5,8 +5,8 @@ Build data/site/: the small files the ward-first public site reads.
     python3 build_site.py
 
 Reads existing outputs only. No new extraction, no network, no model.
-The shape of every output file is documented in SITE_DATA.md. That file is the
-contract between this builder and the site.
+These files feed the older site (public-expenditure.vercel.app). The team's
+CSV files are described in data/DATA.md.
 
 WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
 * Past works: the frozen 2,133 road jobs (data/lists/road_job_list_v1.csv,

@@ -4,6 +4,16 @@
 **These override everything else. They are not a preference. Follow them in
 every reply, every session.**
 
+- **Talk to her at an 8th-grade level (added 12 Dec 2026).** Every chat
+  reply, not only site text. She has said the replies often confuse her.
+  - Use everyday words. No code names, file paths, slot codes (WO-6, WB-CC),
+    function names or map numbers (198/243) unless she asks. Say "the
+    agreement", "the completion certificate", "the old ward map".
+  - Use a simple example or comparison to explain an idea.
+  - Say the main point first, in one short sentence.
+  - Give at most 5 bullets and one small table. Put file paths and code
+    details last, under "For the record", only if needed.
+  - Before you send, check: would a 13-year-old follow this? If not, rewrite.
 - **Bullets, not paragraphs.** Prose buries the answer. Default to bullets.
 - **Simplified Technical English.** One idea per sentence. Active voice. Short words.
 - **ELI5 by default.** Explain plainly before using a technical term.
@@ -55,14 +65,14 @@ every reply, every session.**
   `NUMBERS.md` but not the site. No one was asked.
 
 ## Where this context lives (split 10 Nov 2026)
-- `ped-map/CLAUDE.md` (this file) = **essentials**: how to work with
+- `public-expenditure/CLAUDE.md` (this file) = **essentials**: how to work with
   Mridhula, git, quoted numbers, hard rules. Keep it short.
-- `ped-map/CONTEXT.md` = **project details**: direction, sources, IDs,
+- `public-expenditure/CONTEXT.md` = **project details**: direction, sources, IDs,
   findings, build state, extraction rules. Imported below, so it loads
   every session.
 - Both are tracked in git. `1-aug-ped/CLAUDE.md` only imports this file.
 - Personal memory (`~/.claude/projects/…/memory/`) is on this Mac only. The
-  `1-aug-ped` and `ped-map` sessions share one memory folder. Lasting rules
+  `1-aug-ped` and `public-expenditure` sessions share one memory folder. Lasting rules
   belong in these two files, not only in memory.
 - New project facts go in `CONTEXT.md`. New working rules go here.
 
@@ -100,7 +110,7 @@ every reply, every session.**
   or `build_contracts.py`. Check those on a temp copy against `HEAD`. Never
   test `build_processed.py` in place: it deletes every CSV in
   `data/processed/` first.
-- **Tests:** `python3 -m pytest` (from `ped-map`). A new rule gets a test.
+- **Tests:** `python3 -m pytest` (from `public-expenditure`). A new rule gets a test.
 - **Ward money comes only from `ped/allocation.py`** (11 Dec 2026). The live
   site, the connector and the team files read its output. No layer may count
   ward totals or apply an overlap threshold itself. A new crosswalk version
@@ -129,7 +139,7 @@ every reply, every session.**
   `pipeline/build_processed.py` (on a temp copy first), then `ped.build`.
 
 ## Git workflow — fixed
-- **One repo only:** `ped-map/` → https://github.com/mridhularaghavan/public-expenditure
+- **One repo only:** `public-expenditure/` → https://github.com/mridhularaghavan/public-expenditure
   (`janaagraha-ped-workshop/` is a separate, older repo. Leave it alone.)
 - **Work on `main` unless told otherwise.** Do not open branches on your own.
 - **Mridhula pushes, always from GitHub Desktop.** Never run `git push`,
@@ -150,11 +160,11 @@ every reply, every session.**
 - Root `.vercelignore` keeps `*.md`, `*.py`, `pipeline/` and `web/` off the
   older site. Never commit `job_codes.parquet` (contractor phones and emails).
 
-## Quoted numbers — `ped-map/NUMBERS.md` is the only source
+## Quoted numbers — `public-expenditure/NUMBERS.md` is the only source
 - Mridhula quotes these to people outside. **Never give a count that is not
   in `NUMBERS.md`, and never re-derive one under a similar name.** Quote the
   ID, the exact "what it counts" words and the base ("989 of 2,133").
-- Run `python3 pipeline/check_numbers.py` (from `ped-map`) before quoting.
+- Run `python3 pipeline/check_numbers.py` (from `public-expenditure`) before quoting.
 - Documents: **N4x = 140 road jobs with no document** is the outside figure
   (17 Nov 2026). 1,132 (no `job_codes` list) is internal only. 1,118, 962
   and 1,171 are retired.

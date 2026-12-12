@@ -3,11 +3,11 @@
 **This is the one place for quoted numbers.** The wiki, the site and any
 note to people outside must use these figures and these words.
 
-- Checked by `python3 pipeline/check_numbers.py` (run from `ped-map`).
+- Checked by `python3 pipeline/check_numbers.py` (run from `public-expenditure`).
   It recounts every number from its source file and stops if one has moved.
 - **A number here never changes silently.** It changes only when its source
   data changes, and then it gets a dated line in the change log below.
-- Last checked: **25 Nov 2026**. All numbers recounted.
+- Last checked: **12 Dec 2026**. All numbers recounted.
 
 ## Road jobs
 
@@ -196,7 +196,7 @@ Published 17 Nov 2026 on the Awarded works pages, each promise marked "Not yet c
 - N11q: title says maintenance and park or horticulture. The data shows when
   each was published, not when it was recalled.
 
-## Money story on the start page: payment categories, budget heads, who signed
+## Money story on the older site's start page: payment categories, budget heads, who signed
 
 Added 10 Nov 2026. Base: every work on the public site, six sectors (roads,
 drains, water, streetlights, lakes, parks), bills to 31 Oct 2026. Built by
@@ -260,7 +260,7 @@ filter there does not match its name.
 | N13b | 17 | Of N13, status Recalled | of N13 |
 
 
-## Who asked for a road work (start page)
+## Who asked for a road work (older site's start page)
 
 Added 10 Nov 2026. Base: **road works on the site**, a job number, split in two where two ward maps use the same number
 (2,194). This is **not** the 2,133 road-job list (N2). Built by
@@ -315,7 +315,7 @@ read by a model from the speech (page and para as extracted). Not human-reviewed
   figure per ward. Each corporation splits the money differently.
 - West prints ₹75 lakh per ward and a total of ₹85.50 crore; 112 wards × ₹75 lakh is ₹84 crore. Quote the per-ward figure as printed.
 
-## Parks money by budget head (start page)
+## Parks money by budget head (older site's start page)
 
 Added 16 Nov 2026. Base: **park works on the site** (157), bills to 31 Oct 2026.
 This is **not** the 159-job parks list in `job_categories_v1.csv`. Built by
@@ -366,7 +366,7 @@ ward. The payments file marks these `ward_scheme` "special". Source:
 Added 11 Dec 2026. Every rupee of N12 lands in one of three places. Most bills
 name an old ward (2010, 2022 or 2023 map). Old wards don't line up with today's
 369 wards, so the site splits each work's money by area (`ped/allocation.py`,
-crosswalk `data/crosswalk/`, version xw-v1). Source: `data/site/work/*.json`.
+crosswalk `data/crosswalk/`, version xw-v2). Source: `data/site/work/*.json`.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
@@ -422,7 +422,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 | N21l | 16 | Rs crore, jobs not on the site: Consultancy and surveys | of N21r |
 
 - Jobs: N20 + N21 = N1 (4,021 + 560 = 4,581).
-- Money: N12 + N20n + N21r = Rs 9,356 crore paid to all 4,581 jobs, **bills to 31 Jul 2026** (8,586 + 150 + 619 = 9,355, rounding). Since 25 Nov 2026, N12 and N20h–m also hold Rs 350 crore of Aug–Oct 2026 bills on works already on the site; N20n and N21r stay at bills to 31 Jul 2026.
+- Money: N12 + N20n + N21r = Rs 9,356 crore paid to all 4,581 jobs, **bills to 31 Jul 2026** (8,586 + 150 + 619 = 9,355, rounding). This sum uses N12 as it stood then (8,586), not today's N12 (8,936). Since 25 Nov 2026, N12 and N20h–m also hold Rs 350 crore of Aug–Oct 2026 bills on works already on the site; N20n and N21r stay at bills to 31 Jul 2026.
 - Rs crore per row is rounded, so rows may differ from the total by 1.
 
 ## How to quote
@@ -435,6 +435,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 
 | Date | Change | Why |
 |---|---|---|
+| 12 Dec 2026 | No number changed. Notes only: crosswalk named xw-v2 in the N22 section; the 9,356 sum says it uses N12 at bills to 31 Jul; "start page" sections marked as the older site's; folder name `public-expenditure` | Doc clean-up against the live site. Approved by Mridhula, 12 Dec 2026 |
 | 11 Dec 2026 | Added N22–N22d: where the money goes on the ward pages. No existing number changed. Replaces the old split (counted in one ward ₹2,903 cr / spread over several wards ₹2,161 cr / city-wide ₹3,871 cr), which was never in this file | Ward pages now split money by area (design A). Approved by Mridhula, 11 Dec 2026 |
 | 11 Dec 2026 | Crosswalk xw-v1 → xw-v2: overlaps under 10 m wide get no money; their share goes pro rata to the old ward's other pieces. N22–N22d unchanged at this rounding (ward total moves by a few rupees of rounding) | Mapping errors along shared borders (sensitivity test of 0.1–5% and 5–15 m). Approved by Mridhula, 11 Dec 2026 |
 | 25 Nov 2026 | N12 8,586 → 8,936, N12b 2,269 → 2,283, N12c 1,071 → 1,080, N12f 670 → 720, N12g 289 → 301, N12h 2,510 → 2,773 (now "53 other"), N12i 58 → 59, N12j 4,202 → 4,281, N12k 1,367 → 1,472, N12l 561 → 574, N12m 331 → 354, N12n 284 → 308, N12o 256 → 270, N12p 1,586 → 1,677, N17 389 → 401, N17a 290 → 299, N17b 49 → 51, N17d 27 → 28, N20h 5,778 → 5,982, N20i 1,644 → 1,763, N20j 251 → 252, N20k 163 → 169, N20l 389 → 401, N20m 362 → 367. Source data changed: bills 1 Aug – 31 Oct 2026 from the IFMS citizen page (pulled 16 Nov 2026) added for works already on the site only (`pipeline/pay_aug_oct26/site_bills.py`): 352 bills, Rs 350 crore. 65 bills held out (job number is two works; the bill prints no ward map). The citizen page prints no payment category; 224 bills (Rs 205 crore) whose job's earlier bills disagree show as "Category not printed", the 59th category. N12a, N20, N20n, N21 and N1, N2 unchanged. 1–7 Oct 2026 has only 3 payments; not checked | Mridhula: rebuild the site with the Aug–Oct bills, 25 Nov 2026 |

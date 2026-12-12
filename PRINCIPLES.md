@@ -102,5 +102,5 @@ the platform.
 | `PRINCIPLES.md` (this file) | Why, and what must always be true |
 | `CONTEXT.md` | What we decided, and the project facts |
 | `NUMBERS.md` | The only figures we quote |
-| `SITE_DATA.md` | The shape of the site's data files |
-| `docs/design/DESIGN.md` | How the site looks (to be rewritten) |
+| `data/DATA.md` | The team's data files, column by column |
+| `docs/design/DESIGN.md` | How the site looks |

@@ -1148,7 +1148,7 @@ Internal working files. They feed the files above. Not public-ready.
 
 ## Refresh
 
-From `ped-map`, in this order:
+From `public-expenditure`, in this order:
 
 1. New source files → re-run `python3 pipeline/data_manifest.py`.
 2. Rebuild the site data (`build_site.py` and the other `build_*.py`).

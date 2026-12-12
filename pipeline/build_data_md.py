@@ -1,6 +1,6 @@
 """Write data/DATA.md from data/datapackage.json (the source of truth) and data/processed/.
 
-    python3 pipeline/build_data_md.py        (from ped-map, after build_processed.py)
+    python3 pipeline/build_data_md.py        (from public-expenditure, after build_processed.py)
 
 Edit column meanings, sources and vocabularies in datapackage.json, never in
 DATA.md: a re-run overwrites it. Fixed prose lives in this script.
@@ -508,7 +508,7 @@ Internal working files. They feed the files above. Not public-ready.
 
 ## Refresh
 
-From `ped-map`, in this order:
+From `public-expenditure`, in this order:
 
 1. New source files → re-run `python3 pipeline/data_manifest.py`.
 2. Rebuild the site data (`build_site.py` and the other `build_*.py`).

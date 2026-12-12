@@ -66,7 +66,7 @@ ped-map/
 │   ├── product/                PRD notes
 │   └── history/                SESSION-*, notes (moved 5 Dec 2026); nov8-facts-mac.md stays at the top (the wiki names it)
 ├── .github/workflows/checks.yml                                       DONE
-└── README.md  CLAUDE.md  CONTEXT.md  NUMBERS.md  SITE_DATA.md
+└── README.md  CLAUDE.md  CONTEXT.md  NUMBERS.md  PRINCIPLES.md
     pyproject.toml  requirements.txt  requirements-dev.txt                DONE
 ```
 
