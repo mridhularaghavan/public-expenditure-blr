@@ -60,5 +60,37 @@ reasoning (`git show <hash>`).
 | Multiple works on one road now connected by a single vertical pipe with a node per work | Was a stack of bordered sections; read as unrelated entries instead of one history |
 | Fixed a real bug found along the way: the "…cut off" truncation note (on names the payments sheet cuts at 20 characters) had no styling at all and rendered as plain black text | `.cut` was used in two places with no matching CSS rule |
 
+
+## Phase 7 — the 8 Nov rulebook (older site), replaced 12 Dec 2026
+
+The first `DESIGN.md` (8–9 Nov, branch `redesign-2026-11-08`) set rules for the
+older ward-first site (`site/v2.css`). Full text: `git show b9d1063d:docs/design/DESIGN.md`.
+Summary of what it said and what became of it:
+
+| 8 Nov rule | 12 Dec decision |
+|---|---|
+| Phone first, `min-width` queries | Kept |
+| System font (Segoe UI) | Replaced by Raleway + Elizeth serif (live site) |
+| Body 16–17 px | Kept: 16 px |
+| Ward type scale (§5.4) | Kept for all page titles |
+| Pill buttons | Replaced by rounded rectangles (live site) |
+| Hard offset shadow on cards | Kept |
+| Blue band for story steps | Replaced by the yellow page-top band |
+| Teal links | Replaced by black links with a pink underline |
+| Ward maps: outlines only, no road lines | Replaced: home map has roads, metro, railway, lakes |
+| Ward tabs Past · Ongoing · Upcoming | Now Ongoing · Past · Upcoming, under two more tab rows |
+| "Jump to a question" contents list | Open question |
+| Explainers as links; section-question headings | Left out for now |
+| Step card with Play, "next question" block, explainer chips | Not on the live site; dropped |
+
+## Phase 8 — work page rework (12 Dec 2026, live site)
+
+| Date | Commit | What changed |
+|---|---|---|
+| 12 Dec | `0c78429f` | Two-column work page tried on job 107-23-000012 only |
+| 12 Dec | `a5713852` | Reviewer's Note (with the CC camera question), buttons under the description, rounded corners, plain money block, black "Report an issue" button |
+| 12 Dec | `810ac822` | The new layout on all 4,246 work pages; Excel made in the browser |
+| 12 Dec | — | `DESIGN.md` rewritten for the live site with Mridhula |
+
 ---
 *Generated 20 Sep 2026. Re-run `git log --all --no-merges --reverse --pretty=format:'%ad|%h|%s'` to extend it.*

@@ -1,146 +1,136 @@
-# DESIGN.md — how the public site looks and behaves
+# DESIGN.md — how the live site looks and behaves
 
-Started 8 Nov 2026 on branch `redesign-2026-11-08`.
-Reference: `docs/design/new-8-nov/PED_City_to_Ward.html` (the "city to ward" story page).
-The previous design is kept on branch `archive/frontend-v1-2026-11-08`.
-`DESIGN-LOG.md` keeps the history of past decisions. This file is the current rulebook.
+**Rewritten 12 Dec 2026 with Mridhula.** This is the rulebook for the live site,
+https://public-expenditure-blr.vercel.app (files in `web/`, built by
+`web/fill_ours.py`). It started from Priya's 27 Nov design.
+
+- `DESIGN-LOG.md` keeps the history. The 8 Nov rulebook this file replaces is
+  summarised there.
+- Where the site does not yet follow a rule, the rule says **"Site: not yet"**.
+  The rule wins. Fix the site, not the rule.
+- Not covered yet, on purpose: explainers and section-question headings.
+  Mridhula will decide when to add them.
 
 ## 1. What we want
-- **Breathing room.** Lots of white space. One idea per screen.
-- **Control.** The reader never sees everything at once. Detail opens on request.
-- **Questions lead.** Each section answers a question a citizen has. It ends
-  with the next question. This part comes from the v1 design.
-- **Mobile first.** Design at 375 px wide first. Add columns only on wider screens.
+- **Breathing room.** White space. One idea at a time.
+- **Control.** Summary first. Detail opens on request ("Show more", a fold).
+- **Phone first.** Design at 375 px wide first, then add columns on wider
+  screens. *Site: not yet* — the live CSS is desktop first (`max-width`
+  queries). Write new CSS phone first (`min-width`), and move old CSS over
+  when a page is reworked.
 
-## 2. Principles
-1. **One section = one question.** A kicker, a heading that states the answer,
-   one short paragraph, then one visual or one list.
-2. **Big vertical gaps, small horizontal ones.** 72 px between sections on
-   every screen size. 16 px side gutter on a phone.
-3. **The heading carries the finding.** "Of every ₹100, schools and health got ₹2",
-   not "Sector split".
-4. **Progressive disclosure.** Summary first. "Show more", tabs or a
-   step-through card for the rest. Never a wall of rows.
-5. **Every number has a source line** under it, in small grey text.
-6. **Explainers are links, not inline essays.** Keep them one tap away.
-7. **Navigable.** Every long page has a contents list ("Jump to a question").
-   The v1 site's weak point was getting lost; fix it here.
+## 2. Colour
+Yellow is our colour.
 
-## 3. Tokens (taken from the reference)
-### Colour
 | Token | Hex | Use |
 |---|---|---|
-| `--k` | `#0E0F0F` | Text, primary buttons |
-| `--k2` | `#3a3b37` | Body paragraphs |
-| `--mu` | `#6b6d66` | Captions, source lines |
-| `--ln` | `#d9d8d1` | Rules, borders |
-| `--ln2` | `#ecebe5` | Soft dividers |
-| `--pa` | `#f6f6f2` | Paper panels, zebra rows |
-| `--y` | `#FEDA0A` | Highlight dot, key accent |
-| `--y2` | `#FFF4B0` | Highlight background |
-| `--blue` | `#2ACAD9` | Band background, own revenue |
-| `--teal` | `#138f9b` | Links on light ground |
-| `--green` | `#49B171` | Grants, positive |
-| `--mustard` | `#F6A424` | Extraordinary items |
-| `--pink` | `#E72463` | Emphasis text, warnings |
-| `--rose` | `#F0858C` | Soft warning |
+| `--y` / `--yellow` | `#FEDA0A` | Page-top band, highlights, "in our timeline" step circles |
+| `--y2` / `--butter` | `#FFF7C7` | Note boxes (Reviewer's Note) |
+| `--k` / `--ink` | `#0E0F0F` | Text, outlines, filled buttons |
+| `--k2` / `--ink-2` | `#33352F` | Body paragraphs |
+| `--mu` / `--muted` | `#5C5F57` | Captions, source lines |
+| `--ln` / `--line` | `#E2E1DA` | Rules and box borders |
+| `--pa` / `--paper` | `#F5F5F1` | Paper panels |
+| `--pink` | `#E72463` | Link underline, warnings |
+| `--blue`, `--teal`, `--green`, `--mustard`, `--rose` | see `web/index.html` `:root` | Charts and map only |
 
-- Background is white. Light theme only (as in v1).
-- Colour carries meaning in charts only. Text stays black or grey.
+- White background. Light theme only.
+- Text stays black or grey. Other colours carry meaning in charts and maps.
+- Links: black text, pink underline.
+- No new colours without Mridhula's OK. (12 Dec: a teal money block was tried
+  and removed.)
 
-### Type
-- Font stack: `"Segoe UI","Segoe UI Variable",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif`.
-- Body 16–17 px, line height 1.6.
-Ward page scale (from `docs/design/new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4, agreed 8 Nov):
+## 3. Type
+- **Text:** Raleway (Google Fonts), 400–800.
+- **Big titles:** Elizeth serif (embedded in the page), 400.
+- **Body text: 16 px**, line height about 1.55. *Site: not yet* — 15 px today.
+- Make levels with weight, space and grey, not ever-bigger headings.
+
+Sizes (the agreed 8 Nov scale, `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5.4):
+
 | Role | Phone | Desktop | Treatment |
 |---|---:|---:|---|
-| Ward name (H1) | 32–38 px | 40–52 px | 700, line height 1.1, -0.015em. Name only, no "ward" |
-| Kannada name | ~60% of H1 | ~60% of H1 | 400, `--mu` |
-| Section question (H2) | 26–30 px | 32–40 px | 700, line height 1.15 |
+| Page title (ward name, work title) | 32–38 px | 40–52 px | Elizeth 400, line height about 1.1 |
+| Section heading (H2) | 26–30 px | 32–40 px | 700, line height 1.15 |
 | Subsection (H3) | 19–22 px | 20–24 px | 650–700 |
 | Headline figure | 26–30 px | 28–34 px | 700, tabular numerals |
-| Body | 16–17 px | 17–18 px | 400, line height 1.6 |
-| Button / filter | 14–16 px | 14–16 px | 600 |
-| Kicker | 12–13 px caps, 0.12em, yellow dot | same | 700 |
-| Caption / source | 12.5–14 px | same | 400, `--mu` |
-- The 70–76 px hero size is for a city-level story opener only. Never on a ward page.
-- Make levels with weight, measure, space and grey. Not with ever-bigger headings.
+| Body | 16 px | 16–18 px | 400, line height 1.55–1.65 |
+| Button / filter | 14–16 px | 14–16 px | 600–700 |
+| Kicker | 12–13 px | 12–13 px | 700, caps, 0.12em |
+| Caption / source | 12.5–14 px | 12.5–14 px | 400, muted |
 
-### Space
-- Base step 8 px. Section padding 72 px top and bottom.
-- Side gutter: `max(16px, (100vw - 1120px)/2)`. Content max 1120 px.
-- Paragraph measure: about 60 characters.
+*Site: not yet* — page titles go up to 56 px today.
 
-### Shape
-- Buttons: pill (`border-radius: 999px`), 12 × 20 px padding, min 44 px tall.
-- Cards: white, 1 px border, hard offset shadow (the "Stage 1 of 8" card).
-- Bands: full-width colour block for a story step (blue band).
+## 4. Shape
+- **Boxes and cards: rounded corners, 14 px.** *Site: not yet* on home and
+  ward pages (square today); done on work pages.
+- **Card shadow: a hard offset shadow**, `6px 6px 0` black, as in the 8 Nov
+  reference (`PED_City_to_Ward.html`). *Site: not yet* — no shadows today.
+- **Buttons:** rounded rectangles with a 1.5 px black outline. One filled
+  (black) button for the main action in a block, such as "Report an issue".
+- **Borders:** 1 px light grey (`--line`). No heavy black borders on boxes
+  (Mridhula, 12 Dec).
+- **Bands:** the yellow band at the top of a page holds the title.
 
-## 4. Mobile-first rules
-- Write base CSS for the phone. Use `min-width` media queries only
-  (600 px, 960 px). The reference uses `max-width` (desktop first); we flip it.
-- **No sideways-swipe charts.** Re-draw wide charts vertically on a phone
-  (e.g. the income/spend flow becomes two stacked bar lists).
-- **Tables become stacked cards** under 600 px. No four-column tables on a phone.
-- Tap targets at least 44 px. Map zoom buttons too.
-- Sticky header stays. On a phone it gets a menu button so sections are reachable.
-- Maps: full width, max 45% of screen height on a phone, with a "list" alternative.
-- Ward maps show ward polygons only. No road lines, no work pins. Caption:
-  "Locations are available at ward level."
+## 5. Space and width
+- Base step 8 px. 16 px side gutter on a phone.
+- Content width about 1,180 px on desktop.
+- Paragraph measure about 60–75 characters.
 
-## 3a. Reference values used in `site/v2.css` (9 Nov)
-Taken from the reference's own stylesheet, not re-invented:
-| Part | Value |
+## 6. Phone rules
+- Tap targets at least 44 px.
+- No sideways-swipe charts or tables. Stack them.
+- Two-column pages become one column. Say the order for each page (below).
+
+## 7. Pages
+
+### Home
+- Title, "Use my location", ward search, and a city map of bills paid per ward.
+- The map may show main roads, metro, railway and lakes as reference layers.
+
+### Ward page
+- Opening: ward name, corporation, the older wards it is made of.
+- Tabs: **Public expenditure / Ward information**, then **City Corporation /
+  BWSSB**, then **Ongoing · Past · Upcoming**.
+- Ward card (11 Dec, design A): "Primary ward attribution" and "Additional
+  estimated expenditure", equal size; bar; "Total attributed expenditure".
+- A short section list (Ward overview, Tenders in your ward, Roles and
+  responsibilities, Get your needs in the budget). *Open:* it is built but
+  hidden; whether long pages need one is not yet decided.
+
+### Work page (12 Dec 2026, every work)
+Two columns on desktop.
+
+| Left (main) | Right (side) |
 |---|---|
-| Kicker | 12.5 px, 700, 0.12em caps, grey, 10 px yellow dot |
-| Section heading | clamp(26px, 3.2vw, 40px), line height 1.15; lede 17 px, 12 px below |
-| Section padding | 72 px top and bottom, every screen size |
-| Figures | one 1 px rule over the row; number clamp(22–32 px); label 13.5 px |
-| Buttons and tabs | 1 px black outline pill; chosen tab black, count yellow |
-| Tables | 14 px; 11.5 px caps headers; alternate rows `--pa` |
-| Fine print | 12.5 px grey |
-| City opener (/big) | H1 clamp(38px, 5.4vw, 76px). Ward page stays 40–52 px |
-| Sankey (/big) | Reference drawing code (`site/sankey.js`). On a phone: two bar lists, no sideways scroll |
+| Official work description, no border. Bullets for a package's works. | **Where the money came from**: budget head, plain line. No colour block. |
+| Buttons: Download Excel · Share · Rate · Add a photo | Facts card, no heading: amount paid, contractor, tender, who asked for it, completion, repair period. Each has a source line. |
+| **Reviewer's Note**, only where a person wrote one (pale yellow box) | |
+| **How long it took**: 8 step circles, then our timeline with icons | |
+| **BBMP source documents**: folded, grouped by kind, "not verified" | |
+| **Something wrong on this page?** box with a black "Report an issue" button; Sahaaya link under it | |
 
-## 4a. Ward page layout (8 Nov)
-- Opening block only: kicker, ward name, admin line, one "Change location"
-  action, 2 × 2 figures, map with caption. Desktop: 1120 px frame,
-  48% text / 52% map, 40 px gap, map 480–560 px tall, top aligned with kicker.
-- Then a short old-ward caveat (full method on request).
-- Then a 88–112 px pause (64–72 px on a phone), then "Public works in this ward".
-- Tabs **Past · Ongoing · Upcoming** and sector chips sit with the works list.
-  Ongoing = repair period running (a repair duty, not construction).
-  Upcoming = awarded tenders; ward inferred from the tender's place list where possible.
-- Download and Share come after the works list. One filled button at a time.
-- Controls (8 Nov, second pass): time = quiet text tabs, underlined when chosen.
-  Sector = chips on 600 px and wider (empty sectors hidden); one "Sector"
-  select on a phone. Sort = a quiet "Sorted by" line above the list.
-- Group headings: plain H3, a grey count line, one sentence. No icon tiles,
-  no uppercase labels inside the list.
-- Phone: work cards. Desktop: table. Job number only on desktop and in the work view.
+- **The timeline is ours.** A step is filled only from an event we read. A
+  BBMP upload slot never ticks a step.
+- Step circles have 3 looks: yellow = in our timeline; solid outline = paper
+  filed, not verified; dashed = no paper filed.
+- Each event shows its date, time since the step before, source link and how
+  it was checked (AI / rule / person). Bills get a bar sized to the largest.
+- Download Excel is made in the browser: sheet 1 timeline, sheet 2 BBMP
+  documents not verified.
+- Phone order: description, buttons, note, money, facts, steps and timeline,
+  documents, report.
+- The right column does not stick while scrolling (it is taller than a screen).
 
-## 5. Components to build
-| Component | From | Note |
-|---|---|---|
-| Kicker + heading + lede | Reference | Section opener |
-| Stat grid | Reference | Always 2 × 2. No box. Thin top rule per figure |
-| Pill button (dark, light) | Reference | Main actions |
-| Step card with Prev / Play / Next | Reference | "How one work gets paid for" |
-| Colour band | Reference | Story step backgrounds |
-| Ward picker (search + map) | Both | Search first, map second |
-| Works list | v1 table | Stacked cards on phone, table on desktop |
-| "Next question" link block | v1 | End of each section |
-| Explainer link chip | v1 | Opens the explainer page |
-| Source / review status line | v1 | AI-extracted, auto-checked, human-reviewed |
-
-## 6. Keep from v1
-- The question-led flow and explainers (DLP, ward schemes, uncertain placement).
-- Ward page data: works, payments, contractor, completion, repair period.
-- Timeline and Excel download with sources and review status.
-- The map page ("works near a place").
-
-## 7. Rules that do not change
-- Numbers come only from `NUMBERS.md`. Quote ID and base.
+## 8. Rules that do not change
+- Numbers come only from `NUMBERS.md`. Quote the ID and base.
 - Never show WO-11, WO-12 or WO-13 documents.
-- A fuzzy link is never shown as fact. Show method and confidence.
+- A matched link is never shown as fact. Show the method and confidence.
 - The user's location is never put in a URL or stored.
+- New site wording needs Mridhula's OK. Plain words, 8th-grade level.
+
+## 9. Open questions
+- Section list on long pages: keep, show or drop? (Example: the ward page is
+  11 phone screens tall.)
+- The reference's offset shadow comes with a 2 px black border. With light
+  borders, does the shadow still look right? Try on one page first.
