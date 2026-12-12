@@ -6,7 +6,7 @@ Bengaluru (28 assembly constituencies, five city corporations).
 - **Private.** This repo is private. Do not share these files outside the team.
 - **Generated.** This file is written by `pipeline/build_data_md.py` from
   [`datapackage.json`](datapackage.json). Edit that file, not this one.
-- **Built:** 2026-11-19. Version tag `data-2026-11-19`.
+- **Built:** 2026-12-11. Version tag `data-2026-12-11`.
 - **Quoted numbers come from [`NUMBERS.md`](../NUMBERS.md) only.** Row counts
   below describe files. They are not figures to quote.
 
