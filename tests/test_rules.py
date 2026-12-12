@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from ped.rules import (BILL_KEY, MAJORITY_PCT, counts_in_ward, dedupe_bills, iso_text, length_ok,
-                       parse_iso_dates, repair_json, rupee_col)
+                       parse_iso_dates, repair_json, rupee_col, not_rateable)
 
 
 # ---- JSON hyphen repair ("The hyphen between latitude and longitude breaks JSON two ways")
@@ -123,3 +123,20 @@ def test_ward_key_one_spelling(corp, n):
 def test_ward_key_from_overlap():
     from ped.wards import ward_key_from_overlap
     assert ward_key_from_overlap("West|86") == "west-86"
+
+
+# ---- Ratings: no rating for hired labour, vehicles, machinery or tanker water
+@pytest.mark.parametrize("title, want", [
+    ("Providing Tractor & Labour for maintenance Roads & drains in ward No-100", True),
+    ("Engaging tractor and labour for maintenance of roads and drains in Ward No.100, Garudacharpalya", True),
+    ("Providing and engaging tractor and gang mans for maintenance of roads and drains", True),
+    ("Engaging Tipper JCB and Labour for Ward Maintenance work in ward no 167", True),
+    ("Supply of Water Through Tractor And Tanker at water Scarcity Area in Summer Season", True),
+    ("Providing RCC Drain in 18th Main road upto storm water drain in ward no.88", False),
+    ("Drilling of 03 Nos Borewells and Erection of Pump, Motor, Electrification and Providing New Pipeline", False),
+    ("Supplying and laying of various bituminous mixes for repair of potholes", False),
+    ("Maintenance of Begur Lake", False),
+    ("", False),
+])
+def test_not_rateable(title, want):
+    assert not_rateable(title) is want

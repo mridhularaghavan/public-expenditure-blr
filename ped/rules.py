@@ -10,6 +10,7 @@ what the site shows: rebuild and compare before committing.
     parse_iso_dates  the same, for a pandas column
     rupee_col        amounts are whole rupees (integers)
     dedupe_bills     bill files share no id: deduplicate by content
+    not_rateable     hired labour, vehicles, machinery and tanker water get no quality rating
 """
 from __future__ import annotations
 
@@ -104,3 +105,22 @@ BILL_KEY = ["job_number", "bill_type", "gross", "paid_on", "rtgs_number"]
 
 def dedupe_bills(pay):
     return pay.drop_duplicates(BILL_KEY)
+
+
+# --------------------------------------------------------------- ratings
+# Residents rate the quality of a work. Hired labour, vehicles and machinery
+# (tractor and labour for maintenance, tippers, JCBs, gang men) and water supplied
+# by tanker are services, not something a resident can inspect, so the site asks
+# for no rating (Mridhula, 12 Dec 2026). Read from the title: the category is not
+# reliable (86 such works sit under "Roads and footpaths", and some works under
+# "Labour, vehicles and operations" are real works such as an RCC drain).
+_HIRE_WHAT = r"(tractors?|labou?rs?|gang\s?m[ae]n?s?|tippers?|jcbs?|vehicles?|man\s?power|machiner(?:y|ies)|tankers?)"
+HIRE = re.compile(
+    r"\b(?:engag\w*|providing|hir(?:e|ing)(?:\s+of)?)\b[^.;]{0,40}?\b" + _HIRE_WHAT + r"\b"
+    r"|\b(?:tractors?|tankers?)\b.{0,15}\b(?:and|&)\b.{0,10}\b(?:labou?rs?|tankers?)\b"
+    r"|\bwater\b.{0,30}\b(?:through|by|in)\s+(?:tractors?\s+(?:and|&)\s+)?tankers?\b",
+    re.I)
+
+
+def not_rateable(title: str) -> bool:
+    return bool(HIRE.search(title or ""))
