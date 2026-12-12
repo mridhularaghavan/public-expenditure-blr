@@ -179,6 +179,12 @@ rep('<small class="tsub">with recurring bills</small>', '<small class="tsub">rep
 rep("table('Ongoing works, with recurring bills'", "table('Ongoing works, repair period running'")
 rep('<small class="tsub">no recurring bills</small>', '<small class="tsub">associated works</small>')
 rep("table('Past works, no recurring bills'", "table('Past works'")
+# the two help tips still gave Priya's meaning, "no final bill yet" (Mridhula, 12 Dec 2026: Ongoing means only this)
+rep('<b>Status.</b> Completed: final bill paid. Ongoing: bills paid, no final bill yet.',
+    '<b>Status.</b> Completed: a completion record has been published. Completed, repair period running: the contractor '
+    'must still repair defects. Paid, completion not recorded: bills were paid, but no completion record has been published.')
+rep("'<b>Ongoing works.</b> Works with bills paid but no final bill yet.'",
+    "'<b>Ongoing works.</b> Completed, repair period running: the contractor must still repair defects.'")
 
 # ---------- 6. status label wraps inside its cell (it overlapped the Paid amount) ----------
 # Priya's labels were one word, so the cell never wraps. Ours are longer.
