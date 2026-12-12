@@ -1183,7 +1183,22 @@ rep("(k.dlpS!=='a'?starsHTML('w:'+k.j,'Rate the quality of this work'):",
 rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     # list groups and the old-ward box under the ward name
     '.pgh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 8px}.pgh .ph{margin:0}.pgh b{font-size:16px;white-space:nowrap}'
-    '.owt{margin:8px 0 4px;font-size:14px;line-height:1.5;color:#2B2E28;max-width:80ch}.owt .meta{color:#5C5F57}'
+    # ward heading block, type only (Mridhula, 12 Dec 2026): ward name, then AC and zone, then the old-ward line.
+    # IDs and !important because the design file sets these with !important rules of its own.
+    '#a .wname #wn{font-size:36px!important;line-height:1!important;font-weight:400!important;letter-spacing:-.025em!important;white-space:nowrap}'
+    '#a .wname #wk{font-size:15px!important;font-weight:600!important;color:#5C5F57!important;text-decoration:none}'
+    '#a .wname #wm{font-size:18px!important;font-weight:400!important;line-height:1.4!important}'
+    '.owt{margin:28px 0 4px;font-size:16px;line-height:1.6;color:#5C5F57;max-width:70ch;text-wrap:pretty}'
+    '.owt b{font-weight:600}.owt .meta{font-weight:400;color:#8A8D84}'
+    '@media(max-width:640px){#a .wname #wn{font-size:28px!important}#a .wname #wk{font-size:16px!important}}')
+# the ward name stays on one line: 36px (28px on mobile) at most (Mridhula, 12 Dec 2026); a name too long for its column shrinks to fit
+rep("$('#wn').innerHTML='<span class=\"nmu\">'+esc(g.nm)+'</span>'",
+    "$('#wn').innerHTML='<span class=\"nmu\">'+esc(g.nm)+'</span>';P_fitWn()")
+rep("function ACARD(L){", "function P_fitWn(){var h=$('#wn');if(!h)return;h.style.removeProperty('font-size');var w=h.clientWidth,sw=h.scrollWidth;"
+    "if(w&&sw>w)h.style.setProperty('font-size',Math.floor(parseFloat(getComputedStyle(h).fontSize)*w/sw*0.98*10)/10+'px','important')}\n"
+    "addEventListener('resize',P_fitWn);if(document.fonts)document.fonts.ready.then(P_fitWn);\n"
+    "function ACARD(L){")
+rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     # place card (reference: Google-Maps-style card; serif, warm cream body)
     '#pcard{position:fixed;z-index:4100;width:320px;max-width:calc(100vw - 16px);border-radius:18px;background:#F5F3EE;border:1px solid #A9A39A;box-shadow:0 10px 30px rgba(0,0,0,.22);font-family:var(--f);color:#5B3A31}'
     '#pcard .pc{border-radius:18px;overflow:hidden auto;max-height:calc(100vh - 56px)}#pcard.free::after{display:none}'
