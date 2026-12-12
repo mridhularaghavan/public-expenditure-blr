@@ -163,3 +163,7 @@ every reply, every session.**
 
 ## Project details
 @CONTEXT.md
+
+## Principles, invariants and data contract (approved 12 Dec 2026)
+Read before any material change. A conflict goes to a GitHub issue first.
+@PRINCIPLES.md
