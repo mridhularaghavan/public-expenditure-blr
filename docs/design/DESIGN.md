@@ -4,6 +4,8 @@
 https://public-expenditure-blr.vercel.app (files in `web/`, built by
 `web/fill_ours.py`). It started from Priya's 27 Nov design.
 
+- `styleguide.html` (same folder) shows these rules as a page. Rebuild it with
+  `python3 docs/design/build_styleguide.py` after a rule changes.
 - `DESIGN-LOG.md` keeps the history. The 8 Nov rulebook this file replaces is
   summarised there.
 - Where the site does not yet follow a rule, the rule says **"Site: not yet"**.
