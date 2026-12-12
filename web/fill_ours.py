@@ -835,6 +835,7 @@ assert WH.count('<title>Work: Bengaluru</title>') == 1
 (HERE / 'work.html').write_text(WH.replace('<title>Work: Bengaluru</title>', f'<title>{TITLE}</title>\n<meta name="description" content="{DESC}">\n' + SHARE), encoding='utf8')
 
 # ---------- "Site last updated": the data build date, data/site/meta.json "built" (Mridhula, 7 Dec 2026) ----------
+# On Vercel, web/stamp_date.mjs then sets it to the deploy day, so each push shows its own date (12 Dec 2026).
 import datetime as _dt
 BUILT = _dt.date.fromisoformat(meta['built'])
 rep('Site last updated 27 Nov 2026.', f'Site last updated {BUILT.day} {BUILT:%b %Y}.', n=2)

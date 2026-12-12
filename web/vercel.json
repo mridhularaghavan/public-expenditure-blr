@@ -1,4 +1,6 @@
 {
+  "buildCommand": "node stamp_date.mjs",
+  "outputDirectory": ".",
   "cleanUrls": false,
   "rewrites": [
     {
