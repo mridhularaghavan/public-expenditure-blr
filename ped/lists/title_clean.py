@@ -7,7 +7,6 @@ Place-name spellings are NOT fixed here: a consonant swap can be a different pla
 from __future__ import annotations
 import csv
 import re
-from pathlib import Path
 
 from ped import config
 

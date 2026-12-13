@@ -11,7 +11,6 @@ Rules from out/place_names_test/pull_names.py (tested on the 5-AC handover).
 import json
 import re
 from collections import Counter, defaultdict
-from pathlib import Path
 
 from ped import config
 

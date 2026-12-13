@@ -2,6 +2,9 @@
 
 Status at 5 Dec 2026. Read this first if you are joining the project.
 
+**12 Dec 2026:** the "done" marks below were re-checked against acceptance
+tests. Some failed. See `docs/readiness-checklist.md` for the current state.
+
 ## In one line
 The project was safe to run on one Mac only. P0 and P1 made it safe to
 share: one repo, privacy guarded, rules tested, checks on every push.

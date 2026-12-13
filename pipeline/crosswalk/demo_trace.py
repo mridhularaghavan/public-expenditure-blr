@@ -69,7 +69,6 @@ def main(wards):
         out, bad = [], []
         for k in keys:
             w = works[k]
-            ow = w["old_ward"]
             b = bills[bills.job_number == w["job"]]
             if "~" in k:   # twin work: only the bills printed with its own ward map
                 b = b[b.ward_scheme.astype(str) == k.split("~")[1]]

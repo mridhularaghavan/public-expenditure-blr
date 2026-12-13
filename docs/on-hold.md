@@ -31,6 +31,24 @@ Add a line when something is parked. Move it out when it is decided.
 - Our own count, not in `NUMBERS.md`. Do not quote outside.
 - **To do:** a small run on the other Mac, like the 17 Nov run. Test a few files first and report the cost.
 
+### 7. Why were the CCTV cameras dropped from job 107-23-000012?
+- The job was approved and tendered as 4 works for ₹1.10 crore. One of them was CC cameras (₹30 lakh).
+  - Cameras are in: the modified technical sanction (3 Jan 2023), the tender (Feb 2023) and the agreement (29 Mar 2023).
+  - Cameras are gone from: the approved Schedule B (list of items) and the work order (2 Nov 2023). Both name only the 3 civil works.
+- So they dropped out between Mar and Nov 2023. None of the papers we read says why.
+- A camera-only tender for this ward (INDENT54199, 30 Nov 2022) was recalled. No later camera job or tender for ward 107 found.
+- All reads by AI from scans; no person has checked them.
+- **Leads:** the supplementary Schedule B, the full estimate, the PMC work order. Or an RTI to BBMP quoting tender INDENT56369 and agreement 326/2022-23.
+
+### 8. Move the FAQs to the live site, then remove the older site's code
+- The older site (public-expenditure.vercel.app) was switched off in Vercel on 12 Dec 2026. Nobody outside had the link.
+- Its code stays in the repo only so the FAQs can move.
+  - FAQ text: the older site's FAQ page (`site/`) and `explainers/`.
+  - To look at it: open the older site on this Mac (`python3 -m http.server 4173`).
+- **To decide:** which FAQs to carry over, and where they sit on the live site.
+- **Then:** remove the older site's pages (`index.html`, `site/`, `api/`, `chat/`). Keep `build_site.py` and `data/site/`: the live site is filled from them.
+  - `api/` holds the older copy of the Ask service. The live copy is `web/api/ask.mjs`.
+
 ## Parked earlier (from project notes)
 
 ### 3. Show when a work finished late (parked 19 Sep 2026)
