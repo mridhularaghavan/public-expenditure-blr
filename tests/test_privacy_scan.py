@@ -132,3 +132,48 @@ if __name__ == "__main__":
         t()
         print("ok  ", t.__name__)
     print(f"{len(tests)} tests passed")
+
+
+# ---- Our own Excel downloads (14 Dec 2026): opened and scanned, not blocked ----
+
+def _workbook(path: Path, rows):
+    import openpyxl
+    wb = openpyxl.Workbook()
+    for r in rows:
+        wb.active.append(r)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(path)
+
+
+def test_our_clean_download_passes():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _workbook(root / "work-xlsx/J1.xlsx", [["Job", "Amount (Rs)"], ["107-23-000012", 11000000]])
+        assert scan(root) == []
+
+
+def test_our_download_with_a_leak_is_caught():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _workbook(root / "work-xlsx/J1.xlsx", [["Contact", "9876501234"],
+                                               ["Paper", f"{FILES}WB-Ot--12345678-Pan card Ramesh.pdf"]])
+        found = scan(root)
+        assert {f.rule for f in found} == {"phone", "doc-link"}
+        assert all(f.path == "work-xlsx/J1.xlsx" for f in found)
+        assert "9876501234" not in "".join(map(str, found))   # masked
+
+
+def test_excel_outside_our_download_folder_is_still_blocked():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        _workbook(root / "data/J1.xlsx", [["Job"], ["107-23-000012"]])
+        _workbook(root / "J1.xlsx", [["Job"], ["107-23-000012"]])
+        assert sorted((f.rule, f.path) for f in scan(root)) == [("file", "J1.xlsx"), ("file", "data/J1.xlsx")]
+
+
+def test_unreadable_download_is_a_finding():
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "work-xlsx").mkdir()
+        (root / "work-xlsx/J1.xlsx").write_bytes(b"PAR1 not an Excel file")
+        assert [(f.rule, f.shown) for f in scan(root)] == [("file", "not a readable Excel file")]

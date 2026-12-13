@@ -9,7 +9,9 @@ every file). Exits 1 if anything is found. Matches are masked in the
 output, so a CI log never repeats a phone number or a PAN.
 
 Rules (CLAUDE.md, "Never publish"):
-  file          source workbooks, job codes, citizens' questions, secrets files
+  file          source workbooks, job codes, citizens' questions, secrets files.
+                Our own Excel downloads (OUR_DOWNLOADS) are allowed, but each
+                one is opened and every cell is scanned by the rules below.
   doc-link      a link to an identity or bank paper (ped/privacy.py)
   pii-field     contractor phone or e-mail fields from the bills or job codes
   email         an e-mail address not on ALLOWED_EMAILS
@@ -27,6 +29,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -56,6 +59,12 @@ FORBIDDEN_FILES = [
     "*.parquet", "*.xlsx", "*.xls", "*job_codes*",   # source data; job codes carry phones and e-mails
     "chat/local_store.json", "chat/questions-*.csv",  # citizens' typed questions
     ".env", ".env.*", "*.pem", "*.key", ".pat",       # secrets
+]
+# Our own Excel downloads, made from the site's data (Mridhula, 14 Dec 2026).
+# Only these paths, relative to the site folder. Every cell, link and name in
+# them is scanned like a page; any other Excel file is still a "file" finding.
+OUR_DOWNLOADS = [
+    "work-xlsx/*.xlsx",   # a work page's "Download Excel" (pipeline/work_pages/build.py)
 ]
 BINARY = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".pdf", ".woff", ".woff2", ".ttf", ".zip", ".gz"}
 
@@ -148,9 +157,33 @@ def scan_text(path: str, text: str) -> list[Finding]:
     return found
 
 
+def xlsx_text(path: Path) -> str | None:
+    """Every cell value, sheet name and link in an Excel file, one per line.
+    None when the file is not a readable Excel file."""
+    try:
+        z = zipfile.ZipFile(path)
+        parts = [n for n in z.namelist() if n.endswith((".xml", ".rels"))]
+        xml = [z.read(n).decode("utf-8", errors="replace") for n in parts]
+    except (zipfile.BadZipFile, OSError):
+        return None
+    out = []
+    for x in xml:
+        out += re.findall(r"<(?:\w+:)?[tv][^>]*>([^<]*)</", x)       # cell text and values
+        out += re.findall(r'\b(?:Target|name|location)="([^"]*)"', x)  # links, sheet names
+    unescape = {"&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'"}
+    return "\n".join(re.sub(r"&\w+;", lambda m: unescape.get(m.group(0), m.group(0)), v) for v in out)
+
+
 def scan(root: Path) -> list[Finding]:
     found = []
     for f in served_files(root):
+        if any(fnmatch.fnmatch(f, p) for p in OUR_DOWNLOADS):
+            text = xlsx_text(root / f) if (root / f).is_file() else ""
+            if text is None:
+                found.append(Finding("file", f, 0, "not a readable Excel file"))
+            else:
+                found += scan_text(f, text)
+            continue
         if any(fnmatch.fnmatch(f, p) or fnmatch.fnmatch(Path(f).name, p) for p in FORBIDDEN_FILES):
             found.append(Finding("file", f, 0, "this file must not be served"))
             continue
