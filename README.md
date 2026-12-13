@@ -123,10 +123,10 @@ prints them.
 No build step. Any static server works:
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 4173   # then open http://localhost:4173/older-site/
 ```
 
-Then open http://localhost:4173
+The live site: `cd web && python3 -m http.server 4174`, then http://localhost:4174
 
 ## Contributing
 

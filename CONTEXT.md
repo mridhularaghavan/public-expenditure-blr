@@ -162,7 +162,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
       Primary ward attribution / Additional estimated expenditure, plus her
       boundary note, the 10 m line and "How we calculate ward expenditure".
     - Site text at 8th-grade level (Mridhula, 11 Dec 2026).
-    - The older site (`site/`, `build_site.py`, `data/ward_overlap.json`) keeps
+    - The older site (`older-site/`, `build_site.py`, `data/ward_overlap.json`) keeps
       the >50% rule. It is switched off (12 Dec 2026), so only one set of totals is public.
 - **City page "Who paid" section — 10 Nov 2026. *Older site only.*** Two columns: **By budget
   head** (left) and **Who asked for it** (right, from the sanction order).

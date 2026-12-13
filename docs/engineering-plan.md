@@ -15,7 +15,7 @@ P2 makes it easy to work on.
 | Site | Files | Who sees it |
 |---|---|---|
 | https://public-expenditure-blr.vercel.app | `web/` (Vercel root folder `web/`) | The live site, shared with everyone |
-| https://public-expenditure.vercel.app | `index.html`, `site/`, `wiki/` at the top | The older ward-first site. Kept; its ideas may carry over |
+| https://public-expenditure.vercel.app | `older-site/` | The older ward-first site. Switched off 12 Dec 2026; code kept until the FAQs move |
 
 - One push to `main` updates both. Vercel skips BLR when `web/` did not change.
 - `web/vercel.json` and `web/.vercelignore` must stay. Without them the

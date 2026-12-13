@@ -761,7 +761,7 @@ document.addEventListener('click', e => {
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') { try { const x = parent.document.getElementById('wpx'); if (x && parent.document.getElementById('fbm').hidden) x.click(); } catch (z) {} } });
 """
-GLUE = GLUE.replace('@@XLSX@@', (HERE.parent / 'site/xlsx.js').read_text(encoding='utf8').replace('export function', 'function')).replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False)).replace('@@WPATH@@', json.dumps(WPATH))
+GLUE = GLUE.replace('@@XLSX@@', (HERE.parent / 'older-site/site/xlsx.js').read_text(encoding='utf8').replace('export function', 'function')).replace('@@PACE@@', json.dumps(META['pace'])).replace('@@WARDN@@', json.dumps(WARDN, ensure_ascii=False)).replace('@@WPATH@@', json.dumps(WPATH))
 XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin:6px 0 8px;padding-left:22px}.offl li{margin:4px 0;line-height:1.4}'
         '.offd summary{cursor:pointer;font-weight:700;margin-top:8px}'
         '.wtl-ev{list-style:none;margin:8px 0 0;padding:0 0 0 22px;border-left:2px solid var(--ink)}.wev{position:relative;padding:0 0 18px;display:flex;flex-direction:column;gap:2px}'

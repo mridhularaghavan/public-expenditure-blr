@@ -2,8 +2,8 @@
 
 `works.json` and `tenders.json` powered the 62-work map until 19 Sep 2026.
 
-They are kept only because `export_before_after.py` reads `works.json` as the
-BEFORE column. Nothing on the site reads either file.
+They were kept for `export_before_after.py`, which read `works.json` as the
+BEFORE column. That script was removed on 14 Dec 2026 (it is in git history). Nothing on the site reads either file.
 
 ## Why they were retired
 

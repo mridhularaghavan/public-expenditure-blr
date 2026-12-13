@@ -43,11 +43,11 @@ Add a line when something is parked. Move it out when it is decided.
 ### 8. Move the FAQs to the live site, then remove the older site's code
 - The older site (public-expenditure.vercel.app) was switched off in Vercel on 12 Dec 2026. Nobody outside had the link.
 - Its code stays in the repo only so the FAQs can move.
-  - FAQ text: the older site's FAQ page (`site/`) and `explainers/`.
-  - To look at it: open the older site on this Mac (`python3 -m http.server 4173`).
+  - FAQ text: the older site's FAQ page (`older-site/site/`) and `explainers/`.
+  - To look at it: open the older site on this Mac (`python3 -m http.server 4173` from the repo folder, then http://localhost:4173/older-site/).
 - **To decide:** which FAQs to carry over, and where they sit on the live site.
-- **Then:** remove the older site's pages (`index.html`, `site/`, `api/`, `chat/`). Keep `build_site.py` and `data/site/`: the live site is filled from them.
-  - `api/` holds the older copy of the Ask service. The live copy is `web/api/ask.mjs`.
+- **Then:** remove the older site's folder (`older-site/`) and `chat/`. Keep `build_site.py` and `data/site/`: the live site is filled from them.
+  - `older-site/api/` holds the older copy of the Ask service. The live copy is `web/api/ask.mjs`.
 
 ## Parked earlier (from project notes)
 

@@ -164,7 +164,7 @@ every reply, every session.**
     the site takes the root settings and work pages give 404. Refresh its
     data: `python3 -m ped.build` (builds both sites, then runs the checks).
   - **https://public-expenditure.vercel.app** = the older ward-first site
-    (`index.html`, `site/`, `api/`): switched off in Vercel on 12 Dec 2026 (internal only; nobody had the link). Its code stays in the repo until the FAQs move to the live site; then it goes.
+    (all in `older-site/` since 14 Dec 2026): switched off in Vercel on 12 Dec 2026 (internal only; nobody had the link). Its code stays in the repo until the FAQs move to the live site; then it goes.
     `build_site.py` and `data/site/` stay: the live site is filled from them.
     The team wiki moved to the live site, `/wiki` (`web/wiki/`), unlinked.
 - Root `.vercelignore` keeps `*.md`, `*.py`, `pipeline/` and `web/` off the

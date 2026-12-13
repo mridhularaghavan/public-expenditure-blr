@@ -88,7 +88,7 @@ ped-map/
 
 ## What stays the same
 - Every public address on both sites.
-- Site code inside `web/` and `site/`.
+- Site code inside `web/` and `older-site/site/`.
 - The tech stack.
 
 ## Open questions

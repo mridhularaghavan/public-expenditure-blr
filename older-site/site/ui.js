@@ -3,7 +3,7 @@
 const cache = new Map();
 export function get(path) {
   if (!cache.has(path)) {
-    cache.set(path, fetch(`data/site/${path}`).then(r => {
+    cache.set(path, fetch(`../data/site/${path}`).then(r => {
       if (!r.ok) throw Object.assign(new Error(`${path}: ${r.status}`), { status: r.status });
       return r.json();
     }).catch(e => { cache.delete(path); throw e; }));

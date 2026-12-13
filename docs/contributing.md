@@ -12,13 +12,13 @@ How to set up, build, check and change this project. Read
 | Site | Files | Note |
 |---|---|---|
 | https://public-expenditure-blr.vercel.app | `web/` | The live site, shared with everyone. Team wiki at `/wiki` (`web/wiki/`), not linked |
-| https://public-expenditure.vercel.app | `index.html`, `site/`, `api/` | The older ward-first site. Switched off; code kept until the FAQs move |
+| https://public-expenditure.vercel.app | `older-site/` | The older ward-first site. Switched off; code kept until the FAQs move |
 
 ## 1. Set up (once)
 
 ```bash
-git clone https://github.com/mridhularaghavan/public-expenditure.git
-cd public-expenditure
+git clone https://github.com/mridhularaghavan/public-expenditure-blr.git
+cd public-expenditure-blr
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt   # build packages + pytest + ruff, pinned
 ```
@@ -54,7 +54,7 @@ export PED_DATA_DIR=/path/to/the/folder/that/holds/data   # see ped/config.py
 ## 2. Look at the sites locally
 
 ```bash
-python3 -m http.server 4173          # older site (off online; still opens here): http://localhost:4173
+python3 -m http.server 4173          # older site (off online; still opens here): http://localhost:4173/older-site/
 cd web && python3 -m http.server 4174   # live site: http://localhost:4174
 ```
 
@@ -83,7 +83,7 @@ No build step for the pages themselves: they read the JSON files in `data/site/`
 | `pipeline/` | Extraction runs (Gemini reads of BBMP documents), exports, data checks |
 | `data/site/` | **Generated.** The site's data. Never edit by hand |
 | `data/lists/` | Frozen lists (road job list v1) and hand-made overrides |
-| `pipeline/*_corrections.json` | Hand fixes to model reads. Edit these, never the generated output |
+| `data/corrections/*.json` | Hand fixes to model reads. Edit these, never the generated output |
 | `explainers/` | Explainer pages (Markdown) and their source PDFs |
 | `NUMBERS.md` | The only source of figures quoted outside |
 | `tests/` | Tests; `pytest` runs them |
@@ -113,17 +113,18 @@ A tidier layout is proposed in `docs/folder-structure.md`.
 
 ## 6. Making a change
 
-**Today:** one person commits to `main` and pushes. No branches, no pull
-requests. When more engineers join, this changes to short branches, pull
-requests and one maintainer who merges. Ask before you push.
+Make a short branch for each piece of work and open a pull request. GitHub
+runs the checks and Vercel makes a preview link. The project lead reviews and
+merges. Never push to `main`. GIS work: also read `docs/contributing-gis.md`.
 
 **Every change:**
 1. Change the code.
 2. Add or update a test when you change a rule or a check.
 3. Rebuild if the change affects the site (`python -m ped.build --as-of …`).
 4. Read the meaning-check report. Is every change one you meant?
-5. Commit code and rebuilt `data/site/` + `web/` together, with a message
-   that says what changed and how you checked it.
+5. Commit your code with a message that says what changed and how you
+   checked it. Do not commit rebuilt `data/site/` or `web/data/`: the project
+   lead rebuilds and commits those, so pull requests do not clash.
 
 **Ask the project lead first before you change:**
 - any wording, label, note or number on either site;
@@ -138,11 +139,11 @@ requests and one maintainer who merges. Ask before you push.
 | Quote figures only from `NUMBERS.md`, by ID. Run `pipeline/check_numbers.py` first | `NUMBERS.md` |
 | Never publish contractor PAN, GST certificates, trade or contractor licences, Aadhaar, cheques (slots WO-11, WO-12, WO-13, or the same papers under any slot) | `ped/privacy.py` |
 | Never commit source workbooks, `*.parquet`, `job_codes`, keys or `.env` files | `.gitignore`, privacy scan |
-| Hand fixes go in `*_corrections.json`, never in generated output | `pipeline/` |
+| Hand fixes go in `data/corrections/*.json`, never in generated output | `ped/corrections.py` |
 | The road job list v1 (2,133 jobs) is frozen. A new payments file makes v2 | `data/lists/` |
 | All amounts are whole rupees | `ped/rules.py` |
 | Dates are ISO `YYYY-MM-DD`; never parse day-first | `ped/rules.py` |
-| A work counts in a ward only when the ward holds more than half of its old ward | `ped/rules.py` |
+| A work's money is split between 2025 wards by the share of its old ward's area in each; overlaps under 10 m wide get none | `ped/allocation.py`, `ped/crosswalk.py` |
 | A fuzzy or inferred link is never shown as a fact; it carries a method and a confidence | `CONTEXT.md` |
 | A missing tender link means unknown, not "no tender" | `CONTEXT.md` |
 
