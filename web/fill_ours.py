@@ -701,12 +701,10 @@ function render2(w) {
   const snap = `<aside class="box v2snap">${facts.map(([ic, k, val, line, lk]) => `<div class="v2f"><span class="k">${icon(ic)}${esc(k)}</span><p class="v2v">${esc(val)}</p><p class="sub">${esc(line)}${lk ? ` <a href="${esc(lk[1])}" target="_blank" rel="noopener">${esc(lk[0])}</a>` : ''}</p></div>`).join('')}</aside>`;
   const heads = v.money ? [['', v.money[0], v.money[1]]] : (w.heads || []);
   const money = heads.length ? `<div class="v2money"><span class="k">${icon('i-rupee')}Where the money came from</span>${heads.map(h => `<p class="v2bh">${esc(h[1] || h[0])}</p>${h[2] ? `<p>${esc(h[2])}</p>` : ''}`).join('')}<p class="sub">Budget head on the BBMP payment records.</p></div>` : '';
-  const photo = 'https://tally.so/r/zEMJNg?job=' + encodeURIComponent(w.job);
   const acts = `<div class="v2acts">${v.xlsx ? `<a class="btn" href="${esc(v.xlsx)}" download>${icon('i-download')}Download Excel</a>` : `<button type="button" class="btn v2xl">${icon('i-download')}Download Excel</button>`}
     <button type="button" class="btn v2share">${icon('i-share')}Share</button>
-    ${w.nr ? '' : `<button type="button" class="btn v2rate" aria-expanded="false">★ Rate</button>`}
-    <a class="btn" href="${photo}" target="_blank" rel="noopener">${icon('i-camera')}Add a photo</a></div>
-    <p class="rstars v2stars" role="group" aria-label="Rate the quality of this work" hidden>${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} of 5">★</button>`).join('')}</p>
+    ${w.nr ? '' : `<button type="button" class="btn v2rate">★ Rate</button>`}
+    <button type="button" class="btn v2photo">${icon('i-camera')}Add a photo</button></div>
     <p class="fine v2say" role="status"></p>`;
   const o = w.official || w.title, ps = v.parts || null;
   const cut = !ps && o.length > 300 ? o.slice(0, 240).replace(/\s+\S*$/, '') + '…' : '';
@@ -735,13 +733,8 @@ function xlRows(w) {
   return [{ name: 'Timeline', rows: tl, widths: [15, 12, 14, 50, 14, 26, 50, 12, 12, 14, 40] }, { name: 'BBMP documents, not verified', rows: dl, widths: [15, 34, 70] }];
 }
 document.addEventListener('click', e => {
-  const r = e.target.closest('.v2rate'); if (r) { const s = document.querySelector('.v2stars'); s.hidden = !s.hidden; r.setAttribute('aria-expanded', String(!s.hidden)); return; }
+  if (e.target.closest('.v2share, .v2rate, .v2photo')) { document.querySelector('.v2say').textContent = 'Coming soon. This is here only as a concept for now.'; return; }
   const xl = e.target.closest('.v2xl'); if (xl) { const w = cache[decodeURIComponent(location.hash.slice(1))]; if (w) { saveXlsx(xlRows(w), `work-${w.job}-${new Date().toISOString().slice(0, 10)}.xlsx`); document.querySelector('.v2say').textContent = 'Excel file saved.'; } return; }
-  const sh = e.target.closest('.v2share'); if (!sh) return;
-  let u = location.href; try { u = parent.location.href; } catch (x) {}
-  const say = document.querySelector('.v2say');
-  (navigator.share ? navigator.share({ title: document.title, url: u }) : navigator.clipboard.writeText(u).then(() => { say.textContent = 'Link copied.'; }))
-    .catch(err => { if (err && err.name !== 'AbortError') say.textContent = 'Could not share. Copy the address from the address bar.'; });
 });
 
 const main = document.getElementById('main'), cache = {};
