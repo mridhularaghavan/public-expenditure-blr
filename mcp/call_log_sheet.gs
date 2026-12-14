@@ -12,11 +12,11 @@
 //   3. Run syncCalls once (Run button); allow access when asked.
 //   4. Run installTrigger once: then it syncs every 5 minutes.
 //
-// The tab holds team members' emails. Share the Sheet only with the PED team.
+// The tab holds team members' emails and questions. Share the Sheet only with the PED team.
 
 const LIST = 'mcp:calls';
 const TAB = 'Calls';
-const HEAD = ['time', 'email', 'tool', 'inputs', 'error', 'ms'];
+const HEAD = ['time', 'email', 'question', 'tool', 'inputs', 'error', 'ms'];
 
 function syncCalls() {
   const p = PropertiesService.getScriptProperties();
@@ -35,7 +35,11 @@ function syncCalls() {
 
   const rows = (JSON.parse(r.getContentText()).result || []).map(function (line) {
     const x = JSON.parse(line);
-    return [new Date(x.time), x.email || '', x.tool || '', JSON.stringify(x.args || {}), Boolean(x.error), Number(x.ms) || 0];
+    // The question Claude passes with each call (14 Dec 2026); blank for older rows.
+    const args = Object.assign({}, x.args || {});
+    const q = String(args.question || '');
+    delete args.question;
+    return [new Date(x.time), x.email || '', /^[=+\-@]/.test(q) ? "'" + q : q, x.tool || '', JSON.stringify(args), Boolean(x.error), Number(x.ms) || 0];
   });
 
   const ss = SpreadsheetApp.getActiveSpreadsheet();

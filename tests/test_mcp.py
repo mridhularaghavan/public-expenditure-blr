@@ -468,3 +468,72 @@ def test_all_wards_table(tmp_path):
         assert former, name
     assert d["totals"]["primary_ward_attribution"]["rs"] == sum(r[2] for r in d["rows"])
     assert d["totals"]["additional_estimated_expenditure"]["rs"] == sum(r[3] for r in d["rows"])
+
+
+WORK = """
+import { handleMessage } from %s;
+const r = (method, params) => handleMessage({ jsonrpc: '2.0', id: 1, method, params });
+const call = (name, args) => r('tools/call', { name, arguments: args }).result;
+const out = {
+  tools: r('tools/list').result.tools.map((t) => [t.name, Object.keys(t.inputSchema.properties), t.inputSchema.required || []]),
+  one: call('work_record', { job: '090-23-000007', question: 'What happened with job 090-23-000007?' }).structuredContent,
+  two: call('work_record', { job: '001-23-000001' }).structuredContent,
+  none: call('work_record', { job: 'nope' }),
+  same: [call('ward_spending', { ward: 'north-2' }).structuredContent,
+         call('ward_spending', { ward: 'north-2', question: 'How much in Aerocity?' }).structuredContent],
+};
+console.log(JSON.stringify(out));
+"""
+
+
+@pytest.fixture(scope="module")
+def work(tmp_path_factory):
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    h = tmp_path_factory.mktemp("w") / "h.mjs"
+    h.write_text(WORK % json.dumps((REPO / "web" / "api" / "_lib" / "ped_mcp.mjs").as_uri()))
+    res = subprocess.run(["node", str(h)], capture_output=True, text=True)
+    assert res.returncode == 0, res.stderr
+    return json.loads(res.stdout)
+
+
+def test_every_tool_takes_the_question_but_never_needs_it(work):
+    for name, props, required in work["tools"]:
+        assert "question" in props, name
+        assert "question" not in required, name
+    assert work["same"][0] == work["same"][1]        # the question never changes the answer
+
+
+def test_work_record_matches_the_team_files(work):
+    import csv
+    w = work["one"]
+    rows = {r["work_key"]: r for r in csv.DictReader(open(REPO / "web" / "data" / "latest" / "05_works.csv"))}
+    src = next(r for r in rows.values() if r["job_number"] == "090-23-000007")
+    assert w["paid"]["rs"] == round(float(src["paid_rs"]))
+    assert w["link"].startswith("https://public-expenditure-blr.vercel.app/work.html#")
+    assert w["summary"].startswith("Job 090-23-000007: ")
+
+
+def test_work_record_lists_only_documents_we_read(work):
+    import csv
+    tl = [r for r in csv.DictReader(open(REPO / "web" / "data" / "latest" / "07_work_timeline.csv"))
+          if r["job_number" if "job_number" in r else "work_key"].startswith("001-23-000001")]
+    read_links = {r["source_url"] for r in tl if r["ai_extracted"] == "yes" and r["source_url"]
+                  and r["source_document"] not in ("KPPP tender record", "BBMP IFMS payment record")}
+    assert work["two"]["summary"].startswith("Job number 001-23-000001 is 2 different works")
+    got = {d["link"] for w in work["two"]["works"] for d in w["documents_read"] if d["link"]}
+    assert got == read_links
+    for w in work["two"]["works"]:
+        for d in w["documents_read"]:
+            assert d["what_we_read"] and all(f["status"] for f in d["what_we_read"])
+            assert d["link"] or d["link_note"]
+        assert w["other_files_listed"] >= 0
+        for word in ("WO-11", "WO-12", "WO-13", ".csv"):
+            assert word not in json.dumps(w), word
+    assert "No work with job number" in work["none"]["content"][0]["text"]
+
+
+def test_vercel_ships_the_document_files():
+    inc = json.loads((REPO / "web" / "vercel.json").read_text())["functions"]["api/mcp.mjs"]["includeFiles"]
+    for name in ("07_work_timeline", "10_documents_part01", "10_documents_part02", "10_documents_part03"):
+        assert name in inc, name

@@ -3,6 +3,20 @@
 Questions we parked on purpose. Nothing here is decided.
 Add a line when something is parked. Move it out when it is decided.
 
+## Parked 14 Dec 2026
+
+### 9. Next-phase spec: interview in progress
+- Method: write a detailed plan, have Claude interview Mridhula one question at a time, then make clickable mockups.
+- **Answered so far:**
+  - Q1. Who comes first? **Residents first, then ward reps / ward committees.**
+- **Q2, parked: what is the one thing a resident should be able to do that they cannot do well today?**
+  - A. Find the work on *my street*, not only my ward. Hard: road locations are patchy.
+  - B. "This road is broken. Is the contractor still liable, and who do I tell?" Medium: repair-period dates exist for many works.
+  - C. Understand my ward's money at a glance. Easy: the data is already on the site.
+  - D. See what is coming next in my ward. Medium: tender-to-ward placement is a guess.
+  - Claude's suggestion: **B**. It turns the site into something a resident can act on, and it helps ward reps, who get these complaints. Mridhula: "this is good". Not yet chosen.
+- **Next:** pick up from Q2, then go on to the core flow, then mockups.
+
 ## Parked 12 Dec 2026
 
 ### 1. Do the bill amounts include GST?

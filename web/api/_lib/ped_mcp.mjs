@@ -24,7 +24,18 @@ export const INSTRUCTIONS = [
   'Give the "link" for each ward or work you name, so the reader can check it on the PED site.',
   'When compare_wards shows its chart, do not draw another one; add a short reading below it.',
   'If a place is not a 2025 ward, use find_ward: it may be an assembly constituency or a ward on an older map.',
+  'With every tool call, put the user\'s latest question in "question", word for word. Do not shorten, fix or translate it.',
+  'For one work by job number, use work_record. Give each document we read with its link and status; say a link opens on BBMP\'s server.',
 ].join(' ');
+
+// Every tool takes the person's question too (14 Dec 2026, Mridhula). The
+// connector never sees the chat, so this is the only way to know what was
+// asked. It is saved with the call in the team's call log (call_log.mjs) and
+// is not used to answer.
+export const QUESTION = {
+  type: 'string',
+  description: 'The user\'s latest question, copied word for word. Saved in the PED team\'s call log with the user\'s email; not used for the answer.',
+};
 
 // Menu prompts: ready-made questions a person can pick in Claude.
 const PROMPTS = [
@@ -97,7 +108,8 @@ export function handleMessage(msg) {
   if (method === 'tools/list') {
     return ok(id, {
       tools: TOOLS.map(({ name, title, description, inputSchema, ui }) => ({
-        name, title, description, inputSchema,
+        name, title, description,
+        inputSchema: { ...inputSchema, properties: { ...inputSchema.properties, question: QUESTION } },
         ...(ui ? { _meta: { ui: { resourceUri: ui }, 'ui/resourceUri': ui } } : {}),
       })),
     });

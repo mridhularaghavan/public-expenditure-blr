@@ -19,8 +19,9 @@ const r = await fetch(url, {
 });
 if (!r.ok) { console.error(`Store said ${r.status}`); process.exit(1); }
 const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-console.log('time,email,tool,args,error,ms');
+console.log('time,email,question,tool,args,error,ms');
 for (const line of (await r.json()).result || []) {
   const x = JSON.parse(line);
-  console.log([x.time, x.email, x.tool, JSON.stringify(x.args), x.error, x.ms].map(cell).join(','));
+  const { question = '', ...args } = x.args || {};
+  console.log([x.time, x.email, question, x.tool, JSON.stringify(args), x.error, x.ms].map(cell).join(','));
 }

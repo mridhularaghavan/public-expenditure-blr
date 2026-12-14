@@ -90,6 +90,14 @@ export function load() {
     if (r.bucket === 'city_wide_office') cityRs.set(r.work_key, (cityRs.get(r.work_key) || 0) + rs);
     if (r.bucket === 'unallocated') unallocRs.set(r.work_key, (unallocRs.get(r.work_key) || 0) + rs);
   }
+  // First and last payment date of each work (08_bills), for work_record.
+  const billDates = new Map();
+  for (const b of bills) {
+    if (!b.rtgs_date) continue;
+    const d = billDates.get(b.work_key);
+    if (!d) billDates.set(b.work_key, [b.rtgs_date, b.rtgs_date]);
+    else { if (b.rtgs_date < d[0]) d[0] = b.rtgs_date; if (b.rtgs_date > d[1]) d[1] = b.rtgs_date; }
+  }
   const paidOn = bills.map((b) => b.rtgs_date).filter(Boolean).sort();
   const billsFrom = paidOn[0], billsTo = paidOn.at(-1);
   // Older wards (198, 225, 243 maps): one entry per old ward, with every piece of the
@@ -110,8 +118,39 @@ export function load() {
   // Bills booked to a city-wide office (e.g. "CE Road Infra"): never shared out to wards.
   const cityWide = [...work.values()].filter((w) => cityRs.has(w.work_key));
   const unallocated = [...work.values()].filter((w) => unallocRs.has(w.work_key)).map((w) => ({ ...w, share: unallocRs.get(w.work_key) }));
-  DB = { wards, ward, work, inWard, workWards, bucket, cityWide, unallocated, billsFrom, billsTo, acs, old: [...old.values()], oldById: old, narrowM };
+  DB = { wards, ward, work, inWard, workWards, bucket, cityWide, unallocated, billsFrom, billsTo, billDates, acs, old: [...old.values()], oldById: old, narrowM };
   return DB;
+}
+
+// ---------- documents (loaded only when work_record is first called) ----------
+
+// The documents we read: 07_work_timeline rows a model or a person read from a
+// BBMP document (the same rows as the site's work timeline). Tender rows are
+// left out: the tender link is given on its own, with its method.
+const READ_DOCS = new Set(['Work Order', 'Agreement', 'Completion Certificate', 'Road History', 'Administrative Sanction', 'Estimate']);
+let DOCS = null;
+export function loadDocs() {
+  if (DOCS) return DOCS;
+  const read_ = new Map();   // work_key -> timeline rows read from a document
+  for (const r of read('07_work_timeline.csv')) {
+    if (!READ_DOCS.has(r.source_document)) continue;
+    if (r.ai_extracted !== 'yes' && r.method !== 'read by a person') continue;
+    if (!read_.has(r.work_key)) read_.set(r.work_key, []);
+    read_.get(r.work_key).push(r);
+  }
+  // Every file listed with the bills (10_documents), placeholders left out.
+  // Contractor identity papers are not in this file (ped/privacy.py).
+  const listed = new Map();   // work_key -> Set of file links
+  for (const part of ['10_documents_part01.csv', '10_documents_part02.csv', '10_documents_part03.csv']) {
+    if (!existsSync(path.join(DATA_DIR, part))) continue;
+    for (const d of read(part)) {
+      if (d.looks_empty === 'yes' || !d.url) continue;
+      if (!listed.has(d.work_key)) listed.set(d.work_key, new Set());
+      listed.get(d.work_key).add(d.url);
+    }
+  }
+  DOCS = { read: read_, listed };
+  return DOCS;
 }
 
 // ---------- helpers ----------
@@ -345,6 +384,56 @@ function narrowRule(o, base = null) {
 }
 
 // One work: which 2025 wards its money is attributed to, and what the narrow-overlap rule changed.
+// One work's full record, and what we read from its documents.
+function workRecord(db, docs, w) {
+  const status = STATUS[w.status] || w.status;
+  const dates = db.billDates.get(w.work_key);
+  const byFile = new Map();
+  for (const r of docs.read.get(w.work_key) || []) {
+    const k = r.source_url || `none:${r.source_document}`;
+    if (!byFile.has(k)) byFile.set(k, { document: r.source_document, link: r.source_url || null, what_we_read: [] });
+    byFile.get(k).what_we_read.push({
+      fact: r.label,
+      date: r.date ? day(r.date) : null,
+      ...(r.value_rs ? { amount: money(Math.round(+r.value_rs)) } : {}),
+      ...(r.note ? { note: r.note } : {}),
+      how_read: r.method,
+      check: r.auto_check || 'none',
+      status: r.review_status,
+    });
+  }
+  // A fact read with no file recorded joins the one file of that document we read, if there is one.
+  const groups = [...byFile.values()];
+  for (const d of groups.filter((g) => !g.link)) {
+    const same = groups.filter((g) => g.link && g.document === d.document);
+    if (same.length === 1) { same[0].what_we_read.push(...d.what_we_read); d.merged = true; }
+  }
+  const read_ = groups.filter((d) => !d.merged).map((d) => d.link ? d
+    : { ...d, link_note: 'The file this was read from is not recorded.' });
+  const readLinks = new Set(read_.map((d) => d.link).filter(Boolean));
+  const other = [...(docs.listed.get(w.work_key) || [])].filter((u) => !readLinks.has(u)).length;
+  const tender = tenderLink(w);
+  const contractor = w.contractor || null;
+  return {
+    summary: `Job ${w.job_number}: ${status}. Paid ${crore(w.paid)}${contractor ? ` to ${contractor}` : ''}. ${read_.length} ${read_.length === 1 ? 'document' : 'documents'} read.`,
+    job: w.job_number, title: w.title, sector: w.sector, status,
+    contractor: contractor || 'Not named on the bills',
+    ...(w.contractor_name_cut_in_source === 'yes' ? { contractor_note: 'The payment records cut this name.' } : {}),
+    paid: money(w.paid),
+    bills: { paid: +w.bills_paid || 0, not_yet_paid: +w.bills_unpaid || 0,
+      ...(dates ? { first_paid: day(dates[0]), last_paid: day(dates[1]) } : {}) },
+    completion_date: w.completion_date ? day(w.completion_date) : null,
+    ...(() => { const r = repairEnd(w); return { ...r, repair_period_ends: r.repair_period_ends ? day(r.repair_period_ends) : null }; })(),
+    ...(tender ? { tender } : { tender: null, tender_note: NO_TENDER }),
+    ...(w.key_warning ? { warning: w.key_warning } : {}),
+    documents_read: read_,
+    documents_note: 'Links open the file we read, on BBMP\'s accounts server. If one does not open, that server may be down. Status says whether a model read it, a rule checked it, or a person reviewed it.',
+    other_files_listed: other,
+    other_files_note: `${other} other ${other === 1 ? 'file is' : 'files are'} listed with this work's bills and not read by us. Contractor identity papers are never listed.`,
+    link: workLink(w),
+  };
+}
+
 function workWardsInfo(db, w) {
   const rows = db.workWards.get(w.work_key) || [];
   const head = { job: w.job_number, title: w.title, sector: w.sector, paid_in_full: money(w.paid), link: workLink(w) };
@@ -656,6 +745,26 @@ export const TOOLS = [
     },
   },
   {
+    name: 'work_record',
+    title: 'One work in full, with the documents we read',
+    description: 'One work by its job number (such as 001-23-000001): title, sector, status, contractor, amount paid, bills, completion and repair-period dates, the tender link with how it was made, and each document we read, with what we read from it, how it was read and checked, and a link to that file. Use work_wards for where its money is attributed.',
+    inputSchema: { type: 'object', properties: { job: { type: 'string', description: 'Job number, such as 001-23-000001' } }, required: ['job'] },
+    run({ job }) {
+      const db = load();
+      const q = String(job || '').trim();
+      if (!q) return { error: 'Give a job number, such as 001-23-000001.' };
+      const found = [...db.work.values()].filter((w) => w.job_number === q || w.work_key === q);
+      if (!found.length) return { error: `No work with job number "${q}" is on the PED site.` };
+      const docs = loadDocs();
+      const works = found.map((w) => workRecord(db, docs, w));
+      if (works.length === 1) return { ...works[0], about: about(db) };
+      return {
+        summary: `Job number ${q} is ${works.length} different works. Each is shown separately.`,
+        works, about: about(db),
+      };
+    },
+  },
+  {
     name: 'compare_wards',
     title: 'Compare two wards',
     description: 'Compare two wards side by side: combined estimated expenditure, by sector, works associated, and area. Shows a bar chart in the chat where the app supports it.',
@@ -771,5 +880,7 @@ export const TOOLS = [
 export function callTool(name, args) {
   const t = TOOLS.find((x) => x.name === name);
   if (!t) throw new Error(`Unknown tool: ${name}`);
-  return t.run(args || {});
+  // "question" is for the call log only (ped_mcp.mjs QUESTION), never for the answer.
+  const { question, ...rest } = args || {};
+  return t.run(rest);
 }

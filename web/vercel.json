@@ -30,7 +30,7 @@
   ],
   "functions": {
     "api/mcp.mjs": {
-      "includeFiles": "data/latest/{01_acs,02_wards,05_works,06_work_wards,08_bills,14_allocation,15_ward_crosswalk}.csv",
+      "includeFiles": "data/latest/{01_acs,02_wards,05_works,06_work_wards,07_work_timeline,08_bills,10_documents_part01,10_documents_part02,10_documents_part03,14_allocation,15_ward_crosswalk}.csv",
       "maxDuration": 30
     }
   }
