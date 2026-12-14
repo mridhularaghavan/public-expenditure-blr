@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>My account · Public Works Bengaluru</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
+<!-- Pilot (14 Dec 2026): the simple profile page for ratings and photos.
+     Unlinked, like /wiki. Data: api/pilot.mjs, signed-in invited people only. -->
+<style>
+:root{--ink:#0B0F14;--yellow:#FEDA0A;--line:#E2E1DA;--muted:#5C5F57;--paper:#F5F5F1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Raleway,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+.band{background:var(--yellow);padding:14px 20px}.band a{color:var(--ink);font-weight:800;text-decoration:none;font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.kick{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 4px;color:var(--muted)}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px}
+h2{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--yellow);border:1.5px solid var(--ink);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+.box{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:18px 0;background:#fff}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:700 13.5px Raleway,Arial,sans-serif;padding:8px 14px;cursor:pointer;text-decoration:none}
+.btn.prim{background:var(--ink);color:#fff}.btn.red{border-color:#9b2c1f;color:#9b2c1f}
+input[type=text]{font:500 15px Raleway,Arial,sans-serif;border:1.5px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;max-width:360px}
+label{font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.say{min-height:1.2em;font-size:13.5px;color:var(--muted);margin:6px 0 0}
+ul.list{list-style:none;margin:0;padding:0}ul.list li{border-top:1px solid var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:10px}ul.list li:first-child{border-top:0}
+ul.list a{color:var(--ink)}.st{color:#F2B705;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+figure{margin:0}figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}figcaption a{color:var(--ink)}
+.link{border:0;background:none;padding:0;font:inherit;color:var(--muted);text-decoration:underline;cursor:pointer;margin-right:10px}
+.empty{color:var(--muted);font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<div class="band"><a href="/">Public Works Bengaluru</a></div>
+<main class="wrap" id="main"><p class="sub">Loading…</p></main>
+<script>
+const main = document.getElementById('main');
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stars = n => '★'.repeat(n) + '<span style="color:#C9C8C0">' + '★'.repeat(5 - n) + '</span>';
+const workLink = j => `<a href="work.html#${encodeURIComponent(j)}">Job ${esc(j)}</a>`;
+let ME = null;
+
+async function api(a, body) {
+  const r = await fetch('/api/pilot?a=' + a, body === undefined ? { credentials: 'same-origin' }
+    : { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { signedOut(); throw new Error('signin'); }
+  if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+  return j;
+}
+
+function signedOut() {
+  main.innerHTML = `<p class="kick">Pilot</p><h1>Rate works and add photos</h1>
+    <p class="sub">This pilot is open to invited testers only. Sign in with the Google account the team invited.</p>
+    <p style="margin-top:18px"><a class="btn prim" href="/auth/login?next=/account.html">Sign in with Google</a></p>`;
+}
+
+function photoCard(p, review) {
+  return `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo for job ${esc(p.job)}" loading="lazy"></a>
+    <figcaption>${workLink(p.job)} · ${esc(p.by)}<br>${p.status === 'pending' ? 'Waiting for review' : p.status === 'flagged' ? 'Reported, hidden' : 'Showing'}<br>
+    ${review ? `<button class="link" data-ok="1" data-id="${esc(p.id)}">Approve</button><button class="link" data-ok="0" data-id="${esc(p.id)}">Remove</button>`
+      : `<button class="link" data-del="${esc(p.id)}">Delete</button>`}</figcaption></figure>`;
+}
+
+async function draw(msg) {
+  try { ME = await api('me'); } catch (e) { if (e.message !== 'signin') main.innerHTML = `<p class="sub">${esc(e.message)}</p>`; return; }
+  const q = ME.trusted ? (await api('queue')).photos : [];
+  main.innerHTML = `
+    <div class="head"><div><p class="kick">My account · Pilot</p><h1>${esc(ME.shown_as)}${ME.trusted ? '<span class="tag">Trusted editor</span>' : ''}</h1>
+      <p class="sub">${esc(ME.email)} · only you see this</p></div>
+      <a class="btn" href="/auth/logout?next=/account.html">Sign out</a></div>
+    <p class="say" id="say">${esc(msg || '')}</p>
+
+    <section class="box"><h2>Public name</h2>
+      <p class="sub">Others see your first name and the first letter of your last name, next to your photos. Your email is never shown.</p>
+      <div class="row"><input type="text" id="nm" maxlength="60" placeholder="Your name" value="${esc(ME.name)}"><button class="btn" id="save">Save</button></div>
+      <div class="row"><label><input type="checkbox" id="anon" ${ME.anon ? 'checked' : ''}> Appear as “A member” instead of my name</label></div>
+      <p class="sub">Shown as: <b>${esc(ME.shown_as)}</b></p></section>
+
+    ${ME.trusted ? `<section class="box"><h2>Photos waiting for review · ${q.length}</h2>
+      ${q.length ? `<div class="grid" id="queue">${q.map(p => photoCard(p, true)).join('')}</div>` : '<p class="empty">Nothing to review.</p>'}</section>` : ''}
+
+    <section class="box"><h2>My ratings · ${ME.ratings.length}</h2>
+      ${ME.ratings.length ? `<ul class="list">${ME.ratings.map(r => `<li>${workLink(r.job)}<span class="st" aria-label="${r.n} of 5">${stars(r.n)}</span></li>`).join('')}</ul>`
+        : '<p class="empty">No ratings yet. Open a work page and tap Rate.</p>'}</section>
+
+    <section class="box"><h2>My photos · ${ME.photos.length}</h2>
+      ${ME.photos.length ? `<div class="grid">${ME.photos.map(p => photoCard(p, false)).join('')}</div>`
+        : '<p class="empty">No photos yet. Open a work page and tap Add a photo.</p>'}</section>
+
+    <section class="box"><h2>Delete my account</h2>
+      <p class="sub">Removes your name, your ratings and your photos for good.</p>
+      <p style="margin-top:10px"><button class="btn red" id="delacc">Delete my account</button></p></section>`;
+}
+
+document.addEventListener('click', async e => {
+  const say = t => { const s = document.getElementById('say'); if (s) s.textContent = t; };
+  try {
+    if (e.target.id === 'save') { await api('name', { name: document.getElementById('nm').value, anon: document.getElementById('anon').checked }); return draw('Name saved.'); }
+    const d = e.target.dataset || {};
+    if (d.del) { if (confirm('Delete this photo?')) { await api('delete-photo', { id: d.del }); draw('Photo deleted.'); } return; }
+    if (d.ok) { await api('review', { id: d.id, ok: d.ok === '1' }); return draw(d.ok === '1' ? 'Photo approved. It now shows on the work page.' : 'Photo removed.'); }
+    if (e.target.id === 'delacc') {
+      if (!confirm('Delete your account? Your name, ratings and photos are removed for good.')) return;
+      await api('delete-account', {});
+      location.href = '/auth/logout?next=/account.html';
+    }
+  } catch (x) { if (x.message !== 'signin') say(x.message); }
+});
+draw();
+</script>
+</body>
+</html>

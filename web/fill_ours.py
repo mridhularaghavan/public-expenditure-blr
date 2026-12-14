@@ -705,7 +705,8 @@ function render2(w) {
     <button type="button" class="btn v2share">${icon('i-share')}Share</button>
     ${w.nr ? '' : `<button type="button" class="btn v2rate">★ Rate</button>`}
     <button type="button" class="btn v2photo">${icon('i-camera')}Add a photo</button></div>
-    <p class="fine v2say" role="status"></p>`;
+    <p class="fine v2say" role="status"></p>
+    <div class="v2pilot" hidden></div><input type="file" accept="image/*" class="v2file" hidden>`;
   const o = w.official || w.title, ps = v.parts || null;
   const cut = !ps && o.length > 300 ? o.slice(0, 240).replace(/\s+\S*$/, '') + '…' : '';
   const pk = !v.parts && w.parts && w.parts.length ? `<h3 class="mh">Included in this package · ${w.parts.length} works</h3><ol class="offl">${w.parts.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>${w.parts.length > 3 ? `<button type="button" class="btn sm offall">Show all ${w.parts.length}</button>` : ''}` : '';
@@ -733,14 +734,76 @@ function xlRows(w) {
   return [{ name: 'Timeline', rows: tl, widths: [15, 12, 14, 50, 14, 26, 50, 12, 12, 14, 40] }, { name: 'BBMP documents, not verified', rows: dl, widths: [15, 34, 70] }];
 }
 document.addEventListener('click', e => {
+  // Pilot (14 Dec 2026): signed-in testers rate and add photos; everyone else sees "Coming soon".
+  const pr = e.target.closest('.v2rate'), pp = e.target.closest('.v2photo');
+  if (PILOT.on && pr) { const b = document.querySelector('.v2pstars'); if (b) { b.hidden = !b.hidden; pr.setAttribute('aria-expanded', String(!b.hidden)); } return; }
+  if (PILOT.on && pp) { document.querySelector('.v2file').click(); return; }
+  const ps = e.target.closest('.v2pstars button'); if (ps) { pilotRate(+ps.dataset.n); return; }
+  const pf = e.target.closest('.v2pflag'); if (pf) { pilotPost('flag', { id: pf.dataset.id }).then(() => pilotLoad('Thank you. The photo is hidden until a trusted editor checks it.')); return; }
+  const pd = e.target.closest('.v2pdel'); if (pd) { if (confirm('Delete this photo?')) pilotPost('delete-photo', { id: pd.dataset.id }).then(() => pilotLoad('Photo deleted.')); return; }
   if (e.target.closest('.v2share, .v2rate, .v2photo')) { document.querySelector('.v2say').textContent = 'Coming soon. This is here only as a concept for now.'; return; }
   const xl = e.target.closest('.v2xl'); if (xl) { const w = cache[decodeURIComponent(location.hash.slice(1))]; if (w) { saveXlsx(xlRows(w), `work-${w.job}-${new Date().toISOString().slice(0, 10)}.xlsx`); document.querySelector('.v2say').textContent = 'Excel file saved.'; } return; }
+});
+
+// ---- Pilot: star ratings and photos (14 Dec 2026). Back end: api/pilot.mjs, signed-in testers only.
+const PILOT = { on: false, job: '' };
+const pkey = () => decodeURIComponent(location.hash.slice(1));
+function pilotSay(t) { const s = document.querySelector('.v2say'); if (s) s.textContent = t || ''; }
+async function pilotPost(a, body, raw) {
+  const r = await fetch('/api/pilot?a=' + a + '&job=' + encodeURIComponent(PILOT.job), { method: 'POST', credentials: 'same-origin',
+    headers: { 'content-type': raw ? 'application/octet-stream' : 'application/json' }, body: raw || JSON.stringify(body || {}) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+  return j;
+}
+function pilotDraw(d) {
+  const box = document.querySelector('.v2pilot'); if (!box) return;
+  const avg = d.count ? `Average ${d.avg} of 5 from ${d.count} ${d.count === 1 ? 'tester' : 'testers'}.` : 'No ratings yet.';
+  const mine = d.mine ? ` You gave ${d.mine} of 5.` : '';
+  const stars = document.querySelector('.v2rate') ? `<p class="v2pstars" role="group" aria-label="Rate the quality of this work" hidden>${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} of 5" class="${n <= d.mine ? 'on' : ''}">★</button>`).join('')}${d.mine ? ' <button type="button" data-n="0" class="v2pclear">Take back my rating</button>' : ''}</p>` : '';
+  const ph = (d.photos || []).map(p => `<figure class="v2ph"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo of this work by ${esc(p.by)}" loading="lazy"></a>
+    <figcaption>${esc(p.by)}${p.status === 'pending' ? ' · Waiting for review' : p.status === 'flagged' ? ' · Hidden, being checked' : ''}<br>
+    ${p.mine ? `<button type="button" class="v2plink v2pdel" data-id="${esc(p.id)}">Delete</button>` : `<button type="button" class="v2plink v2pflag" data-id="${esc(p.id)}">Report photo</button>`}</figcaption></figure>`).join('');
+  box.innerHTML = `<p class="v2pk">Pilot · <a href="account.html">My account</a></p>${stars}<p class="v2pavg">${document.querySelector('.v2rate') ? avg + mine : ''}</p>${ph ? `<div class="v2phs">${ph}</div>` : ''}`;
+  box.hidden = false;
+}
+async function pilotLoad(msg) {
+  PILOT.job = pkey();
+  try {
+    const r = await fetch('/api/pilot?a=work&job=' + encodeURIComponent(PILOT.job), { credentials: 'same-origin' });
+    if (!r.ok) { PILOT.on = false; return; }
+    PILOT.on = true; pilotDraw(await r.json()); if (msg) pilotSay(msg);
+  } catch (x) { PILOT.on = false; }
+}
+async function pilotRate(n) {
+  try { const d = await pilotPost('rate', { n }); pilotDraw(d); document.querySelector('.v2pstars').hidden = false; pilotSay(n ? `Thank you. You rated it ${n} of 5.` : 'Your rating is taken back.'); }
+  catch (x) { pilotSay(x.message); }
+}
+// The photo is shrunk and saved again as a JPEG in the browser. That also drops
+// its hidden details (camera, time and the place it was taken).
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); c.toBlob(b => (b ? ok(b) : no(new Error('Could not read this photo.'))), 'image/jpeg', 0.85); };
+    img.onerror = () => { URL.revokeObjectURL(u); no(new Error('Could not read this photo.')); };
+    img.src = u;
+  });
+}
+document.addEventListener('change', async e => {
+  if (!e.target.matches('.v2file') || !e.target.files[0]) return;
+  const f = e.target.files[0]; e.target.value = '';
+  pilotSay('Adding your photo…');
+  try { const d = await pilotPost('photo', null, await shrink(f)); pilotDraw(d);
+    pilotSay(d.photo.status === 'live' ? 'Photo added.' : 'Photo added. It shows to others once a trusted editor approves it.'); }
+  catch (x) { pilotSay(x.message); }
 });
 
 const main = document.getElementById('main'), cache = {};
 function go() {
   const key = decodeURIComponent(location.hash.slice(1)); if (!key) return;
-  const show = w => { cache[key] = w; main.innerHTML = render2(w); window.scrollTo(0, 0); document.title = w.title; };
+  const show = w => { cache[key] = w; main.innerHTML = render2(w); window.scrollTo(0, 0); document.title = w.title; pilotLoad(); };
   if (cache[key]) return show(cache[key]);
   main.innerHTML = '<section class="page wrap"><div class="inner"><p class="mnote">Loading…</p></div></section>';
   fetch('work/' + encodeURIComponent(key) + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(show)
@@ -775,6 +838,11 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '.v2money{padding:16px 4px}.v2money p{margin:4px 0;font-size:14px}.v2bh{font-size:12.5px!important;color:var(--muted)}'
   '.v2note{margin:0 0 14px}.v2note .line{margin:0}.v2acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.v2acts .btn{display:inline-flex;align-items:center;gap:6px}'
   '.v2stars{margin:6px 0 0}.v2say{min-height:1em;margin:4px 0 12px}'
+  '.v2pilot{border:1px solid var(--line);padding:12px 14px;margin:0 0 16px}.v2pk{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.v2pk a{color:inherit}'
+  '.v2pstars{margin:0 0 6px}.v2pstars button{border:0;background:none;padding:0 2px;font-size:28px;line-height:1;color:#C9C8C0;cursor:pointer}.v2pstars button.on,.v2pstars button:hover{color:#F2B705}'
+  '.v2pstars .v2pclear,.v2plink{font-size:13px!important;color:var(--muted)!important;text-decoration:underline;border:0;background:none;padding:0;cursor:pointer}'
+  '.v2pavg{margin:0;font-size:14px}.v2phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 0}'
+  '.v2ph{margin:0}.v2ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}.v2ph figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}'
   '.v2tlbox{border:1px solid var(--line);margin:0 0 16px}.v2steps{border:0!important;border-bottom:1px solid var(--line)!important;margin:0!important}'
   '.v2sum{margin:0 0 10px}.v2row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,1fr);position:relative}'
   '.v2row::before{content:"";position:absolute;left:6%;right:6%;top:19px;border-top:1.5px dashed var(--line)}.v2row li{position:relative;text-align:center;padding:0 2px}'
@@ -798,7 +866,7 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   'html .v2grid .box,html .v2grid .fact,html .v2grid details.box,html .v2tlbox{border-radius:14px!important}.v2tlbox{overflow:hidden}.v2tlbox .box{border-radius:0!important}html .v2acts .btn{border-radius:10px!important}html .v2chip{border-radius:999px!important}'
   '.v2rep{padding:12px 16px!important}.v2rep p{margin:4px 0;font-size:14px}.v2rep a{display:inline-flex;align-items:center;gap:4px}'
   '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
-  '.offb{order:1}.v2acts{order:2}.v2stars{order:2}.v2say{order:2}.v2note{order:3}.v2ask{order:4}.v2money{order:5}.v2snap{order:6;margin-bottom:8px}.v2tlbox{order:8}.v2docs{order:9}.v2rep{order:10}'
+  '.offb{order:1}.v2acts{order:2}.v2stars{order:2}.v2say{order:2}.v2pilot{order:2}.v2note{order:3}.v2ask{order:4}.v2money{order:5}.v2snap{order:6;margin-bottom:8px}.v2tlbox{order:8}.v2docs{order:9}.v2rep{order:10}'
   '.v2row{grid-template-columns:1fr;text-align:left}.v2row::before{display:none}.v2row li{display:grid;grid-template-columns:48px 1fr;text-align:left;margin-bottom:6px}'
   '.v2row li .v2dot{grid-row:span 2}.v2row b{margin-top:0}.v2grp{grid-template-columns:1fr}}')
 WORK_HTML = ('<!doctype html>\n<html lang="en" class="emb">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'

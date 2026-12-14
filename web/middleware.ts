@@ -12,6 +12,8 @@
 // Google sign-in and invite list.
 //   /mcp, /api/...                         need "Authorization: Bearer <token>"
 //   /api/ask                               public (the Ask page; own limits)
+//   /api/pilot                             the sign-in cookie, not a token (pilot ratings
+//                                          and photos, 14 Dec 2026; api/pilot.mjs)
 //   /.well-known/oauth-protected-resource  tells Claude where to sign in
 //   /.well-known/oauth-authorization-server
 //   /oauth/register   Claude registers itself (only Claude's own return
@@ -25,6 +27,10 @@
 //   PED_SESSION_SECRET   long random text; signs every cookie, code and token
 //   PED_ALLOWED_EMAILS   invite list, comma-separated: full emails, or
 //                        "@example.org" for a whole domain (never @gmail.com)
+//   PED_TRUSTED_EMAILS   pilot: trusted editors, same format (their photos go
+//                        live at once; they review everyone else's)
+//   PEDBLOB_STORE_ID, PEDBLOB_READ_WRITE_TOKEN  pilot photo files (added by Vercel
+//                        when the Blob store was connected, prefix PEDBLOB)
 // Remove an email and redeploy to take access away: every request checks the
 // list again. Change PED_SESSION_SECRET to end every sign-in at once.
 
@@ -53,85 +59,16 @@ const CLIENT_RETURNS = [
 
 // ---------- small helpers ----------
 
-const enc = new TextEncoder();
-const now = () => Math.floor(Date.now() / 1000);
+import { now, b64url, fromB64url, sha256url, sameText, sign, unsign, cookie, setCookie, invited } from './api/_lib/session.mjs';
+export { sign, unsign, invited };
 
-function b64url(bytes) {
-  let s = '';
-  for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-function fromB64url(text) {
-  const s = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
-  return Uint8Array.from(s, (c) => c.charCodeAt(0));
-}
-
-async function hmac(secret, text) {
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return b64url(new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(text))));
-}
-
-async function sha256url(text) {
-  return b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(text))));
-}
-
-function sameText(a, b) {
-  a = String(a); b = String(b);
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-// A signed value: base64url(JSON) + "." + HMAC. Every value carries a type
-// ("session", "state", "client", "code", "access", "refresh"), so one kind can
-// never be used as another. Returns null if tampered, expired or the wrong type.
-export async function sign(secret, typ, obj) {
-  const body = b64url(enc.encode(JSON.stringify({ ...obj, typ })));
-  return `${body}.${await hmac(secret, body)}`;
-}
-
-export async function unsign(secret, typ, value, at = now()) {
-  if (!value || typeof value !== 'string' || !value.includes('.')) return null;
-  const [body, mac] = value.split('.', 2);
-  if (!sameText(mac, await hmac(secret, body))) return null;
-  try {
-    const obj = JSON.parse(new TextDecoder().decode(fromB64url(body)));
-    return obj.typ === typ && obj.exp && obj.exp > at ? obj : null;
-  } catch {
-    return null;
-  }
-}
-
-function cookie(request, name) {
-  for (const part of (request.headers.get('cookie') || '').split(';')) {
-    const i = part.indexOf('=');
-    if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
-  }
-  return '';
-}
-
-function setCookie(name, value, maxAge) {
-  return `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
-}
-
-// A whole-domain entry for a public mail service would let in anyone with an
-// account there. Such entries are ignored: list those people one by one.
-const PUBLIC_DOMAINS = new Set(['@gmail.com', '@googlemail.com']);
-
-export function invited(list, email) {
-  const e = String(email || '').trim().toLowerCase();
-  if (!e.includes('@')) return false;
-  return String(list || '')
-    .split(',')
-    .map((x) => x.trim().toLowerCase())
-    .filter((x) => x && !PUBLIC_DOMAINS.has(x))
-    .some((x) => (x.startsWith('@') ? e.endsWith(x) : e === x));
-}
+// Pilot (14 Dec 2026): the account page may be the place to come back to
+// after sign-in, as well as the data files.
+const PILOT_PAGES = /^\/account\.html$/;
 
 function safeNext(next) {
-  return typeof next === 'string' && /^\/data(\/|$)/.test(next) && !next.startsWith('//') ? next : '/data/latest/DATA.md';
+  if (typeof next !== 'string' || next.startsWith('//')) return '/data/latest/DATA.md';
+  return /^\/data(\/|$)/.test(next) || PILOT_PAGES.test(next) ? next : '/data/latest/DATA.md';
 }
 
 const CORS = {
@@ -360,6 +297,16 @@ async function connectorGate(request, s, url) {
   });
 }
 
+// ---------- pilot: ratings and photos (14 Dec 2026) ----------
+
+// The browser pages send the sign-in cookie, not a connector token. Only people
+// on the invite list get through; api/pilot.mjs checks the cookie again to learn who.
+async function pilotGate(request, s) {
+  const who = await unsign(s.secret, 'session', cookie(request, SESSION));
+  if (who && invited(s.allowed, who.email)) return undefined;
+  return json(401, { error: 'signin' });
+}
+
 // ---------- entry ----------
 
 export default async function middleware(request) {
@@ -375,6 +322,7 @@ export default async function middleware(request) {
   if (!s) return page(503, 'Sign-in is not set up yet.');
 
   if (path.startsWith('/.well-known/')) return metadata(url);
+  if (path === '/api/pilot') return pilotGate(request, s);
   if (path === '/mcp' || path.startsWith('/api/')) return connectorGate(request, s, url);
   if (path === '/oauth/register' && request.method === 'POST') return register(request, s);
   if (path === '/oauth/authorize') return authorize(request, s, url);
@@ -383,7 +331,11 @@ export default async function middleware(request) {
 
   if (path === '/auth/login') return toGoogle(s, url, { next: safeNext(url.searchParams.get('next')) });
   if (path === '/auth/callback') return googleCallback(request, s, url);
-  if (path === '/auth/logout') return page(200, 'Signed out.', { 'set-cookie': setCookie(SESSION, '', 0) });
+  if (path === '/auth/logout') {
+    const next = url.searchParams.get('next') || '';
+    if (PILOT_PAGES.test(next)) return redirect(next, [setCookie(SESSION, '', 0)]);
+    return page(200, 'Signed out.', { 'set-cookie': setCookie(SESSION, '', 0) });
+  }
   if (path.startsWith('/auth/')) return page(404, 'Not found.');
 
   const who = await unsign(s.secret, 'session', cookie(request, SESSION));
