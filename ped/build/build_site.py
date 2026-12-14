@@ -2,7 +2,7 @@
 """
 Build data/site/: the small files the ward-first public site reads.
 
-    python3 build_site.py
+    python3 ped/build/build_site.py
 
 Reads existing outputs only. No new extraction, no network, no model.
 These files feed the older site (public-expenditure.vercel.app). The team's
@@ -43,6 +43,11 @@ RULES
 * Never publish WO-11/12/13 files, contractor mobile numbers or e-mail.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import html
 import json
@@ -64,7 +69,7 @@ from ped import config
 from review_gate import held_jobs
 from ped.lists.title_clean import display_title
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 OUT = HERE / "data" / "site"
 TODAY = date.today().isoformat()
 

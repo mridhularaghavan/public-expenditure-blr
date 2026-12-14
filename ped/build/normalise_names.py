@@ -2,8 +2,8 @@
 """
 Canonical spellings for the four free-text fields the card shows.
 
-    python3 normalise_names.py            # report only, changes nothing
-    python3 normalise_names.py --apply    # rewrite data/roads.json, data/documents.json
+    python3 ped/build/normalise_names.py            # report only, changes nothing
+    python3 ped/build/normalise_names.py --apply    # rewrite data/roads.json, data/documents.json
 
 WHY THIS EXISTS
 ---------------
@@ -44,6 +44,11 @@ alongside the original as a new key, so any reading can be undone and the
 provenance rule holds.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 import re
@@ -51,7 +56,7 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 ROADS = ROOT / "data" / "roads.json"
 DOCS = ROOT / "data" / "documents.json"
 

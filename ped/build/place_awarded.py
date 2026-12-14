@@ -2,7 +2,7 @@
 """
 Place awarded tenders in 2025 wards, where the tender's own place list allows it.
 
-    python3 place_awarded.py          # adds ward fields to data/site/coming.json, prints coverage
+    python3 ped/build/place_awarded.py          # adds ward fields to data/site/coming.json, prints coverage
 
 Called by build_site.py ("coming up" block) through place_tender(). Run alone to
 patch an existing coming.json without a full site rebuild.
@@ -31,13 +31,18 @@ tender by itself: a tender with place names but no ward number is not placed.
 Every placement is INFERRED. Pages must say so.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 import re
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 OV = HERE / "data" / "ward_overlap.json"
 from ped import config  # noqa: E402
 from ped.wards import ward_key_from_overlap  # noqa: E402

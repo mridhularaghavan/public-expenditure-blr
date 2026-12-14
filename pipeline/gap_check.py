@@ -30,7 +30,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "ped" / "build")]
 import build_roads  # reuse its own dedup logic - see load_sheets()
 
 DOCUMENTS = ROOT / "data" / "documents.json"

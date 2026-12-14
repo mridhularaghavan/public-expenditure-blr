@@ -2,7 +2,7 @@
 """
 Build the contract layer: what was actually agreed, against what was sanctioned.
 
-    python3 build_contracts.py
+    python3 ped/build/build_contracts.py
 
 Reads  pilot/tender_link/state.json   (vision output over WO-4, WO-6, WO-9)
        ped-map/data/roads.json        (the sanctioned amount per work)
@@ -65,6 +65,11 @@ with the document it is printed on, and the disagreement is published.
 Every output carries `method` and `confidence`, per the standing rule.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 from collections import defaultdict
@@ -73,7 +78,7 @@ from pathlib import Path
 from ped import corrections
 from review_gate import held_jobs
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _path(var: str, default: Path) -> Path:

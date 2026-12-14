@@ -3,7 +3,7 @@
 Build data/ward_works.json: paid road works that have no line on the map,
 placed at the centre of their ward.
 
-    python3 build_ward_works.py
+    python3 ped/build/build_ward_works.py
 
 INPUTS (outside the repo):
     data/payments_live.parquet               bills: job, ward, ward scheme, amounts
@@ -22,6 +22,11 @@ RULES
   name in the boundary file. A scheme whose names disagree is not placed.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import difflib
 import json
@@ -34,7 +39,7 @@ import pandas as pd
 
 from review_gate import held_jobs
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 from ped import config  # noqa: E402
 
 ROOT = config.DATA_DIR

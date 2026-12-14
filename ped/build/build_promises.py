@@ -9,15 +9,20 @@ Not human-reviewed. Mridhula decided on 17 Nov 2026 to publish all of them,
 each marked "not yet checked by a person". When `your_verdict` is filled in,
 that row is shown as checked, with her verdict.
 
-Run from ped-map:  python3 build_promises.py
+Run from ped-map:  python3 ped/build/build_promises.py
 """
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 import json
 import re
 from pathlib import Path
 
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 SRC = HERE / "pipeline" / "budget_promises" / "review_all.csv"
 OUT = HERE / "data" / "site" / "promises.json"
 REPEAT = "Repeat of another promise"

@@ -31,6 +31,11 @@ kept by only one ward of a corporation is on its outline. Built without a
 GIS library, so a few slivers where two wards' vertices do not meet may
 show as short stray lines inside a corporation.
 """
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 import collections
 import json
 import re

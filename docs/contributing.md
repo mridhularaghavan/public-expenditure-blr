@@ -78,7 +78,7 @@ No build step for the pages themselves: they read the JSON files in `data/site/`
 | Folder or file | What |
 |---|---|
 | `ped/` | Shared Python: `config.py` (paths), `rules.py` (data rules), `privacy.py` (what never gets published), `models.py` (pinned Gemini models), `extract/` (Gemini calls), `checks/`, `build/` |
-| `build_*.py` (top level) | The site build. `build_site.py` writes `data/site/` |
+| `ped/build/` | The site build: `build_site.py` writes `data/site/`; the other `build_*.py`; `python3 -m ped.build` runs them in order |
 | `web/fill_ours.py` | Fills the live site from `data/site/` |
 | `pipeline/` | Extraction runs (Gemini reads of BBMP documents), exports, data checks |
 | `data/site/` | **Generated.** The site's data. Never edit by hand |

@@ -38,8 +38,9 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   | `allocation.py` | where each rupee lands: ward share, city-wide office or unallocated (11 Dec 2026) |
   | `descriptions.py` | a work's display description: reuse, shorten or package; review status (11 Dec 2026) |
 - **Folder tidy-up:** plan and status in `docs/folder-structure.md`. Moves 1–2
-  done; move 3 partly done, then paused (moving scripts people run changes
-  their commands). How to contribute: `docs/contributing.md`.
+  done; move 3: the 15 top-level build scripts moved to `ped/build/` on
+  14 Dec 2026 (run as `python3 ped/build/<name>.py`; `python3 -m ped.build`
+  unchanged). How to contribute: `docs/contributing.md`.
 - **PED connector (MCP) for Claude:** `https://public-expenditure-blr.vercel.app/mcp`,
   behind Google sign-in and the invite list (`PED_ALLOWED_EMAILS`). Code in
   `web/api/mcp.mjs` and `web/api/_lib/`; local test version `mcp/server.mjs`.

@@ -17,6 +17,11 @@ Rules
 - Wards are copied as printed. The tender does not say which ward scheme.
   Titles often print both old and new numbers, so ward_scheme = "unresolved".
 """
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 import json
 import re
 

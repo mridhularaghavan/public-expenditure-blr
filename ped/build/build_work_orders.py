@@ -3,7 +3,7 @@
 Build data/work_orders.json: the official work-order register and the tender
 numbers printed on the work orders, for every road job read so far.
 
-    python3 build_work_orders.py
+    python3 ped/build/build_work_orders.py
 
 INPUTS (outside the repo, made by pipeline/wo_register/):
     out/wo_register/work_order_register.csv   one row per distinct work order
@@ -17,6 +17,11 @@ RULES
 * A job with no tender here is not evidence the work had no tender.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import hashlib
 import json
@@ -29,7 +34,7 @@ from pathlib import Path
 
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 WO = Path(os.environ.get("WO_OUT", HERE.parent / "out" / "wo_register"))
 from ped import config  # noqa: E402
 

@@ -2,7 +2,7 @@
 """
 Build a road-centric dataset from work-centric extractions.
 
-    python3 build_roads.py
+    python3 ped/build/build_roads.py
 
 Reads  pipeline/testset/<job>.json  (one file per PDF, one or more sheets each)
 Writes ped-map/data/roads.json
@@ -44,6 +44,11 @@ Every road-to-segment link carries a `method` and a `confidence`, per the
 standing rule that a derived link is never shown as a fact.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 import math
@@ -57,7 +62,7 @@ from pathlib import Path
 from ped.rules import length_ok
 from review_gate import held_jobs
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _path(var: str, default: Path) -> Path:

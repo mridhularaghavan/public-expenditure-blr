@@ -110,6 +110,10 @@ ped-map/
    team; the smallest step is moving the 6 helpers that only other scripts
    import (review_gate, title_clean, twin_sectors, normalise_names,
    place_awarded, build_places).
+   **14 Dec 2026 (Mridhula):** the 15 top-level build scripts (`build_*.py`,
+   `normalise_names`, `osm_match`, `place_awarded`, `review_gate`) moved to
+   `ped/build/`. Same names; run them as `python3 ped/build/<name>.py`.
+   Golden build identical.
    **5 Dec 2026:** moved `title_clean.py` and `twin_sectors.py` to `ped/lists/`,
    `build_places.py` to `ped/geo/`. Not moved: `review_gate.py` and
    `place_awarded.py` (the public wiki names them), `normalise_names.py` and

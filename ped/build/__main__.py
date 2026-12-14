@@ -61,9 +61,9 @@ def dated(script: str, day: str) -> list[str]:
 def steps(day: str, check_only: bool, sample: bool = False) -> list[tuple[str, list[str]]]:
     build = [
         ("inputs", [PY, "pipeline/data_manifest.py", "--verify", "--site"]),
-        ("site", dated("build_site.py", day)),
-        ("map", dated("build_map_index.py", day)),
-        ("promises", dated("build_promises.py", day)),
+        ("site", dated("ped/build/build_site.py", day)),
+        ("map", dated("ped/build/build_map_index.py", day)),
+        ("promises", dated("ped/build/build_promises.py", day)),
         ("live site", [PY, "web/fill_ours.py"]),
         ("team data", [PY, "-m", "ped.data_release"]),
     ]

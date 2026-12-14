@@ -2,7 +2,7 @@
 """
 Which OpenStreetMap street does each Road History segment run along?
 
-    python3 osm_match.py out/osm_check/osm_streets.json
+    python3 ped/build/osm_match.py out/osm_check/osm_streets.json
 
 Reads  the same Road History extracts build_roads.py reads, and an Overpass
        download of Bengaluru's streets (89 MB, not in the repo; the query is
@@ -40,6 +40,11 @@ Overpass query (BBMP box, footways and paths left out):
   (12.834,77.464,13.143,77.815);out tags geom;
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 import math

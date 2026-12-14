@@ -2,7 +2,7 @@
 """
 Build data/ward_overlap.json: how each OLD ward splits across the 369 GBA wards.
 
-    python3 build_ward_overlap.py
+    python3 ped/build/build_ward_overlap.py
 
 INPUTS (outside the repo, data/wards_raw/):
     datameet_BBMP_oldWards_198.geojson      198 wards (2010)   WARD_NO, WARD_NAME
@@ -29,6 +29,11 @@ RULES (agreed 31 Oct 2026)
 * The share is of AREA. It says nothing about where along the ward the work was.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 import math
@@ -37,7 +42,7 @@ from pathlib import Path
 
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[2]
 from ped import config  # noqa: E402
 
 RAW = config.DATA_DIR / "data" / "wards_raw"

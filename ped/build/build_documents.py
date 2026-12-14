@@ -2,7 +2,7 @@
 """
 Build the document index for the jobs in the road dataset.
 
-    python3 build_documents.py
+    python3 ped/build/build_documents.py
 
 Reads  ped-map/data/roads.json          (which jobs to index)
        bills-filtered-2026-09-17.xlsx   (source_document_urls, and the money)
@@ -31,6 +31,11 @@ Contractor name and BBMP registration number are kept. Those are printed on
 the Road History sheet and are properly public.
 """
 from __future__ import annotations
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+# Moved to ped/build/ on 14 Dec 2026. Put the repo folder on the path, so
+# `from ped import ...` and sibling imports work when run as a script.
+_sys.path[:0] = [p for p in (str(_Path(__file__).resolve().parents[2]), str(_Path(__file__).resolve().parent)) if p not in _sys.path]
 
 import json
 import re
@@ -43,7 +48,7 @@ import pandas as pd
 from ped import config
 from review_gate import held_jobs
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _path(var: str, default: Path) -> Path:

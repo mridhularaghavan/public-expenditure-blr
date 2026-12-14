@@ -133,7 +133,7 @@ def job_list() -> list[str]:
 def live_targets() -> list[dict]:
     import urllib.parse
     import pandas as pd
-    sys.path.insert(0, str(ROOT.parent))
+    sys.path[:0] = [str(ROOT.parent), str(ROOT.parent / "ped" / "build")]
     from build_documents import PLACEHOLDER, tail_of
     jobs = set(job_list())
     jc = pd.read_parquet(JOB_CODES, columns=["WO", "documents_detail"])
