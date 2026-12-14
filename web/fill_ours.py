@@ -1222,7 +1222,7 @@ rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
 # their works. (b2) One line under the ward name names the old wards that make up this ward. (c) A map tap on, or
 # within 12 px of, a work line opens a place card and highlights its row (no row details, no zoom); the card's link
 # opens the work's page. A row click pans and opens the card. Hired labour, vehicles and tankers get no stars.
-import os, csv as _csv  # noqa: E402
+import csv as _csv  # noqa: E402
 PW = sorted(gu.values())  # every ward
 LINEW = ['East-35', 'Central-4']  # Garudachar Palya, Sampangirama Nagar: Road History lines on the map
 PX = {fw[r[0]][12]: {'g': []} for u in LINEW for r in ww.get(u, [])}

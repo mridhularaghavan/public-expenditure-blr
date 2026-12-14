@@ -5,7 +5,7 @@ and web/work-xlsx/<job>.xlsx, the page's "Download Excel".
 Only facts we read go in the timeline. Papers we have not read stay "not verified".
 Run from ped-map:  python3 pipeline/work_pages/build.py
 """
-import csv, json, sys
+import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
