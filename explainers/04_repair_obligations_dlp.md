@@ -64,7 +64,7 @@
 
 ## Sources
 1. BBMP standard tender document for works (KW-4 format): Instructions to Tenderers cl. 29; Conditions of Contract cl. 29–32, 44, 47; Contract Data; Section 10 (bank guarantee format). [P] Text read from a BBMP road-maintenance tender for Ward 139 Moodalapalya, `data/tender_docs_txt/0ba31853c0ab.txt`. The "Uncorrected defects" clause appears in 19 of the 35 tender texts on disk; the DLP-extension sentence in 17.
-2. Our reading of 81 signed agreements (WO-6) for 62 jobs, 19 Sep 2026. [D] `ped-map/FINDINGS-2026-09-19-defect-liability-in-agreements.md`
+2. Our reading of 81 signed agreements (WO-6) for 62 jobs, 19 Sep 2026. [D] `docs/findings/FINDINGS-2026-09-19-defect-liability-in-agreements.md`
 3. Our text search of KPPP tender files for 196 awarded tenders, 31 Oct 2026. [D] `ped-map/pipeline/nit_period_awarded/tender_periods.json`
 4. Road History sheets, page 2. [D] DLP dates found on 83% of clearly named Road History documents.
 5. Completion-certificate DLP pilot, 31 Oct 2026. [D] `ped-map/pipeline/cc_dlp/`
