@@ -45,14 +45,22 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   behind Google sign-in and the invite list (`PED_ALLOWED_EMAILS`). Code in
   `web/api/mcp.mjs` and `web/api/_lib/`; local test version `mcp/server.mjs`.
   - **Call log (7 Dec 2026):** one row per tool call: time, signed-in email,
-    tool, inputs, error, ms (`web/api/_lib/call_log.mjs`). The question a
-    person types never reaches the connector, so it is not logged.
+    tool, inputs, error, ms (`web/api/_lib/call_log.mjs`).
+  - **The question is logged too (14 Dec 2026, Mridhula).** Every tool takes
+    the person's latest question, word for word (`QUESTION` in
+    `web/api/_lib/ped_mcp.mjs`), and the call log saves it beside their email.
+    It is not used to answer. The connector now also reads work timelines (07)
+    and documents (10).
   - Saved in Upstash `upstash-ped-chat`, list `mcp:calls`, last 10,000 calls.
     The live site's Ask page uses the same database (`chat:` keys). Also a
     `ped-mcp-call` line in Vercel Logs (short-lived).
   - Read it: `node mcp/read_call_log.mjs > calls.csv`, or a Google Sheet
     synced every 5 minutes by `mcp/call_log_sheet.gs` (read-only token).
-  - The log holds team emails. Keep the CSV and the Sheet within the team.
+  - The log holds team emails and their questions. Keep the CSV and the
+    Sheet within the team.
+  - **Ask page questions:** `mcp/ask_questions_sheet.gs` copies the live
+    site's "Ask about your ward" questions (Upstash `chat:questions`; phones
+    and emails masked before saving) into the same Google Sheet.
 
 ## Current direction — set 31 Oct 2026
 - **Next priorities: Mridhula's feature list (to come, 5 Dec 2026).** Replace
