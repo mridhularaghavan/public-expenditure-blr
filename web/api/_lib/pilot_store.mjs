@@ -14,6 +14,7 @@
 //   pilot:user:<email>       JSON {name, anon}
 //   pilot:rate:<job>         HASH email -> stars (1-5)
 //   pilot:myrate:<email>     HASH job -> stars
+//   pilot:remark:<job>       HASH email -> JSON {text, at}: "What did you notice?"
 //   pilot:photo:<id>         JSON photo record
 //   pilot:jobphotos:<job>    LIST photo ids
 //   pilot:myphotos:<email>   LIST photo ids
@@ -42,6 +43,7 @@ function memCmd(op, k, ...a) {
     case 'INCR': { const n = (+mem.get(k) || 0) + 1; mem.set(k, String(n)); return n; }
     case 'EXPIRE': return 1;
     case 'HSET': get('hash').set(a[0], String(a[1])); return 1;
+    case 'HGET': return mem.has(k) && mem.get(k).has(a[0]) ? mem.get(k).get(a[0]) : null;
     case 'HDEL': return mem.has(k) && mem.get(k).delete(a[0]) ? 1 : 0;
     case 'HGETALL': return mem.has(k) ? [...mem.get(k)].flat() : [];
     case 'LPUSH': get('list').unshift(...a.slice().reverse()); return mem.get(k).length;
@@ -93,26 +95,47 @@ export async function setName(email, name, anon) {
   return user;
 }
 
-// ---------- ratings ----------
+// ---------- ratings and remarks (the 28 Nov 2026 review box) ----------
+
+export const MAX_REMARK = 500;
+
+// Phone numbers and emails are masked before a remark is saved.
+export function cleanRemark(t) {
+  return String(t || '').replace(/\s+/g, ' ').trim().slice(0, MAX_REMARK)
+    .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[email]')
+    .replace(/(\+?\d[\d\s-]{8,}\d)/g, (m) => (m.replace(/\D/g, '').length >= 10 ? '[phone]' : m));
+}
 
 export async function workSummary(job, email) {
   const all = hash(await db('HGETALL', `pilot:rate:${job}`));
+  const notes = hash(await db('HGETALL', `pilot:remark:${job}`));
   const vals = Object.values(all).map(Number).filter((n) => n >= 1 && n <= 5);
   const avg = vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
-  return { job, avg, count: vals.length, mine: +all[email] || 0, photos: await jobPhotos(job, email) };
+  const reviews = await Promise.all(Object.entries(all).map(async ([who, n]) => {
+    let note = {}; try { note = JSON.parse(notes[who] || '{}'); } catch { /* keep empty */ }
+    return { by: publicName(await getUser(who)), n: +n, text: note.text || '', at: note.at || '', mine: who === email };
+  }));
+  reviews.sort((a, b) => (b.mine - a.mine) || String(b.at).localeCompare(String(a.at)));
+  const mineNote = reviews.find((x) => x.mine);
+  return { job, avg, count: vals.length, mine: +all[email] || 0, mineText: mineNote ? mineNote.text : '',
+    reviews, photos: await jobPhotos(job, email) };
 }
 
-export async function rate(email, job, n) {
+export async function rate(email, job, n, text) {
   n = Math.round(+n);
   if (!(n >= 0 && n <= 5)) throw new Bad('Stars must be 1 to 5.');
+  const remark = cleanRemark(text);
   if (n === 0) {
     await db('HDEL', `pilot:rate:${job}`, email);
     await db('HDEL', `pilot:myrate:${email}`, job);
+    await db('HDEL', `pilot:remark:${job}`, email);
   } else {
     await db('HSET', `pilot:rate:${job}`, email, n);
     await db('HSET', `pilot:myrate:${email}`, job, n);
+    if (remark) await db('HSET', `pilot:remark:${job}`, email, JSON.stringify({ text: remark, at: new Date().toISOString() }));
+    else await db('HDEL', `pilot:remark:${job}`, email);
   }
-  await log({ email, act: n ? 'rate' : 'unrate', job, n });
+  await log({ email, act: n ? 'rate' : 'unrate', job, n, remark: !!remark });
 }
 
 // ---------- photos ----------
@@ -219,7 +242,10 @@ export async function deletePhoto(email, id, trusted) {
 
 export async function me(email, trusted) {
   const user = await getUser(email);
-  const ratings = Object.entries(hash(await db('HGETALL', `pilot:myrate:${email}`))).map(([job, n]) => ({ job, n: +n }));
+  const ratings = await Promise.all(Object.entries(hash(await db('HGETALL', `pilot:myrate:${email}`))).map(async ([job, n]) => {
+    let note = {}; try { note = JSON.parse((await db('HGET', `pilot:remark:${job}`, email)) || '{}'); } catch { /* none */ }
+    return { job, n: +n, text: note.text || '' };
+  }));
   const mine = await photos(await db('LRANGE', `pilot:myphotos:${email}`, 0, 199));
   return {
     email, name: user.name, anon: user.anon, shown_as: publicName(user), trusted,
@@ -230,7 +256,7 @@ export async function me(email, trusted) {
 // Removes the person's name, ratings and photos, and their email from the history.
 export async function deleteAccount(email) {
   const ratings = hash(await db('HGETALL', `pilot:myrate:${email}`));
-  for (const job of Object.keys(ratings)) await db('HDEL', `pilot:rate:${job}`, email);
+  for (const job of Object.keys(ratings)) { await db('HDEL', `pilot:rate:${job}`, email); await db('HDEL', `pilot:remark:${job}`, email); }
   await db('DEL', `pilot:myrate:${email}`);
   for (const p of await photos(await db('LRANGE', `pilot:myphotos:${email}`, 0, 9999))) {
     if (p.status !== 'removed') await removeFile(p);

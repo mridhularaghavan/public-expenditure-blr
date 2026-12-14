@@ -139,7 +139,9 @@ async function googleCallback(request, s, url) {
     return page(400, 'Sign-in expired or was started elsewhere. Start again.');
   }
   const code = url.searchParams.get('code');
-  if (!code) return page(400, 'Sign-in was cancelled.');
+  // Pilot sign-in from the account page: problems show on that page's sign-in card.
+  const toAccount = PILOT_PAGES.test(st.next || '');
+  if (!code) return toAccount ? redirect('/account.html?e=cancel', [setCookie(STATE, '', 0)]) : page(400, 'Sign-in was cancelled.');
   const r = await fetch(GOOGLE_TOKEN, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -166,6 +168,7 @@ async function googleCallback(request, s, url) {
   }
   const clear = setCookie(STATE, '', 0);
   if (!invited(s.allowed, claims.email)) {
+    if (toAccount) return redirect('/account.html?e=invite', [clear]);
     return page(403, `${claims.email} is not on the invite list. Ask the PED team.`, { 'set-cookie': clear });
   }
   const email = claims.email.toLowerCase();

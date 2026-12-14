@@ -6,7 +6,7 @@
 //   POST /api/pilot?a=name    {name, anon}   set the public name
 //   POST /api/pilot?a=delete-account
 //   GET  /api/pilot?a=work&job=J             average stars, your stars, photos
-//   POST /api/pilot?a=rate&job=J  {n}        1-5 stars; 0 takes your rating back
+//   POST /api/pilot?a=rate&job=J  {n, text}  1-5 stars and an optional remark; 0 takes both back
 //   POST /api/pilot?a=photo&job=J            body: the JPEG itself
 //   POST /api/pilot?a=flag        {id}       hide a live photo until reviewed
 //   POST /api/pilot?a=delete-photo {id}      your own (trusted editors: any)
@@ -67,7 +67,7 @@ export default async function handler(req, res) {
       return send(res, 200, { photo, ...(await S.workSummary(job, email)) });
     }
     const b = await jsonBody(req);
-    if (a === 'rate') { needJob(); await S.rate(email, job, b.n); return send(res, 200, await S.workSummary(job, email)); }
+    if (a === 'rate') { needJob(); await S.rate(email, job, b.n, b.text); return send(res, 200, await S.workSummary(job, email)); }
     if (a === 'name') { await S.setName(email, b.name, b.anon); return send(res, 200, await S.me(email, trusted)); }
     if (a === 'flag') { await S.flag(email, String(b.id || '')); return send(res, 200, { ok: true }); }
     if (a === 'delete-photo') { await S.deletePhoto(email, String(b.id || ''), trusted); return send(res, 200, { ok: true }); }

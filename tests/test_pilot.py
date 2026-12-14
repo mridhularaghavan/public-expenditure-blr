@@ -42,6 +42,22 @@ r = await mw(new Request(B + '/auth/logout?next=/account.html'));
 out.logout = [r.status, r.headers.get('location')];
 r = await mw(new Request(B + '/auth/logout?next=https://evil.test/'));
 out.logoutEvil = r.status;
+// sign-in problems from the account page come back to its sign-in card
+async function signIn(email, next, withCode = true) {
+  const start = await mw(new Request(B + '/auth/login?next=' + encodeURIComponent(next)));
+  const st = start.headers.getSetCookie().find((c) => c.startsWith('ped_state=')).split(';')[0];
+  const nonce = new URL(start.headers.get('location')).searchParams.get('state');
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const keep = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ id_token: [b64({}), b64({ iss: 'https://accounts.google.com', aud: 'cid', email, email_verified: true }), 's'].join('.') }));
+  const res = await mw(new Request(B + '/auth/callback?state=' + nonce + (withCode ? '&code=g' : ''), { headers: { cookie: st } }));
+  globalThis.fetch = keep;
+  return [res.status, res.headers.get('location')];
+}
+out.strangerAccount = await signIn('x@else.org', '/account.html');
+out.cancelAccount = await signIn('asha@team.org', '/account.html', false);
+out.strangerData = (await signIn('x@else.org', '/data/latest/DATA.md'))[0];
+out.okAccount = await signIn('asha@team.org', '/account.html');
 
 // --- the back end ---
 async function call(email, a, { job = '', method = 'GET', body } = {}) {
@@ -60,9 +76,11 @@ const J = '107-23-000012';
 
 out.noCookie = (await call('', 'me'))[0];
 out.badJob = (await call('asha@team.org', 'work', { job: '../x' }))[0];
-await call('asha@team.org', 'rate', { job: J, method: 'POST', body: { n: 4 } });
+await call('asha@team.org', 'rate', { job: J, method: 'POST', body: { n: 4, text: '  Drain   overflows near the bus stop. Call 98450 12345 or a@b.org ' } });
 let [s, d] = await call('ravi@team.org', 'rate', { job: J, method: 'POST', body: { n: 5 } });
 out.avg = [s, d.avg, d.count, d.mine];
+out.reviews = d.reviews.map((x) => [x.n, x.text, x.mine]);
+out.ashaText = (await call('asha@team.org', 'work', { job: J }))[1].mineText;
 out.badStars = (await call('ravi@team.org', 'rate', { job: J, method: 'POST', body: { n: 9 } }))[0];
 [s, d] = await call('ravi@team.org', 'rate', { job: J, method: 'POST', body: { n: 0 } });
 out.takeBack = [d.avg, d.count, d.mine];
@@ -93,6 +111,10 @@ out.delOther = (await call('old@team.org', 'delete-photo', { method: 'POST', bod
 await call('old@team.org', 'rate', { job: J, method: 'POST', body: { n: 2 } });
 [s, d] = await call('asha@team.org', 'me');
 out.me = [d.shown_as, d.trusted, d.ratings, d.photos.length];
+await call('old@team.org', 'rate', { job: J, method: 'POST', body: { n: 2, text: 'ok' } });
+await call('old@team.org', 'rate', { job: J, method: 'POST', body: { n: 0 } });
+out.takeBackRemark = (await call('ravi@team.org', 'work', { job: J }))[1].reviews.map((x) => x.text);
+await call('old@team.org', 'rate', { job: J, method: 'POST', body: { n: 2 } });
 out.meRavi = (await call('ravi@team.org', 'me'))[1].trusted;
 const before = files.size;
 await call('asha@team.org', 'delete-account', { method: 'POST', body: {} });
@@ -125,9 +147,17 @@ def test_pilot_gate_ratings_photos_account(tmp_path):
     assert o["loginNext"] == 302
     assert o["logout"] == [302, "/account.html"]
     assert o["logoutEvil"] == 200
+    assert o["strangerAccount"] == [302, "/account.html?e=invite"]
+    assert o["cancelAccount"] == [302, "/account.html?e=cancel"]
+    assert o["strangerData"] == 403                              # data files: unchanged
+    assert o["okAccount"] == [302, "/account.html"]
     # back end
     assert o["noCookie"] == 401 and o["badJob"] == 400
     assert o["avg"] == [200, 4.5, 2, 5]
+    # remarks: spaces tidied, phone and email masked; your own first
+    masked = "Drain overflows near the bus stop. Call [phone] or [email]"
+    assert o["reviews"] == [[5, "", True], [4, masked, False]]
+    assert o["ashaText"] == masked
     assert o["badStars"] == 400
     assert o["takeBack"] == [4, 1, 0]
     assert o["ashaPhoto"] == [200, "pending", "Asha R.", False]   # email never sent
@@ -140,7 +170,8 @@ def test_pilot_gate_ratings_photos_account(tmp_path):
     assert o["raviPhoto"] == "live"                              # trusted editor: live at once
     assert o["afterFlag"] == 1 and o["queueAfterFlag"] == 1
     assert o["delOther"] == 400
-    assert o["me"] == ["Asha R.", False, [{"job": "107-23-000012", "n": 4}], 1]
+    assert o["me"] == ["Asha R.", False, [{"job": "107-23-000012", "n": 4, "text": masked}], 1]
+    assert o["takeBackRemark"] == [masked]                     # taking back a rating drops its remark
     assert o["meRavi"] is True
     assert o["filesGone"] == 1
     assert o["meAfter"] == ["A member", 0, 0]
