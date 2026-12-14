@@ -65,9 +65,9 @@ every reply, every session.**
   `NUMBERS.md` but not the site. No one was asked.
 
 ## Where this context lives (split 10 Nov 2026)
-- `public-expenditure/CLAUDE.md` (this file) = **essentials**: how to work with
+- `public-expenditure/.claude/CLAUDE.md` (this file) = **essentials**: how to work with
   Mridhula, git, quoted numbers, hard rules. Keep it short.
-- `public-expenditure/CONTEXT.md` = **project details**: direction, sources, IDs,
+- `public-expenditure/docs/CONTEXT.md` = **project details**: direction, sources, IDs,
   findings, build state, extraction rules. Imported below, so it loads
   every session.
 - Both are tracked in git. `public-expenditure-blr/CLAUDE.md` (the top
@@ -170,7 +170,7 @@ every reply, every session.**
 - Root `.vercelignore` keeps `*.md`, `*.py`, `pipeline/` and `web/` off the
   older site. Never commit `job_codes.parquet` (contractor phones and emails).
 
-## Quoted numbers — `public-expenditure/NUMBERS.md` is the only source
+## Quoted numbers — `public-expenditure/docs/NUMBERS.md` is the only source
 - Mridhula quotes these to people outside. **Never give a count that is not
   in `NUMBERS.md`, and never re-derive one under a similar name.** Quote the
   ID, the exact "what it counts" words and the base ("989 of 2,133").
@@ -182,8 +182,8 @@ every reply, every session.**
   change-log line. Changed source data: dated change-log line, never silent.
 
 ## Project details
-@CONTEXT.md
+@../docs/CONTEXT.md
 
 ## Principles, invariants and data contract (approved 12 Dec 2026)
 Read before any material change. A conflict goes to a GitHub issue first.
-@PRINCIPLES.md
+@../docs/PRINCIPLES.md

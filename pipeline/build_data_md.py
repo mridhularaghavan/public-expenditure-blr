@@ -59,7 +59,7 @@ for name, r in RES.items():
         if dup:
             errors.append(f"{name}: primary key {pk} repeats, e.g. {dup[0]}")
 
-numbers = (PM / "NUMBERS.md").read_text()
+numbers = (PM / "docs" / "NUMBERS.md").read_text()
 def fact(i):
     m = re.search(rf"^\| {i} \| \**([\d,]+)\** \|", numbers, re.M)
     return int(m.group(1).replace(",", ""))
@@ -177,7 +177,7 @@ Bengaluru (28 assembly constituencies, five city corporations).
 - **Generated.** This file is written by `pipeline/build_data_md.py` from
   [`datapackage.json`](datapackage.json). Edit that file, not this one.
 - **Built:** {PKG['created']}. Version tag `data-{PKG['version']}`.
-- **Quoted numbers come from [`NUMBERS.md`](../NUMBERS.md) only.** Row counts
+- **Quoted numbers come from [`NUMBERS.md`](../docs/NUMBERS.md) only.** Row counts
   below describe files. They are not figures to quote.
 
 ## Contents

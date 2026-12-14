@@ -22,7 +22,7 @@ Open a work for its bills, documents and timeline.
 
 BBMP and city-corporation works, FY 2023 to 2026. The road list is built from
 bills paid to 31 Jul 2026. Every figure here is from
-[`NUMBERS.md`](NUMBERS.md), the only source for quoted numbers.
+[`NUMBERS.md`](docs/NUMBERS.md), the only source for quoted numbers.
 
 | Number | What it counts |
 |---:|---|

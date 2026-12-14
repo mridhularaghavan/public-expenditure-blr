@@ -79,8 +79,14 @@ def load(root: Path) -> Site:
     return Site(json.loads((site / "meta.json").read_text()), works, wards, names)
 
 
+def numbers_md(root: Path) -> Path:
+    """docs/NUMBERS.md (moved from the top folder on 14 Dec 2026); older commits keep it at the top."""
+    new = root / "docs" / "NUMBERS.md"
+    return new if new.exists() else root / "NUMBERS.md"
+
+
 def n12_crore(root: Path) -> int | None:
-    m = re.search(r"^\| N12 \| ([\d,]+) \|", (root / "NUMBERS.md").read_text(), re.M)
+    m = re.search(r"^\| N12 \| ([\d,]+) \|", numbers_md(root).read_text(), re.M)
     return int(m.group(1).replace(",", "")) if m else None
 
 
@@ -234,8 +240,11 @@ def compare(old: dict, new: dict) -> tuple[list[str], int]:
 
 def site_at(ref: str, dest: Path) -> Path | None:
     """data/site and NUMBERS.md as they were at a commit, unpacked into dest."""
-    r = subprocess.run(["git", "-C", str(REPO), "archive", ref, SITE, "NUMBERS.md"], capture_output=True)
-    if r.returncode != 0:
+    for numbers in ("docs/NUMBERS.md", "NUMBERS.md"):   # it moved to docs/ on 14 Dec 2026
+        r = subprocess.run(["git", "-C", str(REPO), "archive", ref, SITE, numbers], capture_output=True)
+        if r.returncode == 0:
+            break
+    else:
         return None
     tarfile.open(fileobj=io.BytesIO(r.stdout)).extractall(dest, filter="data")
     return dest
