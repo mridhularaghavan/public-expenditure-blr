@@ -26,7 +26,7 @@ LEAKS = {
         '"file":"WB-RH--12345678-WO-12--87654321-GST Certificate.pdf"',
         '"file":"WB-GSTInv-L4-IFMS356-12345678-4-wo-12-l4-ifms356-87654321-4-pan & gst.pdf"',
         '"file":"WO-13--12345678-trade licence.pdf"',
-        f'["", "Other", "{FILES}[private paper removed]"]',   # short file id
+        f'["", "Other", "{FILES}-77579-Ramesh%20pan%201.pdf"]',   # short file id (made up)
         '"file":"WB-Ot--12345678-licence copy.pdf"',            # contractor licence
         '"file":"BA-L4L4-ifms612-12345678-4-pwd license sandeep.pdf"',
         '"file":"WB-Ot--12345678-gst.pdf"',                     # GST file outside the invoice slot
@@ -177,3 +177,9 @@ def test_unreadable_download_is_a_finding():
         (root / "work-xlsx").mkdir()
         (root / "work-xlsx/J1.xlsx").write_bytes(b"PAR1 not an Excel file")
         assert [(f.rule, f.shown) for f in scan(root)] == [("file", "not a readable Excel file")]
+
+
+def test_blanked_paper_stays_private():
+    # Names blanked from the history (14 Dec 2026) must still be left off the site.
+    assert private_doc("[private paper removed]")
+    assert private_doc("https://accounts.bbmp.gov.in/vssIFMS/Files1/%5Bprivate%20paper%20removed%5D")

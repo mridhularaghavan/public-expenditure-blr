@@ -40,9 +40,16 @@ INVOICE_SLOT = re.compile(r"^WB-GSTInv", re.I)
 INVOICE_WORD = re.compile(r"inv|bill|estimate|\best\b|%|tax|abstract|\bmb\b|measurement|chart", re.I)
 
 
+# The marker that replaced every identity-paper name in the repo's history
+# (14 Dec 2026). A blanked paper is still a private paper: never list it.
+REMOVED = "[private paper removed]"
+
+
 def private_doc(name) -> bool:
     """True for a file that must not be linked: WO-11/12/13 or an identity paper."""
     name = urllib.parse.unquote(str(name or ""))
+    if REMOVED in name:   # blanked from the history before the repo went public (14 Dec 2026)
+        return True
     if PRIVATE_IN_NAME.search(name) or any(f"{p}--" in name for p in PRIVATE_SLOTS):
         return True
     typed = re.sub(r"^.*?-\d{7,9}-(?:\d-)?", "", name, count=1)   # after slot and file id
