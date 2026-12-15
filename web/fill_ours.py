@@ -1792,3 +1792,65 @@ for name in ('index.html', 'work.html'):
         page = page[:i] + REPORT_UI + page[i:]
     (HERE / name).write_text(page, encoding='utf8')
     print(f'{name}: {n} Tally links now open the report form')
+
+# ---------- 24. Top navigation (Mridhula, 15 Dec 2026) ----------
+# Header: the site name links home; Change ward, Data Sources, Report an issue.
+# On phones the links fold into a Menu button. The beta note stays, under the links.
+# Runs last, on the finished page. Words only reused from the site; nothing new is said.
+page = (HERE / 'index.html').read_text(encoding='utf8')
+OLD_BETA = ('<div class="betab" role="note"><div class="betai"><p><b>Beta version.</b> The data shown here is under review.</p>'
+            '<a class="pwlink" id="dsopen" href="#ds-method">Data Sources</a></div></div>')
+NAV = ('<div class="betab"><nav class="pnav" aria-label="Main"><div class="pnavi">'
+       '<a class="pnb" href="/" data-r>Public Works Bengaluru</a>'
+       '<button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button>'
+       '<ul class="pnl" id="pnl">'
+       '<li class="pnchg"><a href="/" id="pnchg">Change ward</a></li>'
+       '<li><a class="pwlink" id="dsopen" href="#ds-method">Data Sources</a></li>'
+       '<li><a href="#report" data-report="">Report an issue</a></li>'
+       '</ul></div></nav>'
+       '<div class="betai" role="note"><p><b>Beta version.</b> The data shown here is under review.</p></div></div>')
+page = rep(OLD_BETA, NAV, text=page)
+
+NAV_UI = r'''
+<style>
+.betab{display:block}
+.pnav{background:#fff;border-bottom:1px solid #E4E3DE}
+.pnavi{max-width:1180px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:20px;position:relative}
+.pnb{font-family:var(--f);font-weight:700;font-size:17px;color:#0B0F14;text-decoration:none;white-space:nowrap;margin-right:auto}
+.pnb:hover{text-decoration:underline;text-underline-offset:4px}
+.pnl{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px}
+.pnl a,.pnl .pwlink{font-weight:600;font-size:14.5px;color:#0B0F14;text-decoration:none;white-space:nowrap}
+.pnl a:hover{text-decoration:underline;text-underline-offset:4px}
+.pnl .pnchg{display:none}body:has(#topchg.on) .pnl .pnchg{display:list-item}
+.top #topchg{display:none!important}
+.pnm{display:none;font:600 14px var(--r);min-height:40px;padding:6px 14px;border:1.5px solid #0B0F14;border-radius:6px;background:#fff;color:#0B0F14;cursor:pointer}
+.pnav a:focus-visible,.pnm:focus-visible{outline:2px solid #0B0F14;outline-offset:3px}
+@media(max-width:760px){
+ .pnavi{height:52px;padding:0 16px}.pnb{font-size:16px}.pnm{display:inline-flex;align-items:center}
+ .pnl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #E4E3DE;box-shadow:0 8px 18px rgba(11,15,20,.12)}
+ .pnav.open .pnl{display:flex}
+ .pnl li{border-top:1px solid #EEEDE8}.pnl a,.pnl .pwlink{display:block;padding:14px 16px;font-size:15.5px}
+ body:has(#topchg.on) .pnl .pnchg{display:block}
+}
+.betai{padding:7px 20px}
+</style>
+<script>
+(function(){
+  var nav=document.querySelector('.pnav'),btn=nav.querySelector('.pnm');
+  function shut(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o?'true':'false')});
+  nav.querySelector('.pnl').addEventListener('click',function(){shut()});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))shut()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+  document.getElementById('pnchg').addEventListener('click',function(e){e.preventDefault();document.getElementById('topchg').click()});
+})();
+</script>
+'''
+# Styles go in <head>: the page measures the header's height (--bh) as it loads.
+css, js = NAV_UI.split('<script>')
+assert page.count('</head>') == 1
+page = page.replace('</head>', css.strip() + '\n</head>')
+i = page.rindex('</body>')
+page = page[:i] + '<script>' + js + page[i:]
+(HERE / 'index.html').write_text(page, encoding='utf8')
+print('index.html: top navigation')
