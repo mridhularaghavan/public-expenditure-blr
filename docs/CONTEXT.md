@@ -61,6 +61,9 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   - **Ask page questions:** `mcp/ask_questions_sheet.gs` copies the live
     site's "Ask about your ward" questions (Upstash `chat:questions`; phones
     and emails masked before saving) into the same Google Sheet.
+  - **Pilot ratings, remarks and photos (15 Dec 2026):** `mcp/pilot_sheet.gs`
+    copies the pilot's history (Upstash `pilot:log`) into a "Pilot" tab of the
+    same Google Sheet, one row per action, every 5 minutes. Read-only token.
 
 ## Current direction — set 31 Oct 2026
 - **Next priorities: Mridhula's feature list (to come, 5 Dec 2026).** Replace
