@@ -122,6 +122,47 @@ export function load() {
   return DB;
 }
 
+// ---------- awarded tenders and budget promises (loaded when first asked, 15 Dec 2026) ----------
+
+// Awarded tenders: 12_upcoming_tenders.csv, the same file as the site's Upcoming tab.
+// One row per tender and ward it is placed in (inferred), or one corporation row
+// when it can't be placed. Budget promises: web/data/promises.json, written by
+// ped/build/build_promises.py with data/site/promises.json. Each promise keeps the
+// tenders the title match found; here we only say which of them are awarded tenders.
+export const PROMISES_FILE = process.env.PED_MCP_PROMISES || path.join(DATA_DIR, '..', 'promises.json');
+const CORP_KEYS = { central: 'Central', east: 'East', north: 'North', south: 'South', west: 'West', bbmp: 'BBMP (before the split)' };
+let PLANS = null;
+export function loadPlans() {
+  if (PLANS) return PLANS;
+  const tender = new Map();   // tender number -> tender, with the wards it is placed in
+  for (const r of read('12_upcoming_tenders.csv')) {
+    if (!tender.has(r.tender_number)) {
+      tender.set(r.tender_number, {
+        number: r.tender_number, title: r.title, sectors: r.sectors.split(/\s*\|\s*/).filter(Boolean),
+        issuer: r.issuer, corp: CORP_KEYS[r.issuer_corporation] || r.issuer_corporation,
+        published: r.published_date || null, awarded: r.awarded_date || null, contractor: r.contractor || null,
+        value_rs: r.value_rs ? Math.round(+r.value_rs) : null,
+        time_allowed: r.completion_text || null, time_allowed_days: r.completion_days ? +r.completion_days : null,
+        repair_period_days: r.dlp_days ? +r.dlp_days : null, link: r.kppp_url || null,
+        review: r.review_status, wards: [], why_not_placed: r.why_not_placed || null, promises: [],
+      });
+    }
+    if (r.place_level === 'ward' && r.ward_key) tender.get(r.tender_number).wards.push(r.ward_key);
+  }
+  const P = JSON.parse(readFileSync(PROMISES_FILE, 'utf8'));
+  const promises = [];
+  for (const [k, list] of Object.entries(P.corporations)) {
+    for (const p of list) {
+      const x = { ...p, corp: CORP_KEYS[k] || k };
+      promises.push(x);
+      for (const t of p.tenders) tender.get(t.number)?.promises.push(x);
+    }
+  }
+  const awardedOn = [...tender.values()].map((t) => t.awarded).filter(Boolean).sort();
+  PLANS = { tender, promises, source: P.source, awardedFrom: awardedOn[0], awardedTo: awardedOn.at(-1) };
+  return PLANS;
+}
+
 // ---------- documents (loaded only when work_record is first called) ----------
 
 // The documents we read: 07_work_timeline rows a model or a person read from a
@@ -643,6 +684,70 @@ function formerWards(db, key) {
     `${m}-ward map: ` + rs.map((r) => `${r.number} ${r.name} ${r.ward_pct}%`).join(', ')).join('; ');
 }
 
+// ---------- awarded tenders and budget promises: shared pieces ----------
+
+const NOT_CHECKED = 'Not yet checked by a person';
+const PROMISE_RULE = 'Each promise was read from the English budget speech by an AI model (Gemini). Its tenders were found by matching titles, also by the model. ' +
+  'No tender found means no matching title; the work may sit inside a broader package, or be tendered later. A link is possible, not proven.';
+const TENDER_RULE = 'A tender is placed in a ward only when it names a ward number and a place that matches that ward. This is an inference, not a recorded location. ' +
+  'Tenders that cannot be placed stay with their corporation; some may be in any of its wards.';
+
+function plansAbout(pl) {
+  return {
+    source: `Awarded tenders: KPPP via TenderSir, awarded ${day(pl.awardedFrom)} to ${day(pl.awardedTo)}, the same list as the PED site's Upcoming tab. ` +
+      `Budget promises: ${pl.source}.`,
+    rule: `${TENDER_RULE} ${PROMISE_RULE}`,
+  };
+}
+
+// Connected to a tender: the check named who tendered it (p.connected, from
+// ped/build/build_promises.py), the same test as NUMBERS.md N11l. Close match:
+// the check's own words "named work" or "same kind of work" (N11a + N11b).
+const CLOSE = new Set(['Tendered: named work', 'Tendered: same kind of work']);
+const NO_NUMBER = 'Tender found by the check, number not recorded';
+const STRENGTH = { strong: 'Strong', medium: 'Medium', programme: 'Part of a programme' };
+function connectedLine(list) {
+  const n = list.filter((p) => p.connected).length, close = list.filter((p) => CLOSE.has(p.verdict)).length;
+  return `${n} of ${list.length} ${list.length === 1 ? 'promise is' : 'promises are'} connected to a tender of some kind; ` +
+    `${close} match the named work or the same kind of work. ${NOT_CHECKED}.`;
+}
+
+const promiseBrief = (p) => ({ id: p.id, corporation: p.corp, promise: p.what, tender_check: p.verdict,
+  status: p.human_reviewed ? 'Checked by a person' : NOT_CHECKED });
+
+function tenderOut(t, wardName) {
+  return {
+    tender: t.number, title: t.title, sectors: t.sectors, issued_by: t.issuer,
+    awarded: t.awarded, contractor: t.contractor || 'Not named in the record',
+    ...(t.value_rs ? { value: money(t.value_rs) } : {}),
+    ...(t.time_allowed ? { time_allowed: t.time_allowed } : {}),
+    ...(t.repair_period_days ? { repair_period_days: t.repair_period_days } : {}),
+    placed_in_wards: t.wards.map(wardName),
+    ...(t.wards.length ? { placement: 'inferred' } : { why_not_placed: t.why_not_placed }),
+    budget_promises_linked: t.promises.map(promiseBrief),
+    link: t.link,
+  };
+}
+
+function promiseOut(p, pl) {
+  return {
+    id: p.id, corporation: p.corp, page: p.page, promise: p.what, places: p.places, sector: p.sector, kind: p.kind,
+    amount: p.amount_rs == null ? null : money(p.amount_rs), quote: p.quote,
+    connected_to_a_tender: p.connected, tender_check: p.verdict, tendered_by: p.tendered_by,
+    ...(p.connected && !p.tenders.length ? { tender_note: NO_NUMBER } : {}),
+    tenders: p.tenders.map((x) => {
+      const a = pl.tender.get(x.number);
+      return { tender: x.number, published: x.published, kppp_status_8_nov_2026: x.status,
+        match_strength: STRENGTH[x.match_strength] || 'Not stated', on_awarded_list: Boolean(a),
+        ...(a ? { awarded: a.awarded, contractor: a.contractor || 'Not named in the record', link: a.link } : {}) };
+    }),
+    status: p.human_reviewed ? 'Checked by a person' : NOT_CHECKED,
+  };
+}
+
+const PROMISE_SECTORS = ['roads', 'drains', 'footpaths', 'flyovers_bridges', 'streetlights', 'traffic_mobility', 'lakes', 'parks',
+  'playgrounds', 'trees_greening', 'water_supply', 'waste', 'buildings', 'other'];
+
 // ---------- tools ----------
 
 export const TOOLS = [
@@ -872,6 +977,146 @@ export const TOOLS = [
         totals: { wards: rows.length, primary_ward_attribution: money(P), additional_estimated_expenditure: money(A), combined_estimated_expenditure: money(P + A) },
         notes: 'Amounts are whole rupees. Former wards: per older ward map (225 = 2023, 243 = 2022, 198 = 2010), newest first. Each entry is the old ward\'s number, name and the share of this ward\'s area it covers.',
         about: about(db),
+      };
+    },
+  },
+  {
+    name: 'awarded_tenders',
+    title: 'Awarded tenders (upcoming works)',
+    description: 'Tenders awarded recently (the PED site\'s Upcoming tab), for one ward or one city corporation: title, contractor, date awarded, time allowed, and the budget-speech promises each tender is linked to. A tender is placed in a ward only by inference; the rest stay with their corporation. Give a ward or a corporation.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        ward: { type: 'string', description: 'Ward name or "North 2"' },
+        corporation: { type: 'string', description: 'Central, East, North, South or West' },
+      },
+    },
+    run({ ward, corporation } = {}) {
+      const db = load(), pl = loadPlans();
+      const wardName = (k) => { const w = db.ward.get(k); return w ? place(w) : k; };
+      const all = [...pl.tender.values()].sort((a, b) => String(b.awarded).localeCompare(String(a.awarded)));
+      const linked = (ts) => ts.filter((t) => t.promises.length).length;
+      if (ward) {
+        const r = oneWard(ward);
+        if (r.error) return r;
+        const w = r.ward;
+        const here = all.filter((t) => t.wards.includes(w.ward_key));
+        const more = all.filter((t) => t.corp === w.corporation).length - here.filter((t) => t.corp === w.corporation).length;
+        return {
+          summary: (here.length
+            ? `${here.length} awarded ${here.length === 1 ? 'tender is' : 'tenders are'} placed in ${place(w)} (inferred). ${linked(here)} of them ${linked(here) === 1 ? 'is' : 'are'} linked to a budget-speech promise.`
+            : `No awarded tender could be placed in ${place(w)}. This does not prove that none was awarded here.`) +
+            ` ${more} more awarded by ${w.corporation} City Corporation could not be placed in this ward. Some may be in this ward.`,
+          ward: wardInfo(w),
+          tenders: here.map((t) => tenderOut(t, wardName)),
+          not_placed_in_this_ward: more,
+          about: plansAbout(pl),
+        };
+      }
+      if (!corporation) return { error: 'Give a ward or a corporation (Central, East, North, South or West).' };
+      const c = oneCorp(corporation);
+      if (c.error) return c;
+      const ts = all.filter((t) => t.corp === c.corp);
+      const placed = ts.filter((t) => t.wards.length).length;
+      return {
+        summary: `${ts.length} tenders awarded by ${c.corp} City Corporation. ${placed} could be placed in a ward (inferred); ${ts.length - placed} could not. ` +
+          `${linked(ts)} ${linked(ts) === 1 ? 'is' : 'are'} linked to a budget-speech promise.`,
+        corporation: c.corp,
+        tenders: ts.map((t) => tenderOut(t, wardName)),
+        about: plansAbout(pl),
+      };
+    },
+  },
+  {
+    name: 'budget_promises',
+    title: 'Budget promises and their tenders',
+    description: 'Works promised in a city corporation\'s 2026-27 budget speech (Central, East, North, South or West), with the tender check for each: the tenders found by title, their status on KPPP, and whether each is on the awarded list (the PED site\'s Upcoming tab). Filter by sector, or to promises linked to an awarded tender. No promise has been checked by a person yet.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        corporation: { type: 'string' },
+        sector: { type: 'string', enum: PROMISE_SECTORS },
+        only_linked_to_awarded_tender: { type: 'boolean', default: false, description: 'Only promises with a tender on the awarded list' },
+        limit: { type: 'integer', default: 25, minimum: 1, maximum: 100 },
+        offset: { type: 'integer', default: 0, minimum: 0 },
+      },
+      required: ['corporation'],
+    },
+    run({ corporation, sector, only_linked_to_awarded_tender = false, limit = 25, offset = 0 }) {
+      const pl = loadPlans();
+      const c = oneCorp(corporation);
+      if (c.error) return c;
+      const n = +limit, from = +offset;
+      if (!Number.isInteger(n) || n < 1 || n > 100) return { error: `limit must be a whole number from 1 to 100 (got ${JSON.stringify(limit)}).` };
+      if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
+      const awarded = (p) => p.tenders.some((x) => pl.tender.has(x.number));
+      const corp = pl.promises.filter((p) => p.corp === c.corp);
+      const inSector = corp.filter((p) => !sector || p.sector === sector);
+      const rows = inSector.filter((p) => !only_linked_to_awarded_tender || awarded(p));
+      const checks = {};
+      for (const p of inSector) checks[p.verdict] = (checks[p.verdict] || 0) + 1;
+      const nA = inSector.filter(awarded).length;
+      return {
+        summary: `${c.corp} City Corporation's 2026-27 budget speech${sector ? `, ${sector.replace(/_/g, ' ')}` : ''}: ${connectedLine(inSector)} ` +
+          `${nA} ${nA === 1 ? 'has' : 'have'} a tender on the awarded list (the PED site's Upcoming tab).`,
+        connected_to_a_tender: inSector.filter((p) => p.connected).length,
+        corporation: c.corp,
+        promises_total: inSector.length,
+        linked_to_awarded_tender: nA,
+        tender_check_counts: checks,
+        promises: rows.slice(from, from + n).map((p) => promiseOut(p, pl)),
+        shown: `${Math.max(0, Math.min(rows.length, from + n) - from)} of ${rows.length}, from ${from}`,
+        about: plansAbout(pl),
+      };
+    },
+  },
+  {
+    name: 'all_promises_table',
+    title: 'Table of all budget promises and their tenders',
+    description: 'One row for every works promise in the five city corporations\' 2026-27 budget speeches (369), or one corporation\'s: corporation, promise, tender number(s), tender status on KPPP (8 Nov 2026), match type, match strength, and whether a person has checked it. The summary says how many promises are connected to a tender. Returns 100 rows per call: call again with next_offset until it is null, then join the pages. Counts cover every row, not just the page.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        corporation: { type: 'string', description: 'Optional: Central, East, North, South or West. Leave out for all 369 promises.' },
+        only_connected: { type: 'boolean', default: false, description: 'Only promises connected to a tender' },
+        limit: { type: 'integer', default: 100, minimum: 1, maximum: 369, description: 'Rows per page. Keep calling with next_offset until it is null.' },
+        offset: { type: 'integer', default: 0, minimum: 0 },
+      },
+    },
+    run({ corporation, only_connected = false, limit = 100, offset = 0 } = {}) {
+      const n = +limit, from = +offset;
+      if (!Number.isInteger(n) || n < 1 || n > 369) return { error: `limit must be a whole number from 1 to 369 (got ${JSON.stringify(limit)}).` };
+      if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
+      const pl = loadPlans();
+      let list = pl.promises;
+      if (corporation) {
+        const c = oneCorp(corporation);
+        if (c.error) return c;
+        list = list.filter((p) => p.corp === c.corp);
+      }
+      const rows = list.filter((p) => !only_connected || p.connected).map((p) => {
+        const ts = p.tenders;
+        const none = p.connected ? NO_NUMBER : 'No tender connected';
+        return [p.corp, p.what, ts.length ? ts.map((t) => t.number).join('; ') : none,
+          ts.map((t) => t.status).join('; '), p.verdict,
+          ts.map((t) => STRENGTH[t.match_strength] || 'Not stated').join('; '),
+          p.human_reviewed ? 'Yes' : 'No'];
+      });
+      const page = rows.slice(from, from + n), next = from + n < rows.length ? from + n : null;
+      const checks = {};
+      for (const p of list) checks[p.verdict] = (checks[p.verdict] || 0) + 1;
+      const scope = corporation ? `${list[0]?.corp ?? corporation} City Corporation's 2026-27 budget speech` : 'The five city corporations\' 2026-27 budget speeches';
+      return {
+        summary: `${scope}: ${connectedLine(list)}`,
+        columns: ['Corporation', 'Budget promise', 'Tender', 'Tender status on KPPP (8 Nov 2026)', 'Match type', 'Match strength', 'Checked by a person'],
+        rows: page,
+        shown: `rows ${page.length ? from + 1 : 0} to ${from + page.length} of ${rows.length}`,
+        next_offset: next,
+        totals: { promises: list.length, connected_to_a_tender: list.filter((p) => p.connected).length,
+          close_match: list.filter((p) => CLOSE.has(p.verdict)).length, match_types: checks },
+        notes: 'One row per promise. A promise with several tenders lists them in the same order in the Tender, status and strength columns, separated by "; ". ' +
+          'Match type is the check\'s verdict for the promise. Match strength is the model\'s for each tender: Strong, Medium, or Part of a programme (the tender is one piece of a wider programme).',
+        about: plansAbout(pl),
       };
     },
   },

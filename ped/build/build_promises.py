@@ -25,8 +25,11 @@ import pandas as pd
 HERE = Path(__file__).resolve().parents[2]
 SRC = HERE / "pipeline" / "budget_promises" / "review_all.csv"
 OUT = HERE / "data" / "site" / "promises.json"
+# The same file for the PED connector (web/api/_lib/ped_data.mjs), 15 Dec 2026.
+# Under web/data/, so it is served behind sign-in only (web/middleware.ts).
+CONNECTOR = HERE / "web" / "data" / "promises.json"
 REPEAT = "Repeat of another promise"
-TENDER = re.compile(r"([A-Z][A-Z0-9-]*/\d{4}-\d{2}/[A-Z0-9/_-]+?) \[(\d{4}-\d{2}-\d{2}), ([A-Z_]+)")
+TENDER = re.compile(r"([A-Z][A-Z0-9-]*/\d{4}-\d{2}/[A-Z0-9/_-]+?) \[(\d{4}-\d{2}-\d{2}), ([A-Z_]+)(?:, (\w+))?")
 
 
 def clean(v):
@@ -39,22 +42,29 @@ def main():
     rows = {}
     for r in d.itertuples():
         corp = r.corporation.lower()
-        tenders = [{"number": m[0], "published": m[1], "status": m[2].replace("_", " ").capitalize()}
-                   for m in TENDER.findall(clean(r.model_matched_tenders) or "")][:3]
+        # Connected to a tender = the check named who tendered it (review_all.py tendered_by),
+        # the same test as NUMBERS.md N11l (165). Tenders of a promise the check did not
+        # connect were rejected, so they are not kept (15 Dec 2026).
+        connected = clean(r.tendered_by) is not None
+        tenders = [{"number": m[0], "published": m[1], "status": m[2].replace("_", " ").capitalize(),
+                    "match_strength": m[3] or None}
+                   for m in TENDER.findall(clean(r.model_matched_tenders) or "")] if connected else []   # all, not the first 3 (Mridhula, 15 Dec 2026)
         mine = clean(r.your_verdict)
         rows.setdefault(corp, []).append({
             "id": r.promise_id, "page": int(r.page), "sector": r.sector, "kind": r.kind,
             "what": clean(r.what), "places": clean(r.places),
             "amount_rs": int(round(float(r.amount_cr) * 1e7)) if clean(r.amount_cr) else None,
             "quote": clean(r.quote), "verdict": mine or r.verdict, "tendered_by": clean(r.tendered_by),
-            "tenders": tenders, "human_reviewed": bool(mine),
+            "connected": connected, "tenders": tenders, "human_reviewed": bool(mine),
         })
     n = sum(len(v) for v in rows.values())
     assert n == 369, f"expected 369 works promises (NUMBERS.md N11), got {n}"
-    OUT.write_text(json.dumps({"source": "Budget speeches 2026-27 of the five city corporations (English part), read by Gemini; "
+    text = json.dumps({"source": "Budget speeches 2026-27 of the five city corporations (English part), read by Gemini; "
                                          "tender check against KPPP tenders Nov 2025 - 8 Nov 2026",
                                "built_from": "pipeline/budget_promises/review_all.csv", "count": n,
-                               "corporations": rows}, ensure_ascii=False, separators=(",", ":")))
+                       "corporations": rows}, ensure_ascii=False, separators=(",", ":"))
+    OUT.write_text(text)
+    CONNECTOR.write_text(text)
     print(f"promises: {n} -> {OUT.relative_to(HERE)}", {k: len(v) for k, v in rows.items()})
 
 

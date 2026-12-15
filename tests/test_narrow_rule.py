@@ -98,7 +98,7 @@ def test_site_text_names_the_rule():
 def test_connector_ships_the_crosswalk():
     """Vercel gives the connector only the files it lists. Without the crosswalk the deployed connector cannot know the rule."""
     inc = json.loads((REPO / "web" / "vercel.json").read_text())["functions"]["api/mcp.mjs"]["includeFiles"]
-    names = re.search(r"\{(.*)\}", inc).group(1).split(",")
+    names = re.search(r"latest/\{([^}]*)\}", inc).group(1).split(",")
     assert "15_ward_crosswalk" in names
     for name in names:
         assert (LATEST / f"{name}.csv").exists(), name
