@@ -1,0 +1,32 @@
+20 files to do, 1230 already read
+/Users/mridhularaghavan/Library/Python/3.9/lib/python/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/mridhularaghavan/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/mridhularaghavan/Library/Python/3.9/lib/python/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+Warning: there are non-text parts in the response: ['thought_signature'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+key: environment
+  20/20  {'no_file': 16, 'duplicate': 1, 'ok': 3}
+run: {'no_file': 16, 'duplicate': 1, 'ok': 3}
+
+## Parks, trees and landscaping
+  WO-7    124 files,  124 done,  115 real,  97 jobs  {'ok': 119, 'duplicate': 5}
+  WO-6    123 files,  123 done,  109 real,  93 jobs  {'ok': 109, 'duplicate': 13, 'no_file': 1}
+  WO-9    143 files,  143 done,   94 real,  69 jobs  {'ok': 98, 'duplicate': 42, 'no_file': 3}
+  WO-2    119 files,  119 done,   92 real,  88 jobs  {'ok': 92, 'duplicate': 26, 'no_file': 1}
+  WB-CC    60 files,   60 done,   48 real,  43 jobs  {'ok': 53, 'no_file': 2, 'duplicate': 5}
+
+## Lakes and water bodies
+  WO-7    113 files,  113 done,  109 real, 100 jobs  {'ok': 110, 'no_file': 2, 'duplicate': 1}
+  WO-6    114 files,  114 done,  107 real,  98 jobs  {'ok': 107, 'duplicate': 4, 'no_file': 3}
+  WO-9    497 files,  497 done,  349 real,  97 jobs  {'ok': 379, 'duplicate': 114, 'no_file': 4}
+  WO-2    112 files,  112 done,  102 real, 101 jobs  {'ok': 102, 'duplicate': 10}
+  WB-CC    66 files,   66 done,   63 real,  61 jobs  {'ok': 64, 'duplicate': 2}
+
+tokens in 4,044,808 out 330,637  ~$0.54
