@@ -116,7 +116,28 @@ for k_, keys in ALST.items():
 assert len(ww) == 369
 wp = {}   # no separate "listed, not counted" group any more
 
-D.update(fw=fw, ctr=ctr, ext=ext, ww=ww, wp=wp)
+# "See calculation" (Mridhula, 15 Dec 2026), for the works named here only. The ward list shows how this
+# ward's share is worked out; the work page lists every ward page the work appears on. Areas from the
+# crosswalk, rupees from ped/allocation.py: nothing is re-derived here.
+CALC_JOBS = ('040-23-000011',)
+MAPY = {'198': '2012', '243': '2022', '225': '2023'}
+calc = {}
+for w in works:
+    if w['job'] not in CALC_JOBS:
+        continue
+    ow = w.get('old_ward') or {}
+    xr = CW[XW.hist_id(ow['scheme'], ow['number'])]
+    per = {}
+    for r in xr:
+        a = AWW.get((w['key'], r['current_ward_id']))
+        if a and a['allocated_rs'] > 0:
+            per[gu[r['current_ward_id'].lower()]] = [round(r['intersection_area_m2']), r['hist_overlap_pct'], a['allocated_rs']]
+    calc[w['key'].replace('~', '_')] = {'ow': xr[0]['hist_ward_name'], 'num': int(float(ow['number'])),
+                                        'yr': MAPY.get(ow['scheme'], ''), 'ha': round(xr[0]['hist_area_m2']),
+                                        'paid': w['paid_rs'], 'w': per}
+assert len(calc) == len(CALC_JOBS), calc.keys()
+
+D.update(fw=fw, ctr=ctr, ext=ext, ww=ww, wp=wp, calc=calc)
 new = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 s = s[:m.start(2)] + new + s[m.end(2):]
 
@@ -383,6 +404,8 @@ def with_v2(w):
     x = slim(w); f = WP / (w['key'].replace('~', '_') + '.json')
     if f.exists(): x['v2'] = json.loads(f.read_text(encoding='utf8'))
     if w['key'] in HIST: x['hist'] = HIST[w['key']]
+    c = calc.get(w['key'].replace('~', '_'))   # "also appears on" (Mridhula, 15 Dec 2026), CALC_JOBS only
+    if c: x['split'] = [c['num'], [u.lower() for u, _ in sorted(c['w'].items(), key=lambda t: -t[1][2])]]
     return x
 for w in works:
     (WD / (w['key'].replace('~', '_') + '.json')).write_text(json.dumps(with_v2(w), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
@@ -715,6 +738,7 @@ function render2(w) {
   const pk = !v.parts && w.parts && w.parts.length ? `<h3 class="mh">Included in this package · ${w.parts.length} works</h3><ol class="offl">${w.parts.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>${w.parts.length > 3 ? `<button type="button" class="btn sm offall">Show all ${w.parts.length}</button>` : ''}` : '';
   const desc = `<div class="offb v2desc"><h3 class="mh" style="margin-top:0">Official work description</h3>${ps ? `<ul class="offl">${ps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
     : cut ? `<p class="offt"><span class="offs">${esc(cut)}</span><span class="offf" hidden>${esc(o)}</span></p><button type="button" class="offx" aria-expanded="false">Show full official description</button>` : `<p class="offt">${esc(o)}</p>`}${pk}
+    ${w.split ? `<p class="wsplit" id="wsplit">This job also appears on these ward pages: ${(a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''))(w.split[1].map(u => `<a href="${WPATH[u] || '/#ward-' + esc(u)}" target="_top">${esc(WARDN[u] || u)}</a>`))}.</p><p class="mnote">These are estimated shares based on overlap with old Ward ${w.split[0]}—not confirmed work locations.</p>` : ''}
     ${w.warn ? `<p class="mnote">${icon('i-info')} ${esc(w.warn)}</p>` : ''}</div>`;
   const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Reviewer's Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}${v.ask ? `<p class="line v2askl">${bold2(v.ask)}</p>` : ''}</div>` : '';
   // History: hand changes to this page, date and what changed (Mridhula, 14 Dec 2026)
@@ -1276,6 +1300,31 @@ rep("<td class=\"r num pd\" data-l=\"Paid\"><b>'+rc(k.paid)+'</b><span class=\"p
     "<td class=\"r num pd\" data-l=\"Estimated share attributed to this ward\"><b>'+rc(k.wa)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.wa||0)/mx*100).toFixed(1)+'%\"></i></span>"
     "<small class=\"wsh\">Paid '+rc(k.paid)+' in full</small><small class=\"wsh\">'+(k.wp<1?'Under 1':Math.round(k.wp))+'% of old ward '+esc(k.ow)+' lies here</small></td>")
 rep("mx=Math.max.apply(null,rows.map(function(k){return k.paid||0}))||1", "mx=Math.max.apply(null,rows.map(function(k){return k.wa||0}))||1")
+# "See calculation" under the share, for the works in CALC_JOBS only (Mridhula, 15 Dec 2026). Her wording.
+rep(" lies here</small></td>", " lies here</small>'+CALCB(k)+'</td>")
+rep("'</tr>'+(openJ===k.j?detail(k):'')", "'</tr>'+CALCR(k)+(openJ===k.j?detail(k):'')")
+rep("function detail(k){",
+    "function C2(v){return v>=1e7?'₹'+(v/1e7).toFixed(2)+' crore':v>=1e5?'₹'+(v/1e5).toFixed(2)+' lakh':'₹'+Math.round(v).toLocaleString('en-IN')}"
+    "function C1(v){return v>=1e7?'₹'+(v/1e7).toLocaleString('en-IN',{maximumFractionDigits:1})+' crore':v>=1e5?'₹'+(v/1e5).toLocaleString('en-IN',{maximumFractionDigits:1})+' lakh':'₹'+Math.round(v).toLocaleString('en-IN')}"
+    "function CA(m){return m>=1e6?(m/1e6).toLocaleString('en-IN',{maximumFractionDigits:1})+' sq km':'about '+(Math.round(m/100)*100).toLocaleString('en-IN')+' sq m'}"
+    "function CP(p){return (p<10?p.toPrecision(3):p.toFixed(1))+'%'}"
+    "function CALC_(k){var c=D.calc&&D.calc[k.key];return c&&cur&&c.w[cur.u]?c:null}"
+    "function CALCB(k){return CALC_(k)?'<button type=\"button\" class=\"seec\" aria-expanded=\"false\">See calculation</button>':''}"
+    "function CALCR(k){var c=CALC_(k);if(!c)return '';var r=c.w[cur.u],nm=esc(cur.nm),x=C1(r[2]);"
+    "return '<tr class=\"calcr\" hidden><td colspan=\"'+(tab==='past'?7:6)+'\"><div class=\"calcb\"><h4>How '+x+' was estimated</h4>'"
+    "+'<p>The bill identifies '+esc(c.ow)+', an old '+c.yr+' ward, but not the precise road location.</p><ul>'"
+    "+'<li>Total area of the old ward: '+CA(c.ha)+'</li><li>Area now falling in '+nm+': '+CA(r[0])+'</li>'"
+    "+'<li>'+nm+'’s overlap: '+CP(r[1])+'</li><li>'+C2(c.paid)+' × '+CP(r[1])+' = '+C2(r[2])+'</li>'"
+    "+'<li>Displayed after rounding: '+x+'</li></ul>'"
+    "+'<p>This is a boundary-based estimate, not evidence that '+x+' was spent inside '+nm+'.</p>'"
+    "+'<a class=\"wl\" href=\"#\">View how the full amount is divided</a></div></td></tr>'}"
+    "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.seec');if(!b)return;e.preventDefault();"
+    "var t=b.closest('tr'),n=t&&t.nextElementSibling;if(!n||!n.classList.contains('calcr'))return;n.hidden=!n.hidden;b.setAttribute('aria-expanded',String(!n.hidden))});"
+    "function detail(k){")
+rep('<div class="fbm" id="fbm"', '<style>.seec{display:block;margin:6px 0 0 auto;border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink,#0B0F14);text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
+    '.calcr[hidden]{display:none!important}.calcb{background:#FFFBEA;border:1px solid #F1E2A0;border-radius:12px;padding:14px 18px;margin:4px 0 10px;font-size:14px;line-height:1.5}'
+    '.calcb h4{margin:0 0 6px;font-size:16px}.calcb p{margin:0 0 6px}.calcb ul{margin:0 0 8px;padding-left:20px}.calcb li{margin:2px 0}'
+    '.calcb a.wl{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}</style>\n<div class="fbm" id="fbm"')
 rep("lim=innerWidth<700?3:mob?5:SHOWN", "lim=20")
 rep("mb.textContent='Show all '+rows.length+' tenders'", "mb.textContent='Show '+(rows.length-lim)+' more works'")
 # KPIs: the card replaces "Amount paid". Amount tendered stays on the works this ward holds most of (as before).
