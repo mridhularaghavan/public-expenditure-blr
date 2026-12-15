@@ -271,3 +271,37 @@ export async function deleteAccount(email) {
   if (kept.length) await db('LPUSH', 'pilot:log', ...kept.slice().reverse());
   await log({ email: '', act: 'account deleted' });
 }
+
+// ---------- "Report an issue" on the work page (14 Dec 2026) ----------
+// Open to everyone (no sign-in), so it has limits like the Ask page. Replaces the
+// Tally form on the work page. Saved as a list the team reads:
+//   report:issues           LIST JSON {at, job, kind, text, page}, newest first, last 10,000
+//   report:who:<hash>       reports from one address this hour (expires)
+//   report:day:<date>       reports today (expires)
+
+export const REPORT_KINDS = ['number', 'place', 'contractor', 'document', 'other'];
+export const REPORTS_PER_HOUR = 10;
+export const REPORTS_PER_DAY = 300;
+
+export async function countUp(key, ttl) {
+  const n = await db('INCR', key);
+  if (n === 1) await db('EXPIRE', key, ttl);
+  return n;
+}
+
+export async function saveReport({ job, kind, text, page }) {
+  job = String(job || '');
+  if (job && !JOB_RE.test(job)) throw new Bad('Unknown work.');   // no job: a report about another page
+  if (!REPORT_KINDS.includes(kind)) throw new Bad('Choose what is wrong.');
+  const t = cleanRemark(text).slice(0, MAX_REMARK);
+  if (t.length < 5) throw new Bad('Tell us a little more.');
+  const row = { at: new Date().toISOString(), job, kind, text: t, page: String(page || '').slice(0, 200) };
+  await db('LPUSH', 'report:issues', JSON.stringify(row));
+  await db('LTRIM', 'report:issues', 0, LOG_KEEP - 1);
+  return row;
+}
+
+export async function reports(n = 50) {
+  return (await db('LRANGE', 'report:issues', 0, n - 1)).map((r) => JSON.parse(r));
+}
+

@@ -377,9 +377,12 @@ def slim(w):
 # Two-column work page (Mridhula, 12 Dec 2026): a work with a file in data/work_pages/ gets it as "v2"
 # (built by pipeline/work_pages/build.py): hand-read extras such as a Reviewer's Note.
 WP = HERE.parent / 'data/work_pages'
+# History box (Mridhula, 14 Dec 2026): hand changes to a work's page, date and what changed, no names.
+HIST = json.loads((HERE.parent / 'data/work_history.json').read_text(encoding='utf8'))['history']
 def with_v2(w):
     x = slim(w); f = WP / (w['key'].replace('~', '_') + '.json')
     if f.exists(): x['v2'] = json.loads(f.read_text(encoding='utf8'))
+    if w['key'] in HIST: x['hist'] = HIST[w['key']]
     return x
 for w in works:
     (WD / (w['key'].replace('~', '_') + '.json')).write_text(json.dumps(with_v2(w), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
@@ -388,7 +391,7 @@ assert len(list(WD.glob('*.json'))) == NW
 rep("k.sec=r[11];return k})", "k.sec=r[11];k.key=r[12];k.pl=r[13]||[];return k})")
 # the panel again, with our page inside instead of the old app
 rep('<div class="fbm" id="fbm"', '<div class="wpanel" id="wpanel" hidden role="dialog" aria-modal="true" aria-labelledby="wpt">\n'
-    '  <div class="wpbar"><button class="btn sm wpx" type="button" id="wpx">Back to the tenders</button><div class="wpm"><span id="wpj"></span><b id="wpt"></b></div></div>\n'
+    '  <div class="wpbar"><button class="btn sm wpx" type="button" id="wpx" aria-label="Back to the tenders" title="Back to the tenders"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" style="display:block"><path d="M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z"/></svg></button><div class="wpm"><span id="wpj"></span><b id="wpt"></b></div></div>\n'
     '  <div class="wpc" id="wpc"></div>\n</div>\n<div class="fbm" id="fbm"')
 # tender name and the detail-box button open the timeline; a tap on the row still opens the detail box
 rep("document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.tn');if(!a)return;e.preventDefault();var tr=a.closest('tr');if(tr&&tr.dataset.j)hl(tr.dataset.j)});",
@@ -714,13 +717,26 @@ function render2(w) {
     : cut ? `<p class="offt"><span class="offs">${esc(cut)}</span><span class="offf" hidden>${esc(o)}</span></p><button type="button" class="offx" aria-expanded="false">Show full official description</button>` : `<p class="offt">${esc(o)}</p>`}${pk}
     ${w.warn ? `<p class="mnote">${icon('i-info')} ${esc(w.warn)}</p>` : ''}</div>`;
   const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Reviewer's Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}${v.ask ? `<p class="line v2askl">${bold2(v.ask)}</p>` : ''}</div>` : '';
-  const rep = `<div class="box v2rep"><h3 class="mh">Something wrong on this page?</h3><p>Quote job number ${esc(w.job)}.</p>
-    <p class="v2repb"><a class="btn v2prim" href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">${icon('i-flag')}Report an issue</a></p>
+  // History: hand changes to this page, date and what changed (Mridhula, 14 Dec 2026)
+  const hist = (w.hist || []).length ? `<div class="box v2hist"><h3 class="mh">History</h3><ul class="v2hl">${w.hist.map(([d, x]) => `<li><span class="v2hd">${esc((([y, m, dd]) => `${+dd} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[m - 1]} ${y}`)(d.split('-')))}</span>${esc(x)}</li>`).join('')}</ul></div>` : '';
+  // Report an issue opens here and is logged (api/report.mjs), 14 Dec 2026. Was a Tally form.
+  const rep = `<div class="box v2rep"><h3 class="mh">Something wrong on this page?</h3>
+    <p class="v2repb"><button type="button" class="btn v2prim v2ropen" aria-expanded="false" aria-controls="v2rform">${icon('i-flag')}Report an issue</button></p>
+    <form class="v2rform" id="v2rform" hidden>
+      <label><select name="kind" required aria-label="What is wrong?"><option value="">Choose one</option>
+        <option value="number">A number or date looks wrong</option><option value="place">Wrong ward or place</option>
+        <option value="contractor">Wrong contractor or tender</option><option value="document">A document is wrong or missing</option>
+        <option value="other">Something else</option></select></label>
+      <label>What should we check?<textarea name="text" rows="4" maxlength="500" required placeholder="For example: the bill date here does not match the work order"></textarea></label>
+      <p class="v2rnote">We save your report with job number <span style="white-space:nowrap">${esc(w.job)}</span>. We do not save your name or contact details.</p>
+      <div class="v2rbtns"><button type="submit" class="btn v2prim">Send report</button><button type="button" class="btn v2rcancel">Cancel</button></div>
+      <p class="v2rmsg" role="status"></p>
+    </form>
     <p class="v2sah"><a href="https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx" target="_blank" rel="noopener">Report on Sahaaya (1533)</a> about the work itself.</p></div>`;
   return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc((w.lake ? w.lake + ': ' : '') + w.title)}</h1>
       <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband')
     + `<section class="page wrap"><div class="inner"><div class="v2grid">
-      <div class="v2main">${desc}${acts}${note}<div class="v2tlbox">${strip}${tl}</div>${docs}${rep}</div>
+      <div class="v2main">${desc}${acts}${note}<div class="v2tlbox">${strip}${tl}</div>${docs}${hist}${rep}</div>
       <div class="v2side">${money}${snap}</div></div></div></section>`;
 }
 // Download Excel, made in the browser from the page's own data (older site's writer, site/xlsx.js)
@@ -737,8 +753,8 @@ document.addEventListener('click', e => {
   // Pilot (14 Dec 2026): signed-in testers rate and add photos; everyone else sees "Coming soon".
   const pr = e.target.closest('.v2rate'), pp = e.target.closest('.v2photo');
   if (PILOT.on && (pr || e.target.closest('.v2popen'))) { reviewOpen(); return; }
-  if (PILOT.on && (pp || e.target.closest('.v2padd'))) { document.querySelector('.v2file').click(); return; }
-  const pm = e.target.closest('.v2pmore'); if (pm) { PILOT.all = true; pilotDraw(PILOT.d); return; }
+  if (PILOT.on && (pp || e.target.closest('.v2padd, .v2bph'))) { document.querySelector('.v2file').click(); return; }
+  const pm = e.target.closest('.v2pmore, .v2bmore'); if (pm) { PILOT.all = !PILOT.all; pilotDraw(PILOT.d); const f = document.querySelector('.v2bmore'); if (f && pm.classList.contains('v2bmore')) f.focus(); return; }
   const pf = e.target.closest('.v2pflag'); if (pf) { pilotPost('flag', { id: pf.dataset.id }).then(() => pilotLoad('Thank you. The photo is hidden until a trusted editor checks it.')); return; }
   const pd = e.target.closest('.v2pdel'); if (pd) { if (confirm('Delete this photo?')) pilotPost('delete-photo', { id: pd.dataset.id }).then(() => pilotLoad('Photo deleted.')); return; }
   if (e.target.closest('.v2share, .v2rate, .v2photo')) { document.querySelector('.v2say').textContent = 'Coming soon. This is here only as a concept for now.'; return; }
@@ -767,22 +783,30 @@ function pilotDraw(d) {
   PILOT.d = d;
   const box = document.querySelector('.v2pilot'); if (!box) return;
   const rateable = !!document.querySelector('.v2rate');
-  const rv = (d.reviews || []), shown = PILOT.all ? rv : rv.slice(0, 3);
-  const rating = rateable ? `<div class="v2prate">
-      <div class="v2pscore">${d.count ? `<b>${d.avg}</b><div>${gold(Math.round(d.avg))}<p>${d.count} ${d.count === 1 ? 'rating' : 'ratings'}</p></div>` : '<p class="v2pnone">No ratings yet. Be one of the first to rate this work.</p>'}</div>
-      <button type="button" class="btn v2popen">${d.mine ? 'Edit your rating' : 'Rate this work'}</button></div>
-    ${shown.length ? `<ul class="v2prv">${shown.map(x => `<li><p class="v2prh"><b>${esc(x.by)}</b>${x.mine ? '<span class="v2pyou">You</span>' : ''}</p>
-      <p class="v2prm">${gold(x.n)}<span>${esc(RQ[1][x.n - 1] || '')}</span>${x.at ? `<span>${esc(when(x.at))}</span>` : ''}</p>${x.text ? `<p class="v2prt">${esc(x.text)}</p>` : ''}</li>`).join('')}</ul>
-      ${rv.length > shown.length ? `<button type="button" class="v2plink v2pmore">Show all ${rv.length} ratings</button>` : ''}` : ''}` : '';
-  const ps = d.photos || [];
+  // The ratings band (15 Dec 2026) takes the place of the Rate and Add a photo buttons.
+  document.querySelectorAll('.v2rate, .v2photo').forEach(b => { b.hidden = true; });
+  const rv = (d.reviews || []), ps = d.photos || [], said = rv.find(x => x.text);
+  const score = rateable && d.count ? `<div class="v2bscore"><b>${d.avg}</b>${gold(Math.round(d.avg))}<p>${d.count} ${d.count === 1 ? 'rating' : 'ratings'}</p></div>` : '';
+  const quote = said ? `<p class="v2bq">“${esc(said.text)}”</p>`
+    : !rateable ? '<p class="v2bq v2bnone">Been here? Your photos help others see the work as it is today.</p>'
+    : !d.count ? '<p class="v2bq v2bnone">No ratings yet. Add yours.</p>' : '';
+  const n = rv.length || ps.length;
+  const all = n ? `<button type="button" class="btn v2bmore" aria-expanded="${PILOT.all ? 'true' : 'false'}">${PILOT.all ? 'Show less' : 'View all ' + n}</button>` : '';
+  const add = rateable ? `<button type="button" class="btn v2prim v2popen">${d.mine ? 'Edit your rating' : 'Add yours'}</button>`
+    : `<button type="button" class="btn v2prim v2bph">Add yours</button>`;
+  const thumbs = ps.slice(0, 3).map(p => `<a class="v2bt" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo of this work by ${esc(p.by)}" loading="lazy"></a>`).join('')
+    + (ps.length < 3 ? `<button type="button" class="v2bt v2badd v2bph">${icon('i-camera')}<span>Add a photo</span></button>` : '');
   const ph = ps.map(p => `<figure class="v2ph"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo of this work by ${esc(p.by)}" loading="lazy"></a>
     <figcaption><span class="v2pby">${esc(p.by)}</span>${p.status === 'pending' ? '<span class="v2pill">Waiting for review</span>' : p.status === 'flagged' ? '<span class="v2pill">Hidden, being checked</span>' : ''}
     ${p.mine ? `<button type="button" class="v2plink v2pdel" data-id="${esc(p.id)}">Delete</button>` : `<button type="button" class="v2plink v2pflag" data-id="${esc(p.id)}">Report photo</button>`}</figcaption></figure>`).join('');
   const asks = PHOTO_ASKS.slice(0, Math.max(0, 3 - ps.length)).map(([t, h]) => `<button type="button" class="v2padd">${icon('i-camera')}<b>${esc(t)}</b><span>${esc(h)}</span><em>Add a photo</em></button>`).join('');
-  box.innerHTML = `${rating}
-    <div class="v2pphotos"><h3 class="v2ph3">Photos${ps.length ? ` <span>${ps.length}</span>` : ''}</h3>
-      ${ps.length ? '' : '<p class="v2pnone">Been here? Your photos help others see the work as it is today.</p>'}
-      <div class="v2phs">${ph}${asks}</div></div>
+  const list = rv.length ? `<ul class="v2prv">${rv.map(x => `<li><p class="v2prh"><b>${esc(x.by)}</b>${x.mine ? '<span class="v2pyou">You</span>' : ''}</p>
+      <p class="v2prm">${gold(x.n)}<span>${esc(RQ[1][x.n - 1] || '')}</span>${x.at ? `<span>${esc(when(x.at))}</span>` : ''}</p>${x.text ? `<p class="v2prt">${esc(x.text)}</p>` : ''}</li>`).join('')}</ul>` : '';
+  box.innerHTML = `<div class="v2band${score ? '' : ' v2band0'}">${score}
+      <div class="v2bmid"><h3 class="v2bhd">What people observed</h3>${quote}<div class="v2bbtn">${add}${all}</div></div>
+      <div class="v2bphs">${thumbs}</div></div>
+    <div class="v2ball"${PILOT.all ? '' : ' hidden'}>${list}
+      <div class="v2pphotos"><h3 class="v2ph3">Photos${ps.length ? ` <span>${ps.length}</span>` : ''}</h3><div class="v2phs">${ph}${asks}</div></div></div>
     <p class="v2pfoot">You are testing ratings and photos. <a href="account.html" target="_top">My account</a></p>`;
   box.hidden = false;
 }
@@ -865,6 +889,34 @@ function go() {
     .catch(() => { main.innerHTML = '<section class="page wrap"><div class="inner"><p class="mnote">This work’s record could not be loaded. <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>.</p></div></section>'; });
 }
 addEventListener('hashchange', go); go();
+// Report an issue: opens in place, sends to api/report.mjs.
+document.addEventListener('click', e => {
+  const o = e.target.closest('.v2ropen'), c = e.target.closest('.v2rcancel');
+  if (!o && !c) return;
+  const f = document.getElementById('v2rform'), b = document.querySelector('.v2ropen');
+  const open = !!o && f.hidden;
+  // one black button at a time: the trigger goes while the form is open (Mridhula, 14 Dec 2026)
+  f.hidden = !open; b.closest('.v2repb').hidden = open; b.setAttribute('aria-expanded', String(open));
+  if (open) { f.querySelector('.v2rmsg').textContent = ''; f.querySelector('select').focus(); } else b.focus();
+});
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('.v2rform'); if (!f) return;
+  e.preventDefault();
+  const msg = f.querySelector('.v2rmsg'), send = f.querySelector('[type=submit]');
+  const kind = f.kind.value, text = f.text.value.trim();
+  if (!kind) { msg.textContent = 'Choose what is wrong.'; f.kind.focus(); return; }
+  if (text.length < 5) { msg.textContent = 'Tell us a little more.'; f.text.focus(); return; }
+  send.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/report', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ job: decodeURIComponent(location.hash.slice(1)), kind, text, page: location.pathname + location.hash }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Your report could not be saved. Try again.');
+    f.reset(); msg.textContent = 'Thank you. Your report is saved. Our team will check it.';
+  } catch (x) { msg.textContent = x.message; }
+  send.disabled = false;
+});
+
 // The official description: one paragraph that opens in place (no second copy).
 document.addEventListener('click', e => {
   const b = e.target.closest('.offx'); if (!b) return;
@@ -902,6 +954,7 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '.v2note{margin:0 0 14px}.v2note .line{margin:0}.v2acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.v2acts .btn{display:inline-flex;align-items:center;gap:6px}'
   '.v2stars{margin:6px 0 0}.v2say{min-height:1em;margin:4px 0 12px}'
   '.v2pilot{border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 18px;overflow:hidden}'
+  '.v2band{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 24px;align-items:center;padding:18px 20px}.v2band0{grid-template-columns:minmax(0,1fr) auto}.v2bscore{padding-right:24px;border-right:1px solid var(--line)}.v2bscore>b{display:block;font-size:44px;line-height:1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.v2bscore .v2gst{font-size:20px}.v2bscore p{margin:4px 0 0;font-size:13.5px;color:var(--muted);white-space:nowrap}.v2band .v2bhd{font-size:18px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 4px}.v2bq{margin:0 0 12px;font-size:15px;color:var(--ink-2);line-height:1.5}.v2bnone{color:var(--muted)}.v2bbtn{display:flex;flex-wrap:wrap;gap:8px}.v2bphs{display:grid;grid-template-columns:repeat(3,84px);gap:8px}.v2bt{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}.v2bt img{width:100%;height:100%;object-fit:cover;display:block}.v2badd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed #B9B8B0;cursor:pointer;font:inherit;font-size:12px;font-weight:700;color:var(--ink);padding:6px;text-align:center}.v2badd:hover{border-color:var(--ink);background:#fff}.v2badd .ico{width:20px;height:20px}.v2ball{border-top:1px solid var(--line)}.v2ball .v2prv li:first-child{border-top:0}.v2ball .v2prv+.v2pphotos{border-top:1px solid var(--line)}.v2ball .v2pphotos{border-top:0}.v2pilot{container-type:inline-size;align-self:stretch;width:100%;box-sizing:border-box}@container (max-width:680px){.v2band{grid-template-columns:auto minmax(0,1fr)}.v2band0{grid-template-columns:minmax(0,1fr)}.v2bphs{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,110px))}}@container (max-width:440px){.v2band{grid-template-columns:minmax(0,1fr)}.v2bscore{display:flex;align-items:center;gap:12px;padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line)}.v2bscore p{margin:0}.v2bphs{grid-template-columns:repeat(3,minmax(0,1fr))}}'
   '.v2prate{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;padding:18px 20px}'
   '.v2pscore{display:flex;align-items:center;gap:14px}.v2pscore>b{font-size:44px;line-height:1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}'
   '.v2pscore p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}.v2pscore .v2gst{font-size:20px}'
@@ -957,9 +1010,17 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   'html .v2grid a.btn.v2prim{background:#0B0F14!important;color:#fff!important;border:1.5px solid #0B0F14!important}html .v2grid a.btn.v2prim .ico{color:#fff!important;fill:none}.v2rep .mh{margin:0 0 2px}.v2repb{margin:10px 0 8px!important}html .v2prim{background:var(--ink);color:#fff;border-color:var(--ink);display:inline-flex;align-items:center;gap:6px}.v2prim .ico{color:#fff}.v2sah{font-size:13px!important;color:var(--muted)}'
   '.v2ask{padding:14px 18px!important;margin:0 0 14px}.v2ask .mh{margin:0 0 8px}.v2ask ol{margin:0;padding-left:20px}.v2ask li{margin:0 0 8px;font-size:14.5px}.v2ask li b{display:block}.v2ask li span{color:var(--muted)}'
   'html .v2grid .box,html .v2grid .fact,html .v2grid details.box,html .v2tlbox{border-radius:14px!important}.v2tlbox{overflow:hidden}.v2tlbox .box{border-radius:0!important}html .v2acts .btn{border-radius:10px!important}html .v2chip{border-radius:999px!important}'
+  '.v2hist{padding:12px 16px!important;margin:0 0 16px}.v2hl{list-style:none;margin:0;padding:0}.v2hl li{display:flex;gap:14px;padding:8px 0;font-size:14px;border-top:1px solid rgba(11,15,20,.15)}.v2hl li:first-child{border-top:0}.v2hd{flex:none;min-width:7.5em;font-weight:600}'
   '.v2rep{padding:12px 16px!important}.v2rep p{margin:4px 0;font-size:14px}.v2rep a{display:inline-flex;align-items:center;gap:4px}'
+  'html .v2grid button.btn.v2prim{background:#0B0F14!important;color:#fff!important;border:1.5px solid #0B0F14!important}html .v2grid button.btn.v2prim .ico{color:#fff!important;fill:none}'
+  '.v2rform{display:grid;gap:12px;margin:12px 0 6px;padding:16px;background:var(--paper);border-radius:12px}.v2rform[hidden]{display:none}'
+  '.v2rform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}'
+  '.v2rform select,.v2rform textarea{font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}'
+  '.v2rform textarea{resize:vertical}.v2rform select:focus,.v2rform textarea:focus{outline:2px solid var(--ink);border-color:var(--ink)}'
+  '.v2rnote{margin:0!important;font-size:12.5px!important;color:var(--muted)}.v2rbtns{display:flex;gap:8px;flex-wrap:wrap}'
+  '.v2rmsg{margin:0!important;font-size:14px!important;color:var(--ink)}.v2rmsg:empty{display:none}'
   '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
-  '.offb{order:1}.v2acts{order:2}.v2stars{order:2}.v2say{order:2}.v2pilot{order:2}.v2note{order:3}.v2ask{order:4}.v2money{order:5}.v2snap{order:6;margin-bottom:8px}.v2tlbox{order:8}.v2docs{order:9}.v2rep{order:10}'
+  '.offb{order:1}.v2acts{order:2}.v2stars{order:2}.v2say{order:2}.v2pilot{order:2}.v2note{order:3}.v2ask{order:4}.v2money{order:5}.v2snap{order:6;margin-bottom:8px}.v2tlbox{order:8}.v2docs{order:9}.v2hist{order:10}.v2rep{order:10}'
   '.v2row{grid-template-columns:1fr;text-align:left}.v2row::before{display:none}.v2row li{display:grid;grid-template-columns:48px 1fr;text-align:left;margin-bottom:6px}'
   '.v2row li .v2dot{grid-row:span 2}.v2row b{margin-top:0}.v2grp{grid-template-columns:1fr}}')
 WORK_HTML = ('<!doctype html>\n<html lang="en" class="emb">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -1662,3 +1723,72 @@ rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}')
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))
+
+# ---------- 23. Report an issue, everywhere, without Tally (14 Dec 2026, Mridhula) ----------
+# Every "Report an issue" link opens one small form on the page and saves the report
+# (api/report.mjs). The work page keeps its own form that opens in place (render2).
+# Runs last, on the finished pages, so no later step can bring a Tally link back.
+REPORT_UI = r'''
+<div class="pedrep" id="pedrep" hidden role="dialog" aria-modal="true" aria-labelledby="pedreph">
+<form class="pedrepbox"><h3 id="pedreph">Report an issue</h3>
+<p class="pedrepsub" id="pedrepsub"></p>
+<label>What is wrong?<select name="kind"><option value="">Choose one</option>
+<option value="number">A number or date looks wrong</option><option value="place">Wrong ward or place</option>
+<option value="contractor">Wrong contractor or tender</option><option value="document">A document is wrong or missing</option>
+<option value="other">Something else</option></select></label>
+<label>What should we check?<textarea name="text" rows="4" maxlength="500" placeholder="For example: the bill date here does not match the work order"></textarea></label>
+<p class="pedrepfine">We do not save your name or contact details.</p>
+<p class="pedrepmsg" role="status"></p>
+<div class="pedrepbtn"><button type="button" class="pedrepx">Cancel</button><button type="submit" class="pedreps">Send report</button></div>
+</form></div>
+<style>
+.pedrep{position:fixed;inset:0;z-index:7000;background:rgba(11,15,20,.45);display:grid;place-items:center;padding:16px}.pedrep[hidden]{display:none}
+.pedrepbox{background:#fff;width:100%;max-width:460px;border-radius:14px;padding:22px 22px 18px;display:grid;gap:12px;font-family:Raleway,Arial,sans-serif;color:#0E0F0F;text-align:left}
+.pedrepbox h3{margin:0;font-size:20px;font-weight:700}.pedrepsub{margin:-6px 0 0;font-size:13px;color:#5C5F57}
+.pedrepbox label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.pedrepbox select,.pedrepbox textarea{font:inherit;font-weight:400;font-size:15px;color:#0E0F0F;background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}
+.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
+.pedrepfine{margin:0;font-size:12.5px;color:#5C5F57}.pedrepmsg{margin:0;font-size:14px}.pedrepmsg:empty{display:none}
+.pedrepbtn{display:flex;justify-content:flex-end;gap:8px}
+.pedrepbtn button{font:700 14px Raleway,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid #0E0F0F;background:#fff;color:#0E0F0F;cursor:pointer}
+.pedrepbtn .pedreps{background:#0E0F0F;color:#fff}.pedrepbtn button[disabled]{opacity:.5;cursor:wait}
+</style>
+<script>
+(function(){
+  var m=document.getElementById('pedrep'),f=m.querySelector('form'),msg=m.querySelector('.pedrepmsg'),job='',last=null;
+  function close(){m.hidden=true;if(last)last.focus()}
+  // Works shown on a work page carry their job number; other pages send the page address only.
+  function open(j){job=j||'';last=document.activeElement;f.reset();msg.textContent='';
+    m.querySelector('#pedrepsub').textContent=job?'About job number '+job+'.':'About this page.';
+    m.hidden=false;f.kind.focus()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-report]');if(!a)return;e.preventDefault();
+    var j=a.getAttribute('data-report');
+    if(!j&&/work\.html$/.test(location.pathname))j=decodeURIComponent(location.hash.slice(1));
+    open(j)});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.pedrepx'))close()});
+  m.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var k=f.kind.value,t=f.text.value.trim(),b=f.querySelector('.pedreps');
+    if(!k){msg.textContent='Choose what is wrong.';f.kind.focus();return}
+    if(t.length<5){msg.textContent='Tell us a little more.';f.text.focus();return}
+    b.disabled=true;msg.textContent='Sending…';
+    fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({job:job,kind:k,text:t,page:location.pathname+location.hash})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Your report could not be saved. Try again.')})})
+    .then(function(){f.reset();msg.textContent='Thank you. Your report is saved. Our team will check it.';setTimeout(close,1800)})
+    .catch(function(x){msg.textContent=x.message})
+    .then(function(){b.disabled=false})});
+})();
+</script>
+'''
+TALLY_A = re.compile(r'<a([^>]*?) href="https://tally\.so/r/NqDG10" target="_blank" rel="noopener">')
+for name in ('index.html', 'work.html'):
+    page = (HERE / name).read_text(encoding='utf8')
+    page, n = TALLY_A.subn(r'<a\1 href="#report" data-report="">', page)
+    assert 'tally.so' not in page, f'{name}: a Tally link is left'
+    if 'id="pedrep"' not in page:
+        i = page.rindex('</body>')
+        page = page[:i] + REPORT_UI + page[i:]
+    (HERE / name).write_text(page, encoding='utf8')
+    print(f'{name}: {n} Tally links now open the report form')

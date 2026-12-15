@@ -3029,12 +3029,12 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <section id="ds-coverage"><h2>What data is covered, and to what date</h2><ul><li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li><li><b>Where the money goes:</b> ₹5,027 crore is split between wards by area. ₹3,869 crore was paid by city-wide offices (such as CE Road Infra), so no ward gets it. ₹40 crore has no ward we can use. That is why the ward pages add up to less than the city total.</li><li><b>Awarded works:</b> tenders awarded to a contractor between 1 May and 31 Oct 2026, from the state tender portal, KPPP.</li><li><b>Sectors:</b> roads, parks, lakes, drains, streetlights and water supply. Awarded works cover roads, parks and lakes only.</li><li><b>Wards:</b> the 369 wards drawn in 2025. Older records use older ward maps. We match them to the new wards by area, not by name. To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</li><li><b>Repair periods:</b> read from each work's documents. A repair period is "running" if it ends today or later.</li></ul><p><b>Awarded tenders shown up to 31 Oct 2026</b>, from our copy of the state portal taken on 1 Nov 2026.</p><p>Site last updated 27 Nov 2026.</p></section>
     <section id="ds-method"><h2>How facts are checked</h2><ul><li><b>Bills</b> come from BBMP's payment system as tables. They are not read by AI.</li><li><b>Documents</b> uploaded with the bills (work orders, agreements, completion certificates, Road History sheets) are mostly scans. An AI model read them and pulled out dates, amounts and tender numbers.</li><li><b>Automatic checks</b> test some of those readings with fixed rules. For example, a completion certificate is used only if it does not name a different job.</li><li><b>Human review:</b> a person has checked only a small number of facts. Each fact on a work page says, in words, whether AI read it, whether a rule checked it, and whether a person checked it. These are three separate things.</li><li><b>Links between records</b>, such as a work and its tender, record how they were made and how confident we are. A missing link is not evidence that something did not happen.</li></ul></section>
     <section id="ds-limits"><h2>What the records cannot establish</h2><ul><li>This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</li><li>Many works are known only to an old ward that now lies across several new wards. We split a work’s money between today’s wards by area. This is an estimate. The work itself may sit in just one of those wards.</li><li>A payment does not show that a work was completed. "Completion not recorded" does not show that it was left unfinished.</li><li>For awarded works, the records give the time allowed, not a start date. We do not know whether construction has started.</li><li>AI readings can be wrong. Where it matters, open the source document linked beside the fact.</li></ul></section>
-    <section id="ds-corrections"><h2>Corrections</h2><p>If a record looks wrong, tell us. Note the job number shown on the work page: it identifies the record. Say what is wrong and, if you can, where the right information is.</p><p><a class="btn sm y" href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a></p></section>
+    <section id="ds-corrections"><h2>Corrections</h2><p>If a record looks wrong, tell us. Note the job number shown on the work page: it identifies the record. Say what is wrong and, if you can, where the right information is.</p><p><a class="btn sm y" href="#report" data-report="">Report an issue</a></p></section>
     <section id="ds-privacy"><h2>Terms and location privacy</h2><p><b>Your votes and ratings.</b> They are anonymous: we do not ask who you are. Each device can vote once for each project. Votes and ratings are a concept for now: they are not sent to us.</p><p><b>Your location.</b> Find a ward asks your browser for your location, to show the wards near you. The location is used on your device only. This site does not store it or send it to us.</p><p>The street map comes from OpenFreeMap or OpenStreetMap, which see the map area your device asks for. An address you search for is sent to OpenStreetMap's Nominatim service.</p></section>
   </article></div>
 </div>
 <div class="wpanel" id="wpanel" hidden role="dialog" aria-modal="true" aria-labelledby="wpt">
-  <div class="wpbar"><button class="btn sm wpx" type="button" id="wpx">Back to the tenders</button><div class="wpm"><span id="wpj"></span><b id="wpt"></b></div></div>
+  <div class="wpbar"><button class="btn sm wpx" type="button" id="wpx" aria-label="Back to the tenders" title="Back to the tenders"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" style="display:block"><path d="M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z"/></svg></button><div class="wpm"><span id="wpj"></span><b id="wpt"></b></div></div>
   <iframe id="wpf" title="The work’s own page" src="about:blank"></iframe>
 </div>
 <div class="fbm" id="fbm" hidden role="dialog" aria-modal="true" aria-labelledby="fbh">
@@ -3061,7 +3061,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     <p>Data: BBMP bills from <a href="https://github.com/Vonter/blr-municipal-accounts" target="_blank" rel="noopener">blr-municipal-accounts</a> and KPPP tenders from <a href="https://github.com/Vonter/blr-tenders-bids" target="_blank" rel="noopener">blr-tenders-bids</a>, by Vonter. Licence: <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">ODbL</a>.</p>
     <p class="pwfresh">Site last updated 27 Nov 2026.</p>
     <p>This is not an audit. A missing document does not show wrongdoing. A high cost does not show overpricing.</p>
-    <p class="pwlinks"><a href="#ds-method" onclick="document.getElementById('dsopen').click();return false">About this site</a> <a href="#ds-method" onclick="document.getElementById('dsopen').click();return false">How the data was prepared</a> <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a> <a href="/sitemap" data-r>Sitemap</a> <a href="#ask" id="askopen">Ask about your ward (experimental)</a></p>
+    <p class="pwlinks"><a href="#ds-method" onclick="document.getElementById('dsopen').click();return false">About this site</a> <a href="#ds-method" onclick="document.getElementById('dsopen').click();return false">How the data was prepared</a> <a href="#report" data-report="">Report an issue</a> <a href="/sitemap" data-r>Sitemap</a> <a href="#ask" id="askopen">Ask about your ward (experimental)</a></p>
   </div>
 </footer>
 <dialog class="askd" id="askd" aria-labelledby="askh"><form method="dialog" class="askx"><button type="submit" aria-label="Close">✕</button></form><h2 id="askh">Ask about your ward <span class="rtag">Experimental</span></h2><form class="askf" id="askf"><label class="vh" for="askq">Your question</label><input id="askq" type="search" maxlength="300" autocomplete="off" placeholder="For example: Who was paid for works in Jakkur?"><button type="submit">Ask</button></form><div class="askc" role="group" aria-label="Questions I can answer"></div><div class="asko" aria-live="polite"></div></dialog>
@@ -3825,6 +3825,59 @@ document.getElementById('dsopen').addEventListener('click',open);document.getEle
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!pn.hidden)close()});
 pn.querySelectorAll('a[href^="#ds-"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t)bx.scrollTo({top:top(t),behavior:'smooth'})})});
 function bh(){var b=document.querySelector('.betab');if(b)document.documentElement.style.setProperty('--bh',b.offsetHeight+'px')}bh();addEventListener('resize',bh);
+})();
+</script>
+
+<div class="pedrep" id="pedrep" hidden role="dialog" aria-modal="true" aria-labelledby="pedreph">
+<form class="pedrepbox"><h3 id="pedreph">Report an issue</h3>
+<p class="pedrepsub" id="pedrepsub"></p>
+<label>What is wrong?<select name="kind"><option value="">Choose one</option>
+<option value="number">A number or date looks wrong</option><option value="place">Wrong ward or place</option>
+<option value="contractor">Wrong contractor or tender</option><option value="document">A document is wrong or missing</option>
+<option value="other">Something else</option></select></label>
+<label>What should we check?<textarea name="text" rows="4" maxlength="500" placeholder="For example: the bill date here does not match the work order"></textarea></label>
+<p class="pedrepfine">We do not save your name or contact details.</p>
+<p class="pedrepmsg" role="status"></p>
+<div class="pedrepbtn"><button type="button" class="pedrepx">Cancel</button><button type="submit" class="pedreps">Send report</button></div>
+</form></div>
+<style>
+.pedrep{position:fixed;inset:0;z-index:7000;background:rgba(11,15,20,.45);display:grid;place-items:center;padding:16px}.pedrep[hidden]{display:none}
+.pedrepbox{background:#fff;width:100%;max-width:460px;border-radius:14px;padding:22px 22px 18px;display:grid;gap:12px;font-family:Raleway,Arial,sans-serif;color:#0E0F0F;text-align:left}
+.pedrepbox h3{margin:0;font-size:20px;font-weight:700}.pedrepsub{margin:-6px 0 0;font-size:13px;color:#5C5F57}
+.pedrepbox label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.pedrepbox select,.pedrepbox textarea{font:inherit;font-weight:400;font-size:15px;color:#0E0F0F;background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}
+.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
+.pedrepfine{margin:0;font-size:12.5px;color:#5C5F57}.pedrepmsg{margin:0;font-size:14px}.pedrepmsg:empty{display:none}
+.pedrepbtn{display:flex;justify-content:flex-end;gap:8px}
+.pedrepbtn button{font:700 14px Raleway,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid #0E0F0F;background:#fff;color:#0E0F0F;cursor:pointer}
+.pedrepbtn .pedreps{background:#0E0F0F;color:#fff}.pedrepbtn button[disabled]{opacity:.5;cursor:wait}
+</style>
+<script>
+(function(){
+  var m=document.getElementById('pedrep'),f=m.querySelector('form'),msg=m.querySelector('.pedrepmsg'),job='',last=null;
+  function close(){m.hidden=true;if(last)last.focus()}
+  // Works shown on a work page carry their job number; other pages send the page address only.
+  function open(j){job=j||'';last=document.activeElement;f.reset();msg.textContent='';
+    m.querySelector('#pedrepsub').textContent=job?'About job number '+job+'.':'About this page.';
+    m.hidden=false;f.kind.focus()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-report]');if(!a)return;e.preventDefault();
+    var j=a.getAttribute('data-report');
+    if(!j&&/work\.html$/.test(location.pathname))j=decodeURIComponent(location.hash.slice(1));
+    open(j)});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.pedrepx'))close()});
+  m.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var k=f.kind.value,t=f.text.value.trim(),b=f.querySelector('.pedreps');
+    if(!k){msg.textContent='Choose what is wrong.';f.kind.focus();return}
+    if(t.length<5){msg.textContent='Tell us a little more.';f.text.focus();return}
+    b.disabled=true;msg.textContent='Sending…';
+    fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({job:job,kind:k,text:t,page:location.pathname+location.hash})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Your report could not be saved. Try again.')})})
+    .then(function(){f.reset();msg.textContent='Thank you. Your report is saved. Our team will check it.';setTimeout(close,1800)})
+    .catch(function(x){msg.textContent=x.message})
+    .then(function(){b.disabled=false})});
 })();
 </script>
 </body>

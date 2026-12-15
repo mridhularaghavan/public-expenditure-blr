@@ -12,6 +12,7 @@
 // Google sign-in and invite list.
 //   /mcp, /api/...                         need "Authorization: Bearer <token>"
 //   /api/ask                               public (the Ask page; own limits)
+//   /api/report                            public (Report an issue; own limits)
 //   /api/pilot                             the sign-in cookie, not a token (pilot ratings
 //                                          and photos, 14 Dec 2026; api/pilot.mjs)
 //   /.well-known/oauth-protected-resource  tells Claude where to sign in
@@ -318,6 +319,8 @@ export default async function middleware(request) {
   // "Ask about your ward" (12 Dec 2026) is public: it only sorts a typed question, with its own
   // daily cap and per-person limit (api/ask.mjs). Every other /api path still needs a token.
   if (path === '/api/ask') return undefined;
+  // "Report an issue" on the work page (14 Dec 2026) is public too, with its own limits (api/report.mjs).
+  if (path === '/api/report') return undefined;
   if (request.method === 'OPTIONS' && !path.startsWith('/data') && !path.startsWith('/auth/')) {
     return new Response(null, { status: 204, headers: CORS });
   }
