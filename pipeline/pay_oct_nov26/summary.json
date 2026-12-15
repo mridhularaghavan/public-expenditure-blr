@@ -1,0 +1,45 @@
+{
+ "built": "2026-12-16T04:13:40",
+ "nov_bills_on_site_works": 102,
+ "held_two_works": [
+  "634175 160-23-000003",
+  "768614 017-23-000002",
+  "776476 085-23-000002"
+ ],
+ "bills_by_sector": {
+  "roads": 32,
+  "drains": 11,
+  "lakes": 31,
+  "streetlights": 23,
+  "parks": 2
+ },
+ "targets": 38,
+ "jobs_with_targets": 19,
+ "targets_by_slot": {
+  "WO-9": 28,
+  "WO-6": 5,
+  "WO-7": 5
+ },
+ "targets_by_sector": {
+  "Roads and footpaths": 38
+ },
+ "dropped": {
+  "WB-CC: already read": 6,
+  "WB-RH: job's RH already read": 3,
+  "WB-RH: placeholder": 1,
+  "WO-2: already read": 28,
+  "WO-2: repeat on same job": 5,
+  "WO-6: already read": 52,
+  "WO-6: placeholder": 5,
+  "WO-6: repeat on same job": 6,
+  "WO-7: already read": 51,
+  "WO-7: placeholder": 5,
+  "WO-7: repeat on same job": 7,
+  "WO-9: already read": 58,
+  "WO-9: placeholder": 3,
+  "WO-9: repeat on same job": 11,
+  "bill on another sector (no paper read)": 34,
+  "other slot": 551,
+  "private slot (WO-11/12/13)": 131
+ }
+}
