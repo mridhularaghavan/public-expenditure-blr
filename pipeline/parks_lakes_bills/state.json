@@ -17306,7 +17306,8 @@
   "doc": {
    "error": "[Errno 65] No route to host"
   },
-  "read": "error"
+  "read": "duplicate",
+  "duplicate_of": "173-24-000002__3e365223"
  },
  "150-24-000002__73225bba": {
   "job": "150-24-000002",
@@ -17314,8 +17315,29 @@
   "slot": "WO-9",
   "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-9--39618786-Quotation%20Notification.pdf",
   "filename": "WO-9--39618786-Quotation Notification.pdf",
-  "download": "failed",
-  "read": "no_file"
+  "download": "ok",
+  "read": "ok",
+  "sha": "96fb44b6946c086a",
+  "doc": {
+   "document_type": "Tender notification",
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": "ಕಾ.ಪಾ.ಅ(ವಿಜನ)/ಪಿ.ಆರ್/ /2023-24",
+   "notification_date": "2024-03-07",
+   "package": "package no -05",
+   "job_number": null,
+   "work_name": "Construction of multipurpose building in Ward No 132, Improvements play ground in vijayanagara assembly constituency & Construction of Watchman sheds, children play equipments, gym equipments & other horticulture development works in parks, Providing LED street lights in Vijayanagar assembly Constituency",
+   "estimated_value": 50000000,
+   "issued_by": "ಕಾರ್ಯಪಾಲಕ ಅಭಿಯಂತರರು, ವಿಜಯನಗರ ವಿಭಾಗ, ಬೃಹತ್ ಬೆಂಗಳೂರು ಮಹಾನಗರ ಪಾಲಿಕೆ",
+   "remarks": null,
+   "asset_name": null
+  },
+  "pages_total": 1,
+  "pages_read": 1,
+  "tokens_in": 1766,
+  "tokens_out": 237,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "e7ed2efc4c8c"
  },
  "150-24-000002__2ed66aff": {
   "job": "150-24-000002",
@@ -17323,8 +17345,29 @@
   "slot": "WO-9",
   "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-9--80500535-Tender%20Notification%2006.pdf",
   "filename": "WO-9--80500535-Tender Notification 06.pdf",
-  "download": "failed",
-  "read": "no_file"
+  "download": "ok",
+  "read": "ok",
+  "sha": "6aa7e91548da382f",
+  "doc": {
+   "document_type": "Tender notification",
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": "EE(VJN)/AE/TEND/06/2023-24",
+   "notification_date": "2023-10-25",
+   "package": "Package - 01",
+   "job_number": null,
+   "work_name": "Comprehensive Development and improvements to Roads and Drains in Ward No. 122 K P Agrahara & 123 Vijayanagara in Vijayanagara Assembly Constituency - Package - 01.",
+   "estimated_value": 100000000,
+   "issued_by": "Executive Engineer",
+   "remarks": "Other works listed in tender: Package - 02 (Ward No. 124 Hosahalli & 134 Bapujinagara, 800.00 Lakhs), Package - 03 (Ward No. 132 attiguppe & 133 hampinagara, 800.00 Lakhs), Package - 04 (Ward No. 157 gali anjaneya & 158 deepanjali nagara, 900.00 Lakhs), Package - 05 (Ward No. 132, 500.00 Lakhs).",
+   "asset_name": null
+  },
+  "pages_total": 4,
+  "pages_read": 4,
+  "tokens_in": 5042,
+  "tokens_out": 339,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "e7ed2efc4c8c"
  },
  "151-23-000008__e308c883": {
   "job": "151-23-000008",
@@ -17332,8 +17375,29 @@
   "slot": "WO-9",
   "url": "https://accounts.bbmp.gov.in/vssIFMS/Files1/WO-9-L4-ifms259-49274908-4-KW3%20document.pdf",
   "filename": "WO-9-L4-ifms259-49274908-4-KW3 document.pdf",
-  "download": "failed",
-  "read": "no_file"
+  "download": "ok",
+  "read": "ok",
+  "sha": "e5e505d51b2286a2",
+  "doc": {
+   "document_type": "Tender notification",
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": "EE(GRN)/TN/GL-29/2021-22",
+   "notification_date": "2022-12-30",
+   "package": null,
+   "job_number": null,
+   "work_name": "Providing 11 nos Dialysis instruments and other accessories to the sangollirayanna dialysis centre in ward no 151 Maruthimandira",
+   "estimated_value": 9500000,
+   "issued_by": "Executive Engineer",
+   "remarks": "Other works mentioned in document: Construction of New building for the office of Zonal commissioner west (85.00 Lakhs), Improvements of Sangolli Rayanna play ground and other works in ward no 151 Maruthimandira (100.00 Lakhs)",
+   "asset_name": null
+  },
+  "pages_total": 65,
+  "pages_read": 5,
+  "tokens_in": 6134,
+  "tokens_out": 240,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "e7ed2efc4c8c"
  },
  "153-23-000001__0cf96aa5": {
   "job": "153-23-000001",
