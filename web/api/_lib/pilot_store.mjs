@@ -14,13 +14,17 @@
 //   pilot:user:<email>       JSON {name, anon}
 //   pilot:rate:<job>         HASH email -> stars (1-5)
 //   pilot:myrate:<email>     HASH job -> stars
-//   pilot:remark:<job>       HASH email -> JSON {text, at}: "What did you notice?"
+//   pilot:remark:<job>       HASH email -> JSON {text, at, status, check}: "What did you notice?"
+//                            status pending | live | rejected (none = live: saved before 16 Dec 2026)
+//   pilot:rqueue             LIST "<job>\t<email>": comments waiting for review
 //   pilot:photo:<id>         JSON photo record
 //   pilot:jobphotos:<job>    LIST photo ids
 //   pilot:myphotos:<email>   LIST photo ids
 //   pilot:queue              LIST photo ids waiting for review (new or flagged)
 //   pilot:log                LIST JSON history rows, newest first, last 10,000
 //   pilot:up:<email>:<day>   uploads today (expires)
+
+import { checkRemark } from './remark_check.mjs';
 
 const URL_ = () => process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const TOKEN = () => process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
@@ -106,36 +110,77 @@ export function cleanRemark(t) {
     .replace(/(\+?\d[\d\s-]{8,}\d)/g, (m) => (m.replace(/\D/g, '').length >= 10 ? '[phone]' : m));
 }
 
+// Moderation (Mridhula, 16 Dec 2026):
+// - A comment waits for a trusted editor. Its stars wait with it: stars with a comment are
+//   counted once the comment is approved. Stars with no comment count at once.
+// - A rejected comment takes its stars with it. The writer sees "Not approved".
+// - A trusted editor's own comment shows at once, like their photos.
+// - A work shows its average only once MIN_RATINGS people's stars count.
+export const MIN_RATINGS = 3;
+const RQ = 'pilot:rqueue';
+const rqKey = (job, email) => `${job}\t${email}`;
+const note = (v) => { try { const x = JSON.parse(v || 'null'); return x && { ...x, status: x.status || 'live' }; } catch { return null; } };
+const counts = (x) => !x || x.status === 'live';   // no comment, or an approved one
+
 export async function workSummary(job, email) {
   const all = hash(await db('HGETALL', `pilot:rate:${job}`));
   const notes = hash(await db('HGETALL', `pilot:remark:${job}`));
-  const vals = Object.values(all).map(Number).filter((n) => n >= 1 && n <= 5);
-  const avg = vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
-  const reviews = await Promise.all(Object.entries(all).map(async ([who, n]) => {
-    let note = {}; try { note = JSON.parse(notes[who] || '{}'); } catch { /* keep empty */ }
-    return { by: publicName(await getUser(who)), n: +n, text: note.text || '', at: note.at || '', mine: who === email };
-  }));
+  const rows = Object.entries(all).map(([who, n]) => ({ who, n: +n, x: note(notes[who]) })).filter((r) => r.n >= 1 && r.n <= 5);
+  const counted = rows.filter((r) => counts(r.x));
+  const count = counted.length;
+  const avg = count >= MIN_RATINGS ? Math.round((counted.reduce((a, r) => a + r.n, 0) / count) * 10) / 10 : null;
+  // Below MIN_RATINGS no one else's stars show; your own always do, with its review state.
+  const shown = rows.filter((r) => r.who === email || (count >= MIN_RATINGS && counts(r.x)));
+  const reviews = await Promise.all(shown.map(async (r) => ({
+    by: publicName(await getUser(r.who)), n: r.n, text: r.x ? r.x.text : '', at: r.x ? r.x.at : '',
+    mine: r.who === email, state: r.x ? r.x.status : '',
+  })));
   reviews.sort((a, b) => (b.mine - a.mine) || String(b.at).localeCompare(String(a.at)));
-  const mineNote = reviews.find((x) => x.mine);
-  return { job, avg, count: vals.length, mine: +all[email] || 0, mineText: mineNote ? mineNote.text : '',
-    reviews, photos: await jobPhotos(job, email) };
+  const own = rows.find((r) => r.who === email);
+  return { job, avg, count, need: MIN_RATINGS, mine: own ? own.n : 0, mineText: own && own.x ? own.x.text : '',
+    mineState: own && own.x ? own.x.status : '', reviews, photos: await jobPhotos(job, email) };
 }
 
-export async function rate(email, job, n, text) {
+export async function rate(email, job, n, text, trusted = false, check = checkRemark) {
   n = Math.round(+n);
   if (!(n >= 0 && n <= 5)) throw new Bad('Stars must be 1 to 5.');
   const remark = cleanRemark(text);
+  let status = '';
   if (n === 0) {
     await db('HDEL', `pilot:rate:${job}`, email);
     await db('HDEL', `pilot:myrate:${email}`, job);
     await db('HDEL', `pilot:remark:${job}`, email);
+    await db('LREM', RQ, 0, rqKey(job, email));
   } else {
     await db('HSET', `pilot:rate:${job}`, email, n);
     await db('HSET', `pilot:myrate:${email}`, job, n);
-    if (remark) await db('HSET', `pilot:remark:${job}`, email, JSON.stringify({ text: remark, at: new Date().toISOString() }));
-    else await db('HDEL', `pilot:remark:${job}`, email);
+    const prev = note(await db('HGET', `pilot:remark:${job}`, email));
+    if (!remark) {
+      await db('HDEL', `pilot:remark:${job}`, email);
+      await db('LREM', RQ, 0, rqKey(job, email));
+    } else if (prev && prev.text === remark && prev.status !== 'rejected') {
+      status = prev.status;                          // same words: keeps its review state
+    } else {
+      status = trusted ? 'live' : 'pending';
+      const x = { text: remark, at: new Date().toISOString(), status, check: trusted ? null : await check(remark) };
+      await db('HSET', `pilot:remark:${job}`, email, JSON.stringify(x));
+      await db('LREM', RQ, 0, rqKey(job, email));
+      if (!trusted) await db('LPUSH', RQ, rqKey(job, email));
+    }
   }
-  await log({ email, act: n ? 'rate' : 'unrate', job, n, remark: !!remark });
+  await log({ email, act: n ? 'rate' : 'unrate', job, n, remark: !!remark, ...(status ? { status } : {}) });
+}
+
+// A trusted editor approves or rejects a waiting comment. key = "<job>\t<email>".
+export async function reviewComment(editor, key, ok) {
+  const [job, email] = String(key).split('\t');
+  const x = job && email ? note(await db('HGET', `pilot:remark:${job}`, email)) : null;
+  await db('LREM', RQ, 0, String(key));
+  if (!x || x.status !== 'pending') throw new Bad('That comment is no longer waiting.');
+  x.status = ok ? 'live' : 'rejected';
+  x.reviewed_at = new Date().toISOString();
+  await db('HSET', `pilot:remark:${job}`, email, JSON.stringify(x));
+  await log({ email: editor, act: ok ? 'approve-comment' : 'reject-comment', job, of: email });
 }
 
 // ---------- photos ----------
@@ -206,9 +251,19 @@ export async function flag(email, id) {
   await log({ email, act: 'flag', job: p.job, id });
 }
 
+// The moderator queue: waiting comments and photos, oldest first. Trusted editors only,
+// so it carries the writer's email beside their public name.
 export async function queue(email) {
-  const ids = await db('LRANGE', 'pilot:queue', 0, 199);
-  return Promise.all((await photos(ids)).filter((p) => p.status === 'pending' || p.status === 'flagged').map((p) => view(p, email)));
+  const ps = (await photos(await db('LRANGE', 'pilot:queue', 0, 199))).filter((p) => p.status === 'pending' || p.status === 'flagged');
+  const items = await Promise.all(ps.map(async (p) => ({ type: 'photo', ...(await view(p, email)), email: p.email })));
+  for (const key of await db('LRANGE', RQ, 0, 199)) {
+    const [job, who] = String(key).split('\t');
+    const x = note(await db('HGET', `pilot:remark:${job}`, who));
+    if (!x || x.status !== 'pending') continue;
+    items.push({ type: 'comment', key, job, email: who, by: publicName(await getUser(who)),
+      n: +(await db('HGET', `pilot:rate:${job}`, who)) || 0, text: x.text, at: x.at, check: x.check || null });
+  }
+  return items.sort((a, b) => String(a.at).localeCompare(String(b.at)));
 }
 
 async function removeFile(p) {
@@ -243,8 +298,8 @@ export async function deletePhoto(email, id, trusted) {
 export async function me(email, trusted) {
   const user = await getUser(email);
   const ratings = await Promise.all(Object.entries(hash(await db('HGETALL', `pilot:myrate:${email}`))).map(async ([job, n]) => {
-    let note = {}; try { note = JSON.parse((await db('HGET', `pilot:remark:${job}`, email)) || '{}'); } catch { /* none */ }
-    return { job, n: +n, text: note.text || '' };
+    const x = note(await db('HGET', `pilot:remark:${job}`, email));
+    return { job, n: +n, text: x ? x.text : '', state: x ? x.status : '' };
   }));
   const mine = await photos(await db('LRANGE', `pilot:myphotos:${email}`, 0, 199));
   return {
@@ -256,7 +311,9 @@ export async function me(email, trusted) {
 // Removes the person's name, ratings and photos, and their email from the history.
 export async function deleteAccount(email) {
   const ratings = hash(await db('HGETALL', `pilot:myrate:${email}`));
-  for (const job of Object.keys(ratings)) { await db('HDEL', `pilot:rate:${job}`, email); await db('HDEL', `pilot:remark:${job}`, email); }
+  for (const job of Object.keys(ratings)) {
+    await db('HDEL', `pilot:rate:${job}`, email); await db('HDEL', `pilot:remark:${job}`, email); await db('LREM', RQ, 0, rqKey(job, email));
+  }
   await db('DEL', `pilot:myrate:${email}`);
   for (const p of await photos(await db('LRANGE', `pilot:myphotos:${email}`, 0, 9999))) {
     if (p.status !== 'removed') await removeFile(p);

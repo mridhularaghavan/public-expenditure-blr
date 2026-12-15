@@ -85,6 +85,10 @@ figcaption a{font-weight:600;font-size:14px;display:block;margin-bottom:2px;over
 .pill.live{background:var(--paper)}
 .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .link{border:0;background:none;padding:0;font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px;cursor:pointer}
+.q li{align-items:flex-start;flex-wrap:wrap}.qtype{flex:none;width:84px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.q .acts{margin-top:0}.qimg{display:block;width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-top:8px;background:var(--paper)}
+.qn{font-size:13px;color:var(--muted)}.qbad{color:var(--pink);font-weight:600}
+@media (max-width:520px){.qtype{width:100%}.q .acts{width:100%}}
 .empty{margin:0;padding:18px 0 4px;color:var(--muted);font-size:14.5px}
 
 .danger{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper);border-radius:14px;padding:18px 20px}
@@ -121,9 +125,11 @@ const band = document.getElementById('band'), main = document.getElementById('ma
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initial = n => esc((String(n || 'A').trim()[0] || 'A').toUpperCase());
 const stars = n => '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>';
+const RSTATE = { pending: 'Pending review', rejected: 'Not approved' };
+const when = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
 const workUrl = j => 'work.html#' + encodeURIComponent(j);
 const TITLES = {};
-let ME = null, QUEUE = [], TAB = 'ratings';
+let ME = null, QUEUE = [], TAB = 'ratings', QF = 'all';
 
 // Work names come from the work's own page data (work/<job>.json).
 async function titles(jobs) {
@@ -192,11 +198,35 @@ function photoCard(p, review) {
       : `<button class="link" data-del="${esc(p.id)}">Delete</button>`}</div></figcaption></figure>`;
 }
 
+// The moderator queue (Mridhula, 16 Dec 2026): one list of waiting comments and photos,
+// oldest first, each with the job, the person, the time, Approve and Reject. Gemini's note
+// (abuse, English translation) helps; a person decides.
+function qItem(i) {
+  const head = `<a href="${workUrl(i.job)}">${esc(workName(i.job))}</a><span class="j">Job ${esc(i.job)} · ${esc(i.by)} (${esc(i.email)}) · ${esc(when(i.at))}</span>`;
+  const btns = i.type === 'comment'
+    ? `<button class="btn fill sm" data-ok="1" data-key="${esc(i.key)}">Approve</button><button class="btn sm" data-ok="0" data-key="${esc(i.key)}">Reject</button>`
+    : `<button class="btn fill sm" data-ok="1" data-id="${esc(i.id)}">Approve</button><button class="btn sm" data-ok="0" data-id="${esc(i.id)}">Reject</button>`;
+  const c = i.check;
+  const note = i.type !== 'comment' ? '' : !c ? '<span class="rt qn">Not checked</span>'
+    : (c.abusive ? `<span class="rt qn qbad">May be abusive${c.reason ? ': ' + esc(c.reason) : ''}</span>` : '')
+      + (c.english ? `<span class="rt qn">In English: “${esc(c.english)}”</span>` : '');
+  const body = i.type === 'comment'
+    ? `<span class="rt"><span class="st" aria-label="${i.n} of 5">${stars(i.n)}</span> “${esc(i.text)}”</span>${note}`
+    : `<a href="${esc(i.url)}" target="_blank" rel="noopener"><img class="qimg" src="${esc(i.url)}" alt="Photo of ${esc(workName(i.job))}" loading="lazy"></a>${i.status === 'flagged' ? '<span class="rt"><span class="pill">Reported</span></span>' : ''}`;
+  return `<li><span class="qtype">${i.type === 'comment' ? 'Comment' : 'Photo'}</span><span class="t">${head}${body}</span><span class="acts">${btns}</span></li>`;
+}
+function drawQueue() {
+  const el = document.getElementById('qbody'); if (!el) return;
+  document.querySelectorAll('[data-qf]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.qf === QF)));
+  const list = QUEUE.filter(i => QF === 'all' || i.type === QF);
+  el.innerHTML = list.length ? `<ul class="rows q">${list.map(qItem).join('')}</ul>` : '<p class="empty">All caught up.</p>';
+}
+
 function drawTab() {
   const el = document.getElementById('tabbody'); if (!el) return;
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === TAB)));
   if (TAB === 'ratings') {
-    el.innerHTML = ME.ratings.length ? `<ul class="rows">${ME.ratings.map(r => `<li><span class="t"><a href="${workUrl(r.job)}">${esc(workName(r.job))}</a><span class="j">Job ${esc(r.job)}</span>${r.text ? `<span class="rt">“${esc(r.text)}”</span>` : ''}</span>
+    el.innerHTML = ME.ratings.length ? `<ul class="rows">${ME.ratings.map(r => `<li><span class="t"><a href="${workUrl(r.job)}">${esc(workName(r.job))}</a><span class="j">Job ${esc(r.job)}</span>${r.text ? `<span class="rt">“${esc(r.text)}”</span>` : ''}${RSTATE[r.state] ? `<span class="rt"><span class="pill">${RSTATE[r.state]}</span></span>` : ''}</span>
       <span class="st" aria-label="${r.n} of 5">${stars(r.n)}</span></li>`).join('')}</ul>`
       : '<p class="empty">No ratings yet. Open any work and tap Rate.</p>';
   } else {
@@ -206,7 +236,7 @@ function drawTab() {
 }
 
 async function draw(msg) {
-  try { ME = await api('me'); QUEUE = ME.trusted ? (await api('queue')).photos : []; }
+  try { ME = await api('me'); QUEUE = ME.trusted ? (await api('queue')).items : []; }
   catch (e) { if (e.message !== 'signin') main.innerHTML = `<p class="say">${esc(e.message)}</p>`; return; }
   document.body.classList.remove('out'); main.className = 'inner';
   if (location.search) history.replaceState(null, '', location.pathname);
@@ -232,12 +262,16 @@ async function draw(msg) {
         <label class="check"><input type="checkbox" id="anon" ${ME.anon ? 'checked' : ''}> Appear as “A member” instead of my name</label>
       </div>
       <div class="box role">${ME.trusted
-        ? '<h2>You are a trusted editor</h2><p>Your photos show on the work page at once.</p><p>You also review photos from other testers, below.</p>'
-        : '<h2>How your photos appear</h2><p>Your photos show to others once a trusted editor approves them.</p><p>Until then, only you see them, marked “Waiting for review”.</p>'}</div>
+        ? '<h2>You are a trusted editor</h2><p>Your comments and photos show on the work page at once.</p><p>You also review comments and photos from other testers, below.</p>'
+        : '<h2>How your comments and photos appear</h2><p>Your comments and photos show to others once a trusted editor approves them.</p><p>Until then, only you see them, marked “Pending review” or “Waiting for review”.</p>'}</div>
     </div>
 
-    ${ME.trusted ? `<section class="part"><div class="parthead"><h2>Photos to review</h2><span class="note" style="margin:0">${QUEUE.length ? 'Approve to show a photo on its work page. Remove to delete it.' : ''}</span></div>
-      ${QUEUE.length ? `<div class="grid">${QUEUE.map(p => photoCard(p, true)).join('')}</div>` : '<p class="empty">Nothing to review.</p>'}</section>` : ''}
+    ${ME.trusted ? `<section class="part"><div class="parthead"><h2>To review</h2><span class="note" style="margin:0">${QUEUE.length ? 'Approve to show it on its work page. Reject to hide it for good; a rejected comment’s stars stop counting.' : ''}</span></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-qf="all">All<span class="n">${QUEUE.length}</span></button>
+        <button role="tab" data-qf="comment">Comments<span class="n">${QUEUE.filter(i => i.type === 'comment').length}</span></button>
+        <button role="tab" data-qf="photo">Photos<span class="n">${QUEUE.filter(i => i.type === 'photo').length}</span></button>
+      </div><div id="qbody" role="tabpanel"></div></section>` : ''}
 
     <section class="part"><h2 style="margin-bottom:10px">What you have added</h2>
       <div class="tabs" role="tablist">
@@ -248,7 +282,7 @@ async function draw(msg) {
 
     <div class="danger"><div><h2>Delete my account</h2><p>Removes your name, your ratings and your photos for good.</p></div>
       <button class="btn warn" id="delacc">Delete my account</button></div>`;
-  drawTab();
+  drawTab(); drawQueue();
 }
 
 document.addEventListener('click', async e => {
@@ -256,9 +290,14 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   try {
     if (t.dataset.tab) { TAB = t.dataset.tab; return drawTab(); }
+    if (t.dataset.qf) { QF = t.dataset.qf; return drawQueue(); }
     if (t.id === 'save') { await api('name', { name: document.getElementById('nm').value, anon: document.getElementById('anon').checked }); return draw('Name saved.'); }
     if (t.dataset.del) { if (confirm('Delete this photo?')) { await api('delete-photo', { id: t.dataset.del }); TAB = 'photos'; draw('Photo deleted.'); } return; }
-    if (t.dataset.ok) { await api('review', { id: t.dataset.id, ok: t.dataset.ok === '1' }); return draw(t.dataset.ok === '1' ? 'Photo approved. It now shows on the work page.' : 'Photo removed.'); }
+    if (t.dataset.ok) {
+      const ok = t.dataset.ok === '1', what = t.dataset.key ? 'Comment' : 'Photo';
+      await api('review', t.dataset.key ? { key: t.dataset.key, ok } : { id: t.dataset.id, ok });
+      return draw(ok ? `${what} approved. It now shows on the work page.` : `${what} rejected.`);
+    }
     if (t.id === 'delacc') {
       if (!confirm('Delete your account? Your name, ratings and photos are removed for good.')) return;
       await api('delete-account', {});

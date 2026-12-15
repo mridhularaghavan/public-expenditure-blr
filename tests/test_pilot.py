@@ -95,7 +95,7 @@ out.ravisView = (await call('ravi@team.org', 'work', { job: J }))[1].photos.leng
 out.ashasView = (await call('asha@team.org', 'work', { job: J }))[1].photos.map((p) => [p.status, p.mine]);
 out.queueNotTrusted = (await call('asha@team.org', 'queue'))[0];
 [s, d] = await call('ravi@team.org', 'queue');
-out.queue = d.photos.map((p) => p.id === ashaId);
+out.queue = d.items.filter((p) => p.type === 'photo').map((p) => p.id === ashaId);
 out.reviewNotTrusted = (await call('asha@team.org', 'review', { method: 'POST', body: { id: ashaId, ok: true } }))[0];
 await call('ravi@team.org', 'review', { method: 'POST', body: { id: ashaId, ok: true } });
 out.afterApprove = (await call('old@team.org', 'work', { job: J }))[1].photos.map((p) => [p.status, p.by]);
@@ -104,7 +104,7 @@ out.raviPhoto = d.photo.status;
 // flag hides it from others until reviewed
 await call('old@team.org', 'flag', { method: 'POST', body: { id: ashaId } });
 out.afterFlag = (await call('old@team.org', 'work', { job: J }))[1].photos.length;
-out.queueAfterFlag = (await call('ravi@team.org', 'queue'))[1].photos.length;
+out.queueAfterFlag = (await call('ravi@team.org', 'queue'))[1].items.filter((p) => p.type === 'photo').length;
 out.delOther = (await call('old@team.org', 'delete-photo', { method: 'POST', body: { id: ashaId } }))[0];
 
 // the account page, then delete the account
@@ -153,13 +153,14 @@ def test_pilot_gate_ratings_photos_account(tmp_path):
     assert o["okAccount"] == [302, "/account.html"]
     # back end
     assert o["noCookie"] == 401 and o["badJob"] == 400
-    assert o["avg"] == [200, 4.5, 2, 5]
-    # remarks: spaces tidied, phone and email masked; your own first
+    # moderation (16 Dec 2026): Asha's stars wait with her comment; no average below 3 ratings;
+    # no one else's stars show below 3 (tests/test_moderation.py has the full rules)
+    assert o["avg"] == [200, None, 1, 5]
     masked = "Drain overflows near the bus stop. Call [phone] or [email]"
-    assert o["reviews"] == [[5, "", True], [4, masked, False]]
+    assert o["reviews"] == [[5, "", True]]
     assert o["ashaText"] == masked
     assert o["badStars"] == 400
-    assert o["takeBack"] == [4, 1, 0]
+    assert o["takeBack"] == [None, 0, 0]
     assert o["ashaPhoto"] == [200, "pending", "Asha R.", False]   # email never sent
     assert o["notJpeg"] == 400
     assert o["ravisView"] == 0                                   # waiting: hidden from others
@@ -170,10 +171,10 @@ def test_pilot_gate_ratings_photos_account(tmp_path):
     assert o["raviPhoto"] == "live"                              # trusted editor: live at once
     assert o["afterFlag"] == 1 and o["queueAfterFlag"] == 1
     assert o["delOther"] == 400
-    assert o["me"] == ["Asha R.", False, [{"job": "107-23-000012", "n": 4, "text": masked}], 1]
-    assert o["takeBackRemark"] == [masked]                     # taking back a rating drops its remark
+    assert o["me"] == ["Asha R.", False, [{"job": "107-23-000012", "n": 4, "text": masked, "state": "pending"}], 1]
+    assert o["takeBackRemark"] == []                         # taking back a rating drops its remark
     assert o["meRavi"] is True
     assert o["filesGone"] == 1
     assert o["meAfter"] == ["A member", 0, 0]
-    assert o["workAfter"] == [2, 1, 1]
+    assert o["workAfter"] == [None, 1, 1]
     assert o["names"] == ["Mridhula R.", "Priya", "A member", "A member"]

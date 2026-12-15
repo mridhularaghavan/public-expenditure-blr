@@ -829,11 +829,16 @@ function pilotDraw(d) {
   const rateable = !!document.querySelector('.v2rate');
   // The ratings band (15 Dec 2026) takes the place of the Rate and Add a photo buttons.
   document.querySelectorAll('.v2rate, .v2photo').forEach(b => { b.hidden = true; });
-  const rv = (d.reviews || []), ps = d.photos || [], said = rv.find(x => x.text);
-  const score = rateable && d.count ? `<div class="v2bscore"><b>${d.avg}</b>${gold(Math.round(d.avg))}<p>${d.count} ${d.count === 1 ? 'rating' : 'ratings'}</p></div>` : '';
-  const quote = said ? `<p class="v2bq">“${esc(said.text)}”</p>`
-    : !rateable ? '<p class="v2bq v2bnone">Been here? Your photos help others see the work as it is today.</p>'
-    : !d.count ? '<p class="v2bq v2bnone">No ratings yet. Add yours.</p>' : '';
+  // Moderation (Mridhula, 16 Dec 2026): comments wait for a trusted editor; the average shows from
+  // d.need (3) ratings. Her wording for each state. Your own waiting rating shows "Pending review".
+  const rv = (d.reviews || []), ps = d.photos || [], said = rv.find(x => x.text && (!x.state || x.state === 'live'));
+  const RSTATE = { pending: 'Pending review', rejected: 'Not approved' };
+  const need = d.need || 3, ownSt = RSTATE[d.mineState] ? `<span class="v2pill">${RSTATE[d.mineState]}</span>` : '';
+  const score = rateable && d.avg != null ? `<div class="v2bscore"><b>${d.avg}</b>${gold(Math.round(d.avg))}<p>${d.count} ${d.count === 1 ? 'rating' : 'ratings'}</p></div>` : '';
+  const quote = !rateable ? (said ? `<p class="v2bq">“${esc(said.text)}”</p>` : '<p class="v2bq v2bnone">Been here? Your photos help others see the work as it is today.</p>')
+    : !d.count && !d.mine ? '<p class="v2bq v2bnone">No ratings yet. Be the first.</p>'
+    : d.avg == null ? `<p class="v2bq v2bnone">Rating shows after ${need} reviews (${d.count}/${need}).${ownSt ? ' Yours: ' + ownSt : ''}</p>`
+    : said ? `<p class="v2bq">“${esc(said.text)}”</p>` : ownSt ? `<p class="v2bq v2bnone">Yours: ${ownSt}</p>` : '';
   const n = rv.length || ps.length;
   const all = n ? `<button type="button" class="btn v2bmore" aria-expanded="${PILOT.all ? 'true' : 'false'}">${PILOT.all ? 'Show less' : 'View all ' + n}</button>` : '';
   const add = rateable ? `<button type="button" class="btn v2prim v2popen">${d.mine ? 'Edit your rating' : 'Add yours'}</button>`
@@ -844,7 +849,7 @@ function pilotDraw(d) {
     <figcaption><span class="v2pby">${esc(p.by)}</span>${p.status === 'pending' ? '<span class="v2pill">Waiting for review</span>' : p.status === 'flagged' ? '<span class="v2pill">Hidden, being checked</span>' : ''}
     ${p.mine ? `<button type="button" class="v2plink v2pdel" data-id="${esc(p.id)}">Delete</button>` : `<button type="button" class="v2plink v2pflag" data-id="${esc(p.id)}">Report photo</button>`}</figcaption></figure>`).join('');
   const asks = PHOTO_ASKS.slice(0, Math.max(0, 3 - ps.length)).map(([t, h]) => `<button type="button" class="v2padd">${icon('i-camera')}<b>${esc(t)}</b><span>${esc(h)}</span><em>Add a photo</em></button>`).join('');
-  const list = rv.length ? `<ul class="v2prv">${rv.map(x => `<li><p class="v2prh"><b>${esc(x.by)}</b>${x.mine ? '<span class="v2pyou">You</span>' : ''}</p>
+  const list = rv.length ? `<ul class="v2prv">${rv.map(x => `<li><p class="v2prh"><b>${esc(x.by)}</b>${x.mine ? '<span class="v2pyou">You</span>' : ''}${x.mine && RSTATE[x.state] ? `<span class="v2pill">${RSTATE[x.state]}</span>` : ''}</p>
       <p class="v2prm">${gold(x.n)}<span>${esc(RQ[1][x.n - 1] || '')}</span>${x.at ? `<span>${esc(when(x.at))}</span>` : ''}</p>${x.text ? `<p class="v2prt">${esc(x.text)}</p>` : ''}</li>`).join('')}</ul>` : '';
   box.innerHTML = `<div class="v2band${score ? '' : ' v2band0'}">${score}
       <div class="v2bmid"><h3 class="v2bhd">What people observed</h3>${quote}<div class="v2bbtn">${add}${all}</div></div>
@@ -899,7 +904,7 @@ function reviewClose() { const m = document.getElementById('v2rm'); if (m) m.hid
 async function reviewSend(n) {
   const m = reviewBox(); m.querySelector('.v2rsub').disabled = true;
   try { const d = await pilotPost('rate', { n, text: n ? m.querySelector('#v2rt').value : '' }); reviewClose(); pilotDraw(d);
-    pilotSay(n ? `Thank you. You rated it ${n} of 5.` : 'Your rating is taken back.'); }
+    pilotSay(!n ? 'Your rating is taken back.' : d.mineState === 'pending' ? `Thank you. You rated it ${n} of 5. It shows to others once a trusted editor approves your comment.` : `Thank you. You rated it ${n} of 5.`); }
   catch (x) { m.paint(); pilotSay(x.message); reviewClose(); }
 }
 // The photo is shrunk and saved again as a JPEG in the browser. That also drops

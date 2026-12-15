@@ -37,6 +37,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   | `crosswalk.py` | old ward (198/225/243) → 2025 ward, by polygon area; overlaps under 10 m wide excluded (xw-v2, 11 Dec 2026) |
   | `allocation.py` | where each rupee lands: ward share, city-wide office or unallocated (11 Dec 2026) |
   | `descriptions.py` | a work's display description: reuse, shorten or package; review status (11 Dec 2026) |
+  | `schemas/` | rules a new pull must pass before use: stop or flag, one file per kind of data; bills first (16 Dec 2026, `docs/schemas.md`) |
 - **Folder tidy-up:** plan and status in `docs/folder-structure.md`. Moves 1–2
   done; move 3: the 15 top-level build scripts moved to `ped/build/` on
   14 Dec 2026 (run as `python3 ped/build/<name>.py`; `python3 -m ped.build`
@@ -64,6 +65,21 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   - **Pilot ratings, remarks and photos (15 Dec 2026):** `mcp/pilot_sheet.gs`
     copies the pilot's history (Upstash `pilot:log`) into a "Pilot" tab of the
     same Google Sheet, one row per action, every 5 minutes. Read-only token.
+  - **Pilot moderation (16 Dec 2026, Mridhula).** Comments and photos wait for
+    a trusted editor (queue on `/account.html`; Approve / Reject, filter by
+    type). Stars with a comment wait with it; stars alone count at once. A
+    rejected comment takes its stars with it; the writer sees "Not approved".
+    Trusted editors' comments and photos show at once. A work shows its
+    average only from 3 counted ratings. Gemini marks abuse and translates
+    Kannada for the moderator; it never decides. Kannada comments are allowed.
+    Code: `web/api/_lib/pilot_store.mjs`, `remark_check.mjs`; test
+    `tests/test_moderation.py`.
+  - **Waitlist thank-you email (16 Dec 2026, Mridhula).** `mcp/waitlist_email.gs`
+    runs inside publicexpenditure2026@gmail.com, checks Upstash
+    `waitlist:emails` every 5 minutes (read-only token) and emails each new
+    person once. Gmail allows about 100 a day; the rest wait. Chosen over
+    Autosend (needs a domain we own) and a Gmail app password (a stored key
+    to the whole inbox).
   - **"Report an issue" messages (16 Dec 2026):** `mcp/reports_sheet.gs`
     copies Upstash `report:issues` into a "Reports" tab of the same Google
     Sheet, every 5 minutes. Read-only token. Holds senders' emails.

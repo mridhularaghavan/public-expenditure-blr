@@ -10,8 +10,9 @@
 //   POST /api/pilot?a=photo&job=J            body: the JPEG itself
 //   POST /api/pilot?a=flag        {id}       hide a live photo until reviewed
 //   POST /api/pilot?a=delete-photo {id}      your own (trusted editors: any)
-//   GET  /api/pilot?a=queue                  trusted editors: photos waiting
-//   POST /api/pilot?a=review   {id, ok}      trusted editors: approve or remove
+//   GET  /api/pilot?a=queue                  trusted editors: comments and photos waiting
+//   POST /api/pilot?a=review   {id, ok}      trusted editors: approve or remove a photo
+//   POST /api/pilot?a=review   {key, ok}     trusted editors: approve or reject a comment
 import { unsign, cookie, invited } from './_lib/session.mjs';
 import * as S from './_lib/pilot_store.mjs';
 
@@ -57,8 +58,8 @@ export default async function handler(req, res) {
     if (a === 'me' && !post) return send(res, 200, await S.me(email, trusted));
     if (a === 'work' && !post) { needJob(); return send(res, 200, await S.workSummary(job, email)); }
     if (a === 'queue' && !post) {
-      if (!trusted) return send(res, 403, { error: 'Only trusted editors review photos.' });
-      return send(res, 200, { photos: await S.queue(email) });
+      if (!trusted) return send(res, 403, { error: 'Only trusted editors review.' });
+      return send(res, 200, { items: await S.queue(email) });
     }
     if (!post) return send(res, 405, { error: 'Use POST.' });
     if (a === 'photo') {
@@ -67,14 +68,15 @@ export default async function handler(req, res) {
       return send(res, 200, { photo, ...(await S.workSummary(job, email)) });
     }
     const b = await jsonBody(req);
-    if (a === 'rate') { needJob(); await S.rate(email, job, b.n, b.text); return send(res, 200, await S.workSummary(job, email)); }
+    if (a === 'rate') { needJob(); await S.rate(email, job, b.n, b.text, trusted); return send(res, 200, await S.workSummary(job, email)); }
     if (a === 'name') { await S.setName(email, b.name, b.anon); return send(res, 200, await S.me(email, trusted)); }
     if (a === 'flag') { await S.flag(email, String(b.id || '')); return send(res, 200, { ok: true }); }
     if (a === 'delete-photo') { await S.deletePhoto(email, String(b.id || ''), trusted); return send(res, 200, { ok: true }); }
     if (a === 'review') {
-      if (!trusted) return send(res, 403, { error: 'Only trusted editors review photos.' });
-      await S.review(email, String(b.id || ''), !!b.ok);
-      return send(res, 200, { photos: await S.queue(email) });
+      if (!trusted) return send(res, 403, { error: 'Only trusted editors review.' });
+      if (b.key) await S.reviewComment(email, String(b.key), !!b.ok);
+      else await S.review(email, String(b.id || ''), !!b.ok);
+      return send(res, 200, { items: await S.queue(email) });
     }
     if (a === 'delete-account') { await S.deleteAccount(email); return send(res, 200, { ok: true }); }
     return send(res, 404, { error: 'Unknown action.' });
