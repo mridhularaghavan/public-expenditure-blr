@@ -70,6 +70,10 @@ Sizes (the agreed 8 Nov scale, `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5
   reference (`PED_City_to_Ward.html`). *Site: not yet* — no shadows today.
 - **Buttons:** rounded rectangles with a 1.5 px black outline. One filled
   (black) button for the main action in a block, such as "Report an issue".
+- **Back buttons: one look everywhere** (Mridhula, 16 Dec 2026). A white
+  button with the black Phosphor left arrow (fill weight), no words. The
+  words ("Back to the ward page") stay as its hover label and screen-reader
+  label. Code: `BACK_ARROW` in `web/fill_ours.py`.
 - **Borders:** 1 px light grey (`--line`). No heavy black borders on boxes
   (Mridhula, 12 Dec).
 - **Bands:** the yellow band at the top of a page holds the title.

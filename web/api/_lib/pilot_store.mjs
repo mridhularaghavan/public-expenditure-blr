@@ -289,13 +289,18 @@ export async function countUp(key, ttl) {
   return n;
 }
 
-export async function saveReport({ job, kind, text, page }) {
+// Every report carries the sender's email, so the team can reply (Mridhula, 16 Dec 2026).
+export const REPORT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export async function saveReport({ job, kind, text, page, email }) {
   job = String(job || '');
+  email = String(email || '').trim().toLowerCase();
+  if (email.length > 200 || !REPORT_EMAIL_RE.test(email)) throw new Bad('Enter your email address.');
   if (job && !JOB_RE.test(job)) throw new Bad('Unknown work.');   // no job: a report about another page
   if (!REPORT_KINDS.includes(kind)) throw new Bad('Choose what is wrong.');
   const t = cleanRemark(text).slice(0, MAX_REMARK);
   if (t.length < 5) throw new Bad('Tell us a little more.');
-  const row = { at: new Date().toISOString(), job, kind, text: t, page: String(page || '').slice(0, 200) };
+  const row = { at: new Date().toISOString(), job, kind, text: t, email, page: String(page || '').slice(0, 200) };
   await db('LPUSH', 'report:issues', JSON.stringify(row));
   await db('LTRIM', 'report:issues', 0, LOG_KEEP - 1);
   return row;

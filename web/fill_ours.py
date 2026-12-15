@@ -416,6 +416,11 @@ for w in works:
 assert len(list(WD.glob('*.json'))) == NW
 
 rep("k.sec=r[11];return k})", "k.sec=r[11];k.key=r[12];k.pl=r[13]||[];return k})")
+# Every back button is the black Phosphor arrow, words kept as its label (Mridhula, 16 Dec 2026; DESIGN.md)
+BACK_ARROW = ('<svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" style="display:block">'
+              '<path d="M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z"/></svg>')
+rep('<button class="btn sm dsx" type="button" id="dsx">Back to the ward page</button>',
+    '<button class="btn sm dsx" type="button" id="dsx" aria-label="Back to the ward page" title="Back to the ward page">' + BACK_ARROW + '</button>')
 # the panel again, with our page inside instead of the old app
 rep('<div class="fbm" id="fbm"', '<div class="wpanel" id="wpanel" hidden role="dialog" aria-modal="true" aria-labelledby="wpt">\n'
     '  <div class="wpbar"><button class="btn sm wpx" type="button" id="wpx" aria-label="Back to the tenders" title="Back to the tenders"><svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" style="display:block"><path d="M224,128a8,8,0,0,1-8,8H120v64a8,8,0,0,1-13.66,5.66l-72-72a8,8,0,0,1,0-11.32l72-72A8,8,0,0,1,120,56v64h96A8,8,0,0,1,224,128Z"/></svg></button><div class="wpm"><span id="wpj"></span><b id="wpt"></b></div></div>\n'
@@ -756,7 +761,8 @@ function render2(w) {
         <option value="contractor">Wrong contractor or tender</option><option value="document">A document is wrong or missing</option>
         <option value="other">Something else</option></select></label>
       <label>What should we check?<textarea name="text" rows="4" maxlength="500" required placeholder="For example: the bill date here does not match the work order"></textarea></label>
-      <p class="v2rnote">We save your report with job number <span style="white-space:nowrap">${esc(w.job)}</span>. We do not save your name or contact details.</p>
+      <label>Your email<input type="email" name="email" maxlength="200" autocomplete="email" required></label>
+      <p class="v2rnote">We save your report with job number <span style="white-space:nowrap">${esc(w.job)}</span>. We save your email only to reply to this report.</p>
       <div class="v2rbtns"><button type="submit" class="btn v2prim">Send report</button><button type="button" class="btn v2rcancel">Cancel</button></div>
       <p class="v2rmsg" role="status"></p>
     </form>
@@ -934,10 +940,12 @@ document.addEventListener('submit', async e => {
   const kind = f.kind.value, text = f.text.value.trim();
   if (!kind) { msg.textContent = 'Choose what is wrong.'; f.kind.focus(); return; }
   if (text.length < 5) { msg.textContent = 'Tell us a little more.'; f.text.focus(); return; }
+  const email = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); return; }
   send.disabled = true; msg.textContent = 'Sending…';
   try {
     const r = await fetch('/api/report', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ job: decodeURIComponent(location.hash.slice(1)), kind, text, page: location.pathname + location.hash }) });
+      body: JSON.stringify({ job: decodeURIComponent(location.hash.slice(1)), kind, text, email, page: location.pathname + location.hash }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'Your report could not be saved. Try again.');
     f.reset(); msg.textContent = 'Thank you. Your report is saved. Our team will check it.';
@@ -1043,8 +1051,8 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   'html .v2grid button.btn.v2prim{background:#0B0F14!important;color:#fff!important;border:1.5px solid #0B0F14!important}html .v2grid button.btn.v2prim .ico{color:#fff!important;fill:none}'
   '.v2rform{display:grid;gap:12px;margin:12px 0 6px;padding:16px;background:var(--paper);border-radius:12px}.v2rform[hidden]{display:none}'
   '.v2rform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}'
-  '.v2rform select,.v2rform textarea{font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}'
-  '.v2rform textarea{resize:vertical}.v2rform select:focus,.v2rform textarea:focus{outline:2px solid var(--ink);border-color:var(--ink)}'
+  '.v2rform select,.v2rform textarea,.v2rform input{font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}'
+  '.v2rform textarea{resize:vertical}.v2rform select:focus,.v2rform textarea:focus,.v2rform input:focus{outline:2px solid var(--ink);border-color:var(--ink)}'
   '.v2rnote{margin:0!important;font-size:12.5px!important;color:var(--muted)}.v2rbtns{display:flex;gap:8px;flex-wrap:wrap}'
   '.v2rmsg{margin:0!important;font-size:14px!important;color:var(--ink)}.v2rmsg:empty{display:none}'
   '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
@@ -1796,7 +1804,8 @@ REPORT_UI = r'''
 <option value="contractor">Wrong contractor or tender</option><option value="document">A document is wrong or missing</option>
 <option value="other">Something else</option></select></label>
 <label>What should we check?<textarea name="text" rows="4" maxlength="500" placeholder="For example: the bill date here does not match the work order"></textarea></label>
-<p class="pedrepfine">We do not save your name or contact details.</p>
+<label>Your email<input type="email" name="email" maxlength="200" autocomplete="email" required></label>
+<p class="pedrepfine">We save your email only to reply to this report.</p>
 <p class="pedrepmsg" role="status"></p>
 <div class="pedrepbtn"><button type="button" class="pedrepx">Cancel</button><button type="submit" class="pedreps">Send report</button></div>
 </form></div>
@@ -1805,8 +1814,8 @@ REPORT_UI = r'''
 .pedrepbox{background:#fff;width:100%;max-width:460px;border-radius:14px;padding:22px 22px 18px;display:grid;gap:12px;font-family:Raleway,Arial,sans-serif;color:#0E0F0F;text-align:left}
 .pedrepbox h3{margin:0;font-size:20px;font-weight:700}.pedrepsub{margin:-6px 0 0;font-size:13px;color:#5C5F57}
 .pedrepbox label{display:grid;gap:6px;font-size:14px;font-weight:600}
-.pedrepbox select,.pedrepbox textarea{font:inherit;font-weight:400;font-size:15px;color:#0E0F0F;background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}
-.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
+.pedrepbox select,.pedrepbox textarea,.pedrepbox input{font:inherit;font-weight:400;font-size:15px;color:#0E0F0F;background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}
+.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus,.pedrepbox input:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
 .pedrepfine{margin:0;font-size:12.5px;color:#5C5F57}.pedrepmsg{margin:0;font-size:14px}.pedrepmsg:empty{display:none}
 .pedrepbtn{display:flex;justify-content:flex-end;gap:8px}
 .pedrepbtn button{font:700 14px Raleway,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid #0E0F0F;background:#fff;color:#0E0F0F;cursor:pointer}
@@ -1831,9 +1840,11 @@ REPORT_UI = r'''
     var k=f.kind.value,t=f.text.value.trim(),b=f.querySelector('.pedreps');
     if(!k){msg.textContent='Choose what is wrong.';f.kind.focus();return}
     if(t.length<5){msg.textContent='Tell us a little more.';f.text.focus();return}
+    var em=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Enter your email address.';f.email.focus();return}
     b.disabled=true;msg.textContent='Sending…';
     fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},
-      body:JSON.stringify({job:job,kind:k,text:t,page:location.pathname+location.hash})})
+      body:JSON.stringify({job:job,kind:k,text:t,email:em,page:location.pathname+location.hash})})
     .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Your report could not be saved. Try again.')})})
     .then(function(){f.reset();msg.textContent='Thank you. Your report is saved. Our team will check it.';setTimeout(close,1800)})
     .catch(function(x){msg.textContent=x.message})

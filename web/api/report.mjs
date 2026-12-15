@@ -1,6 +1,7 @@
-// POST /api/report  { job, kind, text, page }   "Report an issue", on every page (job only on work pages).
+// POST /api/report  { job, kind, text, page, email }   "Report an issue", on every page (job only on work pages).
 // Public: no sign-in (web/middleware.ts). Limits per address and per day, like the
-// Ask page. Phones and emails are masked before saving. No name, no address kept.
+// Ask page. The sender's email is required and saved, to reply (16 Dec 2026).
+// Phones and emails typed in the text are masked. No name, no address kept.
 // Rules and storage: api/_lib/pilot_store.mjs (saveReport).
 import { createHash } from 'node:crypto';
 import { saveReport, countUp, Bad, REPORTS_PER_HOUR, REPORTS_PER_DAY } from './_lib/pilot_store.mjs';
@@ -31,7 +32,7 @@ export default async function handler(req, res) {
   try {
     if (await countUp(who, 3600) > REPORTS_PER_HOUR) return send(res, 429, { error: 'Too many reports from here. Try again in an hour.' });
     if (await countUp(day, 2 * 86400) > REPORTS_PER_DAY) return send(res, 429, { error: 'We have too many reports today. Try again tomorrow.' });
-    await saveReport({ job: b.job, kind: b.kind, text: b.text, page: b.page });
+    await saveReport({ job: b.job, kind: b.kind, text: b.text, page: b.page, email: b.email });
     return send(res, 200, { ok: true });
   } catch (e) {
     if (e instanceof Bad) return send(res, 400, { error: e.message });
