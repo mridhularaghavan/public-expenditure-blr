@@ -7,6 +7,8 @@ Shape of a pull (as pipeline/pay_aug_oct26/payments_aug_oct26.json):
 Limits agreed with Mridhula, 16 Dec 2026. Values seen in the Aug-Oct 2026
 pull (1,879 bills): largest bill Rs 21.9 cr; oldest bill date 2020-08-19;
 20 job numbers start with "o"; one bill's nett is Rs 1 off gross - deduction.
+A minus deduction is a flag, not a stop (Mridhula, 16 Dec 2026; first seen on
+123-25-000009, paid 6 Nov 2026).
 """
 from __future__ import annotations
 
@@ -90,8 +92,10 @@ def check(pull: dict) -> Report:
                 stop(i, f, f"not a whole number of rupees: {v!r}")
         if _int(g) and g <= 0:
             stop(i, "gross_rs", f"zero or less: {g}")
-        if _int(g) and _int(d) and (d < 0 or d > g):
-            stop(i, "deduction_rs", f"below zero or above the bill: {d} of {g}")
+        if _int(g) and _int(d) and d > g:
+            stop(i, "deduction_rs", f"above the bill: {d} of {g}")
+        if _int(d) and d < 0:   # money handed back, e.g. a released deposit (Mridhula, 16 Dec 2026)
+            flag(i, "deduction_rs", f"below zero, paid more than the bill: {d}")
         if _int(g) and g > FLAG_GROSS_OVER_RS:
             flag(i, "gross_rs", f"over Rs 100 cr: {g}")
         if all(map(_int, (g, d, n))) and abs(g - d - n) > NETT_TOLERANCE_RS:

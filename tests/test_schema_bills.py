@@ -34,7 +34,6 @@ def test_o_prefix_and_missing_bill_date_allowed():
     ({"gross_rs": 1000.5}, "gross_rs"),
     ({"gross_rs": 0, "deduction_rs": 0, "nett_rs": 0}, "gross_rs"),
     ({"deduction_rs": 2000}, "deduction_rs"),
-    ({"deduction_rs": -1}, "deduction_rs"),
     ({"rtgs_date": "2026-12-01"}, "rtgs_date"),
     ({"rtgs_date": "2026-02-30"}, "rtgs_date"),
     ({"br_date": "2026-10-06"}, "br_date"),
@@ -70,6 +69,7 @@ def test_same_bill_id_twice_stops():
     ({"gross_rs": 100 * 10**7 + 1, "deduction_rs": 0, "nett_rs": 100 * 10**7 + 1}, "gross_rs"),
     ({"nett_rs": 899}, "nett_rs"),
     ({"br_date": "2014-12-31"}, "br_date"),
+    ({"deduction_rs": -100, "nett_rs": 1100}, "deduction_rs"),
 ])
 def test_flags_pass_but_are_listed(change, field):
     r = one(**change)

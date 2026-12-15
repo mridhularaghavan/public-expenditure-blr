@@ -1,0 +1,75 @@
+2026-10-01: 0 bills
+  2026-10-02: server said {'rError': 'pg_query(): Cannot set connection to blocking mode'}; retry
+2026-10-02: 0 bills
+2026-10-03: 0 bills
+2026-10-04: 0 bills
+2026-10-05: 3 bills
+2026-10-06: 0 bills
+2026-10-07: 0 bills
+2026-10-08: 7 bills
+2026-10-09: 0 bills
+2026-10-10: 0 bills
+2026-10-11: 0 bills
+2026-10-12: 61 bills
+2026-10-13: 17 bills
+2026-10-14: 61 bills
+2026-10-15: 113 bills
+2026-10-16: 145 bills
+2026-10-17: 54 bills
+2026-10-18: 0 bills
+2026-10-19: 56 bills
+2026-10-20: 0 bills
+2026-10-21: 0 bills
+2026-10-22: 18 bills
+2026-10-23: 24 bills
+2026-10-24: 0 bills
+2026-10-25: 0 bills
+2026-10-26: 0 bills
+2026-10-27: 26 bills
+2026-10-28: 24 bills
+2026-10-29: 32 bills
+2026-10-30: 26 bills
+2026-10-31: 0 bills
+2026-11-01: 0 bills
+2026-11-02: 42 bills
+2026-11-03: 67 bills
+2026-11-04: 29 bills
+2026-11-05: 18 bills
+2026-11-06: 31 bills
+2026-11-07: 43 bills
+2026-11-08: 0 bills
+2026-11-09: 8 bills
+2026-11-10: 0 bills
+2026-11-11: 29 bills
+2026-11-12: 48 bills
+2026-11-13: 84 bills
+2026-11-14: 0 bills
+2026-11-15: 0 bills
+2026-11-16: 8 bills
+2026-11-17: 35 bills
+2026-11-18: 18 bills
+2026-11-19: 23 bills
+2026-11-20: 4 bills
+2026-11-21: 9 bills
+2026-11-22: 0 bills
+2026-11-23: 4 bills
+2026-11-24: 8 bills
+2026-11-25: 1 bills
+2026-11-26: 9 bills
+2026-11-27: 0 bills
+2026-11-28: 0 bills
+2026-11-29: 0 bills
+2026-11-30: 1 bills
+1186 rows: 1 stop, 0 flag
+  STOP row 852 deduction_rs: below zero or above the bill: -65600 of 841007
+Traceback (most recent call last):
+  File "/Users/mridhula/Projects/public-expenditure-blr/public-expenditure/pipeline/pay_oct_nov26/pull.py", line 106, in <module>
+    {"pull": cmd_pull, "compare": cmd_compare}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/mridhula/Projects/public-expenditure-blr/public-expenditure/pipeline/pay_oct_nov26/pull.py", line 71, in cmd_pull
+    require(rep)                                      # any stop: raise, save nothing
+    ~~~~~~~^^^^^
+  File "/Users/mridhula/Projects/public-expenditure-blr/public-expenditure/ped/schemas/__init__.py", line 42, in require
+    raise SchemaError(report.summary())
+ped.schemas.SchemaError: 1186 rows: 1 stop, 0 flag
+  STOP row 852 deduction_rs: below zero or above the bill: -65600 of 841007

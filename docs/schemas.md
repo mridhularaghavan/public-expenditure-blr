@@ -19,7 +19,7 @@ Source: the IFMS citizen page, https://accounts.bbmp.gov.in/vssWB/, by payment d
 | `name_of_work` | Title of the work | Empty | — |
 | `contractor` | Contractor name (code and name) | Empty, or holds a phone number or email | — |
 | `gross_rs` | Bill amount, whole rupees | Not a whole number, or zero or less | Over ₹100 cr |
-| `deduction_rs` | Deductions, whole rupees | Not a whole number, below zero, or more than the bill | — |
+| `deduction_rs` | Deductions, whole rupees | Not a whole number, or more than the bill | Below zero: paid more than the bill, e.g. a deposit handed back (changed from stop, 16 Dec 2026) |
 | `nett_rs` | Amount paid, whole rupees | Not a whole number | Not bill minus deduction |
 | `rtgs_date` | Paid date | Not a real date, or outside the dates pulled | — |
 | `rtgs_number` | Payment reference | Missing | — |
