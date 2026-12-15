@@ -1854,12 +1854,13 @@ for name in ('index.html', 'work.html'):
 
 # ---------- 24. Top navigation (Mridhula, 15 Dec 2026) ----------
 # Header: the site name links home; Change ward, Data Sources, Report an issue.
-# On phones the links fold into a Menu button. The beta note stays, under the links.
+# On phones the links fold into a Menu button. The beta note sits on top, above the links (Mridhula, 16 Dec 2026).
 # Runs last, on the finished page. Words only reused from the site; nothing new is said.
 page = (HERE / 'index.html').read_text(encoding='utf8')
 OLD_BETA = ('<div class="betab" role="note"><div class="betai"><p><b>Beta version.</b> The data shown here is under review.</p>'
             '<a class="pwlink" id="dsopen" href="#ds-method">Data Sources</a></div></div>')
-NAV = ('<div class="betab"><nav class="pnav" aria-label="Main"><div class="pnavi">'
+NAV = ('<div class="betab"><div class="betai" role="note"><p><b>Beta version.</b> The data shown here is under review.</p></div>'
+       '<nav class="pnav" aria-label="Main"><div class="pnavi">'
        '<a class="pnb" href="/" data-r>Public Works Bengaluru</a>'
        '<button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button>'
        '<ul class="pnl" id="pnl">'
@@ -1867,7 +1868,7 @@ NAV = ('<div class="betab"><nav class="pnav" aria-label="Main"><div class="pnavi
        '<li><a class="pwlink" id="dsopen" href="#ds-method">Data Sources</a></li>'
        '<li><a href="#report" data-report="">Report an issue</a></li>'
        '</ul></div></nav>'
-       '<div class="betai" role="note"><p><b>Beta version.</b> The data shown here is under review.</p></div></div>')
+       '</div>')
 page = rep(OLD_BETA, NAV, text=page)
 
 NAV_UI = r'''
