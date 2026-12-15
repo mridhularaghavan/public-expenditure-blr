@@ -760,7 +760,7 @@ function render2(w) {
       <div class="v2rbtns"><button type="submit" class="btn v2prim">Send report</button><button type="button" class="btn v2rcancel">Cancel</button></div>
       <p class="v2rmsg" role="status"></p>
     </form>
-    <p class="v2sah"><a href="https://support.bbmpgov.in/ehelpline/CitizensCreateTickets.aspx" target="_blank" rel="noopener">Report on Sahaaya (1533)</a> about the work itself.</p></div>`;
+    <p class="v2sah">Report on Sahaaya (1533) about the work itself.</p></div>`;
   return phead(`<header class="storyhead"><p class="kick">Job ${esc(w.job)} · ${esc(w.contractor || 'contractor not named')}</p><h1>${esc((w.lake ? w.lake + ': ' : '') + w.title)}</h1>
       <div class="chips">${catChip(cat)}<span class="st ${w.status === 'paid' ? 'run' : 'fin'}"><i></i>${esc(STL3[w.status] || '')}</span></div></header>`, 'workband')
     + `<section class="page wrap"><div class="inner"><div class="v2grid">
@@ -1902,6 +1902,8 @@ NAV_UI = r'''
   document.addEventListener('click',function(e){if(!nav.contains(e.target))shut()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
   document.getElementById('pnchg').addEventListener('click',function(e){e.preventDefault();document.getElementById('topchg').click()});
+  // a work page's header links here for Data Sources (section 25)
+  if(location.hash==='#ds-method')setTimeout(function(){document.getElementById('dsopen').click()},300);
 })();
 </script>
 '''
@@ -1938,6 +1940,24 @@ WH = rep('href="img/favicon-', 'href="/img/favicon-', n=WH.count('href="img/favi
 WH = rep('href="account.html"', 'href="/account.html"', text=WH)
 WH = rep('href="${esc(v.xlsx)}"', 'href="${esc(v.xlsx.replace(/^\\/?/, \'/\'))}"', text=WH)
 assert 'location.hash.slice(1)' in WH and WH.count('WKEY()') == 7
+# Opened at its own address (not in a ward page's panel), the work page shows the site's header and beta
+# note (section 24's NAV and styles), so it is not bare (Mridhula, 15 Dec 2026). Same words; Change ward is
+# left out (it belongs to a ward page); Data Sources opens the home page's Data Sources.
+SOLO_NAV = (NAV.replace(' data-r>', '>').replace('<li class="pnchg"><a href="/" id="pnchg">Change ward</a></li>', '')
+            .replace('href="#ds-method"', 'href="/#ds-method"'))
+assert SOLO_NAV != NAV and 'pnchg' not in SOLO_NAV
+SOLO_CSS = '\n'.join(l for l in css.replace('<style>', '').splitlines() if 'topchg' not in l)
+SOLO = ('<style>.betab{display:none}html.solo .betab{display:block;position:sticky;top:0;z-index:7000;background:#FFF5BF;'
+        'color:#0B0F14;border-bottom:1px solid #EADB8A}html.solo .betai{max-width:1180px;margin:0 auto;font-size:14px}'
+        'html.solo .betai p{margin:0;line-height:1.4}' + SOLO_CSS.strip() + '\n'
+        '<script>(function(){if(window.top!==window)return;document.documentElement.classList.add("solo");'
+        'document.addEventListener("DOMContentLoaded",function(){document.body.insertAdjacentHTML("afterbegin",' + json.dumps(SOLO_NAV) + ');'
+        'var nav=document.querySelector(".pnav"),btn=nav.querySelector(".pnm");function shut(){nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}'
+        'btn.addEventListener("click",function(e){e.stopPropagation();var o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});'
+        'document.addEventListener("click",function(e){if(!nav.contains(e.target))shut()});'
+        'document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()})})})();</script>\n')
+assert WH.count('</head>') == 1
+WH = WH.replace('</head>', SOLO + '</head>')
 (HERE / 'work.html').write_text(WH, encoding='utf8')
 
 page = (HERE / 'index.html').read_text(encoding='utf8')

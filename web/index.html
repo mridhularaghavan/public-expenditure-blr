@@ -3920,6 +3920,8 @@ function bh(){var b=document.querySelector('.betab');if(b)document.documentEleme
   document.addEventListener('click',function(e){if(!nav.contains(e.target))shut()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
   document.getElementById('pnchg').addEventListener('click',function(e){e.preventDefault();document.getElementById('topchg').click()});
+  // a work page's header links here for Data Sources (section 25)
+  if(location.hash==='#ds-method')setTimeout(function(){document.getElementById('dsopen').click()},300);
 })();
 </script>
 </body>
