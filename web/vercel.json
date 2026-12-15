@@ -20,6 +20,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/work/:key",
+      "destination": "/work.html"
+    },
+    {
       "source": "/wiki",
       "destination": "/wiki/index.html"
     },

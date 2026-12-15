@@ -48,7 +48,11 @@ def cr(rs):
 # ---------- 1. per-work data: our works (N12a) replace her 4,302 ----------
 m = re.search(r'(<script id="pdata" type="application/json">)(.*?)(</script>)', s, re.S)
 D = json.loads(m.group(2))
-wjob = {w[0]: i for i, w in enumerate(D['W'])}  # her mapped works (geometry)
+# No map geometry from her design file (Mridhula, 15 Dec 2026): her 101 mapped works (lines, points, photo
+# spots, areas) are dropped. Works are drawn only from the Road History stretches we read ourselves
+# (data/latest/09_road_segments.csv, draw_on_map = yes), section 21 (PX).
+D['W'], D['Wx'], D['wpl'] = [], {}, {}
+wjob = {}
 
 works = [json.loads(Path(f).read_text()) for f in sorted(glob.glob(str(SITE / 'work/*.json')))]
 # Display descriptions (CONTEXT.md publication step 6, Mridhula 11 Dec 2026): the site shows a work's short
@@ -1485,22 +1489,28 @@ rep("<b>₹'+(CB[c[0]]||0).toLocaleString('en-IN')+' cr</b>",
 rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.vfy{display:inline-flex;vertical-align:-2px;margin-left:5px}.vfy svg{display:block}')
 
+rep("function wkGeo(k){var o={l:[],p:[],c:[]};if(!k.s)return o;",
+    "function wkGeo(k){var o={l:[],p:[],c:[]};var px=typeof PX!=='undefined'&&PX[k.key];if(px)px.g.forEach(function(q){o.l.push([[q[0],q[1]],[q[2],q[3]]])});if(!k.s)return o;")
 # ---------- 21. PROTOTYPE for review, Ward 35 Garudachar Palya only (Mridhula, 11 Dec 2026) ----------
 # Piloted on Garudachar Palya (Ward 35); on every ward from 12 Dec 2026 (Mridhula). (a) "Works associated with
 # this ward" is split into Primary ward works and Additional works, each with a subtotal of the works on the tab
 # shown (it equals the card's headline only when all of a ward's works sit on one tab), 5 works shown per group. (b) The work's Road History segments (data/latest/09_road_segments.csv,
-# draw_on_map = yes) are drawn on the map, for the two demo wards only (LINEW): the live map has no geometry for
+# draw_on_map = yes) are drawn on the map for checked works only (two demo wards and 040-23-000011, 15 Dec 2026); her design's geometry is dropped (section 1). The live map had no geometry for
 # their works. (b2) One line under the ward name names the old wards that make up this ward. (c) A map tap on, or
 # within 12 px of, a work line opens a place card and highlights its row (no row details, no zoom); the card's link
 # opens the work's page. A row click pans and opens the card. Hired labour, vehicles and tankers get no stars.
 import csv as _csv  # noqa: E402
 PW = sorted(gu.values())  # every ward
-LINEW = ['East-35', 'Central-4']  # Garudachar Palya, Sampangirama Nagar: Road History lines on the map
-PX = {fw[r[0]][12]: {'g': []} for u in LINEW for r in ww.get(u, [])}
+# Road History lines on the map (Mridhula, 15 Dec 2026): only works a person has checked. The rows are
+# "AI read, rule checked" and PRINCIPLES.md D6 holds model output until reviewed, so the other ~825 wait.
+# Checked so far: the works of the two demo wards (live before 15 Dec) and 040-23-000011 (against its sheet).
+LINEW = ['East-35', 'Central-4']  # Garudachar Palya, Sampangirama Nagar
+SITEK = {fw[r[0]][12] for u in LINEW for r in ww.get(u, [])} | {'040-23-000011'}
+PX = {}
 for r_ in _csv.DictReader(open(HERE / 'data/latest/09_road_segments.csv', encoding='utf8')):
     k_ = r_['work_key'].replace('~', '_')
-    if k_ in PX and r_['draw_on_map'] == 'yes':
-        PX[k_]['g'].append([round(float(r_[c]), 6) for c in ('start_lat', 'start_lon', 'end_lat', 'end_lon')])
+    if k_ in SITEK and r_['draw_on_map'] == 'yes':
+        PX.setdefault(k_, {'g': []})['g'].append([round(float(r_[c]), 6) for c in ('start_lat', 'start_lon', 'end_lat', 'end_lon')])
 # old wards under each ward: one decimal, so small pieces (0.5%) do not round to 0; slivers under 0.1% of the
 # old ward that give no work left out, and strips the 10 m rule excludes (they carry no money)
 POW = {u_.lower(): [] for u_ in PW}
@@ -1903,3 +1913,48 @@ i = page.rindex('</body>')
 page = page[:i] + '<script>' + js + page[i:]
 (HERE / 'index.html').write_text(page, encoding='utf8')
 print('index.html: top navigation')
+
+# ---------- 25. A work's own address: /work/<job number> (Mridhula, 15 Dec 2026, option A) ----------
+# Like a ward (/west/nelagadaranahalli), each work gets an address of its own:
+# /work/020-25-000001. Two works share some job numbers (one per old ward map); their
+# address adds the map: /work/001-23-000001-198 (file work/001-23-000001_198.json).
+# vercel.json sends /work/<key> to work.html. On a ward page the work still opens in
+# its panel, but the address bar now shows the work's address; Back or the close
+# button returns to the ward's address. Inside the panel the work still comes by #<key>.
+WKEY_JS = (
+    "// A work's address: /work/<key> on its own, #<key> inside the ward page's panel.\n"
+    "function WKEY() { const m = location.pathname.match(/^\\/work\\/([^\\/]+?)\\/?$/);"
+    " if (m) return decodeURIComponent(m[1]).replace(/^(\\d{3}-\\d{2}-\\d{6})-(\\d{3})$/, '$1_$2');"
+    " return decodeURIComponent(location.hash.slice(1)); }\nwindow.WKEY = WKEY;\n")
+WH = (HERE / 'work.html').read_text(encoding='utf8')
+WH = rep("if(!j&&/work\\.html$/.test(location.pathname))j=decodeURIComponent(location.hash.slice(1));",
+         "if(!j&&window.WKEY)j=WKEY();", text=WH)
+WH = rep('decodeURIComponent(location.hash.slice(1))', 'WKEY()', n=5, text=WH)
+WH = rep("const main = document.getElementById('main'), cache = {};",
+         WKEY_JS + "const main = document.getElementById('main'), cache = {};", text=WH)
+# the page is also served at /work/<key>: its own files need addresses from the site root
+WH = rep("fetch('work/' + encodeURIComponent(key)", "fetch('/work/' + encodeURIComponent(key)", text=WH)
+WH = rep('href="img/favicon-', 'href="/img/favicon-', n=WH.count('href="img/favicon-'), text=WH)
+WH = rep('href="account.html"', 'href="/account.html"', text=WH)
+WH = rep('href="${esc(v.xlsx)}"', 'href="${esc(v.xlsx.replace(/^\\/?/, \'/\'))}"', text=WH)
+assert 'location.hash.slice(1)' in WH and WH.count('WKEY()') == 7
+(HERE / 'work.html').write_text(WH, encoding='utf8')
+
+page = (HERE / 'index.html').read_text(encoding='utf8')
+page = rep("pn.hidden=false;document.documentElement.classList.add('wpon');document.getElementById('wpx').focus()};",
+    "pn.hidden=false;document.documentElement.classList.add('wpon');document.getElementById('wpx').focus();\n"
+    "  var P='/work/'+encodeURIComponent(key.replace(/_(\\d{3})$/,'-$1'));\n"
+    "  if(location.pathname!==P){if(!/^\\/work\\//.test(location.pathname))wardP=location.pathname;try{history.pushState({pedw:[key,j,nm]},'',P)}catch(e){}}};\n"
+    " var wardP=null,skip=false;\n"
+    " function hide(){pn.hidden=true;document.documentElement.classList.remove('wpon')}\n"
+    " window.wpRoute=function(){if(skip){skip=false;return true}var st=history.state&&history.state.pedw;\n"
+    "  if(/^\\/work\\//.test(location.pathname)&&st){openWork(st[0],st[1],st[2]);return true}\n"
+    "  if(!pn.hidden){hide();return location.pathname===wardP}return false};",
+    text=page)
+page = rep("function close(){pn.hidden=true;document.documentElement.classList.remove('wpon');if(last&&last.focus)last.focus()}",
+    "function close(){hide();if(last&&last.focus)last.focus();\n"
+    "  if(/^\\/work\\//.test(location.pathname)){if(history.state&&history.state.pedw){skip=true;history.back()}else try{history.replaceState(null,'',wardP||'/')}catch(e){}}}",
+    text=page)
+page = rep("function route(){var p=", "function route(){if(window.wpRoute&&wpRoute())return;var p=", text=page)
+(HERE / 'index.html').write_text(page, encoding='utf8')
+print('index.html, work.html: works have their own address, /work/<job number>')
