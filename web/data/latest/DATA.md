@@ -6,7 +6,7 @@ Bengaluru (28 assembly constituencies, five city corporations).
 - **Private.** This repo is private. Do not share these files outside the team.
 - **Generated.** This file is written by `pipeline/build_data_md.py` from
   [`datapackage.json`](datapackage.json). Edit that file, not this one.
-- **Built:** 2026-11-19. Version tag `data-2026-11-19`.
+- **Built:** 2026-12-11. Version tag `data-2026-12-11`.
 - **Quoted numbers come from [`NUMBERS.md`](../docs/NUMBERS.md) only.** Row counts
   below describe files. They are not figures to quote.
 
@@ -1148,7 +1148,7 @@ Internal working files. They feed the files above. Not public-ready.
 
 ## Refresh
 
-From `ped-map`, in this order:
+From `public-expenditure`, in this order:
 
 1. New source files → re-run `python3 pipeline/data_manifest.py`.
 2. Rebuild the site data (`build_site.py` and the other `build_*.py`).

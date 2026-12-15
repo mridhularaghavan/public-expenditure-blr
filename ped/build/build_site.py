@@ -728,7 +728,7 @@ def main():
         period, dlp_len = None, None
         if sector == "roads":
             # not the consultant's agreement; a hand reading wins (ped/evidence.py)
-            x, human_on = evidence.agreement(ag, j)
+            x, human_on = evidence.agreement(ag, j, key)
             if x:
                 human = corrections.is_hand(s(x.get("read_by")))
                 period, dlp_len = s(x.get("completion_period")), s(x.get("defect_liability_period"))

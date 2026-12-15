@@ -91,11 +91,15 @@ def work_order(wo: dict, job: str, consultant_orders: set):
     return got[0] if got else None
 
 
-def agreement(ag: dict, job: str) -> tuple:
+def agreement(ag: dict, job: str, key: str | None = None) -> tuple:
     """(agreement read, date of a hand reading or None). Not the consultant's;
-    a hand reading wins and borrows the file name from the model's read."""
+    a hand reading wins and borrows the file name from the model's read.
+    key = "job~scheme" for a twin work: its own agreement only."""
     got = [x for x in first_read(ag, job, ["agreement_date"])
            if not is_consultant_report(x.get("work_name_on_page"))]
+    got, twin_on = corrections.twin_agreement(got, job, key or job)
+    if twin_on:
+        return got[0], twin_on
     got, human_on = corrections.prefer_hand_reading(got, s)
     return (got[0] if got else None), human_on
 

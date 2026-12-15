@@ -10,7 +10,8 @@ turns the fix off by itself.
 
 Kinds (data/corrections/<kind>_corrections.json):
   cc         completion certificate: completion date and costs, by job
-  agreement  agreement (WO-6): a full hand reading, by job
+  agreement  agreement (WO-6): a full hand reading, by job; for a job
+             number used by two works, by work key (job~scheme) and file
   origin     sanction "who asked for it": a wrong group, by job and file
   amount     timeline amounts read 100x too high, by work key and event
 
@@ -103,6 +104,36 @@ def agreement_rows(jobs, fixes: dict | None = None) -> dict:
                   "tender_notification_number": c.get("tender_notification_number"),
                   "read_by": "human, 2026-09-24 (wins over model rows)"}
             for job, c in fixes.items() if job in jobs}
+
+
+def twin_agreement(rows: list, job: str, key: str, fixes: dict | None = None) -> tuple[list, str | None]:
+    """One job number, two works (key "job~scheme"). A hand reading keyed by
+    work key names the agreement file that belongs to that work. That work
+    keeps only that file, with the hand values; the other twin drops it.
+    The fix applies only while the model still reads the 'was' value.
+    Returns (rows, date of the hand reading or None)."""
+    fixes = load("agreement") if fixes is None else fixes
+    human_on = None
+    for wk, fx in fixes.items():
+        if "~" not in wk or wk.split("~")[0] != job or "~" not in key:
+            continue
+        f = fx["file"]
+        was = (fx.get("was") or {}).get("agreement_value")
+        hit = [x for x in rows if x.get("filename") == f
+               and (was is None or str(x.get("agreement_value")).split(".")[0] == str(was))]
+        if not hit:
+            continue
+        if key != wk:
+            rows = [x for x in rows if x.get("filename") != f]
+            continue
+        rows = [{**hit[0], "agreement_no": fx.get("agreement_no"),
+                 "agreement_date": fx.get("agreement_date"),
+                 "agreement_value": fx.get("contract_value"),
+                 "rate_vs_estimate": fx.get("rate_vs_estimate"),
+                 "contractor_name": fx.get("contractor"),
+                 "read_by": _human(fx.get("read_on"))}]
+        human_on = fx.get("read_on")
+    return rows, human_on
 
 
 def prefer_hand_reading(rows: list, filled) -> tuple[list, str | None]:

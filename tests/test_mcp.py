@@ -518,7 +518,8 @@ def test_work_record_lists_only_documents_we_read(work):
     import csv
     tl = [r for r in csv.DictReader(open(REPO / "web" / "data" / "latest" / "07_work_timeline.csv"))
           if r["job_number" if "job_number" in r else "work_key"].startswith("001-23-000001")]
-    read_links = {r["source_url"] for r in tl if r["ai_extracted"] == "yes" and r["source_url"]
+    # read = read by a model or by a person (a hand reading has ai_extracted "no")
+    read_links = {r["source_url"] for r in tl if "yes" in (r["ai_extracted"], r["human_reviewed"]) and r["source_url"]
                   and r["source_document"] not in ("KPPP tender record", "BBMP IFMS payment record")}
     assert work["two"]["summary"].startswith("Job number 001-23-000001 is 2 different works")
     got = {d["link"] for w in work["two"]["works"] for d in w["documents_read"] if d["link"]}

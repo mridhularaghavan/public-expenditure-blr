@@ -66,3 +66,20 @@ def test_amount_fix_applies_only_while_value_is_was():
 def test_every_kind_loads_from_the_repo():
     for kind in c.KINDS:
         assert c.load(kind) is not None
+
+
+def test_twin_agreement_goes_to_one_work_only():
+    rows = [{"filename": "a.pdf", "agreement_value": "15778787", "agreement_date": "2022-12-30"},
+            {"filename": "b.pdf", "agreement_value": "88578262", "agreement_date": "2022-09-02"}]
+    fx = {"J~243": {"file": "a.pdf", "contract_value": 1578787, "agreement_date": "2022-12-30",
+                    "read_on": "2026-12-14", "was": {"agreement_value": 15778787}}}
+    own, on = c.twin_agreement(rows, "J", "J~243", fx)
+    assert (own[0]["filename"], own[0]["agreement_value"], on) == ("a.pdf", 1578787, "2026-12-14")
+    other, on = c.twin_agreement(rows, "J", "J~198", fx)
+    assert [x["filename"] for x in other] == ["b.pdf"] and on is None
+
+
+def test_twin_agreement_off_when_read_changes():
+    rows = [{"filename": "a.pdf", "agreement_value": "1578787"}]
+    fx = {"J~243": {"file": "a.pdf", "contract_value": 1578787, "was": {"agreement_value": 15778787}}}
+    assert c.twin_agreement(rows, "J", "J~198", fx) == (rows, None)
