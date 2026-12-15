@@ -104,6 +104,11 @@ body.out{background:var(--paper)}body.out .band{display:none}body.out .bar{backg
 .err{background:var(--butter);border-radius:10px;padding:10px 12px;margin:0 0 18px;font-size:14px;color:var(--ink);text-align:left}
 .fine{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
 .back{font-size:14px}
+/* waitlist (16 Dec 2026): under the invite note; the team approves emails by hand */
+.wait{margin:16px 0 0;text-align:left}.wait label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.wait input[type=email]{flex:1;min-width:0;min-height:44px;font:500 16px Raleway,Arial,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px}
+.wait input[type=email]:focus{border-color:var(--ink);outline:none}.wait .field{flex-wrap:nowrap}
+.wmsg{margin:8px 0 0;font-size:14px;color:var(--ink)}.wmsg:empty{display:none}
 @media (max-width:520px){.band .inner{align-items:flex-start}.av{width:52px;height:52px;font-size:24px}.stat b{font-size:24px}.band .inner{flex-wrap:wrap}.signout{margin-left:70px}}
 </style>
 </head>
@@ -155,9 +160,29 @@ function signedOut() {
       ${e ? `<p class="err" role="alert">${esc(e)}</p>` : ''}
       <a class="gbtn" href="/auth/login?next=/account.html">${G_LOGO}<span>Sign in with Google</span></a>
       <p class="fine">This pilot is open to invited testers only. Other people see your first name and last initial, never your email.</p>
+      <form class="wait" id="wait">
+        <label for="wem">Your email</label>
+        <div class="field"><input type="email" id="wem" name="email" maxlength="200" autocomplete="email" required><button class="btn" type="submit">Join the waitlist</button></div>
+        <p class="wmsg" role="status"></p>
+      </form>
     </div>
     <a class="back" href="/">Back to Public Works Bengaluru</a>`;
 }
+
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('#wait'); if (!f) return;
+  e.preventDefault();
+  const msg = f.querySelector('.wmsg'), b = f.querySelector('button'), email = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); return; }
+  b.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+    f.reset(); msg.textContent = 'Thank you. You are on the waitlist.';
+  } catch (x) { msg.textContent = x.message; }
+  b.disabled = false;
+});
 
 function photoCard(p, review) {
   const status = p.status === 'pending' ? '<span class="pill">Waiting for review</span>' : p.status === 'flagged' ? '<span class="pill">Reported, hidden</span>' : '<span class="pill live">Showing</span>';

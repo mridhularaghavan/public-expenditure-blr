@@ -120,26 +120,31 @@ for k_, keys in ALST.items():
 assert len(ww) == 369
 wp = {}   # no separate "listed, not counted" group any more
 
-# "See calculation" (Mridhula, 15 Dec 2026), for the works named here only. The ward list shows how this
-# ward's share is worked out; the work page lists every ward page the work appears on. Areas from the
-# crosswalk, rupees from ped/allocation.py: nothing is re-derived here.
-CALC_JOBS = ('040-23-000011',)
+# "See calculation" (Mridhula, 15 Dec 2026; first for job 040-23-000011, then every work that gives money
+# to two or more wards, 16 Dec 2026). The ward list shows how this ward's share is worked out; the work page
+# lists every ward page the work appears on. Areas from the crosswalk, rupees and the share after the 10 m
+# rule (allocation_weight) from ped/allocation.py: nothing is re-derived here.
+# per ward: [area in this ward m2, % of the old ward's area here, rupees, % of the money after the 10 m rule]
 MAPY = {'198': '2012', '243': '2022', '225': '2023'}
 calc = {}
 for w in works:
-    if w['job'] not in CALC_JOBS:
-        continue
     ow = w.get('old_ward') or {}
-    xr = CW[XW.hist_id(ow['scheme'], ow['number'])]
+    if not ow.get('number'):
+        continue
+    xr = CW.get(XW.hist_id(ow['scheme'], ow['number'])) or []
     per = {}
     for r in xr:
         a = AWW.get((w['key'], r['current_ward_id']))
         if a and a['allocated_rs'] > 0:
-            per[gu[r['current_ward_id'].lower()]] = [round(r['intersection_area_m2']), r['hist_overlap_pct'], a['allocated_rs']]
+            per[gu[r['current_ward_id'].lower()]] = [round(r['intersection_area_m2']), round(r['hist_overlap_pct'], 4),
+                                                     a['allocated_rs'], round(a['allocation_weight'] * 100, 4)]
+    if len(per) < 2:
+        continue
     calc[w['key'].replace('~', '_')] = {'ow': xr[0]['hist_ward_name'], 'num': int(float(ow['number'])),
                                         'yr': MAPY.get(ow['scheme'], ''), 'ha': round(xr[0]['hist_area_m2']),
                                         'paid': w['paid_rs'], 'w': per}
-assert len(calc) == len(CALC_JOBS), calc.keys()
+assert '040_23_000011' in calc or '040-23-000011' in calc, 'Nagasandra job lost its calculation'
+print('See calculation:', len(calc), 'works')
 
 D.update(fw=fw, ctr=ctr, ext=ext, ww=ww, wp=wp, calc=calc)
 new = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -236,7 +241,10 @@ rep(f'<a href="{OLD}#/wards"{TAB}>Find your ward</a>', '<a href="#land" onclick=
 TALLY = 'https://tally.so/r/NqDG10?page=https%3A%2F%2Fpublic-expenditure.vercel.app%2F%23%2Fabout%23method'
 rep(TALLY, 'https://tally.so/r/NqDG10', 2)
 # footer: About and method open the in-page panel; old-site-only pages go
-rep(f'<a href="{OLD}#/about"{TAB}>About this site</a>', f'<a href="#ds-method"{DS}>About this site</a>')
+# About opens the panel at its top; only "How the data was prepared" jumps to the method (Mridhula, 16 Dec 2026).
+DS_TOP = DS.replace("document.getElementById('dsopen').click()", "document.getElementById('dspanel').dataset.to='top';document.getElementById('dsopen').click()")
+assert DS_TOP != DS
+rep(f'<a href="{OLD}#/about"{TAB}>About this site</a>', f'<a href="#ds-about"{DS_TOP}>About this site</a>')
 rep(f'<a href="{OLD}#/about#method"{TAB}>How the data was prepared</a>', f'<a href="#ds-method"{DS}>How the data was prepared</a>')
 rep(f' <a href="{OLD}#/map"{TAB}>Map of works with a known location</a>', '')
 rep(f' <a href="{OLD}#/sitemap"{TAB}>Sitemap</a>', '')
@@ -408,13 +416,15 @@ def with_v2(w):
     x = slim(w); f = WP / (w['key'].replace('~', '_') + '.json')
     if f.exists(): x['v2'] = json.loads(f.read_text(encoding='utf8'))
     if w['key'] in HIST: x['hist'] = HIST[w['key']]
-    c = calc.get(w['key'].replace('~', '_'))   # "also appears on" (Mridhula, 15 Dec 2026), CALC_JOBS only
+    c = calc.get(w['key'].replace('~', '_'))   # "also appears on" (Mridhula, 15 Dec 2026), every work in calc
     if c: x['split'] = [c['num'], [u.lower() for u, _ in sorted(c['w'].items(), key=lambda t: -t[1][2])]]
     return x
 for w in works:
     (WD / (w['key'].replace('~', '_') + '.json')).write_text(json.dumps(with_v2(w), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 assert len(list(WD.glob('*.json'))) == NW
 
+rep("bx.scrollTop=0;var t=document.getElementById('ds-method');if(t)bx.scrollTop=top(t);",
+    "bx.scrollTop=0;var to=pn.dataset.to;delete pn.dataset.to;var t=to==='top'?null:document.getElementById('ds-method');if(t)bx.scrollTop=top(t);")
 rep("k.sec=r[11];return k})", "k.sec=r[11];k.key=r[12];k.pl=r[13]||[];return k})")
 # Every back button is the black Phosphor arrow, words kept as its label (Mridhula, 16 Dec 2026; DESIGN.md)
 BACK_ARROW = ('<svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true" style="display:block">'
@@ -747,7 +757,7 @@ function render2(w) {
   const pk = !v.parts && w.parts && w.parts.length ? `<h3 class="mh">Included in this package · ${w.parts.length} works</h3><ol class="offl">${w.parts.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>${w.parts.length > 3 ? `<button type="button" class="btn sm offall">Show all ${w.parts.length}</button>` : ''}` : '';
   const desc = `<div class="offb v2desc"><h3 class="mh" style="margin-top:0">Official work description</h3>${ps ? `<ul class="offl">${ps.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`
     : cut ? `<p class="offt"><span class="offs">${esc(cut)}</span><span class="offf" hidden>${esc(o)}</span></p><button type="button" class="offx" aria-expanded="false">Show full official description</button>` : `<p class="offt">${esc(o)}</p>`}${pk}
-    ${w.split ? `<p class="wsplit" id="wsplit">This job also appears on these ward pages: ${(a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''))(w.split[1].map(u => `<a href="${WPATH[u] || '/#ward-' + esc(u)}" target="_top">${esc(WARDN[u] || u)}</a>`))}.</p><p class="mnote">These are estimated shares based on overlap with old Ward ${w.split[0]}—not confirmed work locations.</p>` : ''}
+    ${w.split ? `<p class="wsplit" id="wsplit">This job also appears on these ward pages: ${(a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a.join(''))(w.split[1].map(u => `<a href="${(WPATH[u] || '/#ward-' + esc(u)).split('#')[0]}#job-${encodeURIComponent(w.job)}" target="_top">${esc(WARDN[u] || u)}</a>`))}.</p><p class="mnote">These are estimated shares based on overlap with old Ward ${w.split[0]}—not confirmed work locations.</p>` : ''}
     ${w.warn ? `<p class="mnote">${icon('i-info')} ${esc(w.warn)}</p>` : ''}</div>`;
   const note = v.note ? `<div class="fact money v2note"><p class="line"><b>Reviewer's Note:</b> ${bold2(v.note)}</p>${v.note_src ? `<p class="sub">${esc(v.note_src)}</p>` : ''}${v.ask ? `<p class="line v2askl">${bold2(v.ask)}</p>` : ''}</div>` : '';
   // History: hand changes to this page, date and what changed (Mridhula, 14 Dec 2026)
@@ -1312,7 +1322,8 @@ rep("<td class=\"r num pd\" data-l=\"Paid\"><b>'+rc(k.paid)+'</b><span class=\"p
     "<td class=\"r num pd\" data-l=\"Estimated share attributed to this ward\"><b>'+rc(k.wa)+'</b><span class=\"pb\"><i style=\"width:'+Math.max(3,(k.wa||0)/mx*100).toFixed(1)+'%\"></i></span>"
     "<small class=\"wsh\">Paid '+rc(k.paid)+' in full</small><small class=\"wsh\">'+(k.wp<1?'Under 1':Math.round(k.wp))+'% of old ward '+esc(k.ow)+' lies here</small></td>")
 rep("mx=Math.max.apply(null,rows.map(function(k){return k.paid||0}))||1", "mx=Math.max.apply(null,rows.map(function(k){return k.wa||0}))||1")
-# "See calculation" under the share, for the works in CALC_JOBS only (Mridhula, 15 Dec 2026). Her wording.
+# "See calculation" under the share, for every work in calc (Mridhula, 15 and 16 Dec 2026). Her wording; the 10 m
+# sentence is the site's own (ward card), shown when the 10 m rule changed this share.
 rep(" lies here</small></td>", " lies here</small>'+CALCB(k)+'</td>")
 rep("'</tr>'+(openJ===k.j?detail(k):'')", "'</tr>'+CALCR(k)+(openJ===k.j?detail(k):'')")
 rep("function detail(k){",
@@ -1326,8 +1337,9 @@ rep("function detail(k){",
     "return '<tr class=\"calcr\" hidden><td colspan=\"'+(tab==='past'?7:6)+'\"><div class=\"calcb\"><h4>How '+x+' was estimated</h4>'"
     "+'<p>The bill identifies '+esc(c.ow)+', an old '+c.yr+' ward, but not the precise road location.</p><ul>'"
     "+'<li>Total area of the old ward: '+CA(c.ha)+'</li><li>Area now falling in '+nm+': '+CA(r[0])+'</li>'"
-    "+'<li>'+nm+'’s overlap: '+CP(r[1])+'</li><li>'+C2(c.paid)+' × '+CP(r[1])+' = '+C2(r[2])+'</li>'"
+    "+'<li>'+nm+'’s overlap: '+CP(r[1])+'</li><li>'+C2(c.paid)+' × '+CP(r[3])+' = '+C2(r[2])+'</li>'"
     "+'<li>Displayed after rounding: '+x+'</li></ul>'"
+    "+(CP(r[3])!==CP(r[1])?'<p>To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</p>':'')"
     "+'<p>This is a boundary-based estimate, not evidence that '+x+' was spent inside '+nm+'.</p>'"
     "+'<a class=\"wl\" href=\"#\">View how the full amount is divided</a></div></td></tr>'}"
     "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.seec');if(!b)return;e.preventDefault();"
@@ -1446,10 +1458,17 @@ ROUTER = (
     "function showSitemap(){var e=$('#sml');if(!e.innerHTML)e.innerHTML=CORPS.map(function(c){return '<h2><a href=\"/'+c+'\" data-r>'+cName(c)+'</a></h2>'+wList(c)}).join('');showView('smapv')}\n"
     "function showHome(){hideViews();if($('#dash').classList.contains('on')||$('#land').style.display==='none'){$('#dash').classList.remove('on');$('#land').style.display='';$('#topchg').classList.remove('on')}}\n"
     "function byKey(k){return G.filter(function(g){return g.u.toLowerCase()===k})[0]}\n"
+    # "This job also appears on these ward pages" links to /<corp>/<ward>#job-<job number>: the ward page opens
+    # with that job's row shown and its "See calculation" open (Mridhula, 16 Dec 2026).
+    "function jobOn(j){var n=0;setTimeout(function t(){var r=document.querySelector('.tt2 tbody tr[data-j=\"'+j.replace(/\"/g,'')+'\"]');"
+    "if(!r&&typeof cur!=='undefined'&&cur){hl(j,true);r=document.querySelector('.tt2 tbody tr[data-j=\"'+j.replace(/\"/g,'')+'\"]')}"
+    "if(!r){if(++n<40)setTimeout(t,150);return}var b=r.querySelector('.seec');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();"
+    "r.scrollIntoView({block:'center'})},500)}\n"
     "function byPath(p){for(var k in WPATH)if(WPATH[k]===p)return byKey(k)}\n"
     "function route(){var p=location.pathname.toLowerCase().replace(/\\/+$/,'')||'/',h=(location.hash.match(/^#ward-(.+)$/)||[])[1],g,m;\n"
-    "  if(h&&(g=byKey(decodeURIComponent(h).toLowerCase()))){open(g,'route');toWard();return}\n"
-    "  if((m=p.match(/^\\/([a-z]+)(?:\\/([^\\/]+))?$/))&&CORPS.indexOf(m[1])>=0){if(!m[2])return showCorp(m[1]);if((g=byPath(p))){open(g,'route');toWard();return}"
+    "  var jh=(location.hash.match(/^#job-(.+)$/)||[])[1];\n"
+    "  if(h&&(g=byKey(decodeURIComponent(h).toLowerCase()))){open(g,'route');toWard();if(jh)jobOn(decodeURIComponent(jh));return}\n"
+    "  if((m=p.match(/^\\/([a-z]+)(?:\\/([^\\/]+))?$/))&&CORPS.indexOf(m[1])>=0){if(!m[2])return showCorp(m[1]);if((g=byPath(p))){open(g,'route');toWard();if(jh)jobOn(decodeURIComponent(jh));return}"
     "try{history.replaceState(null,'','/'+m[1])}catch(e){}return showCorp(m[1])}\n"
     "  if(p==='/sitemap')return showSitemap();showHome()}\n"
     "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-r]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;"
@@ -1685,8 +1704,7 @@ s = rep('Assembly constituency', 'AC', n=s.count('Assembly constituency'), text=
 # builds every answer from this page's own ward data, with the ward page's rules: wardWorks() gives each work's
 # share by area (ped/allocation.py, the 10 m rule), UP the awarded tenders placed in the ward, k.fin the repair
 # period. No number comes from the AI. Wording reuses the older site's Ask page and this page's own labels.
-rep('<a href="/sitemap" data-r>Sitemap</a></p>',
-    '<a href="/sitemap" data-r>Sitemap</a> <a href="#ask" id="askopen">Ask about your ward (experimental)</a></p>')
+# The footer link "Ask about your ward (experimental)" was removed before launch (Mridhula, 16 Dec 2026).
 rep('</footer>', '</footer>\n<dialog class="askd" id="askd" aria-labelledby="askh">'
     '<form method="dialog" class="askx"><button type="submit" aria-label="Close">✕</button></form>'
     '<h2 id="askh">Ask about your ward <span class="rtag">Experimental</span></h2>'
@@ -1772,7 +1790,7 @@ ASKJS = r'''
   dl.close();history.pushState(null,'',a.getAttribute('href'));route();if(a.dataset.t)setTab(a.dataset.t)});
  function openAsk(){if(!dl.open)dl.showModal();setTimeout(function(){input.focus()},30)}
  dl.addEventListener('close',function(){if(location.hash==='#ask')try{history.replaceState(null,'',location.pathname)}catch(e){}});
- document.getElementById('askopen').addEventListener('click',function(e){e.preventDefault();try{history.replaceState(null,'',location.pathname+'#ask')}catch(x){}openAsk()});
+ var ao=document.getElementById('askopen');if(ao)ao.addEventListener('click',function(e){e.preventDefault();try{history.replaceState(null,'',location.pathname+'#ask')}catch(x){}openAsk()});
  addEventListener('hashchange',function(){if(location.hash==='#ask')openAsk()});
  if(location.hash==='#ask')openAsk();
 })();
@@ -1878,6 +1896,7 @@ NAV = ('<div class="betab"><div class="betai" role="note"><p><b>Beta version.</b
        '<li class="pnchg"><a href="/" id="pnchg">Change ward</a></li>'
        '<li><a class="pwlink" id="dsopen" href="#ds-method">Data Sources</a></li>'
        '<li><a href="#report" data-report="">Report an issue</a></li>'
+       '<li><a href="/login">Login</a></li>'
        '</ul></div></nav>'
        '</div>')
 page = rep(OLD_BETA, NAV, text=page)

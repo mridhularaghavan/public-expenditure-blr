@@ -8,6 +8,10 @@
       "destination": "/api/mcp"
     },
     {
+      "source": "/login",
+      "destination": "/account.html"
+    },
+    {
       "source": "/sitemap",
       "destination": "/index.html"
     },

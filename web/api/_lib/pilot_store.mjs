@@ -306,6 +306,24 @@ export async function saveReport({ job, kind, text, page, email }) {
   return row;
 }
 
+// Waitlist (16 Dec 2026): people who are not invited leave an email. The team approves
+// them by hand (adds them to PED_ALLOWED_EMAILS in Vercel). One row per email.
+export const WAITLIST_PER_HOUR = 10;
+export const WAITLIST_PER_DAY = 500;
+
+export async function joinWaitlist(email) {
+  email = String(email || '').trim().toLowerCase();
+  if (email.length > 200 || !REPORT_EMAIL_RE.test(email)) throw new Bad('Enter your email address.');
+  if (await db('HGET', 'waitlist:emails', email)) return { email, already: true };
+  await db('HSET', 'waitlist:emails', email, new Date().toISOString());
+  return { email, already: false };
+}
+
+export async function waitlist() {
+  const h = hash(await db('HGETALL', 'waitlist:emails'));
+  return Object.entries(h).map(([email, at]) => ({ email, at })).sort((a, b) => a.at.localeCompare(b.at));
+}
+
 export async function reports(n = 50) {
   return (await db('LRANGE', 'report:issues', 0, n - 1)).map((r) => JSON.parse(r));
 }

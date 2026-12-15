@@ -64,6 +64,9 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   - **Pilot ratings, remarks and photos (15 Dec 2026):** `mcp/pilot_sheet.gs`
     copies the pilot's history (Upstash `pilot:log`) into a "Pilot" tab of the
     same Google Sheet, one row per action, every 5 minutes. Read-only token.
+  - **"Report an issue" messages (16 Dec 2026):** `mcp/reports_sheet.gs`
+    copies Upstash `report:issues` into a "Reports" tab of the same Google
+    Sheet, every 5 minutes. Read-only token. Holds senders' emails.
 
 ## Current direction — set 31 Oct 2026
 - **Next priorities: Mridhula's feature list (to come, 5 Dec 2026).** Replace
