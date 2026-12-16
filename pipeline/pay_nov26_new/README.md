@@ -8,7 +8,7 @@
   - Sector by the v1 word rules (imported from `ped/lists/v1/`, not copied).
   - Ward scheme from Vonter's copy (`ward_scheme`).
   - Job year 2022-23 to 2026-27 is "in scope". Older job numbers (104 jobs) are
-    listed but not read: the v1 rule left them out. Waiting on Mridhula.
+    listed but not read, and stay off the site: the v1 rule left them out (Mridhula, 17 Dec 2026: "Leave them out").
 - `targets.json`: unread papers for the in-scope **road, park and lake** jobs.
 
 | Step | Count |
