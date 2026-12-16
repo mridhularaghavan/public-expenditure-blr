@@ -62,7 +62,7 @@ import pandas as pd
 
 from ped import corrections, evidence, reads, sectors  # noqa: E402  (hand fixes; which paper wins)
 from ped.evidence import first_read, page_names_other_job  # noqa: E402
-from ped.wards import corp_key, ward_key  # noqa: E402
+from ped.wards import corp_key, name_369, ward_key  # noqa: E402
 from pipeline.package_check import add_package_notes
 
 from ped import config
@@ -942,7 +942,7 @@ def main():
                         old.append({"scheme": scheme, "number": n, "name": row["ward_name"],
                                     "pct_of_old": part["pct_of_old"], "pct_of_new": part["pct_of_new"]})
         old.sort(key=lambda x: (x["scheme"], -x["pct_of_new"]))
-        name = re.sub(r"^\d+\s*-\s*", "", p["ward_name"]).strip()
+        name = name_369(p)
         info = {"key": k, "corp": corp_key(p["Corporation"]), "id": int(p["ward_id"]), "name": name,
                 "name_kn": re.sub(r"^\d+\s*-\s*", "", p.get("ward_name_kn") or "").strip() or None,
                 "ac": p.get("Assembly") or p.get("ac"), "zone": p.get("zone_name"),

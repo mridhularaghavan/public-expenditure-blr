@@ -45,6 +45,7 @@ import re
 from pathlib import Path
 
 from ped import config
+from ped import wards
 from ped.wards import corp_key, ward_key
 
 VERSION = "xw-v2"
@@ -109,10 +110,6 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _strip_no(name: str) -> str:
-    return re.sub(r"^\d+\s*-\s*", "", name or "").strip()
-
-
 # --------------------------------------------------------------------- build
 def _shapes(fname, project):
     """[(properties, repaired projected geometry, repair-or-None)] for a file."""
@@ -159,7 +156,7 @@ def build():
     cur = []
     for p, g, rep in _shapes(CURRENT["file"], project):
         k = ward_key(p["Corporation"], p["ward_id"])
-        cur.append(dict(key=k, no=str(int(float(p["ward_id"]))), name=_strip_no(p["ward_name"]),
+        cur.append(dict(key=k, no=str(int(float(p["ward_id"]))), name=wards.name_369(p),
                         corp_id=str(p.get("corporation_id")), corp=corp_key(p["Corporation"]), geom=g))
         if rep:
             repairs.append(dict(boundary_version="369", ward_id=k, kind="make_valid", **rep))

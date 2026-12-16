@@ -21,6 +21,11 @@ OUT = HERE / 'index.html'
 SITE = HERE.parent / 'data/site'  # read only (ped-map/data/site)
 
 s = SRC.read_text(encoding='utf8')
+# Ward names misspelt in the 369-ward map, as copied into her design file (ward list, ward info,
+# neighbours): only whole JSON strings that equal the misspelling (data/corrections/ward_name_corrections.json).
+from ped import corrections as CORR_  # noqa: E402
+for f_ in CORR_.load('ward_name').values():
+    s = s.replace(json.dumps(f_['was'], ensure_ascii=False), json.dumps(f_['name'], ensure_ascii=False))
 meta = json.loads((SITE / 'meta.json').read_text())
 assert meta['bills_to'] == '2026-10-31', meta['bills_to']
 SEC = {'roads': 'Roads', 'parks': 'Parks', 'lakes': 'Lakes'}  # rest -> 'Other works'
@@ -1452,7 +1457,8 @@ rep("try{history.replaceState(null,'','#ward-'+g.u.toLowerCase())}catch(e){}",
 rep("function back(){$('#dash').classList.remove('on');",
     "function back(){hideViews();if(location.pathname!=='/'||location.hash)try{history.pushState(null,'','/')}catch(e){}$('#dash').classList.remove('on');")
 ROUTER = (
-    "var WPATH=" + json.dumps(WPATH) + ",CORPS=" + json.dumps(CORPS) + ";\n"
+    # OLDP: addresses from before a ward-name fix still open the ward (ped/wards.py old_ward_paths)
+    "var WPATH=" + json.dumps(WPATH) + ",OLDP=" + json.dumps(WD_.old_ward_paths()) + ",CORPS=" + json.dumps(CORPS) + ";\n"
     "function hideViews(){['corpv','smapv'].forEach(function(i){var e=document.getElementById(i);if(e)e.hidden=true})}\n"
     "function wardsOf(c){return G.filter(function(g){return g.u.toLowerCase().split('-')[0]===c}).sort(function(a,b){return a.u.split('-')[1]-b.u.split('-')[1]})}\n"
     "function cName(c){return c.charAt(0).toUpperCase()+c.slice(1)+' City Corporation'}\n"
@@ -1469,7 +1475,7 @@ ROUTER = (
     "if(!r&&typeof cur!=='undefined'&&cur){hl(j,true);r=document.querySelector('.tt2 tbody tr[data-j=\"'+j.replace(/\"/g,'')+'\"]')}"
     "if(!r){if(++n<40)setTimeout(t,150);return}var b=r.querySelector('.seec');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();"
     "r.scrollIntoView({block:'center'})},500)}\n"
-    "function byPath(p){for(var k in WPATH)if(WPATH[k]===p)return byKey(k)}\n"
+    "function byPath(p){for(var k in WPATH)if(WPATH[k]===p)return byKey(k);if(OLDP[p])return byKey(OLDP[p])}\n"
     "function route(){var p=location.pathname.toLowerCase().replace(/\\/+$/,'')||'/',h=(location.hash.match(/^#ward-(.+)$/)||[])[1],g,m;\n"
     "  var jh=(location.hash.match(/^#job-(.+)$/)||[])[1];\n"
     "  if(h&&(g=byKey(decodeURIComponent(h).toLowerCase()))){open(g,'route');toWard();if(jh)jobOn(decodeURIComponent(jh));return}\n"

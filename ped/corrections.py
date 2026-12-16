@@ -14,6 +14,8 @@ Kinds (data/corrections/<kind>_corrections.json):
              number used by two works, by work key (job~scheme) and file
   origin     sanction "who asked for it": a wrong group, by job and file
   amount     timeline amounts read 100x too high, by work key and event
+  ward_name  a 2025 ward's English name misspelt in the 369-ward map, by
+             ward key (applied through ped.wards.name_369)
 
 Applied to the reads before evidence is chosen (build_site.py), and by
 build_contracts.py and pipeline/export_doc_csvs.py. Nothing edits built
@@ -28,7 +30,7 @@ from ped import config
 from ped.rules import iso_text
 
 DIR = config.REPO / "data" / "corrections"
-KINDS = ("cc", "agreement", "origin", "amount")
+KINDS = ("cc", "agreement", "origin", "amount", "ward_name")
 
 
 def load(kind: str):
@@ -186,3 +188,11 @@ def fix_amounts(pages: dict, fixes: dict | None = None) -> set:
             rv["check"] = "; ".join(c for c in [rv.get("check"), amount_check_text(fx["why"])] if c)
             changed.add(key)
     return changed
+
+
+# ---------------------------------------------------------------- ward names
+def fix_ward_name(key: str, name: str, fixes: dict | None = None) -> str:
+    """The corrected English name of 2025 ward `key`, while the map still says 'was'."""
+    fixes = load("ward_name") if fixes is None else fixes
+    f = fixes.get(str(key).lower())
+    return f["name"] if f and f.get("was") == name else name

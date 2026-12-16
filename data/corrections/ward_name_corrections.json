@@ -1,0 +1,15 @@
+{
+ "note": "English names of 2025 wards that are misspelt in the OpenCity 369-ward map (opencity_GBA_369_wards.geojson, field ward_name). Keyed by ward key. A fix applies only while the map still says 'was', so a corrected map turns it off by itself. Applied by ped/wards.py name_369(); never edit data/site or data/processed by hand. Old page addresses keep working (web/fill_ours.py).",
+ "corrections": {
+  "south-28": {
+   "was": "Kormangala East",
+   "name": "Koramangala East",
+   "why": "The same map's Kannada name is ಕೋರಮಂಗಲ ಪೂರ್ವ (Koramangala East). Mridhula, 16 Dec 2026."
+  },
+  "south-29": {
+   "was": "Kormangala West",
+   "name": "Koramangala West",
+   "why": "The same map's Kannada name is ಕೋರಮಂಗಲ ಪಶ್ಚಿಮ (Koramangala West). Mridhula, 16 Dec 2026."
+  }
+ }
+}

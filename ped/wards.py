@@ -35,6 +35,21 @@ def ward_key_from_overlap(k: str) -> str:
     return ward_key(corp, n)
 
 
+def name_369(props: dict) -> str:
+    """A 2025 ward's English name from the 369-ward map's properties: the
+    "27 - " number prefix dropped, and a known misspelling corrected
+    (data/corrections/ward_name_corrections.json, 16 Dec 2026)."""
+    from ped import corrections   # late: corrections reads files, wards stays light
+    name = re.sub(r"^\d+\s*-\s*", "", props.get("ward_name") or "").strip()
+    return corrections.fix_ward_name(ward_key(props["Corporation"], props["ward_id"]), name)
+
+
+def old_ward_paths() -> dict[str, str]:
+    """{address before a name fix: ward key}, so old links still open the ward."""
+    from ped import corrections
+    return {ward_path(k, f["was"]): k for k, f in corrections.load("ward_name").items()}
+
+
 # ---------- public page addresses (Mridhula, 11 Dec 2026) ----------
 # Live site: /<corporation>/<ward-name>, e.g. /north/raja-kempegowda-ward.
 # Both parts are the ward's official corporation and name, lower case, hyphens.
