@@ -17,10 +17,111 @@
   .home { display: inline-block; margin-bottom: 24px; font-weight: 600; }
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="site-head-css">html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box}.pnav,.betab{--f:"Raleway",Arial,sans-serif;--r:"Raleway",Arial,sans-serif}.betab{display:block;position:sticky;top:0;z-index:7000;background:#FFF5BF;color:#0B0F14;border-bottom:1px solid #EADB8A;font-family:Raleway,Arial,sans-serif}.betai{max-width:1212px;margin:0 auto;font-size:14px}.betai p{margin:0;line-height:1.4}.betab{display:block}
+html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box}
+.pnav{background:#fff;border-bottom:1px solid #E4E3DE}
+.pnavi{max-width:1212px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:20px;position:relative}
+.pnb{font-family:var(--f);font-weight:700;font-size:17px;color:#0B0F14;text-decoration:none;white-space:nowrap;margin-right:auto}
+.pnb:hover{text-decoration:underline;text-underline-offset:4px}
+.pnl{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px}
+.pnl a,.pnl .pwlink{font-weight:600;font-size:14.5px;color:#0B0F14;text-decoration:none;white-space:nowrap}
+.pnl a:hover{text-decoration:underline;text-underline-offset:4px}
+.pnm{display:none;font:600 14px var(--r);min-height:40px;padding:6px 14px;border:1.5px solid #0B0F14;border-radius:6px;background:#fff;color:#0B0F14;cursor:pointer}
+.pnav a:focus-visible,.pnm:focus-visible{outline:2px solid #0B0F14;outline-offset:3px}
+@media(max-width:760px){
+ .pnavi{height:52px;padding:0 16px}.pnb{font-size:16px}.pnm{display:inline-flex;align-items:center}
+ .pnl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #E4E3DE;box-shadow:0 8px 18px rgba(11,15,20,.12)}
+ .pnav.open .pnl{display:flex}
+ .pnl li{border-top:1px solid #EEEDE8}.pnl a,.pnl .pwlink{display:block;padding:14px 16px;font-size:15.5px}
+}
+.betai{padding:7px 16px;max-width:1212px;margin:0 auto}
+</style>
 </head>
 <body>
+<!-- site header: web/fill_ours.py section 26 --><div class="betab"><div class="betai" role="note"><p><b>Beta version.</b> The data shown here is under review.</p></div><nav class="pnav" aria-label="Main"><div class="pnavi"><a class="pnb" href="/">Public Works Bengaluru</a><button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button><ul class="pnl" id="pnl"><li><a class="pwlink" id="dsopen" href="/#ds-method">Data sources</a></li><li><a href="#report" data-report="">Report an issue</a></li><li><a href="/login">Sign in</a></li></ul></div></nav></div><script>(function(){var nav=document.querySelector(".pnav"),btn=nav.querySelector(".pnm");function shut(){nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}btn.addEventListener("click",function(e){e.stopPropagation();var o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});document.addEventListener("click",function(e){if(!nav.contains(e.target))shut()});document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()})})();</script>
+<div class="pedrep" id="pedrep" hidden role="dialog" aria-modal="true" aria-labelledby="pedreph">
+<form class="pedrepbox"><h3 id="pedreph">Report an issue</h3>
+<p class="pedrepsub" id="pedrepsub"></p>
+<label>What is wrong?<select name="kind"><option value="">Choose one</option>
+<option value="number">A number or date looks wrong</option><option value="place">Wrong ward or place</option>
+<option value="contractor">Wrong contractor or tender</option><option value="document">A document is wrong or missing</option>
+<option value="other">Something else</option></select></label>
+<label>What should we check?<textarea name="text" rows="4" maxlength="500" placeholder="For example: the bill date here does not match the work order"></textarea></label>
+<label>Your email<input type="email" name="email" maxlength="200" autocomplete="email" required></label>
+<p class="pedrepfine">We save your email only to reply to this report.</p>
+<p class="pedrepmsg" role="status"></p>
+<div class="pedrepbtn"><button type="button" class="pedrepx">Cancel</button><button type="submit" class="pedreps">Send report</button></div>
+</form></div>
+<style>
+.pedrep{position:fixed;inset:0;z-index:7000;background:rgba(11,15,20,.45);display:grid;place-items:center;padding:16px}.pedrep[hidden]{display:none}
+.pedrepbox{background:#fff;width:100%;max-width:460px;border-radius:14px;padding:22px 22px 18px;display:grid;gap:12px;font-family:Raleway,Arial,sans-serif;color:#0E0F0F;text-align:left}
+.pedrepbox h3{margin:0;font-size:20px;font-weight:700}.pedrepsub{margin:-6px 0 0;font-size:13px;color:#5C5F57}
+.pedrepbox label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.pedrepbox select,.pedrepbox textarea,.pedrepbox input{font:inherit;font-weight:400;font-size:15px;color:#0E0F0F;background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}
+.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus,.pedrepbox input:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
+.pedrepfine{margin:0;font-size:12.5px;color:#5C5F57}.pedrepmsg{margin:0;font-size:14px}.pedrepmsg:empty{display:none}
+.pedrepbtn{display:flex;justify-content:flex-end;gap:8px}
+.pedrepbtn button{font:700 14px Raleway,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid #0E0F0F;background:#fff;color:#0E0F0F;cursor:pointer}
+.pedrepbtn .pedreps{background:#0E0F0F;color:#fff}.pedrepbtn button[disabled]{opacity:.5;cursor:wait}
+</style>
+<script>
+(function(){
+  var m=document.getElementById('pedrep'),f=m.querySelector('form'),msg=m.querySelector('.pedrepmsg'),job='',last=null;
+  function close(){m.hidden=true;if(last)last.focus()}
+  // Works shown on a work page carry their job number; other pages send the page address only.
+  function open(j){job=j||'';last=document.activeElement;f.reset();msg.textContent='';
+    m.querySelector('#pedrepsub').textContent=job?'About job number '+job+'.':'About this page.';
+    m.hidden=false;f.kind.focus()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-report]');if(!a)return;e.preventDefault();
+    var j=a.getAttribute('data-report');
+    if(!j&&/work\.html$/.test(location.pathname))j=decodeURIComponent(location.hash.slice(1));
+    open(j)});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.pedrepx'))close()});
+  m.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var k=f.kind.value,t=f.text.value.trim(),b=f.querySelector('.pedreps');
+    if(!k){msg.textContent='Choose what is wrong.';f.kind.focus();return}
+    if(t.length<5){msg.textContent='Tell us a little more.';f.text.focus();return}
+    var em=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Enter your email address.';f.email.focus();return}
+    b.disabled=true;msg.textContent='Sending…';
+    fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({job:job,kind:k,text:t,email:em,page:location.pathname+location.hash})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||'Your report could not be saved. Try again.')})})
+    .then(function(){f.reset();msg.textContent='Thank you. Your report is saved. Our team will check it.';setTimeout(close,1800)})
+    .catch(function(x){msg.textContent=x.message})
+    .then(function(){b.disabled=false})});
+})();
+</script>
+<!-- /site header -->
+
+
+
+
+
+
+
+
+
+
+
+
+
 <main>
-  <a class="home" href="/">← Public Works Bengaluru</a>
   <h1>Privacy: team sign-in</h1>
 
   <p>Public Works Bengaluru is run by Janaagraha Centre for Citizenship and Democracy. Anyone can read the public pages of this site without signing in.</p>

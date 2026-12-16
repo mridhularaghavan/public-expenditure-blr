@@ -64,5 +64,5 @@ def test_login_page_and_header_link():
                for r in json.loads((web / "vercel.json").read_text())["rewrites"])
     assert 'id="wait"' in (web / "account.html").read_text(encoding="utf8")
     page = (web / "index.html").read_text(encoding="utf8")
-    assert '<a href="/login">Login</a>' in page
+    assert '<a href="/login">Sign in</a>' in page          # was "Login" (16 Dec 2026: one name, as on the page)
     assert 'id="askopen"' not in page                    # footer Ask link removed (16 Dec 2026)

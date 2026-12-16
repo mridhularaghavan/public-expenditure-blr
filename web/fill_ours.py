@@ -147,7 +147,10 @@ for w in works:
         continue
     calc[w['key'].replace('~', '_')] = {'ow': xr[0]['hist_ward_name'], 'num': int(float(ow['number'])),
                                         'yr': MAPY.get(ow['scheme'], ''), 'ha': round(xr[0]['hist_area_m2']),
-                                        'paid': w['paid_rs'], 'w': per}
+                                        'paid': w['paid_rs'], 'w': per,
+                                        # "lies across N of today's wards" (Mridhula, 16 Dec 2026): wards given money
+                                        'out': int(any(r['current_ward_id'] == 'OUTSIDE_369' and r['allocation_weight'] > 0
+                                                       for r in xr))}
 assert '040_23_000011' in calc or '040-23-000011' in calc, 'Nagasandra job lost its calculation'
 print('See calculation:', len(calc), 'works')
 
@@ -1336,29 +1339,49 @@ rep("<td class=\"r num pd\" data-l=\"Paid\"><b>'+rc(k.paid)+'</b><span class=\"p
 rep("mx=Math.max.apply(null,rows.map(function(k){return k.paid||0}))||1", "mx=Math.max.apply(null,rows.map(function(k){return k.wa||0}))||1")
 # "See calculation" under the share, for every work in calc (Mridhula, 15 and 16 Dec 2026). Her wording; the 10 m
 # sentence is the site's own (ward card), shown when the 10 m rule changed this share.
+# Option B (Mridhula, 16 Dec 2026): the box floats beside the button, so the rows below do not move; on a phone
+# it rises from the bottom. Her wording is kept as it was; one line added: "That old ward now lies across N of
+# today's wards[, plus some land outside the city's outline]." 
 rep(" lies here</small></td>", " lies here</small>'+CALCB(k)+'</td>")
-rep("'</tr>'+(openJ===k.j?detail(k):'')", "'</tr>'+CALCR(k)+(openJ===k.j?detail(k):'')")
 rep("function detail(k){",
     "function C2(v){return v>=1e7?'₹'+(v/1e7).toFixed(2)+' crore':v>=1e5?'₹'+(v/1e5).toFixed(2)+' lakh':'₹'+Math.round(v).toLocaleString('en-IN')}"
     "function C1(v){return v>=1e7?'₹'+(v/1e7).toLocaleString('en-IN',{maximumFractionDigits:1})+' crore':v>=1e5?'₹'+(v/1e5).toLocaleString('en-IN',{maximumFractionDigits:1})+' lakh':'₹'+Math.round(v).toLocaleString('en-IN')}"
     "function CA(m){return m>=1e6?(m/1e6).toLocaleString('en-IN',{maximumFractionDigits:1})+' sq km':'about '+(Math.round(m/100)*100).toLocaleString('en-IN')+' sq m'}"
     "function CP(p){return (p<10?p.toPrecision(3):p.toFixed(1))+'%'}"
     "function CALC_(k){var c=D.calc&&D.calc[k.key];return c&&cur&&c.w[cur.u]?c:null}"
-    "function CALCB(k){return CALC_(k)?'<button type=\"button\" class=\"seec\" aria-expanded=\"false\">See calculation</button>':''}"
-    "function CALCR(k){var c=CALC_(k);if(!c)return '';var r=c.w[cur.u],nm=esc(cur.nm),x=C1(r[2]);"
-    "return '<tr class=\"calcr\" hidden><td colspan=\"'+(tab==='past'?7:6)+'\"><div class=\"calcb\"><h4>How '+x+' was estimated</h4>'"
-    "+'<p>The bill identifies '+esc(c.ow)+', an old '+c.yr+' ward, but not the precise road location.</p><ul>'"
+    "function CALCB(k){return CALC_(k)?'<button type=\"button\" class=\"seec\" aria-haspopup=\"dialog\" aria-expanded=\"false\" data-k=\"'+esc(k.key)+'\">See calculation</button>':''}"
+    "function CALCBOX(k){var c=CALC_(k);if(!c)return '';var r=c.w[cur.u],nm=esc(cur.nm),x=C1(r[2]);"
+    "return '<h4 id=\"cpt\">How '+x+' was estimated</h4>'"
+    "+'<p>The bill identifies '+esc(c.ow)+', an old '+c.yr+' ward, but not the precise road location.</p>'"
+    "+'<p>That old ward now lies across '+Object.keys(c.w).length+' of today’s wards'+(c.out?', plus some land outside the city’s outline':'')+'.</p><ul>'"
     "+'<li>Total area of the old ward: '+CA(c.ha)+'</li><li>Area now falling in '+nm+': '+CA(r[0])+'</li>'"
     "+'<li>'+nm+'’s overlap: '+CP(r[1])+'</li><li>'+C2(c.paid)+' × '+CP(r[3])+' = '+C2(r[2])+'</li>'"
     "+'<li>Displayed after rounding: '+x+'</li></ul>'"
     "+(CP(r[3])!==CP(r[1])?'<p>To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</p>':'')"
     "+'<p>This is a boundary-based estimate, not evidence that '+x+' was spent inside '+nm+'.</p>'"
-    "+'<a class=\"wl\" href=\"#\">View how the full amount is divided</a></div></td></tr>'}"
-    "document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.seec');if(!b)return;e.preventDefault();"
-    "var t=b.closest('tr'),n=t&&t.nextElementSibling;if(!n||!n.classList.contains('calcr'))return;n.hidden=!n.hidden;b.setAttribute('aria-expanded',String(!n.hidden))});"
+    "+'<a class=\"wl\" href=\"#\" data-j=\"'+esc(k.j)+'\">View how the full amount is divided</a>'}"
+    "var CPOP=null,CPB=null;"
+    "function calcClose(back){if(!CPOP||CPOP.hidden)return;CPOP.hidden=true;if(CPB){CPB.setAttribute('aria-expanded','false');if(back)CPB.focus()}CPB=null}"
+    "function calcOpen(b){var k=list.filter(function(x){return x.key===b.dataset.k})[0],h=k&&CALCBOX(k);if(!h)return;calcClose();"
+    "if(!CPOP){CPOP=document.createElement('div');CPOP.id='calcpop';CPOP.className='calcb calcpop';CPOP.setAttribute('role','dialog');"
+    "CPOP.setAttribute('aria-labelledby','cpt');CPOP.tabIndex=-1;document.body.appendChild(CPOP)}"
+    "CPOP.innerHTML='<button type=\"button\" class=\"cpx\" aria-label=\"Close\">×</button>'+h;CPOP.hidden=false;CPB=b;b.setAttribute('aria-expanded','true');"
+    "if(innerWidth<700){CPOP.style.left=CPOP.style.top=''}else{var R=b.getBoundingClientRect(),w=CPOP.offsetWidth;"
+    "CPOP.style.left=Math.max(12,Math.min(R.right-w,innerWidth-w-12))+scrollX+'px';CPOP.style.top=R.bottom+scrollY+8+'px'}CPOP.focus()}"
+    "document.addEventListener('click',function(e){var t=e.target,b=t.closest&&t.closest('.seec');"
+    "if(b){e.preventDefault();if(CPB===b)calcClose(true);else calcOpen(b);return}"
+    "if(!CPOP||CPOP.hidden)return;var a=t.closest('#calcpop a.wl');"
+    "if(a){e.preventDefault();var k=list.filter(function(x){return x.j===a.dataset.j})[0];calcClose();if(k&&window.openWork)openWork(k.key,k.j,k.n);return}"
+    "if(t.closest('.cpx'))calcClose(true);else if(!t.closest('#calcpop'))calcClose()});"
+    "document.addEventListener('keydown',function(e){if(e.key==='Escape')calcClose(true)});"
+    "addEventListener('resize',function(){calcClose()});"
     "function detail(k){")
 rep('<div class="fbm" id="fbm"', '<style>.seec{display:block;margin:6px 0 0 auto;border:0;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink,#0B0F14);text-decoration:underline;text-underline-offset:3px;cursor:pointer}'
-    '.calcr[hidden]{display:none!important}.calcb{background:#FFFBEA;border:1px solid #F1E2A0;border-radius:12px;padding:14px 18px;margin:4px 0 10px;font-size:14px;line-height:1.5}'
+    '.calcb{background:#FFFBEA;border:1px solid #F1E2A0;border-radius:12px;padding:14px 18px;margin:4px 0 10px;font-size:14px;line-height:1.5}'
+    '.calcpop{position:absolute;z-index:4500;width:min(440px,calc(100vw - 24px));margin:0;padding:16px 44px 16px 18px;text-align:left;box-shadow:0 10px 28px rgba(11,15,20,.18)}'
+    '.calcpop[hidden]{display:none}.calcpop:focus{outline:none}.calcpop .cpx{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:8px;background:none;font:400 22px/1 Raleway,sans-serif;color:#0B0F14;cursor:pointer}'
+    '.calcpop .cpx:hover{background:rgba(11,15,20,.07)}.calcpop .cpx:focus-visible,.seec:focus-visible{outline:2px solid #0B0F14;outline-offset:2px}'
+    '@media (max-width:699px){.calcpop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 48px 24px 20px}}'
     '.calcb h4{margin:0 0 6px;font-size:16px}.calcb p{margin:0 0 6px}.calcb ul{margin:0 0 8px;padding-left:20px}.calcb li{margin:2px 0}'
     '.calcb a.wl{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}</style>\n<div class="fbm" id="fbm"')
 rep("lim=innerWidth<700?3:mob?5:SHOWN", "lim=20")
@@ -1366,8 +1389,10 @@ rep("mb.textContent='Show all '+rows.length+' tenders'", "mb.textContent='Show '
 # KPIs: the card replaces "Amount paid". Amount tendered stays on the works this ward holds most of (as before).
 rep("pd=list.reduce(function(a,k){return a+k.paid},0)", "pd=list.reduce(function(a,k){return a+k.wa},0)")
 rep("tv=list.reduce(function(a,k){return a+k.tv},0)", "PRI=list.filter(function(k){return k.wpr}),tv=PRI.reduce(function(a,k){return a+k.tv},0)")
+# No primary works: say why there is no amount, in the site's own words, not "0 of 0 works" (16 Dec 2026)
 rep("Tender value known for '+list.filter(function(k){return k.tv}).length+' of '+list.length+' works",
-    "Tender value known for '+PRI.filter(function(k){return k.tv}).length+' of '+PRI.length+' works")
+    "'+(PRI.length?'Tender value known for '+PRI.filter(function(k){return k.tv}).length+' of '+PRI.length+' works'"
+    ":'No work here comes from an old ward that lies mostly in this ward.')+'")
 rep("['Amount paid<small class=\"kyr\">Bills paid, Aug 2022 to Oct 2026</small>',rs(pd)],", "")
 rep("'<b>Amount paid.</b> The gross value of all bills paid to contractors.',", "")
 rep("document.querySelectorAll('#cal > li')", "$('#acard').innerHTML=ACARD(list);document.querySelectorAll('#cal > li')")
@@ -1377,7 +1402,9 @@ TIP = ("<p>Most bills name an old ward, from the 2010, 2022 or 2023 map. Old war
        "<p>Primary: money from old wards that lie mostly in this ward. Additional: money from old wards that lie mostly "
        "in other wards. Both are estimates.</p>"
        "<p>This shows money by ward only. It does not show where a single work was done. Bills paid by city-wide offices "
-       "are not split between wards.</p>")
+       "are not split between wards.</p>"
+       # one way in (Mridhula, 16 Dec 2026): the full-method link closes "How this is worked out", not a second link beside it
+       "<p><a href=\"#ds-coverage\" onclick=\"document.getElementById('dsopen').click();setTimeout(function(){var x=document.getElementById('ds-coverage');if(x)x.scrollIntoView()},60);return false\">How we calculate ward expenditure</a></p>")
 rep("var UP=", "function ACARD(L){var p=0,a=0;L.forEach(function(k){if(k.wpr)p+=k.wa;else a+=k.wa});var t=p+a,pp=t?Math.round(100*p/t):0,"
     "z=function(v){return v?rs(v):'₹0'};"
     "return '<p class=\"asub\">Expenditure attributed to this ward</p><div class=\"a2\"><div><span>Primary ward attribution</span><b>'+z(p)+'</b></div>"
@@ -1385,7 +1412,7 @@ rep("var UP=", "function ACARD(L){var p=0,a=0;L.forEach(function(k){if(k.wpr)p+=
     "<div class=\"abar\" aria-hidden=\"true\"><i style=\"width:'+pp+'%\"></i></div>"
     "<div class=\"apct\"><span>'+pp+'% primary by value</span><span>'+(t?100-pp:0)+'% additional</span></div>"
     "<p class=\"acomb\">Total attributed expenditure: '+(t>=1e7?'₹'+(t/1e7).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':z(t))+'</p>"
-    "<p class=\"anote\">Ward boundaries have changed over time. Historical expenditure is mapped to current wards based on geographical overlaps. The expenditure and associated works shown here may not reflect the exact physical location of each work.</p><p class=\"anote\">To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</p><p class=\"anote\"><a href=\"#ds-coverage\" onclick=\"document.getElementById(\\'dsopen\\').click();setTimeout(function(){var x=document.getElementById(\\'ds-coverage\\');if(x)x.scrollIntoView()},60);return false\">How we calculate ward expenditure</a></p><details class=\"atip\"><summary>How this is worked out</summary>" + TIP.replace("'", "\\'") + "</details>"
+    "<p class=\"anote\">Ward boundaries have changed over time. Historical expenditure is mapped to current wards based on geographical overlaps. The expenditure and associated works shown here may not reflect the exact physical location of each work.</p><p class=\"anote\">To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</p><details class=\"atip\"><summary>How this is worked out</summary>" + TIP.replace("'", "\\'") + "</details>"
     "<h3 class=\"awh\">Works associated with this ward</h3><p class=\"fine\">'+L.length+' associated works · Sorted by estimated share attributed to this ward</p>'}\nvar UP=")
 rep("list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.paid;tot+=k.paid});", "list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.wa;tot+=k.wa});")
 rep('fill="#5C5F57">Paid</text>', 'fill="#5C5F57">Attributed</text>')
@@ -1896,6 +1923,8 @@ for name in ('index.html', 'work.html'):
 
 # ---------- 24. Top navigation (Mridhula, 15 Dec 2026) ----------
 # Header: the site name links home; Change ward, Data Sources, Report an issue.
+# Left edge (16 Dec 2026): the bar's column is the page's 1180 px column plus its 16 px padding, so the site
+# name and beta note line up with the page text at every width.
 # On phones the links fold into a Menu button. The beta note sits on top, above the links (Mridhula, 16 Dec 2026).
 # Runs last, on the finished page. Words only reused from the site; nothing new is said.
 page = (HERE / 'index.html').read_text(encoding='utf8')
@@ -1907,9 +1936,9 @@ NAV = ('<div class="betab"><div class="betai" role="note"><p><b>Beta version.</b
        '<button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button>'
        '<ul class="pnl" id="pnl">'
        '<li class="pnchg"><a href="/" id="pnchg">Change ward</a></li>'
-       '<li><a class="pwlink" id="dsopen" href="#ds-method">Data Sources</a></li>'
+       '<li><a class="pwlink" id="dsopen" href="#ds-method">Data sources</a></li>'
        '<li><a href="#report" data-report="">Report an issue</a></li>'
-       '<li><a href="/login">Login</a></li>'
+       '<li><a href="/login">Sign in</a></li>'
        '</ul></div></nav>'
        '</div>')
 page = rep(OLD_BETA, NAV, text=page)
@@ -1917,8 +1946,9 @@ page = rep(OLD_BETA, NAV, text=page)
 NAV_UI = r'''
 <style>
 .betab{display:block}
+html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box}
 .pnav{background:#fff;border-bottom:1px solid #E4E3DE}
-.pnavi{max-width:1180px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center;gap:20px;position:relative}
+.pnavi{max-width:1212px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:20px;position:relative}
 .pnb{font-family:var(--f);font-weight:700;font-size:17px;color:#0B0F14;text-decoration:none;white-space:nowrap;margin-right:auto}
 .pnb:hover{text-decoration:underline;text-underline-offset:4px}
 .pnl{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px}
@@ -1935,7 +1965,7 @@ NAV_UI = r'''
  .pnl li{border-top:1px solid #EEEDE8}.pnl a,.pnl .pwlink{display:block;padding:14px 16px;font-size:15.5px}
  body:has(#topchg.on) .pnl .pnchg{display:block}
 }
-.betai{padding:7px 20px}
+.betai{padding:7px 16px;max-width:1212px;margin:0 auto}
 </style>
 <script>
 (function(){
@@ -1992,7 +2022,7 @@ SOLO_NAV = (NAV.replace(' data-r>', '>').replace('<li class="pnchg"><a href="/" 
 assert SOLO_NAV != NAV and 'pnchg' not in SOLO_NAV
 SOLO_CSS = '\n'.join(l for l in css.replace('<style>', '').splitlines() if 'topchg' not in l)
 SOLO = ('<style>.betab{display:none}html.solo .betab{display:block;position:sticky;top:0;z-index:7000;background:#FFF5BF;'
-        'color:#0B0F14;border-bottom:1px solid #EADB8A}html.solo .betai{max-width:1180px;margin:0 auto;font-size:14px}'
+        'color:#0B0F14;border-bottom:1px solid #EADB8A}html.solo .betai{max-width:1212px;margin:0 auto;font-size:14px}'
         'html.solo .betai p{margin:0;line-height:1.4}' + SOLO_CSS.strip() + '\n'
         '<script>(function(){if(window.top!==window)return;document.documentElement.classList.add("solo");'
         'document.addEventListener("DOMContentLoaded",function(){document.body.insertAdjacentHTML("afterbegin",' + json.dumps(SOLO_NAV) + ');'
@@ -2003,6 +2033,36 @@ SOLO = ('<style>.betab{display:none}html.solo .betab{display:block;position:stic
 assert WH.count('</head>') == 1
 WH = WH.replace('</head>', SOLO + '</head>')
 (HERE / 'work.html').write_text(WH, encoding='utf8')
+
+# ---------- 26. One top bar on every page (Mridhula, 16 Dec 2026) ----------
+# The sign-in page (/login, account.html) and privacy.html had their own small header, so the bar moved from
+# page to page. They get the work page's bar (beta note, site name, Data Sources, Report an issue, Login), in
+# the same place and size. Written between markers, so a re-run replaces it. Words only reused.
+HEAD_CSS = ('<style id="site-head-css">html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box}'
+            '.pnav,.betab{--f:"Raleway",Arial,sans-serif;--r:"Raleway",Arial,sans-serif}'
+            '.betab{display:block;position:sticky;top:0;z-index:7000;background:#FFF5BF;color:#0B0F14;border-bottom:1px solid #EADB8A;font-family:Raleway,Arial,sans-serif}'
+            '.betai{max-width:1212px;margin:0 auto;font-size:14px}.betai p{margin:0;line-height:1.4}'
+            + SOLO_CSS.strip().replace('<style>', '').replace('</style>', '') + '</style>')
+HEAD_JS = ('<script>(function(){var nav=document.querySelector(".pnav"),btn=nav.querySelector(".pnm");'
+           'function shut(){nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}'
+           'btn.addEventListener("click",function(e){e.stopPropagation();var o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",o?"true":"false")});'
+           'document.addEventListener("click",function(e){if(!nav.contains(e.target))shut()});'
+           'document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()})})();</script>')
+HB, HE = '<!-- site header: web/fill_ours.py section 26 -->', '<!-- /site header -->'
+for name, old in (('account.html', '<div class="bar"><div class="inner"><a href="/">Public Works Bengaluru</a></div></div>'),
+                  ('privacy.html', '<main>\n  <a class="home" href="/">← Public Works Bengaluru</a>')):
+    pg = (HERE / name).read_text(encoding='utf8')
+    pg = re.sub(r'<style id="site-head-css">.*?</style>', '', pg, flags=re.S)
+    if HB in pg:
+        pg = pg[:pg.index(HB)] + pg[pg.index(HE) + len(HE):]
+    else:
+        pg = rep(old, '' if name == 'account.html' else '<main>', text=pg)
+    pg = rep('</head>', HEAD_CSS + '\n</head>', text=pg)
+    i = pg.index('<body')
+    i = pg.index('>', i) + 1
+    pg = pg[:i] + '\n' + HB + SOLO_NAV + HEAD_JS + REPORT_UI + HE + pg[i:]   # Report an issue opens the same form (section 23)
+    (HERE / name).write_text(pg, encoding='utf8')
+print('account.html, privacy.html: the site top bar')
 
 page = (HERE / 'index.html').read_text(encoding='utf8')
 page = rep("pn.hidden=false;document.documentElement.classList.add('wpon');document.getElementById('wpx').focus()};",
@@ -2022,3 +2082,58 @@ page = rep("function close(){pn.hidden=true;document.documentElement.classList.r
 page = rep("function route(){var p=", "function route(){if(window.wpRoute&&wpRoute())return;var p=", text=page)
 (HERE / 'index.html').write_text(page, encoding='utf8')
 print('index.html, work.html: works have their own address, /work/<job number>')
+
+# ---------- 27. No ALL CAPS labels (Mridhula, 16 Dec 2026) ----------
+# Small labels (table heads, tags such as Concept and Coming soon, section labels) were set in capitals by
+# style rules. Each such rule now shows the words as written (sentence case), without the wide letter
+# spacing that went with the capitals. Words are not changed. Contractor names typed in capitals in the
+# source records stay as they are (data, not labels).
+UPPER_RULE = re.compile(r'\{[^{}]*text-transform:\s*uppercase[^{}]*\}')
+
+
+def no_caps(text):
+    def fix(m):
+        r = re.sub(r'text-transform:\s*uppercase', 'text-transform:none', m.group(0))
+        return re.sub(r'letter-spacing:\s*[^;}]+', 'letter-spacing:0', r)
+    return UPPER_RULE.sub(fix, text)
+
+
+for name in ('index.html', 'work.html', 'account.html'):
+    pg = (HERE / name).read_text(encoding='utf8')
+    n = len(UPPER_RULE.findall(pg))
+    pg = no_caps(pg)
+    assert not re.search(r'text-transform:\s*uppercase', pg), name
+    (HERE / name).write_text(pg, encoding='utf8')
+    print(f'{name}: {n} capital-letter label styles set to sentence case')
+
+
+# ---------- 28. Plainer wording (Mridhula, 16 Dec 2026: "the copy is awful"; go-ahead the same day) ----------
+# One sentence, one idea; everyday words; sentence case. Her decided words stay: "associated with this ward",
+# never "spent in this ward". The top bar's "Sign in" and "Data sources" are in section 24.
+WORDING = [
+    # home page intro
+    ('For each of Bengaluru’s 369 wards: public works tenders and bills for roads and their drains, lakes, parks and '
+     'other works (August 2022 to October 2026), and ward information on amenities, complaints and infrastructure. '
+     'Select a ward on the map, or find it below.',
+     'See the public works associated with each of Bengaluru’s 369 wards: tenders and bills for roads, drains, '
+     'lakes, parks and more, from August 2022 to October 2026. Each ward page also shows its amenities, complaints '
+     'and infrastructure. Pick your ward on the map, or search for it below.', 1),
+    # map key on the home page and in the assembly constituency map
+    ('Works bills paid per ward, Aug 2022 to Oct 2026', 'Bills paid for works in each ward, Aug 2022 to Oct 2026', 2),
+    ('aria-label="Map of works bills paid in each ward"', 'aria-label="Map of bills paid for works in each ward"', 1),
+    # ward page intro
+    ('Public works tendered and paid for by the city corporation, associated with this ward, August 2022 to October '
+     '2026: the ward’s budget context, spending by sector, every tender with its contractor, status and amount, who is '
+     'responsible at each level, and how the ward’s needs enter the budget. Sources: KPPP tenders and corporation works bills.',
+     'Public works associated with this ward that the city corporation tendered and paid for, August 2022 to October '
+     '2026. This page shows the ward’s budget, spending by sector, and every tender with its contractor, status and '
+     'amount. It also shows who is responsible at each level, and how the ward’s needs get into the budget. Sources: '
+     'KPPP tenders and corporation works bills.', 1),
+    # the floating budget button: say what it does, no "Click here"
+    ('Click here to plan budget for your ward', 'Plan a budget for your ward', 2),
+]
+page = (HERE / 'index.html').read_text(encoding='utf8')
+for old_, new_, n_ in WORDING:
+    page = rep(old_, new_, n=n_, text=page)
+(HERE / 'index.html').write_text(page, encoding='utf8')
+print('index.html: plainer wording,', len(WORDING), 'changes')

@@ -90,6 +90,27 @@ Sizes (the agreed 8 Nov scale, `new-8-nov/MOBILE-WARD-DESIGN-INSTRUCTION.md` §5
 
 ## 7. Pages
 
+### Top bar — the same on every page (Mridhula, 16 Dec 2026)
+**The most basic rule on the site.** "Public Works Bengaluru" and the top bar
+sit in exactly the same place, at the same size, on every page. Moving from
+one page to another must never make the bar jump.
+
+- **Every page** means every public page: home, ward, work, sign-in
+  (`/login`), privacy, and any page added later.
+- **One bar, one source.** The bar is written once, in `web/fill_ours.py`
+  (section 24 `NAV` and its styles). Other pages copy it from there
+  (section 25 for the work page, section 26 for sign-in and privacy). Never
+  hand-write a header on a new page.
+- **Same parts, same order:** beta note on top; then the site name on the
+  left; then Data sources, Report an issue, Sign in on the right. "Change
+  ward" is added on a ward page only. On a phone the links fold into "Menu".
+- **Same place:** the bar's column is the page's 1,180 px column plus a
+  16 px side padding (1,212 px). So the site name lines up with the page
+  text at every width. The page keeps room for a scrollbar
+  (`scrollbar-gutter: stable`), so a short page does not shift sideways.
+- **Checked by a test:** `tests/test_top_bar.py` fails if any page's bar
+  differs. A new page must be added to that test.
+
 ### Home
 - Title, "Use my location", ward search, and a city map of bills paid per ward.
 - The map may show main roads, metro, railway and lakes as reference layers.
@@ -129,6 +150,7 @@ Two columns on desktop.
 - The right column does not stick while scrolling (it is taller than a screen).
 
 ## 8. Rules that do not change
+- The top bar is the same, in the same place, on every page (§7, "Top bar").
 - Numbers come only from `NUMBERS.md`. Quote the ID and base.
 - Never show WO-11, WO-12 or WO-13 documents.
 - A matched link is never shown as fact. Show the method and confidence.
