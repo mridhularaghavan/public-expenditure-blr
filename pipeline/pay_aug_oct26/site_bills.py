@@ -23,6 +23,13 @@ Rules
   all of them print the same value. Otherwise it stays blank. `filled_from`
   lists the fields filled this way.
 - bill_type is never filled. The site shows "Bill paid (bill)".
+- Held out (16 Dec 2026, Mridhula): a later part-payment of a bill already
+  counted. BBMP pays some bills in parts (75%, then the rest later). The
+  citizen page lists the bill again on the later date at its full amount, but
+  payments_live already counts the full bill on its first payment date.
+  Found with Vonter's payments copy, which keeps one row per bill
+  (`work_bill_id`, same as `bill_id` here) dated by its first payment.
+  12 bills, Rs 8.80 cr, on 11 works had been counted twice.
 """
 import json
 from pathlib import Path
@@ -37,6 +44,9 @@ from ped import config  # noqa: E402
 ROOT = config.DATA_DIR  # outside the repo; see ped/config.py
 OUT = HERE / "site_bills_aug_oct26.json"
 HELD = HERE / "site_bills_held.json"
+# Vonter's copy of the same IFMS bills, refreshed 5 Dec 2026 (outside the repo).
+VONTER = ROOT / "data/vonter_payments_2026-12-05.parquet"
+FIRST_PAID_BEFORE = "2026-08-01"   # start of this pull
 INHERIT = ["ward_scheme", "ward_number", "ward_name", "zone", "budget_head", "category"]
 
 
@@ -52,10 +62,16 @@ def main():
     for j, g in old[old.job_number.isin(set(n_works.index))].groupby("job_number"):
         one[j] = {c: (vals[0] if len(vals := g[c].dropna().astype(str).str.strip().replace("", pd.NA)
                                      .dropna().unique()) == 1 else None) for c in INHERIT}
+    v = pd.read_parquet(VONTER, columns=["work_bill_id", "rtgs_date"])
+    first_paid = dict(zip(v.work_bill_id.astype(str), v.rtgs_date.astype(str).str[:10]))
     rows, held = [], []
     for p in pays:
         j = p["job_number"]
         if j not in n_works.index:
+            continue
+        fp = first_paid.get(p["bill_id"])
+        if fp and fp < FIRST_PAID_BEFORE:
+            held.append({**p, "reason": f"later part-payment of a bill already counted (first paid {fp})"})
             continue
         if n_works[j] > 1:
             held.append({**p, "reason": "job number is two works on the site; the bill prints no ward map"})

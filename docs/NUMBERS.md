@@ -204,7 +204,7 @@ drains, water, streetlights, lakes, parks), bills to 31 Oct 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N12 | 8,936 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Oct 2026 | `data/site/meta.json` |
+| N12 | 8,927 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Oct 2026 | `data/site/meta.json` |
 | N12a | 4,246 | Works on the public site (a job number, split in two where two ward maps use the same number), six sectors | same |
 | N12b | 2,283 | Rs crore paid under payment category “GOKN - Ward” (337 works) | of N12 |
 | N12c | 1,080 | Rs crore paid under payment category “Corp_GOK Fund” (281 works) | of N12 |
@@ -212,15 +212,15 @@ drains, water, streetlights, lakes, parks), bills to 31 Oct 2026. Built by
 | N12e | 778 | Rs crore paid under payment category “Amrutha Nagrothana” (200 works) | of N12 |
 | N12f | 720 | Rs crore paid under payment category “Corp_Corporation Fund” (1,233 works) | of N12 |
 | N12g | 301 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (62 works) | of N12 |
-| N12h | 2,773 | Rs crore paid under payment categories outside the top six (2,903 works) | of N12 |
+| N12h | 2,764 | Rs crore paid under payment categories outside the top six (2,903 works) | of N12 |
 | N12i | 59 | Payment categories printed on the bills of N12a | of N12a |
-| N12j | 4,281 | Rs crore paid from budget head P3877 (330 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12j | 4,274 | Rs crore paid from budget head P3877 (330 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12k | 1,472 | Rs crore paid from budget head P3879 (90 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12l | 574 | Rs crore paid from budget head P3726 (1,864 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12m | 354 | Rs crore paid from budget head P3867 (26 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12n | 308 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12n | 307 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12o | 270 | Rs crore paid from budget head P3803 (98 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12p | 1,677 | Rs crore paid from budget heads outside the top six (1,774 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12p | 1,676 | Rs crore paid from budget heads outside the top six (1,774 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12q | 64 | Budget heads printed on the bills of N12a | of N12a |
 
 - Counted bill by bill. A work paid from two heads splits across them, so
@@ -370,8 +370,8 @@ crosswalk `data/crosswalk/`, version xw-v2). Source: `data/site/work/*.json`.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| **N22** | **5,027** | Rs crore split between 2025 wards by area | of N12 (8,936) |
-| N22a | 3,869 | Rs crore paid by city-wide offices, not split between wards | of N12 |
+| **N22** | **5,020** | Rs crore split between 2025 wards by area | of N12 (8,927) |
+| N22a | 3,867 | Rs crore paid by city-wide offices, not split between wards | of N12 |
 | N22b | 40 | Rs crore with no ward we can use (part of an old ward outside today's city outline: 38; no ward map on the bill: 2) | of N12 |
 | N22c | 3,431 | Works that give money to at least one 2025 ward | of N12a (4,246) |
 | N22d | 809 | Works paid by city-wide offices | of N12a |
@@ -399,7 +399,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 | N20e | 381 | Works on the site: Streetlights (streetlights, electrical works and signs) | of N12a |
 | N20f | 174 | Works on the site: Parks (parks, trees, landscaping and playgrounds) | of N12a |
 | N20g | 362 | Works on the site: Lakes (lakes and water bodies, such as temple tanks) | of N12a |
-| N20h | 5,982 | Rs crore paid, works on the site: Roads | of N12 |
+| N20h | 5,973 | Rs crore paid, works on the site: Roads | of N12 |
 | N20i | 1,763 | Rs crore paid, works on the site: Drains | of N12 |
 | N20j | 252 | Rs crore paid, works on the site: Water supply | of N12 |
 | N20k | 169 | Rs crore paid, works on the site: Streetlights | of N12 |
@@ -435,6 +435,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 
 | Date | Change | Why |
 |---|---|---|
+| 16 Dec 2026 | N12 8,936 → 8,927. 12 bills on 11 works were counted twice (₹8.80 cr). BBMP paid them in two parts (75%, then the rest); the Aug–Oct additions listed each again at its full amount on the later date. Also moved: N12h 2,773 → 2,764, N12j 4,281 → 4,274, N12n 308 → 307, N12p 1,677 → 1,676, N20h 5,982 → 5,973, N22 5,027 → 5,020, N22a 3,869 → 3,867. Now held out in `pipeline/pay_aug_oct26/site_bills.py`. Each work's History box says so | Found by comparing with Vonter's payments copy (one row per bill). Approved by Mridhula, 16 Dec 2026 |
 | 12 Dec 2026 | No number changed. Notes only: crosswalk named xw-v2 in the N22 section; the 9,356 sum says it uses N12 at bills to 31 Jul; "start page" sections marked as the older site's; folder name `public-expenditure` | Doc clean-up against the live site. Approved by Mridhula, 12 Dec 2026 |
 | 11 Dec 2026 | Added N22–N22d: where the money goes on the ward pages. No existing number changed. Replaces the old split (counted in one ward ₹2,903 cr / spread over several wards ₹2,161 cr / city-wide ₹3,871 cr), which was never in this file | Ward pages now split money by area (design A). Approved by Mridhula, 11 Dec 2026 |
 | 11 Dec 2026 | Crosswalk xw-v1 → xw-v2: overlaps under 10 m wide get no money; their share goes pro rata to the old ward's other pieces. N22–N22d unchanged at this rounding (ward total moves by a few rupees of rounding) | Mapping errors along shared borders (sensitivity test of 0.1–5% and 5–15 m). Approved by Mridhula, 11 Dec 2026 |

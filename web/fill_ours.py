@@ -160,7 +160,7 @@ s = s[:m.start(2)] + new + s[m.end(2):]
 
 NW, TC = len(works), cr(sum(w['paid_rs'] for w in works))
 if not SAMPLE:  # the 5-AC sample (ped/config.py) has its own totals
-    assert (NW, TC) == (4246, 8936), (NW, TC)  # NUMBERS.md N12a, N12
+    assert (NW, TC) == (4246, 8927), (NW, TC)  # NUMBERS.md N12a, N12 (8,936 until 16 Dec 2026)
 
 # ---------- 2. page code: read our sector, status and ward lists ----------
 rep("k.paid=s?Math.max(s.pg,k.gross):k.gross;k.fin=s?s.fin:k.stage===0;\n  "
@@ -1431,8 +1431,8 @@ rep("  /* map */\n", "  (function(){var p=0,a=0;list.forEach(function(k){if(k.wp
 rep("A ward's totals count only works from old wards that lie mostly (more than half) in the ward. Works from old wards that only partly overlap it are listed with their full package value. That value is not this ward's spending. Even in the first group, a work may lie outside the ward.",
     "We split a work’s money between today’s wards by area. This is an estimate. The work itself may sit in just one of those wards.")
 B = ASUM['buckets']
-rep("<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>",
-    "<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>"
+rep("<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>",   # as in priya-original.html
+    "<li><b>Bills:</b> 4,246 works, ₹8,927 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>"
     f"<li><b>Where the money goes:</b> ₹{cr(B.get('ward', 0)):,} crore is split between wards by area. "
     f"₹{cr(B.get('city_wide_office', 0)):,} crore was paid by city-wide offices (such as CE Road Infra), so no ward gets it. "
     f"₹{cr(B.get('unallocated', 0)):,} crore has no ward we can use. That is why the ward pages add up to less than the city total.</li>")

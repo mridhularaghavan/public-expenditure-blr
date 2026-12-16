@@ -94,7 +94,7 @@ EXPECTED.update({"N11k promises with verdict set by hand": 155,
 # N12-N14: the start page's money story (10 Nov 2026), counted from the built
 # site data, and B-SMILE tenders, counted from the tender table.
 EXPECTED.update({
-    "N12 Rs crore gross paid, works on the site": 8936,
+    "N12 Rs crore gross paid, works on the site": 8927,
     "N12a works on the site": 4246,
     "N12b Rs crore by payment category: GOKN - Ward": 2283,
     "N12c Rs crore by payment category: Corp_GOK Fund": 1080,
@@ -102,15 +102,15 @@ EXPECTED.update({
     "N12e Rs crore by payment category: Amrutha Nagrothana": 778,
     "N12f Rs crore by payment category: Corp_Corporation Fund": 720,
     "N12g Rs crore by payment category: GBA_GOK CC Discretionary Category": 301,
-    "N12h Rs crore by payment category: 53 other": 2773,
+    "N12h Rs crore by payment category: 53 other": 2764,
     "N12i payment categories on site bills": 59,
-    "N12j Rs crore by budget head: P3877": 4281,
+    "N12j Rs crore by budget head: P3877": 4274,
     "N12k Rs crore by budget head: P3879": 1472,
     "N12l Rs crore by budget head: P3726": 574,
     "N12m Rs crore by budget head: P3867": 354,
-    "N12n Rs crore by budget head: P2902": 308,
+    "N12n Rs crore by budget head: P2902": 307,
     "N12o Rs crore by budget head: P3803": 270,
-    "N12p Rs crore by budget head: 58 other": 1677,
+    "N12p Rs crore by budget head: 58 other": 1676,
     "N12q budget heads on site bills": 64,
     "N13 B-SMILE tenders on KPPP, to 1 Nov 2026": 76,
     "N13a B-SMILE tenders awarded": 3,
@@ -165,8 +165,8 @@ EXPECTED.update({
 # N22: where the money goes on the live site (ward pages), 11 Dec 2026.
 # ped/allocation.py on data/site/work/*.json: every rupee of N12 in one of three places.
 EXPECTED.update({
-    "N22 Rs crore split between 2025 wards by area": 5027,
-    "N22a Rs crore paid by city-wide offices, not split between wards": 3869,
+    "N22 Rs crore split between 2025 wards by area": 5020,
+    "N22a Rs crore paid by city-wide offices, not split between wards": 3867,
     "N22b Rs crore with no ward we can use": 40,
     "N22c works that give money to at least one 2025 ward": 3431,
     "N22d works paid by city-wide offices": 809,
@@ -192,7 +192,7 @@ EXPECTED.update({f"{i} {corp} per ward, rupees (p{pg}, para {para})": rs for i, 
 
 
 # N20/N21: the 4,581 jobs (N1) against the site (N12a, N12), by sector (20 Nov 2026, demo slide).
-N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2194, 5982), ('N20c', 'N20i', 'drains', 'Drains', 719, 1763), ('N20d', 'N20j', 'water', 'Water supply', 416, 252), ('N20e', 'N20k', 'streetlights', 'Streetlights', 381, 169), ('N20f', 'N20l', 'parks', 'Parks', 174, 401), ('N20g', 'N20m', 'lakes', 'Lakes', 362, 367)]
+N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2194, 5973), ('N20c', 'N20i', 'drains', 'Drains', 719, 1763), ('N20d', 'N20j', 'water', 'Water supply', 416, 252), ('N20e', 'N20k', 'streetlights', 'Streetlights', 381, 169), ('N20f', 'N20l', 'parks', 'Parks', 174, 401), ('N20g', 'N20m', 'lakes', 'Lakes', 362, 367)]
 N21_CATS = [('N21a', 'N21g', 'Buildings and public facilities', 'Buildings and public facilities', 305, 442), ('N21b', 'N21h', 'Labour, vehicles and operations', 'Labour, vehicles and operations', 97, 33), ('N21c', 'N21i', 'Other or unclear', 'Other or unclear', 72, 53), ('N21d', 'N21j', 'Waste, sanitation and debris', 'Waste, sanitation and debris', 65, 38), ('N21e', 'N21k', 'Roads and footpaths (not in v1 road list)', 'Road work the v1 list missed', 19, 37), ('N21f', 'N21l', 'Consultancy and surveys', 'Consultancy and surveys', 2, 16)]
 EXPECTED.update({
     "N20 job numbers on the site": 4021,
