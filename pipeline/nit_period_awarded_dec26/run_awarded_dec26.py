@@ -11,13 +11,16 @@ Same filters and same reader as pipeline/nit_period_awarded/run_awarded.py
 files, no model). Only the tender list differs:
 
   Source : data/tenders_2026-12-16.parquet (Tendersir copy as of 15 Dec 2026)
-  Which  : tenders with an award date in this file and none in the 1 Nov file
+  Which  : awarded in the 6 months to the file date (16 Jun - 16 Dec 2026),
+           the same window rule as run_awarded.py
+           group "carried"     - already awarded in the 1 Nov copy; its reading is
+                                 copied from pipeline/nit_period_awarded/state.json
            group "new"         - awarded on or after 1 Nov 2026 (IST)
            group "late_posted" - award dated before 1 Nov, but posted after the
                                  1 Nov copy was taken
 
-Writes only to this folder. The site reads pipeline/nit_period_awarded/, which
-this script does not touch. Switching the site needs Mridhula's yes.
+The site's Upcoming list reads this folder since 16 Dec 2026 (Mridhula's yes).
+pipeline/nit_period_awarded/ is left as it was: NUMBERS.md N7a counts from it.
 """
 from __future__ import annotations
 
@@ -41,16 +44,18 @@ CUTOFF = "2026-11-01"
 
 
 def select(new, old):
-    """Rows of `new` awarded since the old copy, with group and sectors."""
+    """Rows of `new` awarded in the 6 months to NEW_FILE, with group and sectors."""
     import pandas as pd
     aw = pd.to_datetime(new.awardedDate, utc=True, errors="coerce")
     had = set(old.tenderNumber[old.awardedDate.notna()])
-    t = new[aw.notna() & ~new.tenderNumber.isin(had)
+    end = pd.Timestamp(NEW_FILE, tz="UTC")
+    t = new[(aw >= end - pd.DateOffset(months=6))
             & new.department.str.contains(ra.ISSUER, case=False, na=False)
             & new.category.eq("WORKS")].copy()
     t["awarded"] = aw[t.index]
-    t["group"] = (t.awarded >= pd.Timestamp(CUTOFF, tz="Asia/Kolkata")).map(
-        {True: "new", False: "late_posted"})
+    t["group"] = "late_posted"
+    t.loc[t.awarded >= pd.Timestamp(CUTOFF, tz="Asia/Kolkata"), "group"] = "new"
+    t.loc[t.tenderNumber.isin(had), "group"] = "carried"
     t["sectors"] = [ra.sectors(ra.topics(x.topicsJson), f"{x.title or ''} {x.description or ''}")
                     for x in t.itertuples()]
     return t
@@ -64,7 +69,7 @@ def cmd_targets():
     old = pd.read_parquet(nit.ROOT / f"data/tenders_{OLD_FILE}.parquet")
     print("tenders schema:", require(tenders.check(new, NEW_FILE, old)).summary())
     t = select(new, old)
-    print(f"WORKS by BBMP / corporations / GBA, awarded since the {OLD_FILE} copy: "
+    print(f"WORKS by BBMP / corporations / GBA, awarded in the 6 months to {NEW_FILE}: "
           f"{len(t)} {dict(Counter(t.group))}")
     rows = []
     for x in t[t.sectors.map(bool)].drop_duplicates("tenderNumber").itertuples():
@@ -78,6 +83,16 @@ def cmd_targets():
                                      type=f.get("documentType")) for f in files]))
     rows.sort(key=lambda r: r["tender_number"])
     nit.TARGETS.write_text(json.dumps(rows, indent=1, ensure_ascii=False))
+    # carried tenders keep the reading made from the 1 Nov list
+    state = nit.load(nit.STATE, {})
+    prev = json.loads((HERE.parent / "nit_period_awarded/state.json").read_text())
+    copied = 0
+    for r in rows:
+        if r["group"] == "carried" and r["tender_number"] not in state and r["tender_number"] in prev:
+            state[r["tender_number"]] = prev[r["tender_number"]]
+            copied += 1
+    nit.save(state)
+    print(f"readings copied from pipeline/nit_period_awarded: {copied}")
     print(f"road / park / lake: {len(rows)} tenders {dict(Counter(r['group'] for r in rows))}, "
           f"{sum(len(r['files']) for r in rows)} files -> {nit.TARGETS}")
 

@@ -40,7 +40,8 @@ REPO = config.REPO
 SITE = Path("data/site")
 # Run in this order: map and promises read what build_site writes.
 BUILDERS = ["ped/build/build_site.py", "ped/build/build_map_index.py", "ped/build/build_promises.py"]
-INPUTS = ["data/payments_live.parquet", "data/tenders_2026-11-01.parquet", "data/tenders.parquet"]
+INPUTS = ["data/payments_live.parquet", "data/tenders_2026-11-01.parquet", "data/tenders_2026-12-16.parquet",
+          "data/tenders.parquet"]
 
 # Runs a builder with date.today() fixed, so dated fields match the committed build.
 RUN_ON_DATE = """

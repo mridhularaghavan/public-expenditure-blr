@@ -16,7 +16,8 @@ WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
   data/lists/sector_job_list_v1.csv (the list the pipeline/sectors_next run
   read). A job already counted as road, park or lake keeps that sector.
 * Coming up: tenders AWARDED in the 6 months to the tender file date, with the
-  completion period from the tender files (pipeline/nit_period_awarded/).
+  completion period from the tender files (pipeline/nit_period_awarded_dec26/,
+  16 Dec 2026 copy; was pipeline/nit_period_awarded/, 1 Nov copy).
   Shown by corporation, never by ward.
 
 RULES
@@ -83,6 +84,12 @@ TENDERS = config.DATA_DIR / "data/tenders_2026-11-01.parquet"   # Tendersir copy
 AWARDS_TO = "2026-10-31"
 TENDERS_COPY = "2026-11-01"
 TENDERS_CHECKED_TO = "2026-11-08"
+# Upcoming works (coming.json) read a newer copy since 16 Dec 2026 (Mridhula's yes).
+# Past works and B-SMILE (NUMBERS.md N13) stay on the 1 Nov copy above.
+COMING_TENDERS = config.DATA_DIR / "data/tenders_2026-12-16.parquet"   # Tendersir copy as of 15 Dec 2026
+COMING_COPY = "2026-12-16"
+COMING_AWARDS_TO = "2026-12-15"
+COMING_WINDOW = "awarded 16 Jun - 15 Dec 2026"
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
@@ -93,7 +100,7 @@ SECTOR_LIST = sectors.SECTOR_LIST
 # The rule lists are frozen; fixes go here. Found 10 Nov 2026: the parks
 # rule fired on "garden" in place names.
 SECTOR_OVERRIDES = sectors.OVERRIDES   # read by sectors.overrides()
-AWARDED = HERE / "pipeline/nit_period_awarded"
+AWARDED = HERE / "pipeline/nit_period_awarded_dec26"   # was nit_period_awarded (1 Nov copy) until 16 Dec 2026
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = HERE / "data/boundaries/opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
 EXPLAINERS = HERE / "explainers"            # in git since 5 Dec 2026
@@ -982,6 +989,9 @@ def main():
 
     # ---------------------------------------------------------------- coming up
     tg = {t["tender_number"]: t for t in json.loads((AWARDED / "targets.json").read_text())}
+    tc = pd.read_parquet(COMING_TENDERS, columns=["tenderNumber", "slug", "publishedDate", "biddersJson", "value"])
+    tc["base"] = tc.tenderNumber.str.replace(r"/CALL-?\d+$", "", regex=True)
+    tclast = tc.sort_values("publishedDate").groupby("base").tail(1).set_index("base")
     per = {t["tender_number"]: t for t in json.loads((AWARDED / "tender_periods.json").read_text())}
     coming = defaultdict(list)
     # Ward per tender, inferred from its own place list. See place_awarded.py.
@@ -990,7 +1000,7 @@ def main():
     for tno, t in tg.items():
         p_ = per.get(tno, {})
         base = re.sub(r"/CALL-?\d+$", "", tno)
-        tl = tlast.loc[base] if base in tlast.index else None
+        tl = tclast.loc[base] if base in tclast.index else None
         try:
             winner = json.loads(tl.biddersJson)[0] if tl is not None and s(tl.biddersJson) else None
         except (ValueError, IndexError):
@@ -1009,7 +1019,7 @@ def main():
             **place_tender(placer, tplaces, tno, ck)})
     for v in coming.values():
         v.sort(key=lambda x: x["awarded"], reverse=True)
-    dump(OUT / "coming.json", {"as_of": AWARDS_TO, "checked_to": TENDERS_CHECKED_TO, "copy": TENDERS_COPY, "window": "awarded 1 May - 31 Oct 2026",
+    dump(OUT / "coming.json", {"as_of": COMING_AWARDS_TO, "checked_to": COMING_AWARDS_TO, "copy": COMING_COPY, "window": COMING_WINDOW,
                                "ward_method": WARD_METHOD, "corporations": coming})
 
     # ---------------------------------------------------------------- explainers
@@ -1024,7 +1034,7 @@ def main():
     city_paid = sum(c["paid_rs"] for c in city.values())
     assert city_paid == sum(w["paid_rs"] for w in works.values())
     no_place = sum(1 for w in works.values() if not w["wards"])
-    meta = {"built": TODAY, "bills_to": "2026-10-31", "tenders_as_of": TENDERS_CHECKED_TO, "awards_to": AWARDS_TO, "tenders_copy": TENDERS_COPY,
+    meta = {"built": TODAY, "bills_to": "2026-10-31", "tenders_as_of": COMING_AWARDS_TO, "awards_to": COMING_AWARDS_TO, "tenders_copy": COMING_COPY,
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
             "learn": learn, **answer_facts(works), "pace": pace_facts(works),
@@ -1033,7 +1043,7 @@ def main():
             "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026; IFMS citizen page, bills 1 Aug - 31 Oct 2026 (pulled 16 Nov 2026), existing works only",
                         "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
                         "documents": "BBMP IFMS uploaded documents, read by a model",
-                        "tenders": "Tendersir copy of KPPP, 1 Nov 2026 (awards to 31 Oct); new tenders checked on KPPP to 8 Nov 2026; tender files from KPPP",
+                        "tenders": "Tendersir copy of KPPP: 16 Dec 2026 (awards to 15 Dec) for upcoming works; 1 Nov 2026 for past works and B-SMILE; tender files from KPPP",
                         "wards": "GBA 369 wards (OpenCity 2025); old wards 198/243/225 by area overlap"}}
     assert meta["story"]["categories"]["total_rs"] == city_paid == meta["story"]["heads"]["total_rs"], "money story must add up to city paid"
     dump(OUT / "meta.json", meta)

@@ -297,14 +297,16 @@ rep('var AW={Central:14,East:69,North:14,South:23,West:61};',
 # Upcoming: awarded tenders placed in the ward (our 8 Nov rule, inferred); the rest stay corporation-wide
 C = json.loads((SITE/'coming.json').read_text())
 CORPN = {'central': 'Central', 'east': 'East', 'north': 'North', 'south': 'South', 'west': 'West'}
-assert {k: len(v) for k, v in C['corporations'].items() if k in CORPN} == {'central': 14, 'east': 69, 'north': 14, 'south': 23, 'west': 61}, 'awarded counts changed: AW needs updating'
+# Awarded per corporation, from coming.json (Priya's design had 1 Nov counts typed in; replaced 16 Dec 2026)
+AWN = {CORPN[k]: len(v) for k, v in C['corporations'].items() if k in CORPN}
+AWJS = 'var AW=' + json.dumps(AWN, separators=(',', ':')) + ';'
+rep('var AW={Central:14,East:69,North:14,South:23,West:61};', AWJS)
 UP = {}
 for corp, lst in C['corporations'].items():
     for tn in lst:
         for w in tn.get('wards') or []:
             UP.setdefault(w['key'], []).append([tn['title'], tn.get('contractor') or '', tn.get('awarded') or '',
                                                 tn.get('completion_days') or 0, tn.get('kppp') or '', CORPN.get(corp, '')])
-assert sum(1 for lst in C['corporations'].values() for tn in lst if tn.get('wards')) == 62
 rep("$('#c-upcoming').textContent=AW[c[0]]||0;", "$('#c-upcoming').textContent=(UP[g.u.toLowerCase()]||[]).length;")
 OLDUP = re.search(r"if\(tab==='upcoming'\)\{host\.innerHTML='<div class=\"empty\"><h3>Upcoming works are listed by corporation, not ward\.</h3><p>.*?</p>", s, re.S)
 assert OLDUP
@@ -313,8 +315,8 @@ s = s[:OLDUP.start()] + ("if(tab==='upcoming'){var up=UP[cur.u.toLowerCase()]||[
     "return '<li><b>'+(t[4]?'<a href=\"'+esc(t[4])+'\" target=\"_blank\" rel=\"noopener\">'+esc(t[0])+'</a>':esc(t[0]))+'</b><span>Contractor: '+esc(t[1]||'Not named in the record')+' · Awarded '+upDate(t[2])+(t[3]?' · Time allowed: '+t[3]+' days':'')+'</span></li>'}).join('')+'</ul>'"
     ":'<p>No awarded tender could be placed in this ward. This does not prove that none was awarded here.</p>')"
     "+'<p>'+more+' more awarded by '+cc+' City Corporation could not be placed in this ward. Some may be in this ward.</p>") + s[OLDUP.end():]
-rep('var AW={Central:14', 'var UP=' + json.dumps(UP, ensure_ascii=False, separators=(',', ':')) + ";\n"
-    "function upDate(d){var m=/^(\\d{4})-(\\d\\d)-(\\d\\d)$/.exec(d||'');return m?(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]+' '+m[1]:esc(d)}\nvar AW={Central:14")
+rep(AWJS, 'var UP=' + json.dumps(UP, ensure_ascii=False, separators=(',', ':')) + ";\n"
+    "function upDate(d){var m=/^(\\d{4})-(\\d\\d)-(\\d\\d)$/.exec(d||'');return m?(+m[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[2]-1]+' '+m[1]:esc(d)}\n" + AWJS)
 rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}.uplist{list-style:none;margin:10px 0;padding:0;text-align:left}.uplist li{padding:10px 0;border-top:1px solid rgba(11,15,20,.15)}.uplist li span{display:block;font-size:13px;color:#5C5F57;margin-top:3px}.uplist a{color:inherit}')
 # PDF: same facts as the tab
 rep("hdr('Upcoming works, tender awarded');txt((AW[c[0]]||0)+' road, park and lake works were awarded across '+c[0]+' City Corporation between May and October 2026. Tender records do not reliably name a ward, so they are not listed here.',8.5);",
