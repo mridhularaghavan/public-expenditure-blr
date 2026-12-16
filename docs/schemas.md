@@ -32,6 +32,38 @@ Measured on the Aug–Oct 2026 pull (1,879 bills): 0 stops, 1 flag (one bill
 is ₹1 off bill minus deduction). Largest bill ₹21.9 cr. These are working
 figures, not `NUMBERS.md` figures.
 
+## Tenders (`ped/schemas/tenders.py`)
+Source: the Tendersir copy of KPPP tenders, `data/tenders_<date>.parquet`.
+Agreed with Mridhula, 16 Dec 2026.
+
+- **Stops look at every row.**
+- **Flags look only at tenders that are new, or whose status or award date
+  changed, since the last copy.** Otherwise old rows would raise the same
+  flags with every pull.
+
+| Field | Stop if | Flag if |
+|---|---|---|
+| All columns | A column is missing, or a new one appears (42, as on 1 Nov 2026) | — |
+| `tenderNumber` | Missing, or two rows share one | A tender from the last copy is gone |
+| `source`, `category` | Not one we know (eproc, kppp; WORKS, SERVICES, GOODS) | — |
+| `status` | Missing | A status we have not seen before |
+| `department`, `title` | Empty | — |
+| `nitId` | Missing on a KPPP tender (needed to get its files) | — |
+| `publishedDate` | Missing, not a real date, or after the file date | — |
+| `closingDate` | Not a real date, or before the published date | — |
+| `awardedDate` | Not a real date, before the published date, or after the file date | Changed or removed since the last copy; set when the status is not "Awarded" |
+| Money (`value`, `estimatedValue`, `emd`, `tenderFee`) | Not a number, or below zero | Over ₹1,000 cr |
+| Counts (`numBidders`, `numDocuments`, …) | Below zero | — |
+| Lists (`biddersJson`, `placesJson`, `documentsJson`, …) | Broken | — |
+| `contactPerson` | — | Holds a phone number or email. Never publish this field. |
+
+Blank is allowed for the award date, closing date and money. 451 "Awarded"
+tenders have no award date in the 16 Dec copy.
+
+Measured on the 16 Dec 2026 copy (134,562 tenders), checked against the
+1 Nov copy: 0 stops, 3 flags. All three are power-supply tenders (BESCOM,
+BWSSB) with estimates of ₹1,508–6,638 cr. These are working figures, not
+`NUMBERS.md` figures.
+
 ## Still to write
-- Tenders (Tendersir award data).
 - Extraction: the fields each AI reading run fills in (readiness checklist T4).
