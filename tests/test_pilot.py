@@ -2,6 +2,7 @@
 the back end web/api/pilot.mjs and its rules in web/api/_lib/pilot_store.mjs.
 Runs in node with an in-memory database and a fake Vercel Blob."""
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -58,6 +59,9 @@ out.strangerAccount = await signIn('x@else.org', '/account.html');
 out.cancelAccount = await signIn('asha@team.org', '/account.html', false);
 out.strangerData = (await signIn('x@else.org', '/data/latest/DATA.md'))[0];
 out.okAccount = await signIn('asha@team.org', '/account.html');
+out.okWork = await signIn('asha@team.org', '/work/040-23-000011');
+out.strangerWork = await signIn('x@else.org', '/work/040-23-000011');
+out.badWork = await signIn('asha@team.org', '/work/../x');
 
 // --- the back end ---
 async function call(email, a, { job = '', method = 'GET', body } = {}) {
@@ -151,6 +155,10 @@ def test_pilot_gate_ratings_photos_account(tmp_path):
     assert o["cancelAccount"] == [302, "/account.html?e=cancel"]
     assert o["strangerData"] == 403                              # data files: unchanged
     assert o["okAccount"] == [302, "/account.html"]
+    # "Sign in to rate this work" comes back to the work; problems still show on the account card
+    assert o["okWork"] == [302, "/work/040-23-000011"]
+    assert o["strangerWork"] == [302, "/account.html?e=invite"]
+    assert o["badWork"] == [302, "/data/latest/DATA.md"]
     # back end
     assert o["noCookie"] == 401 and o["badJob"] == 400
     # moderation (16 Dec 2026): Asha's stars wait with her comment; no average below 3 ratings;
@@ -171,6 +179,8 @@ def test_pilot_gate_ratings_photos_account(tmp_path):
     assert o["raviPhoto"] == "live"                              # trusted editor: live at once
     assert o["afterFlag"] == 1 and o["queueAfterFlag"] == 1
     assert o["delOther"] == 400
+    mine = o["me"][2]
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT[\d:.]+Z", mine[0].pop("at"))   # each rating carries its date (16 Dec 2026)
     assert o["me"] == ["Asha R.", False, [{"job": "107-23-000012", "n": 4, "text": masked, "state": "pending"}], 1]
     assert o["takeBackRemark"] == []                         # taking back a rating drops its remark
     assert o["meRavi"] is True

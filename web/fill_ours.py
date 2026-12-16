@@ -762,11 +762,9 @@ function render2(w) {
   const heads = v.money ? [['', v.money[0], v.money[1]]] : (w.heads || []);
   const money = heads.length ? `<div class="v2money"><span class="k">${icon('i-rupee')}Where the money came from</span>${heads.map(h => `<p class="v2bh">${esc(h[1] || h[0])}</p>${h[2] ? `<p>${esc(h[2])}</p>` : ''}`).join('')}<p class="sub">Budget head on the BBMP payment records.</p></div>` : '';
   const acts = `<div class="v2acts">${v.xlsx ? `<a class="btn" href="${esc(v.xlsx)}" download>${icon('i-download')}Download Excel</a>` : `<button type="button" class="btn v2xl">${icon('i-download')}Download Excel</button>`}
-    <button type="button" class="btn v2share">${icon('i-share')}Share</button>
-    ${w.nr ? '' : `<button type="button" class="btn v2rate">★ Rate</button>`}
-    <button type="button" class="btn v2photo">${icon('i-camera')}Add a photo</button></div>
+    <button type="button" class="btn v2share">${icon('i-share')}Share</button></div>
     <p class="fine v2say" role="status"></p>
-    <div class="v2pilot" hidden></div><input type="file" accept="image/*" class="v2file" hidden>`;
+    <div class="v2pilot" aria-busy="true"><div class="rv-load" aria-hidden="true"><span></span><span></span><span></span></div></div><input type="file" accept="image/*" multiple class="v2file" hidden>`;
   const o = w.official || w.title, ps = v.parts || null;
   const cut = !ps && o.length > 300 ? o.slice(0, 240).replace(/\s+\S*$/, '') + '…' : '';
   const pk = !v.parts && w.parts && w.parts.length ? `<h3 class="mh">Included in this package · ${w.parts.length} works</h3><ol class="offl">${w.parts.map((x, i) => `<li${i > 2 ? ' hidden' : ''}>${esc(x)}</li>`).join('')}</ol>${w.parts.length > 3 ? `<button type="button" class="btn sm offall">Show all ${w.parts.length}</button>` : ''}` : '';
@@ -809,14 +807,7 @@ function xlRows(w) {
   return [{ name: 'Timeline', rows: tl, widths: [15, 12, 14, 50, 14, 26, 50, 12, 12, 14, 40] }, { name: 'BBMP documents, not verified', rows: dl, widths: [15, 34, 70] }];
 }
 document.addEventListener('click', e => {
-  // Pilot (14 Dec 2026): signed-in testers rate and add photos; everyone else sees "Coming soon".
-  const pr = e.target.closest('.v2rate'), pp = e.target.closest('.v2photo');
-  if (PILOT.on && (pr || e.target.closest('.v2popen'))) { reviewOpen(); return; }
-  if (PILOT.on && (pp || e.target.closest('.v2padd, .v2bph'))) { document.querySelector('.v2file').click(); return; }
-  const pm = e.target.closest('.v2pmore, .v2bmore'); if (pm) { PILOT.all = !PILOT.all; pilotDraw(PILOT.d); const f = document.querySelector('.v2bmore'); if (f && pm.classList.contains('v2bmore')) f.focus(); return; }
-  const pf = e.target.closest('.v2pflag'); if (pf) { pilotPost('flag', { id: pf.dataset.id }).then(() => pilotLoad('Thank you. The photo is hidden until a trusted editor checks it.')); return; }
-  const pd = e.target.closest('.v2pdel'); if (pd) { if (confirm('Delete this photo?')) pilotPost('delete-photo', { id: pd.dataset.id }).then(() => pilotLoad('Photo deleted.')); return; }
-  if (e.target.closest('.v2share, .v2rate, .v2photo')) { document.querySelector('.v2say').textContent = 'Coming soon. This is here only as a concept for now.'; return; }
+  if (e.target.closest('.v2share')) { document.querySelector('.v2say').textContent = 'Coming soon. This is here only as a concept for now.'; return; }
   const xl = e.target.closest('.v2xl'); if (xl) { const w = cache[decodeURIComponent(location.hash.slice(1))]; if (w) { saveXlsx(xlRows(w), `work-${w.job}-${new Date().toISOString().slice(0, 10)}.xlsx`); document.querySelector('.v2say').textContent = 'Excel file saved.'; } return; }
 });
 
@@ -831,96 +822,177 @@ async function pilotPost(a, body, raw) {
   if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
   return j;
 }
-// The review box agreed on 28 Nov 2026 (the home page's rating box): a question, five stars
-// with a word for each, "What did you notice?", Dismiss and Submit. Now it saves.
+// ---- Ratings, notes and photos: the "Been here?" box (Mridhula's plan, 16 Dec 2026). Back end: api/pilot.mjs.
+// Stars sit on the box: one tap picks a star and opens the note and photos below it (a sheet on a phone).
+// Everyone sees the box; signed-out people get "Sign in to rate this work" and the waitlist.
+// Hired labour, vehicles and water tankers (w.nr, ped/rules.py not_rateable) get photos only, with the reason.
 const RQ = ['How good is this work?', ['Very poor', 'Poor', 'Fair', 'Good', 'Very good']];
-// Three empty tiles invite photos until the work has three.
 const PHOTO_ASKS = [['The whole stretch', 'A wide photo of the work'], ['A close-up', 'The surface, a drain or a footpath'], ['Anything that needs fixing', 'Cracks, potholes, standing water']];
-const gold = n => '<span class="v2gst" aria-hidden="true">' + '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i></span>';
+const RV_NR = 'This is a hired service (labour, vehicles or water tankers), so there is nothing built to rate. You can still add photos.';
+const RVST = { pending: 'Pending review', rejected: 'Not approved' };
+const PHST = { pending: 'Waiting for review', flagged: 'Hidden, being checked' };
 const when = t => { if (!t) return ''; const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
-function pilotDraw(d) {
-  PILOT.d = d;
-  const box = document.querySelector('.v2pilot'); if (!box) return;
-  const rateable = !!document.querySelector('.v2rate');
-  // The ratings band (15 Dec 2026) takes the place of the Rate and Add a photo buttons.
-  document.querySelectorAll('.v2rate, .v2photo').forEach(b => { b.hidden = true; });
-  // Moderation (Mridhula, 16 Dec 2026): comments wait for a trusted editor; the average shows from
-  // d.need (3) ratings. Her wording for each state. Your own waiting rating shows "Pending review".
-  const rv = (d.reviews || []), ps = d.photos || [], said = rv.find(x => x.text && (!x.state || x.state === 'live'));
-  const RSTATE = { pending: 'Pending review', rejected: 'Not approved' };
-  const need = d.need || 3, ownSt = RSTATE[d.mineState] ? `<span class="v2pill">${RSTATE[d.mineState]}</span>` : '';
-  const score = rateable && d.avg != null ? `<div class="v2bscore"><b>${d.avg}</b>${gold(Math.round(d.avg))}<p>${d.count} ${d.count === 1 ? 'rating' : 'ratings'}</p></div>` : '';
-  const quote = !rateable ? (said ? `<p class="v2bq">“${esc(said.text)}”</p>` : '<p class="v2bq v2bnone">Been here? Your photos help others see the work as it is today.</p>')
-    : !d.count && !d.mine ? '<p class="v2bq v2bnone">No ratings yet. Be the first.</p>'
-    : d.avg == null ? `<p class="v2bq v2bnone">Rating shows after ${need} reviews (${d.count}/${need}).${ownSt ? ' Yours: ' + ownSt : ''}</p>`
-    : said ? `<p class="v2bq">“${esc(said.text)}”</p>` : ownSt ? `<p class="v2bq v2bnone">Yours: ${ownSt}</p>` : '';
-  const n = rv.length || ps.length;
-  const all = n ? `<button type="button" class="btn v2bmore" aria-expanded="${PILOT.all ? 'true' : 'false'}">${PILOT.all ? 'Show less' : 'View all ' + n}</button>` : '';
-  const add = rateable ? `<button type="button" class="btn v2prim v2popen">${d.mine ? 'Edit your rating' : 'Add yours'}</button>`
-    : `<button type="button" class="btn v2prim v2bph">Add yours</button>`;
-  const thumbs = ps.slice(0, 3).map(p => `<a class="v2bt" href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo of this work by ${esc(p.by)}" loading="lazy"></a>`).join('')
-    + (ps.length < 3 ? `<button type="button" class="v2bt v2badd v2bph">${icon('i-camera')}<span>Add a photo</span></button>` : '');
-  const ph = ps.map(p => `<figure class="v2ph"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo of this work by ${esc(p.by)}" loading="lazy"></a>
-    <figcaption><span class="v2pby">${esc(p.by)}</span>${p.status === 'pending' ? '<span class="v2pill">Waiting for review</span>' : p.status === 'flagged' ? '<span class="v2pill">Hidden, being checked</span>' : ''}
-    ${p.mine ? `<button type="button" class="v2plink v2pdel" data-id="${esc(p.id)}">Delete</button>` : `<button type="button" class="v2plink v2pflag" data-id="${esc(p.id)}">Report photo</button>`}</figcaption></figure>`).join('');
-  const asks = PHOTO_ASKS.slice(0, Math.max(0, 3 - ps.length)).map(([t, h]) => `<button type="button" class="v2padd">${icon('i-camera')}<b>${esc(t)}</b><span>${esc(h)}</span><em>Add a photo</em></button>`).join('');
-  const list = rv.length ? `<ul class="v2prv">${rv.map(x => `<li><p class="v2prh"><b>${esc(x.by)}</b>${x.mine ? '<span class="v2pyou">You</span>' : ''}${x.mine && RSTATE[x.state] ? `<span class="v2pill">${RSTATE[x.state]}</span>` : ''}</p>
-      <p class="v2prm">${gold(x.n)}<span>${esc(RQ[1][x.n - 1] || '')}</span>${x.at ? `<span>${esc(when(x.at))}</span>` : ''}</p>${x.text ? `<p class="v2prt">${esc(x.text)}</p>` : ''}</li>`).join('')}</ul>` : '';
-  box.innerHTML = `<div class="v2band${score ? '' : ' v2band0'}">${score}
-      <div class="v2bmid"><h3 class="v2bhd">What people observed</h3>${quote}<div class="v2bbtn">${add}${all}</div></div>
-      <div class="v2bphs">${thumbs}</div></div>
-    <div class="v2ball"${PILOT.all ? '' : ' hidden'}>${list}
-      <div class="v2pphotos"><h3 class="v2ph3">Photos${ps.length ? ` <span>${ps.length}</span>` : ''}</h3><div class="v2phs">${ph}${asks}</div></div></div>
-    <p class="v2pfoot">You are testing ratings and photos. <a href="account.html" target="_top">My account</a></p>`;
-  box.hidden = false;
+const STAR_D = 'M12 2.8l2.75 5.75 6.3.8-4.62 4.37 1.17 6.25L12 16.9l-5.6 3.07 1.17-6.25L2.95 9.35l6.3-.8z';
+const starSvg = on => `<svg class="rv-s${on ? ' on' : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${STAR_D}"/></svg>`;
+const starsRO = n => `<span class="rv-ro" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map(i => starSvg(i <= Math.round(n))).join('')}</span>`;
+const RV = { v: 0, open: false, err: '', text: null, busy: false, ups: [], all: false, at: -1, last: null };
+const rvBox = () => document.querySelector('.v2pilot');
+const rvWork = () => cache[pkey()] || {};
+const rvNarrow = () => matchMedia('(max-width: 640px)').matches;
+function rvSay(t) { const s = document.querySelector('.rv-say'); if (s) s.textContent = t || ''; }
+
+// ---------- drawing ----------
+function rvStars(v, live) {
+  if (!live) return `<div class="rv-stars is-off" aria-hidden="true">${[1, 2, 3, 4, 5].map(() => `<span class="rv-star">${starSvg(false)}</span>`).join('')}</div>`;
+  return `<div class="rv-stars" role="radiogroup" aria-labelledby="rvq">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rv-star" role="radio" data-v="${n}" aria-checked="${n === v}" aria-label="${n} of 5, ${RQ[1][n - 1]}" tabindex="${n === (v || 1) ? 0 : -1}">${starSvg(n <= v)}</button>`).join('')}</div>`;
 }
+function rvTilesHtml() {
+  const t = RV.ups.map((u, i) => `<div class="rv-tile${u.st === 'err' ? ' err' : ''}"><img src="${esc(u.url)}" alt="Your photo ${i + 1}">`
+    + (u.st === 'err' ? `<span class="rv-tst">Not added</span><span class="rv-tbtn"><button type="button" class="rv-uretry" data-i="${i}">Try again</button><button type="button" class="rv-urm" data-i="${i}" aria-label="Remove this photo">Remove</button></span>`
+      : `<span class="rv-tst">${u.st === 'up' ? 'Adding…' : u.live ? 'Added' : 'Waiting for review'}</span>`) + '</div>').join('');
+  const errs = RV.ups.filter(u => u.st === 'err' && u.msg).map(u => u.msg);
+  return t + `<button type="button" class="rv-add">${icon('i-camera')}<span>Add a photo</span></button>`
+    + (errs.length ? `<p class="rv-uerr" role="alert">${esc(errs[errs.length - 1])}</p>` : '');
+}
+function rvMosaic(d, nr) {
+  const ps = d.photos || [];
+  const tiles = ps.slice(0, 3).map((p, i) => `<button type="button" class="rv-m rv-m${i}" data-view="${i}" aria-label="Open photo ${i + 1} of ${ps.length}, by ${esc(p.by)}"><img src="${esc(p.url)}" alt="" loading="lazy">`
+    + (p.status !== 'live' ? `<span class="rv-mp">${esc(PHST[p.status] || '')}</span>` : '') + (i === 0 ? `<span class="rv-mn">${ps.length} ${ps.length === 1 ? 'photo' : 'photos'}</span>` : '') + '</button>');
+  const asks = PILOT.on ? PHOTO_ASKS.slice(0, Math.max(0, 3 - ps.length)).map(([t, h], i) => `<button type="button" class="rv-ask${!ps.length && !i ? ' rv-m0' : ''}">${icon('i-camera')}<b>${esc(t)}</b><span>${esc(h)}</span></button>`) : [];
+  if (!tiles.length && !asks.length) return '';
+  return `<div class="rv-mos${ps.length ? '' : ' rv-mos0'}">${tiles.concat(asks).join('')}</div>`;
+}
+function rvSummary(d, nr) {
+  if (nr) return `<h3 class="rv-h">What people observed</h3><p class="rv-q0">${(d.photos || []).length ? 'Photos from people who have been here.' : 'Been here? Your photos help others see the work as it is today.'}</p>`;
+  const need = d.need || 3, mineR = (d.reviews || []).find(r => r.mine);
+  if (d.avg != null) {
+    const counted = (d.reviews || []).filter(r => !r.state || r.state === 'live'), by = [0, 0, 0, 0, 0, 0];
+    counted.forEach(r => { by[r.n]++; });
+    const top = Math.max(1, ...by);
+    return `<h3 class="rv-h">What people observed</h3><div class="rv-score"><b>${d.avg}</b><div>${starsRO(d.avg)}<p>${d.count} ${d.count === 1 ? 'rating' : 'ratings'}</p></div></div>
+      <div class="rv-bars">${[5, 4, 3, 2, 1].map(n => `<div class="rv-bar" role="img" aria-label="${n} stars: ${by[n]} ${by[n] === 1 ? 'rating' : 'ratings'}"><span aria-hidden="true">${n}</span><span class="rv-track" aria-hidden="true"><i style="width:${Math.round(100 * by[n] / top)}%"></i></span><span aria-hidden="true">${by[n]}</span></div>`).join('')}</div>`;
+  }
+  if (d.count || d.mine) {
+    const n = Math.min(d.count, need);
+    return `<h3 class="rv-h">What people observed</h3><p class="rv-q0"><b>${n} of ${need}</b> ratings needed to show an average.</p>
+      <span class="rv-steps" aria-hidden="true">${Array.from({ length: need }, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span>
+      ${mineR && RVST[mineR.state] ? `<p class="rv-q0">Yours: <span class="v2pill">${RVST[mineR.state]}</span></p>` : ''}`;
+  }
+  return `<h3 class="rv-h">What people observed</h3><p class="rv-q0">No ratings yet. Be the first.</p>`;
+}
+function rvGive(d, nr) {
+  const w = rvWork();
+  if (PILOT.state === 'out') {
+    const next = '/auth/login?next=' + encodeURIComponent('/work/' + PILOT.job);
+    return `<div class="rv-give"><p class="rv-k">Been here?</p><h3 class="rv-gh">${nr ? 'Add photos of this work' : 'Rate the quality of this work'}</h3>
+      ${nr ? `<p class="rv-why">${esc(RV_NR)}</p>` : rvStars(0, false)}
+      <p class="rv-txt">Your account lets you rate public works, add a comment and photos, and return to your past contributions.</p>
+      <div class="rv-acts"><a class="btn v2prim" href="${next}" target="_top">${nr ? 'Sign in to add photos' : 'Sign in to rate this work'}</a></div>
+      <p class="rv-fine">This pilot is open to invited testers only. <button type="button" class="v2plink rv-wl" aria-expanded="false" aria-controls="rvwait">Join the waitlist</button></p>
+      <form class="rv-wait" id="rvwait" hidden novalidate><label for="rvwem">Your email</label>
+        <div class="rv-wf"><input type="email" id="rvwem" name="email" maxlength="200" autocomplete="email" required><button class="btn" type="submit">Join the waitlist</button></div>
+        <p class="rv-wmsg" role="status"></p></form></div>`;
+  }
+  if (nr) return `<div class="rv-give"><p class="rv-k">Been here?</p><h3 class="rv-gh">Add photos of this work</h3><p class="rv-why">${esc(RV_NR)}</p>
+      <div class="rv-tiles">${rvTilesHtml()}</div></div>`;
+  const mineR = (d.reviews || []).find(r => r.mine);
+  if (d.mine && !RV.open) {
+    const mp = (d.photos || []).filter(p => p.mine);
+    return `<div class="rv-give rv-mine"><p class="rv-k">Your rating</p>
+      <p class="rv-myst">${starsRO(d.mine)}<b>${esc(RQ[1][d.mine - 1])}</b>${mineR && mineR.at ? `<span>${esc(when(mineR.at))}</span>` : ''}${RVST[d.mineState] ? `<span class="v2pill">${RVST[d.mineState]}</span>` : ''}</p>
+      ${d.mineText ? `<p class="rv-mytx">${esc(d.mineText)}</p>` : ''}
+      ${mp.length ? `<p class="rv-l">Your photos</p><div class="rv-tiles rv-mph">${mp.map(p => `<div class="rv-tile"><img src="${esc(p.url)}" alt="Your photo of this work" loading="lazy">${p.status !== 'live' ? `<span class="rv-tst">${esc(PHST[p.status] || '')}</span>` : ''}</div>`).join('')}</div>` : ''}
+      <div class="rv-acts"><button type="button" class="btn v2prim rv-edit">Edit your rating</button><button type="button" class="btn rv-addp">${icon('i-camera')}Add a photo</button><button type="button" class="v2plink rv-del">Take back my rating</button></div>
+      ${RV.ups.length ? `<div class="rv-tiles">${rvTilesHtml()}</div>` : ''}${RV.err ? `<p class="rv-err" role="alert">${esc(RV.err)}</p>` : ''}</div>`;
+  }
+  const text = RV.text != null ? RV.text : (d.mineText || '');
+  const form = !RV.open ? `<p class="rv-word" id="rvw">Tap a star to rate</p>
+      <p class="rv-or">Or <button type="button" class="v2plink rv-addp">add a photo</button> without rating.</p>${RV.ups.length ? `<div class="rv-tiles">${rvTilesHtml()}</div>` : ''}`
+    : `<p class="rv-word" id="rvw">${RV.v ? RV.v + ' of 5 · ' + RQ[1][RV.v - 1] : 'Tap a star to rate'}</p>
+      <label class="rv-l" for="rvt">What did you notice? <span>(optional)</span></label>
+      <textarea id="rvt" rows="4" maxlength="500" placeholder="For example: the road surface is already breaking near the bus stop">${esc(text)}</textarea>
+      <p class="rv-count" id="rvc">${text.length} / 500</p>
+      <p class="rv-l">Photos <span>(optional)</span></p><div class="rv-tiles">${rvTilesHtml()}</div>
+      <p class="rv-fine">Others see your first name and last initial with your rating. Comments show once a trusted editor approves them.</p>
+      ${RV.err ? `<p class="rv-err" role="alert" tabindex="-1">${esc(RV.err)}</p>` : ''}
+      <div class="rv-acts"><button type="submit" class="btn v2prim"${RV.v && !RV.busy ? '' : ' disabled'}>${RV.busy ? 'Saving…' : RV.err ? 'Try again' : 'Submit'}</button><button type="button" class="btn rv-cancel">Cancel</button>${d.mine ? '<button type="button" class="v2plink rv-del">Take back my rating</button>' : ''}</div>`;
+  return `<div class="rv-give"><form class="rv-form" novalidate${RV.open && rvNarrow() ? ' role="dialog" aria-modal="true" aria-labelledby="rvq"' : ''}>
+      <div class="rv-sh"><span class="rv-grab" aria-hidden="true"></span><button type="button" class="rv-cancel rv-x" aria-label="Close">×</button></div>
+      <p class="rv-k">${RV.open && w.title ? esc(w.title) : 'Been here?'}</p><h3 class="rv-gh" id="rvq">${RV.open ? RQ[0] : 'Rate the quality of this work'}</h3>
+      ${rvStars(RV.v, true)}${form}</form></div>${RV.open ? '<div class="rv-back" aria-hidden="true"></div>' : ''}`;
+}
+function rvNotes(d) {
+  const rv = (d.reviews || []).filter(x => x.text);
+  if (!rv.length) return '';
+  const shown = RV.all ? rv : rv.slice(0, 3);
+  return `<div class="rv-notes"><h4>Notes <span>${rv.length}</span></h4><ul>${shown.map(x => `<li><p class="rv-nh"><b>${esc(x.by)}</b>${x.mine ? '<span class="v2pyou">You</span>' : ''}${x.mine && RVST[x.state] ? `<span class="v2pill">${RVST[x.state]}</span>` : ''}</p>
+      <p class="rv-nm">${starsRO(x.n)}<span>${esc(RQ[1][x.n - 1] || '')}</span>${x.at ? `<span>${esc(when(x.at))}</span>` : ''}</p><p class="rv-nt">${esc(x.text)}</p></li>`).join('')}</ul>
+    ${rv.length > 3 ? `<button type="button" class="btn rv-more" aria-expanded="${RV.all}">${RV.all ? 'Show less' : 'View all ' + rv.length}</button>` : ''}</div>`;
+}
+function rvDraw() {
+  const box = rvBox(); if (!box) return;
+  box.hidden = false; box.setAttribute('aria-busy', String(PILOT.state === 'loading'));
+  box.classList.toggle('rv-open', RV.open);
+  document.documentElement.classList.toggle('rv-lock', RV.open && rvNarrow());
+  if (PILOT.state === 'loading') { box.innerHTML = '<div class="rv-load" aria-hidden="true"><span></span><span></span><span></span></div><p class="rv-sr" role="status">Loading ratings and photos…</p>'; return; }
+  if (PILOT.state === 'error') { box.innerHTML = `<div class="rv-pad"><h3 class="rv-h">What people observed</h3><p class="rv-q0">Ratings and photos could not be loaded.</p><button type="button" class="btn rv-retry">Try again</button></div>`; return; }
+  const d = PILOT.d || {}, nr = !!rvWork().nr;
+  const top = PILOT.state === 'ok' ? `<div class="rv-top"><div class="rv-sum">${rvSummary(d, nr)}</div>${rvMosaic(d, nr)}</div>` : '';
+  box.innerHTML = top + rvGive(d, nr) + (PILOT.state === 'ok' ? rvNotes(d) : '')
+    + '<p class="rv-say" role="status" aria-live="polite"></p>'
+    + (PILOT.on ? `<p class="v2pfoot">You are testing ratings and photos. <a href="account.html" target="_top">My account</a></p>` : '');
+}
+// Only the photo tiles and the mosaic change while someone types: the note keeps its cursor.
+function rvParts() {
+  const d = PILOT.d || {}, nr = !!rvWork().nr;
+  document.querySelectorAll('.v2pilot .rv-tiles:not(.rv-mph)').forEach(el => { el.innerHTML = rvTilesHtml(); });
+  const m = document.querySelector('.v2pilot .rv-mos'), html = rvMosaic(d, nr);
+  if (m && html) m.outerHTML = html;
+}
+function rvFocus(sel) { const el = document.querySelector(sel); if (el) el.focus(); }
+
+// ---------- loading and saving ----------
 async function pilotLoad(msg) {
-  PILOT.job = pkey(); PILOT.all = false;
+  const job = pkey(), fresh = job !== PILOT.job || !PILOT.d;
+  PILOT.job = job;
+  if (fresh) { Object.assign(RV, { v: 0, open: false, err: '', text: null, busy: false, ups: [], all: false }); PILOT.d = null; PILOT.state = 'loading'; rvDraw(); }
   try {
-    const r = await fetch('/api/pilot?a=work&job=' + encodeURIComponent(PILOT.job), { credentials: 'same-origin' });
-    if (!r.ok) { PILOT.on = false; return; }
-    PILOT.on = true; pilotDraw(await r.json()); if (msg) pilotSay(msg);
-  } catch (x) { PILOT.on = false; }
+    const r = await fetch('/api/pilot?a=work&job=' + encodeURIComponent(job), { credentials: 'same-origin' });
+    if (r.status === 401 || r.status === 403) { PILOT.on = false; PILOT.state = 'out'; rvDraw(); return; }
+    if (!r.ok) throw new Error('load');
+    PILOT.d = await r.json(); PILOT.on = true; PILOT.state = 'ok'; rvDraw(); if (msg) rvSay(msg);
+    // "Edit" on My account links to /work/<job>#rate: open the form at once.
+    if (fresh && location.hash === '#rate' && /^\/work\//.test(location.pathname)) {
+      history.replaceState(null, '', location.pathname + location.search);
+      if (!rvWork().nr) { rvOpen(PILOT.d.mine || 0); rvBox().scrollIntoView({ block: 'center' }); }
+    }
+  } catch (x) { PILOT.on = false; PILOT.state = 'error'; rvDraw(); }
 }
-let RV = 0, RLAST = null;
-function reviewBox() {
-  let m = document.getElementById('v2rm'); if (m) return m;
-  m = document.createElement('div'); m.id = 'v2rm'; m.className = 'v2rm'; m.hidden = true;
-  m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'v2rh');
-  m.innerHTML = `<form class="v2rbox"><p class="v2rk" id="v2rj"></p><h3 id="v2rh">${RQ[0]}</h3>
-    <div class="v2rr" role="radiogroup" aria-label="Your rating">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-label="${n} of 5, ${RQ[1][n - 1]}" data-v="${n}">★</button>`).join('')}</div>
-    <p class="v2rhint" id="v2rq">Tap a star to rate</p>
-    <label class="v2rl"><span class="v2rlt">What did you notice? <span>(optional)</span></span><textarea id="v2rt" rows="4" maxlength="500" placeholder="For example: the road surface is already breaking near the bus stop"></textarea></label>
-    <p class="v2rfine">Others see your first name and last initial with your rating.</p>
-    <div class="v2ra"><button type="button" class="v2plink v2rdel" hidden>Take back my rating</button><span></span><button class="btn sm" type="button" id="v2rx">Dismiss</button><button class="btn sm v2rsub" type="submit" disabled>Submit</button></div></form>`;
-  document.body.appendChild(m);
-  const paint = () => { m.querySelectorAll('.v2rr button').forEach(x => { x.classList.toggle('on', +x.dataset.v <= RV); x.setAttribute('aria-checked', String(+x.dataset.v === RV)); });
-    m.querySelector('#v2rq').textContent = RV ? RV + ' · ' + RQ[1][RV - 1] : 'Tap a star to rate'; m.querySelector('.v2rsub').disabled = !RV; };
-  m.paint = paint;
-  m.addEventListener('click', e => {
-    const b = e.target.closest('.v2rr button'); if (b) { RV = +b.dataset.v; paint(); return; }
-    if (e.target.id === 'v2rx' || e.target === m) reviewClose();
-    if (e.target.closest('.v2rdel')) reviewSend(0);
-  });
-  m.addEventListener('keydown', e => { if (e.key === 'Escape') reviewClose(); });
-  m.querySelector('form').addEventListener('submit', e => { e.preventDefault(); if (RV) reviewSend(RV); });
-  return m;
+function rvOpen(v) {
+  const d = PILOT.d || {};
+  if (!RV.open) { RV.open = true; RV.err = ''; if (RV.text == null) RV.text = d.mineText || ''; RV.last = document.activeElement; }
+  RV.v = v; rvDraw();
+  rvFocus(`.rv-star[data-v="${v || 1}"]`);
 }
-function reviewOpen() {
-  const m = reviewBox(), d = PILOT.d || {}, w = cache[pkey()] || {};
-  RV = d.mine || 0; RLAST = document.activeElement;
-  m.querySelector('#v2rj').textContent = 'Job ' + (w.job || PILOT.job) + (w.title ? ' · ' + w.title : '');
-  m.querySelector('#v2rt').value = d.mineText || '';
-  m.querySelector('.v2rdel').hidden = !d.mine;
-  m.paint(); m.hidden = false;
-  (m.querySelector('.v2rr button[aria-checked="true"]') || m.querySelector('.v2rr button')).focus();
+function rvClose() {
+  RV.open = false; RV.err = ''; RV.text = null; RV.v = 0; rvDraw();
+  rvFocus((PILOT.d || {}).mine ? '.rv-edit' : '.rv-star[tabindex="0"]');
 }
-function reviewClose() { const m = document.getElementById('v2rm'); if (m) m.hidden = true; if (RLAST) RLAST.focus(); }
-async function reviewSend(n) {
-  const m = reviewBox(); m.querySelector('.v2rsub').disabled = true;
-  try { const d = await pilotPost('rate', { n, text: n ? m.querySelector('#v2rt').value : '' }); reviewClose(); pilotDraw(d);
-    pilotSay(!n ? 'Your rating is taken back.' : d.mineState === 'pending' ? `Thank you. You rated it ${n} of 5. It shows to others once a trusted editor approves your comment.` : `Thank you. You rated it ${n} of 5.`); }
-  catch (x) { m.paint(); pilotSay(x.message); reviewClose(); }
+async function rvSend(n) {
+  const ta = document.getElementById('rvt'); if (ta) RV.text = ta.value;
+  RV.busy = true; RV.err = ''; if (RV.open) rvDraw();
+  try {
+    const d = await pilotPost('rate', { n, text: n ? (RV.text || '') : '' });
+    PILOT.d = d; RV.busy = false; RV.open = false; RV.text = null; RV.v = 0; RV.ups = RV.ups.filter(u => u.st === 'err'); rvDraw();
+    rvSay(!n ? 'Your rating is taken back.' : d.mineState === 'pending' ? `Thank you. You rated it ${n} of 5. It shows to others once a trusted editor approves your comment.` : `Thank you. You rated it ${n} of 5.`);
+    rvFocus(n ? '.rv-edit' : '.rv-star[tabindex="0"]');
+  } catch (x) {
+    RV.busy = false;
+    if (x.message === 'signin') { PILOT.on = false; PILOT.state = 'out'; RV.open = false; rvDraw(); return; }
+    RV.err = x.message || 'Something went wrong. Try again.';
+    if (!RV.open) { rvDraw(); rvSay(RV.err); return; }
+    rvDraw(); rvFocus('.rv-err');
+  }
 }
 // The photo is shrunk and saved again as a JPEG in the browser. That also drops
 // its hidden details (camera, time and the place it was taken).
@@ -934,14 +1006,110 @@ function shrink(file) {
     img.src = u;
   });
 }
-document.addEventListener('change', async e => {
-  if (!e.target.matches('.v2file') || !e.target.files[0]) return;
-  const f = e.target.files[0]; e.target.value = '';
-  pilotSay('Adding your photo…');
-  try { const d = await pilotPost('photo', null, await shrink(f)); pilotDraw(d);
-    pilotSay(d.photo.status === 'live' ? 'Photo added.' : 'Photo added. It shows to others once a trusted editor approves it.'); }
-  catch (x) { pilotSay(x.message); }
+async function rvUpload(u) {
+  u.st = 'up'; u.msg = ''; rvParts();
+  try {
+    const d = await pilotPost('photo', null, await shrink(u.file));
+    u.st = 'ok'; u.live = d.photo.status === 'live'; PILOT.d = d; rvParts();
+    rvSay(u.live ? 'Photo added.' : 'Photo added. It shows to others once a trusted editor approves it.');
+  } catch (x) {
+    if (x.message === 'signin') { PILOT.on = false; PILOT.state = 'out'; RV.open = false; rvDraw(); return; }
+    u.st = 'err'; u.msg = x.message || 'Something went wrong. Try again.'; rvParts();
+  }
+}
+
+// ---------- the photo viewer ----------
+function rvView(i) {
+  const ps = (PILOT.d || {}).photos || []; if (!ps.length) return;
+  RV.at = (i + ps.length) % ps.length;
+  let v = document.getElementById('rvview');
+  if (!v) { v = document.createElement('div'); v.id = 'rvview'; v.className = 'rv-view'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photos of this work'); document.body.appendChild(v); }
+  if (v.hidden !== false || !v.innerHTML) RV.vlast = document.activeElement;
+  const p = ps[RV.at], one = ps.length < 2;
+  v.innerHTML = `<div class="rv-vtop"><span>${RV.at + 1} / ${ps.length}</span><button type="button" class="rv-vb rv-vx" aria-label="Close">×</button></div>
+    <div class="rv-vimg">${one ? '<span></span>' : '<button type="button" class="rv-vb rv-vp" aria-label="Previous photo">‹</button>'}<img src="${esc(p.url)}" alt="Photo of this work by ${esc(p.by)}">${one ? '<span></span>' : '<button type="button" class="rv-vb rv-vn" aria-label="Next photo">›</button>'}</div>
+    <p class="rv-vcap"><b>${esc(p.by)}</b>${p.at ? `<span>${esc(when(p.at))}</span>` : ''}${PHST[p.status] ? `<span class="v2pill">${esc(PHST[p.status])}</span>` : ''}
+      ${p.mine ? `<button type="button" class="v2plink rv-pdel" data-id="${esc(p.id)}">Delete</button>` : p.status === 'live' && PILOT.on ? `<button type="button" class="v2plink rv-pflag" data-id="${esc(p.id)}">Report photo</button>` : ''}</p>`;
+  v.hidden = false; document.documentElement.classList.add('rv-lock');
+  (v.querySelector('.rv-vn') || v.querySelector('.rv-vx')).focus();
+}
+function rvViewClose() {
+  const v = document.getElementById('rvview'); if (!v || v.hidden) return;
+  v.hidden = true; document.documentElement.classList.remove('rv-lock');
+  if (RV.vlast && document.contains(RV.vlast)) RV.vlast.focus();
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('button, .rv-back'); if (!t || !t.closest('.v2pilot, .rv-view')) return;
+  const d = PILOT.d || {};
+  if (t.classList.contains('rv-star') && t.dataset.v) return rvOpen(+t.dataset.v);
+  if (t.classList.contains('rv-edit')) { RV.text = d.mineText || ''; return rvOpen(d.mine); }
+  if (t.classList.contains('rv-cancel') || t.classList.contains('rv-back')) return rvClose();
+  if (t.classList.contains('rv-del')) return rvSend(0);
+  if (t.classList.contains('rv-retry')) { PILOT.d = null; return pilotLoad(); }
+  if (t.matches('.rv-add, .rv-ask, .rv-addp')) { if (PILOT.on) document.querySelector('.v2file').click(); return; }
+  if (t.classList.contains('rv-uretry')) { const u = RV.ups[+t.dataset.i]; if (u) rvUpload(u); return; }
+  if (t.classList.contains('rv-urm')) { RV.ups.splice(+t.dataset.i, 1); rvParts(); rvFocus('.v2pilot .rv-add'); return; }
+  if (t.classList.contains('rv-more')) { RV.all = !RV.all; rvDraw(); rvFocus('.rv-more'); return; }
+  if (t.dataset.view) return rvView(+t.dataset.view);
+  if (t.classList.contains('rv-vx')) return rvViewClose();
+  if (t.classList.contains('rv-vp')) return rvView(RV.at - 1);
+  if (t.classList.contains('rv-vn')) return rvView(RV.at + 1);
+  if (t.classList.contains('rv-pdel')) { if (confirm('Delete this photo?')) pilotPost('delete-photo', { id: t.dataset.id }).then(() => { rvViewClose(); pilotLoad('Photo deleted.'); }, x => rvSay(x.message)); return; }
+  if (t.classList.contains('rv-pflag')) { pilotPost('flag', { id: t.dataset.id }).then(() => { rvViewClose(); pilotLoad('Thank you. The photo is hidden until a trusted editor checks it.'); }, x => rvSay(x.message)); return; }
+  if (t.classList.contains('rv-wl')) { const f = document.getElementById('rvwait'), o = f.hidden; f.hidden = !o; t.setAttribute('aria-expanded', String(o)); if (o) f.email.focus(); return; }
 });
+document.addEventListener('keydown', e => {
+  const v = document.getElementById('rvview');
+  if (v && !v.hidden) {
+    if (e.key === 'Escape') { e.stopPropagation(); rvViewClose(); }
+    else if (e.key === 'ArrowLeft') rvView(RV.at - 1);
+    else if (e.key === 'ArrowRight') rvView(RV.at + 1);
+    else if (e.key === 'Tab') { const f = [...v.querySelectorAll('button')]; const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
+    return;
+  }
+  const s = e.target.closest && e.target.closest('.rv-star[data-v]');
+  if (s) {
+    const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key], cur = RV.v || 0;
+    if (k) { e.preventDefault(); return rvOpen(Math.min(5, Math.max(1, cur + k))); }
+    if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); return rvOpen(e.key === 'Home' ? 1 : 5); }
+  }
+  if (RV.open && e.target.closest && e.target.closest('.rv-form')) {
+    if (e.key === 'Escape') { e.stopPropagation(); rvClose(); }
+    else if (e.key === 'Tab' && rvNarrow()) { const f = [...document.querySelectorAll('.rv-form button:not([disabled]), .rv-form textarea, .rv-form .rv-star[tabindex="0"]')];
+      const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
+  }
+}, true);
+document.addEventListener('input', e => {
+  if (e.target.id !== 'rvt') return;
+  RV.text = e.target.value; const c = document.getElementById('rvc'); if (c) c.textContent = RV.text.length + ' / 500';
+});
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (f.classList.contains('rv-form')) { e.preventDefault(); if (RV.v && !RV.busy) rvSend(RV.v); return; }
+  if (f.classList.contains('rv-wait')) {
+    e.preventDefault();
+    const msg = f.querySelector('.rv-wmsg'), b = f.querySelector('button'), email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); return; }
+    b.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
+      f.reset(); msg.textContent = 'Thank you. You are on the waitlist.';
+    } catch (x) { msg.textContent = x.message; }
+    b.disabled = false;
+  }
+});
+document.addEventListener('change', e => {
+  if (!e.target.matches('.v2file') || !e.target.files.length) return;
+  const files = [...e.target.files]; e.target.value = '';
+  files.forEach(file => { const u = { file, url: URL.createObjectURL(file), st: 'up' }; RV.ups.push(u); });
+  rvParts(); if (!document.querySelector('.v2pilot .rv-tiles:not(.rv-mph)')) rvDraw();
+  RV.ups.filter(u => u.st === 'up' && !u.sent).forEach(u => { u.sent = true; rvUpload(u); });
+});
+addEventListener('resize', () => { if (RV.open) document.documentElement.classList.toggle('rv-lock', rvNarrow()); });
 
 const main = document.getElementById('main'), cache = {};
 function go() {
@@ -1088,7 +1256,106 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
   '.offb{order:1}.v2acts{order:2}.v2stars{order:2}.v2say{order:2}.v2pilot{order:2}.v2note{order:3}.v2ask{order:4}.v2money{order:5}.v2snap{order:6;margin-bottom:8px}.v2tlbox{order:8}.v2docs{order:9}.v2hist{order:10}.v2rep{order:10}'
   '.v2row{grid-template-columns:1fr;text-align:left}.v2row::before{display:none}.v2row li{display:grid;grid-template-columns:48px 1fr;text-align:left;margin-bottom:6px}'
-  '.v2row li .v2dot{grid-row:span 2}.v2row b{margin-top:0}.v2grp{grid-template-columns:1fr}}')
+  '.v2row li .v2dot{grid-row:span 2}.v2row b{margin-top:0}.v2grp{grid-template-columns:1fr}}'
+  # the "Been here?" ratings box (Mridhula's plan, 16 Dec 2026)
+  '.v2pilot{container-type:normal!important;overflow:visible!important;border:1px solid var(--line);border-radius:14px;background:#fff;margin:0 0 18px}'
+  '.rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+  '.rv-load{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:64px 64px 96px;gap:14px;padding:20px}'
+  '.rv-load span{background:var(--paper);border-radius:10px}.rv-load span:nth-child(2){grid-row:span 2}.rv-load span:nth-child(3){grid-column:1/-1}'
+  '@media (prefers-reduced-motion:no-preference){.rv-load span{animation:rvp 1.2s ease-in-out infinite alternate}@keyframes rvp{to{opacity:.45}}}'
+  '.rv-pad{padding:18px 20px}'
+  '.rv-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start;padding:18px 20px 16px}'
+  '.rv-h{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 10px}'
+  '.rv-q0{margin:0 0 8px;font-size:15px;color:var(--ink-2);line-height:1.5}'
+  '.rv-score{display:flex;align-items:center;gap:12px;margin:0 0 12px}.rv-score>b{font-size:46px;line-height:1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}'
+  '.rv-score p{margin:3px 0 0;font-size:13.5px;color:var(--muted)}'
+  '.rv-s{display:block}.rv-s path{fill:#fff;stroke:#7A7A72;stroke-width:1.5;stroke-linejoin:round}.rv-s.on path{fill:var(--yellow);stroke:var(--ink)}'
+  '.rv-ro{display:inline-flex;gap:1px;vertical-align:-3px}.rv-ro .rv-s{width:18px;height:18px}'
+  '.rv-bars{display:grid;gap:5px;max-width:300px}'
+  '.rv-bar{display:grid;grid-template-columns:12px minmax(0,1fr) 22px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}'
+  '.rv-track{height:8px;border-radius:99px;background:var(--paper);overflow:hidden}.rv-track i{display:block;height:100%;background:var(--ink);border-radius:99px}'
+  '.rv-steps{display:flex;gap:5px;margin:2px 0 10px;max-width:180px}.rv-steps i{flex:1;height:10px;border-radius:99px;border:1.5px solid var(--ink);background:#fff}.rv-steps i.on{background:var(--yellow)}'
+  '.rv-mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:16/10}'
+  '.rv-m,.rv-ask{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--paper);font:inherit;color:var(--ink)}'
+  '.rv-m{cursor:zoom-in}.rv-m0{grid-row:span 2}'
+  '.rv-m img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}'
+  '@media (hover:hover){.rv-m:hover img{transform:scale(1.03)}}'
+  '.rv-m:focus-visible,.rv-ask:focus-visible,.rv-add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}'
+  '.rv-mn,.rv-mp{position:absolute;left:8px;bottom:8px;background:rgba(14,15,15,.8);color:#fff;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}'
+  '.rv-mp{bottom:auto;top:8px;background:var(--butter);color:var(--ink);font-weight:600}'
+  '.rv-m:not(.rv-m0) .rv-mp{display:none}'
+  '.rv-ask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;text-align:center;border:1.5px dashed #9A9990;background:#fff;cursor:pointer}'
+  '.rv-ask:hover{border-color:var(--ink)}.rv-ask .ico{width:20px;height:20px;margin-bottom:2px}.rv-ask b{font-size:13px;line-height:1.25}.rv-ask span{font-size:11.5px;color:var(--muted);line-height:1.3}'
+  '.rv-ask:not(.rv-m0) span{display:none}'
+  '.rv-give{position:relative;background:var(--butter);margin:0 12px 12px;border-radius:12px;padding:16px 18px 18px}'
+  '.rv-give .v2pill{background:#fff}'
+  '.rv-k{margin:0;font-size:13.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+  '.rv-gh{margin:2px 0 8px;font-size:21px;line-height:1.25;font-weight:700;color:var(--ink)}'
+  '.rv-stars{display:flex;gap:2px;margin:0 0 0 -4px}'
+  '.rv-star{display:grid;place-items:center;min-width:50px;min-height:50px;padding:0;border:0;border-radius:10px;background:none;cursor:pointer}'
+  '.rv-star .rv-s{width:40px;height:40px;transition:transform .12s}'
+  '.rv-stars.is-off .rv-star{cursor:default}.rv-stars.is-off .rv-s path{stroke:#9A9990}'
+  '.rv-star:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}'
+  '@media (hover:hover){.rv-stars[role=radiogroup]:hover .rv-s path{fill:var(--yellow);stroke:var(--ink)}.rv-stars[role=radiogroup] .rv-star:hover~.rv-star .rv-s path{fill:#fff;stroke:#7A7A72}.rv-star:hover .rv-s{transform:scale(1.08)}}'
+  '@media (prefers-reduced-motion:reduce){.rv-star .rv-s,.rv-m img{transition:none}}'
+  '.rv-word{margin:2px 0 6px;min-height:1.4em;font-size:14.5px;font-weight:600;color:var(--ink)}'
+  '.rv-or,.rv-txt,.rv-why{margin:4px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}.rv-why{margin:0 0 12px;font-size:15px}'
+  '.rv-l{display:block;margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--ink)}.rv-l span{font-weight:400;color:var(--muted)}'
+  '.rv-form textarea{display:block;width:100%;box-sizing:border-box;min-height:96px;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1px solid #7A7A72;border-radius:8px;padding:9px 11px;resize:vertical}'
+  '.rv-form textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}'
+  '.rv-count{margin:4px 0 0;font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}'
+  '.rv-tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}'
+  '.rv-tile{position:relative;width:96px;height:96px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line)}'
+  '.rv-tile img{width:100%;height:100%;object-fit:cover;display:block}'
+  '.rv-tst{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;background:rgba(14,15,15,.8);color:#fff;font-size:11.5px;font-weight:600;text-align:center}'
+  '.rv-tile.err{border:2px solid var(--pink)}.rv-tile.err .rv-tst{top:0;bottom:auto;background:var(--pink)}'
+  '.rv-tbtn{position:absolute;left:4px;right:4px;bottom:4px;display:grid;gap:3px}'
+  '.rv-tbtn button{font:inherit;font-size:11.5px;font-weight:700;min-height:24px;border:1px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}'
+  '.rv-add{width:96px;height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;border:1.5px dashed #7A7A72;border-radius:10px;background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}'
+  '.rv-add:hover{border-color:var(--ink)}.rv-add .ico{width:22px;height:22px}'
+  '.rv-uerr{flex-basis:100%;margin:2px 0 0;font-size:13.5px;color:var(--ink)}'
+  '.rv-fine{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}'
+  '.rv-err{margin:12px 0 0;padding:9px 12px;border-left:3px solid var(--pink);border-radius:0 8px 8px 0;background:#fff;font-size:14px;color:var(--ink)}'
+  '.rv-err:focus{outline:2px solid var(--ink);outline-offset:2px}'
+  '.rv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.rv-acts .v2plink{margin-left:auto}'
+  '.rv-acts .btn{display:inline-flex;align-items:center;gap:6px;min-height:44px}.rv-acts .btn .ico{width:18px;height:18px}'
+  '.rv-acts .btn[disabled]{opacity:.45;cursor:not-allowed}'
+  '.rv-myst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 0;font-size:14px;color:var(--muted)}.rv-myst b{color:var(--ink);font-size:16px}.rv-myst .rv-ro .rv-s{width:24px;height:24px}'
+  '.rv-mytx{margin:10px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}'
+  '.rv-wait{margin:12px 0 0}.rv-wait[hidden]{display:none}.rv-wait label{display:block;margin:0 0 6px;font-size:14px;font-weight:600;color:var(--ink)}'
+  '.rv-wf{display:flex;gap:8px}.rv-wf input{flex:1;min-width:0;min-height:44px;font:500 16px Raleway,Arial,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #7A7A72;border-radius:6px;padding:8px 12px}'
+  '.rv-wf input:focus{outline:2px solid var(--ink);border-color:var(--ink)}.rv-wmsg{margin:8px 0 0;font-size:14px;color:var(--ink)}.rv-wmsg:empty{display:none}'
+  '.rv-notes{border-top:1px solid var(--line);padding:4px 20px 16px}'
+  '.rv-notes h4{margin:12px 0 2px;font-size:16px;color:var(--ink)}.rv-notes h4 span{color:var(--muted);font-weight:600}'
+  '.rv-notes ul{list-style:none;margin:0 0 6px;padding:0}.rv-notes li{border-top:1px solid var(--line);padding:12px 0}.rv-notes li:first-child{border-top:0}'
+  '.rv-nh{display:flex;align-items:center;gap:8px;margin:0;font-size:14.5px;color:var(--ink)}'
+  '.rv-nm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:3px 0 0;font-size:13px;color:var(--muted)}.rv-nm .rv-ro .rv-s{width:15px;height:15px}'
+  '.rv-nt{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}'
+  '.rv-say{margin:0;font-size:14px;color:var(--ink)}.rv-say:not(:empty){padding:10px 20px;border-top:1px solid var(--line)}'
+  '.v2pilot .v2pfoot{border-radius:0 0 14px 14px}'
+  '.rv-sh,.rv-back{display:none}'
+  '.rv-view{position:fixed;inset:0;z-index:9000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(14,15,15,.94);color:#fff}'
+  '.rv-view[hidden]{display:none}'
+  '.rv-vtop{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;font-size:14px;font-variant-numeric:tabular-nums}'
+  '.rv-vimg{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;min-height:0}'
+  '.rv-vimg img{display:block;max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:6px}'
+  '.rv-vb{justify-self:center;width:48px;height:48px;border:1.5px solid #fff;border-radius:50%;background:rgba(14,15,15,.4);color:#fff;font:400 26px/1 Raleway,Arial,sans-serif;cursor:pointer}'
+  '.rv-vb:hover{background:#fff;color:var(--ink)}.rv-vb:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}'
+  '.rv-vcap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;margin:0;padding:12px 16px calc(18px + env(safe-area-inset-bottom));font-size:14px}'
+  '.rv-vcap .v2plink{color:#fff;font-size:14px;text-decoration-color:var(--yellow)}'
+  'html.rv-lock{overflow:hidden}'
+  '@media (max-width:640px){'
+  ' .rv-top{grid-template-columns:minmax(0,1fr);padding:16px 16px 14px}.rv-give{margin:0 8px 8px;padding:14px 14px 16px}.rv-notes{padding:4px 16px 14px}'
+  ' .rv-open .rv-form{position:fixed;left:0;right:0;bottom:0;z-index:8990;max-height:90vh;overflow:auto;overscroll-behavior:contain;background:var(--butter);border-radius:16px 16px 0 0;padding:6px 16px 0;box-shadow:0 -10px 30px rgba(14,15,15,.25)}'
+  ' .rv-open .rv-form .rv-acts{position:sticky;bottom:0;margin:12px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--butter);border-top:1px solid rgba(14,15,15,.12)}'
+  ' .rv-open .rv-form .rv-acts .btn{flex:1;justify-content:center}.rv-open .rv-form .rv-acts .v2plink{flex-basis:100%;margin:2px 0 0;text-align:center}'
+  ' .rv-open .rv-sh{display:flex;align-items:center;justify-content:center;position:relative;min-height:28px}'
+  ' .rv-grab{width:40px;height:4px;border-radius:9px;background:rgba(14,15,15,.3)}'
+  ' .rv-x{position:absolute;right:-6px;top:0;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink);cursor:pointer}'
+  ' .rv-open .rv-back{display:block;position:fixed;inset:0;z-index:8980;background:rgba(11,15,20,.45)}'
+  ' .rv-vimg{grid-template-columns:minmax(0,1fr);position:relative}.rv-vimg .rv-vb{position:absolute;bottom:8px}.rv-vp{left:12px}.rv-vn{right:12px}'
+  ' .rv-tile,.rv-add{width:84px;height:84px}'
+  '}')
 WORK_HTML = ('<!doctype html>\n<html lang="en" class="emb">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
   '<title>Work: Bengaluru</title>\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
   '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">\n'

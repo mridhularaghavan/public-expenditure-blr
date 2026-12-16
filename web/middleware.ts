@@ -65,8 +65,9 @@ import { now, b64url, fromB64url, sha256url, sameText, sign, unsign, cookie, set
 export { sign, unsign, invited };
 
 // Pilot (14 Dec 2026): the account page may be the place to come back to
-// after sign-in, as well as the data files.
-const PILOT_PAGES = /^\/account\.html$/;
+// after sign-in, as well as the data files. Work pages too (16 Dec 2026): "Sign in
+// to rate this work" brings you back to that work. Same job shape as api/pilot.mjs.
+const PILOT_PAGES = /^\/(account\.html|work\/[0-9A-Za-z_~-]{3,40})$/;
 
 function safeNext(next) {
   if (typeof next !== 'string' || next.startsWith('//')) return '/data/latest/DATA.md';

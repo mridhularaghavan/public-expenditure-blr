@@ -14,6 +14,8 @@
 //   pilot:user:<email>       JSON {name, anon}
 //   pilot:rate:<job>         HASH email -> stars (1-5)
 //   pilot:myrate:<email>     HASH job -> stars
+//   pilot:rateat:<job>       HASH email -> ISO time the stars were last saved (from 16 Dec 2026;
+//                            older ratings have none)
 //   pilot:remark:<job>       HASH email -> JSON {text, at, status, check}: "What did you notice?"
 //                            status pending | live | rejected (none = live: saved before 16 Dec 2026)
 //   pilot:rqueue             LIST "<job>\t<email>": comments waiting for review
@@ -125,14 +127,15 @@ const counts = (x) => !x || x.status === 'live';   // no comment, or an approved
 export async function workSummary(job, email) {
   const all = hash(await db('HGETALL', `pilot:rate:${job}`));
   const notes = hash(await db('HGETALL', `pilot:remark:${job}`));
-  const rows = Object.entries(all).map(([who, n]) => ({ who, n: +n, x: note(notes[who]) })).filter((r) => r.n >= 1 && r.n <= 5);
+  const ats = hash(await db('HGETALL', `pilot:rateat:${job}`));
+  const rows = Object.entries(all).map(([who, n]) => ({ who, n: +n, x: note(notes[who]), at: ats[who] || '' })).filter((r) => r.n >= 1 && r.n <= 5);
   const counted = rows.filter((r) => counts(r.x));
   const count = counted.length;
   const avg = count >= MIN_RATINGS ? Math.round((counted.reduce((a, r) => a + r.n, 0) / count) * 10) / 10 : null;
   // Below MIN_RATINGS no one else's stars show; your own always do, with its review state.
   const shown = rows.filter((r) => r.who === email || (count >= MIN_RATINGS && counts(r.x)));
   const reviews = await Promise.all(shown.map(async (r) => ({
-    by: publicName(await getUser(r.who)), n: r.n, text: r.x ? r.x.text : '', at: r.x ? r.x.at : '',
+    by: publicName(await getUser(r.who)), n: r.n, text: r.x ? r.x.text : '', at: r.at || (r.x ? r.x.at : ''),
     mine: r.who === email, state: r.x ? r.x.status : '',
   })));
   reviews.sort((a, b) => (b.mine - a.mine) || String(b.at).localeCompare(String(a.at)));
@@ -149,11 +152,13 @@ export async function rate(email, job, n, text, trusted = false, check = checkRe
   if (n === 0) {
     await db('HDEL', `pilot:rate:${job}`, email);
     await db('HDEL', `pilot:myrate:${email}`, job);
+    await db('HDEL', `pilot:rateat:${job}`, email);
     await db('HDEL', `pilot:remark:${job}`, email);
     await db('LREM', RQ, 0, rqKey(job, email));
   } else {
     await db('HSET', `pilot:rate:${job}`, email, n);
     await db('HSET', `pilot:myrate:${email}`, job, n);
+    await db('HSET', `pilot:rateat:${job}`, email, new Date().toISOString());
     const prev = note(await db('HGET', `pilot:remark:${job}`, email));
     if (!remark) {
       await db('HDEL', `pilot:remark:${job}`, email);
@@ -299,7 +304,8 @@ export async function me(email, trusted) {
   const user = await getUser(email);
   const ratings = await Promise.all(Object.entries(hash(await db('HGETALL', `pilot:myrate:${email}`))).map(async ([job, n]) => {
     const x = note(await db('HGET', `pilot:remark:${job}`, email));
-    return { job, n: +n, text: x ? x.text : '', state: x ? x.status : '' };
+    const at = (await db('HGET', `pilot:rateat:${job}`, email)) || (x ? x.at : '') || '';
+    return { job, n: +n, text: x ? x.text : '', state: x ? x.status : '', at };
   }));
   const mine = await photos(await db('LRANGE', `pilot:myphotos:${email}`, 0, 199));
   return {
@@ -312,7 +318,7 @@ export async function me(email, trusted) {
 export async function deleteAccount(email) {
   const ratings = hash(await db('HGETALL', `pilot:myrate:${email}`));
   for (const job of Object.keys(ratings)) {
-    await db('HDEL', `pilot:rate:${job}`, email); await db('HDEL', `pilot:remark:${job}`, email); await db('LREM', RQ, 0, rqKey(job, email));
+    await db('HDEL', `pilot:rate:${job}`, email); await db('HDEL', `pilot:rateat:${job}`, email); await db('HDEL', `pilot:remark:${job}`, email); await db('LREM', RQ, 0, rqKey(job, email));
   }
   await db('DEL', `pilot:myrate:${email}`);
   for (const p of await photos(await db('LRANGE', `pilot:myphotos:${email}`, 0, 9999))) {

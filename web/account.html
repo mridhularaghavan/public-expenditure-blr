@@ -22,30 +22,36 @@ a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);t
 .inner{max-width:980px;margin:0 auto;padding:0 16px}
 button{font:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* top: the site's bar, then the yellow band that holds the title */
-.bar{border-bottom:1px solid var(--line)}.bar .inner{display:flex;align-items:center;height:56px}
-.bar a{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
 .band{background:var(--yellow)}.band .inner{display:flex;gap:18px;align-items:center;padding-block:28px 30px}
 .av{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:400 30px var(--disp)}
 .who{flex:1;min-width:0}
-.kick{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink-2);margin:0 0 2px}
+.kick{font-size:13px;font-weight:700;color:var(--ink-2);margin:0 0 2px}
 h1{font:400 clamp(32px,5vw,46px)/1.08 var(--disp);letter-spacing:-.02em;color:var(--ink);margin:0}
 .meta{margin:6px 0 0;font-size:14px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .tag{background:var(--ink);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.skel{display:block;border-radius:8px;background:rgba(14,15,15,.08)}
+.band .skel.av{background:rgba(14,15,15,.12)}.band .skel.h{width:min(320px,60vw);height:44px;margin-top:4px}
+@media (prefers-reduced-motion:no-preference){.skel{animation:pulse 1.2s ease-in-out infinite alternate}@keyframes pulse{to{opacity:.5}}}
 
 /* buttons: the site's rounded outline; one filled for the main action */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;font-size:14px;padding:8px 16px;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:8px 16px;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--ink);color:#fff}.btn.fill{background:var(--ink);color:#fff}.btn.fill:hover{background:#33352F}
 .btn.warn{border-color:var(--pink);color:var(--pink)}.btn.warn:hover{background:var(--pink);color:#fff}
 .btn.sm{min-height:36px;padding:5px 12px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:wait}
+.band .btn{background:transparent}.band .btn:hover{background:var(--ink)}
 
 main.inner{padding-block:28px 72px}
 .say{min-height:1.4em;margin:0 0 8px;font-size:14px;color:var(--ink)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
-.stat{background:var(--paper);border-radius:14px;padding:14px 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
 .stat b{display:block;font-size:30px;line-height:1.1;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .stat span{font-size:13.5px;color:var(--muted)}
+.stat.skel{height:84px;border:0}
 
 .box{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
 .two{display:grid;gap:16px;margin:0 0 36px;align-items:start}
@@ -53,49 +59,65 @@ main.inner{padding-block:28px 72px}
 h2{font-size:22px;line-height:1.2;font-weight:700;color:var(--ink);margin:0 0 6px}
 .box h2{font-size:18px}
 .note{font-size:14px;color:var(--muted);margin:0 0 14px}
-.chip{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 14px}
-.chip .av{width:36px;height:36px;font-size:17px}.chip b{color:var(--ink)}.chip small{display:block;color:var(--muted);font-size:12.5px}
+.chip{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.chip .av{width:40px;height:40px;font-size:19px}.chip b{display:block;color:var(--ink);font-size:16px}
+.chip small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--muted);font-size:13px}
 .field{display:flex;gap:8px;flex-wrap:wrap}
-input[type=text]{flex:1;min-width:180px;min-height:44px;font:500 16px Raleway,Arial,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px}
-input[type=text]:focus{border-color:var(--ink);outline:none}
-.check{display:flex;gap:8px;align-items:center;font-size:14px;margin:12px 0 0;cursor:pointer}.check input{width:18px;height:18px;accent-color:var(--ink)}
+input[type=text]{flex:1;min-width:180px;min-height:44px;font:500 16px Raleway,Arial,sans-serif;color:var(--ink);border:1.5px solid #7A7A72;border-radius:6px;padding:8px 12px}
+input[type=text]:focus{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:0}
+.nmlab{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin:14px 0 0;cursor:pointer}.check input{width:18px;height:18px;accent-color:var(--ink)}
 .role{background:var(--butter);border:0}
 .role p{margin:0 0 8px;font-size:14.5px}.role p:last-child{margin:0}
 
 section.part{margin:0 0 36px}
-.parthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 14px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 4px}
-.tabs button{border:0;background:none;padding:10px 14px 12px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.tabs .n{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--paper);font-size:12.5px;color:var(--ink)}
+.parthead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.parthead h2{margin:0}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:none;padding:12px 14px;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true],.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs .n{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--paper);font-size:12.5px;color:var(--ink);text-align:center}
+.listbox{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.listbox .tabs{padding:0 10px;margin:0}
 
+/* one row per work: your stars, note and photos together */
 .rows{list-style:none;margin:0;padding:0}
-.rows li{display:flex;align-items:center;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
-.rows .t{flex:1;min-width:0}.rows .t a{font-weight:600;font-size:15.5px}
-.rows .j{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.rows .rt{display:block;font-size:14px;color:var(--ink-2);margin-top:6px}
-.st{flex:none;font-size:18px;letter-spacing:1px;color:#F2B705}.st i{font-style:normal;color:#D9D8D0}
-
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-top:12px}
-@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-figure{margin:0}
-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:10px;background:var(--paper)}
-figcaption{font-size:13px;color:var(--muted);margin-top:8px}
-figcaption a{font-weight:600;font-size:14px;display:block;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pill{display:inline-block;background:var(--butter);color:var(--ink);font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px;margin-right:6px}
-.pill.live{background:var(--paper)}
-.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:16px 20px;border-top:1px solid var(--line)}
+.wk:first-child{border-top:0}
+.wk .t a{font-weight:700;font-size:16px;line-height:1.35}
+.j{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.myr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;font-size:14px;color:var(--ink)}
+.rt{display:block;font-size:14.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.5}
+.ths{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.th{position:relative;width:112px;margin:0}.th .pill.on{position:absolute;left:5px;top:5px;max-width:calc(100% - 10px);font-size:11px;line-height:1.35;padding:1px 7px}
+.th img{display:block;width:112px;height:84px;object-fit:cover;border-radius:8px;background:var(--paper)}
+.th figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:4px;font-size:12px;color:var(--muted)}
+.wk .acts{align-self:start}
+.ro{display:inline-flex;gap:1px;vertical-align:-3px}.ro svg{width:18px;height:18px;display:block}
+.ro path{fill:#fff;stroke:#7A7A72;stroke-width:1.5;stroke-linejoin:round}.ro .on path{fill:var(--yellow);stroke:var(--ink)}
+.pill{display:inline-block;background:var(--butter);color:var(--ink);font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px}
+.pill.bad{background:#FDE3EA}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
 .link{border:0;background:none;padding:0;font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px;cursor:pointer}
-.q li{align-items:flex-start;flex-wrap:wrap}.qtype{flex:none;width:84px;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--muted);padding-top:3px}
+.empty{margin:0;padding:20px;color:var(--muted);font-size:14.5px}
+.first{margin:0;border:1.5px dashed #9A9990;border-radius:14px;padding:22px 22px 24px;background:#fff}
+.first p{margin:0 0 14px;font-size:15.5px;color:var(--ink-2);max-width:52ch}
+.rowskel{display:grid;gap:10px;padding:18px 20px}.rowskel .skel{height:16px;background:var(--paper)}.rowskel .skel:first-child{width:60%;height:20px}.rowskel .skel:last-child{width:35%}
+
+/* the review queue, trusted editors only */
+.q li{display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.q .t{flex:1;min-width:0}.q .t a{font-weight:600;font-size:15.5px}
+.qtype{flex:none;width:84px;font-size:12.5px;font-weight:700;color:var(--muted);padding-top:3px}
 .q .acts{margin-top:0}.qimg{display:block;width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-top:8px;background:var(--paper)}
 .qn{font-size:13px;color:var(--muted)}.qbad{color:var(--pink);font-weight:600}
+.q .empty{padding:18px 0 4px}
 @media (max-width:520px){.qtype{width:100%}.q .acts{width:100%}}
-.empty{margin:0;padding:18px 0 4px;color:var(--muted);font-size:14.5px}
 
-.danger{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper);border-radius:14px;padding:18px 20px}
-.danger h2{font-size:17px;margin:0 0 2px}.danger p{margin:0;font-size:14px;color:var(--muted)}
+.danger{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:48px}
+.danger h2{font-size:16px;margin:0 0 2px}.danger p{margin:0;font-size:14px;color:var(--muted)}
 
 /* sign-in: a small centred card, Google's own button */
-body.out{background:var(--paper)}body.out .band{display:none}body.out .bar{background:#fff}
+body.out{background:var(--paper)}body.out .band{display:none}
 .signin{min-height:calc(100vh - 57px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 16px 96px}
 .card{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:32px 28px 24px;text-align:center}
 .card .mark{width:48px;height:48px;border-radius:12px;display:block;margin:0 auto 18px}
@@ -109,13 +131,18 @@ body.out{background:var(--paper)}body.out .band{display:none}body.out .bar{backg
 .fine{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.5}
 .back{font-size:14px}
 /* waitlist (16 Dec 2026): under the invite note; the team approves emails by hand */
-.wait [hidden]{display:none}
 .wait{margin:16px 0 0;text-align:left}.wait label{display:block;font-size:14px;font-weight:600;color:var(--ink);margin:0 0 6px}
 .wait input[type=email]{flex:1;min-width:0;min-height:44px;font:500 16px Raleway,Arial,sans-serif;color:var(--ink);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px}
 .wait input[type=email]:focus{border-color:var(--ink);outline:none}.wait .field{flex-wrap:nowrap}
 .wmsg{margin:8px 0 0;font-size:14px;color:var(--ink)}.wmsg:empty{display:none}
-@media (max-width:520px){.band .inner{align-items:flex-start}.av{width:52px;height:52px;font-size:24px}.stat b{font-size:24px}.band .inner{flex-wrap:wrap}.signout{margin-left:70px}}
+@media (max-width:520px){.band .inner{align-items:flex-start;flex-wrap:wrap}.av{width:52px;height:52px;font-size:24px}.stat b{font-size:24px}.stat{padding:12px}.signout{margin-left:70px}
+ .listbox .tabs{padding:0 4px}.tabs button{padding:12px 8px;font-size:14px}.tabs .n{margin-left:4px}
+ .wk{grid-template-columns:minmax(0,1fr);padding:16px}.wk .acts{order:9}.th,.th img{width:96px}.th img{height:72px}}
 </style>
+
+
+
+
 
 
 
@@ -221,23 +248,33 @@ html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box
 
 
 
-<div class="band"><div class="inner" id="band"><div class="who"><p class="kick">My account</p><h1>Loading…</h1></div></div></div>
-<main class="inner" id="main"></main>
+
+
+
+
+<div class="band"><div class="inner" id="band" aria-busy="true"><span class="av skel" aria-hidden="true"></span><div class="who"><p class="kick">My account</p><h1><span class="skel h" aria-hidden="true"></span><span class="sr">Loading…</span></h1></div></div></div>
+<main class="inner" id="main"><div class="stats" aria-hidden="true"><span class="stat skel"></span><span class="stat skel"></span><span class="stat skel"></span></div>
+  <div class="listbox" aria-hidden="true"><div class="rowskel"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div><div class="rowskel"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div></main>
 <script>
 const band = document.getElementById('band'), main = document.getElementById('main');
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initial = n => esc((String(n || 'A').trim()[0] || 'A').toUpperCase());
-const stars = n => '★'.repeat(n) + '<i>' + '★'.repeat(5 - n) + '</i>';
+// Stars as on the work page: yellow with a black outline (16 Dec 2026).
+const STAR_D = 'M12 2.8l2.75 5.75 6.3.8-4.62 4.37 1.17 6.25L12 16.9l-5.6 3.07 1.17-6.25L2.95 9.35l6.3-.8z';
+const stars = n => `<span class="ro" role="img" aria-label="${n} of 5 stars">${[1, 2, 3, 4, 5].map(i => `<svg viewBox="0 0 24 24" aria-hidden="true"${i <= n ? ' class="on"' : ''}><path d="${STAR_D}"/></svg>`).join('')}</span>`;
+const WORDS = ['Very poor', 'Poor', 'Fair', 'Good', 'Very good'];
 const RSTATE = { pending: 'Pending review', rejected: 'Not approved' };
+const PSTATE = { pending: 'Waiting for review', flagged: 'Reported, hidden' };
 const when = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); };
-const workUrl = j => 'work.html#' + encodeURIComponent(j);
+const day = t => { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const workUrl = j => '/work/' + encodeURIComponent(j);
 const TITLES = {};
-let ME = null, QUEUE = [], TAB = 'ratings', QF = 'all';
+let ME = null, QUEUE = [], SHOW = 'all', QF = 'all', NAMING = false;
 
 // Work names come from the work's own page data (work/<job>.json).
 async function titles(jobs) {
   await Promise.all([...new Set(jobs)].filter(j => !(j in TITLES)).map(async j => {
-    try { const r = await fetch('work/' + encodeURIComponent(j) + '.json'); TITLES[j] = r.ok ? (await r.json()).title : ''; } catch (e) { TITLES[j] = ''; }
+    try { const r = await fetch('/work/' + encodeURIComponent(j) + '.json'); TITLES[j] = r.ok ? (await r.json()).title : ''; } catch (e) { TITLES[j] = ''; }
   }));
 }
 const workName = j => TITLES[j] || 'Job ' + j;
@@ -259,7 +296,7 @@ const SIGNIN_ERR = {
 function signedOut() {
   document.body.classList.add('out');
   const e = SIGNIN_ERR[new URLSearchParams(location.search).get('e')];
-  main.className = 'signin';
+  main.className = 'signin'; main.removeAttribute('aria-busy');
   main.innerHTML = `<div class="card">
       <img class="mark" src="img/favicon-180.png" alt="">
       <h1>Sign in</h1>
@@ -268,7 +305,7 @@ function signedOut() {
       <p class="noacct">You do not need an account to explore works or expenditure.</p>
       ${e ? `<p class="err" role="alert">${esc(e)}</p>` : ''}
       <a class="gbtn" href="/auth/login?next=/account.html">${G_LOGO}<span>Sign in with Google</span></a>
-      <p class="fine">Only invited people can sign in for now. To get in later, join the waitlist below. When you rate or comment, others see your first name and last initial, never your email.</p>
+      <p class="fine">This pilot is open to invited testers only. Other people see your first name and last initial, never your email.</p>
       <form class="wait" id="wait">
         <label for="wem">Your email</label>
         <div class="field"><input type="email" id="wem" name="email" maxlength="200" autocomplete="email" required><button class="btn" type="submit">Join the waitlist</button></div>
@@ -288,20 +325,10 @@ document.addEventListener('submit', async e => {
     const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
-    // joined: the box and button go, so an empty box never sits beside the thank-you line (16 Dec 2026)
-    f.reset(); f.querySelector('label').hidden = true; f.querySelector('.field').hidden = true;
-    msg.textContent = 'Thank you. You are on the waitlist.';
+    f.reset(); msg.textContent = 'Thank you. You are on the waitlist.';
   } catch (x) { msg.textContent = x.message; }
   b.disabled = false;
 });
-
-function photoCard(p, review) {
-  const status = p.status === 'pending' ? '<span class="pill">Waiting for review</span>' : p.status === 'flagged' ? '<span class="pill">Reported, hidden</span>' : '<span class="pill live">Showing</span>';
-  return `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Photo of ${esc(workName(p.job))}" loading="lazy"></a>
-    <figcaption><a href="${workUrl(p.job)}" title="${esc(workName(p.job))}">${esc(workName(p.job))}</a>${review ? `By ${esc(p.by)}` : status}
-    <div class="acts">${review ? `<button class="btn fill sm" data-ok="1" data-id="${esc(p.id)}">Approve</button><button class="btn sm" data-ok="0" data-id="${esc(p.id)}">Remove</button>`
-      : `<button class="link" data-del="${esc(p.id)}">Delete</button>`}</div></figcaption></figure>`;
-}
 
 // The moderator queue (Mridhula, 16 Dec 2026): one list of waiting comments and photos,
 // oldest first, each with the job, the person, the time, Approve and Reject. Gemini's note
@@ -316,37 +343,68 @@ function qItem(i) {
     : (c.abusive ? `<span class="rt qn qbad">May be abusive${c.reason ? ': ' + esc(c.reason) : ''}</span>` : '')
       + (c.english ? `<span class="rt qn">In English: “${esc(c.english)}”</span>` : '');
   const body = i.type === 'comment'
-    ? `<span class="rt"><span class="st" aria-label="${i.n} of 5">${stars(i.n)}</span> “${esc(i.text)}”</span>${note}`
+    ? `<span class="rt">${stars(i.n)} “${esc(i.text)}”</span>${note}`
     : `<a href="${esc(i.url)}" target="_blank" rel="noopener"><img class="qimg" src="${esc(i.url)}" alt="Photo of ${esc(workName(i.job))}" loading="lazy"></a>${i.status === 'flagged' ? '<span class="rt"><span class="pill">Reported</span></span>' : ''}`;
   return `<li><span class="qtype">${i.type === 'comment' ? 'Comment' : 'Photo'}</span><span class="t">${head}${body}</span><span class="acts">${btns}</span></li>`;
 }
 function drawQueue() {
   const el = document.getElementById('qbody'); if (!el) return;
-  document.querySelectorAll('[data-qf]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.qf === QF)));
+  document.querySelectorAll('[data-qf]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.qf === QF)));
   const list = QUEUE.filter(i => QF === 'all' || i.type === QF);
   el.innerHTML = list.length ? `<ul class="rows q">${list.map(qItem).join('')}</ul>` : '<p class="empty">All caught up.</p>';
 }
 
-function drawTab() {
-  const el = document.getElementById('tabbody'); if (!el) return;
-  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === TAB)));
-  if (TAB === 'ratings') {
-    el.innerHTML = ME.ratings.length ? `<ul class="rows">${ME.ratings.map(r => `<li><span class="t"><a href="${workUrl(r.job)}">${esc(workName(r.job))}</a><span class="j">Job ${esc(r.job)}</span>${r.text ? `<span class="rt">“${esc(r.text)}”</span>` : ''}${RSTATE[r.state] ? `<span class="rt"><span class="pill">${RSTATE[r.state]}</span></span>` : ''}</span>
-      <span class="st" aria-label="${r.n} of 5">${stars(r.n)}</span></li>`).join('')}</ul>`
-      : '<p class="empty">No ratings yet. Open any work and tap Rate.</p>';
-  } else {
-    el.innerHTML = ME.photos.length ? `<div class="grid">${ME.photos.map(p => photoCard(p, false)).join('')}</div>`
-      : '<p class="empty">No photos yet. Open any work and tap Add a photo.</p>';
-  }
+// What you have added (16 Dec 2026): one row per work, your stars, note and photos together, newest first.
+function works() {
+  const by = {};
+  const get = j => (by[j] ||= { job: j, r: null, ps: [], at: '' });
+  ME.ratings.forEach(r => { const w = get(r.job); w.r = r; if ((r.at || '') > w.at) w.at = r.at; });
+  ME.photos.forEach(p => { const w = get(p.job); w.ps.push(p); if ((p.at || '') > w.at) w.at = p.at; });
+  return Object.values(by).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+const waits = w => (w.r && w.r.state === 'pending') || w.ps.some(p => p.status !== 'live');
+const FILTERS = [['all', 'All', () => true], ['photos', 'With photos', w => w.ps.length > 0], ['waiting', 'Waiting for review', waits]];
+function workRow(w) {
+  const r = w.r;
+  const rate = r ? `<p class="myr">${stars(r.n)}<b>${esc(WORDS[r.n - 1] || '')}</b>${RSTATE[r.state] ? `<span class="pill${r.state === 'rejected' ? ' bad' : ''}">${RSTATE[r.state]}</span>` : ''}</p>${r.text ? `<span class="rt">“${esc(r.text)}”</span>` : ''}` : '';
+  const ths = w.ps.length ? `<div class="ths">${w.ps.map(p => `<figure class="th"><a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.url)}" alt="Your photo of ${esc(workName(w.job))}" loading="lazy"></a>
+      ${PSTATE[p.status] ? `<span class="pill on">${PSTATE[p.status]}</span>` : ''}<figcaption><button class="link" data-del="${esc(p.id)}" aria-label="Delete this photo">Delete</button></figcaption></figure>`).join('')}</div>` : '';
+  return `<li class="wk"><div class="t"><a href="${workUrl(w.job)}">${esc(workName(w.job))}</a><span class="j">Job ${esc(w.job)}${w.at ? ' · ' + esc(day(w.at)) : ''}</span>${rate}${ths}</div>
+    <div class="acts"><a class="btn sm" href="${workUrl(w.job)}${r ? '#rate' : ''}">${r ? 'Edit' : 'Open work'}</a></div></li>`;
+}
+function drawWorks() {
+  const el = document.getElementById('wbody'); if (!el) return;
+  const all = works(), f = FILTERS.find(x => x[0] === SHOW), list = all.filter(f[2]);
+  document.querySelectorAll('[data-show]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === SHOW)));
+  el.innerHTML = list.length ? `<ul class="rows">${list.map(workRow).join('')}</ul>`
+    : `<p class="empty">${SHOW === 'photos' ? 'No photos yet. Open a work you know and add a photo.' : 'Nothing is waiting for review.'}</p>`;
+}
+
+function nameCard() {
+  const n = ME.ratings[0] ? ME.ratings[0].n : 4;
+  return `<div class="box"><h2>Public name</h2>
+    <p class="note">Shown with your ratings, comments and photos: first name and the first letter of your last name. Your email is never shown.</p>
+    <div class="chip"><div class="av" aria-hidden="true">${initial(ME.shown_as)}</div><div><b>${esc(ME.shown_as)}</b><small>${stars(n)}<span>${esc(WORDS[n - 1])}</span><span>Today</span></small></div></div>
+    ${NAMING ? `<label class="nmlab" for="nm">Your name</label><div class="field"><input type="text" id="nm" maxlength="60" autocomplete="name" value="${esc(ME.name)}"><button class="btn fill" id="save">Save name</button><button class="btn" id="nocancel">Cancel</button></div>`
+      : '<button class="btn" id="rename">Change name</button>'}
+    <label class="check"><input type="checkbox" id="anon" ${ME.anon ? 'checked' : ''}> Appear as “A member” instead of my name</label></div>`;
+}
+
+function drawError(msg) {
+  band.removeAttribute('aria-busy');
+  band.innerHTML = '<div class="who"><p class="kick">My account</p><h1>My account</h1></div>';
+  main.removeAttribute('aria-busy');
+  main.innerHTML = `<div class="box" role="alert"><h2>Your account could not be loaded.</h2><p class="note">${esc(msg)}</p><button class="btn fill" id="retry">Try again</button></div>`;
 }
 
 async function draw(msg) {
   try { ME = await api('me'); QUEUE = ME.trusted ? (await api('queue')).items : []; }
-  catch (e) { if (e.message !== 'signin') main.innerHTML = `<p class="say">${esc(e.message)}</p>`; return; }
+  catch (e) { if (e.message !== 'signin') drawError(e.message); return; }
   document.body.classList.remove('out'); main.className = 'inner';
   if (location.search) history.replaceState(null, '', location.pathname);
   await titles([...ME.ratings.map(r => r.job), ...ME.photos.map(p => p.job), ...QUEUE.map(p => p.job)]);
-  const waiting = ME.photos.filter(p => p.status !== 'live').length;
+  const all = works(), waiting = all.filter(waits).length;
+  band.removeAttribute('aria-busy');
   band.innerHTML = `<div class="av" aria-hidden="true">${initial(ME.shown_as)}</div>
     <div class="who"><p class="kick">My account</p><h1>${esc(ME.shown_as)}</h1>
       <p class="meta">${ME.trusted ? '<span class="tag">Trusted editor</span>' : ''}<span>${esc(ME.email)}, seen only by you</span></p></div>
@@ -359,47 +417,55 @@ async function draw(msg) {
       <div class="stat"><b>${ME.trusted ? QUEUE.length : waiting}</b><span>${ME.trusted ? 'to review' : 'waiting for review'}</span></div>
     </div>
 
-    <div class="two">
-      <div class="box"><h2>Public name</h2>
-        <p class="note">Shown next to your photos: first name and the first letter of your last name. Your email is never shown.</p>
-        <div class="chip"><div class="av" aria-hidden="true">${initial(ME.shown_as)}</div><div><b>${esc(ME.shown_as)}</b><small>How others see you</small></div></div>
-        <div class="field"><input type="text" id="nm" maxlength="60" aria-label="Your name" placeholder="Your name" value="${esc(ME.name)}"><button class="btn" id="save">Save name</button></div>
-        <label class="check"><input type="checkbox" id="anon" ${ME.anon ? 'checked' : ''}> Appear as “A member” instead of my name</label>
-      </div>
+    <div class="two" id="name">${nameCard()}
       <div class="box role">${ME.trusted
         ? '<h2>You are a trusted editor</h2><p>Your comments and photos show on the work page at once.</p><p>You also review comments and photos from other testers, below.</p>'
         : '<h2>How your comments and photos appear</h2><p>Your comments and photos show to others once a trusted editor approves them.</p><p>Until then, only you see them, marked “Pending review” or “Waiting for review”.</p>'}</div>
     </div>
 
     ${ME.trusted ? `<section class="part"><div class="parthead"><h2>To review</h2><span class="note" style="margin:0">${QUEUE.length ? 'Approve to show it on its work page. Reject to hide it for good; a rejected comment’s stars stop counting.' : ''}</span></div>
-      <div class="tabs" role="tablist">
-        <button role="tab" data-qf="all">All<span class="n">${QUEUE.length}</span></button>
-        <button role="tab" data-qf="comment">Comments<span class="n">${QUEUE.filter(i => i.type === 'comment').length}</span></button>
-        <button role="tab" data-qf="photo">Photos<span class="n">${QUEUE.filter(i => i.type === 'photo').length}</span></button>
-      </div><div id="qbody" role="tabpanel"></div></section>` : ''}
+      <div class="tabs" role="group" aria-label="Show">
+        <button data-qf="all">All<span class="n">${QUEUE.length}</span></button>
+        <button data-qf="comment">Comments<span class="n">${QUEUE.filter(i => i.type === 'comment').length}</span></button>
+        <button data-qf="photo">Photos<span class="n">${QUEUE.filter(i => i.type === 'photo').length}</span></button>
+      </div><div id="qbody"></div></section>` : ''}
 
-    <section class="part"><h2 style="margin-bottom:10px">What you have added</h2>
-      <div class="tabs" role="tablist">
-        <button role="tab" data-tab="ratings">Ratings<span class="n">${ME.ratings.length}</span></button>
-        <button role="tab" data-tab="photos">Photos<span class="n">${ME.photos.length}</span></button>
-      </div>
-      <div id="tabbody" role="tabpanel"></div></section>
+    <section class="part"><div class="parthead"><h2>What you have added</h2>${all.length ? '<a href="/">Find your ward</a>' : ''}</div>
+      ${all.length ? `<div class="listbox"><div class="tabs" role="group" aria-label="Show">${FILTERS.map(([k, t, f]) => `<button data-show="${k}">${t}<span class="n">${all.filter(f).length}</span></button>`).join('')}</div>
+        <div id="wbody"></div></div>`
+      : `<div class="first"><p>You have not rated a work yet. Rate a road, drain or park you know, and add a photo.</p><a class="btn fill" href="/">Find your ward</a></div>`}</section>
 
     <div class="danger"><div><h2>Delete my account</h2><p>Removes your name, your ratings and your photos for good.</p></div>
       <button class="btn warn" id="delacc">Delete my account</button></div>`;
-  drawTab(); drawQueue();
+  drawWorks(); drawQueue();
 }
 
+async function saveName(name, anon, said) {
+  const say = t => { const s = document.getElementById('say'); if (s) s.textContent = t; };
+  ME = await api('name', { name, anon }); NAMING = false;
+  document.getElementById('name').firstElementChild.outerHTML = nameCard();
+  band.querySelector('h1').textContent = ME.shown_as; band.querySelector('.av').textContent = (ME.shown_as.trim()[0] || 'A').toUpperCase();
+  say(said); document.getElementById('rename').focus();
+}
+
+document.addEventListener('change', async e => {
+  if (e.target.id !== 'anon') return;
+  try { await saveName(ME.name, e.target.checked, e.target.checked ? 'You now appear as “A member”.' : 'You now appear by your name.'); }
+  catch (x) { if (x.message !== 'signin') { const s = document.getElementById('say'); if (s) s.textContent = x.message; } }
+});
 document.addEventListener('click', async e => {
   const say = t => { const s = document.getElementById('say'); if (s) s.textContent = t; };
   const t = e.target.closest('button'); if (!t) return;
   try {
-    if (t.dataset.tab) { TAB = t.dataset.tab; return drawTab(); }
+    if (t.id === 'retry') { main.setAttribute('aria-busy', 'true'); main.innerHTML = '<div class="listbox"><div class="rowskel"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div></div>'; return draw(); }
+    if (t.dataset.show) { SHOW = t.dataset.show; return drawWorks(); }
     if (t.dataset.qf) { QF = t.dataset.qf; return drawQueue(); }
-    if (t.id === 'save') { await api('name', { name: document.getElementById('nm').value, anon: document.getElementById('anon').checked }); return draw('Name saved.'); }
-    if (t.dataset.del) { if (confirm('Delete this photo?')) { await api('delete-photo', { id: t.dataset.del }); TAB = 'photos'; draw('Photo deleted.'); } return; }
+    if (t.id === 'rename' || t.id === 'nocancel') { NAMING = t.id === 'rename'; document.getElementById('name').firstElementChild.outerHTML = nameCard(); document.getElementById(NAMING ? 'nm' : 'rename').focus(); return; }
+    if (t.id === 'save') { t.disabled = true; return await saveName(document.getElementById('nm').value, document.getElementById('anon').checked, 'Name saved.'); }
+    if (t.dataset.del) { if (confirm('Delete this photo?')) { await api('delete-photo', { id: t.dataset.del }); draw('Photo deleted.'); } return; }
     if (t.dataset.ok) {
       const ok = t.dataset.ok === '1', what = t.dataset.key ? 'Comment' : 'Photo';
+      t.disabled = true;
       await api('review', t.dataset.key ? { key: t.dataset.key, ok } : { id: t.dataset.id, ok });
       return draw(ok ? `${what} approved. It now shows on the work page.` : `${what} rejected.`);
     }
@@ -408,7 +474,7 @@ document.addEventListener('click', async e => {
       await api('delete-account', {});
       location.href = '/auth/logout?next=/account.html';
     }
-  } catch (x) { if (x.message !== 'signin') say(x.message); }
+  } catch (x) { if (x.message !== 'signin') { say(x.message); t.disabled = false; } }
 });
 draw();
 </script>
