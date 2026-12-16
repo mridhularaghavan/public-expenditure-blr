@@ -94,3 +94,16 @@ ws2.column_dimensions["A"].width = 30; ws2.column_dimensions["B"].width = 100
 XL.mkdir(parents=True, exist_ok=True)
 wb.save(XL / f"{J}.xlsx")
 print("wrote", OUT / f"{J}.json", "and", XL / f"{J}.xlsx", "|", len(ev), "events")
+
+# ---------------------------------------------------------------- 040-23-000011
+# Reviewer's Note only (Mridhula, 16 Dec 2026). The Road History sheet gives one 159.71 m stretch.
+# The measurement sheets ("m sheet 1", "m sheet 2") and the detailed estimate list the streets.
+# Read by AI from the scans on 16 Dec 2026. Wording approved by Mridhula, 16 Dec 2026.
+J2 = "040-23-000011"
+page2 = {
+    "note": "The Road History sheet shows only one stretch of **159.71 m**. For every street worked on, "
+            "see the **measurement sheets** (\"m sheet 1\" and \"m sheet 2\") and the **detailed estimate**.",
+    "note_src": "Read by AI from the Road History sheet, the estimate and the measurement sheets.",
+}
+(OUT / f"{J2}.json").write_text(json.dumps(page2, ensure_ascii=False, indent=1), encoding="utf8")
+print("wrote", OUT / f"{J2}.json")
