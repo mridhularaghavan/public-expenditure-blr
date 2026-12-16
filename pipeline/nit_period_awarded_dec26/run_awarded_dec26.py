@@ -11,8 +11,9 @@ Same filters and same reader as pipeline/nit_period_awarded/run_awarded.py
 files, no model). Only the tender list differs:
 
   Source : data/tenders_2026-12-16.parquet (Tendersir copy as of 15 Dec 2026)
-  Which  : awarded in the 6 months to the file date (16 Jun - 16 Dec 2026),
-           the same window rule as run_awarded.py
+  Which  : awarded since the financial year began, 1 Apr 2026 (IST), to the
+           file date. Was "the 6 months to the file date" (run_awarded.py) until
+           16 Dec 2026, when Mridhula chose the financial year.
            group "carried"     - already awarded in the 1 Nov copy; its reading is
                                  copied from pipeline/nit_period_awarded/state.json
            group "new"         - awarded on or after 1 Nov 2026 (IST)
@@ -41,15 +42,15 @@ nit.RAW = HERE.parent / "nit_period_awarded_dec26_raw"   # ignored by git
 NEW_FILE = "2026-12-16"
 OLD_FILE = "2026-11-01"
 CUTOFF = "2026-11-01"
+FY_START = "2026-04-01"   # Upcoming = awarded since the financial year began (Mridhula, 16 Dec 2026)
 
 
 def select(new, old):
-    """Rows of `new` awarded in the 6 months to NEW_FILE, with group and sectors."""
+    """Rows of `new` awarded since FY_START, with group and sectors."""
     import pandas as pd
     aw = pd.to_datetime(new.awardedDate, utc=True, errors="coerce")
     had = set(old.tenderNumber[old.awardedDate.notna()])
-    end = pd.Timestamp(NEW_FILE, tz="UTC")
-    t = new[(aw >= end - pd.DateOffset(months=6))
+    t = new[(aw >= pd.Timestamp(FY_START, tz="Asia/Kolkata"))
             & new.department.str.contains(ra.ISSUER, case=False, na=False)
             & new.category.eq("WORKS")].copy()
     t["awarded"] = aw[t.index]
@@ -69,7 +70,7 @@ def cmd_targets():
     old = pd.read_parquet(nit.ROOT / f"data/tenders_{OLD_FILE}.parquet")
     print("tenders schema:", require(tenders.check(new, NEW_FILE, old)).summary())
     t = select(new, old)
-    print(f"WORKS by BBMP / corporations / GBA, awarded in the 6 months to {NEW_FILE}: "
+    print(f"WORKS by BBMP / corporations / GBA, awarded {FY_START} to {NEW_FILE}: "
           f"{len(t)} {dict(Counter(t.group))}")
     rows = []
     for x in t[t.sectors.map(bool)].drop_duplicates("tenderNumber").itertuples():

@@ -15,7 +15,8 @@ WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
 * Added 8 Nov 2026: drains, streetlights and water jobs, by primary sector in
   data/lists/sector_job_list_v1.csv (the list the pipeline/sectors_next run
   read). A job already counted as road, park or lake keeps that sector.
-* Coming up: tenders AWARDED in the 6 months to the tender file date, with the
+* Coming up: tenders AWARDED since the financial year began (1 Apr 2026; was
+  "the 6 months to the tender file date" until 16 Dec 2026), with the
   completion period from the tender files (pipeline/nit_period_awarded_dec26/,
   16 Dec 2026 copy; was pipeline/nit_period_awarded/, 1 Nov copy).
   Shown by corporation, never by ward.
@@ -89,7 +90,7 @@ TENDERS_CHECKED_TO = "2026-11-08"
 COMING_TENDERS = config.DATA_DIR / "data/tenders_2026-12-16.parquet"   # Tendersir copy as of 15 Dec 2026
 COMING_COPY = "2026-12-16"
 COMING_AWARDS_TO = "2026-12-15"
-COMING_WINDOW = "awarded 16 Jun - 15 Dec 2026"
+COMING_WINDOW = "awarded 1 Apr - 15 Dec 2026"   # since the financial year began (Mridhula, 16 Dec 2026)
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"

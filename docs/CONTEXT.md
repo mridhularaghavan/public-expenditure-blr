@@ -118,6 +118,12 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   - "Preceding week" applies **only** to awarded tenders and their duration.
     Source: Tendersir (award status and date) + KPPP tender files (duration),
     `pipeline/nit_period_awarded/`.
+  - **Upcoming = awarded since the financial year began, 1 Apr 2026
+    (Mridhula, 16 Dec 2026).** Replaces "awarded in the 6 months to the
+    tender file date". Since 16 Dec 2026 the site reads the Tendersir copy of
+    16 Dec (awards to 15 Dec), `pipeline/nit_period_awarded_dec26/`. Past
+    works and B-SMILE (N13) stay on the 1 Nov copy. Each new copy must pass
+    `ped/schemas/tenders.py`.
 - **Ward-page decisions — 31 Oct 2026:**
   - Sectors: **Roads, Parks, Lakes.** Playgrounds skipped (no data).
     *Extended 8 Nov 2026:* the site covers six sectors: roads, parks, lakes,
