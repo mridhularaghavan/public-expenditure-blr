@@ -299,6 +299,11 @@ rep('var AW={Central:14,East:69,North:14,South:23,West:61};',
 
 # Upcoming: awarded tenders placed in the ward (our 8 Nov rule, inferred); the rest stay corporation-wide
 C = json.loads((SITE/'coming.json').read_text())
+# Footer: the tender awards date beside the bill date (Mridhula, 17 Dec 2026), from coming.json
+_ty, _tm, _td = map(int, C['as_of'].split('-'))
+rep('Bill data through 31 October 2026, as pulled 16 November.',
+    'Bill data through 31 October 2026, as pulled 16 November. Tender awards through '
+    + f"{_td} {['January','February','March','April','May','June','July','August','September','October','November','December'][_tm - 1]} {_ty}.")
 CORPN = {'central': 'Central', 'east': 'East', 'north': 'North', 'south': 'South', 'west': 'West'}
 # Awarded per corporation, from coming.json (Priya's design had 1 Nov counts typed in; replaced 16 Dec 2026)
 AWN = {CORPN[k]: len(v) for k, v in C['corporations'].items() if k in CORPN}
