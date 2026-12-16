@@ -1,0 +1,49 @@
+{
+ "built": "2026-12-17T02:39:54",
+ "jobs_in_scope": 294,
+ "jobs_by_sector": {
+  "drains": 33,
+  "roads": 113,
+  "off the site": 43,
+  "streetlights": 22,
+  "parks": 22,
+  "water": 3,
+  "lakes": 58
+ },
+ "targets": 794,
+ "jobs_with_targets": 188,
+ "targets_by_slot": {
+  "WO-6": 195,
+  "WO-7": 194,
+  "WO-9": 286,
+  "WB-RH": 22,
+  "WB-CC": 15,
+  "WO-2": 82
+ },
+ "targets_by_sector": {
+  "Roads and footpaths": 372,
+  "Parks, trees and landscaping": 82,
+  "Lakes and water bodies": 340
+ },
+ "dropped": {
+  "WB-CC: already read": 14,
+  "WB-CC: placeholder": 1,
+  "WB-RH: already read": 6,
+  "WB-RH: placeholder": 3,
+  "WO-2: already read": 1,
+  "WO-2: placeholder": 1,
+  "WO-2: repeat on same job": 7,
+  "WO-6: already read": 11,
+  "WO-6: placeholder": 4,
+  "WO-6: repeat on same job": 19,
+  "WO-7: already read": 9,
+  "WO-7: placeholder": 4,
+  "WO-7: repeat on same job": 25,
+  "WO-9: already read": 9,
+  "WO-9: placeholder": 10,
+  "WO-9: repeat on same job": 27,
+  "job on another sector (no paper read)": 101,
+  "other slot": 2317,
+  "private slot (WO-11/12/13)": 440
+ }
+}
