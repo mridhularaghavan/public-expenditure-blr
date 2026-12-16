@@ -26,5 +26,22 @@ ra.OUT = HERE / "extracted_new.csv"
 ra.SECTOR.clear()
 ra.SECTOR.update({t["job"]: t.get("sector") for t in json.loads(bg.TARGETS.read_text())})
 
+# Road papers other than WO-9 and Road History had no RECITATION fallback: 4 road
+# agreements (WO-6) came back blank 3 times (finish reason RECITATION, 17 Dec 2026).
+# Same fallback as the park/lake and WO-9 readers: retry asking for summaries.
+_road_ask = ra._ask
+
+
+def _ask_with_fallback(pages, slot):
+    if slot == "WB-RH":
+        return _road_ask(pages, slot)
+    summary = (lambda p: p.replace('"work_name": "string or null"', ra.pl.SUMMARY_WORK_NAME)
+               + ra.pl.SUMMARY_NOTE, "text_is_summary")
+    return ra.pl.gemini.ask_json(pages, bg.PROMPTS[slot], client=bg.ec.client, max_tokens=4000,
+                                 timeout_ms=180_000, on_recitation=summary)
+
+
+ra._ask = _ask_with_fallback
+
 if __name__ == "__main__":
     {"run": bg.cmd_run, "report": bg.cmd_report, "export": ra.cmd_export}[sys.argv[1]]()

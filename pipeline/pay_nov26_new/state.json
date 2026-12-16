@@ -7606,9 +7606,32 @@
   "download": "ok",
   "sha": "47dec908a3c85d57",
   "doc": {
-   "error": "the JSON object must be str, bytes or bytearray, not NoneType"
+   "document_type": "Agreement",
+   "agreement_no": "EE/BTM/Aggr/01/2024-25",
+   "agreement_date": "2024-06-26",
+   "agreement_value": 4648642,
+   "rate_vs_estimate": "-0.10%",
+   "contractor_name": "RAJANNA M",
+   "contractor_address": null,
+   "job_number": null,
+   "work_name": "Improvements to roads, drains, culverts and other works in Gopalappa and Rangaswamy Layouts.",
+   "work_order_no": null,
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": "EE(BTM)/Ae/e-Proc/20/23-24",
+   "completion_period": "120 days",
+   "defect_liability_period": "12 Months",
+   "signed_for_bbmp_by": "Executive Engineer BTM Layout Division",
+   "remarks": null,
+   "text_is_summary": true
   },
-  "read": "error"
+  "read": "ok",
+  "pages_total": 4,
+  "pages_read": 4,
+  "tokens_in": 5093,
+  "tokens_out": 264,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "823e9e8680d7"
  },
  "177-24-000004__b8fe0787": {
   "job": "177-24-000004",
@@ -8848,9 +8871,32 @@
   "download": "ok",
   "sha": "398fdb26d45e9241",
   "doc": {
-   "error": "the JSON object must be str, bytes or bytearray, not NoneType"
+   "document_type": "Agreement",
+   "agreement_no": "09/2024-25",
+   "agreement_date": "2024-08-21",
+   "agreement_value": 5146081,
+   "rate_vs_estimate": null,
+   "contractor_name": "Sri.Sedum Jagadish",
+   "contractor_address": null,
+   "job_number": "185-24-000005",
+   "work_name": "Improvements to Roads and drains in JP Nagar 3rd Pahse and 2nd Main",
+   "work_order_no": null,
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": null,
+   "completion_period": "06 Months",
+   "defect_liability_period": "1 Year",
+   "signed_for_bbmp_by": "Executive Engineer, Jayanagar Division",
+   "remarks": null,
+   "text_is_summary": true
   },
-  "read": "error"
+  "read": "ok",
+  "pages_total": 3,
+  "pages_read": 3,
+  "tokens_in": 3917,
+  "tokens_out": 246,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "823e9e8680d7"
  },
  "185-25-000002__886bb6b3": {
   "job": "185-25-000002",
@@ -9024,9 +9070,32 @@
   "download": "ok",
   "sha": "79e98c4b3b26b499",
   "doc": {
-   "error": "the JSON object must be str, bytes or bytearray, not NoneType"
+   "document_type": "Agreement",
+   "agreement_no": "11/2024-25",
+   "agreement_date": "2024-08-26",
+   "agreement_value": 8809371,
+   "rate_vs_estimate": "-11.45%",
+   "contractor_name": "Sri. Naveen K",
+   "contractor_address": null,
+   "job_number": "-186-24-000003",
+   "work_name": "Road development and asphaltment in Ward No-186 Shakhambarinagar Jayanagara Assembly Constituency.",
+   "work_order_no": null,
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": null,
+   "completion_period": "06 Months",
+   "defect_liability_period": "1 Year",
+   "signed_for_bbmp_by": "Executive Engineer, Jayanagar Division",
+   "remarks": null,
+   "text_is_summary": true
   },
-  "read": "error"
+  "read": "ok",
+  "pages_total": 3,
+  "pages_read": 3,
+  "tokens_in": 3961,
+  "tokens_out": 253,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "823e9e8680d7"
  },
  "186-24-000003__93dd2231": {
   "job": "186-24-000003",
@@ -9592,9 +9661,32 @@
   "download": "ok",
   "sha": "a3307ca462531393",
   "doc": {
-   "error": "the JSON object must be str, bytes or bytearray, not NoneType"
+   "document_type": "Agreement",
+   "agreement_no": "02/2024-25",
+   "agreement_date": "2024-07-18",
+   "agreement_value": 4688687,
+   "rate_vs_estimate": "-5.23%",
+   "contractor_name": "Sri. Yankanagowda Naganur",
+   "contractor_address": null,
+   "job_number": "187-24-000004",
+   "work_name": "Improvements to roads and drains in 14th Cross, 1st Phase, JP Nagara.",
+   "work_order_no": null,
+   "tender_number": null,
+   "work_indent": null,
+   "tender_notification_number": null,
+   "completion_period": "06 Months (180) days",
+   "defect_liability_period": "1 Year",
+   "signed_for_bbmp_by": "Executive Engineer",
+   "remarks": null,
+   "text_is_summary": true
   },
-  "read": "error"
+  "read": "ok",
+  "pages_total": 3,
+  "pages_read": 3,
+  "tokens_in": 3933,
+  "tokens_out": 256,
+  "model": "gemini-3.5-flash-lite",
+  "prompt_sha": "823e9e8680d7"
  },
  "187-25-000004__32f66fda": {
   "job": "187-25-000004",
