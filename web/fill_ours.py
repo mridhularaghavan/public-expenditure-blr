@@ -304,6 +304,17 @@ _ty, _tm, _td = map(int, C['as_of'].split('-'))
 rep('Bill data through 31 October 2026, as pulled 16 November.',
     'Bill data through 31 October 2026, as pulled 16 November. Tender awards through '
     + f"{_td} {['January','February','March','April','May','June','July','August','September','October','November','December'][_tm - 1]} {_ty}.")
+# About, "What data is covered": awarded-works dates from coming.json, not typed in (Mridhula, 17 Dec 2026).
+# Window = since the financial year began (1 Apr) to as_of; the copy date = the day our portal copy was taken.
+import datetime as _dt
+_asof, _copy = _dt.date.fromisoformat(C['as_of']), _dt.date.fromisoformat(C['copy'])
+_fy0 = _dt.date(_asof.year if _asof.month >= 4 else _asof.year - 1, 4, 1)
+_d = lambda d: f"{d.day} {d:%b %Y}"
+assert C['window'] == f"awarded {_fy0.day} {_fy0:%b} - {_d(_asof)}", C['window']  # the build's own window must agree
+rep('tenders awarded to a contractor between 1 May and 31 Oct 2026, from the state tender portal, KPPP.',
+    f"tenders awarded to a contractor between {_fy0.day} {_fy0:%b} and {_d(_asof)}, from the state tender portal, KPPP.")
+rep('Awarded tenders shown up to 31 Oct 2026</b>, from our copy of the state portal taken on 1 Nov 2026.',
+    f'Awarded tenders shown up to {_d(_asof)}</b>, from our copy of the state portal taken on {_d(_copy)}.')
 CORPN = {'central': 'Central', 'east': 'East', 'north': 'North', 'south': 'South', 'west': 'West'}
 # Awarded per corporation, from coming.json (Priya's design had 1 Nov counts typed in; replaced 16 Dec 2026)
 AWN = {CORPN[k]: len(v) for k, v in C['corporations'].items() if k in CORPN}
