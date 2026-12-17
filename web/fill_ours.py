@@ -1,4 +1,4 @@
-"""Fill Priya's 27 Nov design (2711-priya-new) with our data, bills to 31 Oct 2026.
+"""Fill Priya's 27 Nov design (2711-priya-new) with our data, bills to 30 Nov 2026 (31 Oct until 17 Dec 2026).
 Builds the live site, public-expenditure-blr.vercel.app (Vercel root: web/).
 Moved from the new-ped repo (branch new-priya) on 5 Dec 2026; its history is there.
 
@@ -27,7 +27,7 @@ from ped import corrections as CORR_  # noqa: E402
 for f_ in CORR_.load('ward_name').values():
     s = s.replace(json.dumps(f_['was'], ensure_ascii=False), json.dumps(f_['name'], ensure_ascii=False))
 meta = json.loads((SITE / 'meta.json').read_text())
-assert meta['bills_to'] == '2026-10-31', meta['bills_to']
+assert meta['bills_to'] == '2026-11-30', meta['bills_to']
 SEC = {'roads': 'Roads', 'parks': 'Parks', 'lakes': 'Lakes'}  # rest -> 'Other works'
 SCN = ['198', '243', '225', 'special']
 STC = {'finished': 0, 'guarantee': 1, 'paid': 2}  # our site's status (ped-map/site/ui.js)
@@ -160,7 +160,7 @@ s = s[:m.start(2)] + new + s[m.end(2):]
 
 NW, TC = len(works), cr(sum(w['paid_rs'] for w in works))
 if not SAMPLE:  # the 5-AC sample (ped/config.py) has its own totals
-    assert (NW, TC) == (4246, 8927), (NW, TC)  # NUMBERS.md N12a, N12 (8,936 until 16 Dec 2026)
+    assert (NW, TC) == (4497, 9248), (NW, TC)  # NUMBERS.md N12a, N12 (4,246 / 8,927 until 17 Dec 2026)
 
 # ---------- 2. page code: read our sector, status and ward lists ----------
 rep("k.paid=s?Math.max(s.pg,k.gross):k.gross;k.fin=s?s.fin:k.stage===0;\n  "
@@ -205,11 +205,11 @@ rep("if(hg)open(hg,'pick');",
 
 # ---------- 3. dates and sector wording (reuses last week's words) ----------
 rep('public works tenders and bills for roads and their drains, lakes and parks (September 2023 to September 2026)',
-    'public works tenders and bills for roads and their drains, lakes, parks and other works (August 2022 to October 2026)')
-rep('Sept 2023 to Sept 2026', 'Aug 2022 to Oct 2026', 5)
-rep('September 2023 to September 2026', 'August 2022 to October 2026', 3)
+    'public works tenders and bills for roads and their drains, lakes, parks and other works (August 2022 to November 2026)')
+rep('Sept 2023 to Sept 2026', 'Aug 2022 to Nov 2026', 5)
+rep('September 2023 to September 2026', 'August 2022 to November 2026', 3)
 rep("' since September 2023.'", "' since August 2022.'")
-rep("' between September 2023 and September 2026, shared by '", "' between August 2022 and October 2026, shared by '")
+rep("' between September 2023 and September 2026, shared by '", "' between August 2022 and November 2026, shared by '")
 assert 'September 2023' not in s and 'Sept 2023' not in s
 
 # ---------- 4. Ongoing = repair period running (our 8 Nov rule) ----------
@@ -302,7 +302,7 @@ C = json.loads((SITE/'coming.json').read_text())
 # Footer: the tender awards date beside the bill date (Mridhula, 17 Dec 2026), from coming.json
 _ty, _tm, _td = map(int, C['as_of'].split('-'))
 rep('Bill data through 31 October 2026, as pulled 16 November.',
-    'Bill data through 31 October 2026, as pulled 16 November. Tender awards through '
+    'Bill data through 30 November 2026, as pulled 16 December. Tender awards through '   # 31 Oct / 16 Nov until 17 Dec 2026
     + f"{_td} {['January','February','March','April','May','June','July','August','September','October','November','December'][_tm - 1]} {_ty}.")
 # About, "What data is covered": awarded-works dates from coming.json, not typed in (Mridhula, 17 Dec 2026).
 # Window = since the financial year began (1 Apr) to as_of; the copy date = the day our portal copy was taken.
@@ -530,7 +530,7 @@ TL = r"""
   var em=w.empty?'<p class="fine">'+w.empty+' '+(w.empty===1?'file was':'files were')+' listed but empty (a blank or placeholder upload), so '+(w.empty===1?'it is':'they are')+' not linked.</p>':'';
   h+='<details class="wtl-fold"><summary>Source documents</summary>'+(ord.length?'<ul class="wtl-docs">'+ord.map(function(t){var ds=by[t];return '<li><b>'+esc(t)+'</b> '+ds.slice(0,6).map(function(u,i){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+(ds.length>1?'file '+(i+1):'open')+'</a>'}).join(' ')+(ds.length>6?' <small>and '+(ds.length-6)+' more</small>':'')+'</li>'}).join('')+'</ul><p class="fine">Files open on BBMP’s accounts server. Contractor identity papers (PAN, GST, licences) are not linked.</p><p class="fine">If a file does not open, BBMP’s server may be down or the file may be missing there.</p>':'<p>No documents listed with the bills.</p>')+em+'</details>';
   if(!w.nr)h+=@@RSUM@@;
-  h+='<details class="wtl-fold"><summary>About these sources</summary><p>Payments: BBMP IFMS bills. Bill data to 31 Oct 2026, as pulled 16 Nov. Documents: uploaded with the bills and read by an AI model. A person has checked a step only where the step says so. Tenders: KPPP, from the Tendersir copy.</p><p>This is not an audit. A missing document does not show wrongdoing.</p></details>';
+  h+='<details class="wtl-fold"><summary>About these sources</summary><p>Payments: BBMP IFMS bills. Bill data to 30 Nov 2026, as pulled 16 Dec. Documents: uploaded with the bills and read by an AI model. A person has checked a step only where the step says so. Tenders: KPPP, from the Tendersir copy.</p><p>This is not an audit. A missing document does not show wrongdoing.</p></details>';
   h+='<p class="wtl-report">Something wrong on this page? <a href="https://tally.so/r/NqDG10" target="_blank" rel="noopener">Report an issue</a>. Quote job number '+esc(w.job)+'.</p></article>';
   return h}
  window.openWork=function(key,j,nm){last=document.activeElement;document.getElementById('wpj').textContent='Job '+j;document.getElementById('wpt').textContent=nm||'';
@@ -640,7 +640,7 @@ function render(w) {
   const by = byOf(w), cat = catOf(w.official || w.title), kind = kindOfCat(cat, w.official || w.title).kind, fin = w.ev.some(e => e.type === 'bill' && e.date && /final/i.test(e.label || ''));
   const ow = w.ow || [], key0 = illoKey(kind, cat);
   const done = `<div class="fact"><span class="k">${icon('i-road')}What was done</span><p class="line">${esc(CATS[cat][0])}, going by the name of the work. ${ev('int', 'Read from the name of the work only')}</p><p class="sub">What was actually built, how much and in which layers is in the work's Schedule B and Measurement Book, which we have not read. ${ev('nv')}</p>${illo(key0)}</div>`;
-  const cost = `<div class="fact money"><span class="k">${icon('i-rupee')}What it cost</span><p class="big">${esc(rupees(w.paid))}</p><p class="sub">in ${plural(w.bills || 0, 'bill')}, gross${fin ? '; the final bill is among them' : '; no final bill yet'}${w.unpaid ? `; plus ${plural(w.unpaid, 'bill')} raised but not yet paid` : ''}. Bill data to 31 Oct 2026.</p></div>`;
+  const cost = `<div class="fact money"><span class="k">${icon('i-rupee')}What it cost</span><p class="big">${esc(rupees(w.paid))}</p><p class="sub">in ${plural(w.bills || 0, 'bill')}, gross${fin ? '; the final bill is among them' : '; no final bill yet'}${w.unpaid ? `; plus ${plural(w.unpaid, 'bill')} raised but not yet paid` : ''}. Bill data to 30 Nov 2026.</p></div>`;
   const phl = [['WB-photo1', 'Before'], ['WB-photo2', 'During'], ['WB-photo3', 'After'], ['WB-photo', 'Photos']].filter(([x]) => by[x] && by[x].length);
   const photos = phl.length ? `<div class="fact"><span class="k">${icon('i-camera')}Photos filed with the bills</span><div class="photos">${phl.map(([x, l]) => by[x].map((f, n) => `<a class="btn" href="${esc(f[0])}" target="_blank" rel="noopener">${icon('i-camera')}${l}${by[x].length > 1 ? ' ' + (n + 1) : ''}</a>`).join('')).join('')}</div><p class="sub">They open as PDF files on BBMP's server.</p></div>` : '';
   const nw = (w.wards || []).filter(x => x[1] >= 10).slice(0, 4).map(([u, p]) => `<a href="${WPATH[u] || '/#ward-' + esc(u)}" target="_top">${esc(WARDN[u] || u)}</a> (${Math.round(p)}%)`);
@@ -1676,7 +1676,7 @@ rep("tv=list.reduce(function(a,k){return a+k.tv},0)", "PRI=list.filter(function(
 rep("Tender value known for '+list.filter(function(k){return k.tv}).length+' of '+list.length+' works",
     "'+(PRI.length?'Tender value known for '+PRI.filter(function(k){return k.tv}).length+' of '+PRI.length+' works'"
     ":'No work here comes from an old ward that lies mostly in this ward.')+'")
-rep("['Amount paid<small class=\"kyr\">Bills paid, Aug 2022 to Oct 2026</small>',rs(pd)],", "")
+rep("['Amount paid<small class=\"kyr\">Bills paid, Aug 2022 to Nov 2026</small>',rs(pd)],", "")
 rep("'<b>Amount paid.</b> The gross value of all bills paid to contractors.',", "")
 rep("document.querySelectorAll('#cal > li')", "$('#acard').innerHTML=ACARD(list);document.querySelectorAll('#cal > li')")
 rep('<div class="kpiw">', '<div class="acard" id="acard"></div><div class="kpiw">')
@@ -1715,7 +1715,7 @@ rep("A ward's totals count only works from old wards that lie mostly (more than 
     "We split a work’s money between today’s wards by area. This is an estimate. The work itself may sit in just one of those wards.")
 B = ASUM['buckets']
 rep("<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>",   # as in priya-original.html
-    "<li><b>Bills:</b> 4,246 works, ₹8,927 crore paid, 19 Aug 2022 to 31 Oct 2026.</li>"
+    f"<li><b>Bills:</b> {NW:,} works, ₹{TC:,} crore paid, 19 Aug 2022 to 30 Nov 2026.</li>"
     f"<li><b>Where the money goes:</b> ₹{cr(B.get('ward', 0)):,} crore is split between wards by area. "
     f"₹{cr(B.get('city_wide_office', 0)):,} crore was paid by city-wide offices (such as CE Road Infra), so no ward gets it. "
     f"₹{cr(B.get('unallocated', 0)):,} crore has no ward we can use. That is why the ward pages add up to less than the city total.</li>")
@@ -2071,7 +2071,7 @@ ASKJS = r'''
  var z=function(v){return v?rs(v):'₹0'};
  var line=function(w){return esc(w.nm)+', ward '+esc(w.id)+', '+esc(w.corp)+' City Corporation'};
  var sum=function(a){return a.reduce(function(t,k){return t+(k.wa||0)},0)};
- var EST='<p class="fine">These are estimates. We split each work’s money by area. Bill data through 31 October 2026.</p>';
+ var EST='<p class="fine">These are estimates. We split each work’s money by area. Bill data through 30 November 2026.</p>';
  function answer(q,w){var L=wardWorks(w.u),b='',tab='';
   if(q==='A'){var p=sum(L.filter(function(k){return k.wpr})),a=sum(L.filter(function(k){return !k.wpr})),by={};
    L.forEach(function(k){var x=by[k.sec]=by[k.sec]||[0,0];x[0]+=k.wa||0;x[1]++});
@@ -2396,19 +2396,19 @@ for name in ('index.html', 'work.html', 'account.html'):
 WORDING = [
     # home page intro
     ('For each of Bengaluru’s 369 wards: public works tenders and bills for roads and their drains, lakes, parks and '
-     'other works (August 2022 to October 2026), and ward information on amenities, complaints and infrastructure. '
+     'other works (August 2022 to November 2026), and ward information on amenities, complaints and infrastructure. '
      'Select a ward on the map, or find it below.',
      'See the public works associated with each of Bengaluru’s 369 wards: tenders and bills for roads, drains, '
-     'lakes, parks and more, from August 2022 to October 2026. Each ward page also shows its amenities, complaints '
+     'lakes, parks and more, from August 2022 to November 2026. Each ward page also shows its amenities, complaints '
      'and infrastructure. Pick your ward on the map, or search for it below.', 1),
     # map key on the home page and in the assembly constituency map
-    ('Works bills paid per ward, Aug 2022 to Oct 2026', 'Bills paid for works in each ward, Aug 2022 to Oct 2026', 2),
+    ('Works bills paid per ward, Aug 2022 to Nov 2026', 'Bills paid for works in each ward, Aug 2022 to Nov 2026', 2),
     ('aria-label="Map of works bills paid in each ward"', 'aria-label="Map of bills paid for works in each ward"', 1),
     # ward page intro
-    ('Public works tendered and paid for by the city corporation, associated with this ward, August 2022 to October '
+    ('Public works tendered and paid for by the city corporation, associated with this ward, August 2022 to November '
      '2026: the ward’s budget context, spending by sector, every tender with its contractor, status and amount, who is '
      'responsible at each level, and how the ward’s needs enter the budget. Sources: KPPP tenders and corporation works bills.',
-     'Public works associated with this ward that the city corporation tendered and paid for, August 2022 to October '
+     'Public works associated with this ward that the city corporation tendered and paid for, August 2022 to November '
      '2026. This page shows the ward’s budget, spending by sector, and every tender with its contractor, status and '
      'amount. It also shows who is responsible at each level, and how the ward’s needs get into the budget. Sources: '
      'KPPP tenders and corporation works bills.', 1),

@@ -11,7 +11,11 @@ CSV files are described in data/DATA.md.
 WHAT IS FEATURED (settled 31 Oct 2026, see CLAUDE.md)
 * Past works: the frozen 2,133 road jobs (data/lists/road_job_list_v1.csv,
   Road + Mixed road package) plus the 518 park and lake jobs
-  (data/lists/job_categories_v1.csv). Bills end 31 Oct 2026 (Aug-Oct added 25 Nov 2026, existing works only).
+  (data/lists/job_categories_v1.csv). Bills end 30 Nov 2026 (Aug-Oct added 25 Nov 2026, existing works only;
+  November added 17 Dec 2026).
+* Added 17 Dec 2026 (Mridhula): new works paid in November 2026, job year
+  2022-23 onward, the six sectors (pipeline/pay_nov26_new/jobs.json, sorted by
+  the v1 rules). Their bills come from pipeline/pay_oct_nov26/site_bills_nov.py.
 * Added 8 Nov 2026: drains, streetlights and water jobs, by primary sector in
   data/lists/sector_job_list_v1.csv (the list the pipeline/sectors_next run
   read). A job already counted as road, park or lake keeps that sector.
@@ -95,6 +99,9 @@ EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
 AUG_OCT = HERE / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
+NOV = HERE / "pipeline/pay_oct_nov26/site_bills_nov26.json"      # November bills + every bill of the new works
+NEW_WORKS = HERE / "pipeline/pay_nov26_new"                     # jobs.json, state.json (17 Dec 2026)
+BILLS_TO = "2026-11-30"
 SECTORS_NEXT = HERE / "pipeline/sectors_next"
 SECTOR_LIST = sectors.SECTOR_LIST
 # Hand-checked sector fixes, by work key (job, or job~scheme for twins).
@@ -509,6 +516,17 @@ def main():
     twin = jl.ward_scheme.fillna("").str.contains(r"\|\|")
     on_road_list = set(jl.job_number[roads_mask])
     jl = jl[(jl.sector.notna() | twin) & ~jl.job_number.isin(held)].copy()
+    # New works paid in November 2026 (Mridhula, 17 Dec 2026). Sector by the
+    # same v1 rules (pipeline/pay_nov26_new/kit.py), ward map from the bills.
+    nw = pd.DataFrame([{"job_number": j["job_number"], "status": j["road_status"], "sector": j["sector"],
+                        "category": j["category"], "ward_scheme": j["ward_scheme"],
+                        "ward_number": j["ward_number"], "ward_name": j["ward_name"], "zone": None,
+                        "key_warning": j["key_warning"] or None, "descriptions": j["descriptions"]}
+                       for j in json.loads((NEW_WORKS / "jobs.json").read_text())["jobs"]
+                       if j["in_scope"] and j["sector"] in sectors.SITE_SECTORS])
+    nw = nw[~nw.job_number.isin(set(jl.job_number) | held)]
+    jl = pd.concat([jl, nw], ignore_index=True)
+    print("new works:", len(nw))
     n_by_sector = jl.sector.value_counts().to_dict()
     print("jobs:", n_by_sector)
     assert n_by_sector.get("roads", 0) + len(held & set(jl.job_number)) >= 2133 - len(held), n_by_sector
@@ -524,6 +542,10 @@ def main():
     if AUG_OCT.exists():
         extra = pd.DataFrame(json.loads(AUG_OCT.read_text()))
         pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
+    # November 2026 bills, and every bill of the new works (17 Dec 2026, Mridhula).
+    # One row per bill from Vonter's copy; built by pipeline/pay_oct_nov26/site_bills_nov.py.
+    extra = pd.DataFrame(json.loads(NOV.read_text()))
+    pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
     pay = pay[pay.job_number.isin(jobs)].copy()
     pay["gross"] = rupee_col(pay.gross_amount)
     pay["paid_on"] = pay.rtgs_date.map(iso)
@@ -574,7 +596,7 @@ def main():
     pstate = defaultdict(list)
     # Drains, streetlights and water (pipeline/sectors_next) use the same
     # prompts, loop and file shapes as parks and lakes, so they merge here.
-    for src in (PARKS, SECTORS_NEXT):
+    for src in (PARKS, SECTORS_NEXT, NEW_WORKS):   # NEW_WORKS: new works paid in Nov 2026 (17 Dec 2026)
         for v in json.loads((src / "state.json").read_text()).values():
             if v.get("read") == "ok" and v.get("doc"):
                 pstate[v["job"]].append(v)
@@ -1035,14 +1057,14 @@ def main():
     city_paid = sum(c["paid_rs"] for c in city.values())
     assert city_paid == sum(w["paid_rs"] for w in works.values())
     no_place = sum(1 for w in works.values() if not w["wards"])
-    meta = {"built": TODAY, "bills_to": "2026-10-31", "tenders_as_of": COMING_AWARDS_TO, "awards_to": COMING_AWARDS_TO, "tenders_copy": COMING_COPY,
+    meta = {"built": TODAY, "bills_to": BILLS_TO, "tenders_as_of": COMING_AWARDS_TO, "awards_to": COMING_AWARDS_TO, "tenders_copy": COMING_COPY,
             "city": {k: dict(v) for k, v in city.items()}, "city_paid_rs": city_paid,
             "works_without_ward": no_place, "held_back_by_review": len(held),
             "learn": learn, **answer_facts(works), "pace": pace_facts(works),
             "story": {**story_facts(works, money_rows, signed),
                       "promises": promise_facts(), "bsmile": bsmile_facts(tn)},
-            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026; IFMS citizen page, bills 1 Aug - 31 Oct 2026 (pulled 16 Nov 2026), existing works only",
-                        "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1",
+            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026; IFMS citizen page, bills 1 Aug - 31 Oct 2026 (pulled 16 Nov 2026), existing works only; IFMS bills 1 - 30 Nov 2026 and every bill of the new works (Vonter's copy, 5 Dec 2026)",
+                        "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1 + new works paid in Nov 2026 (pipeline/pay_nov26_new)",
                         "documents": "BBMP IFMS uploaded documents, read by a model",
                         "tenders": "Tendersir copy of KPPP: 16 Dec 2026 (awards to 15 Dec) for upcoming works; 1 Nov 2026 for past works and B-SMILE; tender files from KPPP",
                         "wards": "GBA 369 wards (OpenCity 2025); old wards 198/243/225 by area overlap"}}

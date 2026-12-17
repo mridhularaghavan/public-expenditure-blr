@@ -70,17 +70,33 @@ WO6_LINKS = PIPE / "cc_wo6_all" / "tender_links_wo6.json"
 GAP_STATE = PIPE / "bills_gap" / "state.json"
 GAP_LINKS = PIPE / "bills_gap" / "tender_links_bills_gap.json"
 GAP_READ_BY = "model, bills-file run (17 Nov 2026)"
+# New works paid in November 2026 (Mridhula, 17 Dec 2026): their road jobs join
+# the export, read by the same runner as the bills-file run.
+NEW_DIR = PIPE / "pay_nov26_new"
+NEW_STATE = NEW_DIR / "state.json"
+NEW_READ_BY = "model, new works run (17 Dec 2026)"
+BILLS_RUNS = ((GAP_STATE, GAP_READ_BY), (NEW_STATE, NEW_READ_BY))
+
+
+def new_road_jobs() -> dict[str, str]:
+    """{job: bill descriptions} for the new road works (job year 2022-23 on)."""
+    p = NEW_DIR / "jobs.json"
+    if not p.exists():
+        return {}
+    return {j["job_number"]: j["descriptions"] for j in json.loads(p.read_text())["jobs"]
+            if j["in_scope"] and j["sector"] == "roads"}
 
 
 def gap_docs(slot: str):
-    """Real documents of one slot from the bills-file run."""
-    if not GAP_STATE.exists():
-        return
-    for r in json.loads(GAP_STATE.read_text()).values():
-        d = r.get("doc")
-        if r.get("slot") == slot and r.get("read") == "ok" and isinstance(d, dict) \
-                and "error" not in d and d.get("document_type") != "other":
-            yield r, d
+    """Real documents of one slot from the bills-file runs. r["_by"] names the run."""
+    for state, by in BILLS_RUNS:
+        if not state.exists():
+            continue
+        for r in json.loads(state.read_text()).values():
+            d = r.get("doc")
+            if r.get("slot") == slot and r.get("read") == "ok" and isinstance(d, dict) \
+                    and "error" not in d and d.get("document_type") != "other":
+                yield {**r, "_by": by}, d
 
 
 def same_job(page, job) -> bool:
@@ -95,7 +111,11 @@ def same_job(page, job) -> bool:
 def gap_tender_links() -> dict[str, list[dict]]:
     """Tender links from the bills-file run's WO-6 and WO-7. Same rule and
     confidence as wo6_tender_links (KPPP winner vs signed contractor)."""
-    return wo6_tender_links(GAP_STATE, ("WO-6", "WO-7"), GAP_LINKS, label=True)
+    links = wo6_tender_links(GAP_STATE, ("WO-6", "WO-7"), GAP_LINKS, label=True)
+    for job, v in wo6_tender_links(NEW_STATE, ("WO-6", "WO-7"), NEW_DIR / "tender_links.json",
+                                   label=True).items():
+        links.setdefault(job, v)
+    return links
 
 
 def wo6_tender_links(state_path: Path = PIPE / "cc_wo6_all" / "state.json",
@@ -239,6 +259,8 @@ def wo9_tender_links(jobs: dict[str, dict]) -> dict[str, list[dict]]:
 def key_columns() -> dict[str, dict]:
     jobs = {r["job_number"]: r for r in read_csv(ROAD_LIST)
             if r["status"] in ("Road", "Mixed road package")}
+    for job, desc in new_road_jobs().items():
+        jobs.setdefault(job, {"job_number": job, "descriptions": desc})
     wos = defaultdict(list)
     for r in read_csv(WO_REG):
         wos[r["job"]].append(r["work_order_number"])
@@ -346,7 +368,7 @@ CC_FIELDS = ["filename", "url", "document_type", "job_number_on_page", "work_nam
 
 def completion(jobs) -> dict:
     out, seen = defaultdict(list), set()
-    for p in ("cc_wo6_all", "cc", "scale_cc", "bills_gap"):
+    for p in ("cc_wo6_all", "cc", "scale_cc", "bills_gap", "pay_nov26_new"):
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
             if r.get("slot", "WB-CC") != "WB-CC":
                 continue
@@ -423,7 +445,7 @@ def wo7(jobs) -> dict:
                 "job_on_page": d.get("job_number"),
                 "job_on_page_matches": same_job(d.get("job_number"), r["job"])
                 if d.get("job_number") else "",
-                "method": GAP_READ_BY})
+                "method": r["_by"]})
     return out
 
 
@@ -453,7 +475,7 @@ def wo6(jobs) -> dict:
             out[r["job"]].append({"filename": r["filename"], "url": r["url"], **v,
                                   "work_name_on_page": v.get("work_name"),
                                   "job_number_on_page": v.get("job_number"),
-                                  "read_by": GAP_READ_BY})
+                                  "read_by": r["_by"]})
     for p in ("tender_link_current", "tender_link", "scale_tender_link"):
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
             if r.get("slot") != "WO-6" or r["job"] not in jobs or (r["job"], r.get("sha")) in seen:

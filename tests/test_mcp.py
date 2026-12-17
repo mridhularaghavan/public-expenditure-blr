@@ -238,9 +238,9 @@ def test_prompts(protocol):
 def test_answers_lead_with_summary_and_carry_structured_data(protocol):
     call = protocol["call"]
     s = call["structuredContent"]
-    assert s["summary"].startswith("Aerocity (North 2): combined estimated expenditure ₹26.71 crore on 67 works.")
-    assert "Jayanagar East (South 11): combined estimated expenditure ₹3.72 crore on 69 works." in s["summary"]
-    assert s["a"]["by_sector"]["roads"] == {"works": 28, "rs": 208224322, "text": "₹20.82 crore"}
+    assert s["summary"].startswith("Aerocity (North 2): combined estimated expenditure ₹27.14 crore on 68 works.")  # 26.71 / 67 until the Nov 2026 works, 17 Dec 2026
+    assert "Jayanagar East (South 11): combined estimated expenditure ₹5.38 crore on 81 works." in s["summary"]  # 3.72 / 69 until 17 Dec 2026
+    assert s["a"]["by_sector"]["roads"] == {"works": 29, "rs": 212495057, "text": "₹21.25 crore"}  # 28 / 20.82 until 17 Dec 2026
     assert json.loads(call["content"][0]["text"]) == s                    # text fallback says the same
 
 
@@ -434,8 +434,8 @@ def test_known_answers(qa3):
     assert (t["primary_ward_attribution"]["rs"], t["additional_estimated_expenditure"]["rs"]) == (82205054, 57407933)
     assert t["works_associated"]["works"] == 9
     y = qa3["yst"]      # was ₹0: no old ward lies mostly in it
-    assert y["primary_ward_attribution"]["rs"] == 0 and y["works_associated"]["works"] == 60
-    assert y["combined_estimated_expenditure"]["text"] == "₹29.50 crore"
+    assert y["primary_ward_attribution"]["rs"] == 0 and y["works_associated"]["works"] == 62  # 60 until the Nov 2026 works, 17 Dec 2026
+    assert y["combined_estimated_expenditure"]["text"] == "₹30.60 crore"  # 29.50 until 17 Dec 2026
 
 
 TABLE = """
