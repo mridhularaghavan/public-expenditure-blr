@@ -25,14 +25,18 @@ async function post(body, ip = '1.2.3.4', method = 'POST') {
   await handler(req, res);
   return [res.statusCode, JSON.parse(res.body)];
 }
-out.ok = await post({ email: ' New@Person.IN ' });
-out.again = (await post({ email: 'new@person.in' }))[0];
+out.ok = await post({ email: ' New.Person@GMAIL.com ' });
+out.again = (await post({ email: 'new.person@gmail.com' }))[0];
+out.typo = await post({ email: 'ravi@gmali.com' }, '5.5.5.5');
+out.typo2 = await post({ email: 'ravi@gmailcom' }, '5.5.5.5');
+out.yahoo = await post({ email: 'ravi@yahoo.com' }, '5.5.5.5');
+out.work = await post({ email: 'ravi@janaagraha.org' }, '5.5.5.5');
 out.none = (await post({}))[0];
 out.bad = (await post({ email: 'not an email' }))[0];
 out.get = (await post({}, '1.2.3.4', 'GET'))[0];
 out.saved = (await waitlist()).map((r) => r.email);
 let last;
-for (let i = 0; i < 12; i++) last = await post({ email: `p${i}@x.org` }, '9.9.9.9');
+for (let i = 0; i < 12; i++) last = await post({ email: `p${i}@gmail.com` }, '9.9.9.9');
 out.flood = last[0];
 console.log(JSON.stringify(out));
 """
@@ -54,7 +58,11 @@ def test_join_the_waitlist(tmp_path):
     assert o["ok"] == [200, {"ok": True}]
     assert o["again"] == 200                             # a second try is fine, saved once
     assert o["none"] == 400 and o["bad"] == 400 and o["get"] == 405
-    assert o["saved"] == ["new@person.in"]
+    assert o["saved"] == ["new.person@gmail.com"]         # Gmail only; nothing else saved
+    assert o["typo"] == [400, {"error": "Check your email. Did you mean ravi@gmail.com?"}]
+    assert o["typo2"] == [400, {"error": "Check your email. Did you mean ravi@gmail.com?"}]
+    gm = "Please use a Gmail address. The pilot works with Gmail accounts only."
+    assert o["yahoo"] == [400, {"error": gm}] and o["work"] == [400, {"error": gm}]
     assert o["flood"] == 429                             # 10 an hour from one address
 
 

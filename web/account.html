@@ -335,7 +335,8 @@ document.addEventListener('submit', async e => {
   const f = e.target.closest('#wait'); if (!f) return;
   e.preventDefault();
   const msg = f.querySelector('.wmsg'), b = f.querySelector('button'), email = f.email.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); return; }
+  // Only a basic check here; the Gmail-only rule and typo hints come from the server (pilot_store.mjs).
+  if (!/^[^\s@]+@[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); return; }
   b.disabled = true; msg.textContent = 'Sending…';
   try {
     const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });

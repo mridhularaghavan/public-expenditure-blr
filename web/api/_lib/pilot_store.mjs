@@ -374,9 +374,42 @@ export async function saveReport({ job, kind, text, page, email }) {
 export const WAITLIST_PER_HOUR = 10;
 export const WAITLIST_PER_DAY = 500;
 
-export async function joinWaitlist(email) {
+// Gmail only (Mridhula, 19 Dec 2026): the pilot signs people in with Google. A domain one
+// or two letters from gmail.com (gmali.com, gamil.com, gmail.con, gmailcom) gets
+// "Did you mean …@gmail.com?"; any other domain (yahoo, hotmail, a work address) is refused.
+const GMAIL_OK = ['gmail.com', 'googlemail.com'];
+// Real services a letter or two from gmail.com: never "corrected" to Gmail.
+const NOT_GMAIL_TYPO = ['mail.com', 'email.com', 'ymail.com', 'gmx.com', 'hmail.com', 'kmail.com'];
+
+function typoDistance(a, b) {   // letters added, dropped, changed or swapped
+  const d = [];
+  for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+export function checkWaitlistEmail(email) {
   email = String(email || '').trim().toLowerCase();
-  if (email.length > 200 || !REPORT_EMAIL_RE.test(email)) throw new Bad('Enter your email address.');
+  // Only one @ with text both sides here; "ravi@gmail" or "ravi@gmailcom" still get the Gmail hint.
+  if (email.length > 200 || !/^[^\s@]+@[^\s@]+$/.test(email)) throw new Bad('Enter your email address.');
+  const at = email.lastIndexOf('@'), name = email.slice(0, at), dom = email.slice(at + 1);
+  if (GMAIL_OK.includes(dom)) return email;
+  const first = dom.split('.')[0];
+  const typo = !NOT_GMAIL_TYPO.includes(dom) &&
+    (typoDistance(dom, 'gmail.com') <= 2 || typoDistance(first, 'gmail') <= 1 || first === 'gmail');
+  if (typo) throw new Bad('Check your email. Did you mean ' + name + '@gmail.com?');
+  throw new Bad('Please use a Gmail address. The pilot works with Gmail accounts only.');
+}
+
+export async function joinWaitlist(email) {
+  email = checkWaitlistEmail(email);
   if (await db('HGET', 'waitlist:emails', email)) return { email, already: true };
   await db('HSET', 'waitlist:emails', email, new Date().toISOString());
   return { email, already: false };
