@@ -1261,7 +1261,7 @@ XCSS = ('.offb{margin:0 0 16px}.offt{margin:6px 0 0;line-height:1.5}.offl{margin
   '.v2rform{display:grid;gap:12px;margin:12px 0 6px;padding:16px;background:var(--paper);border-radius:12px}.v2rform[hidden]{display:none}'
   '.v2rform label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}'
   '.v2rform select,.v2rform textarea,.v2rform input{font:inherit;font-weight:400;font-size:15px;color:var(--ink);background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}'
-  '.v2rform textarea{resize:vertical}.v2rform select:focus,.v2rform textarea:focus,.v2rform input:focus{outline:2px solid var(--ink);border-color:var(--ink)}'
+  '.v2rform select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 256 256%27%3E%3Cpath fill=%27%230E0F0F%27 d=%27M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;padding-right:42px;cursor:pointer}.v2rform textarea{resize:vertical}.v2rform select:focus,.v2rform textarea:focus,.v2rform input:focus{outline:2px solid var(--ink);border-color:var(--ink)}'
   '.v2rnote{margin:0!important;font-size:12.5px!important;color:var(--muted)}.v2rbtns{display:flex;gap:8px;flex-wrap:wrap}'
   '.v2rmsg{margin:0!important;font-size:14px!important;color:var(--ink)}.v2rmsg:empty{display:none}'
   '@media(max-width:900px){.v2grid{display:flex;flex-direction:column;gap:0}.v2main,.v2side{display:contents}.v2side{position:static}'
@@ -1937,14 +1937,16 @@ PJS = (
     # anything else closes the card. Leaflet's click never arrives here: hovering moves the line in the
     # SVG, so the press lands on the line and the release on its parent, and the browser sends no click.
     "var P_dn=null;function P_down(ev){P_dn=[ev.clientX,ev.clientY,Date.now()]}\n"
-    "function P_up(ev){if(!PW[cur.u]||!P_dn)return;var d=P_dn;P_dn=null;if(Math.abs(ev.clientX-d[0])>5||Math.abs(ev.clientY-d[1])>5||Date.now()-d[2]>700)return;"
+    # the ward's own map view only: in the AC view or with water-board works shown, a tap belongs to that view
+    "function P_up(ev){if(!PW[cur.u]||!P_dn||mapMode!=='ward'||AG!=='corp')return;var d=P_dn;P_dn=null;if(Math.abs(ev.clientX-d[0])>5||Math.abs(ev.clientY-d[1])>5||Date.now()-d[2]>700)return;"
     "if(ev.target.closest&&ev.target.closest('.leaflet-control'))return;"
     "var hit=document.elementsFromPoint(ev.clientX,ev.clientY).filter(function(e){return e._pj})[0];"
     "var hj=hit?{j:hit._pj,own:1}:P_near(ev);if(hj){_pll=map.mouseEventToLatLng(ev);if(hj.own)hl(hj.j,1);else P_other(hj.j);return}if(Date.now()-PCs>400)P_close()}\n"
     "function P_click(ev){if(PW[cur.u]&&Date.now()-PCs<400)ev.stopPropagation()}\n"
     "function PPOP(j,fromMap){if(!PW[cur.u])return;var ll=fromMap&&_pll;_pll=null;P_close();if(!openJ)return;"
     "var k=list.filter(function(x){return x.j===openJ})[0];if(!k)return;ll=ll||(geo[openJ]&&P_anchor(geo[openJ]));if(ll)P_show(k,ll)}\n"
-    "function P_show(k,ll){PCs=Date.now();map.closePopup();\n"
+    # the hover label goes away when the card opens, so the two never show together
+    "function P_show(k,ll){PCs=Date.now();map.closePopup();var tt=document.querySelector('.lmtip');if(tt)tt.hidden=true;\n"
     "  if(!map._pcb){map._pcb=1;map.on('move zoom moveend zoomend resize',P_place);addEventListener('scroll',P_place,{passive:true});addEventListener('resize',P_place);"
     "addEventListener('keydown',function(e){if(e.key==='Escape')P_close()})}\n"
     "  PCt=setTimeout(function(){PC=document.createElement('div');PC.id='pcard';PC.style.setProperty('--pc',SC[k.sec]||'#B4B3AA');PC.setAttribute('role','dialog');PC.setAttribute('aria-label',k.n.slice(0,80));PC.innerHTML=PCARD(k,ll);document.body.appendChild(PC);PCll=ll;P_place();"
@@ -1959,17 +1961,51 @@ rep('<p class="wmeta" id="wm"></p>', '<p class="wmeta" id="wm"></p><div id="oldw
 rep("$('#oldw').innerHTML=oldW(g.u);", "$('#oldw').innerHTML=PW[g.u]?'':oldW(g.u);$('#oldwt').innerHTML=PW[g.u]?P_oldW(g.u):'';")
 # (c) a map tap highlights the row only: no row details, no zoom, scroll only as far as needed
 rep("function hl(j,fromMap){openJ=", "function hl(j,fromMap){P_nd=!!(fromMap&&PW[cur.u]);openJ=")
-rep("(openJ===k.j?detail(k):'')", "(openJ===k.j&&!P_nd?detail(k):'')")
+# (c2) no row details panel (Mridhula, 17 Dec 2026): its work order and tendered fields were empty for
+# every work; the title already opens the work page. A row tap still highlights the work on the map.
+rep("(openJ===k.j?detail(k):'')", "''")
+# (c4) phones: the DLP tag and date under the contractor, since there is no panel now (Mridhula, 17 Dec 2026).
+# Left out when the repair period is not known.
+rep(".tt2 td.sch,.tt2 td.tv,.tt2 td.dlc,.tt2 td.stc{display:none!important}",
+    ".tt2 td.sch,.tt2 td.tv,.tt2 td.stc{display:none!important}"
+    ".tt2 td.dlc{grid-column:1;display:flex!important;align-items:center;gap:6px}.tt2 td.dlc:has(.dl.u){display:none!important}"
+    ".tt2 td.dlc small{display:inline!important;margin-top:0!important}")
+# (c3) the repair period's end date under the DLP tag, in place of the panel's "ends 2026-12-20"
+rep("""<td class="dlc" data-l="DLP"><span class="dl '+k.dlpS+'"'+(k.dlpEnd?' title="Ends '+k.dlpEnd+'"':'')+'>'+DL[k.dlpS]+'</span></td>""",
+    """<td class="dlc" data-l="DLP"><span class="dl '+k.dlpS+'">'+DL[k.dlpS]+'</span>'+(k.dlpEnd?'<small style="display:block;margin-top:4px;font-size:11px;color:var(--mu);white-space:nowrap">'+(k.dlpS==='a'?'till ':'on ')+P_dt(k.dlpEnd)+'</small>':'')+'</td>""")
 rep("if(openJ&&geo[openJ])map.fitBounds(", "if(openJ&&geo[openJ]&&!P_nd)map.fitBounds(")
 # (b) draw this ward's Road History segments, same line style as the works already on the map
 rep("styleWorks();\n  $('#geocount').innerHTML='';",
     "if(typeof P_close==='function')P_close();if(PW[cur.u]&&!map._pcl){map._pcl=1;var mc=map.getContainer();mc.addEventListener('pointerdown',P_down,true);mc.addEventListener('pointerup',P_up,true);mc.addEventListener('click',P_click,true)}if(PW[cur.u])list.forEach(function(k){var px=PX[k.key];if(geo[k.j]||!px||!px.g.length)return;var col=SC[k.sec]||'#B4B3AA',cs=[],ln=[];\n"
     "    px.g.forEach(function(q){var line=[[q[0],q[1]],[q[2],q[3]]];cs.push(L.polyline(line,{color:'#0B0F14',weight:8,opacity:.55,lineCap:'round'}));ln.push(L.polyline(line,{color:col,weight:4.5,opacity:1,lineCap:'round'}))});\n"
     "    var gL=L.featureGroup(cs.concat(ln)).addTo(workL);gL._cs=cs;gL._ln=ln;gL._k=k;\n"
-    "    cs.concat(ln).forEach(function(l){var el=l.getElement&&l.getElement();if(el)el._pj=k.j});gL.on('mouseover',function(){hov(k.j)});gL.on('mouseout',function(){hov(null)});geo[k.j]=gL});\n"
+    "    cs.concat(ln).forEach(function(l){var el=l.getElement&&l.getElement();if(el)el._pj=k.j});"
+    # same hover label as the ward's other work lines
+    "gL.bindTooltip('<b>'+esc(k.sec)+'</b> · '+esc(k.j)+'<br>'+esc(k.n.slice(0,90))+'<br>Paid '+rs(k.paid)+'<br><i>Tap to open it in the list</i>',{sticky:true});"
+    "gL.on('mouseover',function(){hov(k.j)});gL.on('mouseout',function(){hov(null)});geo[k.j]=gL});\n"
     "  styleWorks();\n  $('#geocount').innerHTML='';")
 rep("if(r)r.scrollIntoView({behavior:'smooth',block:'center'})}}\ndocument.querySelectorAll('#lyrs .chip')",
     "if(r)r.scrollIntoView({behavior:'smooth',block:P_nd?'nearest':'center'})}if(typeof PPOP==='function')PPOP(j,fromMap)}\ndocument.querySelectorAll('#lyrs .chip')")
+# One map mechanic on every ward (Mridhula, 16 Dec 2026). Every work line, own or from the
+# measurement sheets: hover shows a small label; a tap opens the work card (P_show), which carries
+# the stars. The older hover "Feedback" box (rfbAttach) is no longer attached anywhere.
+rep("rfbAttach(h,j);return h", "return h")
+rep("if(window.rfbAttach)ln.forEach(function(l){if(l instanceof L.Polyline&&!(l instanceof L.Polygon))rfbAttach(l,k.j,k.n)});", "")
+# The AC view and the water-board view hide the corporation's works; the measurement-sheet lines too.
+rep("window.PEDX=function(){return {map:map,workL:workL,cur:cur,K:K}}",
+    "window.PEDX=function(){return {map:map,workL:workL,cur:cur,K:K,mode:mapMode,ag:AG}}")
+rep("if(wid){if(map.hasLayer(psL))map.removeLayer(psL)}else if(!map.hasLayer(psL))psL.addTo(map)}",
+    "if(wid||X.mode!=='ward'||X.ag!=='corp'){if(map.hasLayer(psL))map.removeLayer(psL)}else if(!map.hasLayer(psL))psL.addTo(map)}")
+rep("if(wardL)map.fitBounds(wardL.getBounds(),{padding:[24,24]})}\n  insetDraw()}",
+    "if(wardL)map.fitBounds(wardL.getBounds(),{padding:[24,24]})}\n  insetDraw();if(window.psShow)psShow()}")
+rep("var sx=document.querySelector('.sexp');if(sx)sx.classList.toggle('dim',a!=='corp')}",
+    "var sx=document.querySelector('.sexp');if(sx)sx.classList.toggle('dim',a!=='corp');if(window.psShow)psShow()}")
+# While a work card is open, no hover label shows on top of it.
+rep("this.on('mouseover mousemove',function(e){var ev=e.originalEvent;if(!ev)return;",
+    "this.on('mouseover mousemove',function(e){var ev=e.originalEvent;if(!ev||document.getElementById('pcard'))return;")
+# Opening another ward from the AC view: the AC side box goes with the AC layer.
+rep("mapMode='ward';if(acL&&map){map.removeLayer(acL);acL=null}",
+    "mapMode='ward';if(acL&&map){map.removeLayer(acL);acL=null}$('#acleg').hidden=true;")
 # list: no stars for hired labour, vehicles or tankers
 rep("(k.dlpS!=='a'?starsHTML('w:'+k.j,'Rate the quality of this work'):",
     "(NOR[k.key]?'<span class=\"fbn2\">Not rated: hired service</span>':k.dlpS!=='a'?starsHTML('w:'+k.j,'Rate the quality of this work'):")
@@ -2156,7 +2192,7 @@ REPORT_UI = r'''
 .pedrepbox h3{margin:0;font-size:20px;font-weight:700}.pedrepsub{margin:-6px 0 0;font-size:13px;color:#5C5F57}
 .pedrepbox label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .pedrepbox select,.pedrepbox textarea,.pedrepbox input{font:inherit;font-weight:400;font-size:15px;color:#0E0F0F;background:#fff;border:1px solid #B9B8B0;border-radius:8px;padding:9px 10px;min-height:44px}
-.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus,.pedrepbox input:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
+.pedrepbox select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath fill='%230E0F0F' d='M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;padding-right:42px;cursor:pointer}.pedrepbox textarea{resize:vertical}.pedrepbox select:focus,.pedrepbox textarea:focus,.pedrepbox input:focus{outline:2px solid #0E0F0F;border-color:#0E0F0F}
 .pedrepfine{margin:0;font-size:12.5px;color:#5C5F57}.pedrepmsg{margin:0;font-size:14px}.pedrepmsg:empty{display:none}
 .pedrepbtn{display:flex;justify-content:flex-end;gap:8px}
 .pedrepbtn button{font:700 14px Raleway,Arial,sans-serif;min-height:44px;padding:8px 16px;border-radius:6px;border:1.5px solid #0E0F0F;background:#fff;color:#0E0F0F;cursor:pointer}
