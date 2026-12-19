@@ -23,7 +23,19 @@
 const WL_HASH = 'waitlist:emails';
 const WL_FROM_NAME = 'Public Works Bengaluru';
 const WL_SUBJECT = 'Thanks for joining the Public Works Bengaluru waitlist';
-const WL_BODY = "Thanks for joining the waitlist. We'll email you when your access is ready.";
+const WL_MESSAGE = "Thanks for joining the waitlist. We'll email you when your access is ready.";
+const WL_SIGNOFF = ['Thank you,', 'The Public Works Bengaluru team'];
+const WL_SITE = 'https://public-expenditure-blr.vercel.app';
+// The site's own icon (web/img/favicon-180.png). A PNG: Gmail does not show SVG.
+const WL_LOGO = WL_SITE + '/img/favicon-180.png';
+// Plain text, for mail apps that do not show pictures.
+const WL_BODY = WL_MESSAGE + '\n\n' + WL_SIGNOFF.join('\n');
+const WL_HTML =
+  '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#0E0F0F;max-width:480px">' +
+  '<img src="' + WL_LOGO + '" width="48" height="48" alt="Public Works Bengaluru" style="display:block;margin:0 0 16px">' +
+  '<p style="margin:0 0 16px">' + WL_MESSAGE.replace("'", '&#39;') + '</p>' +
+  '<p style="margin:0">' + WL_SIGNOFF.join('<br>') + '</p>' +
+  '</div>';
 
 function sendWaitlistEmails() {
   const props = PropertiesService.getScriptProperties();
@@ -33,7 +45,7 @@ function sendWaitlistEmails() {
     if (sent[email]) continue;
     if (MailApp.getRemainingDailyQuota() < 1) break;          // the rest go out tomorrow
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { sent[email] = 'skipped: not an email'; continue; }
-    GmailApp.sendEmail(email, WL_SUBJECT, WL_BODY, { name: WL_FROM_NAME });
+    GmailApp.sendEmail(email, WL_SUBJECT, WL_BODY, { name: WL_FROM_NAME, htmlBody: WL_HTML });
     sent[email] = new Date().toISOString();
     n++;
   }
