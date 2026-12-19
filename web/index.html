@@ -1115,7 +1115,7 @@ p{margin:0}a{color:var(--k)}button,input{font:inherit;color:inherit}
 .wname h1 .kn{font-size:.42em;color:var(--mu);font-weight:400;margin-left:8px}
 .wmeta{color:var(--k2);margin-top:6px}
 .wact{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.chg{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}
+.chg{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}.wnrow{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}.wnrow h1{margin-bottom:0}.wnrow .chg{font:600 15px var(--f);color:var(--ink);text-underline-offset:4px;white-space:nowrap}
 .kpi{width:auto;min-width:340px;max-width:100%;border-collapse:collapse;margin-top:22px}
 .kpi th{font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--mu);text-align:left;padding:10px 28px 10px 0;vertical-align:middle}
 .kpi td{white-space:nowrap;padding:10px 0;font-size:20px;font-weight:700;text-align:right;font-variant-numeric:lining-nums tabular-nums}
@@ -2403,7 +2403,6 @@ html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box
 .pnl{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px}
 .pnl a,.pnl .pwlink{font-weight:600;font-size:14.5px;color:#0B0F14;text-decoration:none;white-space:nowrap}
 .pnl a:hover{text-decoration:underline;text-underline-offset:4px}
-.pnl .pnchg{display:none}body:has(#topchg.on) .pnl .pnchg{display:list-item}
 .top #topchg{display:none!important}
 .pnm{display:none;font:600 14px var(--r);min-height:40px;padding:6px 14px;border:1.5px solid #0B0F14;border-radius:6px;background:#fff;color:#0B0F14;cursor:pointer}
 .pnav a:focus-visible,.pnm:focus-visible{outline:2px solid #0B0F14;outline-offset:3px}
@@ -2412,13 +2411,12 @@ html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box
  .pnl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #E4E3DE;box-shadow:0 8px 18px rgba(11,15,20,.12)}
  .pnav.open .pnl{display:flex}
  .pnl li{border-top:1px solid #EEEDE8}.pnl a,.pnl .pwlink{display:block;padding:14px 16px;font-size:15.5px}
- body:has(#topchg.on) .pnl .pnchg{display:block}
 }
 .betai{padding:7px 16px;max-width:1212px;margin:0 auto}
 </style>
 </head>
 <body>
-<div class="betab"><div class="betai" role="note"><p><b>Beta version.</b> The data shown here is under review.</p></div><nav class="pnav" aria-label="Main"><div class="pnavi"><a class="pnb" href="/" data-r>Public Works Bengaluru</a><button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button><ul class="pnl" id="pnl"><li class="pnchg"><a href="/" id="pnchg">Change ward</a></li><li><a class="pwlink" id="dsopen" href="#ds-method">Data sources</a></li><li><a href="#report" data-report="">Report an issue</a></li><li><a href="/login">Sign in</a></li></ul></div></nav></div>
+<div class="betab"><div class="betai" role="note"><p><b>Beta version.</b> The data shown here is under review.</p></div><nav class="pnav" aria-label="Main"><div class="pnavi"><a class="pnb" href="/" data-r>Public Works Bengaluru</a><button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button><ul class="pnl" id="pnl"><li><a class="pwlink" id="dsopen" href="#ds-method">Data sources</a></li><li><a href="#report" data-report="">Report an issue</a></li><li><a href="/login">Sign in</a></li></ul></div></nav></div>
 <script>
 /* road stretches: hover shows a Feedback pop-up; clicking it shows a 1 to 5 star rating */
 (function(){var openP=null,tm=null;
@@ -2900,8 +2898,8 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <!-- 2a: ward at a glance -->
   <section class="blk" id="a">
     <div class="lw">
-      <div class="wname"><p class="k" id="wk"></p><h1 id="wn"></h1><span class="bar" aria-hidden="true"></span><p class="wmeta" id="wm"></p><div id="oldwt"></div>
-        <div class="wact" style="margin-top:4px"><span class="fine" id="how"></span><button class="chg" type="button" id="chg">Change ward</button></div><div class="wtabs" role="tablist" aria-label="Choose what to see for this ward"><button class="wtab" type="button" role="tab" data-v="ped" aria-selected="true">Public expenditure</button><button class="wtab" type="button" role="tab" data-v="wid" aria-selected="false">Ward information</button></div><p class="wintro" id="wintro-ped">Public works associated with this ward that the city corporation tendered and paid for, August 2022 to November 2026. This page shows the ward’s budget, spending by sector, and every tender with its contractor, status and amount. It also shows who is responsible at each level, and how the ward’s needs get into the budget. Sources: KPPP tenders and corporation works bills.</p><p class="wintro" id="wintro-wid">A profile of the ward from the Ward Information Dashboard: a suggested shelf of projects, population and area, public amenities against planning benchmarks, complaints on Sahaaya, and drains, water and other infrastructure. The map shows every amenity and network layer; choose layers from the list under it.</p></div>
+      <div class="wname"><p class="k" id="wk"></p><div class="wnrow"><h1 id="wn"></h1><button class="chg" type="button" id="chg">Change ward</button></div><span class="bar" aria-hidden="true"></span><p class="wmeta" id="wm"></p><div id="oldwt"></div>
+        <div class="wact" style="margin-top:4px"><span class="fine" id="how"></span></div><div class="wtabs" role="tablist" aria-label="Choose what to see for this ward"><button class="wtab" type="button" role="tab" data-v="ped" aria-selected="true">Public expenditure</button><button class="wtab" type="button" role="tab" data-v="wid" aria-selected="false">Ward information</button></div><p class="wintro" id="wintro-ped">Public works associated with this ward that the city corporation tendered and paid for, August 2022 to November 2026. This page shows the ward’s budget, spending by sector, and every tender with its contractor, status and amount. It also shows who is responsible at each level, and how the ward’s needs get into the budget. Sources: KPPP tenders and corporation works bills.</p><p class="wintro" id="wintro-wid">A profile of the ward from the Ward Information Dashboard: a suggested shelf of projects, population and area, public amenities against planning benchmarks, complaints on Sahaaya, and drains, water and other infrastructure. The map shows every amenity and network layer; choose layers from the list under it.</p></div>
       <div class="wi" id="wi" aria-live="polite"></div><div class="money" id="money"></div>
       <div class="acard" id="acard"></div><div class="kpiw"><span class="ix kix" tabindex="0" aria-label="What these numbers mean">i<span class="tt" id="kpitt"></span></span><table class="kpi" id="kpi"></table></div>
     </div>
@@ -3925,7 +3923,6 @@ function bh(){var b=document.querySelector('.betab');if(b)document.documentEleme
   nav.querySelector('.pnl').addEventListener('click',function(){shut()});
   document.addEventListener('click',function(e){if(!nav.contains(e.target))shut()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
-  document.getElementById('pnchg').addEventListener('click',function(e){e.preventDefault();document.getElementById('topchg').click()});
   // a work page's header links here for Data Sources (section 25)
   if(location.hash==='#ds-method')setTimeout(function(){document.getElementById('dsopen').click()},300);
 })();

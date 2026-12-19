@@ -2165,6 +2165,15 @@ rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.askd .asko{font-size:14.5px;line-height:1.5}.askd .asko ul{padding-left:20px;margin:6px 0 10px}.askd .asko li{margin:4px 0}.askd .asko small{color:var(--mu)}'
     '.askd .kick{color:var(--mu);font-size:13px;margin:8px 0}.askd .fine{color:var(--mu);font-size:12.5px}.askd a{color:inherit;text-decoration:underline}'
     '.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}')
+# ---------- 22b. "Change ward" sits to the right of the ward name (Mridhula, 19 Dec 2026) ----------
+# It left the top bar the same day. Same button, same words; only its place changes.
+CHG_BTN = '<button class="chg" type="button" id="chg">Change ward</button>'
+rep(CHG_BTN, '')
+rep('<h1 id="wn"></h1>', '<div class="wnrow"><h1 id="wn"></h1>' + CHG_BTN + '</div>')
+rep('.chg{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}',
+    '.chg{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:13.5px;padding:0}'
+    '.wnrow{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}.wnrow h1{margin-bottom:0}'
+    '.wnrow .chg{font:600 15px var(--f);color:var(--ink);text-underline-offset:4px;white-space:nowrap}')
 OUT.write_text(s, encoding='utf8')
 print('works', NW, 'paid cr', TC, 'wards', len(ww), 'ward-listed works', sum(len(v) for v in ww.values()))
 
@@ -2241,7 +2250,8 @@ for name in ('index.html', 'work.html'):
     print(f'{name}: {n} Tally links now open the report form')
 
 # ---------- 24. Top navigation (Mridhula, 15 Dec 2026) ----------
-# Header: the site name links home; Change ward, Data Sources, Report an issue.
+# Header: the site name links home; Data Sources, Report an issue, Sign in.
+# Change ward removed from the header (Mridhula, 19 Dec 2026); the ward page keeps its own link.
 # Left edge (16 Dec 2026): the bar's column is the page's 1180 px column plus its 16 px padding, so the site
 # name and beta note line up with the page text at every width.
 # On phones the links fold into a Menu button. The beta note sits on top, above the links (Mridhula, 16 Dec 2026).
@@ -2254,7 +2264,6 @@ NAV = ('<div class="betab"><div class="betai" role="note"><p><b>Beta version.</b
        '<a class="pnb" href="/" data-r>Public Works Bengaluru</a>'
        '<button class="pnm" type="button" aria-expanded="false" aria-controls="pnl">Menu</button>'
        '<ul class="pnl" id="pnl">'
-       '<li class="pnchg"><a href="/" id="pnchg">Change ward</a></li>'
        '<li><a class="pwlink" id="dsopen" href="#ds-method">Data sources</a></li>'
        '<li><a href="#report" data-report="">Report an issue</a></li>'
        '<li><a href="/login">Sign in</a></li>'
@@ -2273,7 +2282,6 @@ html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box
 .pnl{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:22px}
 .pnl a,.pnl .pwlink{font-weight:600;font-size:14.5px;color:#0B0F14;text-decoration:none;white-space:nowrap}
 .pnl a:hover{text-decoration:underline;text-underline-offset:4px}
-.pnl .pnchg{display:none}body:has(#topchg.on) .pnl .pnchg{display:list-item}
 .top #topchg{display:none!important}
 .pnm{display:none;font:600 14px var(--r);min-height:40px;padding:6px 14px;border:1.5px solid #0B0F14;border-radius:6px;background:#fff;color:#0B0F14;cursor:pointer}
 .pnav a:focus-visible,.pnm:focus-visible{outline:2px solid #0B0F14;outline-offset:3px}
@@ -2282,7 +2290,6 @@ html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box
  .pnl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid #E4E3DE;box-shadow:0 8px 18px rgba(11,15,20,.12)}
  .pnav.open .pnl{display:flex}
  .pnl li{border-top:1px solid #EEEDE8}.pnl a,.pnl .pwlink{display:block;padding:14px 16px;font-size:15.5px}
- body:has(#topchg.on) .pnl .pnchg{display:block}
 }
 .betai{padding:7px 16px;max-width:1212px;margin:0 auto}
 </style>
@@ -2294,7 +2301,6 @@ html{scrollbar-gutter:stable}.pnav,.betab,.pnav *,.betab *{box-sizing:border-box
   nav.querySelector('.pnl').addEventListener('click',function(){shut()});
   document.addEventListener('click',function(e){if(!nav.contains(e.target))shut()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
-  document.getElementById('pnchg').addEventListener('click',function(e){e.preventDefault();document.getElementById('topchg').click()});
   // a work page's header links here for Data Sources (section 25)
   if(location.hash==='#ds-method')setTimeout(function(){document.getElementById('dsopen').click()},300);
 })();
@@ -2336,7 +2342,7 @@ assert 'location.hash.slice(1)' in WH and WH.count('WKEY()') == 7
 # Opened at its own address (not in a ward page's panel), the work page shows the site's header and beta
 # note (section 24's NAV and styles), so it is not bare (Mridhula, 15 Dec 2026). Same words; Change ward is
 # left out (it belongs to a ward page); Data Sources opens the home page's Data Sources.
-SOLO_NAV = (NAV.replace(' data-r>', '>').replace('<li class="pnchg"><a href="/" id="pnchg">Change ward</a></li>', '')
+SOLO_NAV = (NAV.replace(' data-r>', '>')
             .replace('href="#ds-method"', 'href="/#ds-method"'))
 assert SOLO_NAV != NAV and 'pnchg' not in SOLO_NAV
 SOLO_CSS = '\n'.join(l for l in css.replace('<style>', '').splitlines() if 'topchg' not in l)
