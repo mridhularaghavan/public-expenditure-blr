@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Tools for checking the site. The site's own packages are in web/package.json.",
+  "scripts": {
+    "click-check": "playwright test --config tests/click/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

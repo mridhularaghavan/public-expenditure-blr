@@ -97,3 +97,6 @@ chat/questions-*.csv
 # design-tool skill install (kept on this Mac, not in git; 14 Dec 2026)
 .agents/
 skills-lock.json
+# Click check (Playwright) results
+test-results/
+playwright-report/

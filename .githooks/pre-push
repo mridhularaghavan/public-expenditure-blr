@@ -1,0 +1,36 @@
+#!/bin/sh
+# Before each push (Mridhula, 19 Dec 2026): run the click check when the push changes the site
+# (web/) or the check itself (tests/click/). A failed click stops the push.
+# Switched on per copy of the project with:  git config core.hooksPath .githooks
+# Details: tests/click/site.spec.mjs.
+
+ZERO=0000000000000000000000000000000000000000
+changed=""
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$ZERO" ] && continue                     # deleting a branch
+  if [ "$remote_sha" = "$ZERO" ]; then range="$local_sha"; else range="$remote_sha..$local_sha"; fi
+  if git diff --name-only $range -- web tests/click 2>/dev/null | grep -q .; then changed=1; fi
+  [ "$remote_sha" = "$ZERO" ] && changed=1                   # a new branch: check anyway
+done
+[ -z "$changed" ] && exit 0
+
+# GitHub Desktop does not load the shell's settings, so look for node where it is usually installed.
+for d in "$HOME"/.nvm/versions/node/*/bin /opt/homebrew/bin /usr/local/bin; do
+  [ -x "$d/node" ] && PATH="$d:$PATH"
+done
+export PATH
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v node >/dev/null 2>&1 || [ ! -d node_modules/@playwright/test ]; then
+  echo "Click check not set up on this computer (needs node, then: npm install). Push goes ahead without it."
+  exit 0
+fi
+
+echo "Click check: the site changed, so clicking through sample wards before the push (about 1 minute)…"
+if npx playwright test --config tests/click/playwright.config.mjs --reporter=line; then
+  echo "Click check passed."
+  exit 0
+fi
+echo ""
+echo "PUSH STOPPED: a click on the site did not work (see above). Fix it, or ask Claude, then push again."
+exit 1
