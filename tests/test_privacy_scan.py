@@ -83,6 +83,14 @@ def test_credit_window_ends():
     assert "email" in rules(text)
 
 
+def test_click_check_addresses_are_safe_only_there():
+    spec = "tests/click/site.spec.mjs"
+    for e in ("test.ped@gmali.com", "test.ped@yahoo.com", "test.ped@gmail.com"):
+        assert scan_text(spec, f"['{e}']") == []
+        assert [f.rule for f in scan_text("index.html", e)] == ["email"]      # same address, another file
+    assert [f.rule for f in scan_text(spec, "someone.private@gmail.com")] == ["email"]   # another address, same file
+
+
 def test_forbidden_files_and_clean_folder():
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)

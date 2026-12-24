@@ -53,6 +53,10 @@ KNOWN_SAFE = {
     ("phone", "wiki/review.html", "8944592400", "amount before the % column, Basavanagudi Package-10"),
     ("phone", "wiki/review.html", "8600282250", "final_cost read from a completion certificate"),
     ("phone", "wiki/review.html", "6329702585", "agreement_value read from a WO-6 agreement"),
+    # Made-up addresses the click check types into the waitlist box (Mridhula, 25 Dec 2026).
+    ("email", "tests/click/site.spec.mjs", "test.ped@gmali.com", "made up: tests the typo hint"),
+    ("email", "tests/click/site.spec.mjs", "test.ped@yahoo.com", "made up: tests the Gmail-only message"),
+    ("email", "tests/click/site.spec.mjs", "test.ped@gmail.com", "made up: tests the thank-you; this Mac only, never saved"),
 }
 
 FORBIDDEN_FILES = [
