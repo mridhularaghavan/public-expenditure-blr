@@ -112,7 +112,7 @@ every reply, every session.**
   in `CONTEXT.md`). Change it there. Never copy a rule into a script.
 - **A change meant to alter nothing** (refactor, move, rename) must pass
   `python3 -m ped.checks.golden_build`: "identical". It copies only files
-  git knows, so `git add` new files first. Never commit them unasked.
+  git knows, so `git add` new files first. Commit them only after it passes.
 - The golden build does not run `build_processed.py`, `export_doc_csvs.py`
   or `build_contracts.py`. Check those on a temp copy against `HEAD`. Never
   test `build_processed.py` in place: it deletes every CSV in
@@ -151,7 +151,12 @@ every reply, every session.**
   Shared with others; not archived. Local copy deleted 12 Dec 2026.)
 - **Work on `main` unless told otherwise.** Do not open branches on your own.
 - **Mridhula pushes, always from GitHub Desktop.** Never run `git push`,
-  never open a PR, never merge. Commit locally if asked; stop there.
+  never open a PR, never merge.
+- **Commit when the work is done and checked. Do not ask first** (24 Dec 2026).
+  - Commit only the files changed for the task. Leave other uncommitted files alone.
+  - Do not commit if Mridhula said to wait, hold or only propose, or if a check fails.
+  - The "never commit" rules for private files still apply.
+  - End the reply with what is committed and what is not.
 - **This shell has no GitHub login.** `git fetch`, `pull` and `push` fail
   with 401. A failed fetch still updates `.git/FETCH_HEAD`'s time. So never
   read `origin/main` as the remote's state; ask Mridhula to Fetch in GitHub
