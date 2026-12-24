@@ -199,12 +199,11 @@ Bengaluru (28 assembly constituencies, five city corporations).
 
 {table(["File", "Data as of"], asof)}
 
-- **Bills run to 31 Oct 2026**, pulled from the IFMS citizen page on
-  16 Nov 2026. Bills from 1 Aug are added only for works already on the
-  site. Jobs first paid after July wait for a v2 list. 1-7 Oct 2026 shows
-  only 3 payments; not yet checked.
-- **Awarded tenders** are as current as the preceding week: awards to
-  31 Oct 2026, new tenders checked on KPPP to 8 Nov 2026.
+- **Bills run to 30 Nov 2026.** Aug-Oct bills are added only for works
+  already on the site then. November bills are added for those works and for
+  251 new works first paid in November. Jobs first paid in Aug-Oct are not in.
+  1-7 Oct 2026 shows only 3 payments.
+- **Awarded tenders** run from 1 Apr to 15 Dec 2026 (copy of 16 Dec 2026).
 
 ## Sources
 
@@ -464,7 +463,7 @@ holds **Awarded** only. Upcoming tender sectors: {', '.join(f'`{s}`' for s in te
 
 ## Known gaps
 
-- **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
+- **Bills end 30 Nov 2026.** Jobs first paid in Aug-Oct 2026 are not in (see Data as of).
 - **Not every rupee has a ward.** `special`-scheme works (city-wide offices)
   have no row in `06_work_wards`. Part of some 2010-map wards lies outside the
   2025 outline; that money is "unallocated" in `14_allocation`. Both count in

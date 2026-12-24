@@ -6,7 +6,7 @@ Bengaluru (28 assembly constituencies, five city corporations).
 - **Private.** This repo is private. Do not share these files outside the team.
 - **Generated.** This file is written by `pipeline/build_data_md.py` from
   [`datapackage.json`](datapackage.json). Edit that file, not this one.
-- **Built:** 2026-12-11. Version tag `data-2026-12-11`.
+- **Built:** 2026-12-25. Version tag `data-2026-12-25`.
 - **Quoted numbers come from [`NUMBERS.md`](../docs/NUMBERS.md) only.** Row counts
   below describe files. They are not figures to quote.
 
@@ -33,36 +33,35 @@ Bengaluru (28 assembly constituencies, five city corporations).
 | [`02_wards`](#02_wards) | same |
 | [`03_ward_boundaries`](#03_ward_boundaries) | same |
 | [`04_old_ward_overlap`](#04_old_ward_overlap) | maps as above; computed 31 Oct 2026 |
-| [`05_works`](#05_works) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
-| [`06_work_wards`](#06_work_wards) | work list from bills to 31 Jul 2026 |
-| [`07_work_timeline`](#07_work_timeline) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
-| [`08_bills`](#08_bills) | bills to 31 Oct 2026 (first 19 Aug 2022) |
-| [`09_road_segments`](#09_road_segments) | documents read to 17 Nov 2026; OSM 30 Oct 2026 |
-| [`10_documents`](#10_documents) | document lists from bills to 31 Jul 2026 |
-| [`11_funding_and_origin`](#11_funding_and_origin) | bills to 31 Oct 2026; documents read to 17 Nov 2026 |
-| [`12_upcoming_tenders`](#12_upcoming_tenders) | awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy) |
-| [`13_coverage`](#13_coverage) | built with the site, 19 Nov 2026 |
+| [`05_works`](#05_works) | bills to 30 Nov 2026; documents read to 17 Dec 2026 |
+| [`06_work_wards`](#06_work_wards) | work list from bills to 30 Nov 2026 |
+| [`07_work_timeline`](#07_work_timeline) | bills to 30 Nov 2026; documents read to 17 Dec 2026 |
+| [`08_bills`](#08_bills) | bills to 30 Nov 2026 (first 19 Aug 2022) |
+| [`09_road_segments`](#09_road_segments) | documents read to 17 Dec 2026; OSM 30 Oct 2026 |
+| [`10_documents`](#10_documents) | document lists from bills to 30 Nov 2026 |
+| [`11_funding_and_origin`](#11_funding_and_origin) | bills to 30 Nov 2026; documents read to 17 Dec 2026 |
+| [`12_upcoming_tenders`](#12_upcoming_tenders) | awarded 1 Apr – 15 Dec 2026 (16 Dec copy) |
+| [`13_coverage`](#13_coverage) | built with the site |
 | [`14_allocation`](#14_allocation) | built with the site |
 | [`15_ward_crosswalk`](#15_ward_crosswalk) | built with the site |
 | [`16_ward_allocation`](#16_ward_allocation) | built with the site |
 | [`17_allocation_reconciliation`](#17_allocation_reconciliation) | built with the site |
 
-- **Bills run to 31 Oct 2026**, pulled from the IFMS citizen page on
-  16 Nov 2026. Bills from 1 Aug are added only for works already on the
-  site. Jobs first paid after July wait for a v2 list. 1-7 Oct 2026 shows
-  only 3 payments; not yet checked.
-- **Awarded tenders** are as current as the preceding week: awards to
-  31 Oct 2026, new tenders checked on KPPP to 8 Nov 2026.
+- **Bills run to 30 Nov 2026.** Aug-Oct bills are added only for works
+  already on the site then. November bills are added for those works and for
+  251 new works first paid in November. Jobs first paid in Aug-Oct are not in.
+  1-7 Oct 2026 shows only 3 payments.
+- **Awarded tenders** run from 1 Apr to 15 Dec 2026 (copy of 16 Dec 2026).
 
 ## Sources
 
 | Source | Endpoint | Used in | As of | Licence |
 |---|---|---|---|---|
-| [BBMP IFMS bills and payments](https://github.com/Vonter/blr-municipal-accounts) | IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter) | `05_works`, `06_work_wards`, `07_work_timeline`, `08_bills`, `10_documents`, `11_funding_and_origin` | bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only | ODbL 1.0 |
+| [BBMP IFMS bills and payments](https://github.com/Vonter/blr-municipal-accounts) | IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter) | `05_works`, `06_work_wards`, `07_work_timeline`, `08_bills`, `10_documents`, `11_funding_and_origin` | bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only; 1 – 30 Nov 2026 and every bill of the 251 new works (Vonter's copy, 5 Dec 2026) | ODbL 1.0 |
 | BBMP job codes workbook (document lists) | to confirm | `10_documents` (with IFMS) | 30 Jul 2026 | to confirm |
-| [BBMP work documents (PDF scans), read by a model (Gemini)](https://accounts.bbmp.gov.in/vssIFMS/Files1/) | `accounts.bbmp.gov.in/vssIFMS/Files1/{file name}` | `05_works`, `07_work_timeline`, `09_road_segments`, `11_funding_and_origin` | read to 17 Nov 2026 | public record |
-| [KPPP tenders](https://github.com/Vonter/blr-tenders-bids) | kppp.karnataka.gov.in, via blr-tenders-bids (Vonter) and TenderSir (tender-sir.data.vonter.in/tenders/tenders.parquet) | `07_work_timeline`, `12_upcoming_tenders` | awards to 31 Oct 2026; checked to 8 Nov 2026 | ODbL 1.0 |
-| [KPPP tender files (time allowed, repair period), read by a model](https://kppp.karnataka.gov.in) | kppp.karnataka.gov.in tender documents | `12_upcoming_tenders` | awards to 31 Oct 2026 | public record |
+| [BBMP work documents (PDF scans), read by a model (Gemini)](https://accounts.bbmp.gov.in/vssIFMS/Files1/) | `accounts.bbmp.gov.in/vssIFMS/Files1/{file name}` | `05_works`, `07_work_timeline`, `09_road_segments`, `11_funding_and_origin` | read to 17 Dec 2026 | public record |
+| [KPPP tenders](https://github.com/Vonter/blr-tenders-bids) | kppp.karnataka.gov.in, via blr-tenders-bids (Vonter) and TenderSir (tender-sir.data.vonter.in/tenders/tenders.parquet) | `07_work_timeline`, `12_upcoming_tenders` | awarded works: awards to 15 Dec 2026; past works: awards to 31 Oct 2026 | ODbL 1.0 |
+| [KPPP tender files (time allowed, repair period), read by a model](https://kppp.karnataka.gov.in) | kppp.karnataka.gov.in tender documents | `12_upcoming_tenders` | awarded works: 16 Dec 2026 copy; past works: 1 Nov 2026 copy | public record |
 | [OpenCity GBA 369-ward map (2025)](https://data.opencity.in) | OpenCity data portal | `01_acs`, `02_wards`, `03_ward_boundaries`, `04_old_ward_overlap` | 2025 map; copy 28 Oct 2026 | to confirm |
 | [OpenCity BBMP Final Wards Map – 2023 (225 wards)](https://data.opencity.in) | OpenCity data portal | `04_old_ward_overlap` | 2023 map; copy 31 Oct 2026 | to confirm |
 | [DataMeet Bangalore ward maps (198 and 243 wards)](https://github.com/datameet/Municipal_Spatial_Data) | DataMeet Municipal_Spatial_Data repo | `04_old_ward_overlap` | 198: 2012 map; 243: 2022 delimitation; copy 28 Oct 2026 | CC BY-SA 2.5 India |
@@ -521,8 +520,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/05_works.csv`](processed/05_works.csv)
 - **Each row is a work: a job number, split by ward scheme where one number is two works.**
-- **Rows in this build:** 4,246
-- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
+- **Rows in this build:** 4,497
+- **Data as of:** bills to 30 Nov 2026; documents read to 17 Dec 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** derived by rule
@@ -571,8 +570,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/06_work_wards.csv`](processed/06_work_wards.csv)
 - **Each row is one work × one 2025 ward it gives money to: the ward gets the share of the work's paid amount that matches the share of the work's old ward that lies in it (ped/allocation.py, 11 Dec 2026). Every work a ward lists is here.**
-- **Rows in this build:** 13,448
-- **Data as of:** work list from bills to 31 Jul 2026
+- **Rows in this build:** 14,156
+- **Data as of:** work list from bills to 30 Nov 2026
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
 - **review_status:** derived by rule
@@ -595,8 +594,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/07_work_timeline.csv`](processed/07_work_timeline.csv)
 - **Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).**
-- **Rows in this build:** 21,744
-- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
+- **Rows in this build:** 22,627
+- **Data as of:** bills to 30 Nov 2026; documents read to 17 Dec 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini), KPPP tenders
 - **Derives from:** blr-municipal-accounts, blr-tenders-bids
 - **review_status:** per row
@@ -628,8 +627,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/08_bills.csv`](processed/08_bills.csv)
 - **Each row is one paid bill of a work.**
-- **Rows in this build:** 8,668
-- **Data as of:** bills to 31 Oct 2026 (first 19 Aug 2022)
+- **Rows in this build:** 9,051
+- **Data as of:** bills to 30 Nov 2026 (first 19 Aug 2022)
 - **Source:** BBMP IFMS bills and payments
 - **Derives from:** blr-municipal-accounts
 - **review_status:** source record
@@ -660,8 +659,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/09_road_segments.csv`](processed/09_road_segments.csv)
 - **Each row is one road stretch printed on a Road History sheet.**
-- **Rows in this build:** 9,561
-- **Data as of:** documents read to 17 Nov 2026; OSM 30 Oct 2026
+- **Rows in this build:** 9,591
+- **Data as of:** documents read to 17 Dec 2026; OSM 30 Oct 2026
 - **Source:** BBMP work documents (PDF scans), read by a model (Gemini), OpenStreetMap streets
 - **Derives from:** —
 - **review_status:** per row
@@ -708,8 +707,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/10_documents_part01.csv`](processed/10_documents_part01.csv), [`processed/10_documents_part02.csv`](processed/10_documents_part02.csv), [`processed/10_documents_part03.csv`](processed/10_documents_part03.csv)
 - **Each row is one BBMP document file listed for a work.**
-- **Rows in this build:** 160,565
-- **Data as of:** document lists from bills to 31 Jul 2026
+- **Rows in this build:** 164,612
+- **Data as of:** document lists from bills to 30 Nov 2026
 - **Source:** BBMP IFMS bills and payments, BBMP job codes workbook (document lists)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** source record
@@ -729,8 +728,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/11_funding_and_origin.csv`](processed/11_funding_and_origin.csv)
 - **Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.**
-- **Rows in this build:** 4,639
-- **Data as of:** bills to 31 Oct 2026; documents read to 17 Nov 2026
+- **Rows in this build:** 4,890
+- **Data as of:** bills to 30 Nov 2026; documents read to 17 Dec 2026
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini)
 - **Derives from:** blr-municipal-accounts
 - **review_status:** per row
@@ -758,8 +757,8 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/12_upcoming_tenders.csv`](processed/12_upcoming_tenders.csv)
 - **Each row is one awarded tender × one 2025 ward it is placed in; or one corporation row when no ward could be placed.**
-- **Rows in this build:** 307
-- **Data as of:** awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy)
+- **Rows in this build:** 509
+- **Data as of:** awarded 1 Apr – 15 Dec 2026 (16 Dec copy)
 - **Source:** KPPP tenders, KPPP tender files (time allowed, repair period), read by a model
 - **Derives from:** blr-tenders-bids
 - **review_status:** per row
@@ -800,7 +799,7 @@ team files give the same figures for all 369 wards.
 - **Download:** [`processed/13_coverage.csv`](processed/13_coverage.csv)
 - **Each row is one AC × one sector: what the data holds and what is missing.**
 - **Rows in this build:** 196
-- **Data as of:** built with the site, 19 Nov 2026
+- **Data as of:** built with the site
 - **Source:** Built from the other files
 - **Derives from:** blr-municipal-accounts, blr-tenders-bids
 - **review_status:** derived by rule
@@ -827,7 +826,7 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/14_allocation.csv`](processed/14_allocation.csv)
 - **Each row is one work × one financial year of its bills × one place its money goes: a 2025 ward, a city-wide office, or unallocated. allocated_rs adds back to the year's bills exactly.**
-- **Rows in this build:** 20,548
+- **Rows in this build:** 21,535
 - **Data as of:** built with the site
 - **Source:** Built from the other files
 - **Derives from:** blr-municipal-accounts
@@ -896,7 +895,7 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/16_ward_allocation.csv`](processed/16_ward_allocation.csv)
 - **Each row is one 2025 ward × sector × overlap band: works listed and rupees attributed. Sum over a ward = the ward's estimated total. A work listed in several wards appears in each.**
-- **Rows in this build:** 2,015
+- **Rows in this build:** 2,045
 - **Data as of:** built with the site
 - **Source:** Built from the other files
 - **Derives from:** blr-municipal-accounts
@@ -1003,11 +1002,15 @@ As printed on the bills. "Plain" is our wording, where written.
 | 220702 | Repairs & Maintenance of Storm Water Drains |  |
 | 220902 | Repairs & Maintenance Annual Street Light  Maintenance |  |
 | 220902 | Repairs & Maintenance Annual Street Light  Maintenance |  |
+| 22150102 | Repairs & Maintenance of Electrical  Fittings-M & R to Electrical Installations in Parks & Gardens, Playgrounds |  |
 | 221802 | Lake Maintenance Expenses |  |
 | 330501 | SC/ST Welfare Fund |  |
 | 330502 | OBC/BCM Welfare Fund |  |
 | 340102 | 15th Central Finance Commission Grant |  |
 | 340203 | Special Infrastructure Project Grant |  |
+| 340207 | CMIDP |  |
+| 340304 | World Bank Extranally Aided Project |  |
+| 340305 | Eastern Periphery Bund Improvement and Desilting of Ulsoor Lake Bed, Bengaluru Ward 121 |  |
 | 400410 | Collector and Local Street Roads |  |
 | 40041001 | Capital Works- Construction/ Development / Improvement of  Ward Works [Per K.M basis as per new guidelines for 225 wards] |  |
 | P0190 | Works sanctioned by Hon Mayor | The Mayor chose this work. |
@@ -1035,8 +1038,10 @@ As printed on the bills. "Plain" is our wording, where written.
 | P3075 | Special comprehensive development works in Bangalore city (Bangalore city in charge Minister Discretionary Grants) | The minister in charge of Bengaluru chose this work. |
 | P3111 | State Finance Commission Untied Grant Works | State Finance Commission money, not tied to a scheme. |
 | P3122 | AMRUT Project Horticulture |  |
+| P3124 | Improvements to K.G.Park at Shankarmatth ward |  |
 | P3158 | SIP Infrastructure Project works |  |
 | P3215 | Development of New parks in New Zones  (Each zone Rs.6.CR civil works |  |
+| P3247 | Providing Rain water Harvesting in BBMP Buildings |  |
 | P3254 | Maintenance of Community hall (Electrical 32 Community Halls) |  |
 | P3285 | M and R of School and College buildings |  |
 | P3476 | Repairs and development of BBMP quarters B and C Block Mission Road |  |
@@ -1104,7 +1109,7 @@ holds **Awarded** only. Upcoming tender sectors: `lake`, `park`, `road`.
 
 ## Known gaps
 
-- **Bills end 31 Oct 2026.** Aug-Oct bills cover works already on the site only (see Data as of).
+- **Bills end 30 Nov 2026.** Jobs first paid in Aug-Oct 2026 are not in (see Data as of).
 - **Not every rupee has a ward.** `special`-scheme works (city-wide offices)
   have no row in `06_work_wards`. Part of some 2010-map wards lies outside the
   2025 outline; that money is "unallocated" in `14_allocation`. Both count in

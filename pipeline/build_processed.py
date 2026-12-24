@@ -3,7 +3,7 @@
 
 Widened from the 5-AC handover script (handover_5ac_2026-11-16/_scripts/,
 16 Nov 2026). Same rows and rules; only the AC filter is gone.
-Reads what the public site shows (data/site/) plus payments_live for bills.
+Reads what the public site shows (data/site/) plus every bill batch (ped/bills.py).
 No network. Run from ped-map after a site rebuild:
 
     python3 pipeline/build_processed.py
@@ -18,7 +18,7 @@ import pandas as pd
 
 PM = Path(__file__).resolve().parents[1]           # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
-from ped import allocation, config, crosswalk  # noqa: E402
+from ped import allocation, bills, config, crosswalk  # noqa: E402
 from ped.rules import length_ok  # noqa: E402
 from ped.wards import ward_key, ward_key_from_overlap  # noqa: E402
 ROOT = config.DATA_DIR                              # outside the repo (payments_live); see ped/config.py
@@ -399,15 +399,11 @@ for r in rows05:
     r["location_level"] = "segment" if r["work_key"] in draw_keys else "ward"
 
 # ------------------------------------------------------------- bills (08)
-pay = pd.read_parquet(ROOT / "data/payments_live.parquet", columns=[
+# The same batches as the site: ped/bills.py. Never list bill files here.
+pay = bills.load([
     "job_number", "ward_scheme", "ward_number", "ward_name", "zone", "bill_type", "contractor_name",
     "gross_amount", "net_amount", "deduction_amount", "rtgs_number", "rtgs_date", "budget_head",
     "work_order_date", "work_description"])
-# Aug-Oct 2026 bills for works already on the site, as build_site.py adds them.
-AUG_OCT = PM / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
-if AUG_OCT.exists():
-    extra = pd.DataFrame(json.loads(AUG_OCT.read_text()))
-    pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
 jobs = set(jobs_to_keys)
 pay = pay[pay.job_number.isin(jobs)].copy()
 for c in ["gross_amount", "net_amount", "deduction_amount"]:

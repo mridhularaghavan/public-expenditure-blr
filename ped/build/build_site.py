@@ -66,7 +66,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ped import corrections, evidence, reads, sectors  # noqa: E402  (hand fixes; which paper wins)
+from ped import bills, corrections, evidence, reads, sectors  # noqa: E402  (hand fixes; which paper wins)
 from ped.evidence import first_read, page_names_other_job  # noqa: E402
 from ped.wards import corp_key, name_369, ward_key  # noqa: E402
 from pipeline.package_check import add_package_notes
@@ -81,7 +81,6 @@ TODAY = date.today().isoformat()
 
 JOB_LIST = HERE / "data/lists/road_job_list_v1.csv"     # frozen v1, built by ped/lists/v1/
 CATEGORIES = HERE / "data/lists/job_categories_v1.csv"  # frozen v1, built by ped/lists/v1/
-PAYMENTS = config.DATA_DIR / "data/payments_live.parquet"
 TENDERS = config.DATA_DIR / "data/tenders_2026-11-01.parquet"   # Tendersir copy, 1 Nov 2026
 # Tender dates shown on the site. Awards are known to the copy's newest award;
 # new tenders were checked by hand on KPPP to TENDERS_CHECKED_TO
@@ -98,10 +97,8 @@ COMING_WINDOW = "awarded 1 Apr - 15 Dec 2026"   # since the financial year began
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
-AUG_OCT = HERE / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
-NOV = HERE / "pipeline/pay_oct_nov26/site_bills_nov26.json"      # November bills + every bill of the new works
 NEW_WORKS = HERE / "pipeline/pay_nov26_new"                     # jobs.json, state.json (17 Dec 2026)
-BILLS_TO = "2026-11-30"
+BILLS_TO = bills.BILLS_TO
 SECTORS_NEXT = HERE / "pipeline/sectors_next"
 SECTOR_LIST = sectors.SECTOR_LIST
 # Hand-checked sector fixes, by work key (job, or job~scheme for twins).
@@ -533,19 +530,11 @@ def main():
     jobs = set(jl.job_number)
 
     # --- bills -----------------------------------------------------------
-    pay = pd.read_parquet(PAYMENTS, columns=[
+    # Every batch, old and new, is listed once in ped/bills.py (shared with the team files).
+    pay = bills.load([
         "job_number", "work_description", "contractor_name", "gross_amount", "rtgs_date",
         "rtgs_number", "bill_type", "budget_head", "category", "approver_name", "approval_date",
         "ward_scheme", "ward_number", "ward_name", "zone", "files", "work_order_date"])
-    # Aug-Oct 2026 bills for works already on the site (24 Nov 2026, Mridhula:
-    # existing works only). Built by pipeline/pay_aug_oct26/site_bills.py.
-    if AUG_OCT.exists():
-        extra = pd.DataFrame(json.loads(AUG_OCT.read_text()))
-        pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
-    # November 2026 bills, and every bill of the new works (17 Dec 2026, Mridhula).
-    # One row per bill from Vonter's copy; built by pipeline/pay_oct_nov26/site_bills_nov.py.
-    extra = pd.DataFrame(json.loads(NOV.read_text()))
-    pay = pd.concat([pay, extra[[c for c in pay.columns if c in extra.columns]]], ignore_index=True)
     pay = pay[pay.job_number.isin(jobs)].copy()
     pay["gross"] = rupee_col(pay.gross_amount)
     pay["paid_on"] = pay.rtgs_date.map(iso)

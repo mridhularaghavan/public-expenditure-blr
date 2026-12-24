@@ -28,6 +28,7 @@ Read with `CLAUDE.md` (essentials). Facts, findings and decisions live here.
   |---|---|
   | `config.py` | every path outside the repo (`PED_DATA_DIR`) |
   | `rules.py` | CONTEXT.md data rules: majority rule, bill dedupe, ISO dates, JSON repair |
+  | `bills.py` | the one list of bill batches and the date they run to; read by the site and the team files (25 Dec 2026) |
   | `corrections.py` | all hand fixes in `data/corrections/` (cc, agreement, origin, amount) |
   | `evidence.py` | which paper wins for each event; the "own sanction" definition (N18) |
   | `sectors.py` | a work's sector, six rules in order |

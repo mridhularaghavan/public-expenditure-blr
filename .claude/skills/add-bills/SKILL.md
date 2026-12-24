@@ -31,6 +31,10 @@ The city total must go up by exactly the value of the new bills.
 November 2026: Rs 9,248 cr - Rs 8,927 cr = Rs 321 cr = Rs 60 cr (known works)
 + Rs 261 cr (new works). Compare in whole rupees, not crore.
 
+The team's bills file must pass the same test: every work's bills add up to
+its total, and all of them add up to the city total (`tests/test_bills.py`).
+In November 2026 this file was missed: 395 bills, Rs 321 cr.
+
 ## Stop and ask only if
 - a bill breaks a rule, or the money test fails;
 - a check still fails after you try to fix it;
@@ -60,7 +64,7 @@ Run everything from the repo root. Read these before you start.
 | 2 | `ped/schemas/bills.py`, `docs/schemas.md` |
 | 3 | `pipeline/pay_oct_nov26/site_bills_nov.py`, `pipeline/pay_nov26_new/kit.py jobs` |
 | 4 | `kit.py targets` and the README in both folders; `run_nov26.py`, `run_new.py` |
-| 5 | `pipeline/export_doc_csvs.py`; `ped/build/build_site.py` (`NOV`, `NEW_WORKS`, `BILLS_TO`); `web/fill_ours.py` (`bills_to` check); `pipeline/build_processed.py` (temp copy first); `python3 -m ped.build`; `docs/NUMBERS.md` with `pipeline/check_numbers.py`; `web/wiki/` |
+| 5 | `pipeline/export_doc_csvs.py`; `ped/bills.py` (add the new batch and `BILLS_TO` here, once: the site and the team files both read it); `ped/build/build_site.py` (`NEW_WORKS`); `web/fill_ours.py` (`bills_to` check); `pipeline/build_processed.py` (temp copy first); dates in `data/datapackage.json` and `pipeline/build_data_md.py`, then run that script; `python3 -m ped.build`; `docs/NUMBERS.md` with `pipeline/check_numbers.py`; `web/wiki/` |
 | 6 | `python3 -m ped.build --check-only`; `npm run click-check` |
 
 - **First run only:** November's scripts have their dates typed in. Make them

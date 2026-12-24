@@ -2,8 +2,8 @@
  "name": "ped-bengaluru-public-works",
  "title": "Public Works Bengaluru: processed data",
  "description": "What the public site shows, one CSV per entity, for all 369 wards. Private; see DATA.md.",
- "version": "2026-12-11",
- "created": "2026-12-11",
+ "version": "2026-12-25",
+ "created": "2026-12-25",
  "homepage": "https://public-expenditure-blr.vercel.app",
  "x_licence_status": "Not released. The repo is private. If released, parts derived from Vonter's databases must be released under ODbL (share-alike).",
  "contributors": [
@@ -24,7 +24,7 @@
    "path": "https://github.com/Vonter/blr-municipal-accounts",
    "x_endpoint": "IFMS portal accounts.bbmp.gov.in/vssWB and Works Bill portal accounts.bbmp.gov.in/PublicView, via blr-municipal-accounts (Vonter)",
    "x_file": "2. payments-2026-07-30.xlsx → data/payments_live.parquet",
-   "x_data_as_of": "bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only",
+   "x_data_as_of": "bills to 31 Jul 2026; IFMS citizen page 1 Aug – 31 Oct 2026 (pulled 16 Nov 2026), existing works only; 1 – 30 Nov 2026 and every bill of the 251 new works (Vonter's copy, 5 Dec 2026)",
    "x_licence": "ODbL 1.0"
   },
   {
@@ -42,7 +42,7 @@
    "path": "https://accounts.bbmp.gov.in/vssIFMS/Files1/",
    "x_endpoint": "`accounts.bbmp.gov.in/vssIFMS/Files1/{file name}`",
    "x_file": "pipeline/ runs; data/lists/extracted/",
-   "x_data_as_of": "read to 17 Nov 2026",
+   "x_data_as_of": "read to 17 Dec 2026",
    "x_licence": "public record"
   },
   {
@@ -51,7 +51,7 @@
    "path": "https://github.com/Vonter/blr-tenders-bids",
    "x_endpoint": "kppp.karnataka.gov.in, via blr-tenders-bids (Vonter) and TenderSir (tender-sir.data.vonter.in/tenders/tenders.parquet)",
    "x_file": "data/tenders_2026-11-01.parquet",
-   "x_data_as_of": "awards to 31 Oct 2026; checked to 8 Nov 2026",
+   "x_data_as_of": "awarded works: awards to 15 Dec 2026; past works: awards to 31 Oct 2026",
    "x_licence": "ODbL 1.0"
   },
   {
@@ -60,7 +60,7 @@
    "path": "https://kppp.karnataka.gov.in",
    "x_endpoint": "kppp.karnataka.gov.in tender documents",
    "x_file": "pipeline/nit_period_awarded/",
-   "x_data_as_of": "awards to 31 Oct 2026",
+   "x_data_as_of": "awarded works: 16 Dec 2026 copy; past works: 1 Nov 2026 copy",
    "x_licence": "public record"
   },
   {
@@ -506,7 +506,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is a work: a job number, split by ward scheme where one number is two works.",
-   "x_data_as_of": "bills to 31 Oct 2026; documents read to 17 Nov 2026",
+   "x_data_as_of": "bills to 30 Nov 2026; documents read to 17 Dec 2026",
    "x_sources": [
     "ifms",
     "bbmp-documents"
@@ -852,7 +852,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one work × one 2025 ward it gives money to: the ward gets the share of the work's paid amount that matches the share of the work's old ward that lies in it (ped/allocation.py, 11 Dec 2026). Every work a ward lists is here.",
-   "x_data_as_of": "work list from bills to 31 Jul 2026",
+   "x_data_as_of": "work list from bills to 30 Nov 2026",
    "x_sources": [
     "ifms"
    ],
@@ -972,7 +972,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).",
-   "x_data_as_of": "bills to 31 Oct 2026; documents read to 17 Nov 2026",
+   "x_data_as_of": "bills to 30 Nov 2026; documents read to 17 Dec 2026",
    "x_sources": [
     "ifms",
     "bbmp-documents",
@@ -1178,7 +1178,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one paid bill of a work.",
-   "x_data_as_of": "bills to 31 Oct 2026 (first 19 Aug 2022)",
+   "x_data_as_of": "bills to 30 Nov 2026 (first 19 Aug 2022)",
    "x_sources": [
     "ifms"
    ],
@@ -1350,7 +1350,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one road stretch printed on a Road History sheet.",
-   "x_data_as_of": "documents read to 17 Nov 2026; OSM 30 Oct 2026",
+   "x_data_as_of": "documents read to 17 Dec 2026; OSM 30 Oct 2026",
    "x_sources": [
     "bbmp-documents",
     "osm"
@@ -1642,7 +1642,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one BBMP document file listed for a work.",
-   "x_data_as_of": "document lists from bills to 31 Jul 2026",
+   "x_data_as_of": "document lists from bills to 30 Nov 2026",
    "x_sources": [
     "ifms",
     "job-codes"
@@ -1734,7 +1734,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one budget head that paid a work, or one 'who asked for it' line from its sanction order.",
-   "x_data_as_of": "bills to 31 Oct 2026; documents read to 17 Nov 2026",
+   "x_data_as_of": "bills to 30 Nov 2026; documents read to 17 Dec 2026",
    "x_sources": [
     "ifms",
     "bbmp-documents"
@@ -1878,7 +1878,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one awarded tender × one 2025 ward it is placed in; or one corporation row when no ward could be placed.",
-   "x_data_as_of": "awarded 1 May – 31 Oct 2026; KPPP checked to 8 Nov 2026 (1 Nov copy)",
+   "x_data_as_of": "awarded 1 Apr – 15 Dec 2026 (16 Dec copy)",
    "x_sources": [
     "kppp",
     "kppp-files"
@@ -2133,7 +2133,7 @@
    "mediatype": "text/csv",
    "encoding": "utf-8",
    "x_row": "Each row is one AC × one sector: what the data holds and what is missing.",
-   "x_data_as_of": "built with the site, 19 Nov 2026",
+   "x_data_as_of": "built with the site",
    "x_sources": [],
    "x_derived_from": [
     "blr-municipal-accounts",
