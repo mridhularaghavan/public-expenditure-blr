@@ -1096,17 +1096,23 @@ document.addEventListener('input', e => {
   if (e.target.id !== 'rvt') return;
   RV.text = e.target.value; const c = document.getElementById('rvc'); if (c) c.textContent = RV.text.length + ' / 500';
 });
+// Shake the email box when the address needs fixing (Mridhula, 27 Dec 2026). Same as account.html.
+function shake(el) {
+  if (!el.animate || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  el.animate([0, -8, 8, -6, 6, -3, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 380 });
+}
 document.addEventListener('submit', async e => {
   const f = e.target;
   if (f.classList.contains('rv-form')) { e.preventDefault(); if (RV.v && !RV.busy) rvSend(RV.v); return; }
   if (f.classList.contains('rv-wait')) {
     e.preventDefault();
     const msg = f.querySelector('.rv-wmsg'), b = f.querySelector('button'), email = f.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Enter your email address.'; f.email.focus(); shake(f.email); return; }
     b.disabled = true; msg.textContent = 'Sending…';
     try {
       const r = await fetch('/api/waitlist', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email }) });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 400) shake(f.email);
       if (!r.ok) throw new Error(j.error || 'Something went wrong. Try again.');
       f.reset(); msg.textContent = 'Thank you. You are on the waitlist.';
     } catch (x) { msg.textContent = x.message; }
@@ -1650,7 +1656,11 @@ rep("function detail(k){",
     "CPOP.setAttribute('aria-labelledby','cpt');CPOP.tabIndex=-1;document.body.appendChild(CPOP)}"
     "CPOP.innerHTML='<button type=\"button\" class=\"cpx\" aria-label=\"Close\">×</button>'+h;CPOP.hidden=false;CPB=b;b.setAttribute('aria-expanded','true');"
     "if(innerWidth<700){CPOP.style.left=CPOP.style.top=''}else{var R=b.getBoundingClientRect(),w=CPOP.offsetWidth;"
-    "CPOP.style.left=Math.max(12,Math.min(R.right-w,innerWidth-w-12))+scrollX+'px';CPOP.style.top=R.bottom+scrollY+8+'px'}CPOP.focus()}"
+    "CPOP.style.left=Math.max(12,Math.min(R.right-w,innerWidth-w-12))+scrollX+'px';CPOP.style.top=R.bottom+scrollY+8+'px'}CPOP.focus();calcGrow(b)}"
+    # Origin-aware (Mridhula, 27 Dec 2026): the box grows out of its button; on a phone it rises from the bottom.
+    "function calcGrow(b){if(!MOVE()||!CPOP.animate)return;var ph=innerWidth<700,R=b.getBoundingClientRect(),P=CPOP.getBoundingClientRect();"
+    "CPOP.style.transformOrigin=ph?'':(R.left+R.width/2-P.left)+'px '+(R.bottom-P.top)+'px';"
+    "CPOP.animate([ph?{transform:'translateY(100%)'}:{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:250,easing:'cubic-bezier(.2,.8,.2,1)'})}"
     "document.addEventListener('click',function(e){var t=e.target,b=t.closest&&t.closest('.seec');"
     "if(b){e.preventDefault();if(CPB===b)calcClose(true);else calcOpen(b);return}"
     "if(!CPOP||CPOP.hidden)return;var a=t.closest('#calcpop a.wl');"
@@ -2462,3 +2472,32 @@ for old_, new_, n_ in WORDING:
     page = rep(old_, new_, n=n_, text=page)
 (HERE / 'index.html').write_text(page, encoding='utf8')
 print('index.html: plainer wording,', len(WORDING), 'changes')
+
+# ---------- 29. Gliding tabs on the ward page (Mridhula, 27 Dec 2026) ----------
+# Her pick from docs/design/mockups-2026-12-27: the tabs glide. The
+# calculation box (section 20) and the waitlist box (work page, account.html) have theirs beside their code.
+# No wording changes. Nothing moves when the reader's device asks for less motion (MOVE).
+EFFECTS = [
+    # A black shape slides from the old tab to the new one, behind the labels; then the tabs look as they always did.
+    ("function setTab(t){tab=t;showAll=false;openJ=null;document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});render()}",
+     "function MOVE(){return !matchMedia('(prefers-reduced-motion:reduce)').matches}\n"
+     "function setTab(t){var h=$('#tabs'),a=h.querySelector('.tab[aria-selected=\"true\"]'),A=a&&a.getBoundingClientRect(),H=h.getBoundingClientRect();"
+     "tab=t;showAll=false;openJ=null;document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});render();"
+     "if(a&&a.dataset.t!==t)tabGlide(h,A,H)}\n"
+     "function tabGlide(h,A,H){var b=h.querySelector('.tab[aria-selected=\"true\"]'),old=h.querySelector('.tabg');if(old)old.remove();"
+     "if(!b||!b.animate||!A.width||!MOVE())return;var B=b.getBoundingClientRect(),N=h.getBoundingClientRect(),g=document.createElement('i');"
+     "g.className='tabg';g.setAttribute('aria-hidden','true');h.appendChild(g);h.classList.add('gl');"
+     "function at(r,o){return {left:r.left-o.left+'px',top:r.top-o.top+'px',width:r.width+'px',height:r.height+'px'}}"
+     "var z=at(B,N);Object.assign(g.style,z);g.animate([at(A,H),z],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});"
+     "setTimeout(function(){if(g.parentNode){g.remove();h.classList.remove('gl')}},300)}", 1),
+    ('<div class="fbm" id="fbm"',
+     '<style>.tabs{position:relative;isolation:isolate}.tabg{position:absolute;z-index:-1;background:var(--k);border-radius:6px;pointer-events:none}'
+     '.tabs.gl .tab{background:transparent}'
+     '@media (prefers-reduced-motion:no-preference){.tabs.gl .tab,.tabs.gl .tab *{transition:color .2s}}'
+     '</style>\n<div class="fbm" id="fbm"', 1),
+]
+page = (HERE / 'index.html').read_text(encoding='utf8')
+for old_, new_, n_ in EFFECTS:
+    page = rep(old_, new_, n=n_, text=page)
+(HERE / 'index.html').write_text(page, encoding='utf8')
+print('index.html: gliding tabs')
