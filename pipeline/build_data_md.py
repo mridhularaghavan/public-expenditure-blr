@@ -309,6 +309,7 @@ AC ───────────┘ (ac_no)
     ("Ward", "Work", "`06_work_wards` (`ward_key`, `work_key`)", "Many to many. Money: `attributed_rs`"),
     ("Old ward", "2025 ward", "`15_ward_crosswalk` (`hist_ward_id`, `current_ward_id`)", "Weights add to 1 per old ward"),
     ("Work", "Bill (payment)", "`work_key`", "Twin job numbers split by `ward_scheme_on_bill`"),
+    ("Work", "Contractor", "`19_contractor_works` (`work_key`, `contractor_id`)", "Group by number, never by name. One `main_contractor = yes` per work"),
     ("Work", "Timeline, documents, funding", "`work_key`", ""),
     ("Work", "Road segment", "`work_key`", "Only works with a Road History sheet"),
     ("Work", "KPPP tender", "`05_works.tender_number` = KPPP `tenderNumber`", "Tender file not in this folder. `method` + `confidence` on every link"),
@@ -419,6 +420,7 @@ per-resident figures.
     ("`09_road_segments.length_ratio`", "Straight-line length ÷ printed length", "Coordinates, printed length"),
     ("`09_road_segments.draw_on_map`", "Ratio 0.30–1.20, inside Bengaluru, within 300 m of the work's wards", "As named"),
     ("`05_works.has_full_story`", "All five links: tender, start record, paid bill, completion date, repair-period end", "`05_works.has_*`"),
+    ("`18_contractors.contractor_number`", "Six-digit number before the payee's name on the bills of the work's main contractor (`ped/contractors.py`)", "`08_bills.payee`, `05_works.contractor`"),
     ("`07_work_timeline` durations", "End date − start date, end day counted. Never compared with time allowed", "Event dates"),
 ])}
 

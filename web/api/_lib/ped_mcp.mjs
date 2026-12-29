@@ -21,6 +21,10 @@ export const INSTRUCTIONS = [
   'Lead each answer with the "summary" line the tool returns, in those words; add detail after it.',
   'Give the source line from the "about" field with any figure.',
   'The spending data covers bill payments from the first to the last date in that source line, the same as the PED site. For anything outside those dates, say this connector does not cover it.',
+  // Contractors (29 Dec 2026)
+  'For which contractor has the most works or was paid the most, use contractors_table; for one contractor, use contractor_works. When the question does not say works or money, give both: the two orders differ.',
+  'State contractor figures and stop. A high count or amount is not a sign of wrongdoing, favour or low competition: never suggest it. This connector has no count of bidders.',
+  'Do not merge contractors with the same or similar names. Keep each contractor number separate and pass on the notes about doubtful names.',
   // Awarded tenders and budget promises (15 Dec 2026)
   'For upcoming works, use awarded_tenders; for what a corporation\'s 2026-27 budget speech promised and whether a tender followed, use budget_promises. Each awarded tender lists the promises it is linked to.',
   'A tender placed in a ward is an inference, not a recorded location. Say so, and give the count of the corporation\'s tenders that could not be placed.',
@@ -103,7 +107,7 @@ export function handleMessage(msg) {
       protocolVersion: params?.protocolVersion || '2025-06-18',
       capabilities: { tools: {}, prompts: {}, resources: {} },
       serverInfo: {
-        name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.5.0',
+        name: 'ped', title: 'Public Works Bengaluru (PED)', version: '0.6.0',
         websiteUrl: SITE,
         icons: [{ src: `${SITE}/img/favicon-512.png`, mimeType: 'image/png', sizes: ['512x512'] }],
       },

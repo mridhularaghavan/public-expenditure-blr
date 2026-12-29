@@ -18,7 +18,7 @@ import pandas as pd
 
 PM = Path(__file__).resolve().parents[1]           # ped-map
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
-from ped import allocation, bills, config, crosswalk  # noqa: E402
+from ped import allocation, bills, config, contractors, crosswalk  # noqa: E402
 from ped.rules import length_ok  # noqa: E402
 from ped.wards import ward_key, ward_key_from_overlap  # noqa: E402
 ROOT = config.DATA_DIR                              # outside the repo (payments_live); see ped/config.py
@@ -504,6 +504,9 @@ w("13_coverage.csv", rows13, list(rows13[0].keys()), DERIVED)
 # 14-17: where each rupee lands (ped/allocation.py, crosswalk ped/crosswalk.py), 11 Dec 2026
 for name, n in allocation.export(works.values(), CW, OUT,
                                  {k: v["ward_name"] for k, v in wards.items()}).items():
+    print(f"{name}: {n} rows")
+# 18-19: works and payments by contractor number (ped/contractors.py), 29 Dec 2026
+for name, n in contractors.export(rows05, rows08, OUT).items():
     print(f"{name}: {n} rows")
 json.dump({"tenders_meta": {k: coming[k] for k in ["as_of", "checked_to", "window", "ward_method"]},
            "osm": {"timestamp": osm.get("osm_timestamp"), "rule": osm.get("rule")}},

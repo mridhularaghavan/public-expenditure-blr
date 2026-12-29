@@ -12,6 +12,9 @@
 // crosswalk the money uses, 10 m rule included. The rule is applied there
 // only: this file reads its result (excluded_reason, allocation_weight) and
 // never re-applies it.
+// Contractors come from 18_contractors.csv and 19_contractor_works.csv
+// (ped/contractors.py): grouped by contractor number. This file never groups
+// or merges contractor names itself.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -748,6 +751,46 @@ function promiseOut(p, pl) {
 const PROMISE_SECTORS = ['roads', 'drains', 'footpaths', 'flyovers_bridges', 'streetlights', 'traffic_mobility', 'lakes', 'parks',
   'playgrounds', 'trees_greening', 'water_supply', 'waste', 'buildings', 'other'];
 
+// ---------- contractors (loaded when first asked, 29 Dec 2026) ----------
+
+// 18_contractors.csv: one row per contractor; 19_contractor_works.csv: one row per
+// contractor and work. Written by ped/contractors.py, which owns the grouping rule.
+let CONTRACTORS = null;
+export function loadContractors() {
+  if (CONTRACTORS) return CONTRACTORS;
+  const db = load();
+  const byId = new Map(read('18_contractors.csv').map((c) => [c.contractor_id, { ...c, jobs: [] }]));
+  for (const l of read('19_contractor_works.csv')) {
+    const work = db.work.get(l.work_key);
+    if (work) byId.get(l.contractor_id)?.jobs.push({ work, main: l.main_contractor === 'yes', paid: Math.round(+l.paid_to_contractor_rs || 0), from: l.number_from });
+  }
+  CONTRACTORS = byId;
+  return CONTRACTORS;
+}
+
+const list = (s) => String(s || '').split(' | ').filter(Boolean);
+const CONTRACTOR_RULE = 'Contractors are grouped by the six-digit number the bills print before the name, not by spelling. A work counts once, for its main contractor: the one paid the most on it. ' +
+  'Amounts are what the bills paid to that contractor, before deductions. Two numbers with the same name are kept apart: they may be one contractor or two.';
+const contractorAbout = (db) => ({ source: about(db).source, rule: CONTRACTOR_RULE });
+
+function contractorNotes(c) {
+  const out = [];
+  const same = list(c.same_name_numbers);
+  if (!c.contractor_number) out.push('No contractor number was found on the bills.');
+  if (c.name_status === 'may_be_cut') out.push('The payment records may have cut this name.');
+  if (same.length) out.push(`The same name is also under number ${same.join(', ')}. It may be the same contractor or a different one.`);
+  return out;
+}
+
+// By number, or by any spelling we hold.
+function matchContractors(query) {
+  const all = [...loadContractors().values()];
+  const q = String(query || '').trim();
+  if (/^\d{1,6}$/.test(q)) return all.filter((c) => c.contractor_number === q.padStart(6, '0'));
+  const bare = (n) => String(n || '').replace(/^\s*m\s*\/\s*s\b\.?/i, '').replace(/\./g, ' ');
+  return byName(all, (c) => [c.name, ...list(c.other_spellings)].map(bare), bare(q));
+}
+
 // ---------- tools ----------
 
 export const TOOLS = [
@@ -866,6 +909,136 @@ export const TOOLS = [
       return {
         summary: `Job number ${q} is ${works.length} different works. Each is shown separately.`,
         works, about: about(db),
+      };
+    },
+  },
+  {
+    name: 'contractors_table',
+    title: 'Contractors, by works or amount paid',
+    description: 'Contractors ranked by number of works or by amount paid: for the whole city, or for one sector, one status, one ward or one city corporation. Use this for "which contractor has the most works" or "who was paid the most". Each row: rank, name, contractor number, works, amount paid to the contractor, and notes on doubtful names. Returns 25 rows per call: call again with next_offset for more. Use contractor_works for one contractor\'s works.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        sort: { type: 'string', enum: ['works', 'paid'], default: 'works', description: 'works = number of works; paid = amount paid to the contractor' },
+        sector: { type: 'string', enum: ['roads', 'drains', 'water', 'streetlights', 'lakes', 'parks'] },
+        status: { type: 'string', enum: Object.keys(STATUS), description: 'finished = Completed; guarantee = Completed, repair period running; paid = Paid, completion not recorded' },
+        ward: { type: 'string', description: 'Optional: ward name or "North 2". Counts works associated with the ward.' },
+        corporation: { type: 'string', description: 'Optional: Central, East, North, South or West' },
+        limit: { type: 'integer', default: 25, minimum: 1, maximum: 200 },
+        offset: { type: 'integer', default: 0, minimum: 0 },
+      },
+    },
+    run({ sort = 'works', sector, status, ward, corporation, limit = 25, offset = 0 } = {}) {
+      const n = +limit, from = +offset;
+      if (!Number.isInteger(n) || n < 1 || n > 200) return { error: `limit must be a whole number from 1 to 200 (got ${JSON.stringify(limit)}).` };
+      if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
+      if (!['works', 'paid'].includes(sort)) return { error: `sort must be "works" or "paid" (got ${JSON.stringify(sort)}).` };
+      const SECTORS = ['roads', 'drains', 'water', 'streetlights', 'lakes', 'parks'];
+      if (sector && !SECTORS.includes(sector)) return { error: `sector must be one of: ${SECTORS.join(', ')} (got ${JSON.stringify(sector)}).` };
+      if (status && !STATUS[status]) return { error: `status must be one of: ${Object.keys(STATUS).join(', ')} (got ${JSON.stringify(status)}).` };
+      if (ward && corporation) return { error: 'Give a ward or a corporation, not both.' };
+      const db = load();
+      let inPlace = null, where = 'Whole city';
+      if (ward) {
+        const r = oneWard(ward);
+        if (r.error) return r;
+        inPlace = new Set((db.inWard.get(r.ward.ward_key) || []).map((w) => w.work_key));
+        where = place(r.ward);
+      } else if (corporation) {
+        const c = oneCorp(corporation);
+        if (c.error) return c;
+        inPlace = new Set(corpWorks(db, c.corp).map((w) => w.work_key));
+        where = `${c.corp} corporation`;
+      }
+      const keep = (j) => j.main && (!sector || j.work.sector === sector) && (!status || j.work.status === status) && (!inPlace || inPlace.has(j.work.work_key));
+      const rows = [];
+      for (const c of loadContractors().values()) {
+        const jobs = c.jobs.filter(keep);
+        if (jobs.length) rows.push({ c, works: jobs.length, paid: jobs.reduce((t, j) => t + j.paid, 0) });
+      }
+      const other = sort === 'works' ? 'paid' : 'works';
+      rows.sort((a, b) => b[sort] - a[sort] || b[other] - a[other] || a.c.contractor_id.localeCompare(b.c.contractor_id));
+      rows.forEach((r, i) => { r.rank = i && r[sort] === rows[i - 1][sort] ? rows[i - 1].rank : i + 1; });   // equal values share a rank
+      const scope = [where, sector, status && STATUS[status]].filter(Boolean).join(', ');
+      const works = rows.reduce((t, r) => t + r.works, 0), paid = rows.reduce((t, r) => t + r.paid, 0);
+      const page = rows.slice(from, from + n), next = from + n < rows.length ? from + n : null;
+      const first = rows.filter((r) => r.rank === 1);
+      const lead = !rows.length ? 'No works match.'
+        : `${rows.length} main ${rows.length === 1 ? 'contractor' : 'contractors'} on ${nWorks(works)}. ${sort === 'works' ? 'Most works' : 'Most paid'}: ` +
+          (first.length > 3 ? `${first.length} contractors, with ${sort === 'works' ? nWorks(first[0].works) : crore(first[0].paid)} each.`
+            : first.map((r) => `${r.c.name}, ${nWorks(r.works)}, paid ${crore(r.paid)}`).join('; ') + '.');
+      return {
+        summary: `${scope}: ${lead}`,
+        sorted_by: sort === 'works' ? 'number of works' : 'amount paid to the contractor',
+        contractors: page.map((r) => {
+          const notes = contractorNotes(r.c);
+          return { rank: r.rank, contractor: r.c.name, contractor_number: r.c.contractor_number || null, works: r.works,
+            paid_to_contractor: money(r.paid), ...(notes.length ? { notes } : {}) };
+        }),
+        shown: `rows ${page.length ? from + 1 : 0} to ${from + page.length} of ${rows.length}`,
+        next_offset: next,
+        totals: { contractors: rows.length, works, paid_to_these_contractors: money(paid) },
+        ...(inPlace ? { place_note: `Amounts are for whole works, not ${ward ? 'the ward' : 'the corporation'}'s share. A work can be associated with more than one ward or corporation. Do not call these amounts spending in ${where}.` } : {}),
+        about: contractorAbout(db),
+      };
+    },
+  },
+  {
+    name: 'contractor_works',
+    title: 'One contractor\'s works',
+    description: 'One contractor by name or six-digit contractor number (such as 023672): works as main contractor, amount paid, split by sector and status, other spellings, and the list of works with links. If a name matches several contractors, it lists them to choose from.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        contractor: { type: 'string', description: 'Contractor name, or number such as 023672' },
+        limit: { type: 'integer', default: 25, minimum: 1, maximum: 200 },
+        offset: { type: 'integer', default: 0, minimum: 0 },
+      },
+      required: ['contractor'],
+    },
+    run({ contractor, limit = 25, offset = 0 }) {
+      const n = +limit, from = +offset;
+      if (!Number.isInteger(n) || n < 1 || n > 200) return { error: `limit must be a whole number from 1 to 200 (got ${JSON.stringify(limit)}).` };
+      if (!Number.isInteger(from) || from < 0) return { error: `offset must be a whole number, 0 or more (got ${JSON.stringify(offset)}).` };
+      const q = String(contractor || '').trim();
+      if (!/^\d{1,6}$/.test(q) && norm(q).replace(/ /g, '').length < 3) return { error: 'Give a contractor number, or at least 3 letters of the name.' };
+      const db = load();
+      const found = matchContractors(q).sort((a, b) => +b.works - +a.works || a.contractor_id.localeCompare(b.contractor_id));
+      if (!found.length) return { error: `No main contractor matches "${q}". Consultants and others paid smaller amounts on a work are not listed.` };
+      if (found.length > 1) {
+        return {
+          summary: `"${q}" matches ${found.length} contractors. Ask which one, then call again with its number.`,
+          matches: found.slice(0, 25).map((c) => ({ contractor: c.name, contractor_number: c.contractor_number || null, works: +c.works, paid_to_contractor: money(+c.paid_rs) })),
+          ...(found.length > 25 ? { not_shown: found.length - 25 } : {}),
+          about: contractorAbout(db),
+        };
+      }
+      const c = found[0];
+      // An exact name can hide longer ones ("KRISHNAPPA" and "KRISHNAPPA S"): name them, never merge them.
+      const near = /^\d+$/.test(q) ? [] : [...loadContractors().values()].filter((x) => x !== c && norm(x.name).includes(norm(q)));
+      const main = c.jobs.filter((j) => j.main).sort((a, b) => b.paid - a.paid || a.work.work_key.localeCompare(b.work.work_key));
+      const paidOn = new Map(main.map((j) => [j.work.work_key, j.paid]));
+      const totals = bySector(main.map((j) => j.work), (w) => paidOn.get(w.work_key));
+      const page = main.slice(from, from + n), notes = contractorNotes(c);
+      const guessed = main.filter((j) => j.from === 'same_name').length;
+      if (guessed) notes.push(`${nWorks(guessed)} matched by name only: the bills there print no number.`);
+      return {
+        summary: `${c.name}${c.contractor_number ? ` (contractor number ${c.contractor_number})` : ''}: main contractor on ${nWorks(main.length)}, paid ${totals.paid.text}.`,
+        contractor: c.name, contractor_number: c.contractor_number || null,
+        other_spellings: list(c.other_spellings),
+        ...(notes.length ? { notes } : {}),
+        ...(near.length ? { similar_names: near.slice(0, 10).map((x) => ({ contractor: x.name, contractor_number: x.contractor_number || null, works: +x.works })) } : {}),
+        totals,
+        ...(+c.other_works ? { also_paid_on: { works: +c.other_works, paid_to_contractor: money(+c.other_works_paid_rs), label: 'works where another contractor was paid the most; not in the totals' } } : {}),
+        works: page.map(({ work: w, paid, from: how }) => ({
+          job: w.job_number, title: w.title, sector: w.sector, status: STATUS[w.status] || w.status,
+          paid_to_contractor: money(paid), paid_on_work_in_full: money(w.paid),
+          completion_date: w.completion_date || null, ...repairEnd(w), link: workLink(w),
+          ...(how === 'same_name' ? { note: 'Matched by name only.' } : {}),
+        })),
+        shown: `${page.length} of ${main.length}, from ${from}`,
+        next_offset: from + n < main.length ? from + n : null,
+        about: contractorAbout(db),
       };
     },
   },

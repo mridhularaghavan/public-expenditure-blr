@@ -46,6 +46,8 @@ Bengaluru (28 assembly constituencies, five city corporations).
 | [`15_ward_crosswalk`](#15_ward_crosswalk) | built with the site |
 | [`16_ward_allocation`](#16_ward_allocation) | built with the site |
 | [`17_allocation_reconciliation`](#17_allocation_reconciliation) | built with the site |
+| [`18_contractors`](#18_contractors) | built with the site |
+| [`19_contractor_works`](#19_contractor_works) | built with the site |
 
 - **Bills run to 30 Nov 2026.** Aug-Oct bills are added only for works
   already on the site then. November bills are added for those works and for
@@ -98,6 +100,8 @@ Which of our files derive from which repo:
 | `15_ward_crosswalk` | blr-municipal-accounts |
 | `16_ward_allocation` | blr-municipal-accounts |
 | `17_allocation_reconciliation` | blr-municipal-accounts |
+| `18_contractors` | blr-municipal-accounts |
+| `19_contractor_works` | blr-municipal-accounts |
 
 - ODbL is share-alike. If any of these files is released, it must be
   released under ODbL. Not released. The repo is private. If released, parts derived from Vonter's databases must be released under ODbL (share-alike).
@@ -186,6 +190,7 @@ AC ───────────┘ (ac_no)
 | Ward | Work | `06_work_wards` (`ward_key`, `work_key`) | Many to many. Money: `attributed_rs` |
 | Old ward | 2025 ward | `15_ward_crosswalk` (`hist_ward_id`, `current_ward_id`) | Weights add to 1 per old ward |
 | Work | Bill (payment) | `work_key` | Twin job numbers split by `ward_scheme_on_bill` |
+| Work | Contractor | `19_contractor_works` (`work_key`, `contractor_id`) | Group by number, never by name. One `main_contractor = yes` per work |
 | Work | Timeline, documents, funding | `work_key` |  |
 | Work | Road segment | `work_key` | Only works with a Road History sheet |
 | Work | KPPP tender | `05_works.tender_number` = KPPP `tenderNumber` | Tender file not in this folder. `method` + `confidence` on every link |
@@ -934,6 +939,53 @@ team files give the same figures for all 369 wards.
 | `rs` | integer | Rupees. |
 | `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
 
+### 18_contractors
+
+- **Download:** [`processed/18_contractors.csv`](processed/18_contractors.csv)
+- **Each row is one contractor that is the main contractor of at least one work.**
+- **Rows in this build:** 1,159
+- **Data as of:** built with the site
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** `contractor_id`
+- Group by `contractor_id`, never by name (rule: `ped/contractors.py`).
+
+| Column | Type | Description |
+|---|---|---|
+| `contractor_id` | text | The contractor number, or `name:` plus the name's letters when no number was found. |
+| `contractor_number` | text | Six-digit number printed before the payee's name on the bills. Text: keep the leading zeros. The bills do not say what it is; it looks like the payment system's own payee number. |
+| `name` | text | The best name we have: the most used one that does not look cut. |
+| `name_status` | text | may_be_cut = every name we have stops where the payment system cuts names (20 or 40 letters). Allowed: `looks_complete`, `may_be_cut`. |
+| `works` | integer | Works on which this is the main contractor (the payee paid the most). |
+| `paid_rs` | integer | Gross rupees paid to this contractor on those works. |
+| `other_works` | integer | Other works on which this contractor was paid, but another was paid the most. |
+| `other_works_paid_rs` | integer | Gross rupees paid to this contractor on those other works. |
+| `other_spellings` | text | Other spellings under the same number, separated by ` \| `. |
+| `same_name_numbers` | text | Other numbers printed with the same name. Not merged: one contractor registered twice, or two contractors. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
+### 19_contractor_works
+
+- **Download:** [`processed/19_contractor_works.csv`](processed/19_contractor_works.csv)
+- **Each row is one contractor and one work it was paid on.**
+- **Rows in this build:** 4,667
+- **Data as of:** built with the site
+- **Source:** Built from the other files
+- **Derives from:** blr-municipal-accounts
+- **review_status:** derived by rule
+- **Key:** `contractor_id`, `work_key`
+- Payees that are never a main contractor (mostly consultants) are not listed.
+
+| Column | Type | Description |
+|---|---|---|
+| `contractor_id` | text | Joins `18_contractors`. |
+| `work_key` | text | Joins `05_works`. |
+| `main_contractor` | text | yes = `contractor` in `05_works` for this work. Each work has exactly one. Allowed: `yes`, `no`. |
+| `paid_to_contractor_rs` | integer | Gross rupees of the work's paid bills that went to this contractor. Can be less than the work's `paid_rs`: others, such as consultants, are paid on the same work. |
+| `number_from` | text | bill = printed on this work's bills; same_name = from other bills with exactly this name; none = no number found. Allowed: `bill`, `same_name`, `none`. |
+| `review_status` | text | How far this row has been checked. See [review_status](#review_status). |
+
 ## Derived fields
 
 How each computed column is made. Population is **not** used: there are no
@@ -956,6 +1008,7 @@ per-resident figures.
 | `09_road_segments.length_ratio` | Straight-line length ÷ printed length | Coordinates, printed length |
 | `09_road_segments.draw_on_map` | Ratio 0.30–1.20, inside Bengaluru, within 300 m of the work's wards | As named |
 | `05_works.has_full_story` | All five links: tender, start record, paid bill, completion date, repair-period end | `05_works.has_*` |
+| `18_contractors.contractor_number` | Six-digit number before the payee's name on the bills of the work's main contractor (`ped/contractors.py`) | `08_bills.payee`, `05_works.contractor` |
 | `07_work_timeline` durations | End date − start date, end day counted. Never compared with time allowed | Event dates |
 
 ## Controlled vocabularies

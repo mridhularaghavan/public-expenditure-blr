@@ -2666,6 +2666,178 @@
      }
     ]
    }
+  },
+  {
+   "name": "contractor",
+   "path": "processed/18_contractors.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one contractor that is the main contractor of at least one work.",
+   "x_data_as_of": "built with the site",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "x_notes": [
+    "Group by `contractor_id`, never by name (rule: `ped/contractors.py`)."
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "contractor_id",
+      "type": "string",
+      "description": "The contractor number, or `name:` plus the name's letters when no number was found.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "contractor_number",
+      "type": "string",
+      "description": "Six-digit number printed before the payee's name on the bills. Text: keep the leading zeros. The bills do not say what it is; it looks like the payment system's own payee number.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "The best name we have: the most used one that does not look cut.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "name_status",
+      "type": "string",
+      "description": "may_be_cut = every name we have stops where the payment system cuts names (20 or 40 letters).",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "looks_complete",
+        "may_be_cut"
+       ]
+      }
+     },
+     {
+      "name": "works",
+      "type": "integer",
+      "description": "Works on which this is the main contractor (the payee paid the most).",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "paid_rs",
+      "type": "integer",
+      "description": "Gross rupees paid to this contractor on those works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "other_works",
+      "type": "integer",
+      "description": "Other works on which this contractor was paid, but another was paid the most.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "other_works_paid_rs",
+      "type": "integer",
+      "description": "Gross rupees paid to this contractor on those other works.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "other_spellings",
+      "type": "string",
+      "description": "Other spellings under the same number, separated by ` | `.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "same_name_numbers",
+      "type": "string",
+      "description": "Other numbers printed with the same name. Not merged: one contractor registered twice, or two contractors.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How the row was made.",
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "contractor_id"
+    ]
+   }
+  },
+  {
+   "name": "contractor_work",
+   "path": "processed/19_contractor_works.csv",
+   "profile": "tabular-data-resource",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "x_row": "Each row is one contractor and one work it was paid on.",
+   "x_data_as_of": "built with the site",
+   "x_sources": [],
+   "x_derived_from": [
+    "blr-municipal-accounts"
+   ],
+   "x_review_status": "derived by rule",
+   "x_notes": [
+    "Payees that are never a main contractor (mostly consultants) are not listed."
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "contractor_id",
+      "type": "string",
+      "description": "Joins `18_contractors`.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "work_key",
+      "type": "string",
+      "description": "Joins `05_works`.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "main_contractor",
+      "type": "string",
+      "description": "yes = `contractor` in `05_works` for this work. Each work has exactly one.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "yes",
+        "no"
+       ]
+      }
+     },
+     {
+      "name": "paid_to_contractor_rs",
+      "type": "integer",
+      "description": "Gross rupees of the work's paid bills that went to this contractor. Can be less than the work's `paid_rs`: others, such as consultants, are paid on the same work.",
+      "x_source": "Computed by Janaagraha"
+     },
+     {
+      "name": "number_from",
+      "type": "string",
+      "description": "bill = printed on this work's bills; same_name = from other bills with exactly this name; none = no number found.",
+      "x_source": "Computed by Janaagraha",
+      "constraints": {
+       "enum": [
+        "bill",
+        "same_name",
+        "none"
+       ]
+      }
+     },
+     {
+      "name": "review_status",
+      "type": "string",
+      "description": "How the row was made.",
+      "x_source": "Computed by Janaagraha"
+     }
+    ],
+    "primaryKey": [
+     "contractor_id",
+     "work_key"
+    ]
+   }
   }
  ]
 }
