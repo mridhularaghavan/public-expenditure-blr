@@ -59,6 +59,37 @@ def test_missing_number_is_borrowed_only_when_one_fits():
     assert {r["contractor_id"] for r in rows} == {"022674", "011111", "name:RAJUMS"}
 
 
+def names(bills, papers=None):
+    return ct.FullNames(bills, papers or {})
+
+
+def test_cut_name_is_completed_by_its_own_number():
+    cut = "SRI LAKSHMI VENKATES"                     # 20 letters: where the payment system cuts
+    full = "Sri Lakshmi Venkateshwara Constructions"
+    f = names([("j1", f"000001 {cut}"), ("j2", f"000001 {cut}"), ("j3", f"000002 {cut}")], {"j1": [(full, "agreement")]})
+    assert f.complete(f"000001 {cut}", [(full, "agreement")]) == (full, "agreement", False)
+    assert f.complete(f"000001 {cut}") == (full, "match", False)      # another work, same number
+    assert f.complete(f"000002 {cut}") == (cut, None, True)           # another number: never guessed
+    assert f.complete(cut) == (cut, None, True)                       # no number, two could fit
+
+
+def test_spelling_match_stays_when_one_number_and_one_longer_name():
+    f = names([("j1", "022692 J C PRAKASH INFRASTR"), ("j2", "J C PRAKASH INFRASTRUCTURES PVT LTD")])
+    assert f.complete("022692 J C PRAKASH INFRASTR") == ("J C PRAKASH INFRASTRUCTURES PVT LTD", "match", False)
+    assert f.complete("J C PRAKASH INFRASTR")[0] == "J C PRAKASH INFRASTRUCTURES PVT LTD"   # no number on the bill
+
+
+def test_name_from_a_paper_never_carries_an_address():
+    cut = "KAVITHACONSTRUCTIONS"
+    f = names([("j1", f"024675 {cut}")], {"j1": [("Kavitha Constructions, No.05, 1st Main, Bangalore-560 026", "agreement"),
+                                                  ("Kavitha Constructions Prop K M Suresh", "work order")]})
+    assert f.complete(f"024675 {cut}")[0] == "Kavitha Constructions Prop K M Suresh"
+
+
+def test_short_names_are_left_alone():
+    assert names([]).complete("022698 LOKESH  R") == ("LOKESH R", None, False)
+
+
 def test_team_files_are_what_the_rule_builds():
     rows, links = ct.build(read("05_works.csv"), read("08_bills.csv"))
     for name, recs in (("18_contractors.csv", rows), ("19_contractor_works.csv", links)):

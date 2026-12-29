@@ -21,6 +21,9 @@ Output, in data/processed/:
   19_contractor_works.csv  one row per contractor and work it was paid on
 
 The connector (web/api/_lib/ped_data.mjs) reads these. It never groups names.
+
+The site shows a work's contractor by name. FullNames completes a cut name for
+the site (ped/build/build_site.py), by number before spelling.
 """
 from __future__ import annotations
 
@@ -29,10 +32,11 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-NAME_CAPS = (20, 40)     # letters the payment system keeps (as ped/build/build_site.py)
+NAME_CAPS = (20, 40)     # letters of a name the payment system keeps
 CONTRACTOR_FIELDS = ["contractor_id", "contractor_number", "name", "name_status", "works", "paid_rs",
                      "other_works", "other_works_paid_rs", "other_spellings", "same_name_numbers"]
 WORK_FIELDS = ["contractor_id", "work_key", "main_contractor", "paid_to_contractor_rs", "number_from"]
+_ADDRESS = re.compile(r"\d{3}|#|\bno\b", re.I)     # a door number or PIN code in a name read from a paper
 _PAYEE = re.compile(r"^\s*(?:(\d{6})\s+)?(.*?)\s*$", re.S)
 
 
@@ -51,6 +55,82 @@ def name_key(name) -> str:
 def same_name(a: str, b: str) -> bool:
     """Two name keys on ONE work agree: equal, or one is the other cut short."""
     return bool(a and b) and (a.startswith(b) or b.startswith(a))
+
+
+def _tidy(name) -> str:
+    return re.sub(r"\s+", " ", str(name or "")).strip(" ,.")
+
+
+def _start(name) -> str:
+    """Name key for "begins with the same letters": also drops MS, M/S and Messrs."""
+    n = re.sub(r"^(M/?S\.?|MESSRS\.?)\s*", "", str(name or "").upper().strip())
+    return re.sub(r"[^A-Z0-9]", "", n)
+
+
+def _begins(name, key) -> bool:
+    k = _start(name)
+    return len(k) > len(key) and k.startswith(key)
+
+
+class FullNames:
+    """Complete the contractor names the payment system cut (29 Dec 2026, Mridhula).
+
+    bills  = (job number, payee as printed) pairs, every bill we hold
+    papers = {job number: [(contractor name, the paper it is printed on)]}
+
+    complete() tries, in order:
+      1. this work's own papers;
+      2. any other bill or paper, by spelling, when exactly one longer name
+         begins with the same letters and no other contractor number prints
+         the same cut name;
+      3. papers of other works whose bills print the same contractor number:
+         the name most of them print, else the shortest. Never one with an address.
+    Else the cut name stays, marked as cut. Two numbers that share a cut name
+    may be two contractors, so step 2 never guesses between them.
+    """
+
+    def __init__(self, bills, papers):
+        self.numbers = defaultdict(set)      # cut name key -> contractor numbers that print it
+        jobs, pool = defaultdict(set), []
+        for job, payee in bills:
+            num, name = split_payee(payee)
+            if num:
+                jobs[num].add(job)
+                if len(name) in NAME_CAPS:
+                    self.numbers[name_key(name)].add(num)
+                    continue
+            pool.append(name)
+        self.by_number = {num: [n for j in sorted(js) for n, _ in papers.get(j, ())] for num, js in jobs.items()}
+        pool += [n for rows in papers.values() for n, _ in rows]
+        self.pool = defaultdict(set)         # first 12 letters -> longer names
+        for n in pool:
+            if len(_start(_tidy(n))) > NAME_CAPS[0]:
+                self.pool[_start(_tidy(n))[:12]].add(_tidy(n))
+
+    def complete(self, payee, own=()) -> tuple[str | None, str | None, bool]:
+        """(name, where the full name is from, still cut). "match" = from another bill or paper."""
+        num, name = split_payee(payee)
+        cut = re.sub(r"\s+", " ", name).strip() or None
+        numbers = self.numbers.get(name_key(name), set())
+        # a bill with no number can still print a cut name: the one a numbered bill prints
+        if not cut or len(name) not in NAME_CAPS or not (num or numbers):
+            return cut, None, False
+        key = _start(cut)
+        for n, src in own:
+            if _begins(_tidy(n), key):
+                return _tidy(n), src, False
+        if not num and len(numbers) == 1:
+            num = next(iter(numbers))
+        longer = {}
+        for n in sorted(self.pool.get(key[:12], ())):   # sorted: the same pick every run
+            if _begins(n, key):
+                longer.setdefault(_start(n), n)
+        if len(longer) == 1 and not numbers - {num}:
+            return next(iter(longer.values())), "match", False
+        seen = Counter(_tidy(n) for n in self.by_number.get(num, ()) if _begins(_tidy(n), key) and not _ADDRESS.search(str(n)))
+        if seen:
+            return max(seen, key=lambda n: (seen[n], -len(n), n)), "match", False
+        return cut, None, True
 
 
 def build(works, bills) -> tuple[list[dict], list[dict]]:

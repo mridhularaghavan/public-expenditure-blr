@@ -66,7 +66,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from ped import bills, corrections, evidence, reads, sectors  # noqa: E402  (hand fixes; which paper wins)
+from ped import bills, contractors, corrections, evidence, reads, sectors  # noqa: E402  (hand fixes; which paper wins)
 from ped.evidence import first_read, page_names_other_job  # noqa: E402
 from ped.wards import corp_key, name_369, ward_key  # noqa: E402
 from pipeline.package_check import add_package_notes
@@ -176,55 +176,6 @@ def doc_source(slot, filename=None, url=None):
 def short_title(t: str) -> str:
     # Full text, whitespace tidied. The page wraps it; never cut a title.
     return re.sub(r"\s+", " ", t or "").strip()
-
-
-# The payment system cuts a contractor name. Bills that carry a vendor code
-# ("024133 NAGOOR LOKANADHA RED") keep only 20 or 40 letters of the name.
-NAME_CAPS = (20, 40)
-
-
-def clean_contractor(n):
-    n = s(n)
-    return re.sub(r"\s+", " ", re.sub(r"^\d{3,}\s+", "", n)).strip() if n else None
-
-
-def is_cut(raw):
-    """True when a raw bill name looks cut at the payment system's limit."""
-    m = re.match(r"^\d{3,}\s+(.*)$", s(raw) or "")
-    return bool(m) and len(m.group(1)) in NAME_CAPS
-
-
-def _norm_name(n):
-    n = re.sub(r"^(M/?S\.?|MESSRS\.?)\s*", "", (n or "").upper().strip())
-    return re.sub(r"[^A-Z0-9]", "", n)
-
-
-def _tidy(n):
-    return re.sub(r"\s+", " ", s(n) or "").strip(" ,.")
-
-
-def full_contractor(raw, docs, pool):
-    """Complete a cut bill name. First from this job's own documents
-    (docs = [(name, source)]), then from other bills and documents city-wide, but only
-    when exactly one longer name starts with the same letters.
-    Returns (name, source, still_cut)."""
-    cut = clean_contractor(raw)
-    if not cut or not is_cut(raw):
-        return cut, None, False
-    key = _norm_name(cut)
-    for name, src in docs:
-        name = _tidy(name)
-        if len(_norm_name(name)) > len(key) and _norm_name(name).startswith(key):
-            return name, src, False
-    longer = {}
-    # sorted: the pool is a set, and two spellings can share one key. Pick the same one every run.
-    for name in sorted(pool.get(key[:12], ())):
-        k = _norm_name(name)
-        if len(k) > len(key) and k.startswith(key):
-            longer.setdefault(k, name)
-    if len(longer) == 1:
-        return next(iter(longer.values())), "match", False
-    return cut, None, True
 
 
 # ---------------------------------------------------------------- markdown
@@ -570,16 +521,14 @@ def main():
             x["reason_text"] = (a.get("quote_english") or None) if ok and x["request_source"] else None
     delivery = {r["job_number"]: r for r in json.loads(DELIVERY.read_text())}
 
-    # Every contractor name we hold, uncut where possible, to complete names
-    # the payment system cut. Indexed by the first 12 letters.
-    name_pool = defaultdict(set)
-    names = [clean_contractor(n) for n in pay.contractor_name.dropna().unique() if not is_cut(n)]
-    names += [x.get(c) for d, c in ((ag, "contractor_name"), (wo, "contractor"), (cc, "contractor_name"))
-              for rows in d.values() for x in rows]
-    for n in names:
-        n = _tidy(n)
-        if len(_norm_name(n)) > NAME_CAPS[0]:
-            name_pool[_norm_name(n)[:12]].add(n)
+    # Contractor names the payment system cut are completed by contractor
+    # number first (ped/contractors.py, 29 Dec 2026).
+    papers = defaultdict(list)      # job -> [(contractor name, the paper it is printed on)]
+    for d, col, src in ((ag, "contractor_name", "agreement"), (wo, "contractor", "work order"),
+                        (cc, "contractor_name", "completion certificate")):
+        for job, rows in d.items():
+            papers[job] += [(x.get(col), src) for x in rows]
+    full_names = contractors.FullNames(pay[["job_number", "contractor_name"]].drop_duplicates().itertuples(index=False, name=None), papers)
 
     # --- parks and lakes reads ----------------------------------------------
     pstate = defaultdict(list)
@@ -664,10 +613,7 @@ def main():
         # The main payee: the one paid the most. A job's first bill is often a
         # small one, to a consultant or a side contractor.
         raw_c = b.groupby("contractor_name").gross.sum().idxmax() if b is not None and b.contractor_name.notna().any() else None
-        contractor, contractor_from, contractor_cut = full_contractor(raw_c, (
-            [(x.get("contractor_name"), "agreement") for x in ag.get(j, [])]
-            + [(x.get("contractor"), "work order") for x in wo.get(j, [])]
-            + [(x.get("contractor_name"), "completion certificate") for x in cc.get(j, [])]), name_pool)
+        contractor, contractor_from, contractor_cut = full_names.complete(raw_c, papers.get(j, []))
         ev, missing = [], []
 
         # sanction
