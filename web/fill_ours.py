@@ -2501,3 +2501,23 @@ for old_, new_, n_ in EFFECTS:
     page = rep(old_, new_, n=n_, text=page)
 (HERE / 'index.html').write_text(page, encoding='utf8')
 print('index.html: gliding tabs')
+
+# ---------- 30. Ward information map: five layers only (Mridhula, 29 Dec 2026) ----------
+# Parks, lakes, primary and secondary storm water drains, flood prone locations: things we show public money
+# for, plus flooding. The other 38 layers in her design file leave the page, data and all. The tables on the
+# tab (amenities, complaints, scores) stay. Five rows need no group headings.
+WI_KEEP = ['Parks', 'Lakes', 'Primary_Stormwater_Drains', 'Secondary_Stormwater_Drains_Map', 'Flood_Prone_Locations']
+page = (HERE / 'index.html').read_text(encoding='utf8')
+m = re.search(r'\nvar WG=\[\n.*?\]\]\]\];\n', page, re.S)
+rows = {k: re.search(r"\['" + k + r"','[^']*','[^']*'\]", m.group(0)).group(0) for k in WI_KEEP}
+page = page[:m.start()] + "\nvar WG=[['map','',1,[" + ',\n '.join(rows[k] for k in WI_KEEP) + ']]];\n' + page[m.end():]
+page = rep("""return '<p class="wilg">'+g[1]+'</p>'+g[3].map(""", "return g[3].map(", text=page)
+m = re.search(r'(<script id="wlud" type="application/json">)(.*?)(</script>)', page, re.S)
+packs = json.loads(m.group(2))
+for u, b in packs.items():
+    d = json.loads(gzip.decompress(base64.b64decode(b)))
+    d['L'] = {k: v for k, v in d['L'].items() if k in WI_KEEP}
+    packs[u] = base64.b64encode(gzip.compress(json.dumps(d, ensure_ascii=False, separators=(',', ':')).encode(), 9, mtime=0)).decode()
+page = page[:m.start(2)] + json.dumps(packs, separators=(',', ':')) + page[m.end(2):]
+(HERE / 'index.html').write_text(page, encoding='utf8')
+print('index.html: ward information map,', len(WI_KEEP), 'layers')
