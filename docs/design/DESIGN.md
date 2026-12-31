@@ -26,7 +26,7 @@ Yellow is our colour.
 
 | Token | Hex | Use |
 |---|---|---|
-| `--y` / `--yellow` | `#FEDA0A` | Page-top band, highlights, "in our timeline" step circles |
+| `--y` / `--yellow` | `#F8CE4F` | Page-top band, highlights, "in our timeline" step circles |
 | `--y2` / `--butter` | `#FFF7C7` | Note boxes (Reviewer's Note) |
 | `--k` / `--ink` | `#0E0F0F` | Text, outlines, filled buttons |
 | `--k2` / `--ink-2` | `#33352F` | Body paragraphs |

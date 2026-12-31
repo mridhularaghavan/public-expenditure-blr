@@ -2543,3 +2543,13 @@ for old_, new_, n_ in JOINED:
     page = rep(old_, new_, n=n_, text=page)
 (HERE / 'index.html').write_text(page, encoding='utf8')
 print('index.html: joined ward tabs')
+
+# ---------- 32. Our yellow is #F8CE4F (Mridhula, 31 Dec 2026) ----------
+# Was #FEDA0A, from the design file. Changed in one place, last, so every highlight, tag, chart and map line
+# gets it. The pale yellows (note boxes, beta bar) and the star ratings keep their own shades.
+for name in ('index.html', 'work.html', 'account.html'):
+    pg = (HERE / name).read_text(encoding='utf8')
+    pg = re.sub(r'#FEDA0A\b', '#F8CE4F', pg, flags=re.I)
+    pg = re.sub(r'\b254, ?218, ?10\b', '248,206,79', pg)
+    (HERE / name).write_text(pg, encoding='utf8')
+print('index.html, work.html, account.html: yellow #F8CE4F')

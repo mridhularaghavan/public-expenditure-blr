@@ -22,7 +22,7 @@ def ico(i):
 NOTYET = '<span class="ny">Site: not yet</span>'
 
 SW = [  # name, hex, token, use
-    ('Yellow', '#FEDA0A', '--y / --yellow', 'Our colour. Page-top band, highlights, steps in our timeline.'),
+    ('Yellow', '#F8CE4F', '--y / --yellow', 'Our colour. Page-top band, highlights, steps in our timeline.'),
     ('Butter', '#FFF7C7', '--y2 / --butter', 'Note boxes, such as the Reviewer\'s Note.'),
     ('Ink', '#0E0F0F', '--k / --ink', 'Text, outlines, filled buttons.'),
     ('Ink 2', '#33352F', '--k2 / --ink-2', 'Body paragraphs.'),
@@ -104,7 +104,7 @@ HTML = f'''<!DOCTYPE html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap">
 <style>
 {FONT}
-:root{{--y:#FEDA0A;--y2:#FFF7C7;--k:#0E0F0F;--k2:#33352F;--mu:#5C5F57;--ln:#E2E1DA;--pa:#F5F5F1;--pink:#E72463;--ok:#2f8f55;--part:#a86400}}
+:root{{--y:#F8CE4F;--y2:#FFF7C7;--k:#0E0F0F;--k2:#33352F;--mu:#5C5F57;--ln:#E2E1DA;--pa:#F5F5F1;--pink:#E72463;--ok:#2f8f55;--part:#a86400}}
 *,*::before,*::after{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
 body{{margin:0;font:400 16px/1.6 Raleway,Arial,sans-serif;color:var(--k);background:#fff;-webkit-font-smoothing:antialiased}}
 a{{color:var(--k);text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}}
