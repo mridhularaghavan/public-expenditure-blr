@@ -2198,9 +2198,10 @@ html.wpon .aifloat{display:none}
  body:not(.wardon) .top{display:none!important}
 }
 /* official edition: ward tabs and ward information */
-.wtabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
-.wtab{font:700 15px/1 var(--r);padding:13px 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.wtab[aria-selected="true"]{background:var(--ink);color:#fff}
+.wtabs{--wl:#A9ABA4;display:flex;margin:18px 0 16px}
+.wtab{flex:1 1 0;min-width:0;min-height:50px;font:600 15px/1.2 var(--r);padding:12px 8px;text-align:center;border:1.5px solid transparent;border-bottom-color:var(--wl);border-radius:0;background:transparent;color:#5C5F57;cursor:pointer}
+.wtab:hover{color:var(--ink)}
+.wtab[aria-selected="true"]{font-weight:700;color:var(--ink);border-color:var(--wl);border-bottom-color:transparent;border-radius:14px 14px 0 0}
 .wtab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .wi{display:none}
 body.vw-wid .wi{display:block}
@@ -2226,7 +2227,7 @@ body.vw-wid #money,body.vw-wid #a .kpiw,body.vw-wid #c,body.vw-wid #r,body.vw-wi
 .wisrc{margin-top:26px!important;line-height:1.5}
 .orgs .nd{padding:12px 16px!important;min-height:0!important}
 .orgs .nd b{margin:0!important}
-@media(max-width:700px){.wib li{grid-template-columns:110px 1fr 48px}.wtab{flex:1 1 auto;text-align:center}}
+@media(max-width:700px){.wib li{grid-template-columns:110px 1fr 48px}}
 
 .wimap{display:none}
 body.vw-wid .wimap{display:block;margin-top:14px;max-width:620px}
@@ -2284,7 +2285,6 @@ body,.land,.land.ofc,#land,#a,.blk,.dash,.pin2,#r,#b,.mapcol,.mapsticky{backgrou
 .money{background:#F2F6FB!important}
 .wsh{background:#EEF4FB!important}
 .lmap .lw{stroke:rgba(255,255,255,.8)!important}
-.wtab{border-color:#0B0F14}
 .wichip,.wild>summary{background:#fff}
 /* landing composition */
 .land.ofc .lcol{gap:18px!important}

@@ -2521,3 +2521,25 @@ for u, b in packs.items():
 page = page[:m.start(2)] + json.dumps(packs, separators=(',', ':')) + page[m.end(2):]
 (HERE / 'index.html').write_text(page, encoding='utf8')
 print('index.html: ward information map,', len(WI_KEEP), 'layers')
+
+# ---------- 31. Ward page: the two views are one joined tab strip (Mridhula, 31 Dec 2026) ----------
+# "Public expenditure" and "Ward information" were two separate pills. Now the chosen tab is outlined and open
+# at the bottom, so it runs into the content below it; one line joins both. No sides or bottom on the content:
+# the works list further down belongs to the tab too. No wording changes.
+JOINED = [
+    ('.wtabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}',
+     '.wtabs{--wl:#A9ABA4;display:flex;margin:18px 0 16px}', 1),
+    ('.wtab{font:700 15px/1 var(--r);padding:13px 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}',
+     '.wtab{flex:1 1 0;min-width:0;min-height:50px;font:600 15px/1.2 var(--r);padding:12px 8px;text-align:center;border:1.5px solid transparent;'
+     'border-bottom-color:var(--wl);border-radius:0;background:transparent;color:#5C5F57;cursor:pointer}\n'
+     '.wtab:hover{color:var(--ink)}', 1),
+    ('.wtab[aria-selected="true"]{background:var(--ink);color:#fff}',
+     '.wtab[aria-selected="true"]{font-weight:700;color:var(--ink);border-color:var(--wl);border-bottom-color:transparent;border-radius:14px 14px 0 0}', 1),
+    ('.wtab{flex:1 1 auto;text-align:center}}', '}', 1),
+    ('\n.wtab{border-color:#0B0F14}\n', '\n', 1),
+]
+page = (HERE / 'index.html').read_text(encoding='utf8')
+for old_, new_, n_ in JOINED:
+    page = rep(old_, new_, n=n_, text=page)
+(HERE / 'index.html').write_text(page, encoding='utf8')
+print('index.html: joined ward tabs')
