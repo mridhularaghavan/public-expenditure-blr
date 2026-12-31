@@ -2576,10 +2576,13 @@ NUMBERED = ('#c .chd,#r>h2.uh,#b>h2.uh{border-bottom:1px solid #A9ABA4;padding-b
             + ''.join(f'{q}::before{{content:"{n}";content:"{n}" / ""}}'
                       for q, n in (('#c h2.uh', '01'), ('#r>h2.uh', '02'), ('#b>h2.uh', '03')))
             + '@media(max-width:700px){#c h2.uh,#r>h2.uh,#b>h2.uh{padding-left:36px!important}}')
+# Ward names in heavier letters (Mridhula, 31 Dec 2026). Our Elizeth font file has one light weight, so an outline
+# in the text's own colour thickens it. It changes no widths. If we get a real bold Elizeth, use that instead.
+HEAVY_NAME = '#a .wname h1{-webkit-text-stroke:.034em currentColor}#a .wname h1 .kn{-webkit-text-stroke:0}'
 for name in ('index.html', 'work.html', 'account.html', 'privacy.html'):
     pg = (HERE / name).read_text(encoding='utf8')
     pg = re.sub(r'<style id="look-css">.*?</style>\n', '', pg, flags=re.S)   # account and privacy are edited in place
-    css = CREAM + YELLOW_BAR + (CREAM_INDEX + NUMBERED if name == 'index.html' else '')
+    css = CREAM + YELLOW_BAR + (CREAM_INDEX + NUMBERED + HEAVY_NAME if name == 'index.html' else '')
     pg = rep('</head>', f'<style id="look-css">{css}</style>\n</head>', text=pg)
     (HERE / name).write_text(pg, encoding='utf8')
 print('4 pages: cream page, yellow top bar; ward sections numbered')
