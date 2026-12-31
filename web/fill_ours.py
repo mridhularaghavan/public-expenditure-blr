@@ -2553,3 +2553,33 @@ for name in ('index.html', 'work.html', 'account.html'):
     pg = re.sub(r'\b254, ?218, ?10\b', '248,206,79', pg)
     (HERE / name).write_text(pg, encoding='utf8')
 print('index.html, work.html, account.html: yellow #F8CE4F')
+
+# ---------- 33. Cream page, yellow top bar, numbered ward sections (Mridhula, 31 Dec 2026) ----------
+# Picked from raredays.com. How to undo each one: docs/design/DESIGN.md §2, "Colours before 31 Dec 2026".
+# The page is cream; cards, boxes, buttons and forms stay white. The bar's size, place and words do not change
+# (tests/test_top_bar.py). One style block, last in <head>, so taking a rule out here takes it off every page.
+CREAM = ('html,body,html.emb body{background:#FCFBF4!important}'
+         ':root{--bg:#FCFBF4!important}')
+YELLOW_BAR = ('.pnav{background:#F8CE4F!important;border-bottom:1px solid #0B0F14!important}'
+              '@media(max-width:760px){.pnl{background:#F8CE4F!important;border-bottom-color:#0B0F14!important}'
+              '.pnl li{border-top-color:rgba(11,15,20,.22)!important}}')
+CREAM_INDEX = ('.land,.land.ofc,#land,#a,.blk,.dash,.pin2,#r,#b,#d,.mapcol,.mapsticky,.mapsticky .sexp,.tt2 thead th,'
+               '.tt2 tbody tr[data-j] td,.tt2 tr.det td{background:#FCFBF4!important}'
+               '.tt2 tbody tr[data-j]:hover td,.tt2 tbody tr.hv td{background:#FBF3D6!important}'
+               '.tt2 tbody tr.on td{background:#FFF4B8!important}')
+# Number, then the heading, with a thin line under both. Drawn by CSS and silent to screen readers.
+NUMBERED = ('#c .chd,#r>h2.uh,#b>h2.uh{border-bottom:1px solid #A9ABA4;padding-bottom:14px!important;margin-bottom:18px!important}'
+            '#c .chd h2.uh{margin-bottom:0!important}'
+            '#c h2.uh,#r>h2.uh,#b>h2.uh{position:relative;padding-left:58px!important}'
+            '#c h2.uh::before,#r>h2.uh::before,#b>h2.uh::before{position:absolute;left:0;top:.32em;font:700 17px/1.2 var(--r);'
+            'font-variant-numeric:lining-nums tabular-nums;color:#5C5F57}'
+            + ''.join(f'{q}::before{{content:"{n}";content:"{n}" / ""}}'
+                      for q, n in (('#c h2.uh', '01'), ('#r>h2.uh', '02'), ('#b>h2.uh', '03')))
+            + '@media(max-width:700px){#c h2.uh,#r>h2.uh,#b>h2.uh{padding-left:36px!important}}')
+for name in ('index.html', 'work.html', 'account.html', 'privacy.html'):
+    pg = (HERE / name).read_text(encoding='utf8')
+    pg = re.sub(r'<style id="look-css">.*?</style>\n', '', pg, flags=re.S)   # account and privacy are edited in place
+    css = CREAM + YELLOW_BAR + (CREAM_INDEX + NUMBERED if name == 'index.html' else '')
+    pg = rep('</head>', f'<style id="look-css">{css}</style>\n</head>', text=pg)
+    (HERE / name).write_text(pg, encoding='utf8')
+print('4 pages: cream page, yellow top bar; ward sections numbered')

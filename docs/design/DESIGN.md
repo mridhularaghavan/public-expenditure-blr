@@ -36,11 +36,23 @@ Yellow is our colour.
 | `--pink` | `#E72463` | Link underline, warnings |
 | `--blue`, `--teal`, `--green`, `--mustard`, `--rose` | see `web/index.html` `:root` | Charts and map only |
 
-- White background. Light theme only.
+- Cream page background (`#FCFBF4`); cards, boxes, buttons and forms are white.
+  Light theme only.
 - Text stays black or grey. Other colours carry meaning in charts and maps.
 - Links: black text, pink underline.
 - No new colours without Mridhula's OK. (12 Dec: a teal money block was tried
   and removed.)
+
+### Colours before 31 Dec 2026 — how to go back
+Mridhula changed these on 31 Dec 2026, from raredays.com. To go back, edit
+`web/fill_ours.py` and run it.
+
+| What | Now | Before | Where to change it |
+|---|---|---|---|
+| Yellow | `#F8CE4F` | `#FEDA0A` | Section 32: swap the two codes. Also 248,206,79 → 254,218,10 |
+| Page background | cream `#FCFBF4` | white `#FFFFFF` | Section 33: remove `CREAM` and `CREAM_INDEX` |
+| Top bar | yellow | white `#FFFFFF`, thin grey line | Section 33: remove `YELLOW_BAR` |
+| Ward section headings | 01, 02, 03 and a thin line | no number, no line | Section 33: remove `NUMBERED` |
 
 ## 3. Type
 - **Text:** Raleway (Google Fonts), 400–800.
