@@ -70,60 +70,7 @@ def sectors(tp: set, text: str) -> list[str]:
     return out
 
 
-# The pilot missed 4 of 5: the Contract Data line breaks over two lines
-# ("for the whole | of the Works is 6 months") or uses a colon
-# ("for the whole of the Works: 9 Months from the Start Date"). Read it from
-# the joined text. Failing that, the bid-capacity formula prints
-# "N = Number of years prescribed for completion ... i.e. 9 months".
-INTENDED_JOINED = re.compile(
-    r"intended\s+completion\s+date\s+for\s+the\s+whole\s+of\s+the\s+works\s*(?:is|:|-)\s*", re.I)
-BID_CAPACITY_N = re.compile(
-    r"number\s+of\s+years\s+prescribed\s+for\s+completion\s+of\s+the\s+works[^.]{0,80}?i\.?\s*e\.?\s*", re.I)
-
-
-def _value_after(text: str, head: re.Pattern, label: str):
-    for m in head.finditer(text):
-        tail = text[m.end():m.end() + 60]
-        v = nit.VALUE.search(tail)
-        if v and v.start() <= 25:
-            n = v.group(1).lower()
-            n = int(n) if n.isdigit() else nit.WORDS[n]
-            if 0 < n <= 1000:
-                snip = f"[{label}] " + text[m.start():m.end() + v.end()][:300]
-                return v.group(0), n * nit.UNIT_DAYS[v.group(2).lower()], snip
-    return None
-
-
-def find_intended(lines: list[str]):
-    text = re.sub(r"\s+", " ", " ".join(lines))
-    return (_value_after(text, INTENDED_JOINED, "contract data")
-            or _value_after(text, BID_CAPACITY_N, "bid capacity N"))
-
-
-nit.find_intended = find_intended
-
-# The contract line wins over the looser heading look-ahead: in the pilot the
-# heading rule took "Three months" from an advance-loan clause.
-_find = nit.find
-
-
-def find_period_first(lines, head, look=25):
-    if head is nit.HEAD_PERIOD:
-        return find_intended(lines) or _find(lines, head, look)
-    return _find(lines, head, look)
-
-
-nit.find = find_period_first
-
-# Full run: one heading read took "30 days" from a price-adjustment clause.
-_usable = nit.usable_period
-
-
-def usable_period(r) -> bool:
-    return _usable(r) and not re.search(r"price\s+adjust", r["period"]["snippet"], re.I)
-
-
-nit.usable_period = usable_period
+# How the period is read: ped/tender_period.py (one rule, one place; 2 Jan 2027).
 
 
 def cmd_targets():
