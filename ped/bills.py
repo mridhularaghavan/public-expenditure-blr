@@ -30,8 +30,15 @@ AUG_OCT = REPO / "pipeline/pay_aug_oct26/site_bills_aug_oct26.json"
 # One row per bill; built by pipeline/pay_oct_nov26/site_bills_nov.py.
 NOV = REPO / "pipeline/pay_oct_nov26/site_bills_nov26.json"
 
-BATCHES = [PAYMENTS, AUG_OCT, NOV]
-BILLS_TO = "2026-11-30"
+# December 2026 bills, and every bill of the works new in December (Mridhula, 2 Jan 2027).
+# Built by pipeline/bills_month/site_bills.py, which takes the month.
+DEC = REPO / "pipeline/bills_month/2026-12/site_bills.json"
+
+BATCHES = [PAYMENTS, AUG_OCT, NOV, DEC]
+BILLS_TO = "2026-12-31"
+# New works, one folder per month: jobs.json (sector, ward map), state.json (papers read),
+# tender_links.json. Read by build_site.py and pipeline/export_doc_csvs.py.
+NEW_WORKS = [REPO / "pipeline/pay_nov26_new", REPO / "pipeline/bills_month/2026-12"]
 
 
 def load(columns: list[str]):

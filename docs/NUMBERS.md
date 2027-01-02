@@ -7,7 +7,7 @@ note to people outside must use these figures and these words.
   It recounts every number from its source file and stops if one has moved.
 - **A number here never changes silently.** It changes only when its source
   data changes, and then it gets a dated line in the change log below.
-- Last checked: **17 Dec 2026**. All numbers recounted.
+- Last checked: **2 Jan 2027**. All numbers recounted.
 
 ## Road jobs
 
@@ -199,29 +199,29 @@ Published 17 Nov 2026 on the Awarded works pages, each promise marked "Not yet c
 ## Money story on the older site's start page: payment categories, budget heads, who signed
 
 Added 10 Nov 2026. Base: every work on the public site, six sectors (roads,
-drains, water, streetlights, lakes, parks), bills to 30 Nov 2026. Built by
+drains, water, streetlights, lakes, parks), bills to 31 Dec 2026. Built by
 `build_site.py` into `data/site/meta.json` `story`. Not the 2,133 road base.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N12 | 9,248 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 30 Nov 2026 | `data/site/meta.json` |
-| N12a | 4,497 | Works on the public site (a job number, split in two where two ward maps use the same number), six sectors | same |
+| N12 | 9,538 | Rs crore gross paid in bills, all works on the public site (six sectors), bills to 31 Dec 2026 | `data/site/meta.json` |
+| N12a | 4,666 | Works on the public site (a job number, split in two where two ward maps use the same number), six sectors | same |
 | N12b | 2,283 | Rs crore paid under payment category “GOKN - Ward” (337 works) | of N12 |
-| N12c | 1,084 | Rs crore paid under payment category “Corp_GOK Fund” (283 works) | of N12 |
+| N12c | 1,094 | Rs crore paid under payment category “Corp_GOK Fund” (284 works) | of N12 |
 | N12d | 1,000 | Rs crore paid under payment category “GOK-Commissioner Discretionary Category” (175 works) | of N12 |
-| N12e | 804 | Rs crore paid under payment category “Corp_Corporation Fund” (1,408 works) | of N12 |
+| N12e | 859 | Rs crore paid under payment category “Corp_Corporation Fund” (1,429 works) | of N12 |
 | N12f | 778 | Rs crore paid under payment category “Amrutha Nagrothana” (200 works) | of N12 |
-| N12g | 304 | Rs crore paid under payment category “GBA_GOK CC Discretionary Category” (63 works) | of N12 |
-| N12h | 2,996 | Rs crore paid under payment categories outside the top six (3,037 works) | of N12 |
+| N12g | 355 | Rs crore paid under payment category “Category not printed” (the category is blank on the record we hold) (327 works) | of N12 |
+| N12h | 3,169 | Rs crore paid under payment categories outside the top six (3,054 works) | of N12 |
 | N12i | 67 | Payment categories printed on the bills of N12a | of N12a |
-| N12j | 4,306 | Rs crore paid from budget head P3877 (331 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12k | 1,510 | Rs crore paid from budget head P3879 (91 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12l | 587 | Rs crore paid from budget head P3726 (1,893 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12j | 4,308 | Rs crore paid from budget head P3877 (331 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12k | 1,514 | Rs crore paid from budget head P3879 (91 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12l | 588 | Rs crore paid from budget head P3726 (1,897 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12m | 354 | Rs crore paid from budget head P3867 (26 works). Counted bill by bill, so heads add up to N12 | of N12 |
 | N12n | 307 | Rs crore paid from budget head P2902 (64 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12o | 279 | Rs crore paid from budget head P3803 (99 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12p | 1,906 | Rs crore paid from budget heads outside the top six (1,993 works). Counted bill by bill, so heads add up to N12 | of N12 |
-| N12q | 70 | Budget heads printed on the bills of N12a | of N12a |
+| N12o | 281 | Rs crore paid from budget head P3803 (99 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12p | 2,187 | Rs crore paid from budget heads outside the top six (2,161 works). Counted bill by bill, so heads add up to N12 | of N12 |
+| N12q | 71 | Budget heads printed on the bills of N12a | of N12a |
 
 - Counted bill by bill. A work paid from two heads splits across them, so
   N12b–h and N12j–p each add up to N12 (the checker asserts it).
@@ -229,16 +229,16 @@ drains, water, streetlights, lakes, parks), bills to 30 Nov 2026. Built by
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N14 | 1,585 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
-| N14a | 486 | Works whose most senior sanction signer is: Commissioner | of N14 |
-| N14b | 397 | Works whose most senior sanction signer is: Executive Engineer | of N14 |
-| N14c | 285 | Works whose most senior sanction signer is: Chief Engineer | of N14 |
-| N14d | 99 | Works whose most senior sanction signer is: Chief Commissioner | of N14 |
-| N14e | 92 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
-| N14f | 77 | Works whose most senior sanction signer is: Not printed, or not readable | of N14 |
-| N14g | 69 | Works whose most senior sanction signer is: Administrator | of N14 |
-| N14h | 67 | Works whose most senior sanction signer is: State government | of N14 |
-| N14i | 13 | Works whose most senior sanction signer is: Superintending Engineer | of N14 |
+| N14 | 1,677 | Works with their own sanction order read. Roads: WO-1/WO-2 checked as this job's work. Other sectors: WO-2 | of N12a |
+| N14a | 515 | Works whose most senior sanction signer is: Commissioner | of N14 |
+| N14b | 414 | Works whose most senior sanction signer is: Executive Engineer | of N14 |
+| N14c | 295 | Works whose most senior sanction signer is: Chief Engineer | of N14 |
+| N14d | 125 | Works whose most senior sanction signer is: Chief Commissioner | of N14 |
+| N14e | 94 | Works whose most senior sanction signer is: Council or Standing Committee | of N14 |
+| N14f | 80 | Works whose most senior sanction signer is: Not printed, or not readable | of N14 |
+| N14g | 71 | Works whose most senior sanction signer is: Administrator | of N14 |
+| N14h | 68 | Works whose most senior sanction signer is: State government | of N14 |
+| N14i | 15 | Works whose most senior sanction signer is: Superintending Engineer | of N14 |
 
 - The signer is the title printed on the order, read by a model, grouped by
   a fixed word list (English and Kannada) in `build_site.py` `SIGNERS`. A
@@ -271,7 +271,7 @@ approvals count as not stated: they approve, they do not ask.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N15 | 2,194 | Road works on the site (a job number, split in two where two ward maps use the same number) | `data/site/meta.json` |
+| N15 | 2,425 | Road works on the site (a job number, split in two where two ward maps use the same number) | `data/site/meta.json` |
 | N15r | 566 | Road works with their own sanction order read | of N15 |
 | N15s | 330 | Of those, orders that say who asked for the work | of N15r |
 | N15a | 196 | Orders naming: An engineer inspected the site | of N15s |
@@ -317,18 +317,18 @@ read by a model from the speech (page and para as extracted). Not human-reviewed
 
 ## Parks money by budget head (older site's start page)
 
-Added 16 Nov 2026. Base: **park works on the site** (196), bills to 30 Nov 2026.
+Added 16 Nov 2026. Base: **park works on the site** (206), bills to 31 Dec 2026.
 This is **not** the 159-job parks list in `job_categories_v1.csv`. Built by
 `build_site.py` into `data/site/meta.json` `story.park_heads`. Counted bill by
 bill, so heads add up to N17.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N17 | 426 | Rs crore gross paid in bills, park works on the site | `data/site/meta.json` |
+| N17 | 435 | Rs crore gross paid in bills, park works on the site | `data/site/meta.json` |
 | N17a | 300 | Rs crore paid to park works from budget head P3877 Amrutha Nagarothana (38 works) | of N17 |
-| N17b | 60 | Rs crore paid to park works from budget head P3803 15th Finance Commission (22 works) | of N17 |
+| N17b | 61 | Rs crore paid to park works from budget head P3803 15th Finance Commission (22 works) | of N17 |
 | N17c | 27 | Rs crore paid to park works from budget head P3918 Brand Bengaluru – Green Bengaluru (30 works) | of N17 |
-| N17d | 39 | Rs crore paid to park works from the other 17 budget heads (106 works) | of N17 |
+| N17d | 48 | Rs crore paid to park works from the other 18 budget heads (117 works) | of N17 |
 | N17e | 30 | Park works paid from P3918, all with a 2024-25 job number | of N17c |
 
 - The ₹35 crore Brand Bengaluru allotment printed in the 2024-25 sanction
@@ -370,11 +370,11 @@ crosswalk `data/crosswalk/`, version xw-v2). Source: `data/site/work/*.json`.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| **N22** | **5,203** | Rs crore split between 2025 wards by area | of N12 (9,248) |
-| N22a | 4,005 | Rs crore paid by city-wide offices, not split between wards | of N12 |
+| **N22** | **5,374** | Rs crore split between 2025 wards by area | of N12 (9,538) |
+| N22a | 4,124 | Rs crore paid by city-wide offices, not split between wards | of N12 |
 | N22b | 40 | Rs crore with no ward we can use (part of an old ward outside today's city outline: 38; no ward map on the bill: 2) | of N12 |
-| N22c | 3,614 | Works that give money to at least one 2025 ward | of N12a (4,497) |
-| N22d | 877 | Works paid by city-wide offices | of N12a |
+| N22c | 3,777 | Works that give money to at least one 2025 ward | of N12a (4,666) |
+| N22d | 883 | Works paid by city-wide offices | of N12a |
 
 - N22 + N22a + N22b = N12, to the rupee (the checker asserts it).
 - N22 is an **estimate by area**. It does not show where a single work was done.
@@ -391,22 +391,22 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 
 | ID | Number | What it counts | Base |
 |---|---:|---|---|
-| N20 | 4,272 | Job numbers on the site | N20 − N20o of N1 |
+| N20 | 4,441 | Job numbers on the site | N20 − N20o of N1 |
 | N20a | 225 | Extra works: job numbers shown as two works, because two ward maps use the same number | N20 + N20a = N12a |
-| N20b | 2,307 | Works on the site: Roads (roads, footpaths, and mixed road packages that also include drains, lights or buildings) | of N12a |
-| N20c | 752 | Works on the site: Drains (storm-water drains and flood control, on their own) | of N12a |
-| N20d | 419 | Works on the site: Water supply (water supply and borewells) | of N12a |
-| N20e | 403 | Works on the site: Streetlights (streetlights, electrical works and signs) | of N12a |
-| N20f | 196 | Works on the site: Parks (parks, trees, landscaping and playgrounds) | of N12a |
-| N20g | 420 | Works on the site: Lakes (lakes and water bodies, such as temple tanks) | of N12a |
-| N20h | 6,143 | Rs crore paid, works on the site: Roads | of N12 |
-| N20i | 1,856 | Rs crore paid, works on the site: Drains | of N12 |
-| N20j | 253 | Rs crore paid, works on the site: Water supply | of N12 |
-| N20k | 177 | Rs crore paid, works on the site: Streetlights | of N12 |
-| N20l | 426 | Rs crore paid, works on the site: Parks (= N17) | of N12 |
-| N20m | 394 | Rs crore paid, works on the site: Lakes | of N12 |
+| N20b | 2,425 | Works on the site: Roads (roads, footpaths, and mixed road packages that also include drains, lights or buildings) | of N12a |
+| N20c | 767 | Works on the site: Drains (storm-water drains and flood control, on their own) | of N12a |
+| N20d | 430 | Works on the site: Water supply (water supply and borewells) | of N12a |
+| N20e | 415 | Works on the site: Streetlights (streetlights, electrical works and signs) | of N12a |
+| N20f | 206 | Works on the site: Parks (parks, trees, landscaping and playgrounds) | of N12a |
+| N20g | 423 | Works on the site: Lakes (lakes and water bodies, such as temple tanks) | of N12a |
+| N20h | 6,350 | Rs crore paid, works on the site: Roads | of N12 |
+| N20i | 1,915 | Rs crore paid, works on the site: Drains | of N12 |
+| N20j | 259 | Rs crore paid, works on the site: Water supply | of N12 |
+| N20k | 182 | Rs crore paid, works on the site: Streetlights | of N12 |
+| N20l | 435 | Rs crore paid, works on the site: Parks (= N17) | of N12 |
+| N20m | 397 | Rs crore paid, works on the site: Lakes | of N12 |
 | N20n | 150 | Rs crore paid to the other work of a shared job number, where that work is off the site | outside N12 |
-| N20o | 251 | Job numbers on the site that are not in N1: works first paid 1–30 Nov 2026 (job years 2022-23 to 2026-27) | of N20 |
+| N20o | 420 | Job numbers on the site that are not in N1: works first paid 1 Nov – 31 Dec 2026 (job years 2022-23 to 2026-27) | of N20 |
 | N21 | 560 | Job numbers not on the site (sectors not read yet) | of N1 |
 | N21r | 619 | Rs crore paid to those jobs | outside N12 |
 | N21a | 305 | Jobs not on the site: Buildings and public facilities | of N21 |
@@ -423,7 +423,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 | N21l | 16 | Rs crore, jobs not on the site: Consultancy and surveys | of N21r |
 
 - Jobs: N20 − N20o + N21 = N1 (4,272 − 251 + 560 = 4,581).
-- Money: N12 + N20n + N21r = Rs 9,356 crore paid to all 4,581 jobs, **bills to 31 Jul 2026** (8,586 + 150 + 619 = 9,355, rounding). This sum uses N12 as it stood then (8,586), not today's N12 (8,936). Since 25 Nov 2026, N12 and N20h–m also hold Rs 350 crore of Aug–Oct 2026 bills on works already on the site; since 17 Dec 2026 also Rs 60 crore of Nov 2026 bills on those works and Rs 261 crore on the N20o works. N20n and N21r stay at bills to 31 Jul 2026.
+- Money: N12 + N20n + N21r = Rs 9,356 crore paid to all 4,581 jobs, **bills to 31 Jul 2026** (8,586 + 150 + 619 = 9,355, rounding). This sum uses N12 as it stood then (8,586), not today's N12 (8,936). Since 25 Nov 2026, N12 and N20h–m also hold Rs 350 crore of Aug–Oct 2026 bills on works already on the site; since 17 Dec 2026 also Rs 60 crore of Nov 2026 bills on those works and Rs 261 crore on the works new in November; since 2 Jan 2027 also Rs 71 crore of Dec 2026 bills on works on the site and Rs 219 crore on the 169 works new in December. N20n and N21r stay at bills to 31 Jul 2026.
 - Rs crore per row is rounded, so rows may differ from the total by 1.
 
 ## How to quote
@@ -436,6 +436,7 @@ hand fixes in `data/lists/sector_overrides.csv`. Bills to 31 Jul 2026.
 
 | Date | Change | Why |
 |---|---|---|
+| 2 Jan 2027 | N12 9,248 → 9,538, N12a 4,497 → 4,666, N12c 1,084 → 1,094, N12e 804 → 859, N12g 304 → 355 (now “Category not printed”; was GBA_GOK CC Discretionary Category), N12h 2,996 → 3,169, N12j 4,306 → 4,308, N12k 1,510 → 1,514, N12l 587 → 588, N12o 279 → 281, N12p 1,906 → 2,187 (now “65 other”), N12q 70 → 71, N14 1,585 → 1,677, N14a 486 → 515, N14b 397 → 414, N14c 285 → 295, N14d 99 → 125, N14e 92 → 94, N14f 77 → 80, N14g 69 → 71, N14h 67 → 68, N14i 13 → 15, N15 2,307 → 2,425, N17 426 → 435, N17b 60 → 61, N17d 39 → 48 (now 18 other heads), N22 5,203 → 5,374, N22a 4,005 → 4,124, N22c 3,614 → 3,777, N22d 877 → 883, N20 4,272 → 4,441, N20b 2,307 → 2,425, N20c 752 → 767, N20d 419 → 430, N20e 403 → 415, N20f 196 → 206, N20g 420 → 423, N20h 6,143 → 6,350, N20i 1,856 → 1,915, N20j 253 → 259, N20k 177 → 182, N20l 426 → 435, N20m 394 → 397, N20o 251 → 420. Source data changed: bills 1–31 Dec 2026 (IFMS citizen page, pulled 2 Jan 2027; 3 bills it missed from Vonter's copy) added for works on the site (103 bills, Rs 71 cr), plus 169 works first paid in December in the six sectors, job years 2022-23 to 2026-27 (188 bills, Rs 219 cr, of which 13 bills, Rs 44 cr, were paid before December; papers read 2 Jan 2027). 13 bills held out (Rs 19 cr): another work shares the job number. The citizen page prints no payment category or budget head, so N12g is now “Category not printed”. 20 works' sectors decided by Mridhula after a second AI check. N1–N11, N15r–s, N18–N19, N21, N22b unchanged | Mridhula: add December and rebuild, 2 Jan 2027 |
 | 17 Dec 2026 | N12 8,927 → 9,248, N12a 4,246 → 4,497, N12c 1,080 → 1,084, N12e now Corp_Corporation Fund 804 (was Amrutha Nagrothana 778), N12f now Amrutha Nagrothana 778 (was Corp_Corporation Fund 720), N12g 301 → 304, N12h 2,764 → 2,996 (now "61 other"), N12i 59 → 67, N12j 4,274 → 4,306, N12k 1,472 → 1,510, N12l 574 → 587, N12o 270 → 279, N12p 1,676 → 1,906 (now "64 other"), N12q 64 → 70, N14 1,509 → 1,585, N14a 475 → 486, N14b 382 → 397, N14c 259 → 285, N14d 96 → 99, N14e 81 → 92, N14f 71 → 77, N14g now Administrator 69 (was State government 67), N14h now State government 67 (was Administrator 66), N14i 12 → 13, N15 2,194 → 2,307, N17 401 → 426, N17a 299 → 300, N17b 51 → 60, N17c 23 → 27, N17d 28 → 39 (now 17 other heads), N17e 27 → 30, N20 4,021 → 4,272, N20b 2,194 → 2,307, N20c 719 → 752, N20d 416 → 419, N20e 381 → 403, N20f 174 → 196, N20g 362 → 420, N20h 5,973 → 6,143, N20i 1,763 → 1,856, N20j 252 → 253, N20k 169 → 177, N20l 401 → 426, N20m 367 → 394, N22 5,020 → 5,203, N22a 3,867 → 4,005, N22c 3,431 → 3,614, N22d 809 → 877. Added N20o 251. Source data changed: bills 1–30 Nov 2026 (Vonter's payments copy, one row per bill; pulled 16 Dec 2026) added for works on the site (105 bills, Rs 60 cr), plus 251 works first paid in November in the six sectors, job years 2022-23 to 2026-27 (290 bills, Rs 261 cr; papers read 17 Dec 2026). 7 bills held out (Rs 3 cr): another work shares the job number. Works with job numbers before 2022-23 stay out. Sums fixed so nothing else moves: N6 counts only the 2,133 v1 road jobs; N20n takes the November bills back out; N1 = N20 − N20o + N21. N1, N2–N11, N15r–s, N18–N19, N21, N22b unchanged | Mridhula: bring the new works onto the site, 17 Dec 2026 |
 | 16 Dec 2026 | N12 8,936 → 8,927. 12 bills on 11 works were counted twice (₹8.80 cr). BBMP paid them in two parts (75%, then the rest); the Aug–Oct additions listed each again at its full amount on the later date. Also moved: N12h 2,773 → 2,764, N12j 4,281 → 4,274, N12n 308 → 307, N12p 1,677 → 1,676, N20h 5,982 → 5,973, N22 5,027 → 5,020, N22a 3,869 → 3,867. Now held out in `pipeline/pay_aug_oct26/site_bills.py`. Each work's History box says so | Found by comparing with Vonter's payments copy (one row per bill). Approved by Mridhula, 16 Dec 2026 |
 | 12 Dec 2026 | No number changed. Notes only: crosswalk named xw-v2 in the N22 section; the 9,356 sum says it uses N12 at bills to 31 Jul; "start page" sections marked as the older site's; folder name `public-expenditure` | Doc clean-up against the live site. Approved by Mridhula, 12 Dec 2026 |

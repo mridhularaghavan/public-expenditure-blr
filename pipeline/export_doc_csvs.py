@@ -36,6 +36,7 @@ PIPE = Path(__file__).resolve().parent
 MAP = PIPE.parent
 sys.path.append(str(Path(__file__).resolve().parents[1]))  # repo, for ped.config
 from ped import config, corrections  # noqa: E402
+from ped.bills import NEW_WORKS  # noqa: E402
 TOP = config.DATA_DIR
 OUT = MAP / "data" / "lists" / "extracted"
 ROAD_LIST = MAP / "data" / "lists" / "road_job_list_v1.csv"
@@ -72,18 +73,16 @@ GAP_LINKS = PIPE / "bills_gap" / "tender_links_bills_gap.json"
 GAP_READ_BY = "model, bills-file run (17 Nov 2026)"
 # New works paid in November 2026 (Mridhula, 17 Dec 2026): their road jobs join
 # the export, read by the same runner as the bills-file run.
-NEW_DIR = PIPE / "pay_nov26_new"
-NEW_STATE = NEW_DIR / "state.json"
-NEW_READ_BY = "model, new works run (17 Dec 2026)"
-BILLS_RUNS = ((GAP_STATE, GAP_READ_BY), (NEW_STATE, NEW_READ_BY))
+# December 2026 joined on 2 Jan 2027; the folders are listed once, in ped/bills.py.
+NEW_READ_BY = {"pay_nov26_new": "model, new works run (17 Dec 2026)",
+               "2026-12": "model, December bills run (2 Jan 2027)"}
+BILLS_RUNS = ((GAP_STATE, GAP_READ_BY), *((d / "state.json", NEW_READ_BY[d.name]) for d in NEW_WORKS))
 
 
 def new_road_jobs() -> dict[str, str]:
     """{job: bill descriptions} for the new road works (job year 2022-23 on)."""
-    p = NEW_DIR / "jobs.json"
-    if not p.exists():
-        return {}
-    return {j["job_number"]: j["descriptions"] for j in json.loads(p.read_text())["jobs"]
+    return {j["job_number"]: j["descriptions"] for d in NEW_WORKS
+            for j in json.loads((d / "jobs.json").read_text())["jobs"]
             if j["in_scope"] and j["sector"] == "roads"}
 
 
@@ -112,9 +111,10 @@ def gap_tender_links() -> dict[str, list[dict]]:
     """Tender links from the bills-file run's WO-6 and WO-7. Same rule and
     confidence as wo6_tender_links (KPPP winner vs signed contractor)."""
     links = wo6_tender_links(GAP_STATE, ("WO-6", "WO-7"), GAP_LINKS, label=True)
-    for job, v in wo6_tender_links(NEW_STATE, ("WO-6", "WO-7"), NEW_DIR / "tender_links.json",
-                                   label=True).items():
-        links.setdefault(job, v)
+    for d in NEW_WORKS:          # all sectors; build_site.py reads the files for the rest
+        for job, v in wo6_tender_links(d / "state.json", ("WO-6", "WO-7"), d / "tender_links.json",
+                                       label=True).items():
+            links.setdefault(job, v)
     return links
 
 
@@ -167,6 +167,7 @@ def wo6_tender_links(state_path: Path = PIPE / "cc_wo6_all" / "state.json",
         if label:
             paper += ", bills-file run"
         tn = (d.get("tender_number") or "").replace(" ", "")
+        tn = re.sub(r"WORK-INDENT", "WORK_INDENT", tn)   # some papers print a hyphen (2 Jan 2027)
         ind = str(d.get("work_indent") or "").strip()
         if not ind.isdigit():
             m = re.search(r"INDENT\s*(\d+)", tn, re.I)
@@ -368,7 +369,7 @@ CC_FIELDS = ["filename", "url", "document_type", "job_number_on_page", "work_nam
 
 def completion(jobs) -> dict:
     out, seen = defaultdict(list), set()
-    for p in ("cc_wo6_all", "cc", "scale_cc", "bills_gap", "pay_nov26_new"):
+    for p in ("cc_wo6_all", "cc", "scale_cc", "bills_gap", *NEW_WORKS):   # a full path replaces PIPE
         for r in json.loads((PIPE / p / "state.json").read_text()).values():
             if r.get("slot", "WB-CC") != "WB-CC":
                 continue

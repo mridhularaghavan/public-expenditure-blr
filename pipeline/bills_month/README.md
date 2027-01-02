@@ -51,3 +51,13 @@ wait an hour, then run step 4 again.
 - No late November bills. One November bill is no longer listed by BBMP.
 - Working counts for this run, not `NUMBERS.md` figures. Nothing here feeds the
   site until the papers are read and the site is rebuilt.
+
+## After the papers are read (December 2026, done 2 Jan 2027)
+1. `pipeline/sector_check/run.py <month>`; decide the doubtful ones in `data/lists/sector_overrides.csv`.
+2. `kit.py <month> sort` again (applies those decisions), then `site_bills.py <month>`.
+3. `kit.py <month> extra`: papers of bills that came from Vonter's copy; read them too.
+4. Add the month to `BATCHES`, `BILLS_TO` and `NEW_WORKS` in `ped/bills.py`. The build and the exports read them there.
+5. `pipeline/export_doc_csvs.py`, `python3 -m ped.build`, then the team files and `NUMBERS.md`.
+
+December: 291 bills, Rs 2,899,695,554, on 78 works already on the site and 169 new ones. 900 papers
+listed, 686 read, 214 copies of papers already read, 0 missing.

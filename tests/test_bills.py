@@ -43,6 +43,7 @@ def test_signed_in_copy_is_the_same_file():
 
 def test_every_batch_on_disk_is_in_the_one_list():
     on_disk = {p for p in ROOT.glob("pipeline/*/site_bills_*.json") if "held" not in p.name}
+    on_disk |= set(ROOT.glob("pipeline/bills_month/*/site_bills.json"))      # one folder per month since Dec 2026
     assert on_disk == {p for p in bills.BATCHES if p.suffix == ".json"}, "add the new batch to ped/bills.py"
 
 

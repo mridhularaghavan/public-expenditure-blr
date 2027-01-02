@@ -90,14 +90,14 @@ TENDERS_COPY = "2026-11-01"
 TENDERS_CHECKED_TO = "2026-11-08"
 # Upcoming works (coming.json) read a newer copy since 16 Dec 2026 (Mridhula's yes).
 # Past works and B-SMILE (NUMBERS.md N13) stay on the 1 Nov copy above.
-COMING_TENDERS = config.DATA_DIR / "data/tenders_2026-12-16.parquet"   # Tendersir copy as of 15 Dec 2026
-COMING_COPY = "2026-12-16"
-COMING_AWARDS_TO = "2026-12-15"
-COMING_WINDOW = "awarded 1 Apr - 15 Dec 2026"   # since the financial year began (Mridhula, 16 Dec 2026)
+COMING_TENDERS = config.DATA_DIR / "data/tenders_2027-01-02.parquet"   # Tendersir copy, awards to 1 Jan 2027
+COMING_COPY = "2027-01-02"
+COMING_AWARDS_TO = "2027-01-01"
+COMING_WINDOW = "awarded 1 Apr 2026 - 1 Jan 2027"   # since the financial year began (Mridhula, 16 Dec 2026)
 EXTRACTED = HERE / "data/lists/extracted"
 DELIVERY = HERE / "pipeline/delivery/delivery.json"
 PARKS = HERE / "pipeline/parks_lakes"
-NEW_WORKS = HERE / "pipeline/pay_nov26_new"                     # jobs.json, state.json (17 Dec 2026)
+NEW_WORKS = bills.NEW_WORKS                                     # one folder per month, listed in ped/bills.py
 BILLS_TO = bills.BILLS_TO
 SECTORS_NEXT = HERE / "pipeline/sectors_next"
 SECTOR_LIST = sectors.SECTOR_LIST
@@ -105,7 +105,7 @@ SECTOR_LIST = sectors.SECTOR_LIST
 # The rule lists are frozen; fixes go here. Found 10 Nov 2026: the parks
 # rule fired on "garden" in place names.
 SECTOR_OVERRIDES = sectors.OVERRIDES   # read by sectors.overrides()
-AWARDED = HERE / "pipeline/nit_period_awarded_dec26"   # was nit_period_awarded (1 Nov copy) until 16 Dec 2026
+AWARDED = HERE / "pipeline/awarded_tenders/2027-01-02"   # targets.json; was nit_period_awarded_dec26 until 2 Jan 2027
 PERIODS = HERE / "pipeline/awarded_tenders/2027-01-02/tender_periods.json"   # time allowed, read again 2 Jan 2027 (ped/tender_period.py)
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = HERE / "data/boundaries/opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
@@ -471,7 +471,7 @@ def main():
                         "category": j["category"], "ward_scheme": j["ward_scheme"],
                         "ward_number": j["ward_number"], "ward_name": j["ward_name"], "zone": None,
                         "key_warning": j["key_warning"] or None, "descriptions": j["descriptions"]}
-                       for j in json.loads((NEW_WORKS / "jobs.json").read_text())["jobs"]
+                       for d in NEW_WORKS for j in json.loads((d / "jobs.json").read_text())["jobs"]
                        if j["in_scope"] and j["sector"] in sectors.SITE_SECTORS])
     nw = nw[~nw.job_number.isin(set(jl.job_number) | held)]
     jl = pd.concat([jl, nw], ignore_index=True)
@@ -535,11 +535,13 @@ def main():
     pstate = defaultdict(list)
     # Drains, streetlights and water (pipeline/sectors_next) use the same
     # prompts, loop and file shapes as parks and lakes, so they merge here.
-    for src in (PARKS, SECTORS_NEXT, NEW_WORKS):   # NEW_WORKS: new works paid in Nov 2026 (17 Dec 2026)
+    for src in (PARKS, SECTORS_NEXT, *NEW_WORKS):   # NEW_WORKS: new works, one folder per month
         for v in json.loads((src / "state.json").read_text()).values():
             if v.get("read") == "ok" and v.get("doc"):
                 pstate[v["job"]].append(v)
-    plinks = {**json.loads((SECTORS_NEXT / "tender_links.json").read_text()),
+    # New works' links were used for roads only until 2 Jan 2027 (Horamavu lake had none).
+    plinks = {**{j: v for d in NEW_WORKS for j, v in json.loads((d / "tender_links.json").read_text()).items()},
+              **json.loads((SECTORS_NEXT / "tender_links.json").read_text()),
               **json.loads((PARKS / "tender_links.json").read_text())}
     lakes = json.loads((PARKS / "lakes.json").read_text())
     lake_of = {j: L["name"] for L in lakes["lakes"] for j in L["jobs"]}
@@ -999,10 +1001,10 @@ def main():
             "learn": learn, **answer_facts(works), "pace": pace_facts(works),
             "story": {**story_facts(works, money_rows, signed),
                       "promises": promise_facts(), "bsmile": bsmile_facts(tn)},
-            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026; IFMS citizen page, bills 1 Aug - 31 Oct 2026 (pulled 16 Nov 2026), existing works only; IFMS bills 1 - 30 Nov 2026 and every bill of the new works (Vonter's copy, 5 Dec 2026)",
-                        "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1 + new works paid in Nov 2026 (pipeline/pay_nov26_new)",
+            "sources": {"bills": "BBMP IFMS payments, bills to 31 Jul 2026; IFMS citizen page, bills 1 Aug - 31 Oct 2026 (pulled 16 Nov 2026), existing works only; IFMS bills 1 - 30 Nov 2026 and every bill of the new works (Vonter's copy, 5 Dec 2026); IFMS citizen page, bills 1 - 31 Dec 2026 and every bill of the works new in December (pulled 2 Jan 2027)",
+                        "job list": "road_job_list_v1 (frozen 28 Oct 2026) + job_categories_v1 + new works paid in Nov 2026 (pipeline/pay_nov26_new) and Dec 2026 (pipeline/bills_month/2026-12)",
                         "documents": "BBMP IFMS uploaded documents, read by a model",
-                        "tenders": "Tendersir copy of KPPP: 16 Dec 2026 (awards to 15 Dec) for upcoming works; 1 Nov 2026 for past works and B-SMILE; tender files from KPPP",
+                        "tenders": "Tendersir copy of KPPP: 2 Jan 2027 (awards to 1 Jan) for upcoming works; 1 Nov 2026 for past works and B-SMILE; tender files from KPPP",
                         "wards": "GBA 369 wards (OpenCity 2025); old wards 198/243/225 by area overlap"}}
     assert meta["story"]["categories"]["total_rs"] == city_paid == meta["story"]["heads"]["total_rs"], "money story must add up to city paid"
     dump(OUT / "meta.json", meta)

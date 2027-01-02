@@ -94,44 +94,44 @@ EXPECTED.update({"N11k promises with verdict set by hand": 155,
 # N12-N14: the start page's money story (10 Nov 2026), counted from the built
 # site data, and B-SMILE tenders, counted from the tender table.
 EXPECTED.update({
-    "N12 Rs crore gross paid, works on the site": 9248,
-    "N12a works on the site": 4497,
+    "N12 Rs crore gross paid, works on the site": 9538,
+    "N12a works on the site": 4666,
     "N12b Rs crore by payment category: GOKN - Ward": 2283,
-    "N12c Rs crore by payment category: Corp_GOK Fund": 1084,
+    "N12c Rs crore by payment category: Corp_GOK Fund": 1094,
     "N12d Rs crore by payment category: GOK-Commissioner Discretionary Category": 1000,
-    "N12e Rs crore by payment category: Corp_Corporation Fund": 804,
+    "N12e Rs crore by payment category: Corp_Corporation Fund": 859,
     "N12f Rs crore by payment category: Amrutha Nagrothana": 778,
-    "N12g Rs crore by payment category: GBA_GOK CC Discretionary Category": 304,
-    "N12h Rs crore by payment category: 61 other": 2996,
+    "N12g Rs crore by payment category: Category not printed": 355,
+    "N12h Rs crore by payment category: 61 other": 3169,
     "N12i payment categories on site bills": 67,
-    "N12j Rs crore by budget head: P3877": 4306,
-    "N12k Rs crore by budget head: P3879": 1510,
-    "N12l Rs crore by budget head: P3726": 587,
+    "N12j Rs crore by budget head: P3877": 4308,
+    "N12k Rs crore by budget head: P3879": 1514,
+    "N12l Rs crore by budget head: P3726": 588,
     "N12m Rs crore by budget head: P3867": 354,
     "N12n Rs crore by budget head: P2902": 307,
-    "N12o Rs crore by budget head: P3803": 279,
-    "N12p Rs crore by budget head: 64 other": 1906,
-    "N12q budget heads on site bills": 70,
+    "N12o Rs crore by budget head: P3803": 281,
+    "N12p Rs crore by budget head: 65 other": 2187,
+    "N12q budget heads on site bills": 71,
     "N13 B-SMILE tenders on KPPP, to 1 Nov 2026": 76,
     "N13a B-SMILE tenders awarded": 3,
     "N13b B-SMILE tenders recalled": 17,
-    "N14 works with their own sanction order read": 1585,
-    "N14a most senior sanction signer: Commissioner": 486,
-    "N14b most senior sanction signer: Executive Engineer": 397,
-    "N14c most senior sanction signer: Chief Engineer": 285,
-    "N14d most senior sanction signer: Chief Commissioner": 99,
-    "N14e most senior sanction signer: Council or Standing Committee": 92,
-    "N14f most senior sanction signer: Not printed, or not readable": 77,
-    "N14g most senior sanction signer: Administrator": 69,
-    "N14h most senior sanction signer: State government": 67,
-    "N14i most senior sanction signer: Superintending Engineer": 13,
+    "N14 works with their own sanction order read": 1677,
+    "N14a most senior sanction signer: Commissioner": 515,
+    "N14b most senior sanction signer: Executive Engineer": 414,
+    "N14c most senior sanction signer: Chief Engineer": 295,
+    "N14d most senior sanction signer: Chief Commissioner": 125,
+    "N14e most senior sanction signer: Council or Standing Committee": 94,
+    "N14f most senior sanction signer: Not printed, or not readable": 80,
+    "N14g most senior sanction signer: Administrator": 71,
+    "N14h most senior sanction signer: State government": 68,
+    "N14i most senior sanction signer: Superintending Engineer": 15,
 })
 
 # N15: who asked for a road work, as its sanction order says (start page,
 # 10 Nov 2026). Base: road works on the site (job number, split by ward map where shared), not N2.
 N15_SOURCES = [('a', 'An engineer inspected the site', 196), ('b', 'Other', 0), ('c', 'State government order', 91), ('d', 'Council or standing committee', 3), ('e', 'Minister', 50), ('f', 'MLA', 52), ('g', 'Corporator', 0), ('h', "Citizens or residents' association", 0), ('i', 'Mayor', 1)]
 EXPECTED.update({
-    "N15 road works on the site": 2307,
+    "N15 road works on the site": 2425,
     "N15r road works with their own sanction order read": 566,
     "N15s of which the order says who asked": 330,
     **{f"N15{i} orders naming: {lab}": n for i, lab, n in N15_SOURCES},
@@ -139,11 +139,11 @@ EXPECTED.update({
 
 # N17: park works on the site by budget head (16 Nov 2026), from meta.json story.park_heads.
 EXPECTED.update({
-    "N17 Rs crore gross paid, park works on the site": 426,
+    "N17 Rs crore gross paid, park works on the site": 435,
     "N17a Rs crore, park works, budget head: P3877": 300,
-    "N17b Rs crore, park works, budget head: P3803": 60,
+    "N17b Rs crore, park works, budget head: P3803": 61,
     "N17c Rs crore, park works, budget head: P3918": 27,
-    "N17d Rs crore, park works, budget head: 17 other": 39,
+    "N17d Rs crore, park works, budget head: 18 other": 48,
     "N17e park works paid from P3918, all with a 2024-25 job number": 30,
 })
 
@@ -165,11 +165,11 @@ EXPECTED.update({
 # N22: where the money goes on the live site (ward pages), 11 Dec 2026.
 # ped/allocation.py on data/site/work/*.json: every rupee of N12 in one of three places.
 EXPECTED.update({
-    "N22 Rs crore split between 2025 wards by area": 5203,
-    "N22a Rs crore paid by city-wide offices, not split between wards": 4005,
+    "N22 Rs crore split between 2025 wards by area": 5374,
+    "N22a Rs crore paid by city-wide offices, not split between wards": 4124,
     "N22b Rs crore with no ward we can use": 40,
-    "N22c works that give money to at least one 2025 ward": 3614,
-    "N22d works paid by city-wide offices": 877,
+    "N22c works that give money to at least one 2025 ward": 3777,
+    "N22d works paid by city-wide offices": 883,
 })
 
 
@@ -192,15 +192,15 @@ EXPECTED.update({f"{i} {corp} per ward, rupees (p{pg}, para {para})": rs for i, 
 
 
 # N20/N21: the 4,581 jobs (N1) against the site (N12a, N12), by sector (20 Nov 2026, demo slide).
-N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2307, 6143), ('N20c', 'N20i', 'drains', 'Drains', 752, 1856), ('N20d', 'N20j', 'water', 'Water supply', 419, 253), ('N20e', 'N20k', 'streetlights', 'Streetlights', 403, 177), ('N20f', 'N20l', 'parks', 'Parks', 196, 426), ('N20g', 'N20m', 'lakes', 'Lakes', 420, 394)]
+N20_SECTORS = [('N20b', 'N20h', 'roads', 'Roads', 2425, 6350), ('N20c', 'N20i', 'drains', 'Drains', 767, 1915), ('N20d', 'N20j', 'water', 'Water supply', 430, 259), ('N20e', 'N20k', 'streetlights', 'Streetlights', 415, 182), ('N20f', 'N20l', 'parks', 'Parks', 206, 435), ('N20g', 'N20m', 'lakes', 'Lakes', 423, 397)]
 N21_CATS = [('N21a', 'N21g', 'Buildings and public facilities', 'Buildings and public facilities', 305, 442), ('N21b', 'N21h', 'Labour, vehicles and operations', 'Labour, vehicles and operations', 97, 33), ('N21c', 'N21i', 'Other or unclear', 'Other or unclear', 72, 53), ('N21d', 'N21j', 'Waste, sanitation and debris', 'Waste, sanitation and debris', 65, 38), ('N21e', 'N21k', 'Roads and footpaths (not in v1 road list)', 'Road work the v1 list missed', 19, 37), ('N21f', 'N21l', 'Consultancy and surveys', 'Consultancy and surveys', 2, 16)]
 EXPECTED.update({
-    "N20 job numbers on the site": 4272,
+    "N20 job numbers on the site": 4441,
     "N20a extra works: job numbers shown as two works": 225,
     **{f"{a} works on the site: {lab}": w for a, _, _, lab, w, _ in N20_SECTORS},
     **{f"{b} Rs crore, works on the site: {lab}": cr for _, b, _, lab, _, cr in N20_SECTORS},
     "N20n Rs crore, other half of shared job numbers, off the site": 150,
-    "N20o job numbers on the site that are not in N1 (first paid Nov 2026)": 251,
+    "N20o job numbers on the site that are not in N1 (first paid Nov or Dec 2026)": 420,
     "N21 job numbers not on the site": 560,
     "N21r Rs crore paid to job numbers not on the site": 619,
     **{f"{a} jobs not on the site: {lab}": j for a, _, _, lab, j, _ in N21_CATS},
@@ -401,9 +401,12 @@ def count() -> dict[str, int]:
     # of the works new in November (none of them is in the sector list).
     nv = MAP / "pipeline" / "pay_oct_nov26" / "site_bills_nov26.json"
     nv = sum(int(b["gross_amount"]) for b in json.loads(nv.read_text()) if b["job_number"] in on) if nv.exists() else 0
+    # And the December 2026 bills (2 Jan 2027): on site works, and every bill of the works new in December.
+    dc = json.loads((MAP / "pipeline" / "bills_month" / "2026-12" / "site_bills.json").read_text())
+    nv += sum(int(b["gross_amount"]) for b in dc if b["job_number"] in on)
     c["N20n Rs crore, other half of shared job numbers, off the site"] = round((sl[sl.job_number.isin(on)].p.sum() - (w5.paid_rs.sum() - ao - nv)) / 1e7)
     # Job numbers on the site that are not in N1: works first paid after 31 Jul 2026 (17 Dec 2026).
-    c["N20o job numbers on the site that are not in N1 (first paid Nov 2026)"] = len(on - set(sl.job_number))
+    c["N20o job numbers on the site that are not in N1 (first paid Nov or Dec 2026)"] = len(on - set(sl.job_number))
     off = sl[~sl.job_number.isin(on)].copy()
     off["cat"] = [ov.get(j, s) for j, s in zip(off.job_number, off.primary_sector)]
     c["N21 job numbers not on the site"] = len(off)
@@ -438,7 +441,7 @@ def main():
     assert got["N18a of which the order records a reason"] <= got["N18 sanction orders read that are the job's own work"]
     assert got["N18j road jobs these orders cover"] <= got["N2 road jobs"]
     assert got["N19 road jobs whose bills name a city-wide office, not a ward"] <= got["N2 road jobs"]
-    assert got["N20 job numbers on the site"] - got["N20o job numbers on the site that are not in N1 (first paid Nov 2026)"] + got["N21 job numbers not on the site"] == got["N1 job numbers in payments, FY 2023-26"], "N20 - N20o + N21 must equal N1"
+    assert got["N20 job numbers on the site"] - got["N20o job numbers on the site that are not in N1 (first paid Nov or Dec 2026)"] + got["N21 job numbers not on the site"] == got["N1 job numbers in payments, FY 2023-26"], "N20 - N20o + N21 must equal N1"
     assert got["N20 job numbers on the site"] + got["N20a extra works: job numbers shown as two works"] == got["N12a works on the site"]
     assert not got["_N21 cats"], f"N21 misses categories: {got['_N21 cats']}"
     assert len(set(got["_N22 total_rs"])) == 1, "N22, N22a and N22b must add up to N12 to the rupee"

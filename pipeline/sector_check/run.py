@@ -28,7 +28,7 @@ def load(name):
     if name == "known":
         return json.loads((HERE / "known.json").read_text())
     jobs = json.loads((HERE.parent / f"bills_month/{name}/jobs.json").read_text())["jobs"]
-    return [dict(id=j["job_number"], title=j["descriptions"], ours=j["sector"], rs=j["month_gross_rs"])
+    return [dict(id=j["job_number"], title=j["descriptions"], ours=j.get("sector_by_rules", j["sector"]), rs=j["month_gross_rs"])
             for j in jobs if j["in_scope"]]
 
 

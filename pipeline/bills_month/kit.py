@@ -36,7 +36,7 @@ import build_targets as bt  # noqa: E402  (also puts ped/lists/v1 on the path)
 import build_job_categories as jc  # noqa: E402
 import build_road_job_list as rl  # noqa: E402
 from ped.privacy import private_doc  # noqa: E402
-from ped.sectors import SECTOR_NEXT, SECTOR_OF, SITE_SECTORS  # noqa: E402
+from ped.sectors import SECTOR_NEXT, SECTOR_OF, SITE_SECTORS, overrides  # noqa: E402
 
 MONTH = sys.argv[1]
 DIR = HERE / MONTH
@@ -44,7 +44,8 @@ PAY, SORTED, JOBS = DIR / "payments.json", DIR / "sorted.json", DIR / "jobs.json
 FILES, TARGETS, SUMMARY = DIR / "bill_files.json", DIR / "targets.json", DIR / "summary.json"
 VONTER = bt.config.DATA_DIR / "data/vonter_payments_2026-12-05.parquet"
 VCOLS = ["work_bill_id", "job_number", "rtgs_date", "ward_scheme", "ward_number", "ward_name",
-         "work_description", "work_order_title", "category", "files"]
+         "work_description", "work_order_title", "category", "files", "contractor_name", "gross_amount",
+         "net_amount", "deduction_amount", "rtgs_number", "common_br_number", "common_br_date"]
 EARLIER = ["pay_aug_oct26/payments_aug_oct26.json", "pay_oct_nov26/payments_oct_nov26.json"]
 FYS = {"23", "24", "25", "26", "27"}
 SECTOR_NAME = {v: k for k, v in {**SECTOR_OF, **SECTOR_NEXT}.items()}   # "roads" -> "Roads and footpaths"
@@ -76,6 +77,31 @@ def vonter():
     return v
 
 
+def missed(v, pulled):
+    """Bills Vonter's copy dates in this month that BBMP's page did not list (28 in Nov 2026, 3 in Dec)."""
+    g = v[(v.rtgs_date.str[:7] == MONTH) & ~v.work_bill_id.isin(pulled)]
+    return [{"bill_id": r.work_bill_id, "job_number": r.job_number, "name_of_work": r.work_description,
+             "contractor": r.contractor_name, "br_number": r.common_br_number,
+             "br_date": str(r.common_br_date)[:10] if pd.notna(r.common_br_date) else None,
+             "rtgs_number": r.rtgs_number, "rtgs_date": r.rtgs_date, "gross_rs": int(r.gross_amount),
+             "deduction_rs": int(r.deduction_amount), "nett_rs": int(r.net_amount),
+             "from": "Vonter's copy; BBMP's page did not list it"} for r in g.itertuples()]
+
+
+def ward_names(v):
+    """{(ward map, number): ward name}, from every bill in Vonter's copy."""
+    n = v.assign(s=v.ward_scheme.astype(str), n=pd.to_numeric(v.ward_number, errors="coerce"))
+    return {k: g.ward_name.mode().iloc[0] for k, g in n.dropna(subset=["n", "ward_name"]).groupby(["s", "n"])}
+
+
+def ward_of(job, scheme, names):
+    """(number, name) from the job number's first part, only where that ward map has the ward.
+    On the 225 and 243 maps this always agrees with the bills; on 198 in 99.4% (not office code 314)."""
+    first = job.lstrip("o").split("-")[0]
+    k = (scheme, float(first)) if first.isdigit() else None
+    return (str(k[1]), names[k]) if k in names else ("", "")
+
+
 def cmd_sort():
     site, v = site_works(), vonter()
     v1 = set(pd.read_csv(bt.config.REPO / "data/lists/road_job_list_v1.csv", dtype=str).job_number)
@@ -93,7 +119,10 @@ def cmd_sort():
     if clash:
         sys.exit(f"ward maps disagree, look first: {clash[:20]}")
     rows, seen = [], set()
-    for r in sorted(json.loads(PAY.read_text())["rows"], key=lambda r: r["rtgs_date"]):
+    pulled = json.loads(PAY.read_text())["rows"]
+    extra = missed(v, {r["bill_id"] for r in pulled})
+    print(f"bills BBMP's page missed, from Vonter's copy: {len(extra)}")
+    for r in sorted(pulled + extra, key=lambda r: r["rtgs_date"]):
         job, b = r["job_number"], r["bill_id"]
         in_month = r["rtgs_date"][:7] == MONTH
         f = first.get(b) or counted.get(b)
@@ -128,7 +157,7 @@ def cmd_sort():
         sec = next((w["sector"] for w in site.get(job, []) if len(site[job]) == 1 or w["scheme"] == scheme), None)
         rows.append(dict(r, group=group, ward_scheme=scheme, sector=sec,
                          in_vonter=b in vb.index, late=not in_month))
-    jobs = []
+    jobs, fixes, names = [], overrides(), ward_names(v)
     for job in sorted({r["job_number"] for r in rows if r["group"] in ("new work", "older job number")}):
         mine = [r for r in rows if r["job_number"] == job]
         g = v[v.job_number == job]
@@ -138,14 +167,19 @@ def cmd_sort():
                                              [w for w in uniq(g.ward_name).split(" || ") if w])
         category, how = jc.categorise(pd.Series({"status": status, "descriptions": desc,
                                                  "work_order_titles": titles, "categories": cats}))
-        sector = SECTOR_OF.get(category) or SECTOR_NEXT.get(category) or "off the site"
+        by_rules = SECTOR_OF.get(category) or SECTOR_NEXT.get(category) or "off the site"
+        fix = fixes.get(job, by_rules)                       # a person's answer wins (rule 6, ped/sectors.py)
+        sector = fix if fix in SITE_SECTORS else "off the site"
         schemes = sorted({r["ward_scheme"] for r in mine if r["ward_scheme"]})
+        number, name = uniq(g.ward_number.astype(str)), uniq(g.ward_name)
+        if not number and len(schemes) == 1:                 # BBMP's page prints no ward; see ward_of()
+            number, name = ward_of(job, schemes[0], names)
         jobs.append({"job_number": job, "fy": job.lstrip("o").split("-")[1],
                      "in_scope": mine[0]["group"] == "new work", "ward_scheme": " || ".join(schemes),
-                     "ward_number": uniq(g.ward_number.astype(str)), "ward_name": uniq(g.ward_name),
+                     "ward_number": number, "ward_name": name,
                      "key_warning": "more than one ward scheme; may be 2 works" if len(schemes) > 1 else "",
                      "road_status": status, "road_reason": reason, "category": category,
-                     "category_method": how, "sector": sector,
+                     "category_method": how, "sector": sector, "sector_by_rules": by_rules,
                      "month_gross_rs": sum(r["gross_rs"] for r in mine if r["group"] in ("new work", "older job number")),
                      "bills_in_vonter": int(len(g)), "descriptions": desc})
     js = {j["job_number"]: j["sector"] for j in jobs}
@@ -160,7 +194,7 @@ def cmd_sort():
     n = d[d.group == "new work"]
     print(n.groupby("sector").agg(jobs=("job_number", "nunique"), cr=("gross_rs", lambda x: round(x.sum() / 1e7, 2)),
                                   no_ward_map=("ward_scheme", lambda x: int((x == "").sum()))).to_string())
-    assert len(rows) == len(json.loads(PAY.read_text())["rows"])
+    assert len(rows) == len(pulled) + len(extra)
 
 
 def to_read():
@@ -229,5 +263,30 @@ def cmd_targets():
     print(json.dumps(summary, indent=1, ensure_ascii=False))
 
 
+def cmd_extra():
+    """Add papers of bills in site_bills.json that BBMP's page did not list (they came from Vonter's copy)."""
+    files, targets = bt.load(FILES, {}), bt.load(TARGETS, [])
+    names, rh_jobs = bt.already_read()
+    sec = {r["job_number"]: r["sector"] for r in json.loads(SORTED.read_text()) if r["sector"]}
+    seen, n = {(t["job"], t["filename"].lower()) for t in targets}, 0
+    for r in json.loads((DIR / "site_bills.json").read_text()):
+        if r["bill_id"] in files:
+            continue
+        for f in json.loads(r["files"] or "[]"):
+            name, job = f["name"], r["job_number"]
+            s, key = bt.slot_of(name), (job, name.lower())
+            if s in (ROAD_SLOTS if sec[job] == "roads" else OTHER_SLOTS) and not private(name) \
+                    and not bt.EMPTY.search(name) and key not in seen and name.lower() not in names \
+                    and not (s == "WB-RH" and job in rh_jobs):
+                n += 1
+                targets.append({"job": job, "bill_id": r["bill_id"], "sector": SECTOR_NAME[sec[job]], "slot": s,
+                                "file_type": f["type"], "filename": name,
+                                "url": bt.FILE_URL.format(addl="1", name=quote(name)),
+                                "name_of_work": r["work_description"]})
+            seen.add(key)
+    bt.save(TARGETS, targets)
+    print(f"{n} papers added, {len(targets)} on the list")
+
+
 if __name__ == "__main__":
-    {"sort": cmd_sort, "files": cmd_files, "targets": cmd_targets}[sys.argv[2]]()
+    {"extra": cmd_extra, "sort": cmd_sort, "files": cmd_files, "targets": cmd_targets}[sys.argv[2]]()

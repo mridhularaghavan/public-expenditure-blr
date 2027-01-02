@@ -49,7 +49,7 @@ from ped.wards import ward_key_from_overlap  # noqa: E402
 
 # Same copy as the Upcoming list (build_site.COMING_TENDERS); was data/tenders.parquet
 # (30 Jul workbook) until 16 Dec 2026, which lacks tenders published after July.
-TENDERS = config.DATA_DIR / "data" / "tenders_2026-12-16.parquet"
+TENDERS = config.DATA_DIR / "data" / "tenders_2027-01-02.parquet"
 COMING = HERE / "data" / "site" / "coming.json"
 
 METHOD = ("Ward number from the tender's place list (KPPP placesJson). Ward map chosen where the "

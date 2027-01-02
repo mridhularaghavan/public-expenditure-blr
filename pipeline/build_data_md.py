@@ -199,11 +199,13 @@ Bengaluru (28 assembly constituencies, five city corporations).
 
 {table(["File", "Data as of"], asof)}
 
-- **Bills run to 30 Nov 2026.** Aug-Oct bills are added only for works
+- **Bills run to 31 Dec 2026.** Aug-Oct bills are added only for works
   already on the site then. November bills are added for those works and for
-  251 new works first paid in November. Jobs first paid in Aug-Oct are not in.
+  251 new works first paid in November, and December bills for all of
+  those and 169 new works first paid in December. Jobs first paid in
+  Aug-Oct and not paid since are not in.
   1-7 Oct 2026 shows only 3 payments.
-- **Awarded tenders** run from 1 Apr to 15 Dec 2026 (copy of 16 Dec 2026).
+- **Awarded tenders** run from 1 Apr 2026 to 1 Jan 2027 (copy of 2 Jan 2027).
 
 ## Sources
 
@@ -465,7 +467,7 @@ holds **Awarded** only. Upcoming tender sectors: {', '.join(f'`{s}`' for s in te
 
 ## Known gaps
 
-- **Bills end 30 Nov 2026.** Jobs first paid in Aug-Oct 2026 are not in (see Data as of).
+- **Bills end 31 Dec 2026.** Jobs first paid in Aug-Oct 2026 are not in (see Data as of).
 - **Not every rupee has a ward.** `special`-scheme works (city-wide offices)
   have no row in `06_work_wards`. Part of some 2010-map wards lies outside the
   2025 outline; that money is "unallocated" in `14_allocation`. Both count in
