@@ -1694,10 +1694,15 @@ TIP = ("<p>Most bills name an old ward, from the 2010, 2022 or 2023 map. Old war
        "So we split each work’s money by area.</p>"
        "<p>Primary: money from old wards that lie mostly in this ward. Additional: money from old wards that lie mostly "
        "in other wards. Both are estimates.</p>"
-       "<p>This shows money by ward only. It does not show where a single work was done. Bills paid by city-wide offices "
-       "are not split between wards.</p>"
+       "<p>This shows money by ward only. It does not show where a single work was done.</p>"
        # one way in (Mridhula, 16 Dec 2026): the full-method link closes "How this is worked out", not a second link beside it
        "<p><a href=\"#ds-coverage\" onclick=\"document.getElementById('dsopen').click();setTimeout(function(){var x=document.getElementById('ds-coverage');if(x)x.scrollIntoView()},60);return false\">How we calculate ward expenditure</a></p>")
+# What the ward total leaves out (Mridhula, 2 Jan 2027). Shown with the total, not inside the fold.
+CITYPCT = round(100 * ASUM['buckets'].get('city_wide_office', 0) / sum(ASUM['buckets'].values()))
+COVER = ("This is not all the money spent in your ward. We do not yet cover every kind of public work, "
+         "or most goods and services.")
+CITYW = (f"About {CITYPCT}% of the money on this site was paid by city-wide offices. We cannot link it to one ward, "
+         "so it is not in any ward’s total.")
 rep("var UP=", "function ACARD(L){var p=0,a=0;L.forEach(function(k){if(k.wpr)p+=k.wa;else a+=k.wa});var t=p+a,pp=t?Math.round(100*p/t):0,"
     "z=function(v){return v?rs(v):'₹0'};"
     "return '<p class=\"asub\">Expenditure attributed to this ward</p><div class=\"a2\"><div><span>Primary ward attribution</span><b>'+z(p)+'</b></div>"
@@ -1705,6 +1710,7 @@ rep("var UP=", "function ACARD(L){var p=0,a=0;L.forEach(function(k){if(k.wpr)p+=
     "<div class=\"abar\" aria-hidden=\"true\"><i style=\"width:'+pp+'%\"></i></div>"
     "<div class=\"apct\"><span>'+pp+'% primary by value</span><span>'+(t?100-pp:0)+'% additional</span></div>"
     "<p class=\"acomb\">Total attributed expenditure: '+(t>=1e7?'₹'+(t/1e7).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})+' crore':z(t))+'</p>"
+    "<div class=\"aout\"><p>" + COVER + "</p><p>" + CITYW + "</p></div>"
     "<p class=\"anote\">Ward boundaries have changed over time. Historical expenditure is mapped to current wards based on geographical overlaps. The expenditure and associated works shown here may not reflect the exact physical location of each work.</p><p class=\"anote\">To reduce potential mapping errors, geographical overlaps less than 10 metres wide are excluded, and their expenditure is proportionately redistributed among the remaining overlapping wards.</p><details class=\"atip\"><summary>How this is worked out</summary>" + TIP.replace("'", "\\'") + "</details>"
     "<h3 class=\"awh\">Works associated with this ward</h3><p class=\"fine\">'+L.length+' associated works · Sorted by estimated share attributed to this ward</p>'}\nvar UP=")
 rep("list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.paid;tot+=k.paid});", "list.forEach(function(k){by[k.sec]=(by[k.sec]||0)+k.wa;tot+=k.wa});")
@@ -1728,7 +1734,8 @@ rep("<li><b>Bills:</b> 4,246 works, ₹8,936 crore paid, 19 Aug 2022 to 31 Oct 2
     f"<li><b>Bills:</b> {NW:,} works, ₹{TC:,} crore paid, 19 Aug 2022 to 30 Nov 2026.</li>"
     f"<li><b>Where the money goes:</b> ₹{cr(B.get('ward', 0)):,} crore is split between wards by area. "
     f"₹{cr(B.get('city_wide_office', 0)):,} crore was paid by city-wide offices (such as CE Road Infra), so no ward gets it. "
-    f"₹{cr(B.get('unallocated', 0)):,} crore has no ward we can use. That is why the ward pages add up to less than the city total.</li>")
+    f"₹{cr(B.get('unallocated', 0)):,} crore has no ward we can use. That is why the ward pages add up to less than the city total.</li>"
+    f"<li><b>What is not covered:</b> {COVER.split('. ', 1)[1]}</li>")
 assert sum(B.values()) == sum(w['paid_rs'] for w in works)   # every rupee in one bucket
 rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.acard{border:1px solid var(--ln);border-radius:16px;padding:18px 18px 12px;margin:14px 0 16px;background:#fff}'
@@ -1739,6 +1746,7 @@ rep('.wanote{margin:6px 2px 0}', '.wanote{margin:6px 2px 0}'
     '.acard .apct{display:flex;justify-content:space-between;gap:10px;color:var(--mu);font-size:13px}'
     '.acard .acomb{margin:8px 0 0;color:var(--mu);font-size:13.5px}'
     '.acard .anote{margin:8px 0 0;color:var(--mu);font-size:12.5px;line-height:1.45}.acard .anote a{color:inherit;text-decoration:underline}'
+    '.acard .aout{margin:12px 0 0;padding:10px 0 2px;border-top:1px solid var(--ln)}.acard .aout p{margin:0 0 8px;font-size:14px;line-height:1.5}'
     '.acard .atip{margin:10px 0 0;font-size:13.5px}.acard .atip summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center;gap:8px;list-style:none}.acard .atip summary::-webkit-details-marker{display:none}'
     '.acard .atip summary::before{content:"i";display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;font-size:11px;font-weight:700}'
     '.acard .atip summary::after{content:"\\25BE";margin-left:auto}.acard .atip[open] summary::after{content:"\\25B4"}'
