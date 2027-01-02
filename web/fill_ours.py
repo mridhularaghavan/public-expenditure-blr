@@ -2581,10 +2581,12 @@ NUMBERED = ('#c .chd,#r>h2.uh,#b>h2.uh{border-bottom:1px solid #A9ABA4;padding-b
 HEAVY_NAME = '#a .wname h1{-webkit-text-stroke:.034em currentColor}#a .wname h1 .kn{-webkit-text-stroke:0}'
 # Long ward names use two lines on a phone (Mridhula, 1 Jan 2027). On one line, 13 of 369 ran off a 375 px screen.
 WRAP_NAME = '@media(max-width:700px){#a .wname h1{white-space:normal!important;overflow-wrap:anywhere;min-width:0}}'
+# the small note under a figure in the ward card, e.g. "Amount tendered" (Mridhula, 2 Jan 2027)
+WRAP_NOTE = '@media(max-width:700px){#a .kpi td small.sl{white-space:normal!important}}'
 for name in ('index.html', 'work.html', 'account.html', 'privacy.html'):
     pg = (HERE / name).read_text(encoding='utf8')
     pg = re.sub(r'<style id="look-css">.*?</style>\n', '', pg, flags=re.S)   # account and privacy are edited in place
-    css = CREAM + YELLOW_BAR + (CREAM_INDEX + NUMBERED + HEAVY_NAME + WRAP_NAME if name == 'index.html' else '')
+    css = CREAM + YELLOW_BAR + (CREAM_INDEX + NUMBERED + HEAVY_NAME + WRAP_NAME + WRAP_NOTE if name == 'index.html' else '')
     pg = rep('</head>', f'<style id="look-css">{css}</style>\n</head>', text=pg)
     (HERE / name).write_text(pg, encoding='utf8')
 print('4 pages: cream page, yellow top bar; ward sections numbered')
