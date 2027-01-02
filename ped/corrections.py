@@ -13,7 +13,8 @@ Kinds (data/corrections/<kind>_corrections.json):
   agreement  agreement (WO-6): a full hand reading, by job; for a job
              number used by two works, by work key (job~scheme) and file
   origin     sanction "who asked for it": a wrong group, by job and file
-  amount     timeline amounts read 100x too high, by work key and event
+  amount     timeline amounts misread, by work key and event; the check text
+             says "100 times too high" unless the fix gives its own "check"
   ward_name  a 2025 ward's English name misspelt in the 369-ward map, by
              ward key (applied through ped.wards.name_369)
 
@@ -185,7 +186,7 @@ def fix_amounts(pages: dict, fixes: dict | None = None) -> set:
             e["value"] = fx["value"]
             rv = e.setdefault("review", {})
             rv["auto_checked"] = True
-            rv["check"] = "; ".join(c for c in [rv.get("check"), amount_check_text(fx["why"])] if c)
+            rv["check"] = "; ".join(c for c in [rv.get("check"), fx.get("check") or amount_check_text(fx["why"])] if c)
             changed.add(key)
     return changed
 

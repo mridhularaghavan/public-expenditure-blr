@@ -38,7 +38,7 @@ EXPECTED = {
     "N4x road jobs with no document found": 140,
     "N5 road jobs with an official work order": 1719,
     "N5a distinct official work orders on road jobs": 2211,
-    "N6 road jobs linked to a KPPP tender": 735,
+    "N6 road jobs linked to a KPPP tender": 738,
     "N7 road tenders awarded 1 Apr - 29 Oct 2026": 218,
     "N7a of which time allowed read": 177,
     "N8a road jobs with a Work Order letter read (WO-7)": 1815,

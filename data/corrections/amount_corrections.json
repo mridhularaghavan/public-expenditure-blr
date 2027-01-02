@@ -366,6 +366,17 @@
     "human_reviewed": false,
     "found_on": "2026-11-17"
    }
+  },
+  "001-24-000014": {
+   "completion": {
+    "was": 2595052,
+    "value": 25950524,
+    "why": "Last digit dropped. Two copies of the same certificate are on file; the page prints 25950524 by hand, against an estimate of 25000000. The model read the PDF copy as 2,595,052 and the photo copy as 25,950,524. The contractor's bill is Rs 25,950,000.",
+    "check": "the last digit was missed in the first read; the other copy of the certificate shows the full amount, and it matches the bill",
+    "method": "page looked at again by Claude, checked against the second copy and the bill",
+    "human_reviewed": false,
+    "found_on": "2027-01-02"
+   }
   }
  }
 }

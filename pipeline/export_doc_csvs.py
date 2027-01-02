@@ -197,9 +197,14 @@ def wo6_tender_links(state_path: Path = PIPE / "cc_wo6_all" / "state.json",
 
 WO9_STATE = PIPE / "wo9_scan" / "state.json"
 WO9_LINKS = PIPE / "wo9_scan" / "tender_links_wo9.json"
+# Papers read for November's existing road jobs. Only the WO-9 tender numbers are
+# used: its WO-6 and WO-7 are the supervision consultants', not the work's (2 Jan 2027).
+NOV_STATE = PIPE / "pay_oct_nov26" / "state.json"
+NOV_LINKS = PIPE / "pay_oct_nov26" / "tender_links_wo9.json"
 
 
-def wo9_tender_links(jobs: dict[str, dict]) -> dict[str, list[dict]]:
+def wo9_tender_links(jobs: dict[str, dict], state: Path = WO9_STATE,
+                     cache: Path = WO9_LINKS) -> dict[str, list[dict]]:
     """Tender links from the scanned tender notification (WO-9), read for the
     388 road jobs no other source linked. Cached to WO9_LINKS like WO-6.
 
@@ -210,7 +215,7 @@ def wo9_tender_links(jobs: dict[str, dict]) -> dict[str, list[dict]]:
     similar = high, partly similar = medium, different = low (not a fact).
     """
     if not TENDERS.exists():
-        return json.loads(WO9_LINKS.read_text()) if WO9_LINKS.exists() else {}
+        return json.loads(cache.read_text()) if cache.exists() else {}
     import difflib
     import re
     import pandas as pd
@@ -226,9 +231,9 @@ def wo9_tender_links(jobs: dict[str, dict]) -> dict[str, list[dict]]:
         return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
 
     out = defaultdict(dict)
-    for r in json.loads(WO9_STATE.read_text()).values():
+    for r in json.loads(state.read_text()).values():
         d = r.get("doc") or {}
-        if r.get("read") != "ok" or r["job"] not in jobs:
+        if r.get("read") != "ok" or r["job"] not in jobs or r.get("slot", "WO-9") != "WO-9":
             continue
         # Some replies put BBMP's notification number in tender_number.
         tn = (d.get("tender_number") or "").replace(" ", "")
@@ -253,7 +258,7 @@ def wo9_tender_links(jobs: dict[str, dict]) -> dict[str, list[dict]]:
             out[r["job"]][tn] = {"tender_number": tn, "method": f"{how}; {check}",
                                  "confidence": conf, "filename": r["filename"]}
     links = {j: sorted(v.values(), key=lambda x: x["tender_number"]) for j, v in sorted(out.items())}
-    WO9_LINKS.write_text(json.dumps(links, indent=1, ensure_ascii=False))
+    cache.write_text(json.dumps(links, indent=1, ensure_ascii=False))
     return links
 
 
@@ -278,7 +283,8 @@ def key_columns() -> dict[str, dict]:
                                           f"text layer of {r['slot']}, indent {r['indent']}",
                                           "high" if r["printed_in_full"] == "True" else "medium"))
     for job, links in [*wo6_tender_links().items(), *wo9_tender_links(jobs).items(),
-                       *gap_tender_links().items()]:
+                       *gap_tender_links().items(),
+                       *wo9_tender_links(jobs, NOV_STATE, NOV_LINKS).items()]:
         if job in tenders:
             continue
         best = min(links, key=lambda x: ["high", "medium", "low"].index(x["confidence"]))

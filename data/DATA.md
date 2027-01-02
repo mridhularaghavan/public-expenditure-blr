@@ -601,7 +601,7 @@ team files give the same figures for all 369 wards.
 
 - **Download:** [`processed/07_work_timeline.csv`](processed/07_work_timeline.csv)
 - **Each row is one dated event of a work (sanction, tender, order, agreement, start, completion, repair period, bill).**
-- **Rows in this build:** 23,499
+- **Rows in this build:** 23,502
 - **Data as of:** bills to 31 Dec 2026; documents read to 2 Jan 2027
 - **Source:** BBMP IFMS bills and payments, BBMP work documents (PDF scans), read by a model (Gemini), KPPP tenders
 - **Derives from:** blr-municipal-accounts, blr-tenders-bids
@@ -1180,7 +1180,7 @@ holds **Awarded** only. Upcoming tender sectors: `lake`, `park`, `road`.
   a work.
 - **Street names do not match maps.** Sheet street names rarely match
   OpenStreetMap names. `check_on_osm_street` tests position, not name.
-- **Tender links are partial.** 735 of 2,133 road jobs link to a KPPP tender (NUMBERS.md N6).
+- **Tender links are partial.** 738 of 2,133 road jobs link to a KPPP tender (NUMBERS.md N6).
   Other sectors are thinner.
 - **Documents are missing for some works.** 140 of 2,133 road jobs have no document at all
   (NUMBERS.md N4x). That means we hold none, not that none exists.

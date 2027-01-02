@@ -63,6 +63,13 @@ def test_amount_fix_applies_only_while_value_is_was():
     assert s["value"] == 7
 
 
+def test_amount_fix_can_give_its_own_check_text():
+    pages = {"K": {"events": [{"type": "completion", "value": 2595052, "review": {}}]}}
+    c.fix_amounts(pages, {"K": {"completion": {"was": 2595052, "value": 25950524, "why": "", "check": "last digit missed"}}})
+    e = pages["K"]["events"][0]
+    assert e["value"] == 25950524 and e["review"]["check"] == "last digit missed"
+
+
 def test_every_kind_loads_from_the_repo():
     for kind in c.KINDS:
         assert c.load(kind) is not None
