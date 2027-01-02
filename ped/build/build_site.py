@@ -106,6 +106,7 @@ SECTOR_LIST = sectors.SECTOR_LIST
 # rule fired on "garden" in place names.
 SECTOR_OVERRIDES = sectors.OVERRIDES   # read by sectors.overrides()
 AWARDED = HERE / "pipeline/nit_period_awarded_dec26"   # was nit_period_awarded (1 Nov copy) until 16 Dec 2026
+PERIODS = HERE / "pipeline/awarded_tenders/2027-01-02/tender_periods.json"   # time allowed, read again 2 Jan 2027 (ped/tender_period.py)
 OVERLAP = HERE / "data/ward_overlap.json"
 WARD369 = HERE / "data/boundaries/opencity_GBA_369_wards.geojson"   # tracked copy; same SHA-256 as data/wards_raw/
 EXPLAINERS = HERE / "explainers"            # in git since 5 Dec 2026
@@ -950,7 +951,7 @@ def main():
     tc = pd.read_parquet(COMING_TENDERS, columns=["tenderNumber", "slug", "publishedDate", "biddersJson", "value"])
     tc["base"] = tc.tenderNumber.str.replace(r"/CALL-?\d+$", "", regex=True)
     tclast = tc.sort_values("publishedDate").groupby("base").tail(1).set_index("base")
-    per = {t["tender_number"]: t for t in json.loads((AWARDED / "tender_periods.json").read_text())}
+    per = {t["tender_number"]: t for t in json.loads(PERIODS.read_text())}
     coming = defaultdict(list)
     # Ward per tender, inferred from its own place list. See place_awarded.py.
     from place_awarded import Placer, load_places, place_tender, METHOD as WARD_METHOD

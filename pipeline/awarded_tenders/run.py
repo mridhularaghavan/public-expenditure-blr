@@ -3,6 +3,7 @@
 
     python3 pipeline/awarded_tenders/run.py 2027-01-02 targets   main Mac only
     python3 pipeline/awarded_tenders/run.py 2027-01-02 run       download, read, delete; resumable
+    python3 pipeline/awarded_tenders/run.py 2027-01-02 again     only the ones with no time found
     python3 pipeline/awarded_tenders/run.py 2027-01-02 report    counts
 
 Takes the date of the copy, so no dates are typed in. Same tenders as
@@ -72,5 +73,12 @@ def cmd_targets():
           f"to read {len(rows) - len(state)}, {sum(len(r['files']) for r in rows if r['tender_number'] not in state)} files")
 
 
+def cmd_again():
+    """Read the blanks again, after the search in ped/tender_period.py has learnt new wording."""
+    state = nit.load(nit.STATE, {})
+    nit.save({k: v for k, v in state.items() if v["read"] == "ok"})
+    nit.cmd_run()
+
+
 if __name__ == "__main__":
-    {"targets": cmd_targets, "run": nit.cmd_run, "report": nit.cmd_report}[CMD]()
+    {"targets": cmd_targets, "run": nit.cmd_run, "again": cmd_again, "report": nit.cmd_report}[CMD]()

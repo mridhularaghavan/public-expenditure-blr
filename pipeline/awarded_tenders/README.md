@@ -3,17 +3,15 @@
 Takes the date of the tender copy, so no dates are typed in. First used for the
 copy of 2 Jan 2027. Free: a text search of KPPP files, no Gemini.
 
-## For the other Mac (after the December bill papers)
-293 tenders, up to 535 files.
-1. Pull in GitHub Desktop.
-2. Run:
-   ```bash
-   caffeinate -i python3 pipeline/awarded_tenders/run.py 2027-01-02 run 2>&1 | tee pipeline/awarded_tenders/2027-01-02/run.log
-   ```
-3. If it stops, or some say `retry`, run it again. Finished ones are skipped.
-   "KPPP blocked us": wait an hour first.
-4. Commit `state.json`, `tender_periods.json` and `run.log` from
-   `pipeline/awarded_tenders/2027-01-02/`. Mridhula pushes from GitHub Desktop.
+## Result, 2 Jan 2027 (run on the main Mac)
+- 419 tenders: 381 have a time, 38 are blank (mostly scans).
+- Of the 374 already on the site: 262 the same, 12 corrected, 62 found for the
+  first time, 38 blank. All 45 new awards have a time.
+- Cross-check: the other Mac read the same papers with its own rules
+  (`tender_papers_p1/period_rules.py`). 64 of 64 in common agree.
+- The site reads `2027-01-02/tender_periods.json` (`PERIODS` in `ped/build/build_site.py`).
+  The 45 new awards are not on the site yet.
+- Next copy: `run.py <date> targets`, `run`, and `again` after the search learns new wording.
 
 ## Why they are read again (2 Jan 2027)
 - One notice often lists many works. The old search took the first period after

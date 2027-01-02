@@ -1,0 +1,18 @@
+293 tenders to do, 126 in state
+  25/293  {'no_period_found': 5, 'ok': 20}
+  50/293  {'no_period_found': 5, 'ok': 45}
+  75/293  {'no_period_found': 15, 'ok': 60}
+  100/293  {'no_period_found': 31, 'ok': 69}
+  125/293  {'no_period_found': 49, 'ok': 76}
+  150/293  {'no_period_found': 64, 'ok': 86}
+  175/293  {'no_period_found': 74, 'ok': 101}
+  200/293  {'no_period_found': 90, 'ok': 110}
+  225/293  {'no_period_found': 97, 'ok': 128}
+  250/293  {'no_period_found': 108, 'ok': 142}
+  275/293  {'no_period_found': 113, 'ok': 162}
+  293/293  {'no_period_found': 117, 'ok': 176}
+tender_periods.json: completion period 302, DLP 211, of 419
+
+419 target tenders, 419 done: {'ok': 302, 'no_period_found': 117}
+completion period found: 302   defect liability found: 211
+most common periods (days): [(180, 107), (90, 41), (365, 41), (330, 36), (360, 31), (270, 23), (120, 8), (210, 5)]
