@@ -18,9 +18,9 @@ WHAT IT LOOKS FOR
   defect liability       only from a sentence that states it, e.g. the Contract
                          Data line "The Defects Liability Period is __365___ days."
 
-A value is taken only from the lines just after its heading, and the snippet is
-kept so a person can check it. Lines about bid validity or EMD validity are
-skipped: they also say "90 days" and are not the work period.
+The period is read by ped/tender_period.py: this tender's own row in the notice, or
+its contract data. The snippet is kept so a person can check it. Until 2 Jan 2027 the
+first period after the heading was taken, which was often another work's.
 
 Files are tried in a fixed order (tender notification, tender document, others)
 and the run stops for a tender once a completion period is found.
@@ -47,7 +47,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent            # ped-map/pipeline/nit_period
 PED = HERE.parents[1]
 sys.path.append(str(Path(__file__).resolve().parents[2]))  # repo, for ped.config
-from ped import config  # noqa: E402
+from ped import config, tender_period  # noqa: E402
 ROOT = config.DATA_DIR                            # outside the repo; see ped/config.py
 RAW = HERE.parent / "nit_period_raw"              # ignored by git
 STATE = HERE / "state.json"
@@ -61,12 +61,6 @@ TEXT_EXT = {".doc", ".docx", ".rtf", ".odt", ".txt"}
 NUM = (r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
        r"eighteen|twenty four)")
 VALUE = re.compile(NUM + r"\s*(?:\(\s*[a-z ]+\s*\)\s*)?(?:calendar\s+)?(day|week|month|year)s?\b", re.I)
-SKIP = re.compile(r"validit|valid for|beyond|earnest|EMD|deadline|bid security|"
-                  r"advertis|pre.?bid|submission|last|preceding|previous|during the", re.I)
-# "Stipulated period of completion" is left out: it heads the bidder-experience
-# table (works done in the "last five years") and gave 162 false "five years".
-HEAD_PERIOD = re.compile(r"(?<!stipulated )period\s+of\s+completion|time\s+(allowed|for)\s+completion|"
-                         r"completion\s+period", re.I)
 # DLP is read only from a sentence that states it, e.g. the Contract Data line
 # "The Defects Liability Period is __365___ days." A heading-then-look-ahead
 # rule picked up unrelated "7 days" clauses in the pilot.
@@ -127,44 +121,6 @@ def to_text(p: Path) -> str:
     return ""
 
 
-def find(lines: list[str], head: re.Pattern, look: int = 25):
-    """First value in the lines after a heading. Returns (text, days, snippet)."""
-    for i, line in enumerate(lines):
-        if not head.search(line):
-            continue
-        for j in range(i, min(i + look, len(lines))):
-            ln = lines[j]
-            if SKIP.search(ln):
-                continue
-            m = VALUE.search(ln)
-            if m:
-                n = m.group(1).lower()
-                n = int(n) if n.isdigit() else WORDS[n]
-                if 0 < n <= 1000:
-                    snip = " | ".join(s.strip() for s in lines[i:j + 1] if s.strip())[:300]
-                    return m.group(0), n * UNIT_DAYS[m.group(2).lower()], snip
-    return None
-
-
-INTENDED = re.compile(r"intended\s+completion\s+date\s+for\s+the\s+whole\s+of\s+the\s+works\s+is", re.I)
-
-
-def find_intended(lines: list[str]):
-    """Contract Data: 'The Intended Completion Date for the whole of the Works is ... 6 Months'."""
-    for i, ln in enumerate(lines):
-        if INTENDED.search(ln):
-            for j in range(i, min(i + 3, len(lines))):
-                tail = lines[j][INTENDED.search(lines[j]).end():] if j == i else lines[j]
-                m = VALUE.search(tail)
-                if m:
-                    n = m.group(1).lower()
-                    n = int(n) if n.isdigit() else WORDS[n]
-                    if 0 < n <= 1000:
-                        return m.group(0), n * UNIT_DAYS[m.group(2).lower()], " | ".join(
-                            x.strip() for x in lines[i:j + 1])[:300]
-    return None
-
-
 def find_dlp(lines: list[str]):
     for ln in lines:
         m = DLP_SENTENCE.search(ln)
@@ -213,10 +169,10 @@ def one(t: dict) -> dict:
                     tried["result"] = "no_text_layer" if ext == ".pdf" else "unreadable"
                 else:
                     lines = text.splitlines()
-                    p = rec["period"] or find(lines, HEAD_PERIOD) or find_intended(lines)
+                    p = rec["period"] or tender_period.find_period(lines, t.get("title"))
                     d = rec["dlp"] or find_dlp(lines)
                     if p and not rec["period"]:
-                        rec["period"] = dict(text=p[0], days=p[1], snippet=p[2], file=f["name"])
+                        rec["period"] = dict(text=p[0], days=p[1], snippet=p[2], how=p[3], file=f["name"])
                     if d and not rec["dlp"]:
                         rec["dlp"] = dict(text=d[0], days=d[1], snippet=d[2], file=f["name"])
                     tried["result"] = "read"
@@ -266,7 +222,9 @@ def usable_period(r) -> bool:
     """Drop misreads seen in the full run: DLP or shift clauses, and periods
     under 2 weeks."""
     p = r.get("period")
-    return bool(p) and p["days"] >= 14 and not re.search(r"liabil|shift", p["snippet"], re.I)
+    if p and p.get("how"):            # read by ped/tender_period.py: already the tender's own
+        return True
+    return bool(p) and p["days"] >= 14 and not re.search(r"liabil|shift|price\s+adjust", p["snippet"], re.I)
 
 
 def write_output(state):

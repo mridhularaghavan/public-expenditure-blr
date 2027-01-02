@@ -53,6 +53,7 @@ Mridhula changed these on 31 Dec 2026, from raredays.com. To go back, edit
 | Page background | cream `#FCFBF4` | white `#FFFFFF` | Section 33: remove `CREAM` and `CREAM_INDEX` |
 | Top bar | yellow | white `#FFFFFF`, thin grey line | Section 33: remove `YELLOW_BAR` |
 | Ward section headings | 01, 02, 03 and a thin line | no number, no line | Section 33: remove `NUMBERED` |
+| Ward names | heavier letters (thickened Elizeth) | Elizeth 400, thin | Section 33: remove `HEAVY_NAME` |
 
 ## 3. Type
 - **Text:** Raleway (Google Fonts), 400–800.
