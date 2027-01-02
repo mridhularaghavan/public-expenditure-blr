@@ -1,0 +1,18 @@
+24 tenders to do, 343 in state
+  24/24  {'ok': 22, 'no_period_found': 2}
+tender_periods.json: completion period 264, DLP 199, of 367
+
+24 target tenders, 367 done: {'ok': 269, 'no_period_found': 98}
+completion period found: 269   defect liability found: 199
+most common periods (days): [(180, 91), (365, 43), (90, 31), (360, 24), (330, 22), (270, 21), (120, 9), (30, 8)]
+
+body       tenders   files   read  to do  results
+Central        898    1698     31    867  {'ok': 18, 'no_period_found': 13}
+East           680    1222    113    567  {'ok': 65, 'no_period_found': 48}
+North          982    1635     33    949  {'ok': 21, 'no_period_found': 12}
+South          621    1123     46    575  {'ok': 35, 'no_period_found': 11}
+West          1016    1456    135    881  {'ok': 121, 'no_period_found': 14}
+GBA             10      14      3      7  {'ok': 3}
+BSWML           43      46      3     40  {'ok': 3}
+B-SMILE         26     111      3     23  {'ok': 3}
+All           4276    7305    367   3909  {'ok': 269, 'no_period_found': 98}

@@ -4,6 +4,8 @@
     python3 pipeline/tender_papers_p1/run_p1.py targets   main Mac only (needs the parquet)
     python3 pipeline/tender_papers_p1/run_p1.py pilot     3 tenders per body
     python3 pipeline/tender_papers_p1/run_p1.py run       full; resumable
+    python3 pipeline/tender_papers_p1/run_p1.py reread    tenders with no time found: read again
+                                                          with period_rules.py; resumable
     python3 pipeline/tender_papers_p1/run_p1.py report    counts, by body
 
 Same reader as pipeline/nit_period_awarded/run_awarded.py (time allowed to
@@ -14,13 +16,18 @@ Tenders already read by the two awarded runs are copied, not read again.
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
+import threading
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "nit_period_awarded"))
 import run_awarded as ra  # noqa: E402  (also applies its reader fixes to nit)
+import period_rules  # noqa: E402
 
 nit = ra.nit
 nit.HERE = HERE
@@ -43,11 +50,44 @@ BODIES = {   # name in the tender list -> short name
 DONE = ("ok", "no_period_found")
 
 _one = nit.one
+_to_text = nit.to_text
+_here = threading.local()   # papers that crashed the reader, for the tender in hand
+PDF_TEXT = ("import sys, fitz; d = fitz.open(sys.argv[1]); "
+            "sys.stdout.buffer.write('\\n'.join(p.get_text() for p in d).encode('utf-8', 'replace'))")
+
+
+def to_text(p: Path) -> str:
+    text = _read(p)
+    _here.texts[p.stem] = text
+    return text
+
+
+def _read(p: Path) -> str:
+    """Read each PDF in its own process: a damaged one crashed the whole run
+    (2 Jan 2027, MuPDF segmentation fault). Now only that paper is lost."""
+    try:
+        if p.suffix.lower() != ".pdf":
+            return _to_text(p)
+        r = subprocess.run([sys.executable, "-c", PDF_TEXT, str(p)],
+                           capture_output=True, timeout=180)
+        if r.returncode == 0:
+            return r.stdout.decode("utf-8", "replace")
+    except subprocess.TimeoutExpired:
+        pass
+    _here.crashed.add(p.stem)
+    return ""
+
+
+nit.to_text = to_text
 
 
 def one(t: dict) -> dict:
     """A failed download is not "no period found": leave it to be tried again."""
+    _here.crashed, _here.texts = set(), {}
     r = _one(t)
+    for f, tried in zip(t["files"], r["files_tried"]):
+        if f["uuid"] in _here.crashed:
+            tried["result"] = "reader_crashed"
     if r["read"] == "no_period_found" and any(
             f["http"] not in (200, 404) for f in r["files_tried"]):
         r["read"] = "retry"
@@ -55,6 +95,23 @@ def one(t: dict) -> dict:
 
 
 nit.one = one
+
+
+def one_again(t: dict) -> dict:
+    """Same download; then the second set of rules. All papers are read, since
+    the first reader stops early only when it has found a time."""
+    r = one(t)
+    files = [(f["name"], _here.texts[f["uuid"]]) for f in t["files"] if _here.texts.get(f["uuid"])]
+    if not r["period"]:
+        r["period"], conflict = period_rules.find_period(files, t["title"] or "")
+        if conflict:
+            r["conflict"] = conflict
+    r["dlp"] = r["dlp"] or period_rules.find_dlp(files)
+    if r["period"]:
+        r["read"] = "ok"
+    if r["read"] in DONE:
+        r["reread"] = True
+    return r
 
 
 def cmd_targets():
@@ -124,11 +181,43 @@ def cmd_run():
     summary()
 
 
+def cmd_reread():
+    """Only tenders with no time found. A failed download keeps the old record."""
+    rows, state = nit.load(nit.TARGETS, []), nit.load(nit.STATE, {})
+    todo = [r for r in rows if state[r["tender_number"]]["read"] == "no_period_found"
+            and not state[r["tender_number"]].get("reread")]
+    print(f"{len(todo)} tenders to read again", flush=True)
+    tally, lock, stop = Counter(), threading.Lock(), threading.Event()
+
+    def work(t):
+        if stop.is_set():
+            return
+        r = one_again(t)
+        with lock:
+            tally[r["read"]] += 1
+            if r["read"] in DONE:
+                state[t["tender_number"]] = r
+            if r["read"] == "blocked":
+                stop.set()
+            if sum(tally.values()) % 25 == 0:
+                nit.save(state)
+                print(f"  {sum(tally.values())}/{len(todo)}  {dict(tally)}", flush=True)
+
+    nit.RAW.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(nit.PARALLEL) as pool:
+        list(pool.map(work, todo))
+    nit.save(state)
+    print(f"  {sum(tally.values())}/{len(todo)}  {dict(tally)}")
+    if stop.is_set():
+        print("KPPP blocked us; stopping. Wait an hour, then run reread again.")
+    cmd_report()
+
+
 def cmd_report():
     nit.cmd_report()
     summary()
 
 
 if __name__ == "__main__":
-    {"targets": cmd_targets, "pilot": cmd_pilot, "run": cmd_run,
+    {"targets": cmd_targets, "pilot": cmd_pilot, "run": cmd_run, "reread": cmd_reread,
      "report": cmd_report}[sys.argv[1]]()
